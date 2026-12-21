@@ -1,0 +1,8 @@
+{
+ "task": "Range consolidation",
+ "url": "https://rosettacode.org/wiki/Range_consolidation",
+ "name": "range-consolidation",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

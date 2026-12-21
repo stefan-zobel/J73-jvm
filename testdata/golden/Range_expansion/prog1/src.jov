@@ -1,0 +1,140 @@
+START !COMPOOL ('J73IO');
+PROGRAM RANGEEXPANSION;
+BEGIN
+  "Range expansion, after the ALGOL 68 solution: the list is parsed into elements that are
+   single values or ranges, and the expansion passes every value to a procedure."
+  ITEM TEXT C 29 = '-6,-3--1,3-5,7-11,14,15,17-20';
+  CONSTANT ITEM DECIMAL C 10 = '0123456789';
+
+  "Element I is a single value or a range, as the union of int and Range in ALGOL 68. KINDS
+   tells which; the two views share their storage (OVERLAY, 2.6). An entry of SPANS has two
+   items that do not share a word (packing N, 2.1.2.3), and an entry of SINGLES is two words
+   long, so entry I of both views lies in the same two words."
+  TYPE ELEMENTKIND STATUS (V(SINGLE), V(SPAN));
+  TABLE KINDS (1:15) ELEMENTKIND;
+  TABLE SPANS (1:15);
+    BEGIN
+    ITEM SPANLOW S 15;
+    ITEM SPANHIGH S 15;
+    END
+  TABLE SINGLES (1:15) W 2;
+    ITEM SINGLE S 15 POS(0, 0);
+  OVERLAY SINGLES : SPANS;
+
+  TABLE VALUES (1:40) S 15;
+  ITEM ELEMENTS S 15;
+  ITEM SIZE S 15;
+  ITEM TEXTPOS S 15;
+
+  TORANGE(: ELEMENTS);
+  RANGEEXPAND(ELEMENTS : SIZE);
+  FOR I : 1 BY 1 WHILE I <= SIZE;
+    BEGIN
+    IF I > 1;
+      PUTA(SYSOUT, ',', 1);
+    PUTI(SYSOUT, VALUES(I), 0);
+    END
+  ENDREC(SYSOUT);
+
+  "Calls YIELD for every value of the first COUNT elements, in order. YIELD is a formal
+   procedure parameter (3.3), as the procedure value yield of the ALGOL 68 solution."
+  PROC GENRANGEEXPAND(COUNT, YIELD);
+    BEGIN
+    ITEM COUNT S 15;
+    PROC YIELD(VALUE);
+      BEGIN
+      ITEM VALUE S 15;
+      END
+    FOR K : 1 BY 1 WHILE K <= COUNT;
+      IF KINDS(K) = V(SPAN);
+        FOR N : SPANLOW(K) BY 1 WHILE N <= SPANHIGH(K);
+          YIELD(N);
+      ELSE
+        YIELD(SINGLE(K));
+    END
+
+  "Expands the first COUNT elements into VALUES. The number of values is an output parameter
+   bound by result (BYRES, 3.3): it is only assigned."
+  PROC RANGEEXPAND(COUNT : BYRES OUTCOUNT);
+    BEGIN
+    ITEM COUNT S 15;
+    ITEM OUTCOUNT S 15;
+    SIZE = 0;
+    GENRANGEEXPAND(COUNT, APPEND);
+    OUTCOUNT = SIZE;
+    END
+
+  PROC APPEND(VALUE);
+    BEGIN
+    ITEM VALUE S 15;
+    SIZE = SIZE + 1;
+    VALUES(SIZE) = VALUE;
+    END
+
+  "The character at TEXTPOS (counted from 1), or '?' after the end of TEXT."
+  PROC CURRCHAR C 1;
+    BEGIN
+    IF TEXTPOS > 29;
+      CURRCHAR = '?';
+    ELSE
+      CURRCHAR = BYTE(TEXT, TEXTPOS - 1, 1);
+    END
+
+  PROC HAVEDIGIT B 1;
+    BEGIN
+    HAVEDIGIT = CURRCHAR >= '0' AND CURRCHAR <= '9';
+    END
+
+  "A number of digits with an optional leading minus sign, from TEXTPOS on."
+  PROC GETNUMBER S 15;
+    BEGIN
+    ITEM NUMBER S 15;
+    ITEM SIGN S 15;
+    NUMBER = 0;
+    SIGN = 1;
+    IF CURRCHAR = '-';
+      BEGIN
+      TEXTPOS = TEXTPOS + 1;
+      SIGN = -1;
+      END
+    WHILE HAVEDIGIT;
+      BEGIN
+      FOR D : 0 BY 1 WHILE D <= 9;
+        IF BYTE(DECIMAL, D, 1) = CURRCHAR;
+          NUMBER = NUMBER * 10 + D;
+      TEXTPOS = TEXTPOS + 1;
+      END
+    GETNUMBER = NUMBER * SIGN;
+    END
+
+  "Parses TEXT into elements; the number of elements is bound by result (BYRES, 3.3). The
+   text is assumed to be valid, as in the ALGOL 68 solution."
+  PROC TORANGE(: BYRES COUNT);
+    BEGIN
+    ITEM COUNT S 15;
+    ITEM FROMVALUE S 15;
+    COUNT = 0;
+    TEXTPOS = 1;
+    WHILE TEXTPOS <= 29;
+      IF CURRCHAR = '-' OR HAVEDIGIT;
+        BEGIN
+        FROMVALUE = GETNUMBER;
+        COUNT = COUNT + 1;
+        IF CURRCHAR <> '-';
+          BEGIN
+          KINDS(COUNT) = V(SINGLE);
+          SINGLE(COUNT) = FROMVALUE;
+          END
+        ELSE
+          BEGIN
+          TEXTPOS = TEXTPOS + 1;
+          KINDS(COUNT) = V(SPAN);
+          SPANLOW(COUNT) = FROMVALUE;
+          SPANHIGH(COUNT) = GETNUMBER;
+          END
+        END
+      ELSE
+        TEXTPOS = TEXTPOS + 1;
+    END
+END
+TERM

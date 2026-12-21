@@ -1,0 +1,230 @@
+START !COMPOOL ('J73IO');
+PROGRAM RANGECONSOLIDATION;
+BEGIN
+  "Range consolidation, after the ALGOL 68 solution. The bounds are fixed point values
+   (2.1.1.3): 4 bits of integer part and 26 bits of fraction hold every bound of the task, and
+   R rounds the literals to the nearest representable value. A set of ranges is a table with
+   one entry per range and the columns 0 (lower bound) and 1 (upper bound)."
+  TYPE BOUND A,R 4, 26;
+  TYPE RANGESET TABLE (1:5, 0:1) BOUND;
+  CONSTANT ITEM THOUSAND A 10, 0 = 1000.0;
+  TABLE SET1 RANGESET = 1.1, 2.2;
+  TABLE SET2 RANGESET = 6.1, 7.2,  7.2, 8.3;
+  TABLE SET3 RANGESET = 4.0, 3.0,  2.0, 1.0;
+  TABLE SET4 RANGESET = 4.0, 3.0,  2.0, 1.0,  -1.0, -2.0,  3.9, 10.0;
+  TABLE SET5 RANGESET = 1.0, 3.0,  -6.0, -1.0,  -4.0, -5.0,  8.0, 2.0,  -6.0, -6.0;
+  ITEM LINE C 160;
+  ITEM LINELEN S 15;
+
+  TEST(SET1, 1);
+  TEST(SET2, 2);
+  TEST(SET3, 2);
+  TEST(SET4, 4);
+  TEST(SET5, 5);
+
+  "Prints the ranges, padded to 60 characters, and their consolidation."
+  PROC TEST(RANGES, COUNT);
+    BEGIN
+    TABLE RANGES RANGESET;
+    ITEM COUNT S 15;
+    TABLE MERGED RANGESET;
+    ITEM MERGEDCOUNT S 15;
+    LINE = ' ';
+    LINELEN = 0;
+    ADDSET(RANGES, COUNT);
+    IF LINELEN < 60;
+      LINELEN = 60;
+    ADDTEXT(' -> ', 4);
+    CONSOLIDATE(RANGES, COUNT : MERGED, MERGEDCOUNT);
+    ADDSET(MERGED, MERGEDCOUNT);
+    PUTA(SYSOUT, LINE, LINELEN);
+    ENDREC(SYSOUT);
+    END
+
+  "Exchanges two bounds. Both parameters are bound by reference (BYREF, 3.3), so the formal
+   parameters denote the caller's table entries themselves, as in the exchange of two
+   references in the ALGOL 68 quicksort."
+  PROC SWAP(: BYREF LEFT, BYREF RIGHT);
+    BEGIN
+    ITEM LEFT BOUND;
+    ITEM RIGHT BOUND;
+    ITEM TEMP BOUND;
+    TEMP = LEFT;
+    LEFT = RIGHT;
+    RIGHT = TEMP;
+    END
+
+  "Sorts the entries LOW .. HIGH of ROWS by their lower bounds, as the quicksort of the ALGOL 68
+   solution does: the middle entry is the pivot, and each scan stops at the end of the range or
+   at an entry on the wrong side of the pivot (EXIT, 4.8)."
+  PROC QUICKSORT REC (LOW, HIGH : ROWS);
+    BEGIN
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    TABLE ROWS RANGESET;
+    ITEM LEFTPOS S 15;
+    ITEM RIGHTPOS S 15;
+    ITEM PIVOT BOUND;
+    IF HIGH <= LOW;
+      RETURN;
+    LEFTPOS = LOW;
+    RIGHTPOS = HIGH;
+    PIVOT = ROWS(LEFTPOS + (RIGHTPOS + 1 - LEFTPOS) / 2, 0);
+    PARTITION:
+      WHILE LEFTPOS <= HIGH;
+        BEGIN
+        IF ROWS(LEFTPOS, 0) >= PIVOT;
+          EXIT;
+        LEFTPOS = LEFTPOS + 1;
+        END
+      WHILE RIGHTPOS >= LOW;
+        BEGIN
+        IF ROWS(RIGHTPOS, 0) <= PIVOT;
+          EXIT;
+        RIGHTPOS = RIGHTPOS - 1;
+        END
+      IF LEFTPOS <= RIGHTPOS;
+        BEGIN
+        SWAP(: ROWS(LEFTPOS, 0), ROWS(RIGHTPOS, 0));
+        SWAP(: ROWS(LEFTPOS, 1), ROWS(RIGHTPOS, 1));
+        LEFTPOS = LEFTPOS + 1;
+        RIGHTPOS = RIGHTPOS - 1;
+        GOTO PARTITION;
+        END
+    QUICKSORT(LOW, RIGHTPOS : ROWS);
+    QUICKSORT(LEFTPOS, HIGH : ROWS);
+    END
+
+  "The consolidation of the COUNT ranges of INPUT. INPUT is bound by value (BYVAL), as the
+   ALGOL 68 operator takes its array by value; being an input parameter it is not changed, so
+   the ranges are normalized and sorted in the table WORK. The number of consolidated ranges is
+   bound by result (BYRES, 3.3): it is only assigned."
+  PROC CONSOLIDATE(BYVAL INPUT, COUNT : OUTPUT, BYRES OUTCOUNT);
+    BEGIN
+    TABLE INPUT RANGESET;
+    ITEM COUNT S 15;
+    TABLE OUTPUT RANGESET;
+    ITEM OUTCOUNT S 15;
+    TABLE WORK RANGESET;
+    ITEM RMAX S 15;
+    IF COUNT <= 1;
+      BEGIN
+      FOR I : 1 BY 1 WHILE I <= COUNT;
+        BEGIN
+        OUTPUT(I, 0) = INPUT(I, 0);
+        OUTPUT(I, 1) = INPUT(I, 1);
+        END
+      OUTCOUNT = COUNT;
+      RETURN;
+      END
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      IF INPUT(I, 0) < INPUT(I, 1);
+        BEGIN
+        WORK(I, 0) = INPUT(I, 0);
+        WORK(I, 1) = INPUT(I, 1);
+        END
+      ELSE
+        BEGIN
+        WORK(I, 0) = INPUT(I, 1);
+        WORK(I, 1) = INPUT(I, 0);
+        END
+    QUICKSORT(1, COUNT : WORK);
+    RMAX = 1;
+    OUTPUT(1, 0) = WORK(1, 0);
+    OUTPUT(1, 1) = WORK(1, 1);
+    FOR I : 2 BY 1 WHILE I <= COUNT;
+      IF OUTPUT(RMAX, 1) < WORK(I, 0);
+        BEGIN
+        RMAX = RMAX + 1;
+        OUTPUT(RMAX, 0) = WORK(I, 0);
+        OUTPUT(RMAX, 1) = WORK(I, 1);
+        END
+      ELSE
+        BEGIN
+        IF WORK(I, 0) < OUTPUT(RMAX, 0);
+          OUTPUT(RMAX, 0) = WORK(I, 0);
+        IF WORK(I, 1) > OUTPUT(RMAX, 1);
+          OUTPUT(RMAX, 1) = WORK(I, 1);
+        END
+    OUTCOUNT = RMAX;
+    END
+
+  "Appends the first SIZE characters of TEXT to LINE."
+  PROC ADDTEXT(TEXT, SIZE);
+    BEGIN
+    ITEM TEXT C 4;
+    ITEM SIZE S 15;
+    FOR I : 0 BY 1 WHILE I < SIZE;
+      BEGIN
+      BYTE(LINE, LINELEN, 1) = BYTE(TEXT, I, 1);
+      LINELEN = LINELEN + 1;
+      END
+    END
+
+  "Appends the decimal digits of VALUE (not negative) to LINE."
+  PROC ADDINT(VALUE);
+    BEGIN
+    ITEM VALUE S 31;
+    ITEM DIGITS C 10;
+    ITEM REST S 31;
+    ITEM NDIGITS S 15;
+    CONSTANT ITEM DECIMAL C 10 = '0123456789';
+    REST = VALUE;
+    NDIGITS = 0;
+    WHILE NDIGITS = 0 OR REST > 0;
+      BEGIN
+      BYTE(DIGITS, NDIGITS, 1) = BYTE(DECIMAL, REST MOD 10, 1);
+      NDIGITS = NDIGITS + 1;
+      REST = REST / 10;
+      END
+    FOR I : NDIGITS - 1 BY -1 WHILE I >= 0;
+      ADDTEXT(BYTE(DIGITS, I, 1), 1);
+    END
+
+  "Appends VALUE with at most three decimal places and no trailing zeros, as the operator FMT of
+   the ALGOL 68 solution does. The product of two fixed values has the scale and fraction of
+   both together, A 14,26, which exceeds MAXFIXEDPRECISION under the 16-bit profiles, so it is
+   converted explicitly (5.1.3): the operand of the conversion is evaluated exactly, and A,R 14, 0
+   rounds it to whole thousandths (2.1.1.3), which convert to the integer type exactly (7.0)."
+  PROC ADDBOUND(VALUE);
+    BEGIN
+    ITEM VALUE BOUND;
+    ITEM MILLI S 31;
+    ITEM FRACTION S 15;
+    MILLI = (* S 31 *)((* A,R 14, 0 *)(ABS(VALUE) * THOUSAND));
+    IF VALUE < 0.0;
+      ADDTEXT('-', 1);
+    ADDINT(MILLI / 1000);
+    FRACTION = MILLI MOD 1000;
+    IF FRACTION <> 0;
+      BEGIN
+      ADDTEXT('.', 1);
+      ADDINT(FRACTION / 100);
+      IF FRACTION MOD 100 <> 0;
+        ADDINT(FRACTION / 10 MOD 10);
+      IF FRACTION MOD 10 <> 0;
+        ADDINT(FRACTION MOD 10);
+      END
+    END
+
+  PROC ADDSET(RANGES, COUNT);
+    BEGIN
+    TABLE RANGES RANGESET;
+    ITEM COUNT S 15;
+    ADDTEXT('[', 1);
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      BEGIN
+      IF I = 1;
+        ADDTEXT(' ', 1);
+      ELSE
+        ADDTEXT(', ', 2);
+      ADDTEXT('[ ', 2);
+      ADDBOUND(RANGES(I, 0));
+      ADDTEXT(', ', 2);
+      ADDBOUND(RANGES(I, 1));
+      ADDTEXT(' ]', 2);
+      END
+    ADDTEXT(' ]', 2);
+    END
+END
+TERM

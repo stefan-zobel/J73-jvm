@@ -1,0 +1,45 @@
+START !COMPOOL ('CELLULAR');
+  "Result binding (BYRES, 3.3): CREATE and STEP assign every cell of the output row, so its value
+   on entry is not needed."
+  DEF PROC CREATE(: BYRES CELLS);
+    BEGIN
+    TABLE CELLS ROW;
+    FOR I : 0 BY 1 WHILE I <= 63;
+      CELLS(I) = FALSE;
+    END
+
+  "The new state of a cell is bit (4 * left + 2 * self + right) of the rule. OLDGEN is bound by
+   value (BYVAL) and NEXTGEN by result (BYRES), so neither denotes the caller's row while STEP
+   runs (3.3): a caller can pass the same row as input and as output, and the new generation
+   reaches it only on return."
+  DEF PROC STEP(BYVAL OLDGEN, RULE : BYRES NEXTGEN);
+    BEGIN
+    TABLE OLDGEN ROW;
+    ITEM RULE S 15;
+    TABLE NEXTGEN ROW;
+    ITEM CODE S 15;
+    FOR I : 0 BY 1 WHILE I <= 63;
+      BEGIN
+      CODE = 0;
+      IF OLDGEN((I + 63) MOD 64);
+        CODE = CODE + 4;
+      IF OLDGEN(I);
+        CODE = CODE + 2;
+      IF OLDGEN((I + 1) MOD 64);
+        CODE = CODE + 1;
+      NEXTGEN(I) = (RULE / 2 ** CODE) MOD 2 = 1;
+      END
+    END
+
+  DEF PROC SHOW(CELLS) C 64;
+    BEGIN
+    TABLE CELLS ROW;
+    ITEM LINE C 64;
+    FOR I : 0 BY 1 WHILE I <= 63;
+      IF CELLS(I);
+        BYTE(LINE, I, 1) = '#';
+      ELSE
+        BYTE(LINE, I, 1) = '.';
+    SHOW = LINE;
+    END
+TERM

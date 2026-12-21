@@ -1,0 +1,10 @@
+{
+ "task": "Sorting algorithms/Cycle sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Cycle_sort",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sorting_algorithms_Cycle_sort/a68/sorting-algorithms-cycle-sort",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The exchange operator on two ref int becomes a procedure with two output parameters bound by reference (BYREF, 3.3); the four test arrays share one table type with 21 entries and a count of the entries in use"
+}

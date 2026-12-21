@@ -1,0 +1,10 @@
+{
+ "task": "Egyptian division",
+ "url": "https://rosettacode.org/wiki/Egyptian_division",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Egyptian_division/a68/egyptian-division",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The quotient and the remainder are output parameters bound by result (BYRES, 3.3), where ALGOL 68 assigns two ref int parameters; the loop whose condition adds a row before testing it becomes a labeled sequence of statements closed by a GOTO (4.7)"
+}

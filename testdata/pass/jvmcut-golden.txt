@@ -87,6 +87,8 @@ Draw_a_cuboid/prog1
 Duffinian_numbers/prog1
 EKG_sequence_convergence/prog1
 Eban_numbers/prog1
+Egyptian_division/prog1
+Elementary_cellular_automaton/prog1
 Entropy/prog1
 Enumerations/prog1
 Equilibrium_index/prog1
@@ -143,12 +145,14 @@ Hello_world_Newline_omission/prog1
 Hello_world_Standard_error/prog1
 Hello_world_Text/prog1
 Higher-order_functions/prog1
+Hofstadter_Figure-Figure_sequences/prog1
 Hofstadter_Q_sequence/prog1
 Host_introspection/prog1
 Humble_numbers/prog1
 ISBN13_check_digit/prog1
 Idoneal_numbers/prog1
 Integer_overflow/prog1
+Intersecting_number_wheels/prog1
 Introspection/prog1
 Inventory_sequence/prog1
 Jacobi_symbol/prog1
@@ -246,6 +250,7 @@ Perfect_totient_numbers/prog1
 Permutations_Derangements/prog1
 Permutations_by_swapping/prog1
 Permuted_multiples/prog1
+Pernicious_numbers/prog1
 Pisano_period/prog1
 Pointers_and_references/prog1
 Polynomial_synthetic_division/prog1
@@ -265,6 +270,8 @@ Queue_Usage/prog1
 Quickselect_algorithm/prog1
 RIPEMD-160/prog1
 Rainbow/prog1
+Range_consolidation/prog1
+Range_expansion/prog1
 Ray-casting_algorithm/prog1
 Read_a_file_line_by_line/prog1
 Remove_vowels_from_a_string/prog1
@@ -284,6 +291,7 @@ SHA-1/prog1
 SHA-256/prog1
 Sailors_coconuts_and_a_monkey_problem/prog1
 Search_a_list/prog1
+Search_a_list_of_records/prog1
 Semiprime/prog1
 Sequence_of_primes_by_trial_division/prog1
 Sequence_smallest_number_greater_than_previous_term_with_exactly_n_divisors/prog1
@@ -311,9 +319,12 @@ Sort_the_letters_of_string_in_alphabetical_order/prog1
 Sort_three_variables/prog1
 Sort_using_a_custom_comparator/prog1
 Sorting_algorithms_Bubble_sort/prog1
+Sorting_algorithms_Cycle_sort/prog1
 Sorting_algorithms_Gnome_sort/prog1
 Sorting_algorithms_Heapsort/prog1
 Sorting_algorithms_Insertion_sort/prog1
+Sorting_algorithms_Merge_sort/prog1
+Sorting_algorithms_Permutation_sort/prog1
 Sorting_algorithms_Selection_sort/prog1
 Sorting_algorithms_Stooge_sort/prog1
 Soundex/prog1

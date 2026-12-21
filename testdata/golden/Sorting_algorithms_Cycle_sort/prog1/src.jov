@@ -1,0 +1,87 @@
+START !COMPOOL ('J73IO');
+PROGRAM CYCLESORT;
+BEGIN
+  "Cycle sort of four integer tables, after the ALGOL 68 solution. The tables share one type
+   with room for 21 entries; COUNT gives the number in use."
+  TYPE NUMBERS TABLE (1:21) S 15;
+  TABLE TESTA NUMBERS = 1, 4, -1, 0, 3, 7, 4, 8, 20, -6;
+  TABLE TESTB NUMBERS = 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+                        -1, -2, -3, -4, -5, -6, -7, -8, -9, -10;
+  TABLE TESTC NUMBERS = 101, 102, 103, 104, 105, 106, 107, 108;
+  TABLE TESTD NUMBERS = 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1;
+
+  TEST(10 : TESTA);
+  TEST(21 : TESTB);
+  TEST(8 : TESTC);
+  TEST(12 : TESTD);
+
+  "Exchanges two values. Both parameters are bound by reference (BYREF, 3.3), so the formal
+   parameters denote the caller's item and table entry themselves, as the ALGOL 68 operator
+   =:= exchanges the values through two references."
+  PROC SWAP(: BYREF LEFT, BYREF RIGHT);
+    BEGIN
+    ITEM LEFT S 15;
+    ITEM RIGHT S 15;
+    ITEM TEMP S 15;
+    TEMP = LEFT;
+    LEFT = RIGHT;
+    RIGHT = TEMP;
+    END
+
+  PROC SHOW(COUNT, VALUES);
+    BEGIN
+    ITEM COUNT S 15;
+    TABLE VALUES NUMBERS;
+    PUTA(SYSOUT, '[', 1);
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, VALUES(I), 0);
+      END
+    PUTA(SYSOUT, ' ]', 2);
+    END
+
+  PROC CYCLE(COUNT : VALUES);
+    BEGIN
+    ITEM COUNT S 15;
+    TABLE VALUES NUMBERS;
+    ITEM ITEMV S 15;
+    ITEM SLOT S 15;
+    FOR K : 1 BY 1 WHILE K <= COUNT - 1;
+      BEGIN
+      ITEMV = VALUES(K);
+      SLOT = K;
+      FOR I : K + 1 BY 1 WHILE I <= COUNT;
+        IF VALUES(I) < ITEMV;
+          SLOT = SLOT + 1;
+      IF SLOT <> K;
+        BEGIN
+        SWAP(: ITEMV, VALUES(SLOT));
+        WHILE SLOT <> K;
+          BEGIN
+          SLOT = K;
+          FOR I : K + 1 BY 1 WHILE I <= COUNT;
+            IF VALUES(I) < ITEMV;
+              SLOT = SLOT + 1;
+          WHILE ITEMV = VALUES(SLOT);
+            SLOT = SLOT + 1;
+          SWAP(: VALUES(SLOT), ITEMV);
+          END
+        END
+      END
+    END
+
+  PROC TEST(COUNT : VALUES);
+    BEGIN
+    ITEM COUNT S 15;
+    TABLE VALUES NUMBERS;
+    PUTA(SYSOUT, 'Array before sort: ', 19);
+    SHOW(COUNT, VALUES);
+    ENDREC(SYSOUT);
+    CYCLE(COUNT : VALUES);
+    PUTA(SYSOUT, 'Array after  sort: ', 19);
+    SHOW(COUNT, VALUES);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

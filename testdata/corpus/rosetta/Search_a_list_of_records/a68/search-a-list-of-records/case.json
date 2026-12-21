@@ -1,0 +1,8 @@
+{
+ "task": "Search a list of records",
+ "url": "https://rosettacode.org/wiki/Search_a_list_of_records",
+ "name": "search-a-list-of-records",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

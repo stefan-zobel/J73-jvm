@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('CELLULAR');
+PROGRAM AUTOMATON;
+BEGIN
+  "Rules 90, 30 and 110, each for 32 generations from a few live cells. The automaton is used
+   through the compool CELLULAR; its operations are in the procedure module ECA.jov (2.5)."
+  TABLE CELLS ROW;
+
+  CREATE(: CELLS);
+  CELLS(32) = TRUE;
+  RUN(90);
+  CREATE(: CELLS);
+  CELLS(16) = TRUE;
+  CELLS(48) = TRUE;
+  RUN(30);
+  CREATE(: CELLS);
+  CELLS(63) = TRUE;
+  RUN(110);
+
+  PROC RUN(RULE);
+    BEGIN
+    ITEM RULE S 15;
+    PUTA(SYSOUT, 'Rule ', 5);
+    PUTI(SYSOUT, RULE, 0);
+    PUTA(SYSOUT, ':', 0);
+    ENDREC(SYSOUT);
+    FOR G : 1 BY 1 WHILE G <= 32;
+      BEGIN
+      PUTA(SYSOUT, SHOW(CELLS), 0);
+      ENDREC(SYSOUT);
+      STEP(CELLS, RULE : CELLS);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

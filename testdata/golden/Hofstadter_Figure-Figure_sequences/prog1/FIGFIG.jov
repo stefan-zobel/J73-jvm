@@ -1,0 +1,13 @@
+START COMPOOL FIGFIG;
+  "The Hofstadter Figure-Figure sequences R and S as functions of the index. The terms are kept
+   in the procedure module HOFSTADTER.jov, which extends both sequences on demand (2.5)."
+  REF PROC FFR(INDEX) S 15;
+    BEGIN
+    ITEM INDEX S 15;
+    END
+
+  REF PROC FFS(INDEX) S 15;
+    BEGIN
+    ITEM INDEX S 15;
+    END
+TERM

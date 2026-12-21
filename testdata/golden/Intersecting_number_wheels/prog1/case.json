@@ -1,0 +1,10 @@
+{
+ "task": "Intersecting number wheels",
+ "url": "https://rosettacode.org/wiki/Intersecting_number_wheels",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Intersecting_number_wheels/clu/golden-solutions/main",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte. CLU keeps the values of a wheel as strings and tests the first character on every step; the J73 version converts each value once when it parses the line, into a slot with a status that tells a number from a wheel name. The number view and the name view of the slots are two tables that share their storage through an OVERLAY declaration (2.6); the tables are serial and not tight, so entry I of both views lies in the same word (2.1.2.2)"
+}

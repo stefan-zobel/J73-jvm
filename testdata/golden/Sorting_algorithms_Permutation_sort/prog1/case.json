@@ -1,0 +1,10 @@
+{
+ "task": "Sorting algorithms/Permutation sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Permutation_sort",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sorting_algorithms_Permutation_sort/a68/sorting-algorithms-permutation-sort",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The exchange operators on two ref int and on two ref string become procedures whose output parameters are bound by reference (BYREF, 3.3); the words are C 6 items, padded with blanks, which PUTA leaves out"
+}

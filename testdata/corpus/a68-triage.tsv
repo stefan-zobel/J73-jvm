@@ -131,7 +131,7 @@ doomsday-rule	Doomsday-rule	-	plain	48	8	400	STATUS CASE DEFAULT	ported
 draw-a-cuboid	Draw-a-cuboid	-	plain	55	28	410		ported
 dutch-national-flag-problem	Dutch-national-flag-problem	-	rand	78	6	422		
 eban-numbers	Eban-numbers	-	plain	64	23	438		ported
-egyptian-division	Egyptian-division	-	struct	40	1	397		
+egyptian-division	Egyptian-division	-	struct	40	1	397		ported
 elementary-cellular-automaton	Elementary-cellular-automaton	clu-sol	plain	47	36	412		
 elementary-cellular-automaton-random-number-generator	Elementary-cellular-automaton-Random-number-generator	-	rand	48	1	419		
 elliptic-curve-arithmetic	Elliptic-curve-arithmetic	-	real	76	7	438		
@@ -392,8 +392,8 @@ rainbow	Rainbow	-	plain	22	10	497		ported
 ramer-douglas-peucker-line-simplification	Ramer-Douglas-Peucker-line-simplification	-	real	59	1	531		
 random-latin-squares	Random-Latin-squares	-	rand	76	22	760		
 random-numbers	Random-numbers	-	rand	13	1	502		
-range-consolidation	Range-consolidation	-	real	106	5	597		
-range-expansion	Range-expansion	-	struct	134	1	554		
+range-consolidation	Range-consolidation	-	real	106	5	597		ported
+range-expansion	Range-expansion	-	struct	134	1	554		ported
 range-modifications	Range-modifications	-	input	149	23	616		
 ranking-methods	Ranking-methods	-	real	150	45	619		
 read-a-specific-line-from-a-file	Read-a-specific-line-from-a-file	-	input	65	1	488		
@@ -415,7 +415,7 @@ sailors-coconuts-and-a-monkey-problem	Sailors-coconuts-and-a-monkey-problem	-	pl
 sattolo-cycle	Sattolo-cycle	-	struct	27	5	497		blocked: the output depends on the random numbers of a68j (next_random)
 search-a-list-1	Search-a-list	clu-golden	struct	22	2	525		
 search-a-list-2	Search-a-list	clu-golden	plain	28	2	501		
-search-a-list-of-records	Search-a-list-of-records	-	real	60	3	528		
+search-a-list-of-records	Search-a-list-of-records	-	real	60	3	528		ported
 selectively-replace-multiple-instances-of-a-character-within-a-string	Selectively-replace-multiple-instances-of-a-character-within-a-string	-	plain	31	1	502		
 self-describing-numbers	Self-describing-numbers	clu-golden	plain	36	5	4201		
 self-numbers	Self-numbers	clu-sol	plain	61	14	7867		
@@ -455,13 +455,13 @@ sort-using-a-custom-comparator	Sort-using-a-custom-comparator	-	struct	94	2	538	
 sorting-algorithms-bead-sort	Sorting-algorithms-Bead-sort	-	struct	39	1	536		
 sorting-algorithms-bogosort	Sorting-algorithms-Bogosort	-	rand	34	1	510		
 sorting-algorithms-circle-sort	Sorting-algorithms-Circle-sort	-	struct	61	14	552		
-sorting-algorithms-cocktail-sort-1	Sorting-algorithms-Cocktail-sort	-	struct	32	1	480		
+sorting-algorithms-cocktail-sort-1	Sorting-algorithms-Cocktail-sort	-	struct	32	1	480		blocked: the program does not sort; its downward pass runs from UPB a - 1 to LWB a without BY -1 and never executes, so it prints the text after one upward pass, without a line end
 sorting-algorithms-cocktail-sort-with-shifting-bounds	Sorting-algorithms-Cocktail-sort-with-shifting-bounds	-	struct	64	14	540		
 sorting-algorithms-counting-sort	Sorting-algorithms-Counting-sort	-	rand	34	1	528		
-sorting-algorithms-cycle-sort	Sorting-algorithms-Cycle-sort	-	struct	59	8	526		
+sorting-algorithms-cycle-sort	Sorting-algorithms-Cycle-sort	-	struct	59	8	526		ported
 sorting-algorithms-gnome-sort	Sorting-algorithms-Gnome-sort	-	struct	20	1	479		ported
-sorting-algorithms-merge-sort-1	Sorting-algorithms-Merge-sort	-	struct	38	1	509		
-sorting-algorithms-permutation-sort	Sorting-algorithms-Permutation-sort	-	struct	68	1	561		
+sorting-algorithms-merge-sort-1	Sorting-algorithms-Merge-sort	-	struct	38	1	509		ported
+sorting-algorithms-permutation-sort	Sorting-algorithms-Permutation-sort	-	struct	68	1	561		ported
 sorting-algorithms-quicksort	Sorting-algorithms-Quicksort	-	rand	56	3	504		
 sorting-algorithms-radix-sort	Sorting-algorithms-Radix-sort	-	rand	45	3	511		
 sorting-algorithms-selection-sort	Sorting-algorithms-Selection-sort	-	struct	25	2	488		ported

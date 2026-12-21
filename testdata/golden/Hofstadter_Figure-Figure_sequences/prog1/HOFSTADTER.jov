@@ -1,0 +1,45 @@
+START !COMPOOL ('FIGFIG');
+  "The known terms of R and S, starting with R(1) = 1 and S(1) = 2. The data are declared in
+   this procedure module without DEF, so only its subroutines reach them (2.5); they keep their
+   values between calls, like the own variables of a cluster."
+  TABLE RSEQ (1:100) S 15 = 1;
+  TABLE SSEQ (1:1100) S 15 = 2;
+  ITEM RHIGH S 15 = 1;
+  ITEM SHIGH S 15 = 1;
+
+  "Extends R and S until R(INDEX) is known. Each new term of R is the last term of R plus the
+   term of S at the same index; S receives the numbers skipped by R and the number after it."
+  PROC EXTEND(INDEX);
+    BEGIN
+    ITEM INDEX S 15;
+    ITEM NEXTR S 15;
+    WHILE INDEX > RHIGH;
+      BEGIN
+      NEXTR = RSEQ(RHIGH) + SSEQ(RHIGH);
+      RHIGH = RHIGH + 1;
+      RSEQ(RHIGH) = NEXTR;
+      WHILE SSEQ(SHIGH) < NEXTR - 1;
+        BEGIN
+        SHIGH = SHIGH + 1;
+        SSEQ(SHIGH) = SSEQ(SHIGH - 1) + 1;
+        END
+      SHIGH = SHIGH + 1;
+      SSEQ(SHIGH) = NEXTR + 1;
+      END
+    END
+
+  DEF PROC FFR(INDEX) S 15;
+    BEGIN
+    ITEM INDEX S 15;
+    EXTEND(INDEX);
+    FFR = RSEQ(INDEX);
+    END
+
+  DEF PROC FFS(INDEX) S 15;
+    BEGIN
+    ITEM INDEX S 15;
+    WHILE INDEX > SHIGH;
+      EXTEND(RHIGH + 1);
+    FFS = SSEQ(INDEX);
+    END
+TERM

@@ -1,0 +1,86 @@
+START !COMPOOL ('J73IO');
+PROGRAM PERNICIOUSNUMBERS;
+BEGIN
+  "Pernicious numbers, whose population count is prime, after the CLU program. The population
+   count is taken from the representation of the number: NUMBER and PATTERN share their storage
+   (OVERLAY, 2.6), and under this profile the S 31 item fills the 32-bit word, so PATTERN shows
+   all its bits. BIT returns a string of the size of its argument with the bit at the right
+   (6.3.3), so a condition takes it through a conversion to B 1 (7.0)."
+  ITEM NUMBER S 31;
+  ITEM PATTERN B 32;
+  OVERLAY NUMBER : PATTERN;
+  ITEM CANDIDATE S 31;
+  ITEM SEEN S 15;
+
+  PUTA(SYSOUT, 'First 25 pernicious numbers: ', 29);
+  ENDREC(SYSOUT);
+  CANDIDATE = 1;
+  SEEN = 0;
+  WHILE SEEN < 25;
+    BEGIN
+    IF PERNICIOUS(CANDIDATE);
+      BEGIN
+      PUTI(SYSOUT, CANDIDATE, 0);
+      PUTX(SYSOUT, 1);
+      SEEN = SEEN + 1;
+      END
+    CANDIDATE = CANDIDATE + 1;
+    END
+  ENDREC(SYSOUT);
+
+  PUTA(SYSOUT, 'Pernicious numbers between 888,888,877 and 888,888,888:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 888888877 BY 1 WHILE I <= 888888888;
+    IF PERNICIOUS(I);
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      PUTX(SYSOUT, 1);
+      END
+  "As in the CLU program, the last line has no line end: J73IO writes the unfinished record as
+   it stands when the program ends."
+
+  "The primality test of the CLU program. Its trial division starts at VALUE + 2, above its limit
+   VALUE / 2, so the loop never runs and every odd number above 2 passes; the population counts
+   that occur here are at most 5 or between 17 and 20, so the results are those of a full test."
+  PROC ISPRIME(VALUE) B 1;
+    BEGIN
+    ITEM VALUE S 31;
+    IF VALUE <= 2;
+      BEGIN
+      ISPRIME = VALUE = 2;
+      RETURN;
+      END
+    IF VALUE MOD 2 = 0;
+      BEGIN
+      ISPRIME = FALSE;
+      RETURN;
+      END
+    FOR K : VALUE + 2 BY 2 WHILE K <= VALUE / 2;
+      IF VALUE MOD K = 0;
+        BEGIN
+        ISPRIME = FALSE;
+        RETURN;
+        END
+    ISPRIME = TRUE;
+    END
+
+  "The number of 1 bits in the representation of VALUE (not negative)."
+  PROC POPCOUNT(VALUE) S 15;
+    BEGIN
+    ITEM VALUE S 31;
+    ITEM COUNT S 15;
+    NUMBER = VALUE;
+    COUNT = 0;
+    FOR K : 0 BY 1 WHILE K < BITSIZE(PATTERN);
+      IF (* B 1 *)(BIT(PATTERN, K, 1));
+        COUNT = COUNT + 1;
+    POPCOUNT = COUNT;
+    END
+
+  PROC PERNICIOUS(VALUE) B 1;
+    BEGIN
+    ITEM VALUE S 31;
+    PERNICIOUS = ISPRIME(POPCOUNT(VALUE));
+    END
+END
+TERM

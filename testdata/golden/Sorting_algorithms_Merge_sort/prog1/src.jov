@@ -1,0 +1,65 @@
+START !COMPOOL ('J73IO');
+PROGRAM MERGESORTING;
+BEGIN
+  "Merge sort of the characters of a phrase, after the ALGOL 68 solution."
+  TYPE LETTERS TABLE (1:32) C 1;
+  TABLE PHRASE LETTERS;
+  TABLE SORTED LETTERS;
+  ITEM TEXT C 32 = 'big fjords vex quick waltz nymph';
+
+  FOR I : 1 BY 1 WHILE I <= 32;
+    PHRASE(I) = BYTE(TEXT, I - 1, 1);
+  MERGESORT(PHRASE, 1, 32 : SORTED);
+  FOR I : 1 BY 1 WHILE I <= 32;
+    BYTE(TEXT, I - 1, 1) = SORTED(I);
+  PUTA(SYSOUT, TEXT, 32);
+  ENDREC(SYSOUT);
+
+  "RESULT is DATA with the entries LOW .. HIGH in order. As the ALGOL 68 procedure takes its
+   array by value and returns a new one, DATA is bound by value (BYVAL) and RESULT by result
+   (BYRES, 3.3). The second recursive call passes HALVES as input and as output: it reads its
+   own copy and the sorted table reaches HALVES only on return."
+  PROC MERGESORT REC (BYVAL DATA, LOW, HIGH : BYRES RESULT);
+    BEGIN
+    TABLE DATA LETTERS;
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    TABLE RESULT LETTERS;
+    TABLE HALVES LETTERS;
+    ITEM MIDDLE S 15;
+    ITEM LEFTPOS S 15;
+    ITEM RIGHTPOS S 15;
+    FOR I : 1 BY 1 WHILE I <= 32;
+      RESULT(I) = DATA(I);
+    IF LOW < HIGH;
+      BEGIN
+      MIDDLE = (LOW + HIGH) / 2;
+      MERGESORT(DATA, LOW, MIDDLE : HALVES);
+      MERGESORT(HALVES, MIDDLE + 1, HIGH : HALVES);
+      LEFTPOS = LOW;
+      RIGHTPOS = MIDDLE + 1;
+      FOR I : LOW BY 1 WHILE I <= HIGH;
+        IF LEFTPOS > MIDDLE;
+          BEGIN
+          RESULT(I) = HALVES(RIGHTPOS);
+          RIGHTPOS = RIGHTPOS + 1;
+          END
+        ELSE IF RIGHTPOS > HIGH;
+          BEGIN
+          RESULT(I) = HALVES(LEFTPOS);
+          LEFTPOS = LEFTPOS + 1;
+          END
+        ELSE IF HALVES(LEFTPOS) <= HALVES(RIGHTPOS);
+          BEGIN
+          RESULT(I) = HALVES(LEFTPOS);
+          LEFTPOS = LEFTPOS + 1;
+          END
+        ELSE
+          BEGIN
+          RESULT(I) = HALVES(RIGHTPOS);
+          RIGHTPOS = RIGHTPOS + 1;
+          END
+      END
+    END
+END
+TERM

@@ -1,0 +1,14 @@
+{
+ "task": "Elementary cellular automaton",
+ "url": "https://rosettacode.org/wiki/Elementary_cellular_automaton",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Elementary_cellular_automaton/clu/golden-solutions/main",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "units": [
+  "CELLULAR.jov",
+  "ECA.jov"
+ ],
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte. The cluster eca becomes the compool CELLULAR with the row type and the REF declarations of the operations, and the procedure module ECA.jov with their DEF definitions (2.5); the rule is passed to STEP instead of being stored with the row. STEP binds the old row by value (BYVAL) and the new row by result (BYRES), so the main program passes the same row as input and output, where CLU copies the array (3.3)"
+}

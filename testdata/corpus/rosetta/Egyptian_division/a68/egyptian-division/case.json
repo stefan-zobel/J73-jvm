@@ -1,0 +1,8 @@
+{
+ "task": "Egyptian division",
+ "url": "https://rosettacode.org/wiki/Egyptian_division",
+ "name": "egyptian-division",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.43
+}

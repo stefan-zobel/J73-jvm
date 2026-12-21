@@ -1,0 +1,78 @@
+START !COMPOOL ('J73IO');
+PROGRAM SEARCHRECORDS;
+BEGIN
+  "Searching a list of records with a criterion passed as a procedure, after the ALGOL 68
+   solution. The populations in millions are fixed point values (2.1.1.3): 5 bits of integer
+   part hold the largest, and 10 bits of fraction keep each value within 0.001 of its literal,
+   so it prints with two decimal places as written."
+  TYPE MILLIONS A,R 5, 10;
+  TABLE CITIES (1:10) =
+    'Lagos', 21.0,
+    'Cairo', 15.2,
+    'Kinshasa-Brazzaville', 11.3,
+    'Greater Johannesburg', 7.55,
+    'Mogadishu', 5.85,
+    'Khartoum-Omdurman', 4.98,
+    'Dar Es Salaam', 4.7,
+    'Alexandria', 4.58,
+    'Abidjan', 4.4,
+    'Casablanca', 3.98;
+    BEGIN
+    ITEM CITYNAME C 20;
+    ITEM POPULATION MILLIONS;
+    END
+  ITEM CITYINDEX S 15;
+
+  "The ALGOL 68 solution searches the array with its lower bound changed to 0; the J73 table
+   starts at 1, so the index from 0 is one less."
+  CITYINDEX = FIND(ISDARESSALAAM);
+  PUTA(SYSOUT, 'index of Dar Es Salaam (from 0): ', 33);
+  PUTI(SYSOUT, CITYINDEX - 1, 0);
+  ENDREC(SYSOUT);
+
+  CITYINDEX = FIND(UNDERFIVE);
+  PUTA(SYSOUT, CITYNAME(CITYINDEX), 0);
+  PUTA(SYSOUT, ' has a population under 5M', 26);
+  ENDREC(SYSOUT);
+
+  CITYINDEX = FIND(STARTSWITHA);
+  PUTA(SYSOUT, 'The population of a city named "A..." is: ', 42);
+  PUTF(SYSOUT, (* F MAXFLOATPRECISION *)(POPULATION(CITYINDEX)), 0, 2);
+  ENDREC(SYSOUT);
+
+  "The index of the first city that meets CRITERIA, or one more than the last index if there is
+   none. CRITERIA is a formal procedure parameter (3.3)."
+  PROC FIND(CRITERIA) S 15;
+    BEGIN
+    PROC CRITERIA(CITY) B 1;
+      BEGIN
+      ITEM CITY S 15;
+      END
+    FIND = UBOUND(CITIES, 0) + 1;
+    FOR I : LBOUND(CITIES, 0) BY 1 WHILE I <= UBOUND(CITIES, 0);
+      IF CRITERIA(I);
+        BEGIN
+        FIND = I;
+        RETURN;
+        END
+    END
+
+  PROC ISDARESSALAAM(CITY) B 1;
+    BEGIN
+    ITEM CITY S 15;
+    ISDARESSALAAM = CITYNAME(CITY) = 'Dar Es Salaam';
+    END
+
+  PROC UNDERFIVE(CITY) B 1;
+    BEGIN
+    ITEM CITY S 15;
+    UNDERFIVE = POPULATION(CITY) < 5.0;
+    END
+
+  PROC STARTSWITHA(CITY) B 1;
+    BEGIN
+    ITEM CITY S 15;
+    STARTSWITHA = BYTE(CITYNAME(CITY), 0, 1) = 'A';
+    END
+END
+TERM

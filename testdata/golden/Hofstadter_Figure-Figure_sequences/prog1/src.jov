@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('FIGFIG');
+PROGRAM FIGUREFIGURE;
+BEGIN
+  "The first ten terms of R, and a check that R(1..40) and S(1..960) together contain every
+   number from 1 to 1000 exactly once. The sequences come from the procedure module
+   HOFSTADTER.jov through the compool FIGFIG (1.2.2, 2.5)."
+  TABLE OCCUR (1:1000) S 15;
+  ITEM WRONG S 15 = 0;
+
+  PUTA(SYSOUT, 'R[1..10] =', 0);
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, FFR(I), 0);
+    END
+  ENDREC(SYSOUT);
+
+  FOR I : 1 BY 1 WHILE I <= 1000;
+    OCCUR(I) = 0;
+  FOR I : 1 BY 1 WHILE I <= 40;
+    OCCUR(FFR(I)) = OCCUR(FFR(I)) + 1;
+  FOR I : 1 BY 1 WHILE I <= 960;
+    OCCUR(FFS(I)) = OCCUR(FFS(I)) + 1;
+
+  FOR I : 1 BY 1 WHILE I <= 1000 AND WRONG = 0;
+    IF OCCUR(I) <> 1;
+      WRONG = I;
+  IF WRONG = 0;
+    PUTA(SYSOUT, 'All numbers 1..1000 occur exactly once in R[1..40] U S[1..960].', 0);
+  ELSE
+    BEGIN
+    PUTA(SYSOUT, 'Error: ', 7);
+    PUTI(SYSOUT, WRONG, 0);
+    PUTA(SYSOUT, ' occurs ', 8);
+    PUTI(SYSOUT, OCCUR(WRONG), 0);
+    PUTA(SYSOUT, ' times.', 0);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

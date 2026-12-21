@@ -1,0 +1,14 @@
+{
+ "task": "Hofstadter Figure-Figure sequences",
+ "url": "https://rosettacode.org/wiki/Hofstadter_Figure-Figure_sequences",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Hofstadter_Figure-Figure_sequences/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "units": [
+  "FIGFIG.jov",
+  "HOFSTADTER.jov"
+ ],
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The cluster figfig with its own arrays becomes the compool FIGFIG, which declares FFR and FFS with REF, and the procedure module HOFSTADTER.jov, which defines them with DEF and keeps the terms of R and S in data declared without DEF, so only its subroutines reach them (2.5)"
+}

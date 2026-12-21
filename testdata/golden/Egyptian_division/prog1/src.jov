@@ -1,0 +1,57 @@
+START !COMPOOL ('J73IO');
+PROGRAM EGYPTIANDIVISION;
+BEGIN
+  "Egyptian division of 580 by 34, after the ALGOL 68 solution."
+  ITEM QUOTIENT S 15;
+  ITEM REMAINDER S 15;
+
+  EGYPTIAN(580, 34 : QUOTIENT, REMAINDER);
+  PUTA(SYSOUT, '580 divided by 34 is: ', 22);
+  PUTI(SYSOUT, QUOTIENT, 0);
+  PUTA(SYSOUT, ' remainder: ', 12);
+  PUTI(SYSOUT, REMAINDER, 0);
+  ENDREC(SYSOUT);
+
+  "Divides DIVIDEND by DIVISOR with a table of powers of 2 and doublings of the divisor. The
+   results are bound by result (BYRES, 3.3): the procedure only assigns them, as the ALGOL 68
+   solution assigns its two ref int parameters at the end."
+  PROC EGYPTIAN(DIVIDEND, DIVISOR : BYRES EDQUOT, BYRES EDREM);
+    BEGIN
+    ITEM DIVIDEND S 15;
+    ITEM DIVISOR S 15;
+    ITEM EDQUOT S 15;
+    ITEM EDREM S 15;
+    TABLE POWERS (1:32) S 15;
+    TABLE DOUBLINGS (1:32) S 15;
+    ITEM TPOS S 15;
+    ITEM ACCUMULATOR S 15;
+    ITEM ANSWER S 15;
+
+    POWERS(1) = 1;
+    DOUBLINGS(1) = DIVISOR;
+    TPOS = 1;
+    "The table grows until a doubling exceeds the dividend; that last row is kept, as in the
+     ALGOL 68 loop, whose condition adds a row before it tests it."
+    ADDROW:
+      TPOS = TPOS + 1;
+      POWERS(TPOS) = POWERS(TPOS - 1) * 2;
+      DOUBLINGS(TPOS) = DOUBLINGS(TPOS - 1) * 2;
+      IF DOUBLINGS(TPOS) <= DIVIDEND;
+        GOTO ADDROW;
+
+    ACCUMULATOR = 0;
+    ANSWER = 0;
+    WHILE TPOS >= 1;
+      BEGIN
+      IF ACCUMULATOR + DOUBLINGS(TPOS) <= DIVIDEND;
+        BEGIN
+        ACCUMULATOR = ACCUMULATOR + DOUBLINGS(TPOS);
+        ANSWER = ANSWER + POWERS(TPOS);
+        END
+      TPOS = TPOS - 1;
+      END
+    EDQUOT = ANSWER;
+    EDREM = ABS(ACCUMULATOR - DIVIDEND);
+    END
+END
+TERM

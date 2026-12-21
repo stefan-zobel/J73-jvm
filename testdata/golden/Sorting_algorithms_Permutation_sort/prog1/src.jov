@@ -1,0 +1,91 @@
+START !COMPOOL ('J73IO');
+PROGRAM PERMUTATIONSORT;
+BEGIN
+  "Permutation sort of seven words, after the ALGOL 68 solution: the words are permuted in the
+   order of the permutations of their positions until they are in order."
+  TYPE WORDLIST TABLE (1:7) C 6;
+  TYPE POSITIONS TABLE (1:7) S 15;
+  TABLE WORDS WORDLIST = 'sphinx', 'of', 'black', 'quartz', 'judge', 'my', 'vow';
+
+  PSORT(: WORDS);
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTA(SYSOUT, WORDS(I), 0);
+    END
+  ENDREC(SYSOUT);
+
+  "The exchange operators of the ALGOL 68 solution work on two ref int and on two ref string.
+   Their parameters are bound by reference (BYREF, 3.3), so the formal parameters denote the
+   caller's table entries themselves."
+  PROC SWAPINT(: BYREF LEFT, BYREF RIGHT);
+    BEGIN
+    ITEM LEFT S 15;
+    ITEM RIGHT S 15;
+    ITEM TEMP S 15;
+    TEMP = LEFT;
+    LEFT = RIGHT;
+    RIGHT = TEMP;
+    END
+
+  PROC SWAPWORD(: BYREF LEFT, BYREF RIGHT);
+    BEGIN
+    ITEM LEFT C 6;
+    ITEM RIGHT C 6;
+    ITEM TEMP C 6;
+    TEMP = LEFT;
+    LEFT = RIGHT;
+    RIGHT = TEMP;
+    END
+
+  PROC INORDER(DATA) B 1;
+    BEGIN
+    TABLE DATA WORDLIST;
+    ITEM ORDERED B 1;
+    ORDERED = TRUE;
+    FOR I : 2 BY 1 WHILE I <= 7 AND ORDERED;
+      ORDERED = DATA(I - 1) <= DATA(I);
+    INORDER = ORDERED;
+    END
+
+  "Advances PERM to the next permutation in lexicographic order and permutes DATA alike."
+  PROC PERMUTE(: DATA, PERM);
+    BEGIN
+    TABLE DATA WORDLIST;
+    TABLE PERM POSITIONS;
+    ITEM JJ S 15;
+    ITEM KK S 15;
+    ITEM NN S 15;
+    NN = 7;
+    KK = NN - 1;
+    WHILE KK >= 1 AND PERM(KK + 1) <= PERM(KK);
+      KK = KK - 1;
+    IF KK >= 1;
+      BEGIN
+      JJ = NN;
+      WHILE PERM(JJ) <= PERM(KK);
+        JJ = JJ - 1;
+      SWAPINT(: PERM(JJ), PERM(KK));
+      SWAPWORD(: DATA(JJ), DATA(KK));
+      KK = KK + 1;
+      WHILE KK < NN;
+        BEGIN
+        SWAPINT(: PERM(KK), PERM(NN));
+        SWAPWORD(: DATA(KK), DATA(NN));
+        KK = KK + 1;
+        NN = NN - 1;
+        END
+      END
+    END
+
+  PROC PSORT(: DATA);
+    BEGIN
+    TABLE DATA WORDLIST;
+    TABLE PERM POSITIONS;
+    FOR I : 1 BY 1 WHILE I <= 7;
+      PERM(I) = I;
+    WHILE NOT INORDER(DATA);
+      PERMUTE(: DATA, PERM);
+    END
+END
+TERM

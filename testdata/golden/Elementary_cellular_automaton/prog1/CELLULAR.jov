@@ -1,0 +1,25 @@
+START COMPOOL CELLULAR;
+  "A row of 64 cells of an elementary cellular automaton and its operations, which the procedure
+   module ECA.jov defines. The row wraps around: the left neighbor of cell 0 is cell 63."
+  TYPE ROW TABLE (0:63) B 1;
+
+  "A row in which every cell is dead."
+  REF PROC CREATE(: BYRES CELLS);
+    BEGIN
+    TABLE CELLS ROW;
+    END
+
+  "The next generation of OLDGEN under the rule RULE (0 .. 255)."
+  REF PROC STEP(BYVAL OLDGEN, RULE : BYRES NEXTGEN);
+    BEGIN
+    TABLE OLDGEN ROW;
+    ITEM RULE S 15;
+    TABLE NEXTGEN ROW;
+    END
+
+  "The row as text: # for a live cell, . for a dead one."
+  REF PROC SHOW(CELLS) C 64;
+    BEGIN
+    TABLE CELLS ROW;
+    END
+TERM

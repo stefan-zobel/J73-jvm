@@ -206,7 +206,10 @@ output of a68j is the oracle (imported per solution into `corpus/rosetta/<Task>/
 column `targets` names the J73 constructs a port would exercise.
 `target/golden-coverage.txt`, written by the test
 `GoldenCoverageReport`, lists the reserved words and the kinds of statements and formulas that the
-golden programs and the construct cases use, and the reserved words that none of them uses.
+golden programs and the construct cases use, each with its occurrences and the number of golden
+programs that use it, the number of golden programs with a fixed type or with units of their own,
+and the reserved words that none of them uses. The build does not run it; run it with
+`./mvnw -o -q test -Dtest=GoldenCoverageReport`.
 
 Content from Rosetta Code is available under the GNU Free Documentation License 1.3 unless
 otherwise noted (`testdata/corpus/README.md`).

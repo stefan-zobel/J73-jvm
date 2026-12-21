@@ -1,0 +1,8 @@
+{
+ "task": "Sorting algorithms/Merge sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Merge_sort",
+ "name": "sorting-algorithms-merge-sort-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

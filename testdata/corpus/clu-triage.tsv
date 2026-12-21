@@ -38,7 +38,7 @@ Numbers_in_base-16_representation_that_cannot_be_written_with_decimal_digits	num
 Numbers_whose_binary_and_ternary_digit_sums_are_prime	number	ported	30	0.01	exact		
 Odd_and_square_numbers	number	ported	10	0.01	exact		
 Perfect_totient_numbers	number	ported	38	0.72	exact		
-Pernicious_numbers	number		48	0.01	exact		
+Pernicious_numbers	number	ported	48	0.01	exact		
 Primality_by_Wilson_s_theorem	number	ported	20	0.01	exact		
 Shift_list_elements_to_left_by_3	number	ported	30	0.01	exact		
 Sierpinski_triangle	number	ported	27	0.01	exact		
@@ -82,7 +82,7 @@ Gabow_s_algorithm	struct		226	0.01	exact	rec,cluster,aryDyn
 Greatest_element_of_a_list	struct	ported	39	0.01	exact	real,proctype	subroutine passed as a parameter (3.3); float output must match CLU f_form
 Harshad_or_Niven_series	struct	ported	33	0.01	exact		
 Higher-order_functions	struct	ported	24	0.01	exact	proctype	subroutine passed as a parameter (3.3)
-Hofstadter_Figure-Figure_sequences	struct		63	0.01	exact	cluster	
+Hofstadter_Figure-Figure_sequences	struct	ported	63	0.01	exact	cluster	
 Hofstadter_Q_sequence	struct	ported	26	0.01	exact	aryDyn	
 Honaker_primes	struct		61	0.12	exact		
 Idoneal_numbers	struct	ported	39	0.04	exact		

@@ -1,0 +1,8 @@
+{
+ "task": "Range expansion",
+ "url": "https://rosettacode.org/wiki/Range_expansion",
+ "name": "range-expansion",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

@@ -90,7 +90,7 @@ Duffinian_numbers	number	ported	53	0.71	exact:Java-1	str
 EKG_sequence_convergence	struct	ported	60	0.29	exact:C-1	aryDyn,str	
 Earliest_difference_between_prime_gaps	perf		88	4.72	exact:Java-1	aryDyn,str	4.7 s under PCLU
 Eertree	text		95	0.8	overlap:C-1	rec,cluster,aryDyn,str	
-Elementary_cellular_automaton	struct		53	0.61	overlap:C-1	rec,cluster,aryDyn,str	
+Elementary_cellular_automaton	struct	ported	53	0.61	overlap:C-1	rec,cluster,aryDyn,str	
 Elementary_cellular_automaton_Infinite_length	struct		50	0.59	contains:Java-1	aryDyn,str	
 Elliptic_Curve_Digital_Signature_Algorithm	multi		659	0.65	none	rec,cluster,aryDyn,str,bigint	word32/digest library and numbers of up to 78 digits
 Engel_expansion	multi		73	0.86	exact:Java-1	aryDyn,str,bigint	numbers of up to 178 digits
@@ -136,7 +136,7 @@ Huffman_coding	text		126	0.35	overlap:Nim-1	rec,oneof,cluster,aryDyn,str
 IBAN	wide		117	0.37	overlap:Java-1	str,bigint	bigint, output up to 4 digits: check that 63 bits hold the intermediates
 I_m_a_software_engineer_get_me_out_of_here	struct		161	0.47	exact:Java-1	rec,cluster,aryDyn,str	
 Imaginary_base_numbers	text		102	0.35	overlap:Go-1	real,rec,aryDyn,str	floating-point output format
-Intersecting_number_wheels	struct		59	0.31	ws:Python-1	rec,aryDyn,str	
+Intersecting_number_wheels	struct	ported	59	0.31	ws:Python-1	rec,aryDyn,str	
 Inverted_index	files		142	0.47	none	rec,cluster,aryDyn,str	needs stdin, files
 Isograms_and_heterograms	files		74	0.38	exact:C-1	rec,aryDyn,str	needs unixdict.txt
 Iterated_digits_squaring	multi		51	0.36	overlap:C-2	str,bigint	numbers of up to 20 digits
