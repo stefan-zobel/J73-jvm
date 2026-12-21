@@ -11,7 +11,9 @@ with an absolute address (MIL-STD-1589C 2.6; [`interpretations.md`](interpretati
 |---|---|---|
 | Compool `J73BUS` | External procedures that open a device, advance it by one frame and close it, declared in a compool module written in J73 | `!COMPOOL ('J73BUS');` |
 | Device `LOOP` | A device for tests that returns the outputs of the program, each increased by one | `BUSOPEN('LOOP', ...)` |
+| Device `MIL1553` | A simulated MIL-STD-1553B bus whose bus controller is the program ([`bus-mil1553.md`](bus-mil1553.md)) | `BUSOPEN('MIL1553', ...)` |
 | Java interface `org.j73.bus.BusDevice` | The interface a device implements; devices are found with `java.util.ServiceLoader` | a class on the class path |
+| Java package `org.j73.bus.mil1553` | The bus of `MIL1553` as a library: a device attaches its own simulated terminals ([`bus-mil1553.md`](bus-mil1553.md)) | a class on the class path |
 
 ## Design
 

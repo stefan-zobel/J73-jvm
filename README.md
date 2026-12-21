@@ -160,6 +160,7 @@ java -cp target/classes org.j73.cli.J73 run --profile testdata/profiles/j73-32.p
 |---|---|
 | `org.j73.jvm` | `Gen` (the class of a program), `JvmEngine` (compiling, rounds of cuts, running), `Launcher` (programs compiled ahead of time), analyses: `ProgramIndex`, `SubroutineArguments`, `Captures`, `Counters`, `Cuts` |
 | `org.j73.bus` | the Java interface of the devices of J73BUS: `BusDevice`, `Window`, `BusException`, and the supplied device `LoopDevice` |
+| `org.j73.bus.mil1553` | a simulated MIL-STD-1553B bus whose bus controller is the J73 program: `Mil1553`, `Terminal`, and the supplied device `Mil1553Device` ([`docs/bus-mil1553.md`](docs/bus-mil1553.md)) |
 | `org.j73.rt` | the runtime shared with the interpreter: `Io` (J73IO), `Bus` (J73BUS), `Memory` (words of BITSINWORD bits), `Site`, `Ints`, `Floats` (IEEE 754), `Floats1750` (MIL-STD-1750A), `Fixed`, `Chars`, `Tables`, `Rt`, `Proc`, `Signal`, `J73Error` |
 
 `j73 run` compiles the program and runs it; a program the compiler cannot translate runs with the
@@ -191,7 +192,9 @@ from the supplied compool `J73IO` (`!COMPOOL ('J73IO');`, source in
 supplied compool `J73BUS` (`!COMPOOL ('J73BUS');`) connects a program to a device written in Java
 that reads and writes a window of its storage once in every frame
 ([`docs/runtime-bus.md`](docs/runtime-bus.md)); devices plug in through
-`org.j73.bus.BusDevice`, also registered with `java.util.ServiceLoader`.
+`org.j73.bus.BusDevice`, also registered with `java.util.ServiceLoader`. The supplied device
+`MIL1553` simulates a MIL-STD-1553B bus with the program as its bus controller
+([`docs/bus-mil1553.md`](docs/bus-mil1553.md)).
 
 ## Rosetta Code data
 
