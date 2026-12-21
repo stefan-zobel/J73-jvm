@@ -1,0 +1,3 @@
+% ./ObtainYN
+Your answer? (Y/N): 
+Your answer was: y

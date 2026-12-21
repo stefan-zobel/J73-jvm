@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM FRAMESB;
+BEGIN
+  ITEM NN S 31;
+  NN = ARGN(5000000);
+  PUTI(SYSOUT, OUTER(NN), 0);
+  ENDREC(SYSOUT);
+
+  PROC OUTER(COUNT) S 63;
+    BEGIN
+    ITEM COUNT S 31;
+    ITEM TOTAL S 63;
+    TOTAL = 0;
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      BUMP(I);
+    OUTER = TOTAL;
+
+    PROC BUMP(VV);
+      BEGIN
+      ITEM VV S 63;
+      TOTAL = (TOTAL + VV * VV) MOD 1000000007;
+      END
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

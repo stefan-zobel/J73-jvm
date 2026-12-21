@@ -1,0 +1,9 @@
+REF declaration
+
+REF BEGIN
+      declaration ...
+      END
+
+REF PROC name [ use-attribute ]
+      [ ( formal-list ) ]  [ item-type-description ] ;
+            parameter-declarations

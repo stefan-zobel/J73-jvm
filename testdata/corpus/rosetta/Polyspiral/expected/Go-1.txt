@@ -1,0 +1,2 @@
+  $ convert polyspiral.gif -coalesce polyspiral2.gif
+  $ eog polyspiral2.gif

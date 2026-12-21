@@ -1,0 +1,2 @@
+String case
+https://rosettacode.org/wiki/String_case

@@ -1,0 +1,2 @@
+ITEM C1 C 2;
+ITEM C2 C 2 = C1;

@@ -1,0 +1,8 @@
+{
+ "task": "Best shuffle",
+ "url": "https://rosettacode.org/wiki/Best_shuffle",
+ "name": "best-shuffle",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

@@ -1,0 +1,9 @@
+Playing Bulls & Cows with 4 unique digits
+
+Guess  1 is 1935. Answer (Bulls, cows)? 0,2
+Guess  2 is 4169. Answer (Bulls, cows)? 0,3
+Guess  3 is 6413. Answer (Bulls, cows)? 1,1
+Guess  4 is 9612. Answer (Bulls, cows)? 1,1
+Guess  5 is 9481. Answer (Bulls, cows)? 3,0
+Guess  6 is 9471. Answer (Bulls, cows)? 4,0
+Ye-haw!

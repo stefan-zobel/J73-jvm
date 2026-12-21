@@ -1,0 +1,54 @@
+Please enter "U", "D", "L", or "R" to move the empty cell
+up, down, left, or right. You can also enter "Q" to quit.
+Upper or lowercase is accepted and only the first character
+is important (i.e. you may enter "up" if you like).
+
+Starting board:
+  1  2  3  4
+  6  .  7  8
+  5  9 11 12
+ 13 10 14 15
+
+Enter move #51 (U, D, L, R or Q): l
+
+  1  2  3  4
+  .  6  7  8
+  5  9 11 12
+ 13 10 14 15
+
+Enter move #52 (U, D, L, R or Q): d
+
+  1  2  3  4
+  5  6  7  8
+  .  9 11 12
+ 13 10 14 15
+
+Enter move #53 (U, D, L, R or Q): r
+
+  1  2  3  4
+  5  6  7  8
+  9  . 11 12
+ 13 10 14 15
+
+Enter move #54 (U, D, L, R or Q): d
+
+  1  2  3  4
+  5  6  7  8
+  9 10 11 12
+ 13  . 14 15
+
+Enter move #55 (U, D, L, R or Q): r
+
+  1  2  3  4
+  5  6  7  8
+  9 10 11 12
+ 13 14  . 15
+
+Enter move #56 (U, D, L, R or Q): r
+
+  1  2  3  4
+  5  6  7  8
+  9 10 11 12
+ 13 14 15  .
+
+You solved the puzzle in 56 moves.

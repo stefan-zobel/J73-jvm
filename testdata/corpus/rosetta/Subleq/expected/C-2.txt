@@ -1,0 +1,2 @@
+C:\rosettaCode>subleq.exe subleqCode.txt
+Hello, world!

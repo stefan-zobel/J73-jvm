@@ -1,0 +1,11 @@
+FOR INDEX: SOME'VALUE THEN INDEX/2 WHILF INDEX > 0;
+
+      BEGIN
+
+      IF INDEX MOD 5 = 0;
+
+            EXIT;
+
+      COUNT = COUNT + 1;
+
+      END

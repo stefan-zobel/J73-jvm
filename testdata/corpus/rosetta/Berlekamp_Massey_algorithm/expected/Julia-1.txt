@@ -1,0 +1,1 @@
+Coefficients (reverse order) in Z(2) are [1, 1, 0, 1], so polynomial is 1 + x + x^3

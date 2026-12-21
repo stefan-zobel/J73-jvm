@@ -1,0 +1,8 @@
+{
+ "task": "Doomsday rule",
+ "url": "https://rosettacode.org/wiki/Doomsday_rule",
+ "name": "doomsday-rule",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

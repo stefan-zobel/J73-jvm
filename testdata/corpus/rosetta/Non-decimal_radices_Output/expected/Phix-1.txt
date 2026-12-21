@@ -1,0 +1,4 @@
+decimal:  2 hex:  2 octal:  2 binary:     10 base32:  2
+decimal: 12 hex:  C octal: 14 binary:   1100 base32:  C
+decimal: 22 hex: 16 octal: 26 binary:  10110 base32:  M
+decimal: 32 hex: 20 octal: 40 binary: 100000 base32: 10

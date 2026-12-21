@@ -1,0 +1,6 @@
+1 is numeric
+3.14 is numeric
+-100 is numeric
+1e2 is numeric
+Inf is numeric
+rose is not numeric

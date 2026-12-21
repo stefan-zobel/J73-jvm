@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM MERTENS;
+BEGIN
+  "The Mertens function up to 1000 by the recurrence M(n) = 1 - (M(n/2) + ... + M(n/n)), the
+   first 99 values in rows of ten, and how often M is zero and crosses zero. The table starts
+   at 1, so the place of M(0) in the first row stays blank."
+  TABLE MM (1:1000) S 15;
+  ITEM ZEROS S 15 = 0;
+  ITEM CROSSINGS S 15 = 0;
+
+  MM(1) = 1;
+  FOR N : 2 BY 1 WHILE N <= 1000;
+    BEGIN
+    MM(N) = 1;
+    FOR K : 2 BY 1 WHILE K <= N;
+      MM(N) = MM(N) - MM(N / K);
+    END
+  PUTA(SYSOUT, 'The first 99 Mertens numbers are:', 0);
+  ENDREC(SYSOUT);
+  FOR Y : 0 BY 10 WHILE Y <= 90;
+    BEGIN
+    FOR X : 0 BY 1 WHILE X <= 9;
+      IF X + Y = 0;
+        PUTX(SYSOUT, 3);
+      ELSE
+        PUTI(SYSOUT, MM(X + Y), 3);
+    ENDREC(SYSOUT);
+    END
+  FOR I : 2 BY 1 WHILE I <= 1000;
+    IF MM(I) = 0;
+      BEGIN
+      ZEROS = ZEROS + 1;
+      IF MM(I - 1) <> 0;
+        CROSSINGS = CROSSINGS + 1;
+      END
+  PUTA(SYSOUT, 'M(N) is zero ', 13);
+  PUTI(SYSOUT, ZEROS, 0);
+  PUTA(SYSOUT, ' times.', 7);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'M(N) crosses zero ', 18);
+  PUTI(SYSOUT, CROSSINGS, 0);
+  PUTA(SYSOUT, ' times.', 7);
+  ENDREC(SYSOUT);
+END
+TERM

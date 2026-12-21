@@ -1,0 +1,11 @@
+Almkvist-Giullera integer term  0 is 96.
+Almkvist-Giullera integer term  1 is 5122560.
+Almkvist-Giullera integer term  2 is 190722470400.
+Almkvist-Giullera integer term  3 is 7574824857600000.
+Almkvist-Giullera integer term  4 is 312546150372456000000.
+Almkvist-Giullera integer term  5 is 13207874703225491420651520.
+Almkvist-Giullera integer term  6 is 567273919793089083292259942400.
+Almkvist-Giullera integer term  7 is 24650600248172987140112763715584000.
+Almkvist-Giullera integer term  8 is 1080657854354639453670407474439566400000.
+Almkvist-Giullera integer term  9 is 47701779391594966287470570490839978880000000.
+Pi to  70 places is  3.1415926535897932384626433832795028841971693993751058209749445923078168

@@ -1,0 +1,1 @@
+The CRC of The quick brown fox jumps over the lazy dog is 414FA339

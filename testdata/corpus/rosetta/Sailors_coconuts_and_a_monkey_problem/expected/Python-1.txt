@@ -1,0 +1,18 @@
+For 5 sailors the initial nut count is 3121
+On each waking, the nut count, portion taken, and monkeys share are:
+  (3121, 624, 1),
+  (2496, 499, 1),
+  (1996, 399, 1),
+  (1596, 319, 1),
+  (1276, 255, 1),
+  (1020, 204, 0)
+
+For 6 sailors the initial nut count is 233275
+On each waking, the nut count, portion taken, and monkeys share are:
+  (233275, 38879, 1),
+  (194395, 32399, 1),
+  (161995, 26999, 1),
+  (134995, 22499, 1),
+  (112495, 18749, 1),
+  (93745, 15624, 1),
+  (78120, 13020, 0)

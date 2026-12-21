@@ -1,0 +1,15 @@
+list: AA BB CC
+...is not lexically equal
+...is in strict ascending order
+list: AA AA AA
+...is lexically equal
+...is not in strict ascending order
+list: AA CC BB
+...is not lexically equal
+...is not in strict ascending order
+list: AA ACB BB CC
+...is not lexically equal
+...is in strict ascending order
+list: single_element
+...is lexically equal
+...is in strict ascending order

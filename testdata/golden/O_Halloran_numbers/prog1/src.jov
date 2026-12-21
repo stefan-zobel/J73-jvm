@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM OHALLORAN;
+BEGIN
+  "The even numbers from 8 to 1000 that are not the surface area 2 * (lb + bh + lh) of a cuboid
+   with integer sides l <= b <= h. The loops and their WHILE phrases follow the ALGOL 68
+   solution; the output has no record end. The sides are S 31 items, since the products exceed
+   S 15 before the loops end."
+  ITEM OHALLORAN B 1;
+  ITEM SUM S 31;
+  ITEM LL S 31;
+  ITEM BB S 31;
+  ITEM HH S 31;
+
+  FOR N : 8 BY 2 WHILE N <= 1000;
+    BEGIN
+    OHALLORAN = TRUE;
+    FOR LL : 1 BY 1 WHILE LL <= 500 AND OHALLORAN;
+      FOR BB : LL BY 1 WHILE BB <= 500 AND LL * BB < N AND OHALLORAN;
+        FOR HH : BB BY 1 WHILE HH <= 500;
+          BEGIN
+          SUM = 2 * (LL * BB + BB * HH + LL * HH);
+          IF SUM > N;
+            EXIT;
+          OHALLORAN = SUM <> N;
+          IF NOT OHALLORAN;
+            EXIT;
+          END
+    IF OHALLORAN;
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, N, 0);
+      END
+    END
+END
+TERM

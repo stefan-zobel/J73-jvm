@@ -1,0 +1,57 @@
+Cards dealt: 4
+
+one green oval open
+two red diamond open
+three red oval striped
+three purple squiggle open
+
+Sets found: 1
+
+(one green oval open) (two red diamond open) (three purple squiggle open)
+
+-------------------------------------
+
+Cards dealt: 8
+
+one purple squiggle striped
+one purple diamond solid
+one purple diamond open
+two red oval open
+two green oval open
+two green squiggle striped
+three green diamond solid
+three green diamond striped
+
+Sets found: 1
+
+(one purple squiggle striped) (two red oval open) (three green diamond solid)
+
+-------------------------------------
+
+Cards dealt: 12
+
+one green oval open
+one purple oval solid
+one purple oval striped
+one purple squiggle striped
+two red squiggle solid
+two purple squiggle open
+two purple diamond solid
+three red squiggle open
+three green diamond solid
+three purple oval open
+three purple oval striped
+three purple squiggle open
+
+Sets found: 4
+
+(one purple oval solid) (two red squiggle solid) (three green diamond solid)
+(three red squiggle open) (three green diamond solid) (three purple oval striped)
+(one purple oval striped) (two purple diamond solid) (three purple squiggle open)
+(one purple squiggle striped) (two purple diamond solid) (three purple oval open)
+
+-------------------------------------
+
+Cards dealt: 81
+
+Sets found: 1080

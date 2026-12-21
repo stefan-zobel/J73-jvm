@@ -1,0 +1,2 @@
+Sorting algorithms/Permutation sort
+https://rosettacode.org/wiki/Sorting_algorithms/Permutation_sort

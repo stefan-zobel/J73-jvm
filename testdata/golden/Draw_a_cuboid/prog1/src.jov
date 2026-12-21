@@ -1,0 +1,79 @@
+START !COMPOOL ('J73IO');
+PROGRAM CUBOID;
+BEGIN
+  "Cuboids in ASCII art: the top face, then the front face with the side face beside it"
+  CUBOID(3, 2, 4);
+  CUBOID(4, 3, 2);
+  CUBOID(2, 4, 3);
+  CUBOID(2, 3, 4);
+
+  "COUNT copies of one character"
+  PROC REPCH(CH, COUNT);
+    BEGIN
+    ITEM CH C 1;
+    ITEM COUNT S 15;
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      PUTA(SYSOUT, CH, 1);
+    END
+
+  PROC CUBOID(HH, WW, LL);
+    BEGIN
+    ITEM HH S 15;
+    ITEM WW S 15;
+    ITEM LL S 15;
+    ITEM FACEW S 15;
+    ITEM EDGE S 15;
+    REPCH(' ', LL);
+    REPCH('_', WW + 1);
+    ENDREC(SYSOUT);
+    FACEW = 0;
+    EDGE = 0;
+    FOR I : 1 BY 1 WHILE I <= LL;
+      BEGIN
+      REPCH(' ', LL - I);
+      PUTA(SYSOUT, '/', 1);
+      IF I = LL;
+        REPCH('_', WW);
+      ELSE
+        REPCH(' ', WW);
+      PUTA(SYSOUT, '/', 1);
+      EDGE = EDGE + 1;
+      IF EDGE <= HH;
+        BEGIN
+        FACEW = 2 * (EDGE - 1);
+        REPCH(' ', FACEW);
+        PUTA(SYSOUT, '\', 1);
+        END
+      ELSE
+        BEGIN
+        REPCH(' ', FACEW + 1);
+        PUTA(SYSOUT, '/', 1);
+        END
+      ENDREC(SYSOUT);
+      END
+    FOR I : 1 BY 1 WHILE I <= HH;
+      BEGIN
+      REPCH(' ', I - 1);
+      PUTA(SYSOUT, '\', 1);
+      IF I = HH;
+        REPCH('_', WW);
+      ELSE
+        REPCH(' ', WW);
+      PUTA(SYSOUT, '\', 1);
+      EDGE = EDGE + 1;
+      IF EDGE <= HH;
+        BEGIN
+        REPCH(' ', FACEW + 1);
+        PUTA(SYSOUT, '\', 1);
+        END
+      ELSE
+        BEGIN
+        REPCH(' ', FACEW);
+        FACEW = FACEW - 2;
+        PUTA(SYSOUT, '/', 1);
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

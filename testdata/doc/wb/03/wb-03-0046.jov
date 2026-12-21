@@ -1,0 +1,5 @@
+FOR loop-control : initial value THEN next-value
+
+WHILE condition ;
+
+      controlled-statement

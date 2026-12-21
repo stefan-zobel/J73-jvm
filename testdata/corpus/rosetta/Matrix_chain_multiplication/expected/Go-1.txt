@@ -1,0 +1,24 @@
+Dimensions: [1 5 25 30 100 70 2 1 100 250 1 1000 2]
+          AB -> A × B           cost=125
+         ABC -> AB × C          cost=875
+        ABCD -> ABC × D         cost=3875
+       ABCDE -> ABCD × E        cost=10875
+      ABCDEF -> ABCDE × F       cost=11015
+     ABCDEFG -> ABCDEF × G      cost=11017
+          IJ -> I × J           cost=25000
+         HIJ -> H × IJ          cost=25100
+  ABCDEFGHIJ -> ABCDEFG × HIJ   cost=36118
+          KL -> K × L           cost=2000
+ABCDEFGHIJKL -> ABCDEFGHIJ × KL cost=38120
+
+Dimensions: [1000 1 500 12 1 700 2500 3 2 5 14 10]
+         BC -> B × C          cost=6000
+        BCD -> BC × D         cost=6012
+         EF -> E × F          cost=1750000
+        EFG -> EF × G         cost=1757500
+       EFGH -> EFG × H        cost=1757506
+    BCDEFGH -> BCD × EFGH     cost=1763520
+   BCDEFGHI -> BCDEFGH × I    cost=1763530
+  BCDEFGHIJ -> BCDEFGHI × J   cost=1763600
+ BCDEFGHIJK -> BCDEFGHIJ × K  cost=1763740
+ABCDEFGHIJK -> A × BCDEFGHIJK cost=1773740

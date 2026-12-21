@@ -1,0 +1,10 @@
+Testing circlepoints:
+(0.1234, 0.9876), (0.8765, 0.2345), 2.0000 => Two Solutions
+    (1.8631, 1.9742), 2.0000
+    (-0.8632, -0.7521), 2.0000
+(0.0000, 2.0000), (0.0000, 0.0000), 1.0000 => Single Solution, Degenerate Centers
+    (0.0000, 1.0000), 1.0000
+(0.1234, 0.9876), (0.1234, 0.9876), 2.0000 => Infinite Solutions, Indefinite Center
+(0.1234, 0.9876), (0.8765, 0.2345), 0.5000 => No Solution, Radius Too Small
+(0.1234, 0.9876), (0.1234, 0.9876), 0.0000 => Point Solution, Zero Radius
+    (0.1234, 0.9876), 0.0000

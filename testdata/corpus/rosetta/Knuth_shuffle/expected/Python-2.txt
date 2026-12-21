@@ -1,0 +1,12 @@
+Repeated Knuth shuffles of ['a' .. 'k']:
+
+ 1 -> kdafbhigejc
+ 2 -> jhdkgeicabf
+ 3 -> aciebghdfkj
+ 4 -> fjahegibckd
+ 5 -> cabejfidkgh
+ 6 -> gbecahfkijd
+ 7 -> jegchkdifba
+ 8 -> fcjkghiadeb
+ 9 -> ihfebdajgkc
+10 -> hjkigbadcfe

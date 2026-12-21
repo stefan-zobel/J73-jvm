@@ -1,0 +1,17 @@
+WP example data:
+Point            : [9, 2]
+Nearest neighbor : [8, 1]
+Distance         : 1.4142135623731
+Nodes visited    : 3
+
+1000 random 3D points:
+Point            : [0.12939208666935, 0.59363898087134, 0.055267216633677]
+Nearest neighbor : [0.11864823194614, 0.56792856962105, 0.064465652254435]
+Distance         : 0.029343941092531
+Nodes visited    : 17
+
+400,000 random 3D points:
+Point            : [0.90399249951976, 0.76753089149634, 0.81889978227179]
+Nearest neighbor : [0.90977751130258, 0.77238453898072, 0.82103471724632]
+Distance         : 0.007847432865301
+Nodes visited    : 30

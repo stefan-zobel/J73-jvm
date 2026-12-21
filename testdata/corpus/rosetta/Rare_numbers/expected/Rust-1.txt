@@ -1,0 +1,95 @@
+Run this program in release mode for measuring performance
+Naive version:
+Digits: 1 Digits: 1 done - Elapsed time(ms): 0
+Digits: 2 Digits: 2 done - Elapsed time(ms): 0
+digits      time  #. Rare number
+     2      0 ms  1. 65
+Digits: 3 Digits: 3 done - Elapsed time(ms): 0
+Digits: 4 Digits: 4 done - Elapsed time(ms): 0
+Digits: 5 Digits: 5 done - Elapsed time(ms): 0
+Digits: 6 Digits: 6 done - Elapsed time(ms): 11
+digits      time  #. Rare number
+     6      3 ms  1. 621770
+Digits: 7 Digits: 7 done - Elapsed time(ms): 76
+Digits: 8 Digits: 8 done - Elapsed time(ms): 641
+Digits: 9 Digits: 9 done - Elapsed time(ms): 6375
+digits      time  #. Rare number
+     9    232 ms  1. 281089082
+Digits: 10 Digits: 10 done - Elapsed time(ms): 37598
+digits      time  #. Rare number
+    10     44 ms  1. 2022652202
+    10     82 ms  2. 2042832002
+Advanced version:
+Digits: 1 done - Elapsed time(ms): 6
+  FOUND: 65, reverse: 56
+Digits: 2 done - Elapsed time(ms): 0
+digits      time  #. Rare number
+     2      0 ms  1. 65
+Digits: 3 done - Elapsed time(ms): 0
+Digits: 4 done - Elapsed time(ms): 0
+Digits: 5 done - Elapsed time(ms): 0
+  FOUND: 621770, reverse: 77126
+Digits: 6 done - Elapsed time(ms): 0
+digits      time  #. Rare number
+     6      0 ms  1. 621770
+Digits: 7 done - Elapsed time(ms): 0
+Digits: 8 done - Elapsed time(ms): 5
+  FOUND: 281089082, reverse: 280980182
+Digits: 9 done - Elapsed time(ms): 5
+digits      time  #. Rare number
+     9      0 ms  1. 281089082
+  FOUND: 2022652202, reverse: 2022562202
+  FOUND: 2042832002, reverse: 2002382402
+Digits: 10 done - Elapsed time(ms): 107
+digits      time  #. Rare number
+    10      6 ms  1. 2022652202
+    10     22 ms  2. 2042832002
+Digits: 11 done - Elapsed time(ms): 161
+  FOUND: 872546974178, reverse: 871479645278
+  FOUND: 872568754178, reverse: 871457865278
+  FOUND: 868591084757, reverse: 757480195868
+Digits: 12 done - Elapsed time(ms): 1707
+digits      time  #. Rare number
+    12    319 ms  1. 872546974178
+    12    342 ms  2. 872568754178
+    12    846 ms  3. 868591084757
+  FOUND: 6979302951885, reverse: 5881592039796
+Digits: 13 done - Elapsed time(ms): 2409
+digits      time  #. Rare number
+    13    540 ms  1. 6979302951885
+  FOUND: 20313693904202, reverse: 20240939631302
+  FOUND: 20313839704202, reverse: 20240793831302
+  FOUND: 20331657922202, reverse: 20222975613302
+  FOUND: 20331875722202, reverse: 20222757813302
+  FOUND: 20333875702202, reverse: 20220757833302
+  FOUND: 40313893704200, reverse: 240739831304
+  FOUND: 40351893720200, reverse: 202739815304
+Digits: 14 done - Elapsed time(ms): 41440
+digits      time  #. Rare number
+    14   6568 ms  1. 20313693904202
+    14   6642 ms  2. 20313839704202
+    14   7727 ms  3. 20331657922202
+    14   7881 ms  4. 20331875722202
+    14   8287 ms  5. 20333875702202
+    14  25737 ms  6. 40313893704200
+    14  25845 ms  7. 40351893720200
+  FOUND: 200142385731002, reverse: 200137583241002
+  FOUND: 221462345754122, reverse: 221457543264122
+  FOUND: 816984566129618, reverse: 816921665489618
+  FOUND: 245518996076442, reverse: 244670699815542
+  FOUND: 204238494066002, reverse: 200660494832402
+  FOUND: 248359494187442, reverse: 244781494953842
+  FOUND: 244062891224042, reverse: 240422198260442
+  FOUND: 403058392434500, reverse: 5434293850304
+  FOUND: 441054594034340, reverse: 43430495450144
+Digits: 15 done - Elapsed time(ms): 42591
+digits      time  #. Rare number
+    15   2788 ms  1. 200142385731002
+    15   2970 ms  2. 221462345754122
+    15   5616 ms  3. 816984566129618
+    15   6999 ms  4. 245518996076442
+    15   7229 ms  5. 204238494066002
+    15   7291 ms  6. 248359494187442
+    15   7547 ms  7. 244062891224042
+    15  23704 ms  8. 403058392434500
+    15  23883 ms  9. 441054594034340

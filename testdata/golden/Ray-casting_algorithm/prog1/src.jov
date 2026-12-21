@@ -1,0 +1,103 @@
+START !COMPOOL ('J73IO');
+PROGRAM RAYCAST;
+BEGIN
+  "Point in polygon by ray casting: a ray from the point to the right
+   crosses the edges of the polygon an odd number of times if the point is
+   inside. A point at the height of a corner is moved up a little."
+  TABLE PX (1:7) F = 10.0, 10.0, -20.0, 0.0, 20.0, 16.0, 20.0;
+  TABLE PY (1:7) F = 10.0, 16.0, 10.0, 10.0, 10.0, 10.0, 20.0;
+  TABLE CORNERS (1:50) S 15 =
+    0, 0, 20, 0, 20, 20, 0, 20,
+    0, 0, 20, 0, 20, 20, 0, 20, 5, 5, 15, 5, 15, 15, 5, 15,
+    0, 0, 5, 5, 0, 20, 5, 15, 15, 15, 20, 20, 20, 0,
+    6, 0, 14, 0, 20, 10, 14, 20, 6, 20, 0, 10;
+  TABLE FIRSTC (1:5) S 15 = 1, 9, 25, 39, 51;
+  ITEM NN S 15;
+  ITEM INSIDE B 1;
+  ITEM AI S 15;
+  ITEM BI S 15;
+  FOR S : 1 BY 1 WHILE S <= 4;
+    BEGIN
+    NN = (FIRSTC(S + 1) - FIRSTC(S)) / 2;
+    FOR P : 1 BY 1 WHILE P <= 7;
+      BEGIN
+      INSIDE = FALSE;
+      FOR I : 1 BY 1 WHILE I <= NN;
+        BEGIN
+        AI = FIRSTC(S) + 2 * (I - 1);
+        BI = FIRSTC(S) + 2 * (I MOD NN);
+        IF INTERSECTS(CORNERS(AI), CORNERS(AI + 1), CORNERS(BI), CORNERS(BI + 1), PX(P), PY(P));
+          INSIDE = NOT INSIDE;
+        END
+      IF INSIDE;
+        PUTA(SYSOUT, '   true ', 8);
+      ELSE
+        PUTA(SYSOUT, '  false ', 8);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  "Whether the ray from (PX0, PY0) to the right crosses the edge from
+   (XA, YA) to (XB, YB)"
+  PROC INTERSECTS (XA, YA, XB, YB, PX0, PY0) B 1;
+    BEGIN
+    ITEM XA S 15;
+    ITEM YA S 15;
+    ITEM XB S 15;
+    ITEM YB S 15;
+    ITEM PX0 F;
+    ITEM PY0 F;
+    ITEM X1 F;
+    ITEM Y1 F;
+    ITEM X2 F;
+    ITEM Y2 F;
+    ITEM YY F;
+    ITEM RED F;
+    ITEM BLUE F;
+    "the lower corner first"
+    IF YA > YB;
+      BEGIN
+      X1 = (* F *)(XB);
+      Y1 = (* F *)(YB);
+      X2 = (* F *)(XA);
+      Y2 = (* F *)(YA);
+      END
+    ELSE
+      BEGIN
+      X1 = (* F *)(XA);
+      Y1 = (* F *)(YA);
+      X2 = (* F *)(XB);
+      Y2 = (* F *)(YB);
+      END
+    YY = PY0;
+    IF YY = Y1 OR YY = Y2;
+      YY = YY + 0.0001;
+    INTERSECTS = FALSE;
+    IF YY > Y2 OR YY < Y1;
+      RETURN;
+    IF X1 > X2;
+      BEGIN
+      IF PX0 >= X1;
+        RETURN;
+      END
+    ELSE IF PX0 >= X2;
+      RETURN;
+    INTERSECTS = TRUE;
+    IF X1 < X2;
+      BEGIN
+      IF PX0 < X1;
+        RETURN;
+      END
+    ELSE IF PX0 < X2;
+      RETURN;
+    IF PX0 = X1;
+      BEGIN
+      INTERSECTS = YY > Y1;
+      RETURN;
+      END
+    RED = (YY - Y1) / (PX0 - X1);
+    BLUE = (Y2 - Y1) / (X2 - X1);
+    INTERSECTS = RED >= BLUE;
+    END
+END
+TERM

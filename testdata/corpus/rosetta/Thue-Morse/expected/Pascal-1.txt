@@ -1,0 +1,13 @@
+Compile with /usr/lib/fpc/3.0.1/ppc386 "ThueMorse.pas" -al -XX -Xs -O4 -MDelphi
+without -O4 -> 2 secs
+  0
+  1  ^
+  2  ^v
+  3  ^vv
+  4  ^vv^
+  5  ^vv^v
+  6  ^vv^v^
+  7  ^vv^v^^
+  8  ^vv^v^^v
+not written: 1 shl 30 == 1GB
+real  0m0.806s user  0m0.563s sys 0m0.242s

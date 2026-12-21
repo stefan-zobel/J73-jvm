@@ -1,0 +1,18 @@
+Matrix:
+(3+0i, 2+1i)
+(2-1i, 1+0i)
+Conjugate transpose:
+(3+0i, 2+1i)
+(2-1i, 1+0i)
+Hermitian?: TRUE
+Normal?: TRUE
+Unitary?: FALSE
+Matrix:
+(0.5+0.5i, 0.5-0.5i)
+(0.5-0.5i, 0.5+0.5i)
+Conjugate transpose:
+(0.5-0.5i, 0.5+0.5i)
+(0.5+0.5i, 0.5-0.5i)
+Hermitian?: FALSE
+Normal?: TRUE
+Unitary?: TRUE

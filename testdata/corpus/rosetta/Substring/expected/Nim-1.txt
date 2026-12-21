@@ -1,0 +1,13 @@
+ASCII string: abcdefgh
+Starting from n = 2 characters in and of m = 3 length: bcd
+Starting from n = 2 characters in, up to the end of the string: bcdefgh
+Whole string minus the last character: abcdefg
+Starting from character 'd' within the string and of m = 3 length: def
+Starting from substring “de” within the string and of m = 3 length: def
+
+UTF-8 string: àbĉdéfgĥ
+Starting from n = 2 characters in and of m = 3 length: bĉd
+Starting from n = 2 characters in, up to the end of the string: bĉdéfgĥ
+Whole string minus the last character: àbĉdéfg
+Starting from character 'd' within the string and of m = 3 length: déf
+Starting from substring “dé” within the string and of m = 3 length: déf

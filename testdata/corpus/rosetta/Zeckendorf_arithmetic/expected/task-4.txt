@@ -1,0 +1,7 @@
+  1000101 -
+   101010 subtract d (1000 * 101)
+  _______
+     1000 -
+      101 b and c are too large to subtract, so subtract a
+     ____
+        1 so 1000101 divided by 101 is d + a (1001) remainder 1

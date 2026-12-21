@@ -1,0 +1,9 @@
+ANSWER = TRUE;
+
+COUNT = 6;
+
+FOR BETA: 0 BY 2 WHILE ANSWER = TRUE;
+
+      IF COUNT - BETA = 0;
+
+            ANSWER = FALSE;

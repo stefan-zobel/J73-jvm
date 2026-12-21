@@ -1,0 +1,36 @@
+There are 20457 magic numbers.
+
+The largest magic number is 3608528850368400786036725.
+
+Magic number count by digits:
+1	10
+2	45
+3	150
+4	375
+5	750
+6	1200
+7	1713
+8	2227
+9	2492
+10	2492
+11	2225
+12	2041
+13	1575
+14	1132
+15	770
+16	571
+17	335
+18	180
+19	90
+20	44
+21	18
+22	12
+23	6
+24	3
+25	1
+
+Magic numbers that are minimally pandigital in 1-9:
+381654729
+
+Magic numbers that are minimally pandigital in 0-9:
+3816547290

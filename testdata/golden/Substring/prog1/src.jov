@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUBSTRINGS;
+BEGIN
+  "Substrings by position and length, and by the position of a character or a string found in
+   the string. Characters are numbered from 0 (6.3.4)."
+  ITEM SS C 8 = 'abcdefgh';
+  CONSTANT ITEM NN S 15 = 2;
+  CONSTANT ITEM MM S 15 = 3;
+
+  SHOW(NN - 1, MM);
+  SHOW(NN - 1, 8 - NN + 1);
+  SHOW(0, 7);
+  SHOW(FIND('d', 1), MM);
+  SHOW(FIND('de', 2), MM);
+
+  "The position of the first occurrence of the first SIZE characters of PATTERN."
+  PROC FIND(PATTERN, SIZE) S 15;
+  BEGIN
+    ITEM PATTERN C 2;
+    ITEM SIZE S 15;
+    FIND = -1;
+    FOR K : 8 - SIZE BY -1 WHILE K >= 0;
+      IF BYTE(SS, K, SIZE) = BYTE(PATTERN, 0, SIZE);
+        FIND = K;
+  END
+
+  PROC SHOW(FROM, LENGTH);
+  BEGIN
+    ITEM FROM S 15;
+    ITEM LENGTH S 15;
+    PUTA(SYSOUT, BYTE(SS, FROM, LENGTH), LENGTH);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

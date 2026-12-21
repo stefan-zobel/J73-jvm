@@ -1,0 +1,4 @@
+The active window's top left corner is at (547, 167)
+Its width is 792 and its height is 506
+The screen location of the mouse cursor is (949, 446)
+The window location of the mouse cursor is (402, 279)

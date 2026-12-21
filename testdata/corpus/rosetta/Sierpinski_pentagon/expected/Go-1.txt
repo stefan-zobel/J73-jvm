@@ -1,0 +1,1 @@
+Image similar to Java entry but uses a fixed palette of colors.

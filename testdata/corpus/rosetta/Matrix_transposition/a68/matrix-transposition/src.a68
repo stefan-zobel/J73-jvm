@@ -1,0 +1,36 @@
+{ dg-modules "genietransput genieformats" }
+{ Rosetta Code, task "Matrix transposition", ALGOL 68 solution matrix-transposition.alg.
+  https://rosettacode.org/wiki/Matrix_transposition#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/matrix-transposition.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput, Genie_Formats (
+main:(
+
+  [,]real m=((1,  1,  1,   1),
+             (2,  4,  8,  16),
+             (3,  9, 27,  81),
+             (4, 16, 64, 256),
+             (5, 25,125, 625));
+
+  op ZIP = ([,]real in_)[,]real:(
+    [2 LWB in_:2 UPB in_,1 LWB in_:1 UPB in_]real out_;
+    for i from LWB in_ to UPB in_ do
+       out_[,i]:=in_[i,]
+    od;
+    out_
+  );
+
+  proc pprint = ([,]real m)void:(
+    Gformat real_fmt = gfmt ("g(-6,2)"); { width of 6, with no '+' sign, 2 decimals }
+     Gformat vec_fmt = gfmtd ("""(""n(@1)(f(@1)"","")f(@2)"")""", (int gfindex) int: case gfindex in 2 UPB m-1 esac, (int gfindex) Gformat: case gfindex in real_fmt, real_fmt esac);
+    Gformat matrix_fmt = gfmtd ("x""(""n(@1)(f(@1)"",""lxx)f(@2)"");""", (int gfindex) int: case gfindex in UPB m-1 esac, (int gfindex) Gformat: case gfindex in vec_fmt, vec_fmt esac);
+    { finally print the result }
+    printf((matrix_fmt,m))
+  );
+
+  printf((gfmt ("x""Transpose:""l")));
+  pprint((ZIP m))
+)
+)

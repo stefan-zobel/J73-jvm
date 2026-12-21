@@ -1,0 +1,2 @@
+Twin primes whose sum is square number
+https://rosettacode.org/wiki/Twin_primes_whose_sum_is_square_number

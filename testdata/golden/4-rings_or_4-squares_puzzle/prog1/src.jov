@@ -1,0 +1,82 @@
+START !COMPOOL ('J73IO');
+PROGRAM FOURRINGS;
+BEGIN
+  "Values A to G with A+B = B+C+D = D+E+F = F+G: B, C and E are free, D, G and F follow"
+  FOURRINGS(1, 7, FALSE, TRUE);
+  FOURRINGS(3, 9, FALSE, TRUE);
+  FOURRINGS(0, 9, TRUE, FALSE);
+
+  PROC FOURRINGS(LO, HI, DUPS, SHOW);
+    BEGIN
+    ITEM LO S 15;
+    ITEM HI S 15;
+    ITEM DUPS B 1;
+    ITEM SHOW B 1;
+    ITEM SOLUTIONS S 15;
+    ITEM WIDTH S 15;
+    ITEM BIG S 15;
+    ITEM TT S 15;
+    ITEM DD S 15;
+    ITEM FF S 15;
+    ITEM GG S 15;
+    SOLUTIONS = 0;
+    WIDTH = 1;
+    IF ABS(LO) > ABS(HI);
+      BIG = ABS(LO);
+    ELSE
+      BIG = ABS(HI);
+    WHILE BIG > 0;
+      BEGIN
+      WIDTH = WIDTH + 1;
+      BIG = BIG / 10;
+      END
+    FOR A : LO BY 1 WHILE A <= HI;
+      FOR B : LO BY 1 WHILE B <= HI;
+        IF DUPS OR A <> B;
+          BEGIN
+          TT = A + B;
+          FOR C : LO BY 1 WHILE C <= HI;
+            IF DUPS OR (A <> C AND B <> C);
+              BEGIN
+              DD = TT - (B + C);
+              IF DD >= LO AND DD <= HI AND (DUPS OR (A <> DD AND B <> DD AND C <> DD));
+                FOR E : LO BY 1 WHILE E <= HI;
+                  IF DUPS OR (A <> E AND B <> E AND C <> E AND DD <> E);
+                    BEGIN
+                    GG = DD + E;
+                    FF = TT - GG;
+                    IF FF >= LO AND FF <= HI AND GG >= LO AND GG <= HI
+                       AND (DUPS OR (A <> FF AND B <> FF AND C <> FF AND DD <> FF AND E <> FF
+                                     AND A <> GG AND B <> GG AND C <> GG AND DD <> GG
+                                     AND E <> GG AND FF <> GG));
+                      BEGIN
+                      SOLUTIONS = SOLUTIONS + 1;
+                      IF SHOW;
+                        BEGIN
+                        PUTI(SYSOUT, A, WIDTH);
+                        PUTI(SYSOUT, B, WIDTH);
+                        PUTI(SYSOUT, C, WIDTH);
+                        PUTI(SYSOUT, DD, WIDTH);
+                        PUTI(SYSOUT, E, WIDTH);
+                        PUTI(SYSOUT, FF, WIDTH);
+                        PUTI(SYSOUT, GG, WIDTH);
+                        ENDREC(SYSOUT);
+                        END
+                      END
+                    END
+              END
+          END
+    PUTI(SYSOUT, SOLUTIONS, 0);
+    IF DUPS;
+      PUTA(SYSOUT, ' non-unique', 0);
+    ELSE
+      PUTA(SYSOUT, ' unique', 0);
+    PUTA(SYSOUT, ' solutions in ', 14);
+    PUTI(SYSOUT, LO, 0);
+    PUTA(SYSOUT, ' to ', 4);
+    PUTI(SYSOUT, HI, 0);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

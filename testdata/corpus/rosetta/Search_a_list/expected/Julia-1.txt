@@ -1,0 +1,4 @@
+One-based index of "yes" in ["no", "?", "yes", "maybe"]:
+3
+One-based index of the last occurrence of "yes" in ["no", "?", "yes", "maybe", "yes"]:
+5

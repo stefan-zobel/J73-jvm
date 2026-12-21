@@ -1,0 +1,33 @@
+START !COMPOOL ('J73IO');
+PROGRAM RADIXOUTPUT;
+BEGIN
+  "The numbers 1 to 33 in bases 10, 16 and 8 with six digits and leading zeros. The digits are
+   taken from DIGITS, so that the letters of base 16 are lower case."
+  ITEM DIGITS C 16 = '0123456789abcdef';
+
+  FOR I : 1 BY 1 WHILE I <= 33;
+    BEGIN
+    SHOW(I, 10);
+    PUTX(SYSOUT, 1);
+    SHOW(I, 16);
+    PUTX(SYSOUT, 1);
+    SHOW(I, 8);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOW(VALUE, BASE);
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM BASE S 15;
+    ITEM TEXT C 6;
+    ITEM REST S 15;
+    REST = VALUE;
+    FOR K : 5 BY -1 WHILE K >= 0;
+      BEGIN
+      BYTE(TEXT, K, 1) = BYTE(DIGITS, REST MOD BASE, 1);
+      REST = REST / BASE;
+      END
+    PUTA(SYSOUT, TEXT, 6);
+  END
+END
+TERM

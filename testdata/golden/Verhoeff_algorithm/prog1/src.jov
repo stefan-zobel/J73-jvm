@@ -1,0 +1,143 @@
+START !COMPOOL ('J73IO');
+PROGRAM VERHOEFF;
+BEGIN
+  "The Verhoeff check digit with its multiplication table DD, inverse table INV and
+   permutation table PP; the presets of the two-dimensional tables run along the rows, the
+   rightmost index varying fastest (2.1.2.2, 2.1.6)"
+  TABLE DD (0:9, 0:9) S 15 =
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9,   1, 2, 3, 4, 0, 6, 7, 8, 9, 5,
+    2, 3, 4, 0, 1, 7, 8, 9, 5, 6,   3, 4, 0, 1, 2, 8, 9, 5, 6, 7,
+    4, 0, 1, 2, 3, 9, 5, 6, 7, 8,   5, 9, 8, 7, 6, 0, 4, 3, 2, 1,
+    6, 5, 9, 8, 7, 1, 0, 4, 3, 2,   7, 6, 5, 9, 8, 2, 1, 0, 4, 3,
+    8, 7, 6, 5, 9, 3, 2, 1, 0, 4,   9, 8, 7, 6, 5, 4, 3, 2, 1, 0;
+  TABLE INV (0:9) S 15 = 0, 4, 3, 2, 1, 5, 6, 7, 8, 9;
+  TABLE PP (0:7, 0:9) S 15 =
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9,   1, 5, 7, 6, 2, 8, 3, 0, 9, 4,
+    5, 8, 0, 3, 7, 9, 6, 1, 4, 2,   8, 9, 1, 6, 0, 4, 3, 5, 2, 7,
+    9, 4, 5, 3, 1, 2, 6, 8, 7, 0,   4, 2, 8, 6, 5, 7, 3, 9, 0, 1,
+    2, 7, 9, 3, 8, 0, 6, 4, 1, 5,   7, 0, 4, 6, 9, 1, 3, 2, 5, 8;
+  CONSTANT ITEM DIGITS C 10 = '0123456789';
+  ITEM NUM C 14;
+  ITEM CHECK S 15;
+
+  TEST('236', 3, TRUE);
+  TEST('12345', 5, TRUE);
+  TEST('123456789012', 12, FALSE);
+
+  PROC TEST(SS, LEN, TRACE);
+    BEGIN
+    ITEM SS C 14;
+    ITEM LEN S 15;
+    ITEM TRACE B 1;
+    CHECK = VERHOEFF(SS, LEN, FALSE, TRACE);
+    PUTA(SYSOUT, 'The check digit for ''', 21);
+    PUTA(SYSOUT, SS, LEN);
+    PUTA(SYSOUT, ''' is ''', 6);
+    PUTI(SYSOUT, CHECK, 0);
+    PUTA(SYSOUT, '''', 1);
+    ENDREC(SYSOUT);
+    NUM = SS;
+    BYTE(NUM, LEN, 1) = BYTE(DIGITS, CHECK, 1);
+    VALIDATE(NUM, LEN + 1, TRACE);
+    BYTE(NUM, LEN, 1) = '9';
+    VALIDATE(NUM, LEN + 1, TRACE);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+
+  PROC VALIDATE(SS, LEN, TRACE);
+    BEGIN
+    ITEM SS C 14;
+    ITEM LEN S 15;
+    ITEM TRACE B 1;
+    ITEM OK B 1;
+    OK = VERHOEFF(SS, LEN, TRUE, TRACE) = 0;
+    PUTA(SYSOUT, 'Validation for ''', 16);
+    PUTA(SYSOUT, SS, LEN);
+    PUTA(SYSOUT, ''' -> ', 5);
+    IF OK;
+      PUTA(SYSOUT, 'correct.', 0);
+    ELSE
+      PUTA(SYSOUT, 'incorrect.', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The check digit of SS, or with VALID the checksum of SS, which is 0 for a valid number"
+  PROC VERHOEFF(SIN, LIN, VALID, TRACE) S 15;
+    BEGIN
+    ITEM SIN C 14;
+    ITEM LIN S 15;
+    ITEM VALID B 1;
+    ITEM TRACE B 1;
+    ITEM SS C 14;
+    ITEM LE S 15;
+    ITEM CC S 15;
+    ITEM NI S 15;
+    ITEM PI S 15;
+    IF TRACE;
+      BEGIN
+      IF VALID;
+        PUTA(SYSOUT, 'Validation', 0);
+      ELSE
+        PUTA(SYSOUT, 'Check digit', 0);
+      PUTA(SYSOUT, ' calculations for ''', 19);
+      PUTA(SYSOUT, SIN, LIN);
+      PUTA(SYSOUT, ''':', 2);
+      ENDREC(SYSOUT);
+      PUTA(SYSOUT, '     i  ni  p[i,ni]  c', 0);
+      ENDREC(SYSOUT);
+      PUTA(SYSOUT, '    ------------------', 0);
+      ENDREC(SYSOUT);
+      END
+    SS = SIN;
+    LE = LIN;
+    IF NOT VALID;
+      BEGIN
+      BYTE(SS, LE, 1) = '0';
+      LE = LE + 1;
+      END
+    CC = 0;
+    FOR K : LE - 1 BY -1 WHILE K >= 0;
+      BEGIN
+      NI = DIGITVAL(BYTE(SS, K, 1));
+      PI = PP((LE - 1 - K) MOD 8, NI);
+      CC = DD(CC, PI);
+      IF TRACE;
+        BEGIN
+        PUTX(SYSOUT, 4);
+        PUTI(SYSOUT, LE - 1 - K, 2);
+        PUTX(SYSOUT, 2);
+        PUTI(SYSOUT, NI, 0);
+        PUTX(SYSOUT, 6);
+        PUTI(SYSOUT, PI, 0);
+        PUTX(SYSOUT, 5);
+        PUTI(SYSOUT, CC, 0);
+        ENDREC(SYSOUT);
+        END
+      END
+    IF TRACE AND (NOT VALID);
+      BEGIN
+      PUTA(SYSOUT, '    inv[', 8);
+      PUTI(SYSOUT, CC, 0);
+      PUTA(SYSOUT, '] = ', 4);
+      PUTI(SYSOUT, INV(CC), 0);
+      ENDREC(SYSOUT);
+      END
+    IF VALID;
+      VERHOEFF = CC;
+    ELSE
+      VERHOEFF = INV(CC);
+    END
+
+  PROC DIGITVAL(CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    ITEM VV S 15;
+    VV = 0;
+    FOR J : 0 BY 1 WHILE J < 10;
+      IF BYTE(DIGITS, J, 1) = CH;
+        VV = J;
+    DIGITVAL = VV;
+    END
+END
+TERM

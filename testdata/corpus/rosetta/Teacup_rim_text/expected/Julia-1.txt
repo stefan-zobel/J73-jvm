@@ -1,0 +1,5 @@
+["aim", "ima", "mai"]
+["arc", "car", "rca"]
+["asp", "pas", "spa"]
+["ate", "eat", "tea"]
+["ips", "psi", "sip"]

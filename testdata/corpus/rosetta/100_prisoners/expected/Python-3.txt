@@ -1,0 +1,14 @@
+10000 tests of optimal vs random drawer-sampling with 10 boxes: 
+
+optimalDrawerSampling -> 35.47%
+ randomDrawerSampling -> 0.09%
+
+10000 tests of optimal vs random drawer-sampling with 100 boxes: 
+
+optimalDrawerSampling -> 30.40%
+ randomDrawerSampling -> 0.00%
+
+100000 tests of optimal vs random drawer-sampling with 100 boxes: 
+
+optimalDrawerSampling -> 31.17%
+ randomDrawerSampling -> 0.00%

@@ -1,0 +1,12 @@
+String                  | Length | All Same | First Different(Hex) | Position
+-----------------------------------------------------------------------------
+                           0        yes
+                           3        yes
+2                          1        yes
+333                        3        yes
+.55                        3        no               5   (35)           2
+tttTTT                     6        no               T   (54)           4
+4444 444k                  9        no                   (20)           5
+pépé                       4        no               é   (e9)           2
+🐶🐶🐺🐶                 4        no               🐺  (1f43a)        9
+🎄🎄🎄🎄                   4        yes

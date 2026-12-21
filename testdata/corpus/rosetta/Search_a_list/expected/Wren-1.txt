@@ -1,0 +1,21 @@
+The haystack is:
+[Zig, Zag, Wally, Ronald, Bush, Krusty, Charlie, Bush, Boz, Zag]
+
+The needle is Wally.
+The needle occurs 1 time(s) in the haystack.
+It occurs at index 2
+
+The needle is Bush.
+The needle occurs 2 time(s) in the haystack.
+It first occurs at index 4
+It last  occurs at index 7
+
+The needle is Zag.
+The needle occurs 2 time(s) in the haystack.
+It first occurs at index 1
+It last  occurs at index 9
+
+The needle is George.
+Needle not found in haystack.
+[./search_list line 5] in new(_) block argument
+[./search_list line 21] in (script)

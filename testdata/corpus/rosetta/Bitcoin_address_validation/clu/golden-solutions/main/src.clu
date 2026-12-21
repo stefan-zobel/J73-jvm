@@ -1,0 +1,54 @@
+% Rosetta Code: Bitcoin/address validation
+% https://rosettacode.org/wiki/Bitcoin/address_validation
+% Decodes the base58 address into 25 bytes (invalid if a character is not
+% in the alphabet or the number does not fit), and compares the last four
+% bytes with the first four of a double SHA-256 digest of the first 21.
+% SHA-256 comes from the CLU-digest library (on top of CLU-word32), which
+% works with 32-bit and 64-bit integers alike.
+
+bytes = array[int]
+
+% The 25 bytes of a base58 string, high byte first.
+decode58 = proc (s: string) returns (bytes) signals (invalid)
+    alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    b: bytes := bytes$fill(1, 25, 0)
+    for c: char in string$chars(s) do
+        carry: int := string$indexc(c, alphabet) - 1
+        if carry < 0 then signal invalid end
+        for i: int in int$from_to_by(25, 1, -1) do
+            carry := carry + 58 * b[i]
+            b[i] := carry // 256
+            carry := carry / 256
+        end
+        if carry ~= 0 then signal invalid end
+    end
+    return (b)
+end decode58
+
+valid = proc (address: string) returns (bool)
+    if string$size(address) < 26 cor string$size(address) > 35 then return (false) end
+    b: bytes := decode58(address)
+        except when invalid: return (false) end
+    head: bytes := bytes$new()
+    for i: int in int$from_to(1, 21) do bytes$addh(head, b[i]) end
+    check: bytes := digest$sha256(digest$sha256(head))
+    for i: int in int$from_to(1, 4) do
+        if check[i] ~= b[21 + i] then return (false) end
+    end
+    return (true)
+end valid
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    for a: string in sequence[string]$elements(sequence[string]$[
+            "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i", "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62j",
+            "1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nK9", "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62X",
+            "1ANNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i", "1A Na15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i",
+            "BZbvjr", "i55j", "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62!",
+            "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62iz", "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62izz",
+            "1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nJ9", "1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62I"]) do
+        if valid(a) then stream$putl(po, a || " : true")
+        else stream$putl(po, a || " : false")
+        end
+    end
+end start_up

@@ -1,0 +1,2 @@
+Scope/Function names and labels
+https://rosettacode.org/wiki/Scope/Function_names_and_labels

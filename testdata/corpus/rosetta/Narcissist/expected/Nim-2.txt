@@ -1,0 +1,2 @@
+./narcissist <narcissist.nim
+1

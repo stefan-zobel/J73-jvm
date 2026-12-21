@@ -1,0 +1,7 @@
+a PLUS b = a+b =                                 +468
+a MINUS b = a-b =                                 +242
+a TIMES b = a*b = a×b =                               +40115
+a DIV b = a/b = +3.141592920353982300884955752e  +0
+a OVER b = a%b = a÷b =                                   +3
+a MOD b = a%*b = a%×b = a÷×b = a÷*b =                                  +16
+a UP b = a**b = a↑b = +1.499007808785573768814747570e+288

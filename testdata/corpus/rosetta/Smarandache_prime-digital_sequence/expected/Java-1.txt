@@ -1,0 +1,7 @@
+First 25 Smarandache prime-digital sequence numbers:
+2 3 5 7 23 37 53 73 223 227 233 257 277 337 353 373 523 557 577 727 733 757 773 2237 2273 
+
+100th Smarandache prime-digital sequence number = 33223
+1,000th Smarandache prime-digital sequence number = 3273527
+10,000th Smarandache prime-digital sequence number = 273322727
+100,000th Smarandache prime-digital sequence number = 23325232253

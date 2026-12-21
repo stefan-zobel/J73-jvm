@@ -1,0 +1,4 @@
+The earthquakes from 'data.txt' with a magnitude of greater than 6 are:
+
+8/27/1883    Krakatoa            8.8
+5/18/1980    MountStHelens       7.6

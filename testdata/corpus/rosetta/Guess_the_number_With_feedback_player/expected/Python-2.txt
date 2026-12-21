@@ -1,0 +1,18 @@
+Instructions:
+Think of integer number from 0 (inclusive) to 100 (exclusive) and
+I will guess it. After each guess, I will ask you if it is less than
+or equal to some number, and you will respond with "yes" or "no".
+
+
+Is your number less than or equal to 50?no
+
+Is your number less than or equal to 75?yes
+
+Is your number less than or equal to 63?no
+
+Is your number less than or equal to 69?no
+
+Is your number less than or equal to 72?yes
+
+Is your number less than or equal to 71?no
+Your number is 72.

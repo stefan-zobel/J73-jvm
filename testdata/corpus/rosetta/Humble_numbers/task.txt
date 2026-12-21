@@ -1,0 +1,2 @@
+Humble numbers
+https://rosettacode.org/wiki/Humble_numbers

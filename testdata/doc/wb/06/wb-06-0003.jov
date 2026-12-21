@@ -1,0 +1,2 @@
+PROC name [ use-attribute ] [ ( formal-list ) ] ;
+        subroutine-body

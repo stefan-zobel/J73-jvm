@@ -1,0 +1,8 @@
+{
+ "task": "Chinese zodiac",
+ "url": "https://rosettacode.org/wiki/Chinese_zodiac",
+ "name": "chinese-zodiac",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

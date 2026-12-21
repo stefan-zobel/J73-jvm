@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM HARMONIC;
+BEGIN
+  "The first 20000 harmonic numbers, summed in floats of the default precision: the first 20,
+   and the positions of the first harmonic number above 1, 2, ..., 10. The a68j run uses
+   single-precision floats, as the default float type of this profile does, so the sums and
+   the printed digits agree."
+  TABLE HS (1:20000) F;
+  ITEM INDEX S 31;
+  ITEM RQDINT S 15 = 1;
+  ITEM RQDREAL F = 1.0;
+
+  HS(1) = 1.0;
+  FOR INDEX : 2 BY 1 WHILE INDEX <= 20000;
+    HS(INDEX) = HS(INDEX - 1) + 1.0 / (* F *)(INDEX);
+  FOR I : 1 BY 1 WHILE I <= 20;
+    BEGIN
+    PUTI(SYSOUT, I, 2);
+    PUTA(SYSOUT, ':', 1);
+    PUTF(SYSOUT, HS(I), 14, 8);
+    ENDREC(SYSOUT);
+    END
+  FOR INDEX : 1 BY 1 WHILE INDEX <= 20000;
+    IF HS(INDEX) > RQDREAL;
+      BEGIN
+      PUTA(SYSOUT, 'Position of the first harmonic number > ', 0);
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, RQDINT, 2);
+      PUTA(SYSOUT, ': ', 2);
+      PUTI(SYSOUT, INDEX, 0);
+      ENDREC(SYSOUT);
+      RQDINT = RQDINT + 1;
+      RQDREAL = RQDREAL + 1.0;
+      END
+END
+TERM

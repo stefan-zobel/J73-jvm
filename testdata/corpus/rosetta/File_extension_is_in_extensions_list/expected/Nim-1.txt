@@ -1,0 +1,6 @@
+MyData.a## → true
+MyData.tar.Gz → true
+MyData.gzip → false
+MyData.7z.backup → false
+MyData... → false
+MyData → false

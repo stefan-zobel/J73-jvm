@@ -1,0 +1,6 @@
+a = "(from the \"Wizard of OZ\")"
+b = "bears, oh my!"
+c = "lions, tigers, and"
+a = -12
+b = 0
+c = 77444

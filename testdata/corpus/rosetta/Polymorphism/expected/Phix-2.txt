@@ -1,0 +1,5 @@
+point (4,7)
+point (4,5)
+circle (4,7,8)
+circle (4,7,9)
+circle (10,11,12)

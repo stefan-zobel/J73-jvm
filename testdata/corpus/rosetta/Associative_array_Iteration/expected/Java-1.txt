@@ -1,0 +1,9 @@
+key = !, value = 3
+key = world, value = 2
+key = hello, value = 1
+key = !
+key = world
+key = hello
+value = 3
+value = 2
+value = 1

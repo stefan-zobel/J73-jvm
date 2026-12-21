@@ -1,0 +1,19 @@
+     START
+        !COMPOOL 'DATA';
+        DEF PROC FIND(CODE,TAB);
+           BEGIN
+           ITEM CODE U;
+           TABLE TAB(*);
+              BEGIN
+              ITEM TABCODE U;
+              ITEM TABVALUE F;
+              END
+           FIND = -99999.;
+           FOR I:0 BY 1 WHILE I<UBOUND(TAB,0);
+              IF CODE = TABCODE(I);
+                 BEGIN
+                 FIND = TABVALUE(I);
+                 EXIT;
+                 END
+        END
+     TERM

@@ -1,0 +1,7 @@
+Benjamini-Hochberg has cumulative error of 8.03052e-7
+Benjamini-Yekutieli has cumulative error of 3.64071e-7
+Bonferroni has cumulative error of 6.5e-8
+Hochberg has cumulative error of 2.7375e-7
+Holm has cumulative error of 2.8095e-7
+Hommel has cumulative error of 4.35302e-7
+Sidak has cumulative error of 7.26897e-10

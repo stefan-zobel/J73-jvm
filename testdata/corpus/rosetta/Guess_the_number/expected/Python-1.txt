@@ -1,0 +1,8 @@
+1    40    11    MORE
+2    40    55    less
+3    40    33    MORE
+4    40    44    less
+5    40    38    MORE
+6    40    41    less
+7    40    39    MORE
+8    40    40    win by 8 steps

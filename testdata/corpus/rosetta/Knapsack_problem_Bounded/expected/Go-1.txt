@@ -1,0 +1,13 @@
+Taking:
+  1 of 1 map
+  1 of 1 compass
+  1 of 2 water
+  2 of 2 glucose
+  3 of 3 banana
+  1 of 1 cheese
+  1 of 1 suntancream
+  1 of 1 w-overclothes
+  1 of 1 note-case
+  1 of 1 sunglasses
+  1 of 1 socks
+Value: 1010; weight: 396

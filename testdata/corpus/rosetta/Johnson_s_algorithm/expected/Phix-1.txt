@@ -1,0 +1,6 @@
+All pairs shortest paths:
+The element (i, j) is the shortest path between vertex i and vertex j.
+{{0,-5,-1,0},
+ {inf,0,4,5},
+ {inf,inf,0,1},
+ {inf,inf,inf,0}}

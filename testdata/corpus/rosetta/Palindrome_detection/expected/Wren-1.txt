@@ -1,0 +1,7 @@
+Are the following palindromes?
+  rotor => true
+  rosetta => false
+  step on no pets => true
+  été => true
+  wren => false
+  🦊😀🦊 => true

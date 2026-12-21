@@ -1,0 +1,2 @@
+$ ./dome max_window_dimensions.wren
+Maximum window dimensions are 1853 x 1018

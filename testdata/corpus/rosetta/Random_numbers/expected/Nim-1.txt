@@ -1,0 +1,5 @@
+mean: 1.01294    stdDev: 0.49692
+mean: 1.00262    stdDev: 0.50028
+mean: 0.99878    stdDev: 0.49662
+mean: 0.99830    stdDev: 0.49820
+mean: 1.00658    stdDev: 0.49703

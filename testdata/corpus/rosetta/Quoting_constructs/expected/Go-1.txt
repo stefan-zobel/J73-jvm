@@ -1,0 +1,13 @@
+97 39
+abc "ab c"
+
+first"
+second'
+third"
+
+This is one way of including a ` in a raw string literal.
+1234
+
+There are 3 quoting constructs in Go.
+There are 3 quoting constructs in Go.
+There are 3 quoting constructs in Go.

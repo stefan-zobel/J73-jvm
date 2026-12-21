@@ -1,0 +1,2 @@
+OLE automation
+https://rosettacode.org/wiki/OLE_automation

@@ -1,0 +1,23 @@
+TABLE LEAGUE ENCAPSULATION;
+      BEGIN
+      EXPORTS TEAM;
+      ITEM LEAGUENAME C 10;
+      TABLE RULES (100);
+            ITEM RULENO C 20;
+      TABLE TEAM (10);
+            BEGIN
+            ITEM NAME C 15;
+            ITEM CITY C 15;
+            TABLE RECORD;
+                  BEGIN
+                  TABLE WINS;
+                  BEGIN
+                  ITEM SHUTOUTS U;
+                  ITEM OTHER U;
+                  END
+            ITEM LOSSES U;
+            END
+      ITEM OWNER C 15;
+      END
+...
+END

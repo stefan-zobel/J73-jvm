@@ -1,0 +1,19 @@
+usr@host:~/rosetta/julia$ julia
+               _
+   _       _ _(_)_     |  A fresh approach to technical computing
+  (_)     | (_) (_)    |  Documentation: http://docs.julialang.org
+   _ _   _| |_  __ _   |  Type "help()" for help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 0.3.7 (2015-03-23 21:36 UTC)
+ _/ |\__'_|_|_|\__'_|  |  Official http://julialang.org release
+|__/                   |  x86_64-linux-gnu
+
+julia> function strcat(a::String, b::String, sep::String)
+                  a*(sep^2)*b
+       end
+strcat (generic function with 1 method)
+
+julia> strcat("rosetta", "code", "_")
+"rosetta__code"
+
+julia>

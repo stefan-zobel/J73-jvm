@@ -1,0 +1,7 @@
+$ ./one_time_pad --length 5 --key-size 128 mypad
+New one-time pad written to mypad.1tp
+$ head mypad.1tp
+#one-time pad
+#name=mypad.1tp
+#size=5
+73BA79D1E6E153...

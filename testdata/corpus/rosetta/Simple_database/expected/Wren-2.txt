@@ -1,0 +1,21 @@
+$ wren Simple_database.wren add item1 2021-03-01
+$ wren Simple_database.wren add item2 2021-04-01
+$ wren Simple_database.wren add item3 2021-05-01 cat3
+$ wren Simple_database.wren add item4 2021-06-01 cat3
+$ wren Simple_database.wren add item5 2021-07-01 cat3
+$ wren Simple_database.wren latest
+[item5, 2021-07-01, cat3]
+$ wren Simple_database.wren latest none
+[item2, 2021-04-01, none]
+$ wren Simple_database.wren latest cat4
+There are no records for category 'cat4'.
+$ wren Simple_database.wren all
+Records in 'Simple_database' table:
+
+name   date        category  
+-----  ----------  --------  
+item1  2021-03-01  none      
+item2  2021-04-01  none      
+item3  2021-05-01  cat3      
+item4  2021-06-01  cat3      
+item5  2021-07-01  cat3     

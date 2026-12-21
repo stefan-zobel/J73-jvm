@@ -1,0 +1,8 @@
+{
+ "task": "Eban numbers",
+ "url": "https://rosettacode.org/wiki/Eban_numbers",
+ "name": "eban-numbers",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

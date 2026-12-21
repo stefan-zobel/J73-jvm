@@ -1,0 +1,21 @@
+"for"
+Normal                                     : {-2,-1,0,1,2}
+Zero increment                             : for loop error, step is 0
+Increments away from stop value            : {}
+First increment is beyond stop value       : {-2}
+Start more than stop: positive increment   : {}
+Start equal stop: positive increment       : {2}
+Start equal stop: negative increment       : {2}
+Start equal stop: zero increment           : for loop error, step is 0
+Start equal stop equal zero: zero increment: for loop error, step is 0
+
+"while"
+Normal                                     : {-2,-1,0,1,2}
+Zero increment                             : {-2,-2,-2,-2,-2,-2,-2,-2,-2,-2}
+Increments away from stop value            : {}
+First increment is beyond stop value       : {-2}
+Start more than stop: positive increment   : {}
+Start equal stop: positive increment       : {2}
+Start equal stop: negative increment       : {2}
+Start equal stop: zero increment           : {2,2,2,2,2,2,2,2,2,2}
+Start equal stop equal zero: zero increment: {0,0,0,0,0,0,0,0,0,0}

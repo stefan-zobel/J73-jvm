@@ -1,0 +1,10 @@
+ Multiplying 17 by 34 using Ethiopian multiplication:
+
+      17       34       ->       17       34
+       8       68       ->        8       --
+       4      136       ->        4      ---
+       2      272       ->        2      ---
+       1      544       ->        1      544
+                                        ====
+                                         578
+ 578

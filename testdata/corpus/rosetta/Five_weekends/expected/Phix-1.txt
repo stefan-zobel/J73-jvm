@@ -1,0 +1,14 @@
+Found 201 months with five full weekends
+1901 : March
+1902 : August
+1903 : May
+1904 : January, July
+1905 : December
+ ...
+2095 : July
+2097 : March
+2098 : August
+2099 : May
+2100 : January, October
+Found 29 years with no month having 5 weekends:
+{1900,1906,1917,1923,1928,"..",2068,2074,2085,2091,2096}

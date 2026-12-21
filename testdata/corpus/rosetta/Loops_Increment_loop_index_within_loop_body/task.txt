@@ -1,0 +1,2 @@
+Loops/Increment loop index within loop body
+https://rosettacode.org/wiki/Loops/Increment_loop_index_within_loop_body

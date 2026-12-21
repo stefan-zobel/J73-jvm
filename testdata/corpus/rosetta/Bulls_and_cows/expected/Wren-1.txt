@@ -1,0 +1,22 @@
+All guesses should have exactly 4 distinct digits excluding zero.
+Keep guessing until you guess the chosen number (maximum 20 valid guesses).
+Enter 'q' to quit at any time.
+
+Enter your guess : 1234
+Your score for this guess:  Bulls = 1  Cows = 1
+Enter your guess : 1567
+Your score for this guess:  Bulls = 0  Cows = 1
+Enter your guess : 8239
+Your score for this guess:  Bulls = 2  Cows = 1
+Enter your guess : 8294
+Your score for this guess:  Bulls = 2  Cows = 0
+Enter your guess : 8273
+Your score for this guess:  Bulls = 3  Cows = 0
+Enter your guess : 8275
+Your score for this guess:  Bulls = 2  Cows = 1
+Enter your guess : 8263
+Your score for this guess:  Bulls = 3  Cows = 0
+Enter your guess : 8213
+Your score for this guess:  Bulls = 3  Cows = 0
+Enter your guess : 8253
+You've won with 9 valid guesses!

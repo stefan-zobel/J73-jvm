@@ -1,0 +1,2 @@
+Safe addition
+https://rosettacode.org/wiki/Safe_addition

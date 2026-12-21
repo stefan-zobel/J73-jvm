@@ -1,0 +1,6 @@
+Line: 84: Duplicate date: 1990-03-25
+Line: 455: Duplicate date: 1991-03-31
+Line: 819: Duplicate date: 1992-03-29
+Line: 1183: Duplicate date: 1993-03-28
+Line: 1910: Duplicate date: 1995-03-26
+5471 lines in readings.txt, 5013 have all instruments in a good state.

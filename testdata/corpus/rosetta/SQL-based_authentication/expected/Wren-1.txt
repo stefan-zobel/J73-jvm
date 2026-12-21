@@ -1,0 +1,2 @@
+User with correct password: true
+User with incorrect password: false

@@ -1,0 +1,6 @@
+flat_mapreduce(arr) = Any[1, 2, 3, 4, 5, 6, 7, 8]
+flat_recursion(arr) = Any[1, 2, 3, 4, 5, 6, 7, 8]
+flat_iterators(arr) = [1, 2, 3, 4, 5, 6, 7, 8]
+  14.163 μs (131 allocations: 4.27 KiB)
+  500.824 ns (4 allocations: 176 bytes)
+  28.223 μs (133 allocations: 4.33 KiB)

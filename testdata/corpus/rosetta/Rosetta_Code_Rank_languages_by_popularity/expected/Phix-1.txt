@@ -1,0 +1,22 @@
+Downloading rc_cache\languages.htm...
+Downloading rc_cache\categories.htm...
+  1: 1,156 - Go
+  2: 1,092 - Phix
+  3: 1,090 - Perl 6
+  4: 1,074 - Julia
+  5: 1,066 - Python
+  6: 1,046 - Kotlin
+  7: 1,026 - Perl
+  8: 991 - Racket
+  9: 953 - C
+ 10: 945 - J
+ 11: 943 - Zkl
+ 12: 930 - Tcl
+ 13: 915 - REXX
+ 14: 910 - Java
+ 15: 897 - Ruby
+ 16: 892 - D
+ 17: 872 - Haskell
+ 18: 816 - Sidef
+ 19: 814 - Scala
+ 20: 786 - C sharp

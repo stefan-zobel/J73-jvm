@@ -1,0 +1,6 @@
+$ ./client_partition
+Calling Foo...
+Calling Bar:  1
+$ ./client_partition
+Calling Foo...
+Calling Bar:  2

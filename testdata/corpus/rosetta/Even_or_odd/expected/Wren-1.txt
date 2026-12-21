@@ -1,0 +1,3 @@
+Tests    : 10   11   0    57   34   -23  -42 
+Method 1 : even odd  even odd  even odd  even
+Method 2 : even odd  even odd  even odd  even

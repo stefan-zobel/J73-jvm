@@ -1,0 +1,26 @@
+You are in room 1 with 5 arrows left
+The adjacent rooms are 2, 3, 4
+You hear a rustling.
+
+Choose an adjacent room: 2
+Walk or shoot (w/s): w
+
+You are in room 2 with 5 arrows left
+The adjacent rooms are 1, 5, 6
+
+Choose an adjacent room: 5
+Walk or shoot (w/s): w
+
+You are in room 5 with 5 arrows left
+The adjacent rooms are 2, 9, 11
+
+Choose an adjacent room: 9
+Walk or shoot (w/s): w
+
+You are in room 9 with 5 arrows left
+The adjacent rooms are 4, 5, 15
+You smell something terrible nearby.
+
+Choose an adjacent room: 15
+Walk or shoot (w/s): s
+You have killed the Wumpus and won the game!!

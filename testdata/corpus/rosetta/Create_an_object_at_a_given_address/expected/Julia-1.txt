@@ -1,0 +1,4 @@
+The address of intspace is Ptr{Void} @0x0000000007271030
+intspace is 42, memory at Ptr{Void} @0x0000000007271030, reference value 42
+Now, intspace is 123456, memory at Ptr{Void} @0x0000000007271030, reference value 123456
+Now, intspace is 7890, memory at Ptr{Void} @0x0000000007271030, reference value 7890

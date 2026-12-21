@@ -1,0 +1,8 @@
+{
+ "task": "Jacobi symbol",
+ "url": "https://rosettacode.org/wiki/Jacobi_symbol",
+ "name": "jacobi-symbol",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

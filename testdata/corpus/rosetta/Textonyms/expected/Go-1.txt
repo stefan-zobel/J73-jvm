@@ -1,0 +1,6 @@
+There are 13085 words in "wordlist" which can be represented by the digit key mapping.
+They require 11932 digit combinations to represent them.
+661 digit combinations represent Textonyms.
+
+The numbers mapping to the most words map to 15 words each:
+	 27 maps to: AP, AQ, AR, AS, Ar, As, BP, BR, BS, Br, CP, CQ, CR, Cr, Cs

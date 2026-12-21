@@ -1,0 +1,13 @@
+Rover is a dog with brown fur
+Tweety is a bird with a wingspan of 3
+Serialized into 57 bytes
+[
+    Dog {
+        name: "Rover",
+        color: "brown"
+    },
+    Bird {
+        name: "Tweety",
+        wingspan: 3
+    }
+]

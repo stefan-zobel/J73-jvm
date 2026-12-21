@@ -1,0 +1,2 @@
+Apéry's constant
+https://rosettacode.org/wiki/Apéry's_constant

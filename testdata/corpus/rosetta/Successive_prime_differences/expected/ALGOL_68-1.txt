@@ -1,0 +1,27 @@
+For primes up to 1000000...
+  Found 8169 prime sequence(s) that differ by: [ 2 ]
+    first: [ 3 5 ]    last: [ 999959 999961 ]
+
+  Found 1 prime sequence(s) that differ by: [ 1 ]
+    first: [ 2 3 ]    last: [ 2 3 ]
+
+  Found 1 prime sequence(s) that differ by: [ 2 2 ]
+    first: [ 3 5 7 ]    last: [ 3 5 7 ]
+
+  Found 1393 prime sequence(s) that differ by: [ 2 4 ]
+    first: [ 5 7 11 ]    last: [ 999431 999433 999437 ]
+
+  Found 1444 prime sequence(s) that differ by: [ 4 2 ]
+    first: [ 7 11 13 ]    last: [ 997807 997811 997813 ]
+
+  Found 306 prime sequence(s) that differ by: [ 6 4 2 ]
+    first: [ 31 37 41 43 ]    last: [ 997141 997147 997151 997153 ]
+
+  Found 68 prime sequence(s) that differ by: [ 2 4 6 8 ]
+    first: [ 347 349 353 359 367 ]    last: [ 984911 984913 984917 984923 984931 ]
+
+  Found 11 prime sequence(s) that differ by: [ 2 4 6 8 10 ]
+    first: [ 13901 13903 13907 13913 13921 13931 ]    last: [ 954257 954259 954263 954269 954277 954287 ]
+
+  Found 1 prime sequence(s) that differ by: [ 32 16 8 4 2 ]
+    first: [ 148091 148123 148139 148147 148151 148153 ]    last: [ 148091 148123 148139 148147 148151 148153 ]

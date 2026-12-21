@@ -1,0 +1,3 @@
+Plain  : The quick brown fox jumps over the lazy dog
+Encoded: tFq oERJp wbQYh OQM AEDWL QSqb kFq nINT xQC
+Decoded: The quick brown fox jumps over the lazy dog

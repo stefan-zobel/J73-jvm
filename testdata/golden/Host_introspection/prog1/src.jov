@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM HOSTINFO;
+BEGIN
+  "The sizes of a character and of the default integer type of the implementation, from the
+   size functions applied to type names (6.3.8): the BITSIZE of S NN is NN + 1, where S without
+   a size has INTPRECISION bits (2.1.1.1); the BITSIZE of C 1 is BITSINBYTE."
+  TYPE WORD S;
+  TYPE CHARACTER C 1;
+
+  PUTA(SYSOUT, 'bits per char: ', 15);
+  PUTI(SYSOUT, BITSIZE(CHARACTER), 3);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'bits per int: ', 14);
+  PUTI(SYSOUT, BITSIZE(WORD), 4);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'chars per int: ', 15);
+  PUTI(SYSOUT, BYTESIZE(WORD), 3);
+  ENDREC(SYSOUT);
+END
+TERM

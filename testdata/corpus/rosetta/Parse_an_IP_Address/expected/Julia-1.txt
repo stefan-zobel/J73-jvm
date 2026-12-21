@@ -1,0 +1,24 @@
+Processing ip v4 127.0.0.1
+For input 127.0.0.1, IP in hex is 7f000001, address space IPv4, port none.
+Processing ip v4 127.0.0.1
+For input 127.0.0.1:80, IP in hex is 7f000001, address space IPv4, port 80.
+Processing ip v6 ::1
+For input ::1, IP in hex is 1, address space IPv6, port none.
+Processing ip v6 ::1
+For input [::1]:80, IP in hex is 1, address space IPv6, port 80.
+Processing ip v6 2605:2700:0:3::4713:93e3
+For input 2605:2700:0:3::4713:93e3, IP in hex is 260527000000000300000000471393e3, address space IPv6, port none.
+Processing ip v6 2605:2700:0:3::4713:93e3
+For input [2605:2700:0:3::4713:93e3]:80, IP in hex is 260527000000000300000000471393e3, address space IPv6, port 80.
+Processing ip v6 ::ffff:192.168.173.22
+For input ::ffff:192.168.173.22, IP in hex is ffffc0a8ad16, address space IPv6, port none.
+Processing ip v6 ::ffff:192.168.173.22
+For input [::ffff:192.168.173.22]:80, IP in hex is ffffc0a8ad16, address space IPv6, port 80.
+Processing ip v6 1::
+For input 1::, IP in hex is 10000000000000000000000000000, address space IPv6, port none.
+Processing ip v6 1::
+For input [1::]:80, IP in hex is 10000000000000000000000000000, address space IPv6, port 80.
+Processing ip v6 ::
+For input ::, IP in hex is 0, address space IPv6, port none.
+Processing ip v6 ::
+For input [::]:80, IP in hex is 0, address space IPv6, port 80.

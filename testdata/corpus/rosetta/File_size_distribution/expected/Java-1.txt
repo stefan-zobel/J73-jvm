@@ -1,0 +1,12 @@
+File size distribution for directory ".":
+
+File size in bytes | Number of files | Percentage
+-------------------------------------------------
+   10^0 to 10^1              1            0.2%
+   10^1 to 10^2              1            0.2%
+   10^2 to 10^3              5            1.1%
+   10^3 to 10^4              3            0.6%
+   10^4 to 10^5            161           34.0%
+   10^5 to 10^6            196           41.4%
+   10^6 to 10^7             98           20.7%
+   10^7 to 10^8              9            1.9%

@@ -1,0 +1,8 @@
+{
+ "task": "Angle difference between two bearings",
+ "url": "https://rosettacode.org/wiki/Angle_difference_between_two_bearings",
+ "name": "angle-difference-between-two-bearings",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.43
+}

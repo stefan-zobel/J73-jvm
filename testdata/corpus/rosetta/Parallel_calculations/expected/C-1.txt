@@ -1,0 +1,8 @@
+thread 1: found larger: 47 of 12878893
+thread 0: not larger:   3 of 12757923
+thread 0: not larger:   47 of 12878611
+thread 3: not larger:   3 of 197622519
+thread 2: not larger:   29 of 15808973
+thread 2: not larger:   7 of 15780709
+thread 1: not larger:   3 of 12757923
+Largest factor: 47 of 12878893

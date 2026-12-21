@@ -1,0 +1,10 @@
+{
+ "task": "Abelian sandpile model",
+ "url": "https://rosettacode.org/wiki/Abelian_sandpile_model",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Abelian_sandpile_model/a68/abelian-sandpile-model",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. One procedure serves both piles through a formal output table with * dimensions and UBOUND (6.3.9)"
+}

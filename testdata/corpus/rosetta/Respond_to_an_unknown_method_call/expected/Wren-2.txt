@@ -1,0 +1,7 @@
+Foo called.
+Bar called.
+Test does not implement 'baz()'.
+Try and continue anyway y/n ? n
+Decided to abort due to missing method.
+[./respond_to_unknown line 16] in missingMethod(_)
+[./respond_to_unknown line 31] in (script)

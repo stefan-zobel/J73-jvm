@@ -1,0 +1,34 @@
+$ ./oldrus test
+A correct use is oldrus [amount] [unit].
+$ ./oldrus test test
+The correct units are: meter, sazhen, vershok, fut, diuym, kilometer, tochka, arshin, liniya, piad, versta, milia, centimeter.
+$ ./oldrus 1 meter
+1 meter to:
+	kilometer: 0.001
+	liniya: 393.70078
+	diuym: 39.37008
+	centimeter: 100.0
+	fut: 3.28084
+	arshin: 1.4060743
+	piad: 5.624297
+	tochka: 3937.0076
+	versta: 0.0009373828
+	meter: 1.0
+	sazhen: 0.4686914
+	vershok: 22.497189
+	milia: 0.00013391183
+$ ./oldrus 5 versta
+5 versta to:
+	versta: 5.0
+	arshin: 7500.0
+	kilometer: 5.334
+	diuym: 210000.0
+	centimeter: 533400.0
+	sazhen: 2500.0
+	liniya: 2100000.0
+	piad: 30000.0
+	tochka: 20999998.0
+	vershok: 120000.0
+	fut: 17500.0
+	milia: 0.71428573
+	meter: 5334.0

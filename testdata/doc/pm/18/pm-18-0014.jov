@@ -1,0 +1,29 @@
+ PROC CALCULATE;
+   BEGIN
+   DEFINE T1(A,B) "!A/!B**EXP";
+
+   ( declarations and statements )
+
+   PROC COMP1;
+      BEGIN
+      DEFINE EXP "2";
+
+      ( declarations and statements )
+
+      XCOORD = T1(YCOORD,5);
+
+      ( statements )
+
+      END
+   PROC COMP2;
+      BEGIN
+      DEFINE EXP "5";
+
+      ( declarations and statements )
+
+      XCOORD = T1(YCOORD,5);
+
+      ( statements )
+
+      END
+   END

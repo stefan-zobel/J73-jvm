@@ -1,0 +1,12 @@
+>> WP tree
+searching for (9, 2)
+found (8, 1) dist 1.41421
+seen 3 nodes
+
+>> Million tree
+searching for (0.29514, 0.897237, 0.941998)
+found (0.296093, 0.896173, 0.948082) dist 0.00624896
+seen 44 nodes
+
+>> Million tree
+visited 4271442 nodes for 100000 random findings (42.714420 per lookup)

@@ -1,0 +1,7 @@
+DEFINE T1(A,B)  "!A/!B**EXP";
+
+DEFINE EXP  "2";
+
+T1(XPOINT,YPOINT) yields XPOINT/YPOINT**EXP
+
+                           then  XPOINT/YPOINT**2

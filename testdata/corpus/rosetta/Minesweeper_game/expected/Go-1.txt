@@ -1,0 +1,104 @@
+h or ? - this help,
+c x y  - clear cell (x,y),
+m x y  - marks (toggles) cell (x,y),
+n      - start a new game,
+q      - quit/resign the game,
+where x is the (horizontal) column number and y is the (vertical) row number.
+
+Grid has 2 mine(s), 0 mine(s) marked.
+     123456
+     ------
+   1:......
+   2:......
+   3:......
+   4:......
+
+>c 1 1
+Grid has 2 mine(s), 0 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111.
+   4: 1....
+
+>m 6 3
+Grid has 2 mine(s), 1 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111?
+   4: 1....
+
+>c 6 4
+Grid has 2 mine(s), 1 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111?
+   4: 1...1
+
+>c 5 4
+Grid has 2 mine(s), 1 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111?
+   4: 1..11
+
+>c 4 4
+Grid has 2 mine(s), 1 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111?
+   4: 1.111
+
+>m 3 4
+Grid has 2 mine(s), 2 mine(s) marked.
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111?
+   4: 1?111
+You won!
+     123456
+     ------
+   1:      
+   2:    11
+   3: 1111Y
+   4: 1Y111
+You found 2 out of 2 mine(s).
+Another game (y/n)? : y
+Grid has 3 mine(s), 0 mine(s) marked.
+     123456
+     ------
+   1:......
+   2:......
+   3:......
+   4:......
+
+>c 1 1
+Grid has 3 mine(s), 0 mine(s) marked.
+     123456
+     ------
+   1:1.....
+   2:......
+   3:......
+   4:......
+
+>c 1 3
+Kaboom! You lost!
+     123456
+     ------
+   1:1.....
+   2:N.....
+   3:x.....
+   4:.N....
+You found 0 out of 3 mine(s).
+Another game (y/n)? : n

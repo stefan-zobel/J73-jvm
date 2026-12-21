@@ -1,0 +1,15 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Introspection", ALGOL 68 solution introspection-4.alg.
+  https://rosettacode.org/wiki/Introspection#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/introspection-4.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+{!/usr/local/bin/a68g --script }
+
+[]int x = (5,4,3,2,1);
+
+print(("x =", x, new_line));
+print(("LWB x =", LWB x, ", UPB x = ",UPB x, new_line))
+)

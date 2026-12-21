@@ -1,0 +1,141 @@
+Unimplemented in Julia:
+
+Unimplemented in C++:
+Active Directory/Connect
+Active Directory/Search for a user
+Animated Spinners
+Apéry's constant
+Autogram checker
+Bitmap/Bézier curves/Cubic
+Bitmap/Bézier curves/Quadratic
+Bitmap/Histogram
+Bitmap/Midpoint circle algorithm
+Bitmap/PPM conversion through a pipe
+Bitmap/Read a PPM file
+Bitmap/Read an image through a pipe
+Calendar - for "REAL" programmers
+Call a function in a shared library
+Canny edge detector
+Chat server
+Check input device is a terminal
+Check Machin-like formulas
+Color of a screen pixel
+Color quantization
+Colour pinstripe/Printer
+Compiler/AST interpreter
+Compiler/code generator
+Compiler/Simple file inclusion pre processor
+Compiler/syntax analyzer
+Death Star
+Display an outline as a nested table
+Distributed programming
+Draw a pixel
+Draw a rotating cube
+Echo server
+Erdős–Woods numbers
+Events
+Executable library
+Execute Computer/Zero
+Exponentiation with infix operators in (or operating on) the base
+Formal power series
+Function frequency
+Gotchas
+Grayscale image
+GSTrans string conversion
+GUI/Maximum window dimensions
+Harriss Spiral
+Home primes
+Hough transform
+HTTPS
+HTTPS/Authenticated
+HTTPS/Client-authenticated
+Idiomatically determine all the characters that can be used for symbols
+Idiomatically determine all the lowercase and uppercase letters
+Image convolution
+Index finite lists of positive integers
+Interactive programming (repl)
+Joystick position
+JSON pointer
+Jury stability criterion
+K-means++ clustering
+Keyboard input/Flush the keyboard buffer
+Keyboard input/Keypress check
+Keyboard macros
+Knuth's power tree
+Least m such that n! + m is prime
+Machine code
+Matrix digital rain
+Median filter
+Metaprogramming
+Naming conventions
+Narcissist
+Numerical and alphabetical suffixes
+OLE automation
+One-time pad
+One-two primes
+OpenGL
+Pathological floating point problems
+Pell numbers
+Penta-power prime seeds
+Pentagram
+Peripheral drift illusion
+Pi to 1 million digits
+Pinstripe/Printer
+Play recorded sounds
+Pragmatic directives
+Prime reciprocal sum
+Primes: n*2^m+1
+Punched cards
+Quad-power prime seeds
+Random sentence from book
+Rational calculator
+Reflection/Get source
+Reflection/List methods
+Reflection/List properties
+Retrieve and search chat history
+Rosetta Code/Count examples
+Rosetta Code/Find bare lang tags
+Rosetta Code/Find unimplemented tasks
+Rosetta Code/Fix code tags
+Rosetta Code/Rank languages by number of users
+Routh–Hurwitz stability criterion
+RSA code
+Runtime evaluation
+Runtime evaluation/In an environment
+Scope modifiers
+Scope/Function names and labels
+Send an unknown method call
+Shell one-liner
+Simple turtle graphics
+Simulate input/Keyboard
+Simulate input/Mouse
+Smallest number k such that k+2^m is composite for all m less than k
+Smith–Waterman algorithm
+SOAP
+Speech synthesis
+Spinning rod animation/Text
+SQL-based authentication
+Stack traces
+Start from a main routine
+Suffixation of decimal numbers
+Superellipse
+Syntax highlighting using Mediawiki formatting
+Terminal control/Cursor movement
+Terminal control/Dimensions
+Terminal control/Inverse video
+Terminal control/Positional read
+Terminal control/Preserve screen
+Terminal control/Unicode output
+Topic variable
+Transliterate English text using the Greek alphabet
+Triangular numbers
+Ultra useful primes
+Unicode strings
+Universal Lambda Machine
+Variadic fixed-point combinator
+Video display modes
+Wavelet Matrix
+Window creation/X11
+Window management
+Wolstenholme numbers
+Yahoo! search interface

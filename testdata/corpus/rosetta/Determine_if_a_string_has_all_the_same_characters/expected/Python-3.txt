@@ -1,0 +1,9 @@
+Consistency tests of seven strings:
+
+        '' -> consistent
+     '   ' -> consistent
+       '2' -> consistent
+     '333' -> consistent
+     '.55' -> inconsistent '5' (0x35) at char 2
+  'tttTTT' -> inconsistent 'T' (0x54) at char 4
+'4444 444' -> inconsistent ' ' (0x20) at char 5

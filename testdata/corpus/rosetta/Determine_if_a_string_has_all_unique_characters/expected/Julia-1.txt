@@ -1,0 +1,11 @@
+String                            | Length | All Unique | First Duplicate (Hex) | Positions
+-------------------------------------------------------------------------------------------
+                                      0          yes
+.                                     1          yes
+abcABC                                6          yes
+XYZ ZYX                               7          no             X  (58)            1   7
+1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ  36         no             0  (30)            10  25
+hétérogénéité                         13         no             é  (e9)            2   4
+🎆🎃🎇🎈                             4          yes
+😍😀🙌💃😍🙌                        6          no           😍  (1f60d)         1   5
+🐠🐟🐡🦈🐬🐳🐋🐡                   8          no           🐡  (1f421)         3   8

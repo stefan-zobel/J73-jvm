@@ -1,0 +1,18 @@
+TYPE LISTYPE TABLE;
+        BEGIN
+        ITEM VALUE U;
+        ITEM ANSWER B 4;
+        ITEM NEXTOPTR P LISTYPE;
+        END
+ITEM LISTPTR P LISTYPE;
+ITEM TAILPTR P LISTYPE;
+
+LISTPTR = NEW'LISTYPE;                          (one link)
+TAILPTR = LISTPTR;                              (three times do:)
+FOR I : 1 BY 1 WHILE I <= 3;
+        BEGIN
+        NEXTOPTR @ TAILPTR = NEW'LISTYPE;       (add new link to end)
+        TAILPTR = NEXTOPTR @ TAILPTR;           (move temporary ptr)
+        END
+NEXTOPTR @ TAILPTR = NULL;                      (set ptr at end to
+                                                 NULL)

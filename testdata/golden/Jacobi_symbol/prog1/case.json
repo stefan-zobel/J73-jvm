@@ -1,0 +1,10 @@
+{
+ "task": "Jacobi symbol",
+ "url": "https://rosettacode.org/wiki/Jacobi_symbol",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Jacobi_symbol/a68/jacobi-symbol",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

@@ -1,0 +1,9 @@
+Perimeter comparison:
+P(8, 1, 3) is same as R(1, 3, 8)
+U(18, 8, 14, 10, 12, 17, 19) is same as V(8, 14, 10, 12, 17, 19, 18)
+
+Conversion from edge to perimeter format:
+E: (1, 11, 7)
+F: (1, 17, 23, 11)
+G: (18, 8, 14, 10, 12, 17, 19)
+H: Invalid edge list

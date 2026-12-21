@@ -1,0 +1,13 @@
+TIO.RUN
+Getting 2 elements of 3 different
+[0,0]{iced,iced}[1,0]{jam,iced}[2,0]{plain,iced}[1,1]{jam,jam}[2,1]{plain,jam}[2,2]{plain,plain}
+
+Getting 3 elements of 3 different
+[0,0,0]{iced,iced,iced}[1,0,0]{jam,iced,iced}[2,0,0]{plain,iced,iced}[1,1,0]{jam,jam,iced}[2,1,0]{plain,jam,iced}[2,2,0]{plain,plain,iced}[1,1,1]{jam,jam,jam}[2,1,1]{plain,jam,jam}[2,2,1]{plain,plain,jam}[2,2,2]{plain,plain,plain}
+
+Getting 3 elements of 10 different
+       220         0 ms
+Getting 9 elements of 10 different
+     48620         0 ms
+Getting 15 elements of 16 different
+ 155117520       735 ms

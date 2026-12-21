@@ -1,0 +1,10 @@
+{
+ "task": "Forward difference",
+ "url": "https://rosettacode.org/wiki/Forward_difference",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Forward_difference/a68/forward-difference",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The differences replace the list in place; the values are 1750A floats under this profile, printed with PUTF in fields of seven"
+}

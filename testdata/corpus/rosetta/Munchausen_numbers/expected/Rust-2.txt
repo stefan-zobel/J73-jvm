@@ -1,0 +1,4 @@
+Munchausen number found: 0
+Munchausen number found: 1
+Munchausen number found: 3435
+Munchausen numbers below 100000: [0, 1, 3435]

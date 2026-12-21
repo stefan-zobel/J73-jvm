@@ -1,0 +1,2 @@
+Non-continuous subsequences
+https://rosettacode.org/wiki/Non-continuous_subsequences

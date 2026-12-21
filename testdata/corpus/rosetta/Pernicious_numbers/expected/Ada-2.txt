@@ -1,0 +1,6 @@
+> time ./count_pernicious 
+ 1421120880
+
+real    0m33.375s
+user    0m33.372s
+sys     0m0.000s

@@ -1,0 +1,3 @@
+Yes: The quick brown fox jumps over the lazy dog.
+Yes: Watch "Jeopardy!", Alex Trebek's fun TV quiz game.
+No:  Not a pangram.

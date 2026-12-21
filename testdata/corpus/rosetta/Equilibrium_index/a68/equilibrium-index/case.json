@@ -1,0 +1,8 @@
+{
+ "task": "Equilibrium index",
+ "url": "https://rosettacode.org/wiki/Equilibrium_index",
+ "name": "equilibrium-index",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

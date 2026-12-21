@@ -1,0 +1,31 @@
+Avalanche reduction to stable state:
+4 3 3
+3 1 2
+0 2 3
+ ==> 
+2 1 0
+0 3 3
+1 2 3
+
+Commutativity of addition
+
+Sandpile1 + Sandpile2:
+3 3 3
+3 1 2
+0 2 3
+Sandpile2 + Sandpile1:
+3 3 3
+3 1 2
+0 2 3
+Sandpile1 + Sandpile2 = Sandpile2 + Sandpile1: true
+
+Identity Sandpile
+
+Sandpile3 + Sandpile3_id:
+3 3 3
+3 3 3
+3 3 3
+Sandpile3_id + Sandpile3_id:
+2 1 2
+1 0 1
+2 1 2

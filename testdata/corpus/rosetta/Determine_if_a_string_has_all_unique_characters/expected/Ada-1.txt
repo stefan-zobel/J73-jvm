@@ -1,0 +1,10 @@
+Input = "", length = 0
+ All characters are unique.
+Input = ".", length = 1
+ All characters are unique.
+Input = "abcABC", length = 6
+ All characters are unique.
+Input = "XYZ ZYX", length = 7
+ First duplicate at positions 1 and 7, character = 'X', hex = 16#58#
+Input = "1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ", length = 36
+ First duplicate at positions 10 and 25, character = '0', hex = 16#30#

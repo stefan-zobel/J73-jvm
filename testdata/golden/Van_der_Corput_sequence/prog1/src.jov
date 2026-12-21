@@ -1,0 +1,64 @@
+START !COMPOOL ('J73IO');
+PROGRAM VANDERCORPUT;
+BEGIN
+  ITEM NUM S 15;
+  ITEM DEN S 15;
+  FOR B : 2 BY 1 WHILE B <= 5;
+    BEGIN
+    PUTA(SYSOUT, 'base ', 5); PUTI(SYSOUT, B, 0); PUTA(SYSOUT, ':', 1);
+    FOR I : 0 BY 1 WHILE I <= 9;
+      BEGIN
+      VC(I, B : NUM, DEN);
+      PUTFRAC(NUM, DEN);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  "The NN-th element of the van der Corput sequence in base BASE, as a reduced fraction"
+  PROC VC (NN, BASE : NUM, DEN);
+    BEGIN
+    ITEM NN S 15;
+    ITEM BASE S 15;
+    ITEM NUM S 15;
+    ITEM DEN S 15;
+    ITEM RR S 15;
+    ITEM PP S 15;
+    ITEM QQ S 15;
+    ITEM TT S 15;
+    RR = NN;
+    PP = 0;
+    QQ = 1;
+    WHILE RR <> 0;
+      BEGIN
+      PP = PP * BASE + RR MOD BASE;
+      QQ = QQ * BASE;
+      RR = RR / BASE;
+      END
+    NUM = PP;
+    DEN = QQ;
+    WHILE PP <> 0;
+      BEGIN
+      TT = QQ MOD PP;
+      QQ = PP;
+      PP = TT;
+      END
+    NUM = NUM / QQ;
+    DEN = DEN / QQ;
+    END
+
+  PROC PUTFRAC (NUM, DEN);
+    BEGIN
+    ITEM NUM S 15;
+    ITEM DEN S 15;
+    IF NUM = 0;
+      PUTA(SYSOUT, '   0', 4);
+    ELSE
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, NUM, 2);
+      PUTA(SYSOUT, '/', 1);
+      PUTI(SYSOUT, DEN, 2);
+      END
+    END
+END
+TERM

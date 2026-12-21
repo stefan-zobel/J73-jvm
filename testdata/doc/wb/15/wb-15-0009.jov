@@ -1,0 +1,11 @@
+BEGIN
+
+[ declaration ... ]
+
+statement ...
+
+[ subroutine-definition ... ]
+
+[ condition-handler ]
+
+[ label ... ] END

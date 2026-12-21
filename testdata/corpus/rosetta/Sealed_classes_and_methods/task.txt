@@ -1,0 +1,2 @@
+Sealed classes and methods
+https://rosettacode.org/wiki/Sealed_classes_and_methods

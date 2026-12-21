@@ -1,0 +1,15 @@
+9H    3C    Player 1 takes the cards.
+AD    KD    Player 1 takes the cards.
+3D    KS    Player 2 takes the cards.
+...
+2H    9S    Player 2 takes the cards.
+KC    7H    Player 1 takes the cards.
+5C    JS    Player 2 takes the cards.
+3S    3D    Tie!
+??    ??    Cards are face down.
+8D    2H    Player 1 takes the cards.
+2C    JS    Player 2 takes the cards.
+JD    5C    Player 1 takes the cards.
+6D    2C    Player 1 takes the cards.
+QD    JS    Player 1 takes the cards.
+Player 1 wins the game.

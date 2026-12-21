@@ -1,0 +1,78 @@
+For 2 digits, there were 4 fractions with anomalous cancellation.
+The digit 6 was crossed out 2 times.
+The digit 9 was crossed out 2 times.
+Examples:
+16/64 = 1/4   (6 crossed out)
+19/95 = 1/5   (9 crossed out)
+26/65 = 2/5   (6 crossed out)
+49/98 = 4/8   (9 crossed out)
+
+For 3 digits, there were 122 fractions with anomalous cancellation.
+The digit 3 was crossed out 9 times.
+The digit 4 was crossed out 1 times.
+The digit 5 was crossed out 6 times.
+The digit 6 was crossed out 15 times.
+The digit 7 was crossed out 16 times.
+The digit 8 was crossed out 15 times.
+The digit 9 was crossed out 60 times.
+Examples:
+132/231 = 12/21   (3 crossed out)
+134/536 = 14/56   (3 crossed out)
+134/938 = 14/98   (3 crossed out)
+136/238 = 16/28   (3 crossed out)
+138/345 = 18/45   (3 crossed out)
+139/695 = 13/65   (9 crossed out)
+143/341 = 13/31   (4 crossed out)
+146/365 = 14/35   (6 crossed out)
+149/298 = 14/28   (9 crossed out)
+149/596 = 14/56   (9 crossed out)
+149/894 = 14/84   (9 crossed out)
+154/253 = 14/23   (5 crossed out)
+
+For 4 digits, there were 660 fractions with anomalous cancellation.
+The digit 1 was crossed out 14 times.
+The digit 2 was crossed out 25 times.
+The digit 3 was crossed out 92 times.
+The digit 4 was crossed out 14 times.
+The digit 5 was crossed out 29 times.
+The digit 6 was crossed out 63 times.
+The digit 7 was crossed out 16 times.
+The digit 8 was crossed out 17 times.
+The digit 9 was crossed out 390 times.
+Examples:
+1234/4936 = 124/496   (3 crossed out)
+1239/6195 = 123/615   (9 crossed out)
+1246/3649 = 126/369   (4 crossed out)
+1249/2498 = 124/248   (9 crossed out)
+1259/6295 = 125/625   (9 crossed out)
+1279/6395 = 127/635   (9 crossed out)
+1283/5132 = 128/512   (3 crossed out)
+1297/2594 = 127/254   (9 crossed out)
+1297/3891 = 127/381   (9 crossed out)
+1298/2596 = 128/256   (9 crossed out)
+1298/3894 = 128/384   (9 crossed out)
+1298/5192 = 128/512   (9 crossed out)
+
+For 5 digits, there were 5087 fractions with anomalous cancellation.
+The digit 1 was crossed out 75 times.
+The digit 2 was crossed out 40 times.
+The digit 3 was crossed out 376 times.
+The digit 4 was crossed out 78 times.
+The digit 5 was crossed out 209 times.
+The digit 6 was crossed out 379 times.
+The digit 7 was crossed out 591 times.
+The digit 8 was crossed out 351 times.
+The digit 9 was crossed out 2988 times.
+Examples:
+12349/24698 = 1234/2468   (9 crossed out)
+12356/67958 = 1236/6798   (5 crossed out)
+12358/14362 = 1258/1462   (3 crossed out)
+12358/15364 = 1258/1564   (3 crossed out)
+12358/17368 = 1258/1768   (3 crossed out)
+12358/19372 = 1258/1972   (3 crossed out)
+12358/21376 = 1258/2176   (3 crossed out)
+12358/25384 = 1258/2584   (3 crossed out)
+12359/61795 = 1235/6175   (9 crossed out)
+12364/32596 = 1364/3596   (2 crossed out)
+12379/61895 = 1237/6185   (9 crossed out)
+12386/32654 = 1386/3654   (2 crossed out)

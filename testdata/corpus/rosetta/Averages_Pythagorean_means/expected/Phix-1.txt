@@ -1,0 +1,4 @@
+Arithmetic: 5.5
+Geometric: 4.528728688
+Harmonic: 3.414171521
+Arithmetic>=Geometric>=Harmonic: true

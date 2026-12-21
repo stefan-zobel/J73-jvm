@@ -1,0 +1,85 @@
+Universal Turing Machine
+------------------------
+Initial state
+Current State  :a
+Input          :0
+ Tape 00000000001000000000
+New    State  :b
+Tape position :11
+-----------------------
+Current State  :b
+Input          :0
+ Tape 00000000001100000000
+New    State  :a
+Tape position :10
+-----------------------
+Current State  :a
+Input          :1
+ Tape 00000000001100000000
+New    State  :c
+Tape position :9
+-----------------------
+Current State  :c
+Input          :0
+ Tape 00000000011100000000
+New    State  :b
+Tape position :8
+-----------------------
+Current State  :b
+Input          :0
+ Tape 00000000111100000000
+New    State  :a
+Tape position :7
+-----------------------
+Current State  :a
+Input          :0
+ Tape 00000001111100000000
+New    State  :b
+Tape position :8
+-----------------------
+Current State  :b
+Input          :1
+ Tape 00000001111100000000
+New    State  :b
+Tape position :9
+-----------------------
+Current State  :b
+Input          :1
+ Tape 00000001111100000000
+New    State  :b
+Tape position :10
+-----------------------
+Current State  :b
+Input          :1
+ Tape 00000001111100000000
+New    State  :b
+Tape position :11
+-----------------------
+Current State  :b
+Input          :1
+ Tape 00000001111100000000
+New    State  :b
+Tape position :12
+-----------------------
+Current State  :b
+Input          :0
+ Tape 00000001111110000000
+New    State  :a
+Tape position :11
+-----------------------
+Current State  :a
+Input          :1
+ Tape 00000001111110000000
+New    State  :c
+Tape position :10
+-----------------------
+Current State  :c
+Input          :1
+ Tape 00000001111110000000
+New    State  :halt
+Tape position :10
+-----------------------
+Program has finished
+Time taken 
+00:001
+13 steps taken

@@ -1,0 +1,8 @@
+{
+ "task": "String prepend",
+ "url": "https://rosettacode.org/wiki/String_prepend",
+ "name": "string-prepend",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

@@ -1,0 +1,62 @@
+START !COMPOOL ('J73IO');
+PROGRAM STOOGESORT;
+BEGIN
+  "Stooge sort: swap the ends if needed, then sort the first two thirds, the last two thirds and
+   the first two thirds again, recursively (3.1). The values print as ALGOL 68 prints integers,
+   signed in 11 columns."
+  TABLE DATA (1:7) S 15 = 67, -201, 0, 9, 9, 231, 4;
+  TABLE RESULT (1:7) S 15;
+
+  RESULT = DATA;
+  STOOGE(1, 7);
+  PUTA(SYSOUT, 'before: ', 8);
+  SHOW(DATA);
+  PUTA(SYSOUT, 'after:  ', 8);
+  SHOW(RESULT);
+
+  PROC STOOGE REC (LOW, HIGH);
+  BEGIN
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    ITEM THIRD S 15;
+    ITEM TEMP S 15;
+    IF RESULT(HIGH) < RESULT(LOW);
+      BEGIN
+      TEMP = RESULT(LOW);
+      RESULT(LOW) = RESULT(HIGH);
+      RESULT(HIGH) = TEMP;
+      END
+    IF HIGH - LOW > 1;
+      BEGIN
+      THIRD = (HIGH - LOW + 1) / 3;
+      STOOGE(LOW, HIGH - THIRD);
+      STOOGE(LOW + THIRD, HIGH);
+      STOOGE(LOW, HIGH - THIRD);
+      END
+  END
+
+  PROC SHOW(LIST);
+  BEGIN
+    TABLE LIST (1:7) S 15;
+    ITEM WIDTH S 15;
+    ITEM REST S 15;
+    FOR K : 1 BY 1 WHILE K <= 7;
+      BEGIN
+      WIDTH = 1;
+      REST = ABS(LIST(K)) / 10;
+      WHILE REST > 0;
+        BEGIN
+        WIDTH = WIDTH + 1;
+        REST = REST / 10;
+        END
+      PUTX(SYSOUT, 10 - WIDTH);
+      IF LIST(K) < 0;
+        PUTA(SYSOUT, '-', 1);
+      ELSE
+        PUTA(SYSOUT, '+', 1);
+      PUTI(SYSOUT, ABS(LIST(K)), 0);
+      END
+    ENDREC(SYSOUT);
+  END
+END
+TERM

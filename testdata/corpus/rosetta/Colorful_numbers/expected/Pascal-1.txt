@@ -1,0 +1,22 @@
+First colorful numbers less than 100
+   0   1   2   3   4   5   6   7   8   9  23  24  25  26  27
+  28  29  32  34  35  36  37  38  39  42  43  45  46  47  48
+  49  52  53  54  56  57  58  59  62  63  64  65  67  68  69
+  72  73  74  75  76  78  79  82  83  84  85  86  87  89  92
+  93  94  95  96  97  98
+
+    digits     count of colorful numbers
+         1        10
+         2        56
+         3       328
+         4      1540
+         5      5514
+         6     13956
+         7     21596
+         8     14256
+
+Total number of colorful numbers: 57256
+Highest Value :98746253
+
+Runtime in ms 38 (= best TIO.Run up to 51 ms )
+Runtime in ms 18 (= best up to 27 ms @home )

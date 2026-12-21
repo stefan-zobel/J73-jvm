@@ -1,0 +1,12 @@
+ i    odd  even  &&1  rmdr(2)
+-5:  true false   1    -1
+-4: false  true   0     0
+-3:  true false   1    -1
+-2: false  true   0     0
+-1:  true false   1    -1
+ 0: false  true   0     0
+ 1:  true false   1     1
+ 2: false  true   0     0
+ 3:  true false   1     1
+ 4: false  true   0     0
+ 5:  true false   1     1

@@ -1,0 +1,5 @@
+palindromes:
+  passed: abba
+  passed: not abc
+
+ 3 tests run, 3 passed, 0 failed, 100% success

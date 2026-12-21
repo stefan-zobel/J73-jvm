@@ -1,0 +1,12 @@
+For n = 576460752303423487, the lowest factor is 179951.
+For n = 576460752303423487, the lowest factor is 179951.
+For n = 576460752303423487, the lowest factor is 179951.
+For n = 112272537195293, the lowest factor is 173.
+For n = 115284584522153, the lowest factor is 513937.
+For n = 115280098190773, the lowest factor is 513917.
+For n = 115797840077099, the lowest factor is 544651.
+For n = 112582718962171, the lowest factor is 3121.
+For n = 299866111963290359, the lowest factor is 544651.
+
+The first number with the largest minimum prime factor is: 115797840077099
+Its factors are: 544651, 212609249

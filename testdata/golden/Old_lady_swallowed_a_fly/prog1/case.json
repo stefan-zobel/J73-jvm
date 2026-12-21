@@ -1,0 +1,10 @@
+{
+ "task": "Old lady swallowed a fly",
+ "url": "https://rosettacode.org/wiki/Old_lady_swallowed_a_fly",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Old_lady_swallowed_a_fly/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The line for the fly, which the CLU program stores with embedded newlines, is printed as its two lines and a blank one; a quote in a character literal is written twice (8.3.4)"
+}

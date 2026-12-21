@@ -1,0 +1,17 @@
+Towers of Hanoi:
+
+ left -> mid
+ left -> right
+  mid -> right
+ left -> mid
+right -> left
+right -> mid
+ left -> mid
+ left -> right
+  mid -> right
+  mid -> left
+right -> left
+  mid -> right
+ left -> mid
+ left -> right
+  mid -> right

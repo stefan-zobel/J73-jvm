@@ -1,0 +1,17 @@
+Primorial(0) = 1
+Primorial(1) = 2
+Primorial(2) = 6
+Primorial(3) = 30
+Primorial(4) = 210
+Primorial(5) = 2,310
+Primorial(6) = 30,030
+Primorial(7) = 510,510
+Primorial(8) = 9,699,690
+Primorial(9) = 223,092,870
+Primorial(10) has 10 digits
+Primorial(100) has 220 digits
+Primorial(1,000) has 3,393 digits
+Primorial(10,000) has 45,337 digits
+Primorial(100,000) has 563,921 digits
+Primorial(1,000,000) has 6,722,809 digits
+"6.2s"

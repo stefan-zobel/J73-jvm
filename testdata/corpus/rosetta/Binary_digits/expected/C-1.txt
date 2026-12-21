@@ -1,0 +1,9 @@
+itoa:          5 decimal = 101 binary
+itoa:          50 decimal = 110010 binary
+itoa:          9000 decimal = 10001100101000 binary
+bin2str:       5 decimal = 101 binary
+bin2str:       50 decimal = 110010 binary
+bin2str:       9000 decimal = 10001100101000 binary
+bin2strNaive:  5 decimal = 101 binary
+bin2strNaive:  50 decimal = 110010 binary
+bin2strNaive:  9000 decimal = 10001100101000 binary

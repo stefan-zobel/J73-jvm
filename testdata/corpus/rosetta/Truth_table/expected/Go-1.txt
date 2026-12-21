@@ -1,0 +1,26 @@
+Expr:  A ^ B
+A     B       A ^ B
+false false   false
+false true    true
+true  false   true
+true  true    false
+Expr:  S | ( T ^ U )
+S     T     U       S | ( T ^ U )
+false false false   false
+false false true    true
+false true  false   true
+false true  true    false
+true  false false   true
+true  false true    true
+true  true  false   true
+true  true  true    true
+Expr:  d^b&(c^d)
+d     b     c       d^b&(c^d)
+false false false   false
+false false true    false
+false true  false   false
+false true  true    true
+true  false false   true
+true  false true    true
+true  true  false   false
+true  true  true    true

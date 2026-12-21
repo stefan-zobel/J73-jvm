@@ -1,0 +1,2 @@
+Smith–Waterman algorithm
+https://rosettacode.org/wiki/Smith–Waterman_algorithm

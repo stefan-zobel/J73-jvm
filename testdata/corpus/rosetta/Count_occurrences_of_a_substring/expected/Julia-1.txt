@@ -1,0 +1,2 @@
+"""    Return a vector of the matching substrings from eachmatch. """
+matchall(r, s, ov=false) = [m.match for m in eachmatch(r, s, overlap = ov)]

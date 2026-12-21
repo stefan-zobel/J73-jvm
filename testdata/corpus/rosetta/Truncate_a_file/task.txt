@@ -1,0 +1,2 @@
+Truncate a file
+https://rosettacode.org/wiki/Truncate_a_file

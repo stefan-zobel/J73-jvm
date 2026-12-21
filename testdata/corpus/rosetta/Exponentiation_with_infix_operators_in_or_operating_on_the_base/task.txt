@@ -1,0 +1,2 @@
+Exponentiation with infix operators in (or operating on) the base
+https://rosettacode.org/wiki/Exponentiation_with_infix_operators_in_(or_operating_on)_the_base

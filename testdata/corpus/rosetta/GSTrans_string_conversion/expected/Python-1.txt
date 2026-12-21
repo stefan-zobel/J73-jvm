@@ -1,0 +1,2 @@
+b'\x0cHello\x07\n\r' -> b'|LHello|G|J|M'
+b'\r\n\x00\x05\xf4\r\xff' -> b'|M|J|@|E|!t|M|!|?'

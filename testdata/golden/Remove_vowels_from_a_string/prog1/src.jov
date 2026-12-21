@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM DEVOWEL;
+BEGIN
+  "Remove the vowels of a string; a length of 0 stands for the empty string, for which J73 has
+   no literal (8.3.4)"
+  CONSTANT ITEM VOWELS C 10 = 'aeiouAEIOU';
+  TEST(' ', 0);
+  TEST('aAeEiIoOuU', 10);
+  TEST('bcdfghjklmnprstvwxyz', 20);
+  TEST('abcdefghijklmnoprstuvwxyz', 25);
+  TEST('Algol 68 Programming Language', 29);
+
+  PROC TEST(SS, LEN);
+    BEGIN
+    ITEM SS C 30;
+    ITEM LEN S 15;
+    ITEM RES C 30;
+    ITEM RLEN S 15;
+    ITEM ISVOWEL B 1;
+    RLEN = 0;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      ISVOWEL = FALSE;
+      FOR J : 0 BY 1 WHILE J < 10;
+        IF BYTE(SS, I, 1) = BYTE(VOWELS, J, 1);
+          ISVOWEL = TRUE;
+      IF NOT ISVOWEL;
+        BEGIN
+        BYTE(RES, RLEN, 1) = BYTE(SS, I, 1);
+        RLEN = RLEN + 1;
+        END
+      END
+    PUTA(SYSOUT, '<', 1);
+    IF LEN > 0;
+      PUTA(SYSOUT, SS, LEN);
+    PUTA(SYSOUT, '> -> <', 6);
+    IF RLEN > 0;
+      PUTA(SYSOUT, RES, RLEN);
+    PUTA(SYSOUT, '>', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

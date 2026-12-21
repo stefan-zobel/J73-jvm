@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM LCG;
+BEGIN
+  "The BSD and the Microsoft linear congruential generators, both seeded with 0. The state of
+   each generator is a STATIC item of its function: it keeps its value from call to call, and
+   its preset is applied once (2.1.5, 2.1.6). The largest intermediate value,
+   2147483647 * 1103515245 + 12345, needs 62 bits, so the state is S 63."
+  CONSTANT ITEM M31 S 63 = 2147483648;
+
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTI(SYSOUT, BSDRAND, 0);
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTI(SYSOUT, MSRAND, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC BSDRAND S 31;
+    BEGIN
+    ITEM STATE STATIC S 63 = 0;
+    STATE = (STATE * 1103515245 + 12345) MOD M31;
+    BSDRAND = STATE;
+    END
+
+  PROC MSRAND S 31;
+    BEGIN
+    ITEM STATE STATIC S 63 = 0;
+    STATE = (STATE * 214013 + 2531011) MOD M31;
+    MSRAND = STATE / 65536;
+    END
+END
+TERM

@@ -1,0 +1,142 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRADDLE;
+BEGIN
+  "A straddling checkerboard: a header of ten digits and three rows of ten
+   cells; the cells of the first row are coded by one digit, those of the
+   other rows by the digit of the row (the first character of the row) and
+   the digit of the column. A digit of the text is coded by the code of the
+   escape cell '/' and the digit itself."
+  CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  ITEM HEADER C 10;
+  TABLE ROWS (1:3) C 11;
+  ITEM PLAIN C 64;
+  ITEM CODED C 200;
+  ITEM CLEN S 15;
+  ITEM DECODED C 64;
+  ITEM DLEN S 15;
+  HEADER = '8752390146';
+  ROWS(1) = ' ET AON RIS';
+  ROWS(2) = '5BC/FGHJKLM';
+  ROWS(3) = '0PQD.VWXYZU';
+  PLAIN = 'you have put on 7.5 pounds since I saw you.';
+  PUTA(SYSOUT, PLAIN, 0);
+  ENDREC(SYSOUT);
+  ENCRYPT(PLAIN, 43);
+  PUTA(SYSOUT, CODED, CLEN);
+  ENDREC(SYSOUT);
+  DECRYPT;
+  PUTA(SYSOUT, DECODED, DLEN);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  HEADER = '0123456789';
+  ROWS(1) = ' HOL MES RT';
+  ROWS(2) = '3ABCDFGIJKN';
+  ROWS(3) = '7PQUVWXYZ./';
+  PLAIN = 'One night-it was on the twentieth of March, 1888-I was returning';
+  PUTA(SYSOUT, PLAIN, 0);
+  ENDREC(SYSOUT);
+  ENCRYPT(PLAIN, 64);
+  PUTA(SYSOUT, 'Encoded: ', 9);
+  PUTA(SYSOUT, CODED, CLEN);
+  ENDREC(SYSOUT);
+  DECRYPT;
+  PUTA(SYSOUT, 'Decoded: ', 9);
+  PUTA(SYSOUT, DECODED, DLEN);
+  ENDREC(SYSOUT);
+
+  "Appends the code of CH to CODED; nothing for a blank or a character that
+   is not on the board"
+  PROC APPENDCODE (CH);
+    BEGIN
+    ITEM CH C 1;
+    IF CH = ' ';
+      RETURN;
+    FOR R : 1 BY 1 WHILE R <= 3;
+      FOR C : 1 BY 1 WHILE C <= 10;
+        IF BYTE(ROWS(R), C, 1) = CH;
+          BEGIN
+          IF R > 1;
+            BEGIN
+            BYTE(CODED, CLEN, 1) = BYTE(ROWS(R), 0, 1);
+            CLEN = CLEN + 1;
+            END
+          BYTE(CODED, CLEN, 1) = BYTE(HEADER, C - 1, 1);
+          CLEN = CLEN + 1;
+          RETURN;
+          END
+    END
+
+  PROC ENCRYPT (TEXT, LEN);
+    BEGIN
+    ITEM TEXT C 64;
+    ITEM LEN S 15;
+    ITEM CH C 1;
+    CODED = ' ';
+    CLEN = 0;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      CH = BYTE(TEXT, I, 1);
+      IF CH >= '0' AND CH <= '9';
+        BEGIN
+        APPENDCODE('/');
+        BYTE(CODED, CLEN, 1) = CH;
+        CLEN = CLEN + 1;
+        END
+      ELSE
+        BEGIN
+        FOR K : 0 BY 1 WHILE K < 26;
+          IF BYTE(LOWER, K, 1) = CH;
+            CH = BYTE(UPPER, K, 1);
+        APPENDCODE(CH);
+        END
+      END
+    END
+
+  "The cell of row RR in the column whose header digit is DD"
+  PROC CELL (RR, DD) C 1;
+    BEGIN
+    ITEM RR S 15;
+    ITEM DD C 1;
+    CELL = ' ';
+    FOR C : 0 BY 1 WHILE C < 10;
+      IF BYTE(HEADER, C, 1) = DD;
+        CELL = BYTE(ROWS(RR), C + 1, 1);
+    END
+
+  PROC DECRYPT;
+    BEGIN
+    ITEM II S 15;
+    ITEM RR S 15;
+    ITEM DD C 1;
+    ITEM CH C 1;
+    DECODED = ' ';
+    DLEN = 0;
+    II = 0;
+    WHILE II < CLEN;
+      BEGIN
+      DD = BYTE(CODED, II, 1);
+      RR = 1;
+      IF DD = BYTE(ROWS(2), 0, 1);
+        RR = 2;
+      ELSE IF DD = BYTE(ROWS(3), 0, 1);
+        RR = 3;
+      IF RR = 1;
+        CH = CELL(1, DD);
+      ELSE
+        BEGIN
+        II = II + 1;
+        CH = CELL(RR, BYTE(CODED, II, 1));
+        IF CH = '/';
+          BEGIN
+          II = II + 1;
+          CH = BYTE(CODED, II, 1);
+          END
+        END
+      BYTE(DECODED, DLEN, 1) = CH;
+      DLEN = DLEN + 1;
+      II = II + 1;
+      END
+    END
+END
+TERM

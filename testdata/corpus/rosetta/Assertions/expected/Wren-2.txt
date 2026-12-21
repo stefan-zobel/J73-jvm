@@ -1,0 +1,4 @@
+ASSERTION on line 8 labelled 'x > 42' failed. Aborting fiber.
+Assertion failure.
+[./debug line 100] in assert(_,_,_)
+[./assert line 8] in (script)

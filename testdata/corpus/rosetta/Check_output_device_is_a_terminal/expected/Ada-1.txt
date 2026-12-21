@@ -1,0 +1,4 @@
+$ ./test_tty 
+stdout is a tty.
+$ ./test_tty > /dev/null
+stdout is not a tty.

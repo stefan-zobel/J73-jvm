@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM CARPET;
+BEGIN
+  "A Sierpinski carpet of order 3: a cell is empty if, at some scale, both of its coordinates
+   are in the middle third"
+  FOR I : 0 BY 1 WHILE I < 27;
+    BEGIN
+    FOR J : 0 BY 1 WHILE J < 27;
+      IF INCARPET(I, J);
+        PUTA(SYSOUT, '* ', 2);
+      ELSE
+        PUTX(SYSOUT, 2);
+    ENDREC(SYSOUT);
+    END
+
+  PROC INCARPET(XIN, YIN) B 1;
+    BEGIN
+    ITEM XIN S 15;
+    ITEM YIN S 15;
+    ITEM XX S 15;
+    ITEM YY S 15;
+    XX = XIN;
+    YY = YIN;
+    INCARPET = TRUE;
+    WHILE XX <> 0 AND YY <> 0;
+      BEGIN
+      IF XX MOD 3 = 1 AND YY MOD 3 = 1;
+        BEGIN
+        INCARPET = FALSE;
+        RETURN;
+        END
+      XX = XX / 3;
+      YY = YY / 3;
+      END
+    END
+END
+TERM

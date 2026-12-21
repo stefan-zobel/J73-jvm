@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUBSTCIPHER;
+BEGIN
+  "A substitution cipher: each letter is replaced by the letter at the same position in a
+   scrambled alphabet of the same case"
+  CONSTANT ITEM UPPERS C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM LOWERS C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT ITEM SUBUPPER C 26 = 'TKXMGVUPOIRFDEJZNYWCAQSLBH';
+  CONSTANT ITEM SUBLOWER C 26 = 'dthnxkmqrwzseglyoaubjpcfiv';
+
+  TEST('Sphinx of Black Quartz, judge my vow', 36);
+  TEST('ABCDEFGHIJKLMNOPQRSTUVWXYZzyxwvutsrqponmlkjihgfedcba', 52);
+
+  PROC TEST(PLAIN, LEN);
+    BEGIN
+    ITEM PLAIN C 60;
+    ITEM LEN S 15;
+    ITEM ENCODED C 60;
+    ITEM DECODED C 60;
+    ENCODED = TRANSLATE(PLAIN, UPPERS, LOWERS, SUBUPPER, SUBLOWER);
+    DECODED = TRANSLATE(ENCODED, SUBUPPER, SUBLOWER, UPPERS, LOWERS);
+    PUTA(SYSOUT, PLAIN, LEN);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTA(SYSOUT, ENCODED, LEN);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, ENCODED, LEN);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTA(SYSOUT, DECODED, LEN);
+    ENDREC(SYSOUT);
+    IF DECODED <> PLAIN;
+      BEGIN
+      PUTA(SYSOUT, '**** encode/decode problem', 0);
+      ENDREC(SYSOUT);
+      END
+    END
+
+  "Each character found in FROMU or FROML is replaced by the character at its position in TOU
+   or TOL"
+  PROC TRANSLATE(TXT, FROMU, FROML, TOU, TOL) C 60;
+    BEGIN
+    ITEM TXT C 60;
+    ITEM FROMU C 26;
+    ITEM FROML C 26;
+    ITEM TOU C 26;
+    ITEM TOL C 26;
+    ITEM RES C 60;
+    ITEM DONE B 1;
+    RES = TXT;
+    FOR I : 0 BY 1 WHILE I < 60;
+      BEGIN
+      DONE = FALSE;
+      FOR J : 0 BY 1 WHILE J < 26 AND (NOT DONE);
+        IF BYTE(TXT, I, 1) = BYTE(FROMU, J, 1);
+          BEGIN
+          BYTE(RES, I, 1) = BYTE(TOU, J, 1);
+          DONE = TRUE;
+          END
+        ELSE IF BYTE(TXT, I, 1) = BYTE(FROML, J, 1);
+          BEGIN
+          BYTE(RES, I, 1) = BYTE(TOL, J, 1);
+          DONE = TRUE;
+          END
+      END
+    TRANSLATE = RES;
+    END
+END
+TERM

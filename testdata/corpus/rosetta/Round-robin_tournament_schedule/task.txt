@@ -1,0 +1,2 @@
+Round-robin tournament schedule
+https://rosettacode.org/wiki/Round-robin_tournament_schedule

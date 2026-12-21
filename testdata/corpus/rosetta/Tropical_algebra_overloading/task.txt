@@ -1,0 +1,2 @@
+Tropical algebra overloading
+https://rosettacode.org/wiki/Tropical_algebra_overloading

@@ -1,0 +1,10 @@
+{
+ "task": "Semiprime",
+ "url": "https://rosettacode.org/wiki/Semiprime",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Semiprime/a68/semiprime",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, including the blank after the last number. The test F * F <= N replaces the comparison with the integer part of the square root"
+}

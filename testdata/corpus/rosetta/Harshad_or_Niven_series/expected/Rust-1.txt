@@ -1,0 +1,21 @@
+Harshad : 1
+Harshad : 2
+Harshad : 3
+Harshad : 4
+Harshad : 5
+Harshad : 6
+Harshad : 7
+Harshad : 8
+Harshad : 9
+Harshad : 10
+Harshad : 12
+Harshad : 18
+Harshad : 20
+Harshad : 21
+Harshad : 24
+Harshad : 27
+Harshad : 30
+Harshad : 36
+Harshad : 40
+Harshad : 42
+First Harshad bigger than 1_000 : 1002

@@ -1,0 +1,8 @@
+ Ran job 5 times, for total time of 5.215301074 seconds.
+ Average time per run was 1.0430602148 seconds.
+ Individual times of the jobs in seconds were:
+     1.901202753
+     0.706044625
+     0.485377196
+     0.489283165
+     1.633393335

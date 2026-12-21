@@ -1,0 +1,5 @@
+<> -> <>
+<aAeEiIoOuU> -> <>
+<bcdfghjklmnprstvwxyz> -> <bcdfghjklmnprstvwxyz>
+<abcdefghijklmnoprstuvwxyz> -> <bcdfghjklmnprstvwxyz>
+<Algol 68 Programming Language> -> <lgl 68 Prgrmmng Lngg>

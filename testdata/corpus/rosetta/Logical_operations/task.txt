@@ -1,0 +1,2 @@
+Logical operations
+https://rosettacode.org/wiki/Logical_operations

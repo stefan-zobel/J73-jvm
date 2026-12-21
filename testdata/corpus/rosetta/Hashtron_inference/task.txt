@@ -1,0 +1,2 @@
+Hashtron inference
+https://rosettacode.org/wiki/Hashtron_inference

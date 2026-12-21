@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRIPCHARS;
+BEGIN
+  "Removes every character of a set from a string. J73 strings have a fixed length, so the
+   result is built in a string as long as the input and printed up to its length."
+  ITEM RESULT C 43;
+  ITEM LENGTH S 15;
+
+  STRIP('She was a soul stripper. She took my heart!', 43, 'aei' : RESULT, LENGTH);
+  PUTA(SYSOUT, RESULT, LENGTH);
+  ENDREC(SYSOUT);
+
+  PROC STRIP(INPUT, SIZE, CHARS : OUTPUT, KEPT);
+  BEGIN
+    ITEM INPUT C 43;
+    ITEM SIZE S 15;
+    ITEM CHARS C 3;
+    ITEM OUTPUT C 43;
+    ITEM KEPT S 15;
+    ITEM FOUND B 1;
+    OUTPUT = ' ';
+    KEPT = 0;
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      BEGIN
+      FOUND = FALSE;
+      FOR J : 0 BY 1 WHILE J < 3;
+        IF BYTE(INPUT, K, 1) = BYTE(CHARS, J, 1);
+          FOUND = TRUE;
+      IF NOT FOUND;
+        BEGIN
+        BYTE(OUTPUT, KEPT, 1) = BYTE(INPUT, K, 1);
+        KEPT = KEPT + 1;
+        END
+      END
+  END
+END
+TERM

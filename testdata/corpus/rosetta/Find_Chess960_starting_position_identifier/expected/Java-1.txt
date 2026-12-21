@@ -1,0 +1,4 @@
+Position QNRBBNKR has Chess960 SP-ID = 105
+Position RNBQKBNR has Chess960 SP-ID = 518
+Position RQNBBKRN has Chess960 SP-ID = 601
+Position RNQBBKRN has Chess960 SP-ID = 617

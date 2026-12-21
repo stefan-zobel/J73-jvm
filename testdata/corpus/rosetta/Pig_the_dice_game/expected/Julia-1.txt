@@ -1,0 +1,39 @@
+Playing a game of Pig the Dice.
+Alice has 0 | Bob has 0
+Alice is now playing.
+Alice there is   0 in the pot.  <ret> to continue rolling? 
+Alice there is   3 in the pot.  <ret> to continue rolling? 
+Alice there is   7 in the pot.  <ret> to continue rolling? 
+Alice there is  13 in the pot.  <ret> to continue rolling? 
+Alice there is  15 in the pot.  <ret> to continue rolling? 
+Alice there is  18 in the pot.  <ret> to continue rolling?  
+Alice played 5 rolls and scored 18 points.
+Alice has 18 | Bob has 0
+Bob is now playing.
+Bob there is   0 in the pot.  <ret> to continue rolling? 
+Bob played 1 rolls and butsted.
+Alice has 18 | Bob has 0
+Alice is now playing.
+Alice there is   0 in the pot.  <ret> to continue rolling? 
+Alice there is   2 in the pot.  <ret> to continue rolling? 
+Alice played 2 rolls and butsted.
+...
+Alice has 54 | Bob has 94
+Alice is now playing.
+Alice there is   0 in the pot.  <ret> to continue rolling? 
+Alice there is   3 in the pot.  <ret> to continue rolling? 
+Alice there is   9 in the pot.  <ret> to continue rolling? 
+Alice there is  12 in the pot.  <ret> to continue rolling? 
+Alice there is  17 in the pot.  <ret> to continue rolling? 
+Alice there is  22 in the pot.  <ret> to continue rolling? 
+Alice there is  27 in the pot.  <ret> to continue rolling? 
+Alice there is  31 in the pot.  <ret> to continue rolling?  
+Alice played 7 rolls and scored 31 points.
+Alice has 85 | Bob has 94
+Bob is now playing.
+Bob there is   0 in the pot.  <ret> to continue rolling? 
+Bob there is   3 in the pot.  <ret> to continue rolling? 
+Bob there is   5 in the pot.  <ret> to continue rolling? 
+Bob there is   8 in the pot.  <ret> to continue rolling?  
+Bob played 3 rolls and scored 8 points.
+Bob won, scoring 102 points.

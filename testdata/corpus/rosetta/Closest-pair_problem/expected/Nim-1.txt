@@ -1,0 +1,9 @@
+Sample contains 50000 random points.
+
+Brute force algorithm:
+(minDist: 0.1177082437919083, minPoints: (p1: (x: 3686.601318778875, y: 2187.261792916939), p2: (x: 3686.483703931143, y: 2187.257104820359)))
+Optimized algorithm:
+(minDist: 0.1177082437919083, minPoints: (p1: (x: 3686.483703931143, y: 2187.257104820359), p2: (x: 3686.601318778875, y: 2187.261792916939)))
+
+Execution time for brute force algorithm: 2656 ms
+Execution time for optimized algorithm:     63 ms

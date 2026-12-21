@@ -1,0 +1,39 @@
+"" (length 0):  all characters are unique
+
+"." (length 1):  all characters are unique
+
+"abcABC" (length 6):  all characters are unique
+
+"XYZ ZYX" (length 7):  contains three duplicates:
+                       'Z'(#5A) at {3,5}
+                       'Y'(#59) at {2,6}
+                       'X'(#58) at {1,7}
+
+"1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ" (length 36):  contains one duplicate:
+                                                     '0'(#30) at {10,25}
+
+"01234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ0X" (length 39):  contains two duplicates:
+                                                        '0'(#30) at {1,11,26,38}
+                                                        'X'(#58) at {35,39}
+
+"   " (length 3):  contains one duplicate:
+                   ' '(#20) at {1,2,3}
+
+"2" (length 1):  all characters are unique
+
+"333" (length 3):  contains one duplicate:
+                   '3'(#33) at {1,2,3}
+
+"55" (length 2):  contains one duplicate:
+                  '5'(#35) at {1,2}
+
+"tttTTT" (length 6):  contains two duplicates:
+                      't'(#74) at {1,2,3}
+                      'T'(#54) at {4,5,6}
+
+"tTTTtt" (length 6):  contains two duplicates:
+                      'T'(#54) at {2,3,4}
+                      't'(#74) at {1,5,6}
+
+"4444 444k" (length 9):  contains one duplicate:
+                         '4'(#34) at {1,2,3,4,6,7,8}

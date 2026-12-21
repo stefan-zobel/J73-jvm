@@ -1,0 +1,4 @@
+     ITEM MARK U 10;
+     ITEM TIME F;
+     ...
+     MARK = (* U 10 *) (TIME);

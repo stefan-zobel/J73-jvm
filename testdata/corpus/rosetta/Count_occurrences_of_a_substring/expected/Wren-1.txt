@@ -1,0 +1,5 @@
+  "th" occurs 3 times in "the three truths".
+"abab" occurs 2 times in "ababababab".
+ "a*b" occurs 2 times in "abaabba*bbaba*bbab".
+  "aa" occurs 7 times in "aaaaaaaaaaaaaa".
+   "b" occurs 0 times in "aaaaaaaaaaaaaa".

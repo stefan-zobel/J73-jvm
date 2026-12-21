@@ -1,0 +1,12 @@
+Triangle[(1.5, 2.4), (5.1, -3.1), (-3.8, 1.2)]
+Point (0.0, 0.0) is within triangle ? true
+Triangle[(1.5, 2.4), (5.1, -3.1), (-3.8, 1.2)]
+Point (0.0, 1.0) is within triangle ? true
+Triangle[(1.5, 2.4), (5.1, -3.1), (-3.8, 1.2)]
+Point (3.0, 1.0) is within triangle ? false
+
+Triangle[(0.1, 0.1111111111111111), (12.5, 33.33333333333334), (25.0, 11.11111111111111)]
+Point (5.414285714285714, 14.34920634920635) is within triangle ? true
+
+Triangle[(0.1, 0.1111111111111111), (12.5, 33.33333333333334), (-12.5, 16.66666666666667)]
+Point (5.414285714285714, 14.34920634920635) is within triangle ? true

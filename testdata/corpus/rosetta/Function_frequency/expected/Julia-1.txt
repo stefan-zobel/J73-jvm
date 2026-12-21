@@ -1,0 +1,11 @@
+ 
+3 findcalls!
+2 isa
+1 +
+1 min
+1 *
+1 !
+1 println
+1 ===
+1 get
+1 read

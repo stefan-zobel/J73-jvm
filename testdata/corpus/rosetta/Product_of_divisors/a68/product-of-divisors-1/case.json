@@ -1,0 +1,8 @@
+{
+ "task": "Product of divisors",
+ "url": "https://rosettacode.org/wiki/Product_of_divisors",
+ "name": "product-of-divisors-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

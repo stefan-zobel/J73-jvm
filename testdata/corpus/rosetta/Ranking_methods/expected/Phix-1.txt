@@ -1,0 +1,8 @@
+ score name     standard modified dense ordinal fractional
+   44  Solomon      1        1      1      1         1
+   42  Jason        2        3      2      2       2.5
+   42  Errol        2        3      2      3       2.5
+   41  Garry        4        6      3      4         5
+   41  Bernard      4        6      3      5         5
+   41  Barry        4        6      3      6         5
+   39  Stephen      7        7      4      7         7

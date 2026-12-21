@@ -1,0 +1,3 @@
+5     PROC y = (PROC(F)F f)F: ( (Y y1)F: y1(y1) ) ( (Y y2)F: (INT args)INT: y2(y2)(args) );
+                                         1
+a68g: runtime error: 1: F value from procedure is exported out of its scope (detected in Y closed-clause starting at "(" in this line).

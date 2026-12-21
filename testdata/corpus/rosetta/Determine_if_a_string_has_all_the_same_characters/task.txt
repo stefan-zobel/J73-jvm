@@ -1,0 +1,2 @@
+Determine if a string has all the same characters
+https://rosettacode.org/wiki/Determine_if_a_string_has_all_the_same_characters

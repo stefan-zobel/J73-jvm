@@ -1,0 +1,5 @@
+Press Ctrl C
+1
+2
+3
+The program has run for 1.53 seconds

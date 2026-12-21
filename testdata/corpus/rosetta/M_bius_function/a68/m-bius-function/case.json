@@ -1,0 +1,8 @@
+{
+ "task": "M?bius function",
+ "url": "https://rosettacode.org/wiki/M%C3%B6bius_function",
+ "name": "m-bius-function",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

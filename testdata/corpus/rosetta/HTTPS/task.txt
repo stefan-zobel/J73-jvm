@@ -1,0 +1,2 @@
+HTTPS
+https://rosettacode.org/wiki/HTTPS

@@ -1,0 +1,9 @@
+recursion:
+  If row< n then 
+    For each free column (in Freecol[row..n] )
+      Take free column
+      check diagonals
+      IF free then
+        swap freecol to used column, move to next  row -> recurse(row+1)
+  else
+    Solution found

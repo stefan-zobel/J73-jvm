@@ -1,0 +1,9 @@
+string = WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW
+encoded = 12W1B12W3B24W1B14W
+decoded = WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW
+string.equals(decoded) = true
+
+string = https://www.rosettacode.org/
+encoded = 1h2t1p1s1:2/3w1.1r1o1s1e2t1a1c1o1d1e1.1o1r1g1/
+decoded = https://www.rosettacode.org/
+string.equals(decoded) = true

@@ -1,0 +1,70 @@
+"WORD32: operations on unsigned 32-bit words, kept in B 32 items, for the
+ golden programs of the hash functions. A program copies the procedures in
+ after its statements with !COPY 'WORD32.jov'; and needs the compool J73IO.
+ The arithmetic uses integers of more than 32 bits, so the programs run
+ under j73-32 only.
+
+ WADD(A, B)            A + B modulo 2**32
+ WROTL(A, N)           A rotated left by N bits, 0 <= N <= 32
+ WROTR(A, N)           A rotated right by N bits, 0 <= N <= 32
+ WBYTES(B3, B2, B1, B0) the word with the bytes B3 B2 B1 B0, B3 the most
+                       significant
+ WBYTE(A, K)           byte K of A, 0 the least significant
+ PUTBYTEHEX(B)         the byte B as two lower-case hexadecimal digits
+ PUTWORDHEX(A)         A as eight lower-case hexadecimal digits"
+
+PROC WADD (AA, BB) B 32;
+  BEGIN
+  ITEM AA B 32;
+  ITEM BB B 32;
+  "The sum has at most 33 bits; the conversion keeps the rightmost 32 (7.0)"
+  WADD = (* B 32 *)((* U 32 *)(AA) + (* U 32 *)(BB));
+  END
+
+PROC WROTL (AA, NN) B 32;
+  BEGIN
+  ITEM AA B 32;
+  ITEM NN S 15;
+  "A shift by 32 or more positions gives zero bits (6.3.6)"
+  WROTL = SHIFTL(AA, NN) OR SHIFTR(AA, 32 - NN);
+  END
+
+PROC WROTR (AA, NN) B 32;
+  BEGIN
+  ITEM AA B 32;
+  ITEM NN S 15;
+  WROTR = SHIFTR(AA, NN) OR SHIFTL(AA, 32 - NN);
+  END
+
+PROC WBYTES (B3, B2, B1, B0) B 32;
+  BEGIN
+  ITEM B3 U 32;
+  ITEM B2 U 32;
+  ITEM B1 U 32;
+  ITEM B0 U 32;
+  "U 32 operands make the products S 63 under j73-32 (5.1.1)"
+  WBYTES = (* B 32 *)(((B3 * 256 + B2) * 256 + B1) * 256 + B0);
+  END
+
+PROC WBYTE (AA, KK) U 8;
+  BEGIN
+  ITEM AA B 32;
+  ITEM KK S 15;
+  "BIT numbers the bits from the left, beginning with zero (6.3.3)"
+  WBYTE = (* U 32 *)(BIT(AA, 24 - 8 * KK, 8));
+  END
+
+PROC PUTBYTEHEX (BB);
+  BEGIN
+  ITEM BB U 8;
+  CONSTANT ITEM HEXDIGITS C 16 = '0123456789abcdef';
+  PUTA(SYSOUT, BYTE(HEXDIGITS, BB / 16, 1), 1);
+  PUTA(SYSOUT, BYTE(HEXDIGITS, BB MOD 16, 1), 1);
+  END
+
+PROC PUTWORDHEX (AA);
+  BEGIN
+  ITEM AA B 32;
+  FOR K : 3 BY -1 WHILE K >= 0;
+    PUTBYTEHEX(WBYTE(AA, K));
+  END

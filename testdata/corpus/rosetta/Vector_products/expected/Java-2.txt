@@ -1,0 +1,4 @@
+dot product =:49
+cross product =:[5,5,-7]
+scalar product =:6
+triple product =:[-267,204,-3]

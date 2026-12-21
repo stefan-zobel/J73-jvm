@@ -1,0 +1,7 @@
+...
+Objective value: 54500.0
+vials of panacea = 9.0
+ampules of ichor = 0.0
+bars of gold = 11.0
+Optimization status: OPTIMAL
+Primal status: FEASIBLE_POINT

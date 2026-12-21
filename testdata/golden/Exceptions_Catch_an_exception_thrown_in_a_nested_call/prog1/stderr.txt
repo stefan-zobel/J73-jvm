@@ -1,0 +1,1 @@
+OBJ Exception not caught - stop

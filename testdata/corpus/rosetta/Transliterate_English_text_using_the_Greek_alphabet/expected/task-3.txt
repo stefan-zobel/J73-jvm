@@ -1,0 +1,1 @@
+the dog => <theta><epsilon> <delta><omicron><gamma>

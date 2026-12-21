@@ -1,0 +1,4 @@
+Panacea  x  9  -> Weight:  2.7  Volume: 0.225  Value:  27000
+Ichor    x  0  -> Weight:  0.0  Volume: 0.000  Value:      0
+Gold     x 11  -> Weight: 22.0  Volume: 0.022  Value:  27500
+TOTAL ( 20 items) Weight: 24.7  Volume: 0.247  Value:  54500

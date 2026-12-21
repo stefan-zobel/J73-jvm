@@ -1,0 +1,7 @@
+"this" and "that": not equal at all, /=, after, (not <=), and >=. 
+"that" and "this": not equal at all, /=, before, <=, and (not >=).
+"THAT" and "That": case-insensitive-equal, /=, before, <=, and (not >=).
+"this" and "This": case-insensitive-equal, /=, after, (not <=), and >=. 
+"this" and "this": equal, <=, and >=. 
+"the" and "there": not equal at all, /=, before, <=, and (not >=).
+"there" and "the": not equal at all, /=, after, (not <=), and >=.

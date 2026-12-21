@@ -1,0 +1,8 @@
+simplesamecounts("back") = true
+samecounts("back") = true
+simplesamecounts("Back") = false
+samecounts("Back", casesensitive = false) = true
+simplesamecounts("") = true
+samecounts("", mincount = 1) = false
+simplesamecounts("gone") = true
+samecounts("gone", mincount = 1) = false

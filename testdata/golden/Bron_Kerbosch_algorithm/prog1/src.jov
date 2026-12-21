@@ -1,0 +1,148 @@
+START !COMPOOL ('J73IO');
+PROGRAM BRONKERB;
+BEGIN
+  "Bron-Kerbosch with pivoting. The six vertices a to f are the bits 0 to 5
+   of a B 6 set (BIT counts from the left, 6.3.3), so the sets are combined
+   with AND, OR and NOT; the maximal cliques with more than two vertices are
+   collected and printed in sorted order."
+  CONSTANT ITEM NAMES C 6 = 'abcdef';
+  TABLE NEIGHBOURS (0:5) B 6;
+  TABLE CLIQUES (1:10) B 6;
+  ITEM NCLIQUES S 15;
+  ITEM TT B 6;
+  ITEM JJ S 15;
+  "the edges a-b, a-c, b-c, d-e, d-f, e-f in both directions"
+  FOR V : 0 BY 1 WHILE V <= 5;
+    NEIGHBOURS(V) = FALSE;
+  EDGE(0, 1);
+  EDGE(0, 2);
+  EDGE(1, 2);
+  EDGE(3, 4);
+  EDGE(3, 5);
+  EDGE(4, 5);
+  NCLIQUES = 0;
+  BRONKERBOSCH(FALSE, 3B'77', FALSE);
+  "insertion sort by the printed form, which for these sets is the order of
+   the first vertex"
+  FOR I : 2 BY 1 WHILE I <= NCLIQUES;
+    BEGIN
+    JJ = I;
+    WHILE JJ > 1 AND FIRSTMEMBER(CLIQUES(JJ)) < FIRSTMEMBER(CLIQUES(JJ - 1));
+      BEGIN
+      TT = CLIQUES(JJ);
+      CLIQUES(JJ) = CLIQUES(JJ - 1);
+      CLIQUES(JJ - 1) = TT;
+      JJ = JJ - 1;
+      END
+    END
+  PUTA(SYSOUT, '[', 1);
+  FOR I : 1 BY 1 WHILE I <= NCLIQUES;
+    BEGIN
+    IF I > 1;
+      PUTA(SYSOUT, ', ', 2);
+    PUTSET(CLIQUES(I));
+    END
+  PUTA(SYSOUT, ']', 1);
+  ENDREC(SYSOUT);
+
+  PROC EDGE (UU, VV);
+    BEGIN
+    ITEM UU S 15;
+    ITEM VV S 15;
+    BIT(NEIGHBOURS(UU), VV, 1) = TRUE;
+    BIT(NEIGHBOURS(VV), UU, 1) = TRUE;
+    END
+
+  "Whether VV is in the set SS"
+  PROC HAS (SS, VV) B 1;
+    BEGIN
+    ITEM SS B 6;
+    ITEM VV S 15;
+    HAS = (* B 1 *)(BIT(SS, VV, 1));
+    END
+
+  PROC SIZE (SS) S 15;
+    BEGIN
+    ITEM SS B 6;
+    ITEM NN S 15;
+    NN = 0;
+    FOR V : 0 BY 1 WHILE V <= 5;
+      IF HAS(SS, V);
+        NN = NN + 1;
+    SIZE = NN;
+    END
+
+  PROC FIRSTMEMBER (SS) S 15;
+    BEGIN
+    ITEM SS B 6;
+    FIRSTMEMBER = 6;
+    FOR V : 5 BY -1 WHILE V >= 0;
+      IF HAS(SS, V);
+        FIRSTMEMBER = V;
+    END
+
+  PROC PUTSET (SS);
+    BEGIN
+    ITEM SS B 6;
+    ITEM FIRST0 B 1;
+    FIRST0 = TRUE;
+    PUTA(SYSOUT, '[', 1);
+    FOR V : 0 BY 1 WHILE V <= 5;
+      IF HAS(SS, V);
+        BEGIN
+        IF NOT FIRST0;
+          PUTA(SYSOUT, ', ', 2);
+        FIRST0 = FALSE;
+        PUTA(SYSOUT, BYTE(NAMES, V, 1), 1);
+        END
+    PUTA(SYSOUT, ']', 1);
+    END
+
+  PROC BRONKERBOSCH REC (RR, PP, XX);
+    BEGIN
+    ITEM RR B 6;
+    ITEM PP B 6;
+    ITEM XX B 6;
+    ITEM PSET B 6;
+    ITEM XSET B 6;
+    ITEM VSET B 6;
+    ITEM PIVOT S 15;
+    ITEM BEST S 15;
+    IF PP = FALSE AND XX = FALSE;
+      BEGIN
+      IF SIZE(RR) > 2;
+        BEGIN
+        NCLIQUES = NCLIQUES + 1;
+        CLIQUES(NCLIQUES) = RR;
+        END
+      RETURN;
+      END
+    PIVOT = -1;
+    BEST = -1;
+    FOR V : 0 BY 1 WHILE V <= 5;
+      IF HAS(PP, V) AND SIZE(NEIGHBOURS(V)) > BEST;
+        BEGIN
+        PIVOT = V;
+        BEST = SIZE(NEIGHBOURS(V));
+        END
+    FOR V : 0 BY 1 WHILE V <= 5;
+      IF HAS(XX, V) AND SIZE(NEIGHBOURS(V)) > BEST;
+        BEGIN
+        PIVOT = V;
+        BEST = SIZE(NEIGHBOURS(V));
+        END
+    PSET = PP;
+    XSET = XX;
+    "the vertices of the original P that are not neighbours of the pivot"
+    FOR V : 0 BY 1 WHILE V <= 5;
+      IF HAS(PP, V) AND (NOT HAS(NEIGHBOURS(PIVOT), V));
+        BEGIN
+        VSET = FALSE;
+        BIT(VSET, V, 1) = TRUE;
+        BRONKERBOSCH(RR OR VSET, PSET AND NEIGHBOURS(V), XSET AND NEIGHBOURS(V));
+        PSET = PSET AND (NOT VSET);
+        XSET = XSET OR VSET;
+        END
+    END
+END
+TERM

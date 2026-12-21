@@ -1,0 +1,17 @@
+>> WP tree
+searching for {9,2}
+found {8,1} dist 1.41421
+seen 3 nodes
+
+>> 3D tree
+searching for {8.641182192,5.703920147,9.893391353}
+found {9,6,9} dist 1.00725
+seen 27 nodes
+average behaviour: visited 2171052 nodes for 100,000 random findings (21.710520 per lookup)
+
+>> Million tree
+searching for {0.4157659043,0.6029827275,0.8408004809}
+found {0.4204315508,0.6014092206,0.8489383544} dist 0.00951153
+seen 43 nodes
+average behaviour: visited 4267089 nodes for 100,000 random findings (42.670890 per lookup)
+"35.8s"

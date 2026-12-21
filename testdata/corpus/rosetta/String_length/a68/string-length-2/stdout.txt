@@ -1,0 +1,4 @@
+Length of "hello, world" is +12
+
+STRINGS can start at -1, in which case LWB must be used:
+s:abcd, LWB:         -1, UPB:         +2, LEN:         +4

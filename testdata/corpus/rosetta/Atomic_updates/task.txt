@@ -1,0 +1,2 @@
+Atomic updates
+https://rosettacode.org/wiki/Atomic_updates

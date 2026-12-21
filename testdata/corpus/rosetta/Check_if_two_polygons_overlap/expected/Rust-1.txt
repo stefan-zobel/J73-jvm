@@ -1,0 +1,7 @@
+polygon1: [ (0, 0) (0, 2) (1, 4) (2, 2) (2, 0) ]
+polygon2: [ (4, 0) (4, 2) (5, 4) (6, 2) (6, 0) ]
+polygon3: [ (1, 0) (1, 2) (5, 4) (9, 2) (9, 0) ]
+
+polygon1 and polygon2 overlap? false
+polygon1 and polygon3 overlap? true
+polygon2 and polygon3 overlap? true

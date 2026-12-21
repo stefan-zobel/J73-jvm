@@ -1,0 +1,7 @@
+TABLE PARTS(1000) D;
+   BEGIN
+   !ORDER;
+   ITEM ID U 5;
+   ITEM NUMBER U;
+   ITEM FLAG B;
+   END

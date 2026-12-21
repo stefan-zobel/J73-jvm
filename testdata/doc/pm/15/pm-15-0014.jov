@@ -1,0 +1,19 @@
+PROC MEAN(:ARGBLOCK);
+   BEGIN
+   BLOCK ARGBLOCK
+      BEGIN
+      ITEM SIZE U;
+      ITEM SUM U;
+      TABLE ARGTAB(1:1000);
+        ITEM VALUE S;
+      END
+   SUM = 0;
+   FOR I : 1 BY 2 WHILE I < SIZE;
+      BEGIN
+      IF VALUE(I+1) = 0;
+         ABORT;
+      VALUE(I) = VALUE(I)**2;
+      VALUE(I+1) = VALUE(I+1)**2;
+      SUM = SUM + VALUE(I)/VALUE(I+1);
+      END
+   END

@@ -1,0 +1,31 @@
+Attempts: 2
+Number of words: 29
+
+    0  1  2  3  4  5  6  7  8  9
+
+0   s  i  a  b  l  R  d  a  t  d
+1   u  x  i  i  m  e  O  l  b  e
+2   n  o  v  i  r  w  S  l  u  j
+3   k  n  l  a  E  b  z  i  b  T
+4   a  k  n  y  o  y  e  e  T  e
+5   y  g  t  l  e  A  a  d  d  l
+6   e  f  u  l  f  i  l  l  C  d
+7   r  e  g  a  y  o  v  O  l  d
+8   f  o  h  s  l  e  w  D  i  a
+9   f  o  g  y  r  E  p  i  n  s
+
+derange    (6, 0) (0, 6)   fulfill    (1, 6) (7, 6)
+frey       (0, 8) (0, 5)   allied     (7, 0) (7, 5)
+sally      (3, 8) (3, 4)   anvil      (0, 4) (4, 0)
+saddle     (9, 9) (9, 4)   voyage     (6, 7) (1, 7)
+iii        (3, 2) (1, 0)   sunk       (0, 0) (0, 3)
+bub        (8, 1) (8, 3)   fogy       (0, 9) (3, 9)
+zeal       (6, 3) (6, 6)   milky      (4, 1) (0, 5)
+welsh      (6, 8) (2, 8)   knox       (1, 4) (1, 1)
+allay      (9, 8) (5, 4)   jed        (9, 2) (9, 0)
+snip       (9, 9) (6, 9)   bed        (5, 3) (7, 5)
+bmw        (3, 0) (5, 2)   gut        (2, 7) (2, 5)
+rev        (4, 9) (6, 7)   tad        (8, 0) (6, 0)
+via        (2, 2) (2, 0)   ogle       (1, 8) (4, 5)
+add        (6, 5) (8, 5)   lob        (3, 5) (5, 3)
+lin        (8, 7) (8, 9)

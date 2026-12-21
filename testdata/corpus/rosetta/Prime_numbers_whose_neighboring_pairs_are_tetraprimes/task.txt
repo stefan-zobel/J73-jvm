@@ -1,0 +1,2 @@
+Prime numbers whose neighboring pairs are tetraprimes
+https://rosettacode.org/wiki/Prime_numbers_whose_neighboring_pairs_are_tetraprimes

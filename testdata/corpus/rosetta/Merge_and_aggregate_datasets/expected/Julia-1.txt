@@ -1,0 +1,9 @@
+5×5 DataFrame
+│ Row │ PATIENT_ID │ LASTNAME │ LATEST_VISIT │ SUM_SCORE │ MEAN_SCORE │
+│     │ Int64?     │ String?  │ Dates.Date?  │ Float64?  │ Float64?   │
+├─────┼────────────┼──────────┼──────────────┼───────────┼────────────┤
+│ 1   │ 1001       │ Hopper   │ 2020-11-19   │ 17.4      │ 5.8        │
+│ 2   │ 2002       │ Gosling  │ 2020-10-08   │ 6.8       │ 6.8        │
+│ 3   │ 3003       │ Kemeny   │ 2020-11-12   │ missing   │ missing    │
+│ 4   │ 4004       │ Wirth    │ 2020-11-05   │ 15.4      │ 7.7        │
+│ 5   │ 5005       │ Kurtz    │ missing      │ missing   │ missing    │

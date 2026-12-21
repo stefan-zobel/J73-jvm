@@ -1,0 +1,48 @@
+START !COMPOOL ('J73IO');
+PROGRAM ALMOSTPRIME;
+BEGIN
+  ITEM NUM S 15;
+  ITEM CNT S 15;
+  FOR K : 1 BY 1 WHILE K <= 5;
+    BEGIN
+    NUM = 2;
+    CNT = 0;
+    PUTA(SYSOUT, 'k = ', 4); PUTI(SYSOUT, K, 0); PUTA(SYSOUT, ':', 1);
+    WHILE CNT < 10;
+      BEGIN
+      IF KPRIME(NUM, K);
+        BEGIN
+        PUTI(SYSOUT, NUM, 4);
+        CNT = CNT + 1;
+        END
+      NUM = NUM + 1;
+      END
+    ENDREC(SYSOUT);
+    END
+
+  "Whether NN has exactly KK prime factors, counted with multiplicity"
+  PROC KPRIME (NN, KK) B 1;
+    BEGIN
+    ITEM NN S 15;
+    ITEM KK S 15;
+    ITEM RR S 15;
+    ITEM FF S 15;
+    ITEM PP S 15;
+    RR = NN;
+    FF = 0;
+    PP = 2;
+    WHILE FF < KK AND PP * PP <= RR;
+      BEGIN
+      WHILE RR MOD PP = 0;
+        BEGIN
+        RR = RR / PP;
+        FF = FF + 1;
+        END
+      PP = PP + 1;
+      END
+    IF RR > 1;
+      FF = FF + 1;
+    KPRIME = FF = KK;
+    END
+END
+TERM

@@ -1,0 +1,15 @@
+PROC MINMAX(VECTOR:MIN,MAX);
+      BEGIN
+      TABLE VECTOR(99);
+            ITEM V1 U;
+      ITEM MIN U;
+      ITEM MAX U;
+      MIN, MAX = V1(0);
+      FOR I : 1 BY 1 WHILE I <= 99;
+            BEGIN
+            IF V1(I) < MIN;
+                  MIN = V1(I);
+            IF V1(I) >MAX;
+                  MAX = V1(I);
+            END
+      END

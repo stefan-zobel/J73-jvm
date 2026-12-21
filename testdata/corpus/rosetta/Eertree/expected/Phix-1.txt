@@ -1,0 +1,12 @@
+tree:
+[1]: len:-1  suffix:1  chars:ert   next:{3,5,6}
+[2]: len: 0  suffix:1  chars:e     next:{4}
+[3]: len: 1  suffix:2  chars:      next:{}
+[4]: len: 2  suffix:3  chars:      next:{}
+[5]: len: 1  suffix:2  chars:      next:{}
+[6]: len: 1  suffix:2  chars:r     next:{7}
+[7]: len: 3  suffix:5  chars:e     next:{8}
+[8]: len: 5  suffix:3  chars:e     next:{9}
+[9]: len: 7  suffix:4  chars:      next:{}
+
+{"e","r","t","rtr","ertre","eertree","ee"}

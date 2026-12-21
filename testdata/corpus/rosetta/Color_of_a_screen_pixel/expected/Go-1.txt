@@ -1,0 +1,1 @@
+Color of pixel at (659, 253) is 0x300a24

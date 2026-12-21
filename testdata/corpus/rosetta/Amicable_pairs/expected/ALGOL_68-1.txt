@@ -1,0 +1,8 @@
+   220 and    284 are an amicable pair
+  1184 and   1210 are an amicable pair
+  2620 and   2924 are an amicable pair
+  5020 and   5564 are an amicable pair
+  6232 and   6368 are an amicable pair
+ 10744 and  10856 are an amicable pair
+ 12285 and  14595 are an amicable pair
+ 17296 and  18416 are an amicable pair

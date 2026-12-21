@@ -1,0 +1,11 @@
+mailto:infobot@example.com?subject=current-issue
+user           infobot
+host           example.com
+name           subject
+value          current-issue
+
+mailto:list@example.org?In-Reply-To=%3C3469A91.D10AF4C@example.com%3E
+user           list
+host           example.org
+name           In-Reply-To
+value          <3469A91.D10AF4C@example.com>

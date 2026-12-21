@@ -1,0 +1,20 @@
+Guess a 4-digit number with no duplicate digits: 5834
+2 Cows and 0 Bulls.
+Guess a 4-digit number with no duplicate digits: 1234
+1 Cows and 0 Bulls.
+Guess a 4-digit number with no duplicate digits: 4321
+1 Cows and 0 Bulls.
+Guess a 4-digit number with no duplicate digits: 3421
+0 Cows and 1 Bulls.
+Guess a 4-digit number with no duplicate digits: 8412
+0 Cows and 0 Bulls.
+Guess a 4-digit number with no duplicate digits: 3560
+1 Cows and 1 Bulls.
+Guess a 4-digit number with no duplicate digits: 3650
+0 Cows and 2 Bulls.
+Guess a 4-digit number with no duplicate digits: 3759
+2 Cows and 2 Bulls.
+Guess a 4-digit number with no duplicate digits: 3975
+2 Cows and 2 Bulls.
+Guess a 4-digit number with no duplicate digits: 3957
+You won after 10 guesses!

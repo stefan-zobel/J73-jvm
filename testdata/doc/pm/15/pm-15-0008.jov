@@ -1,0 +1,5 @@
+PROC TALLY(:A1);
+   BEGIN
+   ITEM A1 U;
+   A1 = A1 + 1;
+   END

@@ -1,0 +1,24 @@
+width=15, p=0.5, 18 clusters:
+..EE.FF...OO..P
+.......KK.OOO.P
+A..B..I....OO.P
+.BBB.G.LL....PP
+BBB...J....J.P.
+..BB..JJJJJJ.P.
+.BBBB.JJJ.J.J..
+BBB....JJJ.JJ.Q
+BB.D.D.J.JJJ.QQ
+..DDDD.JJ.JJJ.Q
+.DDDD.JJ..JJ...
+C.DDD.J.N.JJ...
+C.D...J..JJ....
+.....H...J.....
+.......M..O...R
+
+p=0.5, iter=5:
+    4  0.137500
+   16  0.080469
+   64  0.068164
+  256  0.066809
+ 1024  0.066018
+ 4096  0.065777

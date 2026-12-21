@@ -1,0 +1,2 @@
+Averages/Root mean square
+https://rosettacode.org/wiki/Averages/Root_mean_square

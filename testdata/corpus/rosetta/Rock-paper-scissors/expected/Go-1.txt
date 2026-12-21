@@ -1,0 +1,16 @@
+Rock Paper Scissors
+Enter r, p, or s as your play.  Anything else ends the game.
+Running score shown as <your wins>:<my wins>
+Play: r
+My play: r.  Tie.
+0:0  Play: p
+My play:   p.  Tie.
+0:0  Play: s
+My play:   p.  Scissors cut paper.  Your point.
+1:0  Play: r
+My play:   p.  Paper covers rock.  My point.
+1:1  Play: r
+My play:   r.  Tie.
+1:1  Play: r
+My play:   p.  Paper covers rock.  My point.
+1:2  Play: 

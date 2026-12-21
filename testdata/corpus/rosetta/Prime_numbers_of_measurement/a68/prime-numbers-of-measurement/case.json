@@ -1,0 +1,8 @@
+{
+ "task": "Prime numbers of measurement",
+ "url": "https://rosettacode.org/wiki/Prime_numbers_of_measurement",
+ "name": "prime-numbers-of-measurement",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

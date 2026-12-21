@@ -1,0 +1,17 @@
+The sets of duplicate files are:
+
+Size 57221 bytes:
+big.wren
+big2.wren
+
+Size 16696 bytes:
+cls
+clsc
+
+Size 4096 bytes:
+data.blk
+data2.blk
+
+Size 1415 bytes:
+circular.wren
+circular2.wren

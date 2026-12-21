@@ -1,0 +1,9 @@
+Think of a number between 1 and 10 and wait for me to guess it.
+On every guess of mine you should state whether the guess was
+too high, too low, or equal to your number by typing h, l, or =
+Guess 1 is: 5. The score for which is (h,l,=): l
+Guess 2 is: 8. The score for which is (h,l,=): h
+Guess 3 is: 6. The score for which is (h,l,=): l
+Guess 4 is: 7. The score for which is (h,l,=): =
+  Ye-Haw!!
+Thanks for keeping score.

@@ -1,0 +1,12 @@
+The original list is:
+      blue  blue   red  blue  blue white   red white
+       red white   red   red   red   red   red  blue
+      blue   red  blue white
+Sorting with dutchsort, after  0.000012 seconds (50 allocations: 2.828 KiB)
+       red   red   red   red   red   red   red   red
+       red white white white white  blue  blue  blue
+      blue  blue  blue  blue
+Sorting conventionally, after  0.070856 seconds (227.61 k allocations: 11.367 MiB, 188.13% compilation time)
+       red   red   red   red   red   red   red   red
+       red white white white white  blue  blue  blue
+      blue  blue  blue  blue

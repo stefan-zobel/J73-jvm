@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Documents and Settings\All Users\Documents\Paddys\topological_sort.py", line 115, in <module>
+    print ('\n'.join( toposort2(data) ))
+  File "C:\Documents and Settings\All Users\Documents\Paddys\topological_sort.py", line 113, in toposort2
+    assert not data, "A cyclic dependency exists amongst %r" % data
+AssertionError: A cyclic dependency exists amongst {'dw04': {'dw01'}, 'dw03': {'dw01'}, 'dw01': {'dw04'}, 'des_system_lib': {'dw01'}}

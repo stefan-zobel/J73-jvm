@@ -1,0 +1,4 @@
+Position: QNRBBNKR; Chess960 PID= 105
+Position: RNBQKBNR; Chess960 PID= 518
+Position: RQNBBKRN; Chess960 PID= 601
+Position: RNQBBKRN; Chess960 PID= 617

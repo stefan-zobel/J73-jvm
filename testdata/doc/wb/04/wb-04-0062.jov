@@ -1,0 +1,19 @@
+   TABLE ID (1 : 100);
+
+         BEGIN
+
+         ITEM NAME C 20;
+
+         ITEM AGE U;
+
+         ITEM HEIGHT A 9, 4;
+
+         ITEM MARRIED B;
+
+         ITEM EYES STATUS (V(BROWN), V(BLUE));
+
+         ITEM AVE F;
+
+         ITEM DEVIATION S;
+
+         END

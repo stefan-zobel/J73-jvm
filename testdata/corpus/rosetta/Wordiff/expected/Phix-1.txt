@@ -1,0 +1,13 @@
+Initial word: farm
+Pete's move: harm ok
+Sue's move: warm ok
+Pete's move: war ok
+Sue's move: ward ok
+Pete's move: hard ok
+Sue's move: lard ok
+Pete's move: card ok
+GAME OVER:
+You could have had bard, car, care, carl, carp, carr, cart, chard, cord, curd, yard
+Pete: 2.519
+Sue: 3.078
+And the winner is: Pete

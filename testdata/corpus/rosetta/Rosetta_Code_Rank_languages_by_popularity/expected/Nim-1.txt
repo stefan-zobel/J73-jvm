@@ -1,0 +1,41 @@
+  1 1689 - Phix
+  2 1682 - Wren
+  3 1659 - Julia
+  4 1633 - Raku
+  5 1577 - Nim
+  6 1561 - Perl
+  7 1554 - Go
+  8 1549 - Python
+  9 1429 - FreeBASIC
+ 10 1416 - J
+ 11 1381 - Java
+ 12 1319 - C++
+ 13 1305 - C
+ 14 1239 - Ruby
+ 15 1209 - Mathematica
+ 16 1205 - Jq
+ 17 1178 - Haskell
+ 18 1165 - REXX
+ 19 1153 - Kotlin
+ 20 1102 - Racket
+ 21 1064 - Sidef
+ 22 1038 - ALGOL 68
+ 23 1017 - 11l
+ 24 1006 - Rust
+ 25 1004 - Factor
+ 26  998 - C sharp
+ 27  997 - Ada
+ 28  994 - D
+ 29  987 - Tcl
+ 30  973 - Scala
+ 31  949 - Delphi
+ 32  947 - Lua
+ 33  877 - XPL0
+ 34  875 - F Sharp
+ 35  863 - EasyLang
+ 36  850 - PicoLisp
+ 37  826 - AutoHotkey
+ 38  823 - Ring
+ 39  805 - JavaScript
+ 40  782 - Common Lisp
+...

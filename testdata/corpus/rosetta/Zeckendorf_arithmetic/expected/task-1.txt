@@ -1,0 +1,8 @@
+  abcde
+  10100 -
+   1000
+  _____
+    100  borrow 1 from a leaves 100
+  + 100  add the carry
+  _____
+   1001

@@ -1,0 +1,16 @@
+START !COMPOOL ('J73IO');
+PROGRAM NPLUSHALF;
+BEGIN
+  "The loop has no WHILE phrase, so only the GOTO ends it (4.2, 4.7): the last number is
+   printed, and the loop is left before the separator."
+  FOR I : 1 BY 1;
+    BEGIN
+    PUTI(SYSOUT, I, 2);
+    IF I >= 10;
+      GOTO DONE;
+    PUTA(SYSOUT, ', ', 2);
+    END
+DONE:
+  ENDREC(SYSOUT);
+END
+TERM

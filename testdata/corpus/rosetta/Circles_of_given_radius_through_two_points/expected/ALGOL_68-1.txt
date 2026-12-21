@@ -1,0 +1,5 @@
+Two circles: radius:  2.0000 @(  1.8631,   1.9742), radius:  2.0000 @( -0.8632,  -0.7521)
+One circle : radius:  1.0000 @(  0.0000,   1.0000)
+Infinite circles
+No circles : points too far apart
+One circle : radius:  0.0000 @(  0.1234,   0.9876)

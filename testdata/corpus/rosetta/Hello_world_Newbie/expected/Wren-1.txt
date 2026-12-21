@@ -1,0 +1,1 @@
+./wren-cli Hello_world.wren

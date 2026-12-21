@@ -1,0 +1,11 @@
+$ ./textproc1 readings.txt | tail
+Line: 2004-12-29  Reject:  1  Accept: 23  LineTot:  56.30 LineAvg: 2.45
+Line: 2004-12-30  Reject:  1  Accept: 23  LineTot:  65.30 LineAvg: 2.84
+Line: 2004-12-31  Reject:  1  Accept: 23  LineTot:  47.30 LineAvg: 2.06
+
+File(s)   = readings.txt
+Total     = 1358393.40
+Readings  = 129403
+Average   = 10.50
+
+Maximum run(s) of 589 consecutive false readings ends at line starting with date(s): 1993-03-05.

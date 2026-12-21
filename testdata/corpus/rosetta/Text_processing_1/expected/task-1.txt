@@ -1,0 +1,15 @@
+I have to analyse data files that have the following format:
+Each row corresponds to 1 day and the field logic is: $1 is the date,
+followed by 24 value/flag pairs, representing measurements at 01:00,
+02:00 ... 24:00 of the respective day. In short:
+
+<date> <val1> <flag1> <val2> <flag2> ...  <val24> <flag24>
+
+Some test data is available at: 
+... (nolonger available at original location)
+
+I have to sum up the values (per day and only valid data, i.e. with
+flag>0) in order to calculate the mean. That's not too difficult.
+However, I also need to know what the "maximum data gap" is, i.e. the
+longest period with successive invalid measurements (i.e values with
+flag<=0)

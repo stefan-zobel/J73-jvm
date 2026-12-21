@@ -1,0 +1,1 @@
+procedure val(S : string; var V integer, var Code : integer)

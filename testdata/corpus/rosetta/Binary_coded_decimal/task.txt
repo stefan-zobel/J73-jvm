@@ -1,0 +1,2 @@
+Binary coded decimal
+https://rosettacode.org/wiki/Binary_coded_decimal

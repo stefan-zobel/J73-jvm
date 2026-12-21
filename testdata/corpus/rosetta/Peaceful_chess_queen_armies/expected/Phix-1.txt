@@ -1,0 +1,89 @@
+No solutions found for 1x1
+No solutions found for 2x2
+Found a solution for 1 on 3x3
+W:.
+:.B
+.:.
+Found a solution for 2 on 4x4
+W:.:
+:.BB
+W:.:
+:.:.
+Found a solution for 4 on 5x5
+W:.:W
+:.B.:
+.B.B.
+:.B.:
+W:.:W
+Found a solution for 5 on 6x6
+Proved there is no solution for 6 on 6x6 in 0.0s
+W:.:.:
+:.B.:B
+.:.:BB
+:.:.B.
+WW.:.:
+W.:W:.
+Found a solution for 7 on 7x7
+Proved there is no solution for 8 on 7x7 in 2.4s
+W:.:W:W
+:.B.:.:
+.B.B.B.
+:.B.:.:
+W:.:.:W
+:.BB:.:
+W:.:.:W
+Found a solution for 9 on 8x8 (13.2s)
+WWW:.:.:
+:.:.:.BB
+.:.:.BBB
+W.:W:.:.
+WW.:.:.:
+WW:.:.:.
+.:.:BB.:
+:.:.:BB.
+Found a solution for 12 on 9x9 (0.3s)
+W:.:W:.:W
+:.B.:.B.:
+.B.B.B.B.
+:.B.:.B.:
+W:.:W:.:W
+:.B.:.B.:
+W:.:W:.:W
+:.B.:.B.:
+W:.:W:.:W
+Found a solution for 13 on 10x10 (21.7s)
+W:.:W:.:W:
+:.B.:.B.:.
+.B.B.:.:.:
+:.:.:.:W:W
+.BBB.B.:.:
+:.:.:.:WWW
+.B.B.B.:.:
+:.:.:.:W:W
+W:.:W:.:W:
+:.B.:.B.:.
+Found a solution for 16 on 11x11
+W:.:W:.:W:.
+:.B.:.B.:.B
+W:.:W:.:W:.
+:.B.:.B.:.B
+W:.:W:.:W:.
+:.B.:.B.:.B
+W:.:W:.:W:.
+:.B.:.B.:.B
+W:.:W:.:W:.
+:.:.:.:W:.:
+.B.B.B.:.B.
+Found a solution for 18 on 12x12
+W:.:W:.:W:.:
+:.B.:.B.:.BB
+W:.:W:.:W:.:
+:.B.:.B.:.B.
+W:.:W:.:.:.:
+:.B.:.B.:.B.
+W:.:W:.:W:.:
+:.B.:.B.:.B.
+.:.B.:.:.:.B
+:W:.:W:W:W:.
+W:.:W:.:W:.:
+:.B.:.B.:.B.

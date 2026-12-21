@@ -1,0 +1,2 @@
+serialized = {"x":1,"y":2}
+deserialized = Point { x: 1, y: 2 }

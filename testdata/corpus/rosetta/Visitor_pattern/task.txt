@@ -1,0 +1,2 @@
+Visitor pattern
+https://rosettacode.org/wiki/Visitor_pattern

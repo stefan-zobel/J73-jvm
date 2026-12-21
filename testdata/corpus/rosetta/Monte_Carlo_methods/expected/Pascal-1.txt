@@ -1,0 +1,6 @@
+:> ./MonteCarlo
+10000 samples give 3.14480 as pi.
+100000 samples give 3.14484 as pi.
+1000000 samples give 3.13970 as pi.
+10000000 samples give 3.14100 as pi.
+100000000 samples give 3.14162 as pi.

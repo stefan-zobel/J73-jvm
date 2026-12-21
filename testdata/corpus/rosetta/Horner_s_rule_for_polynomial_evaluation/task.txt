@@ -1,0 +1,2 @@
+Horner's rule for polynomial evaluation
+https://rosettacode.org/wiki/Horner's_rule_for_polynomial_evaluation

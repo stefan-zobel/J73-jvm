@@ -1,0 +1,11 @@
+BLOCK PAYCHECK;
+      BEGIN
+      ITEM NAME C 20;
+      ITEM SSN C 9;
+      TABLE DEDUCTIONS;
+            BEGIN
+            ITEM FICA A 20, 7;
+            ITEM FED'INC A 20, 7;
+            ITEM STATE'INC A 20, 7;
+            END
+      END

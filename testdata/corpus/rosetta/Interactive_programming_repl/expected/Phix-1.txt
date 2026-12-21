@@ -1,0 +1,11 @@
+C:\Program Files (x86)\Phix>p -repl
+Warning: the repl is brand new, experimental, incomplete, and liable to crash!
+Enter a statement such as "?remainder(floor(250/8),8)" or "puts(1,"Hi")"
+
+>function f(string a,b,c) return a&c&c&b end function
+
+>?f("Rosetta","Code",":")
+"Rosetta::Code"
+
+>quit
+C:\Program Files (x86)\Phix>

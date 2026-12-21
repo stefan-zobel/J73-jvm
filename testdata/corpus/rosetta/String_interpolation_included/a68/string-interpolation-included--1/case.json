@@ -1,0 +1,8 @@
+{
+ "task": "String interpolation (included)",
+ "url": "https://rosettacode.org/wiki/String_interpolation_(included)",
+ "name": "string-interpolation-included--1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

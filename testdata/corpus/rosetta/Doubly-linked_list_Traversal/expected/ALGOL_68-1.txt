@@ -1,0 +1,12 @@
+EMPLOYEE NAME  :  one                                                                                                
+         SALARY:        +100                                                                                         
+         YEARS :         +10                                                                                         
+EMPLOYEE NAME  :  two                                                                                                
+         SALARY:        +200                                                                                         
+         YEARS :         +20                                                                                         
+EMPLOYEE NAME  :  three                                                                                              
+         SALARY:        +300                                                                                         
+         YEARS :         +30                                                                                         
+EMPLOYEE NAME  :  four                                                                                               
+         SALARY:        +400                                                                                         
+         YEARS :         +40   

@@ -1,0 +1,1 @@
+This program sees STDOUT as a TTY.

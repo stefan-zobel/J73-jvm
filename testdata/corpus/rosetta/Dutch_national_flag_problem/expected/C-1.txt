@@ -1,0 +1,3 @@
+Accidentally still sorted:rrrww
+Non-sorted: rbwww
+Sorted: rwwwb

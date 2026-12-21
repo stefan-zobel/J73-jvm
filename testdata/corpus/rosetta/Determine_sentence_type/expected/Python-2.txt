@@ -1,0 +1,4 @@
+('E', ['You have been nominated to win one of these!', "But perhaps substance isn't the goal!"])
+('S', ["I'd like to present to you the washing machine 9001.", 'Feels as light as polystyrene filler.'])
+('Q', ['Hi there, how are you today?', 'Might it be possible to add some challenge to this task?'])
+('Not punctuated', ["Just make sure you don't break off before the"])

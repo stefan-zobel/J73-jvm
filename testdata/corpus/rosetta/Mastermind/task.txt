@@ -1,0 +1,2 @@
+Mastermind
+https://rosettacode.org/wiki/Mastermind

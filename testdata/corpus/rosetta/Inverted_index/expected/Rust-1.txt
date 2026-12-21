@@ -1,0 +1,30 @@
+C:\Temp>inverted_index books html htm txt
+Indexing {"htm", "html", "txt"} files in 'books'
+Indexed 34810 tokens in 9 files.
+Enter search query:
+war
+
+Found hits:
+    [1] books\EN\C\Chaucer, Geoffrey - Canterbury Tales.txt
+    [2] books\EN\H\Homer - The Odyssey.txt
+    [3] books\EN\O\Orwell, George - 1984.html
+    [4] books\EN\W\Wells, Herbert George - The Invisible Man.txt
+    [5] books\EN\W\Wells, Herbert George - The Island of Doctor Moreau.txt
+    [6] books\EN\W\Wells, Herbert George - The Time Machine.txt
+    [7] books\EN\W\Wells, Herbert George - War of the Worlds.txt
+Found file names:
+    [1] books\EN\W\Wells, Herbert George - War of the Worlds.txt
+
+Enter search query:
+war gun
+
+Found hits:
+    [1] books\EN\O\Orwell, George - 1984.html
+    [2] books\EN\W\Wells, Herbert George - War of the Worlds.txt
+Found file names:
+(none)
+
+Enter search query:
+/exit
+
+C:\Temp>

@@ -1,0 +1,2 @@
+Window creation
+https://rosettacode.org/wiki/Window_creation

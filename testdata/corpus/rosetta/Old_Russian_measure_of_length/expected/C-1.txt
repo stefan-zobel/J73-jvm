@@ -1,0 +1,30 @@
+C:\rosettaCode>metricRussian.exe 1 meter
+1 meter is equal in length to :
+
+0.001000 kilometer
+100.000000 centimeter
+3937.007874 tochka
+393.700787 liniya
+39.370079 diuym
+22.497188 vershok
+5.624297 piad
+3.280840 fut
+1.406074 arshin
+0.468691 sazhen
+0.000937 versta
+0.000134 milia
+C:\rosettaCode>metricRussian.exe 3 arshin
+3 arshin is equal in length to :
+
+0.002134 kilometer
+2.133600 meter
+213.360000 centimeter
+8400.000000 tochka
+840.000000 liniya
+84.000000 diuym
+48.000000 vershok
+12.000000 piad
+7.000000 fut
+1.000000 sazhen
+0.002000 versta
+0.000286 milia

@@ -1,0 +1,7 @@
+      "kitten" <== 3 ==> "sitting"
+ "rosettacode" <== 8 ==> "raisethysword"
+    "abcdefgh" <== 6 ==> "defghabc"
+    "saturday" <== 3 ==> "sunday"
+       "sleep" <== 5 ==> "fleeting"
+            "" <== 4 ==> "four"
+            "" <== 0 ==> ""

@@ -1,0 +1,29 @@
+>>> ================================ RESTART ================================
+>>> 
+                         tree, eetr                          ,(0)
+                  abracadabra, daaracbraab                   ,(0)
+                       seesaw, asswee                        ,(0)
+                          elk, kel                           ,(0)
+                      grrrrrr, rrgrrrr                       ,(5)
+                           up, pu                            ,(0)
+                            a, a                             ,(1)
+ antidisestablishmentarianism, sintmdnirhimasibtnasetaisael  ,(0)
+                    hounddogs, ohodgnsud                     ,(0)
+     aardvarks are ant eaters, sesanretatva kra errada       ,(0)
+                  immediately, tedlyaeiimm                   ,(0)
+                         abba, baab                          ,(0)
+>>> ================================ RESTART ================================
+>>> 
+                         tree, eert                          ,(0)
+                  abracadabra, bdacararaab                   ,(0)
+                       seesaw, ewsase                        ,(0)
+                          elk, kel                           ,(0)
+                      grrrrrr, rrrrrrg                       ,(5)
+                           up, pu                            ,(0)
+                            a, a                             ,(1)
+ antidisestablishmentarianism, rtitiainnnshtmdesibalassemai  ,(0)
+                    hounddogs, ddousngoh                     ,(0)
+     aardvarks are ant eaters, sretrnat a edseavra akar      ,(0)
+                  immediately, litiaemmyed                   ,(0)
+                         abba, baab                          ,(0)
+>>> 

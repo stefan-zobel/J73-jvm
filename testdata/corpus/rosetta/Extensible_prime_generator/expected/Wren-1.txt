@@ -1,0 +1,13 @@
+The first 20 primes are: 
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]
+
+The primes between 100 and 150 are:
+[101, 103, 107, 109, 113, 127, 131, 137, 139, 149]
+
+The number of primes between 7,700 and 8,000 is: 30
+
+The 10,000th prime is: 104,729
+
+The 100,000th prime is: 1,299,709
+
+The 1,000,000th prime is: 15,485,863

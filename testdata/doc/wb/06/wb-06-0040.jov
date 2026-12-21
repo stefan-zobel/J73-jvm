@@ -1,0 +1,8 @@
+ITEM COUNT U;
+ITEM SPEED F;
+TABLE STOCKS (1 : 100);
+      BEGIN
+      ITEM NAME C 10;
+      ITEM QUOTE C 6;
+      ...
+      END

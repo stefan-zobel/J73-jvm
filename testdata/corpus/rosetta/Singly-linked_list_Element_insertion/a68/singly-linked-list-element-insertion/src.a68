@@ -1,0 +1,34 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Singly-linked list/Element insertion", ALGOL 68 solution singly-linked-list-element-insertion.alg.
+  https://rosettacode.org/wiki/Singly-linked_list/Element_insertion#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/singly-linked-list-element-insertion.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+mode Stringlist = struct(string value, ref Stringlist next);
+
+Stringlist list := ("Big",
+  loc Stringlist := ("fjords",
+    loc Stringlist := ("vex",
+      loc Stringlist := ("quick",
+        loc Stringlist := ("waltz",
+          loc Stringlist := ("nymph",nil))))));
+
+proc insert = (ref Stringlist list, node)void: (
+  next of node := next of list;
+  next of list := node
+);
+
+Stringlist very := ("VERY", nil);
+
+{ EXAMPLE OF INSERTION }
+insert(next of next of list, very );
+
+ref Stringlist node := list;
+while ref Stringlist(node) isnt nil do
+  print((value of node, space));
+  node := next of node
+od;
+print((newline))
+)

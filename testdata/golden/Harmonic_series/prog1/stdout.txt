@@ -1,0 +1,30 @@
+ 1:    1.00000000
+ 2:    1.50000000
+ 3:    1.83333337
+ 4:    2.08333349
+ 5:    2.28333354
+ 6:    2.45000029
+ 7:    2.59285736
+ 8:    2.71785736
+ 9:    2.82896852
+10:    2.92896843
+11:    3.01987743
+12:    3.10321069
+13:    3.18013382
+14:    3.25156236
+15:    3.31822896
+16:    3.38072896
+17:    3.43955255
+18:    3.49510813
+19:    3.54773974
+20:    3.59773970
+Position of the first harmonic number >  1: 2
+Position of the first harmonic number >  2: 4
+Position of the first harmonic number >  3: 11
+Position of the first harmonic number >  4: 31
+Position of the first harmonic number >  5: 83
+Position of the first harmonic number >  6: 227
+Position of the first harmonic number >  7: 616
+Position of the first harmonic number >  8: 1674
+Position of the first harmonic number >  9: 4550
+Position of the first harmonic number > 10: 12367

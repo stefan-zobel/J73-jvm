@@ -1,0 +1,8 @@
+{
+ "task": "Largest product in a grid",
+ "url": "https://rosettacode.org/wiki/Largest_product_in_a_grid",
+ "name": "largest-product-in-a-grid",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.38
+}

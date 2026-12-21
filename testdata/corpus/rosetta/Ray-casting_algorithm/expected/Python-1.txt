@@ -1,0 +1,50 @@
+ TESTING WHETHER POINTS ARE WITHIN POLYGONS
+
+  Polygon(name='square', edges=(
+    Edge(a=Pt(x=0, y=0), b=Pt(x=10, y=0)),
+    Edge(a=Pt(x=10, y=0), b=Pt(x=10, y=10)),
+    Edge(a=Pt(x=10, y=10), b=Pt(x=0, y=10)),
+    Edge(a=Pt(x=0, y=10), b=Pt(x=0, y=0))
+    ))
+    Pt(x=5, y=5): True	Pt(x=5, y=8): True	Pt(x=-10, y=5): False
+    Pt(x=0, y=5): False	Pt(x=10, y=5): True	Pt(x=8, y=5): True
+    Pt(x=10, y=10): False
+
+  Polygon(name='square_hole', edges=(
+    Edge(a=Pt(x=0, y=0), b=Pt(x=10, y=0)),
+    Edge(a=Pt(x=10, y=0), b=Pt(x=10, y=10)),
+    Edge(a=Pt(x=10, y=10), b=Pt(x=0, y=10)),
+    Edge(a=Pt(x=0, y=10), b=Pt(x=0, y=0)),
+    Edge(a=Pt(x=2.5, y=2.5), b=Pt(x=7.5, y=2.5)),
+    Edge(a=Pt(x=7.5, y=2.5), b=Pt(x=7.5, y=7.5)),
+    Edge(a=Pt(x=7.5, y=7.5), b=Pt(x=2.5, y=7.5)),
+    Edge(a=Pt(x=2.5, y=7.5), b=Pt(x=2.5, y=2.5))
+    ))
+    Pt(x=5, y=5): False	Pt(x=5, y=8): True	Pt(x=-10, y=5): False
+    Pt(x=0, y=5): False	Pt(x=10, y=5): True	Pt(x=8, y=5): True
+    Pt(x=10, y=10): False
+
+  Polygon(name='strange', edges=(
+    Edge(a=Pt(x=0, y=0), b=Pt(x=2.5, y=2.5)),
+    Edge(a=Pt(x=2.5, y=2.5), b=Pt(x=0, y=10)),
+    Edge(a=Pt(x=0, y=10), b=Pt(x=2.5, y=7.5)),
+    Edge(a=Pt(x=2.5, y=7.5), b=Pt(x=7.5, y=7.5)),
+    Edge(a=Pt(x=7.5, y=7.5), b=Pt(x=10, y=10)),
+    Edge(a=Pt(x=10, y=10), b=Pt(x=10, y=0)),
+    Edge(a=Pt(x=10, y=0), b=Pt(x=2.5, y=2.5))
+    ))
+    Pt(x=5, y=5): True	Pt(x=5, y=8): False	Pt(x=-10, y=5): False
+    Pt(x=0, y=5): False	Pt(x=10, y=5): True	Pt(x=8, y=5): True
+    Pt(x=10, y=10): False
+
+  Polygon(name='exagon', edges=(
+    Edge(a=Pt(x=3, y=0), b=Pt(x=7, y=0)),
+    Edge(a=Pt(x=7, y=0), b=Pt(x=10, y=5)),
+    Edge(a=Pt(x=10, y=5), b=Pt(x=7, y=10)),
+    Edge(a=Pt(x=7, y=10), b=Pt(x=3, y=10)),
+    Edge(a=Pt(x=3, y=10), b=Pt(x=0, y=5)),
+    Edge(a=Pt(x=0, y=5), b=Pt(x=3, y=0))
+    ))
+    Pt(x=5, y=5): True	Pt(x=5, y=8): True	Pt(x=-10, y=5): False
+    Pt(x=0, y=5): False	Pt(x=10, y=5): True	Pt(x=8, y=5): True
+    Pt(x=10, y=10): False

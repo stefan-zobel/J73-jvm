@@ -1,0 +1,11 @@
+Sort numbers in descending order
+Before: [4, 65, 2, -31, 0, 99, 2, 83, 782, 1]
+After:  [782, 99, 83, 65, 4, 2, 2, 1, 0, -31]
+
+Sort strings alphabetically
+Before: ["beach", "hotel", "airplane", "car", "house", "art"]
+After:  ["airplane", "art", "beach", "car", "hotel", "house"]
+
+Sort strings by length
+Before: ["airplane", "art", "beach", "car", "hotel", "house"]
+After:  ["car", "art", "house", "hotel", "beach", "airplane"]

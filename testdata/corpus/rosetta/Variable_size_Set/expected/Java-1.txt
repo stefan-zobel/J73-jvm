@@ -1,0 +1,8 @@
+The ranges of Java's primitive data types are:
+
+A  Byte   variable has a range of -128 to 127
+A  Short  variable has a range of -32768 to 32767
+An Int    variable has a range of -2147483648 to 2147483647
+A  Long   variable has a range of -9223372036854775808 to 9223372036854775807
+A  Float  variable has a range of 1.4E-45 to 3.4028235E38
+A  Double variable has a range of 4.9E-324 to 1.7976931348623157E308

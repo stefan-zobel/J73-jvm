@@ -1,0 +1,37 @@
+Trit logical inverse, '~'
+  ~FALSE = TRUE
+  ~TRUE  = FALSE
+  ~MAYBE = MAYBE
+
+Trit logical and, '&'
+  FALSE & FALSE = FALSE
+  FALSE & TRUE  = FALSE
+  FALSE & MAYBE = FALSE
+  TRUE  & FALSE = FALSE
+  TRUE  & TRUE  = TRUE
+  TRUE  & MAYBE = MAYBE
+  MAYBE & FALSE = FALSE
+  MAYBE & TRUE  = MAYBE
+  MAYBE & MAYBE = MAYBE
+
+Trit logical or, '|'
+  FALSE | FALSE = FALSE
+  FALSE | TRUE  = TRUE
+  FALSE | MAYBE = MAYBE
+  TRUE  | FALSE = TRUE
+  TRUE  | TRUE  = TRUE
+  TRUE  | MAYBE = TRUE
+  MAYBE | FALSE = MAYBE
+  MAYBE | TRUE  = TRUE
+  MAYBE | MAYBE = MAYBE
+
+Trit logical exclusive-or, '^'
+  FALSE ^ FALSE = FALSE
+  FALSE ^ TRUE  = TRUE
+  FALSE ^ MAYBE = MAYBE
+  TRUE  ^ FALSE = TRUE
+  TRUE  ^ TRUE  = FALSE
+  TRUE  ^ MAYBE = MAYBE
+  MAYBE ^ FALSE = MAYBE
+  MAYBE ^ TRUE  = MAYBE
+  MAYBE ^ MAYBE = MAYBE

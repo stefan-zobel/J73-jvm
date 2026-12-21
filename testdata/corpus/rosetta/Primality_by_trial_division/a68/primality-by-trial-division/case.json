@@ -1,0 +1,8 @@
+{
+ "task": "Primality by trial division",
+ "url": "https://rosettacode.org/wiki/Primality_by_trial_division",
+ "name": "primality-by-trial-division",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

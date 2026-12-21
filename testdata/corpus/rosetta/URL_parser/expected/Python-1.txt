@@ -1,0 +1,10 @@
+url.scheme =  http
+url.netloc =  user:pass@example.com:8081
+url.hostname =  example.com
+url.port =  8081
+url.path =  /path/file.html
+url.params =  params
+url.query =  query1=1
+url.fragment =  fragment
+url.username =  user
+url.password =  pass

@@ -1,0 +1,20 @@
+Longest Repeated Substring in:
+
+  CAAAABAAAABD: AAAAB
+  GEEKSFORGEEKS: GEEKS
+  AAAAAAAAAA: AAAAAAAAA
+  ABCDEFG: No repeated substring.
+  ABABABA: ABABA
+  ATCGATCGA: ATCGA
+  banana: ana
+  abcpqrabpqpq: ab (or) pq
+  pqrpqpqabab: ab (or) pq
+
+  first 1000 d.p. of π: 60943 (or) 42019 (or) 82534 (or) 99999 (or) 93751 (or) 23846 (or) 33446
+  0.003336 seconds (34.86 k allocations: 4.252 MiB)
+  first 10000 d.p. of π: 7111369 (or) 8530614
+  0.038749 seconds (351.60 k allocations: 42.460 MiB, 16.54% gc time)
+  first 100000 d.p. of π: 134926158 (or) 041021944 (or) 201890888
+  0.533892 seconds (3.52 M allocations: 425.035 MiB, 22.42% gc time)
+  first 1000000 d.p. of π: 756130190263
+  6.008879 seconds (35.25 M allocations: 4.152 GiB, 23.20% gc time)

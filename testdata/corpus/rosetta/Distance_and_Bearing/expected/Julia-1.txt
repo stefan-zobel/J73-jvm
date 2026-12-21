@@ -1,0 +1,24 @@
+20×5 DataFrame
+ Row │ Name                               Country         ICAO     Distance  Bearing 
+     │ String                             String          String7  Float64   Int64   
+─────┼───────────────────────────────────────────────────────────────────────────────
+   1 │ Koksijde Air Base                  Belgium         EBFN         30.6      146 
+   2 │ Ostend-Bruges International Airp…  Belgium         EBOS         31.3      127 
+   3 │ Kent International Airport         United Kingdom  EGMH         33.5      252 
+   4 │ Calais-Dunkerque Airport           France          LFAC         34.4      196 
+   5 │ Westkapelle heliport               Belgium         EBKW         42.6      105 
+   6 │ Lympne Airport                     United Kingdom  EGMK         51.6      240 
+   7 │ Ursel Air Base                     Belgium         EBUL         52.8      114 
+   8 │ Southend Airport                   United Kingdom  EGMC         56.2      274 
+   9 │ Merville-Calonne Airport           France          LFQT         56.3      163 
+  10 │ Wevelgem Airport                   Belgium         EBKT         56.4      137 
+  11 │ Midden-Zeeland Airport             Netherlands     EHMZ         57.2       90 
+  12 │ Lydd Airport                       United Kingdom  EGMD         58.0      235 
+  13 │ RAF Wattisham                      United Kingdom  EGUW         59.0      309 
+  14 │ Beccles Airport                    United Kingdom  EGSM         59.3      339 
+  15 │ Lille/Marcq-en-Baroeul Airport     France          LFQO         59.7      146 
+  16 │ Lashenden (Headcorn) Airfield      United Kingdom  EGKH         62.2      250 
+  17 │ Le Touquet-Côte d'Opale Airport    France          LFAT         63.7      200
+  18 │ Rochester Airport                  United Kingdom  EGTO         64.2      262
+  19 │ Lille-Lesquin Airport              France          LFQQ         66.2      149
+  20 │ Thurrock Airfield                  United Kingdom  EGMT         68.4      272

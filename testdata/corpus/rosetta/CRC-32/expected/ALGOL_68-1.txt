@@ -1,0 +1,1 @@
+CRC32 OF The quick brown fox jumps over the lazy dog is: 0414fa339

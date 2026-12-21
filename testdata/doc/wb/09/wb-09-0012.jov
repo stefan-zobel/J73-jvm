@@ -1,0 +1,11 @@
+TABLE CLASS1 (1,1);
+
+        BEGIN
+
+        ITEM SUB1 U 5;
+
+        ITEM LV1 U 3;
+
+        ITEM HR1 U 6;
+
+        END

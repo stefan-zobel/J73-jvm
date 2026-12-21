@@ -1,0 +1,3 @@
+ITEM SPECTRUM STATUS
+     ( V(RED), V(ORANGE), V(YELLOW),
+       V(GREEN), V(BLUE), V(VIOLET) );

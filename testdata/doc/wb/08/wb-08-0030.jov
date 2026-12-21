@@ -1,0 +1,5 @@
+START
+      PROGRAM program-name;
+            program-body
+            [ subroutine-definition ... ]
+TERM

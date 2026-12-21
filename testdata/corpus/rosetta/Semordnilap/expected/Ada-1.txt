@@ -1,0 +1,8 @@
+>./semordnilap unixdict.txt 
+ca - ac
+dab - bad
+diva - avid
+dna - and
+drab - bard
+
+pairs found: 158

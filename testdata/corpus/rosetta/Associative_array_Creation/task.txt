@@ -1,0 +1,2 @@
+Associative array/Creation
+https://rosettacode.org/wiki/Associative_array/Creation

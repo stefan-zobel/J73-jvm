@@ -1,0 +1,4 @@
+ 20.00
+  0.00
+
+raised ADA.NUMERICS.ARGUMENT_ERROR : a-ngelfu.adb:427 instantiated at mean_angles.adb:17

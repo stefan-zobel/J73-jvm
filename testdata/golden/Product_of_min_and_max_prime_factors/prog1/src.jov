@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM MINMAXFACTORS;
+BEGIN
+  "For n = 1 .. 100, the product of the smallest and the largest prime factor (1 for n = 1),
+   ten to a line in columns of six. The primes up to 100 come from a sieve."
+  TABLE PRIME (2:100) B 1;
+  ITEM SMALLEST S 15;
+  ITEM LARGEST S 15;
+
+  FOR I : 2 BY 1 WHILE I <= 100;
+    PRIME(I) = TRUE;
+  FOR P : 2 BY 1 WHILE P * P <= 100;
+    FOR C : P * P BY P WHILE C <= 100;
+      PRIME(C) = FALSE;
+  FOR I : 1 BY 1 WHILE I <= 100;
+    BEGIN
+    SMALLEST = 1;
+    LARGEST = 1;
+    IF I > 1;
+      BEGIN
+      SMALLEST = 0;
+      FOR P : 2 BY 1 WHILE P <= 100;
+        IF PRIME(P) AND I MOD P = 0;
+          BEGIN
+          IF SMALLEST = 0;
+            SMALLEST = P;
+          LARGEST = P;
+          END
+      END
+    PUTI(SYSOUT, SMALLEST * LARGEST, 6);
+    IF I MOD 10 = 0;
+      ENDREC(SYSOUT);
+    END
+END
+TERM

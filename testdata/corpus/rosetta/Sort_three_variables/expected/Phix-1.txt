@@ -1,0 +1,4 @@
+{"lions, tigers, and","bears, oh my","(from the \"Wizard of OZ\")"}
+{"(from the \"Wizard of OZ\")","bears, oh my","lions, tigers, and"}
+{77444,-12,0}
+{-12,0,77444}

@@ -1,0 +1,4 @@
+$ libco=/home/kernigh/park/libco
+$ cc -I$libco -o main main.c $libco/libco.c
+$ ./main
+529, 576, 625, 676, 784, 841, 900, 961, 1024, 1089

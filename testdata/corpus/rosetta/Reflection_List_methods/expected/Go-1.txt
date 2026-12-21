@@ -1,0 +1,16 @@
+Type main.t has 3 exported methods:
+Name   Method expression                              Method value
+Half   func(main.t) main.t                            func() main.t
+Less   func(main.t, main.t) bool                      func(main.t) bool
+Twice  func(main.t) main.t                            func() main.t
+
+Type image.Point has 8 exported methods:
+Name   Method expression                              Method value
+Add    func(image.Point, image.Point) image.Point     func(image.Point) image.Point
+Div    func(image.Point, int) image.Point             func(int) image.Point
+Eq     func(image.Point, image.Point) bool            func(image.Point) bool
+In     func(image.Point, image.Rectangle) bool        func(image.Rectangle) bool
+Mod    func(image.Point, image.Rectangle) image.Point func(image.Rectangle) image.Point
+Mul    func(image.Point, int) image.Point             func(int) image.Point
+String func(image.Point) string                       func() string
+Sub    func(image.Point, image.Point) image.Point     func(image.Point) image.Point

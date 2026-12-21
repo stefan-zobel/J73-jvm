@@ -1,0 +1,2 @@
+Short-circuit evaluation
+https://rosettacode.org/wiki/Short-circuit_evaluation

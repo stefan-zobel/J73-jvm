@@ -1,0 +1,7 @@
+START !COMPOOL ('DECLS');
+      COMPOOL TYPEDESCR;
+            TYPE LETTER STATUS (V(A), V(B), V(C), V(D));
+            TYPE LONGSTR C 20;
+            TYPE VALUE U 18;
+            DEF ITEM NUMBER MAXVAL;
+TERM

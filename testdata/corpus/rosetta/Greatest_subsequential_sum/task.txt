@@ -1,0 +1,2 @@
+Greatest subsequential sum
+https://rosettacode.org/wiki/Greatest_subsequential_sum

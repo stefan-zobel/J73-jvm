@@ -1,0 +1,6 @@
+type:ST_INTEGER ,  name:int  ,  flags:SF_PRIVATE, value:1
+type:ST_ATOM    ,  name:atm  ,  flags:SF_PUBLIC, value:2.3
+type:ST_STRING  ,  name:str  ,  flags:SF_PRIVATE, value:"4point5"
+type:ST_SEQUENCE,  name:seq  ,  flags:SF_PRIVATE, value:{}
+type:ST_OBJECT  ,  name:obj  ,  flags:SF_PUBLIC, value:{"an object"}
+type:c          ,  name:child,  flags:SF_PUBLIC, value:"NULL"

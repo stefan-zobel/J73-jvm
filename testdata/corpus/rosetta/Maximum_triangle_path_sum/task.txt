@@ -1,0 +1,2 @@
+Maximum triangle path sum
+https://rosettacode.org/wiki/Maximum_triangle_path_sum

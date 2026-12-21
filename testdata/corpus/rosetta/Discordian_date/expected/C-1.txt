@@ -1,0 +1,16 @@
+$ ./ddate 2015 10 19
+Boomtime, Bureaucracy 73, YOLD 3181
+$ ./ddate 7 1 2011
+Sweetmorn, The Aftermath 40, YOLD 1173
+$ ./ddate 2011 1 7
+Boomtime, Chaos 7, YOLD 3177
+$ ./ddate 2012 2 28
+Prickle-Prickle, Chaos 59, YOLD 3178
+$ ./ddate 2012 2 29
+St. Tib's Day, YOLD 3178
+$ ./ddate 2012 3 1
+Setting Orange, Chaos 60, YOLD 3178
+$ ./ddate 2010 7 22
+Pungenday, Confusion 57, YOLD 3176
+$ ./ddate # today is Jan 4, 2016
+Prickle-Prickle, Chaos 4, YOLD 3182

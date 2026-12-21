@@ -1,0 +1,64 @@
+Placed queens for board size 5 with 4 queens each:
+♛ ． ♛ ． ．
+． ． ． ． ♕
+♛ ． ♛ ． ．
+． ． ． ． ♕
+． ♕ ． ♕ ．
+
+Placed queens for board size 8 with 9 queens each:
+♛ ♛ ♛ ． ． ． ． ．
+♛ ♛ ♛ ♛ ． ． ． ．
+． ． ． ． ． ♕ ♕ ♕
+． ． ． ． ． ． ♕ ♕
+． ． ． ． ． ． ． ♕
+♛ ♛ ． ． ． ． ． ．
+． ． ． ． ♕ ． ． ．
+． ． ． ． ♕ ♕ ． ．
+
+Failed to place queens for board size 8 with 10 queens each.
+
+Placed queens for board size 9 with 9 queens each:
+♛ ♛ ♛ ♛ ♛ ． ． ． ．
+． ♛ ♛ ♛ ♛ ． ． ． ．
+． ． ． ． ． ． ． ♕ ♕
+． ． ． ． ． ． ． ． ♕
+． ． ． ． ． ． ． ． ．
+． ． ． ． ． ． ． ． ．
+． ． ． ． ． ♕ ． ． ．
+． ． ． ． ． ♕ ♕ ． ．
+． ． ． ． ． ♕ ♕ ♕ ．
+
+Placed queens for board size 9 with 10 queens each:
+♛ ♛ ♛ ♛ ♛ ． ． ． ．
+． ． ． ． ． ． ♕ ♕ ♕
+． ． ♛ ♛ ♛ ． ． ． ．
+． ． ． ． ． ． ． ． ♕
+♛ ． ． ． ． ． ． ． ．
+♛ ． ． ． ． ． ． ． ．
+． ． ． ． ． ♕ ． ． ．
+． ． ． ． ． ♕ ♕ ． ．
+． ． ． ． ． ♕ ♕ ♕ ．
+
+Placed queens for board size 9 with 11 queens each:
+♛ ♛ ♛ ♛ ． ． ． ♛ ．
+． ♛ ♛ ♛ ． ． ． ♛ ．
+． ． ♛ ♛ ． ． ． ． ．
+． ． ． ． ． ． ． ． ♕
+． ． ． ． ． ． ． ． ♕
+． ． ． ． ♕ ． ． ． ．
+． ． ． ． ♕ ♕ ． ． ．
+． ． ． ． ♕ ♕ ♕ ． ．
+． ． ． ． ♕ ♕ ♕ ． ．
+
+Placed queens for board size 9 with 12 queens each:
+♛ ． ♛ ． ♛ ． ♛ ． ．
+． ． ． ． ． ． ． ． ♕
+♛ ． ♛ ． ♛ ． ♛ ． ．
+． ． ． ． ． ． ． ． ♕
+♛ ． ♛ ． ♛ ． ♛ ． ．
+． ． ． ． ． ． ． ． ♕
+． ♕ ． ♕ ． ♕ ． ♕ ．
+． ． ． ． ． ． ． ． ♕
+． ♕ ． ♕ ． ♕ ． ♕ ．
+
+Failed to place queens for board size 9 with 13 queens each.

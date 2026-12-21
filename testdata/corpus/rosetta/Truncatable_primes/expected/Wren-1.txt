@@ -1,0 +1,3 @@
+Largest truncatable primes less than a million:
+  Left truncatable prime  = 998,443
+  Right truncatable prime = 739,399

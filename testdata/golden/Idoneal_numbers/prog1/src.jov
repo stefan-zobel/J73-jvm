@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM IDONEAL;
+BEGIN
+  "The first 65 idoneal numbers: those that are not a*b + b*c + a*c for any 0 < a < b < c.
+   The inner loops end with EXIT as soon as the sums exceed the number (4.8)."
+  ITEM FOUND S 15 = 0;
+  ITEM NUMBER S 15 = 0;
+  ITEM COLUMN S 15 = 0;
+
+  WHILE FOUND < 65;
+    BEGIN
+    NUMBER = NUMBER + 1;
+    IF IDONEAL(NUMBER);
+      BEGIN
+      FOUND = FOUND + 1;
+      PUTI(SYSOUT, NUMBER, 5);
+      COLUMN = COLUMN + 1;
+      IF COLUMN = 13;
+        BEGIN
+        ENDREC(SYSOUT);
+        COLUMN = 0;
+        END
+      END
+    END
+
+  "The loop variables are S 31 items, since the sums exceed S 15 for the larger numbers."
+  PROC IDONEAL(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM AV S 31;
+    ITEM BV S 31;
+    ITEM CV S 31;
+    ITEM SUM S 31;
+    FOR AV : 1 BY 1 WHILE AV <= VALUE;
+      FOR BV : AV + 1 BY 1 WHILE BV <= VALUE;
+        BEGIN
+        IF AV * BV + AV + BV > VALUE;
+          EXIT;
+        FOR CV : BV + 1 BY 1 WHILE CV <= VALUE;
+          BEGIN
+          SUM = AV * BV + BV * CV + AV * CV;
+          IF SUM = VALUE;
+            BEGIN
+            IDONEAL = FALSE;
+            RETURN;
+            END
+          IF SUM > VALUE;
+            EXIT;
+          END
+        END
+    IDONEAL = TRUE;
+  END
+END
+TERM

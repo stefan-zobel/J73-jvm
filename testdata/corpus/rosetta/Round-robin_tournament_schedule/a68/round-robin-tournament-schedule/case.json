@@ -1,0 +1,8 @@
+{
+ "task": "Round-robin tournament schedule",
+ "url": "https://rosettacode.org/wiki/Round-robin_tournament_schedule",
+ "name": "round-robin-tournament-schedule",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

@@ -1,0 +1,8 @@
+{
+ "task": "Draw a cuboid",
+ "url": "https://rosettacode.org/wiki/Draw_a_cuboid",
+ "name": "draw-a-cuboid",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

@@ -1,0 +1,77 @@
+START !COMPOOL ('J73IO');
+PROGRAM HEAPSORT;
+BEGIN
+  TYPE VECTOR TABLE (0:9) S 15;
+  TABLE ARR VECTOR = 9, -5, 3, 3, 24, -16, 3, -120, 250, 17;
+  PUTA(SYSOUT, 'Before sorting: ', 16);
+  PRINT(ARR, 5);
+  HSORT(: ARR);
+  PUTA(SYSOUT, 'After sorting:  ', 16);
+  PRINT(ARR, 5);
+
+  PROC SWAP (II, JJ : AA);
+    BEGIN
+    TABLE AA VECTOR;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    ITEM TEMP S 15;
+    TEMP = AA(II);
+    AA(II) = AA(JJ);
+    AA(JJ) = TEMP;
+    END
+
+  "Restore the heap property below FROMIX, up to index LASTIX"
+  PROC SIFTDOWN (FROMIX, LASTIX : AA);
+    BEGIN
+    TABLE AA VECTOR;
+    ITEM FROMIX S 15;
+    ITEM LASTIX S 15;
+    ITEM ROOT S 15;
+    ITEM CHILD S 15;
+    ROOT = FROMIX;
+    WHILE ROOT * 2 + 1 <= LASTIX;
+      BEGIN
+      CHILD = ROOT * 2 + 1;
+      IF CHILD + 1 <= LASTIX;
+        IF AA(CHILD) < AA(CHILD + 1);
+          CHILD = CHILD + 1;
+      IF AA(ROOT) < AA(CHILD);
+        BEGIN
+        SWAP(ROOT, CHILD : AA);
+        ROOT = CHILD;
+        END
+      ELSE
+        EXIT;
+      END
+    END
+
+  PROC HSORT (: AA);
+    BEGIN
+    TABLE AA VECTOR;
+    ITEM FROMIX S 15;
+    ITEM LASTIX S 15;
+    FROMIX = (UBOUND(AA, 0) - 1) / 2;
+    WHILE FROMIX >= 0;
+      BEGIN
+      SIFTDOWN(FROMIX, UBOUND(AA, 0) : AA);
+      FROMIX = FROMIX - 1;
+      END
+    LASTIX = UBOUND(AA, 0);
+    WHILE LASTIX > 0;
+      BEGIN
+      SWAP(LASTIX, 0 : AA);
+      LASTIX = LASTIX - 1;
+      SIFTDOWN(0, LASTIX : AA);
+      END
+    END
+
+  PROC PRINT (AA, WW);
+    BEGIN
+    TABLE AA VECTOR;
+    ITEM WW S 15;
+    FOR I : 0 BY 1 WHILE I <= UBOUND(AA, 0);
+      PUTI(SYSOUT, AA(I), WW);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

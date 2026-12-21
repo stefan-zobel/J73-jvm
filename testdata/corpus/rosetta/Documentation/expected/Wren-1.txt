@@ -1,0 +1,3 @@
+'meaning of life' + 123       = 165
+'meaning of life' reversed    = efil fo gninaem
+'meaning of life' capitalized = Meaning of life

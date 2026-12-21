@@ -1,0 +1,6 @@
+states per bit:  2
+bits per char:   8
+bits per int:   32
+chars per int:   4
+bits width:  32
+int byte order: ABCD, Hex:44434241

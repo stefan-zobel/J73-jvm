@@ -1,0 +1,5 @@
+01:27:21.862000 program start
+01:27:21.862245 program sleeping
+01:27:21.867269 task start
+01:27:22.868294 program signaling event
+01:27:22.868346 event reset by task

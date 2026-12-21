@@ -1,0 +1,21 @@
+1: #!/usr/local/bin/a68g --script #
+2: 
+3: FILE foobar;
+4: INT errno = open(foobar, "Read_a_file_line_by_line.a68", stand in channel);
+5: 
+6: STRING line;
+7: FORMAT line fmt = $gl$;
+8: 
+9: PROC mount next tape = (REF FILE file)BOOL: (
+10:   print("Please mount next tape or q to quit");
+11:   IF read char = "q" THEN done ELSE TRUE FI
+12: );
+13: 
+14: on physical file end(foobar, mount next tape);
+15: on logical file end(foobar, (REF FILE skip)BOOL: done);
+16: 
+17: FOR count DO
+18:   getf(foobar, (line fmt, line));
+19:   printf(($g(0)": "$, count, line fmt, line))
+20: OD;
+21: done: SKIP

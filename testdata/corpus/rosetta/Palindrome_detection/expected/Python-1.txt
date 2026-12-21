@@ -1,0 +1,6 @@
+'' -> True
+'a' -> True
+'ab' -> False
+'aba' -> True
+'abba' -> True
+'In girum imus nocte et consumimur igni' -> True

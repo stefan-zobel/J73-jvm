@@ -1,0 +1,14 @@
+Finding duplicates in "."
+The following group of files have the same size and the same hash:
+
+File name                                       Size   last modified
+============================================================================
+.\TestExamples\audio_file.mp3                8945229   11/29/2019 7:39:50 PM
+.\TestExamples\audio_file-copy.mp3           8945229   11/30/2019 1:03:09 PM
+
+.\TestExamples\doc_file.doc                   503296   11/29/2019 7:39:49 PM
+.\TestExamples\doc_file-txt_copy.txt          503296   11/29/2019 7:40:05 PM
+.\TestExamples\doc_file-copy.doc              503296   11/29/2019 7:39:49 PM
+
+.\TestExamples\text_file.txt                      27   11/29/2019 7:37:12 PM
+.\TestExamples\text_file-copy.txt                 27   11/29/2019 7:37:12 PM

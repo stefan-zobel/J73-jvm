@@ -1,0 +1,38 @@
+Raw content of initial password file:
+-------------------------------------
+jsmith:x:1001:1000:Joe Smith,Room 1007,(234)555-8917,(234)555-0077,jsmith@rosettacode.org:/home/jsmith:/bin/bash
+jdoe:x:1002:1000:Jane Doe,Room 1004,(234)555-8914,(234)555-0044,jdoe@rosettacode.org:/home/jdoe:/bin/bash
+
+Structured content of initial password file:
+--------------------------------------------
+account: jsmith
+password: x
+uid: 1001
+gid: 1000
+gecos: (fullname: Joe Smith, office: Room 1007, extension: (234)555-8917, homephone: (234)555-0077, email: jsmith@rosettacode.org)
+directory: /home/jsmith
+shell: /bin/bash
+
+account: jdoe
+password: x
+uid: 1002
+gid: 1000
+gecos: (fullname: Jane Doe, office: Room 1004, extension: (234)555-8914, homephone: (234)555-0044, email: jdoe@rosettacode.org)
+directory: /home/jdoe
+shell: /bin/bash
+
+Appending new record:
+---------------------
+account: xyz
+password: x
+uid: 1003
+gid: 1000
+gecos: (fullname: X Yz, office: Room 1003, extension: (234)555-8913, homephone: (234)555-0033, email: xyz@rosettacode.org)
+directory: /home/xyz
+shell: /bin/bash
+
+Raw content of updated password file:
+-------------------------------------
+jsmith:x:1001:1000:Joe Smith,Room 1007,(234)555-8917,(234)555-0077,jsmith@rosettacode.org:/home/jsmith:/bin/bash
+jdoe:x:1002:1000:Jane Doe,Room 1004,(234)555-8914,(234)555-0044,jdoe@rosettacode.org:/home/jdoe:/bin/bash
+xyz:x:1003:1000:X Yz,Room 1003,(234)555-8913,(234)555-0033,xyz@rosettacode.org:/home/xyz:/bin/bash

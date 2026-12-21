@@ -1,0 +1,17 @@
+START !COMPOOL (DATABASE);
+      PROGRAM SEARCH;
+            BEGIN
+            REF PROC ERROR(ERRNO);
+                  ITEM ERRNO U;
+            GETVALUE(DATA);
+            CURVAL = RETRIEVE(V(RED));
+            PROC RETRIEVE(ARG1) U;
+                  BEGIN
+                  ITEM ARG1 KEY;
+                  FOR I:0 BY 1 WHILE I <=1000;
+                        IF CODE(I) = ART1;
+                              RETRIEVE = VALUE(I);
+                  ERROR(20);
+                  END
+            END
+      TERM

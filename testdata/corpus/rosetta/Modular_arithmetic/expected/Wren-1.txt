@@ -1,0 +1,1 @@
+x^100 + x + 1 for x = Modint(10, 13) is Modint(1, 13)

@@ -1,0 +1,10 @@
+var seed = 675248
+function random()
+    var s = str(seed * seed) 'str: turn a number into string
+    do while not len(s) = 12
+        s = "0" + s          'add zeroes before the string
+    end do
+    seed = val(mid(s, 4, 6)) 'mid: string variable, start, length
+                             'val: turn a string into number
+    return seed
+end function

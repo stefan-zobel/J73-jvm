@@ -1,0 +1,6 @@
+Supplied key:  Vigenère Cipher
+Effective key: VIGENRECIPHER
+Plain text: Beware the Jabberwock, my son!
+        The jaws that bite, the claws that catch!
+Enciphered: WMCEEVXJMYHFSZZCSPBQAADUXYZRGAFKLCBQPXVOPKGYRAUBWHXTVBIL
+Deciphered: BEWARETHEJABBERWOCKMYSONTHEJAWSTHATBITETHECLAWSTHATCATCH

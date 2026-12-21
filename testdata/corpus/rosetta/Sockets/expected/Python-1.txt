@@ -1,0 +1,3 @@
+$ sudo nc -l -p 256 & python sock.py
+[3] 10559
+hello socket world[3]   Done                    sudo nc -l -p 256

@@ -1,0 +1,2 @@
+Test integerness
+https://rosettacode.org/wiki/Test_integerness

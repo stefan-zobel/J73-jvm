@@ -1,0 +1,2 @@
+Permutations/Derangements
+https://rosettacode.org/wiki/Permutations/Derangements

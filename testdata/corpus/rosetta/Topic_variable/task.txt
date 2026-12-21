@@ -1,0 +1,2 @@
+Topic variable
+https://rosettacode.org/wiki/Topic_variable

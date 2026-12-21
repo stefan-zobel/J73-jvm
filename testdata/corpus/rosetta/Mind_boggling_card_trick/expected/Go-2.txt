@@ -1,0 +1,18 @@
+After dealing the cards the state of the stacks is:
+  Red    : 12 cards -> [B B R B R R R B B B R B]
+  Black  : 14 cards -> [B R R R B R R B B R R B R R]
+  Discard: 26 cards -> [R R B B B R R B B B R R R B B B R B B B R B R R R B]
+
+2 card(s) are to be swapped.
+
+The respective zero-based indices of the cards(s) to be swapped are:
+  Red    : [ 1  6]
+  Black  : [11 12]
+
+After swapping, the state of the red and black stacks is:
+  Red    : [B B R B R R R B B B R B]
+  Black  : [B R R R B R R B B R R B R R]
+
+The number of red cards in the red stack     = 5
+The number of black cards in the black stack = 5
+So the asssertion is correct!

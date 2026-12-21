@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM SQUAREPREFIX;
+BEGIN
+  "For n = 1 .. 49, the smallest square whose decimal digits begin with those of n, ten to a
+   line in columns of seven."
+  ITEM COLUMN S 15 = 0;
+
+  FOR I : 1 BY 1 WHILE I <= 49;
+    BEGIN
+    PUTI(SYSOUT, SMALLEST(I), 7);
+    COLUMN = COLUMN + 1;
+    IF COLUMN = 10;
+      BEGIN
+      COLUMN = 0;
+      ENDREC(SYSOUT);
+      END
+    END
+  ENDREC(SYSOUT);
+
+  PROC BEGINSWITH(NUMBER, PREFIX) B 1;
+  BEGIN
+    ITEM NUMBER S 31;
+    ITEM PREFIX S 31;
+    ITEM REST S 31;
+    REST = NUMBER;
+    WHILE REST > PREFIX;
+      REST = REST / 10;
+    BEGINSWITH = REST = PREFIX;
+  END
+
+  PROC SMALLEST(PREFIX) S 31;
+  BEGIN
+    ITEM PREFIX S 31;
+    ITEM ROOT S 31;
+    ROOT = 1;
+    WHILE NOT BEGINSWITH(ROOT ** 2, PREFIX);
+      ROOT = ROOT + 1;
+    SMALLEST = ROOT ** 2;
+  END
+END
+TERM

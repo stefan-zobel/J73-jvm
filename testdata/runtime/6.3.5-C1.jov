@@ -1,0 +1,9 @@
+" Run-time constraint 6.3.5/C1 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT635C1;
+BEGIN
+  ITEM BB B 8 = 4B'0F';
+  ITEM KK S 15 = -1;
+  BB = SHIFTL(BB, KK);
+END
+TERM

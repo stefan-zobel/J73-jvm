@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM CURRENCY;
+BEGIN
+  "Currency in exact cents. A binary fixed point type cannot hold 0.01 exactly (2.1.1.3), so the
+   amounts are integers of 63 bits, which hold the total of about 2.4E18 cents. The product of
+   the subtotal and the tax rate would not fit, so the subtotal is split at 10000: only the part
+   below 10000 contributes a fraction of a cent, and only that part is rounded."
+  TYPE CENTS S 63;
+  CONSTANT ITEM BURGERS CENTS = 4000000000000000;
+  CONSTANT ITEM BURGERPRICE CENTS = 550;
+  CONSTANT ITEM SHAKES CENTS = 2;
+  CONSTANT ITEM SHAKEPRICE CENTS = 286;
+  CONSTANT ITEM RATE CENTS = 765;          "the tax rate in hundredths of a percent"
+  CONSTANT ITEM RATEUNIT CENTS = 10000;
+  ITEM SUBTOTAL CENTS;
+  ITEM TAX CENTS;
+  ITEM TOTAL CENTS;
+
+  SUBTOTAL = BURGERS * BURGERPRICE + SHAKES * SHAKEPRICE;
+  TAX = SUBTOTAL / RATEUNIT * RATE + ((SUBTOTAL MOD RATEUNIT) * RATE + RATEUNIT / 2) / RATEUNIT;
+  TOTAL = SUBTOTAL + TAX;
+  SHOW('before tax: ', SUBTOTAL);
+  SHOW('tax:        ', TAX);
+  SHOW('total:      ', TOTAL);
+
+  PROC SHOW(CAPTION, AMOUNT);
+  BEGIN
+    ITEM CAPTION C 12;
+    ITEM AMOUNT CENTS;
+    PUTA(SYSOUT, CAPTION, 12);
+    PUTI(SYSOUT, AMOUNT / 100, 0);
+    PUTA(SYSOUT, '.', 1);
+    IF AMOUNT MOD 100 < 10;
+      PUTA(SYSOUT, '0', 1);
+    PUTI(SYSOUT, AMOUNT MOD 100, 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

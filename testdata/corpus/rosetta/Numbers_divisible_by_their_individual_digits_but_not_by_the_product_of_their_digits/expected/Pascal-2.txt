@@ -1,0 +1,14 @@
+Limits 1..1000000000
+
+       Limit        Count
+          10 |          0
+         100 |          9
+        1000 |         45
+       10000 |        265
+      100000 |       1454
+     1000000 |       8563
+    10000000 |      51767
+   100000000 |     323325
+  1000000000 |    2079327
+Real time: 8.338 s CPU share: 98.32 % (ancient  fpc 3.0.4 XEON 2.3 GHz )
+Real time: 0,969s @home fpc 3.2.2 Ryzen 7840HS 5.17 GHz -> real	

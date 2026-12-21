@@ -1,0 +1,30 @@
+           "0" -> 0              <class 'int'>        is_numeric: True   str.isnumeric: True
+          "0." -> 0.0            <class 'float'>      is_numeric: True   str.isnumeric: False
+          "00" -> 0              <class 'int'>        is_numeric: True   str.isnumeric: True
+         "123" -> 123            <class 'int'>        is_numeric: True   str.isnumeric: True
+        "0123" -> 123            <class 'int'>        is_numeric: True   str.isnumeric: True
+        "+123" -> 123            <class 'int'>        is_numeric: True   str.isnumeric: False
+        "-123" -> -123           <class 'int'>        is_numeric: True   str.isnumeric: False
+       "-123." -> -123.0         <class 'float'>      is_numeric: True   str.isnumeric: False
+     "-123e-4" -> -0.0123        <class 'float'>      is_numeric: True   str.isnumeric: False
+     "-.8E-04" -> -8e-05         <class 'float'>      is_numeric: True   str.isnumeric: False
+       "0.123" -> 0.123          <class 'float'>      is_numeric: True   str.isnumeric: False
+         "(5)" -> (5+0j)         <class 'complex'>    is_numeric: True   str.isnumeric: False
+   "-123+4.5j" -> (-123+4.5j)    <class 'complex'>    is_numeric: True   str.isnumeric: False
+      "0b0101" -> 5              <class 'int'>        is_numeric: True   str.isnumeric: False
+    " +0B101 " -> 5              <class 'int'>        is_numeric: True   str.isnumeric: False
+       "0o123" -> 83             <class 'int'>        is_numeric: True   str.isnumeric: False
+      "-0xABC" -> -2748          <class 'int'>        is_numeric: True   str.isnumeric: False
+       "0x1a1" -> 417            <class 'int'>        is_numeric: True   str.isnumeric: False
+       "12.5%" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+         "1/2" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+           "½" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: True
+          "3¼" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: True
+           "π" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+           "Ⅻ" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: True
+   "1,000,000" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+       "1 000" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+"- 001.20e+02" -> None           <class 'NoneType'>   is_numeric: False  str.isnumeric: False
+         "NaN" -> nan            <class 'float'>      is_numeric: True   str.isnumeric: False
+         "inf" -> inf            <class 'float'>      is_numeric: True   str.isnumeric: False
+   "-Infinity" -> -inf           <class 'float'>      is_numeric: True   str.isnumeric: False

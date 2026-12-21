@@ -1,0 +1,5 @@
+The following numbers (less than 2^19) are perfect:
+  6
+  28
+  496
+  8128

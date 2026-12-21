@@ -1,0 +1,80 @@
+START !COMPOOL ('J73IO');
+PROGRAM SANDPILE;
+BEGIN
+  "Abelian sandpiles: a cell with four or more grains topples and gives one grain to each
+   neighbour, until all cells are stable. The pile is a formal table with * dimensions, so one
+   procedure serves both sizes (2.1.2.1, 6.3.9)."
+  TABLE S1 (1:5, 1:5) S 15;
+  TABLE S2 (1:10, 1:10) S 15;
+  FOR I : 1 BY 1 WHILE I <= 5;
+    FOR J : 1 BY 1 WHILE J <= 5;
+      S1(I, J) = 0;
+  S1(3, 3) = 16;
+  BEFOREAFTER(: S1);
+  FOR I : 1 BY 1 WHILE I <= 10;
+    FOR J : 1 BY 1 WHILE J <= 10;
+      S2(I, J) = 0;
+  S2(6, 6) = 64;
+  BEFOREAFTER(: S2);
+
+  PROC BEFOREAFTER(: PILE);
+    BEGIN
+    TABLE PILE (*, *) S 15;
+    ITEM TOPPLED B 1;
+    SHOW('before: ', 8, PILE);
+    TOPPLED = TRUE;
+    WHILE TOPPLED;
+      BEGIN
+      TOPPLED = FALSE;
+      FOR I : 0 BY 1 WHILE I <= UBOUND(PILE, 0);
+        FOR J : 0 BY 1 WHILE J <= UBOUND(PILE, 1);
+          IF PILE(I, J) >= 4;
+            BEGIN
+            TOPPLED = TRUE;
+            PILE(I, J) = PILE(I, J) - 4;
+            IF I > 0;
+              PILE(I - 1, J) = PILE(I - 1, J) + 1;
+            IF I < UBOUND(PILE, 0);
+              PILE(I + 1, J) = PILE(I + 1, J) + 1;
+            IF J > 0;
+              PILE(I, J - 1) = PILE(I, J - 1) + 1;
+            IF J < UBOUND(PILE, 1);
+              PILE(I, J + 1) = PILE(I, J + 1) + 1;
+            END
+      END
+    SHOW('after: ', 7, PILE);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOW(TITLE, TLEN, PILE);
+    BEGIN
+    ITEM TITLE C 8;
+    ITEM TLEN S 15;
+    TABLE PILE (*, *) S 15;
+    ITEM WIDTH S 15;
+    ITEM BIG S 15;
+    PUTA(SYSOUT, TITLE, TLEN);
+    ENDREC(SYSOUT);
+    BIG = 0;
+    FOR I : 0 BY 1 WHILE I <= UBOUND(PILE, 0);
+      FOR J : 0 BY 1 WHILE J <= UBOUND(PILE, 1);
+        IF PILE(I, J) > BIG;
+          BIG = PILE(I, J);
+    WIDTH = 1;
+    WHILE BIG > 9;
+      BEGIN
+      BIG = BIG / 10;
+      WIDTH = WIDTH + 1;
+      END
+    FOR I : 0 BY 1 WHILE I <= UBOUND(PILE, 0);
+      BEGIN
+      FOR J : 0 BY 1 WHILE J <= UBOUND(PILE, 1);
+        BEGIN
+        PUTX(SYSOUT, 1);
+        PUTI(SYSOUT, PILE(I, J), WIDTH);
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

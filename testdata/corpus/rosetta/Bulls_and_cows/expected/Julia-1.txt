@@ -1,0 +1,15 @@
+julia> bullsandcows()
+A game of bulls and cows!
+Your guess? 1234
+0 bulls and 2 cows!
+Your guess? 12334
+please, enter four distincts digits
+Your guess? 5678
+1 bulls and 1 cows!
+Your guess? 1111
+please, enter four distincts digits
+Your guess? grr
+please, enter four distincts digits
+Your guess? ...
+please, enter four distincts digits
+Your guess? 

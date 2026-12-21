@@ -1,0 +1,19 @@
+Original text:                banana
+After transformation:         ²annb¹aa
+After inverse transformation: banana
+
+Original text:                appellee
+After transformation:         ²e¹elplepa
+After inverse transformation: appellee
+
+Original text:                dogwood
+After transformation:         ²do¹oodwg
+After inverse transformation: dogwood
+
+Original text:                TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+After transformation:         ²?OOORREEETTRTW   BBB  ATTT   NNOOONOO¹   
+After inverse transformation: TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+
+Original text:                SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES
+After transformation:         ²STEXYDST.E.IXXIIXXSSMPPS.B..EE.¹.USFXDIIOIIIT
+After inverse transformation: SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES

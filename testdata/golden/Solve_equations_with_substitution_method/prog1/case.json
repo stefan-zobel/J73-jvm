@@ -1,0 +1,10 @@
+{
+ "task": "Solve equations with substitution method",
+ "url": "https://rosettacode.org/wiki/Solve_equations_with_substitution_method",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Solve_equations_with_substitution_method/a68/solve-equations-with-substitution-method",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The two results are output parameters (3.3); the values are rounded to thousandths by a conversion to S,R 31 (7.0) and printed without trailing zeros"
+}

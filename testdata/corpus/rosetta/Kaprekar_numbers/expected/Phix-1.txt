@@ -1,0 +1,13 @@
+There are 17 Kaprekar numbers between 1 and 10,000:
+{1,9,45,55,99,297,703,999,2223,2728,4879,4950,5050,5292,7272,7777,9999}
+There are 54 Kaprekar numbers between 1 and 1,000,000
+There are 24 Kaprekar base 17 numbers between 1 and 1,000,000 (decimal):
+1 squared 1, split 1+1
+g squared f1, split f+1
+3d squared e2g, split e+2g
+d4 squared a52g, split a5+2g
+ ...
+f1f2 squared d75f1b94, split d75f+1b94
+f854 squared e1f5166g, split e1f5+166g
+gggg squared gggf0001, split gggf+1
+33334 squared a2c52a07g, split a2c5+2a07g

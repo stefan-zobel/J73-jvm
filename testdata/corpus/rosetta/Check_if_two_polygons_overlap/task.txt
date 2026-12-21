@@ -1,0 +1,2 @@
+Check if two polygons overlap
+https://rosettacode.org/wiki/Check_if_two_polygons_overlap

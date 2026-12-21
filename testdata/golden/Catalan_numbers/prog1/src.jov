@@ -1,0 +1,14 @@
+START !COMPOOL ('J73IO');
+PROGRAM CATALAN;
+BEGIN
+  ITEM CC S 31 = 1;
+
+  "Each value is computed from the previous one: C(n) = (4n-2) C(n-1) / (n+1)"
+  FOR N : 1 BY 1 WHILE N <= 15;
+    BEGIN
+    PUTI(SYSOUT, CC, 0);
+    ENDREC(SYSOUT);
+    CC = (4 * N - 2) * CC / (N + 1);
+    END
+END
+TERM

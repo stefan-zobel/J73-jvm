@@ -1,0 +1,10 @@
+" Run-time constraint 6.3.3/C2 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT633C2;
+BEGIN
+  ITEM BB B 8;
+  ITEM CC B 8;
+  ITEM NN S 15 = 0;
+  CC = BIT(BB, 0, NN);
+END
+TERM

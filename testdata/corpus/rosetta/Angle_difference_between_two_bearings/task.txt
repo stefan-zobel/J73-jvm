@@ -1,0 +1,2 @@
+Angle difference between two bearings
+https://rosettacode.org/wiki/Angle_difference_between_two_bearings

@@ -1,0 +1,17 @@
+For 12 teams:
+Round  1: 12 vs 1  11 vs 2   3 vs 10  9 vs 4   5 vs 8   7 vs 6
+Round  2:  2 vs 12  1 vs 3   4 vs 11 10 vs 5   6 vs 9   8 vs 7
+Round  3: 12 vs 3   2 vs 4   5 vs 1  11 vs 6   7 vs 10  9 vs 8
+Round  4:  4 vs 12  3 vs 5   6 vs 2   1 vs 7   8 vs 11 10 vs 9
+Round  5: 12 vs 5   4 vs 6   7 vs 3   2 vs 8   9 vs 1  11 vs 10
+Round  6:  6 vs 12  5 vs 7   8 vs 4   3 vs 9  10 vs 2   1 vs 11
+Round  7: 12 vs 7   6 vs 8   9 vs 5   4 vs 10 11 vs 3   2 vs 1
+Round  8:  8 vs 12  7 vs 9  10 vs 6   5 vs 11  1 vs 4   3 vs 2
+Round  9: 12 vs 9   8 vs 10 11 vs 7   6 vs 1   2 vs 5   4 vs 3
+Round 10: 10 vs 12  9 vs 11  1 vs 8   7 vs 2   3 vs 6   5 vs 4
+Round 11: 12 vs 11 10 vs 1   2 vs 9   8 vs 3   4 vs 7   6 vs 5
+
+For 3 teams:
+Round  1:  1 bye    3 vs 2
+Round  2:  2 bye    1 vs 3
+Round  3:  3 bye    2 vs 1

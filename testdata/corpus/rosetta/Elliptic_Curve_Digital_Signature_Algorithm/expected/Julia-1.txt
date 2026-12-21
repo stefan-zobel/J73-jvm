@@ -1,0 +1,2 @@
+ECDSA of message <Bill says this is an elliptic curve digital signature algorithm.> verified: true
+ECDSA of message <Bill says this isn't an elliptic curve digital signature algorithm.> verified: false

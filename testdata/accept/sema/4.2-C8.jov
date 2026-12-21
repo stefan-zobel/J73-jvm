@@ -1,0 +1,4 @@
+TYPE S1 STATUS (V(AA), V(BB));
+TYPE S2 STATUS (V(AA), V(CC));
+FOR I : V(AA);
+  ;

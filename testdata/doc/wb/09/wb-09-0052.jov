@@ -1,0 +1,4 @@
+COUNT = 0;
+FOR I : 0 THEN ENTRY'SIZE (I) + I WHILE < 100;
+      IF ENTRY'SIZE (I) = 4;
+            COUNT = COUNT + DEFECTIVE (I);

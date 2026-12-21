@@ -1,0 +1,8 @@
+{
+ "task": "Count occurrences of a substring",
+ "url": "https://rosettacode.org/wiki/Count_occurrences_of_a_substring",
+ "name": "count-occurrences-of-a-substring",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

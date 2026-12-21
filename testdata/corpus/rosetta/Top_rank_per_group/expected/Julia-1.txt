@@ -1,0 +1,34 @@
+D202 => [49500, 27800, 19250]
+D101 => [53500, 41500, 32000]
+D050 => [47000, 21900]
+D190 => [57000, 29900]
+
+D202:
+3×4 DataFrames.DataFrame
+│ Row │ EmployeeName      │ EmployeeID │ Salary │ Department │
+├─────┼───────────────────┼────────────┼────────┼────────────┤
+│ 1   │ "Rich Holcomb"    │ "E01234"   │ 49500  │ "D202"     │
+│ 2   │ "Claire Buckman"  │ "E39876"   │ 27800  │ "D202"     │
+│ 3   │ "David Motsinger" │ "E27002"   │ 19250  │ "D202"     │
+
+D101:
+3×4 DataFrames.DataFrame
+│ Row │ EmployeeName      │ EmployeeID │ Salary │ Department │
+├─────┼───────────────────┼────────────┼────────┼────────────┤
+│ 1   │ "George Woltman"  │ "E00127"   │ 53500  │ "D101"     │
+│ 2   │ "David McClellan" │ "E04242"   │ 41500  │ "D101"     │
+│ 3   │ "Tyler Bennett"   │ "E10297"   │ 32000  │ "D101"     │
+
+D050:
+2×4 DataFrames.DataFrame
+│ Row │ EmployeeName   │ EmployeeID │ Salary │ Department │
+├─────┼────────────────┼────────────┼────────┼────────────┤
+│ 1   │ "John Rappl"   │ "E21437"   │ 47000  │ "D050"     │
+│ 2   │ "Nathan Adams" │ "E41298"   │ 21900  │ "D050"     │
+
+D190:
+2×4 DataFrames.DataFrame
+│ Row │ EmployeeName    │ EmployeeID │ Salary │ Department │
+├─────┼─────────────────┼────────────┼────────┼────────────┤
+│ 1   │ "Kim Arlich"    │ "E10001"   │ 57000  │ "D190"     │
+│ 2   │ "Timothy Grove" │ "E16398"   │ 29900  │ "D190"     │

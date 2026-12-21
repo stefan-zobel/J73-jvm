@@ -1,0 +1,25 @@
+START !COMPOOL ('J73IO');
+PROGRAM HANOI;
+BEGIN
+  MOVE(4, 1, 2, 3);
+
+  "Move DISKS disks from pole SRC to pole DST, using pole VIA"
+  PROC MOVE REC (DISKS, SRC, VIA, DST);
+    BEGIN
+    ITEM DISKS S 31;
+    ITEM SRC S 31;
+    ITEM VIA S 31;
+    ITEM DST S 31;
+    IF DISKS > 0;
+      BEGIN
+      MOVE(DISKS - 1, SRC, DST, VIA);
+      PUTA(SYSOUT, 'Move disk from pole ', 20);
+      PUTI(SYSOUT, SRC, 0);
+      PUTA(SYSOUT, ' to pole ', 9);
+      PUTI(SYSOUT, DST, 0);
+      ENDREC(SYSOUT);
+      MOVE(DISKS - 1, VIA, SRC, DST);
+      END
+    END
+END
+TERM

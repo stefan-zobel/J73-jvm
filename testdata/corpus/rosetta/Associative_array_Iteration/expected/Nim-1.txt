@@ -1,0 +1,13 @@
+t has 4 elements
+has t key 4? true
+has t key 5? false
+key iteration:
+at[1]=one
+at[2]=two
+at[3]=three
+at[4]=four
+pair iteration:
+at[1]=one
+at[2]=two
+at[3]=three
+at[4]=four

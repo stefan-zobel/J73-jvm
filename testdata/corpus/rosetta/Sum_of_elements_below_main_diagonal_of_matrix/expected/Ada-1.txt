@@ -1,0 +1,1 @@
+Sum below diagonal: 69.0

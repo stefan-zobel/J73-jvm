@@ -1,0 +1,3 @@
+   ITEM II S 15;
+
+   FOR II: 1 BY 1 WHILE II <= MAXINT(15);

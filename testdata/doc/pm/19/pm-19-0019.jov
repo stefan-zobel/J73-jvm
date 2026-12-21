@@ -1,0 +1,7 @@
+     TABLE PARTS (100) V;
+       BEGIN
+       ITEM ENTRY'SIZE U POS(0,0);
+       ITEM PART'NUMBER  C 5 POS(0,1);
+       ITEM ON'HAND U POS(0,2);
+       ITEM DEFECTIVE U POS(0,3);
+       END

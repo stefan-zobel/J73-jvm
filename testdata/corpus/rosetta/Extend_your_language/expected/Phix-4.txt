@@ -1,0 +1,11 @@
+10 is divisible by two, but not by three.
+11 is neither divisible by two, nor by three.
+12 is divisible by both two and three.
+13 is neither divisible by two, nor by three.
+14 is divisible by two, but not by three.
+15 is divisible by three, but not by two.
+16 is divisible by two, but not by three.
+17 is neither divisible by two, nor by three.
+18 is divisible by both two and three.
+19 is neither divisible by two, nor by three.
+20 is divisible by two, but not by three.

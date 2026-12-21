@@ -1,0 +1,2 @@
+Statistics/Basic
+https://rosettacode.org/wiki/Statistics/Basic

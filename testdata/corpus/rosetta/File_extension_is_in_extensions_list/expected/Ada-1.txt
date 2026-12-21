@@ -1,0 +1,7 @@
+MyData.a##           : TRUE
+MyData.tar.Gz        : TRUE
+MyData.gzip          : FALSE
+MyData...            : FALSE
+Mydata               : FALSE
+MyData_V1.0.tar.bz2  : TRUE
+MyData_v1.0.bz2      : FALSE

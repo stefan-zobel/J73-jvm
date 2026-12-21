@@ -1,0 +1,11 @@
+Directory: 'test', minimum size: 1000 bytes.
+The following sets of files have the same size and checksum:
+
+Size: 16370 bytes
+file2
+file4
+file5
+
+Size: 8188 bytes
+file1 = file3
+file6

@@ -1,0 +1,5 @@
+The sentence "Pack my box with five dozen liquor jugs." is a pangram.
+The sentence "The quick brown fox jumps over a lazy dog." is a pangram.
+The sentence "The quick brown fox jumps⌣over the lazy dog." is a pangram.
+The sentence "The five boxing wizards jump quickly." is a pangram.
+The sentence "This sentence contains A-Z but not the whole alphabet." is not a pangram.

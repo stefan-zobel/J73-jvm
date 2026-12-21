@@ -1,0 +1,8 @@
+Found `GCAGAGAG` in `GCATCGCAGAGAGTATACAGTACG` once at {6} (17 character comparisons)
+Found `TCTA` in `GCTAGCTCTACGAGTCTA` twice at {7,15} (14 character comparisons)
+No `TAATAAA` in `GGCTATAATGCGTA` (4 character comparisons)
+Found `word` in `there woul...uch a word (44 characters)` once at {41} (15 character comparisons)
+Found `needle` in `needle need noodle needle` twice at {1,20} (18 character comparisons)
+Found `put` in `Inhisbooks...epresented (202 characters)` twice at {27,91} (78 character comparisons)
+Found `and` in `Inhisbooks...epresented (202 characters)` three times at {102,129,172} (79 character comparisons)
+Found `alfalfa` in `Nearby far... for milk. (114 characters)` twice at {34,88} (42 character comparisons)

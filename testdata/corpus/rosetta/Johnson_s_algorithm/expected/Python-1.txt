@@ -1,0 +1,11 @@
+All-pairs shortest paths:
+[0, -5, -1, 0]
+['INF', 0, 4, 5]
+['INF', 'INF', 0, 1]
+['INF', 'INF', 'INF', 0]
+
+Expected for the test case:
+[0, -5, -1, 0]
+['INF', 0, 4, 5]
+['INF', 'INF', 0, 1]
+['INF', 'INF', 'INF', 0]

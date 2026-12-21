@@ -1,0 +1,2 @@
+(functions["foo"])(3) = 45
+(functions["bar"])(3) = 126

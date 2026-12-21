@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM THUEMORSE;
+BEGIN
+  "The first 64 terms of the Thue-Morse sequence: starting from '0', the sequence is doubled by
+   appending its complement until it has 64 characters. The output has no record end, as in
+   the CLU output."
+  ITEM SEQUENCE C 64;
+  ITEM SIZE S 15;
+
+  BYTE(SEQUENCE, 0, 1) = '0';
+  SIZE = 1;
+  WHILE SIZE < 64;
+    BEGIN
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      IF BYTE(SEQUENCE, K, 1) = '0';
+        BYTE(SEQUENCE, SIZE + K, 1) = '1';
+      ELSE
+        BYTE(SEQUENCE, SIZE + K, 1) = '0';
+    SIZE = SIZE * 2;
+    END
+  PUTA(SYSOUT, SEQUENCE, 64);
+END
+TERM

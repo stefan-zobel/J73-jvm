@@ -1,0 +1,44 @@
+Enter 0 to quit at any time
+
+You will choose first
+
+Running total is now 0
+
+ROUND 1:
+
+Your choice 1 to 3: 3
+Running total is now 3
+
+The computer chooses 2
+Running total is now 5
+
+ROUND 2:
+
+Your choice 1 to 3: 3
+Running total is now 8
+
+The computer chooses 1
+Running total is now 9
+
+ROUND 3:
+
+Your choice 1 to 3: 3
+Running total is now 12
+
+The computer chooses 3
+Running total is now 15
+
+ROUND 4:
+
+Your choice 1 to 3: 2
+Running total is now 17
+
+The computer chooses 3
+Running total is now 20
+
+ROUND 5:
+
+Your choice 1 to 3: 1
+Running total is now 21
+
+So, congratulations, you've won!

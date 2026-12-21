@@ -1,0 +1,4 @@
+encoder(lat=51.433718, lng=-0.214126, pre=2) = 'gc'
+encoder(lat=51.433718, lng=-0.214126, pre=9) = 'gcpue5hp4'
+encoder(lat=57.649110, lng=10.407440, pre=11) = 'u4pruydqqvj'
+encoder(lat=57.649110, lng=10.407440, pre=22) = 'u4pruydqqvj8pr9yc27rjr'

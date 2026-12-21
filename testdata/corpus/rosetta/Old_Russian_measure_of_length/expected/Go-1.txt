@@ -1,0 +1,33 @@
+  1 tochka
+ 2 liniya
+ 3 dyuim
+ 4 vershok
+ 5 piad
+ 6 fut
+ 7 arshin
+ 8 sazhen
+ 9 versta
+10 milia
+11 centimeter
+12 meter
+13 kilometer
+
+Please choose a unit 1 to 13 : 13
+Now enter a value in that unit : 1
+
+The equivalent in the remaining units is:
+
+     tochka :    3937008
+     liniya :  393700.78
+      dyuim :  39370.078
+    vershok :  22497.188
+       piad :  5624.2969
+        fut :  3280.8398
+     arshin :  1406.0742
+     sazhen :  468.69141
+     versta : 0.93738282
+      milia : 0.13391183
+ centimeter :     100000
+      meter :       1000
+
+Do another one y/n : n

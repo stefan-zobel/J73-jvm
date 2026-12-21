@@ -1,0 +1,9 @@
+...
+depth: 18433
+depth: 18434
+depth: 18435
+
+thread '<main>' has overflowed its stack
+An unknown error occurred
+
+To learn more, run the command again with --verbose.

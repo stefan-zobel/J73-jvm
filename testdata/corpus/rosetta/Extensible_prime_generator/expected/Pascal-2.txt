@@ -1,0 +1,32 @@
+//64-Bit
+time ./emirp
+         
+time for sieving 04:17.895
+there are 4118054813 primes til 99999999999
+First 20 primes 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 
+primes between 100 and 150: 101 103 107 109 113 127 131 137 139 149 
+count of primes between 7700 and 8000 30
+the 100 th prime 541
+the 1000 th prime 7919
+the 10000 th prime 104729
+the 100000 th prime 1299709
+the 1000000 th prime 15485863
+the 10000000 th prime 179424673
+the 100000000 th prime 2038074743
+the 1000000000 th prime 22801763489
+
+Count Emirps
+               Emirp         Total
+Decimals       Count         Count
+       2           8             8
+       3          28            36
+       4         204           240
+       5        1406          1646
+       6        9538         11184
+       7       70474         81658
+       8      535578        617236
+       9     4192024       4809260
+      10    33619380      38428640
+      11   274890232     313318872
+
+real	7m44.649s

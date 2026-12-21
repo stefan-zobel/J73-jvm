@@ -1,0 +1,10 @@
+{
+ "task": "Repeat a string",
+ "url": "https://rosettacode.org/wiki/Repeat_a_string",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Repeat_a_string/a68/repeat-a-string",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. J73 has no string repetition, so the copies are assigned to substrings with the BYTE pseudo-variable (6.1)"
+}

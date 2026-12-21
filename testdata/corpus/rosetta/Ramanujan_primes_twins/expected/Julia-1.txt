@@ -1,0 +1,2 @@
+There are 74973 twins in the first 1000000 Ramanujan primes.
+  0.759511 seconds (50 allocations: 839.383 MiB, 5.64% gc time)

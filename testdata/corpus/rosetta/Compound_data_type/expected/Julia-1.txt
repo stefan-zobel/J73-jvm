@@ -1,0 +1,9 @@
+a = Point{Int64}(1, 2)
+b = Point{Int64}(3, 7)
+c = Point{Int64}(2, 4)
+a + b = Point{Int64}(4, 9)
+-a + b = Point{Int64}(2, 5)
+a - b = Point{Int64}(-2, -5)
+a + b + c = Point{Int64}(6, 13)
+a == b = false
+a + a == c = true

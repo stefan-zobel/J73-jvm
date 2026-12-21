@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM HAPPY;
+BEGIN
+  ITEM NUM S 31 = 8;
+  ITEM NEXTNUM S 31 = 1;
+
+  "Print the first 8 happy numbers, starting the search at 1"
+  WHILE NUM > 0;
+    BEGIN
+    IF ISHAPPY(NEXTNUM);
+      BEGIN
+      PUTI(SYSOUT, NEXTNUM, 0);
+      ENDREC(SYSOUT);
+      NUM = NUM - 1;
+      END
+    NEXTNUM = NEXTNUM + 1;
+    END
+
+  "The sum of the squares of the decimal digits of NN"
+  PROC SUMDIGSQ (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM REST S 31;
+    ITEM SUMSQ S 31;
+    SUMSQ = 0;
+    REST = NN;
+    WHILE REST > 0;
+      BEGIN
+      SUMSQ = SUMSQ + (REST MOD 10) ** 2;
+      REST = REST / 10;
+      END
+    SUMDIGSQ = SUMSQ;
+    END
+
+  "Floyd's cycle detection: SLOW takes one step, FAST two steps"
+  PROC ISHAPPY (NN) B 1;
+    BEGIN
+    ITEM NN S 31;
+    ITEM SLOW S 31;
+    ITEM FAST S 31;
+    SLOW = NN;
+    FAST = SUMDIGSQ(NN);
+    WHILE FAST <> SLOW AND FAST <> 1;
+      BEGIN
+      SLOW = SUMDIGSQ(SLOW);
+      FAST = SUMDIGSQ(SUMDIGSQ(FAST));
+      END
+    ISHAPPY = FAST = 1;
+    END
+END
+TERM

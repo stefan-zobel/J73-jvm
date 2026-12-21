@@ -1,0 +1,9 @@
+  1: anthropomorphism      2: epigrammatic          3: epimorphism         
+  4: euphemism             5: optimism              6: optimum             
+  7: pandemonium           8: pantomime             9: pantomimic          
+ 10: pemmican             11: persimmon            12: pessimism           
+ 13: pessimum             14: plummet              15: postmortem          
+ 16: pragmatism           17: praseodymium         18: premium             
+ 19: primitivism          20: programmable         21: programmed          
+ 22: programmer           23: programming          24: promethium          
+ 25: pummel               26: supremum

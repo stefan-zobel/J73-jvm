@@ -1,0 +1,28 @@
+PROC COMPARE (STACKL, STACKR) B 1;
+      BEGIN
+      TABLE STACKL LSTACK;
+      TABLE STACKR LSTACK;
+      ITEM P1 P USTACK;
+      ITEM P2 P USTACK;
+      P2 = STACKR.HEADPTR;
+      FOR P1 : STACKL.HEADPTR THEN LINK @ P1 WHILE
+        P1 <> NULL;
+            BEGIN
+            IF P2 = NULL;
+                  BEGIN
+                  COMPARE = FALSE;
+                  RETURN;
+                  END
+            IF VALUE @ P1 = VALUE @ P2;
+                  P2 = LINK @ P2;
+            ELSE
+                  BEGIN
+                  COMPARE = FALSE;
+                  RETURN;
+                  END
+            END
+      IF P2 = NULL;
+            COMPARE = TRUE;
+      ELSE
+            COMPARE = FALSE;
+      END

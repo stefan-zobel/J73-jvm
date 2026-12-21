@@ -1,0 +1,5 @@
+token: [a] at: 1 delimiter: (!=)
+token: [] at: 4 delimiter: (==)
+token: [b] at: 6 delimiter: (=)
+token: [] at: 8 delimiter: (!=)
+token: [c] at: 10 delimiter: ()

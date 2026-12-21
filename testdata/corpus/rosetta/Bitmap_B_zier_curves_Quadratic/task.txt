@@ -1,0 +1,2 @@
+Bitmap/Bézier curves/Quadratic
+https://rosettacode.org/wiki/Bitmap/Bézier_curves/Quadratic

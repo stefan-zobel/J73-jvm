@@ -1,0 +1,2 @@
+Perfect shuffle
+https://rosettacode.org/wiki/Perfect_shuffle

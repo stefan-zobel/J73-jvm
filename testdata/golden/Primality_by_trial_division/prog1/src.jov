@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM TRIALDIVISION;
+BEGIN
+  "The primes up to 100 by trial division with odd divisors up to the square root; the test
+   I * I <= P replaces the comparison with the square root of the ALGOL 68 solution."
+  PUTA(SYSOUT, ' The primes up to ', 18);
+  PUTI(SYSOUT, 100, 3);
+  PUTA(SYSOUT, ' are:', 5);
+  FOR I : 1 BY 1 WHILE I <= 100;
+    IF ISPRIME(I);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, I, 0);
+      END
+  ENDREC(SYSOUT);
+
+  PROC ISPRIME(PP) B 1;
+  BEGIN
+    ITEM PP S 15;
+    IF PP <= 1 OR (PP MOD 2 = 0 AND PP <> 2);
+      BEGIN
+      ISPRIME = FALSE;
+      RETURN;
+      END
+    ISPRIME = TRUE;
+    FOR I : 3 BY 2 WHILE I * I <= PP;
+      IF PP MOD I = 0;
+        BEGIN
+        ISPRIME = FALSE;
+        RETURN;
+        END
+  END
+END
+TERM

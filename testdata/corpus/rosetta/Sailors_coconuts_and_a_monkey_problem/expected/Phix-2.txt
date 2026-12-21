@@ -1,0 +1,17 @@
+Sailors:1, Coconuts:1
+Sailors:2, Coconuts:3
+Sailors:3, Coconuts:25
+Sailors:4, Coconuts:765
+Sailors:5, Coconuts:3121
+Sailors:6, Coconuts:233275
+Sailors:7, Coconuts:823537
+Sailors:8, Coconuts:117440505
+Sailors:9, Coconuts:387420481
+Sailors:10, Coconuts:89999999991
+Sailors:11, Coconuts:285311670601
+Sailors:12, Coconuts:98077104930805
+Sailors:13, Coconuts:302875106592241
+Sailors:14, Coconuts:144456088732254195
+Sailors:15, Coconuts:437893890380859361
+Sailors:100, Coconuts:98999999999999999999...99999999999999999901 (202 digits)
+Sailors:101, Coconuts:27318619677157413541...80452415909200510001 (203 digits)

@@ -1,0 +1,8 @@
+{
+ "task": "Haversine formula",
+ "url": "https://rosettacode.org/wiki/Haversine_formula",
+ "name": "haversine-formula",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

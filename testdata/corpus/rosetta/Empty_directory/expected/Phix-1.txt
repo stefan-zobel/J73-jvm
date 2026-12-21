@@ -1,0 +1,4 @@
+C:\xx is an empty directory
+C:\not_there is NOT_FOUND
+C:\Program Files (x86)\Phix\p.exe is a FILE
+C:\Windows is a directory containing 110 files

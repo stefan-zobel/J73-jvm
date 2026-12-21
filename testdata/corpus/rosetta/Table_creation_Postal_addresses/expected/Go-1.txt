@@ -1,0 +1,5 @@
+id int
+street text
+city text
+state text
+zip text

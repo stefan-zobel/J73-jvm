@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM RADIXINPUT;
+BEGIN
+  "Reads numbers written in bases 10, 16, 8 and 2 from strings; each digit is found by its place
+   in DIGITS. The values print as ALGOL 68 prints integers, signed in 11 columns."
+  ITEM DIGITS C 16 = '0123456789abcdef';
+
+  SHOW(PARSE('0123459', 7, 10));
+  SHOW(PARSE('abcf123', 7, 16));
+  SHOW(PARSE('7651', 4, 8));
+  SHOW(PARSE('1010011010', 10, 2));
+
+  PROC PARSE(TEXT, SIZE, BASE) S 31;
+  BEGIN
+    ITEM TEXT C 10;
+    ITEM SIZE S 15;
+    ITEM BASE S 15;
+    ITEM VALUE S 31;
+    VALUE = 0;
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      FOR D : 0 BY 1 WHILE D < BASE;
+        IF BYTE(TEXT, K, 1) = BYTE(DIGITS, D, 1);
+          VALUE = VALUE * BASE + D;
+    PARSE = VALUE;
+  END
+
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM WIDTH S 15;
+    ITEM REST S 31;
+    WIDTH = 1;
+    REST = VALUE / 10;
+    WHILE REST > 0;
+      BEGIN
+      WIDTH = WIDTH + 1;
+      REST = REST / 10;
+      END
+    PUTX(SYSOUT, 10 - WIDTH);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

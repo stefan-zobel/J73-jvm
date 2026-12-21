@@ -1,0 +1,241 @@
+"DIGEST: message padding, SHA-256 (FIPS 180-4) and RIPEMD-160 for the
+ golden programs of the hash functions. A program copies the procedures in
+ after its statements with !COPY 'WORD32.jov'; !COPY 'DIGEST.jov'; and
+ declares the message and the digest that they work on:
+
+   TABLE MSG (0:1087) U 8;   the bytes of the message, padded in place
+   ITEM MLEN S 15;           the number of bytes in MSG
+   TABLE DIG (0:31) U 8;     the bytes of the digest
+
+ SETTEXT(T, N)    MSG and MLEN: the character codes of the first N
+                  characters of T
+ PADMSG(BIG)      pads MSG as MD4, MD5, SHA-1, SHA-256 and RIPEMD-160 do: a
+                  1 bit, zero bits, and the length in bits as 8 bytes,
+                  big-endian if BIG is TRUE, else little-endian
+ SHA256MSG        DIG(0:31): the SHA-256 digest of MSG (MSG is padded)
+ RMD160MSG        DIG(0:19): the RIPEMD-160 digest of MSG (MSG is padded)
+ PUTDIG(N)        DIG(0:N-1) as lower-case hexadecimal digits"
+
+PROC SETTEXT (TEXT, LEN);
+  BEGIN
+  ITEM TEXT C 80;
+  ITEM LEN S 15;
+  "The code of a character is its representation (7.0). BYTE returns a
+   string as long as TEXT with the character on the left (6.3.4), so it is
+   cut to one character before the conversion to bits."
+  FOR I : 0 BY 1 WHILE I < LEN;
+    MSG(I) = (* U 8 *)((* B 8 *)((* C 1 *)(BYTE(TEXT, I, 1))));
+  MLEN = LEN;
+  END
+
+PROC PADMSG (BIG);
+  BEGIN
+  ITEM BIG B 1;
+  ITEM BITS S 31;
+  ITEM LENBYTE U 8;
+  BITS = 8 * MLEN;
+  MSG(MLEN) = 128;
+  MLEN = MLEN + 1;
+  WHILE MLEN MOD 64 <> 56;
+    BEGIN
+    MSG(MLEN) = 0;
+    MLEN = MLEN + 1;
+    END
+  FOR K : 0 BY 1 WHILE K <= 7;
+    BEGIN
+    LENBYTE = 0;
+    IF K < 4;
+      LENBYTE = BITS / 256 ** K MOD 256;
+    IF BIG;
+      MSG(MLEN + 7 - K) = LENBYTE;
+    ELSE
+      MSG(MLEN + K) = LENBYTE;
+    END
+  MLEN = MLEN + 8;
+  END
+
+PROC SHA256MSG;
+  BEGIN
+  CONSTANT TABLE KK (0:63) B 32 =
+    4B'428A2F98', 4B'71374491', 4B'B5C0FBCF', 4B'E9B5DBA5',
+    4B'3956C25B', 4B'59F111F1', 4B'923F82A4', 4B'AB1C5ED5',
+    4B'D807AA98', 4B'12835B01', 4B'243185BE', 4B'550C7DC3',
+    4B'72BE5D74', 4B'80DEB1FE', 4B'9BDC06A7', 4B'C19BF174',
+    4B'E49B69C1', 4B'EFBE4786', 4B'0FC19DC6', 4B'240CA1CC',
+    4B'2DE92C6F', 4B'4A7484AA', 4B'5CB0A9DC', 4B'76F988DA',
+    4B'983E5152', 4B'A831C66D', 4B'B00327C8', 4B'BF597FC7',
+    4B'C6E00BF3', 4B'D5A79147', 4B'06CA6351', 4B'14292967',
+    4B'27B70A85', 4B'2E1B2138', 4B'4D2C6DFC', 4B'53380D13',
+    4B'650A7354', 4B'766A0ABB', 4B'81C2C92E', 4B'92722C85',
+    4B'A2BFE8A1', 4B'A81A664B', 4B'C24B8B70', 4B'C76C51A3',
+    4B'D192E819', 4B'D6990624', 4B'F40E3585', 4B'106AA070',
+    4B'19A4C116', 4B'1E376C08', 4B'2748774C', 4B'34B0BCB5',
+    4B'391C0CB3', 4B'4ED8AA4A', 4B'5B9CCA4F', 4B'682E6FF3',
+    4B'748F82EE', 4B'78A5636F', 4B'84C87814', 4B'8CC70208',
+    4B'90BEFFFA', 4B'A4506CEB', 4B'BEF9A3F7', 4B'C67178F2';
+  CONSTANT TABLE HINIT (0:7) B 32 =
+    4B'6A09E667', 4B'BB67AE85', 4B'3C6EF372', 4B'A54FF53A',
+    4B'510E527F', 4B'9B05688C', 4B'1F83D9AB', 4B'5BE0CD19';
+  TABLE HH (0:7) B 32;
+  TABLE VV (0:7) B 32;
+  TABLE WW (0:63) B 32;
+  ITEM XX B 32;
+  ITEM YY B 32;
+  ITEM S0 B 32;
+  ITEM S1 B 32;
+  ITEM CH B 32;
+  ITEM MAJ B 32;
+  ITEM T1 B 32;
+  PADMSG(TRUE);
+  FOR I : 0 BY 1 WHILE I <= 7;
+    HH(I) = HINIT(I);
+  FOR Q : 0 BY 64 WHILE Q < MLEN;
+    BEGIN
+    FOR T : 0 BY 1 WHILE T <= 15;
+      WW(T) = WBYTES(MSG(Q + 4 * T), MSG(Q + 4 * T + 1), MSG(Q + 4 * T + 2), MSG(Q + 4 * T + 3));
+    FOR T : 16 BY 1 WHILE T <= 63;
+      BEGIN
+      XX = WW(T - 15);
+      YY = WW(T - 2);
+      S0 = WROTR(XX, 7) XOR WROTR(XX, 18) XOR SHIFTR(XX, 3);
+      S1 = WROTR(YY, 17) XOR WROTR(YY, 19) XOR SHIFTR(YY, 10);
+      WW(T) = WADD(WADD(WW(T - 16), S0), WADD(WW(T - 7), S1));
+      END
+    FOR I : 0 BY 1 WHILE I <= 7;
+      VV(I) = HH(I);
+    FOR T : 0 BY 1 WHILE T <= 63;
+      BEGIN
+      S1 = WROTR(VV(4), 6) XOR WROTR(VV(4), 11) XOR WROTR(VV(4), 25);
+      CH = (VV(4) AND VV(5)) XOR ((NOT VV(4)) AND VV(6));
+      T1 = WADD(WADD(WADD(VV(7), S1), WADD(CH, KK(T))), WW(T));
+      S0 = WROTR(VV(0), 2) XOR WROTR(VV(0), 13) XOR WROTR(VV(0), 22);
+      MAJ = (VV(0) AND VV(1)) XOR (VV(0) AND VV(2)) XOR (VV(1) AND VV(2));
+      FOR I : 7 BY -1 WHILE I >= 1;
+        VV(I) = VV(I - 1);
+      VV(4) = WADD(VV(4), T1);
+      VV(0) = WADD(T1, WADD(S0, MAJ));
+      END
+    FOR I : 0 BY 1 WHILE I <= 7;
+      HH(I) = WADD(HH(I), VV(I));
+    END
+  "big-endian bytes"
+  FOR I : 0 BY 1 WHILE I <= 7;
+    FOR K : 0 BY 1 WHILE K <= 3;
+      DIG(4 * I + K) = WBYTE(HH(I), 3 - K);
+  END
+
+"The nonlinear functions of RIPEMD-160, for step JJ"
+PROC RMDF (JJ, XX, YY, ZZ) B 32;
+  BEGIN
+  ITEM JJ S 15;
+  ITEM XX B 32;
+  ITEM YY B 32;
+  ITEM ZZ B 32;
+  IF JJ < 16;
+    RMDF = XX XOR YY XOR ZZ;
+  ELSE IF JJ < 32;
+    RMDF = (XX AND YY) OR ((NOT XX) AND ZZ);
+  ELSE IF JJ < 48;
+    RMDF = (XX OR (NOT YY)) XOR ZZ;
+  ELSE IF JJ < 64;
+    RMDF = (XX AND ZZ) OR (YY AND (NOT ZZ));
+  ELSE
+    RMDF = XX XOR (YY OR (NOT ZZ));
+  END
+
+PROC RMD160MSG;
+  BEGIN
+  CONSTANT TABLE RL (0:79) U 8 =
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 2, 14, 11, 8,
+    3, 10, 14, 4, 9, 15, 8, 1, 2, 7, 0, 6, 13, 11, 5, 12,
+    1, 9, 11, 10, 0, 8, 12, 4, 13, 3, 7, 15, 14, 5, 6, 2,
+    4, 0, 5, 9, 7, 12, 2, 10, 14, 1, 3, 8, 11, 6, 15, 13;
+  CONSTANT TABLE RR (0:79) U 8 =
+    5, 14, 7, 0, 9, 2, 11, 4, 13, 6, 15, 8, 1, 10, 3, 12,
+    6, 11, 3, 7, 0, 13, 5, 10, 14, 15, 8, 12, 4, 9, 1, 2,
+    15, 5, 1, 3, 7, 14, 6, 9, 11, 8, 12, 2, 10, 0, 4, 13,
+    8, 6, 4, 1, 3, 11, 15, 0, 5, 12, 2, 13, 9, 7, 10, 14,
+    12, 15, 10, 4, 1, 5, 8, 7, 6, 2, 13, 14, 0, 3, 9, 11;
+  CONSTANT TABLE SL (0:79) U 8 =
+    11, 14, 15, 12, 5, 8, 7, 9, 11, 13, 14, 15, 6, 7, 9, 8,
+    7, 6, 8, 13, 11, 9, 7, 15, 7, 12, 15, 9, 11, 7, 13, 12,
+    11, 13, 6, 7, 14, 9, 13, 15, 14, 8, 13, 6, 5, 12, 7, 5,
+    11, 12, 14, 15, 14, 15, 9, 8, 9, 14, 5, 6, 8, 6, 5, 12,
+    9, 15, 5, 11, 6, 8, 13, 12, 5, 12, 13, 14, 11, 8, 5, 6;
+  CONSTANT TABLE SR (0:79) U 8 =
+    8, 9, 9, 11, 13, 15, 15, 5, 7, 7, 8, 11, 14, 14, 12, 6,
+    9, 13, 15, 7, 12, 8, 9, 11, 7, 7, 12, 7, 6, 15, 13, 11,
+    9, 7, 15, 11, 8, 6, 6, 14, 12, 13, 5, 14, 13, 13, 7, 5,
+    15, 5, 8, 11, 14, 14, 6, 14, 6, 9, 12, 9, 12, 5, 15, 8,
+    8, 5, 12, 9, 12, 5, 14, 6, 8, 13, 6, 5, 15, 13, 11, 11;
+  CONSTANT TABLE KL (0:4) B 32 =
+    4B'00000000', 4B'5A827999', 4B'6ED9EBA1', 4B'8F1BBCDC', 4B'A953FD4E';
+  CONSTANT TABLE KR (0:4) B 32 =
+    4B'50A28BE6', 4B'5C4DD124', 4B'6D703EF3', 4B'7A6D76E9', 4B'00000000';
+  CONSTANT TABLE HINIT (0:4) B 32 =
+    4B'67452301', 4B'EFCDAB89', 4B'98BADCFE', 4B'10325476', 4B'C3D2E1F0';
+  TABLE HH (0:4) B 32;
+  TABLE XW (0:15) B 32;
+  ITEM A1 B 32;
+  ITEM B1 B 32;
+  ITEM C1 B 32;
+  ITEM D1 B 32;
+  ITEM E1 B 32;
+  ITEM A2 B 32;
+  ITEM B2 B 32;
+  ITEM C2 B 32;
+  ITEM D2 B 32;
+  ITEM E2 B 32;
+  ITEM TT B 32;
+  PADMSG(FALSE);
+  FOR I : 0 BY 1 WHILE I <= 4;
+    HH(I) = HINIT(I);
+  FOR Q : 0 BY 64 WHILE Q < MLEN;
+    BEGIN
+    FOR T : 0 BY 1 WHILE T <= 15;
+      XW(T) = WBYTES(MSG(Q + 4 * T + 3), MSG(Q + 4 * T + 2), MSG(Q + 4 * T + 1), MSG(Q + 4 * T));
+    A1 = HH(0);
+    B1 = HH(1);
+    C1 = HH(2);
+    D1 = HH(3);
+    E1 = HH(4);
+    A2 = A1;
+    B2 = B1;
+    C2 = C1;
+    D2 = D1;
+    E2 = E1;
+    FOR J : 0 BY 1 WHILE J <= 79;
+      BEGIN
+      TT = WADD(WROTL(WADD(WADD(A1, RMDF(J, B1, C1, D1)), WADD(XW(RL(J)), KL(J / 16))), SL(J)), E1);
+      A1 = E1;
+      E1 = D1;
+      D1 = WROTL(C1, 10);
+      C1 = B1;
+      B1 = TT;
+      TT = WADD(WROTL(WADD(WADD(A2, RMDF(79 - J, B2, C2, D2)), WADD(XW(RR(J)), KR(J / 16))), SR(J)), E2);
+      A2 = E2;
+      E2 = D2;
+      D2 = WROTL(C2, 10);
+      C2 = B2;
+      B2 = TT;
+      END
+    TT = WADD(WADD(HH(1), C1), D2);
+    HH(1) = WADD(WADD(HH(2), D1), E2);
+    HH(2) = WADD(WADD(HH(3), E1), A2);
+    HH(3) = WADD(WADD(HH(4), A1), B2);
+    HH(4) = WADD(WADD(HH(0), B1), C2);
+    HH(0) = TT;
+    END
+  "little-endian bytes"
+  FOR I : 0 BY 1 WHILE I <= 4;
+    FOR K : 0 BY 1 WHILE K <= 3;
+      DIG(4 * I + K) = WBYTE(HH(I), K);
+  END
+
+PROC PUTDIG (NN);
+  BEGIN
+  ITEM NN S 15;
+  FOR I : 0 BY 1 WHILE I < NN;
+    PUTBYTEHEX(DIG(I));
+  END

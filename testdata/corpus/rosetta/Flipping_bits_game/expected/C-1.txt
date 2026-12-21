@@ -1,0 +1,29 @@
+Target: 
+  0 1 2
+0 1 0 1
+1 1 1 1
+2 0 0 1
+
+Board: 
+  0 1 2
+0 1 0 0
+1 1 1 0
+2 1 1 1
+
+What to flip: r2
+Moves Taken: 1
+Target: 
+  0 1 2
+0 1 0 1
+1 1 1 1
+2 0 0 1
+
+Board: 
+  0 1 2
+0 1 0 0
+1 1 1 0
+2 0 0 0
+
+What to flip: c2
+Moves Taken: 2
+You win!

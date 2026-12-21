@@ -1,0 +1,6 @@
+<<�abc
+ádef~�
+ûÿ!>> - without control characters:             <<abcádef~ûÿ!>>
+<<�abc
+ádef~�
+ûÿ!>> - without control or extended characters: <<abcdef~!>>

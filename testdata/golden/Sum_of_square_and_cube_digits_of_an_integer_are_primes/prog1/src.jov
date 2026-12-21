@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM SQUARECUBEDIGITS;
+BEGIN
+  "The numbers below 100 whose square and cube both have a prime digit sum. The output has a
+   blank after each number and no record end, as in the CLU output."
+  ITEM NUMBER S 31;
+
+  FOR NUMBER : 1 BY 1 WHILE NUMBER <= 99;
+    IF PRIME(DIGITSUM(NUMBER ** 2)) AND PRIME(DIGITSUM(NUMBER ** 3));
+      BEGIN
+      PUTI(SYSOUT, NUMBER, 0);
+      PUTX(SYSOUT, 1);
+      END
+
+  PROC DIGITSUM(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM REST S 31;
+    ITEM SUM S 15;
+    SUM = 0;
+    REST = VALUE;
+    WHILE REST > 0;
+      BEGIN
+      SUM = SUM + REST MOD 10;
+      REST = REST / 10;
+      END
+    DIGITSUM = SUM;
+  END
+
+  PROC PRIME(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM DIVISOR S 15;
+    PRIME = VALUE >= 2;
+    DIVISOR = 2;
+    WHILE DIVISOR * DIVISOR <= VALUE;
+      BEGIN
+      IF VALUE MOD DIVISOR = 0;
+        PRIME = FALSE;
+      DIVISOR = DIVISOR + 1;
+      END
+  END
+END
+TERM

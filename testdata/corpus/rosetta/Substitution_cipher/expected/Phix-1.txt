@@ -1,0 +1,3 @@
+original: A simple example.
+encoded: j wqGuMv vsQGuMv.
+decoded: A simple example.

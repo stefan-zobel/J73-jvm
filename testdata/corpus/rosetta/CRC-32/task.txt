@@ -1,0 +1,2 @@
+CRC-32
+https://rosettacode.org/wiki/CRC-32

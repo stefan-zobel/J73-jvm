@@ -1,0 +1,4 @@
+Sequence [5, 7, 2, 4] is valid.
+Sequence [5, 7, 2, 7] is invalid.
+Sequence [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 6, 7, 8, 9, 0, 1] is valid.
+Sequence [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 6, 7, 8, 9, 0, 8] is invalid.

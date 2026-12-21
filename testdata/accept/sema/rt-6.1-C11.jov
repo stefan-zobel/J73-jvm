@@ -1,0 +1,2 @@
+ITEM BB B 4;
+BIT(BB, 2, 0) = 1B'1';

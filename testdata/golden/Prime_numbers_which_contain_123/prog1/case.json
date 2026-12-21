@@ -1,0 +1,10 @@
+{
+ "task": "Prime numbers which contain 123",
+ "url": "https://rosettacode.org/wiki/Prime_numbers_which_contain_123",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Prime_numbers_which_contain_123/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The sieve is a table of a million entries, which exceeds MAXTABLESIZE under the 16-bit profiles (2.1.2.1), so the case runs under j73-32 only; the digits 123 are found by the number modulo 1000 after each division by ten"
+}

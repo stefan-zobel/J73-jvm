@@ -1,0 +1,5 @@
+Input S-expression: '((data "quoted data" 123 4.5)\n         (data (123 (4.5) "(more" "data)")))'
+
+Parsed to Python: [['data', 'quoted data', 123, 4.5], ['data', [123, [4.5], '(more', 'data)']]]
+
+Then back to: '((data "quoted data" 123 4.5) (data (123 (4.5) "(more" "data)")))'

@@ -1,0 +1,4 @@
+START
+      COMPOOL compool-name;
+            compool-declaration ...
+TERM

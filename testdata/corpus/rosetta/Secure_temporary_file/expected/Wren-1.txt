@@ -1,0 +1,15 @@
+Temporary file path: /tmp/temp574327.tmp
+Original contents of temporary file:
+one
+two
+three
+
+Updated contents of temporary file:
+one
+two
+three
+four
+five
+six
+
+Temporary file deleted.

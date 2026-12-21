@@ -1,0 +1,38 @@
+7 ms for reading airports.dat
+125 ms for searching 100 times of 20 nearest out of 7698 airports
+144 inserts to find them
+
+Nearest to latitude 51.51467,longitude 2.19858 degrees
+
+ ICAO Distance Bearing Country        Airport
+ ---- -------- ------- -------------- -----------------------------------
+ EBFN     30.6     146 Belgium         Koksijde Air Base
+ EBOS     31.3     127 Belgium         Ostend-Bruges International Airport
+ EGMH     33.5     252 United Kingdom  Kent International Airport
+ LFAC     34.4     196 France          Calais-Dunkerque Airport
+ EBKW     42.5     105 Belgium         Westkapelle heliport
+ EGMK     51.6     240 United Kingdom  Lympne Airport
+ EBUL     52.8     114 Belgium         Ursel Air Base
+ EGMC     56.2     274 United Kingdom  Southend Airport
+ LFQT     56.3     163 France          Merville-Calonne Airport
+ EBKT     56.4     137 Belgium         Wevelgem Airport
+ EHMZ     57.2      90 Netherlands     Midden-Zeeland Airport
+ EGMD     58.0     235 United Kingdom  Lydd Airport
+ EGUW     58.9     309 United Kingdom  RAF Wattisham
+ EGSM     59.3     339 United Kingdom  Beccles Airport
+ LFQO     59.6     146 France          Lille/Marcq-en-Baroeul Airport
+ EGKH     62.2     250 United Kingdom  Lashenden (Headcorn) Airfield
+ LFAT     63.7     200 France          Le Touquet-CÃ´te d'Opale Airport
+ EGTO     64.2     262 United Kingdom  Rochester Airport
+ LFQQ     66.2     149 France          Lille-Lesquin Airport
+ EGMT     68.4     272 United Kingdom  Thurrock Airfield
+
+real    0m0.134s
+//test nearest 128 
+7 ms for reading airports.dat
+131 ms for searching 100 times of 128 nearest out of 7698 airports
+602 inserts to find them
+//test nearest of all -> sort all for distance 
+7 ms for reading airports.dat
+1440 ms for searching 100 times of 8000 nearest out of 7698 airports
+7697 inserts to find them

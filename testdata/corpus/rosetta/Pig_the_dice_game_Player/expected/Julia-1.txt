@@ -1,0 +1,129 @@
+Player 3 rolls a 5.
+Player 3 rolls a 3.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 6.
+Player 4 rolls a 4.
+Player 4 rolls a 3.
+Player 4 rolls a 3.
+Player 4 rolls a 4.
+Player 4 rolls a 4.
+Player 4 holds and has a new score of 24.
+Player 1 rolls a 6.
+Player 1 rolls a 3.
+Player 1 holds and has a new score of 9.
+Player 2 rolls a 4.
+Player 2 rolls a 5.
+Player 2 holds and has a new score of 9.
+Player 3 rolls a 5.
+Player 3 rolls a 5.
+Player 3 rolls a 6.
+Player 3 rolls a 2.
+Player 3 rolls a 3.
+Player 3 holds and has a new score of 21.
+Player 4 rolls a 6.
+Player 4 rolls a 3.
+Player 4 rolls a 2.
+Player 4 rolls a 5.
+Player 4 rolls a 3.
+Player 4 rolls a 2.
+Player 4 holds and has a new score of 45.
+Player 1 rolls a 5.
+Player 1 holds and has a new score of 14.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 2.
+Player 3 rolls a 3.
+Player 3 rolls a 6.
+Player 3 rolls a 5.
+Player 3 rolls a 4.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 6.
+Player 4 rolls a 6.
+Player 4 rolls a 6.
+Player 4 rolls a 4.
+Player 4 holds and has a new score of 67.
+Player 1 rolls a 1, so turn is over.
+Player 2 rolls a 6.
+Player 2 rolls a 4.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 3.
+Player 3 rolls a 3.
+Player 3 rolls a 3.
+Player 3 rolls a 5.
+Player 3 rolls a 3.
+Player 3 rolls a 6.
+Player 3 holds and has a new score of 44.
+Player 4 rolls a 5.
+Player 4 rolls a 1, so turn is over.
+Player 1 rolls a 4.
+Player 1 rolls a 5.
+Player 1 holds and has a new score of 23.
+Player 2 rolls a 6.
+Player 2 rolls a 5.
+Player 2 rolls a 6.
+Player 2 rolls a 4.
+Player 2 holds and has a new score of 30.
+Player 3 rolls a 4.
+Player 3 rolls a 4.
+Player 3 rolls a 6.
+Player 3 rolls a 6.
+Player 3 rolls a 4.
+Player 3 holds and has a new score of 68.
+Player 4 rolls a 3.
+Player 4 rolls a 2.
+Player 4 rolls a 2.
+Player 4 rolls a 6.
+Player 4 rolls a 1, so turn is over.
+Player 1 rolls a 5.
+Player 1 holds and has a new score of 28.
+Player 2 rolls a 2.
+Player 2 rolls a 6.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 6.
+Player 4 rolls a 1, so turn is over.
+Player 1 rolls a 2.
+Player 1 rolls a 2.
+Player 1 holds and has a new score of 32.
+Player 2 rolls a 4.
+Player 2 rolls a 5.
+Player 2 rolls a 6.
+Player 2 rolls a 5.
+Player 2 rolls a 5.
+Player 2 rolls a 2.
+Player 2 rolls a 5.
+Player 2 rolls a 6.
+Player 2 rolls a 6.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 4.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 3.
+Player 4 rolls a 5.
+Player 4 rolls a 6.
+Player 4 rolls a 4.
+Player 4 rolls a 5.
+Player 4 holds and has a new score of 90.
+Player 1 rolls a 4.
+Player 1 holds and has a new score of 36.
+Player 2 rolls a 6.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 4.
+Player 3 rolls a 2.
+Player 3 rolls a 3.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 1, so turn is over.
+Player 1 rolls a 6.
+Player 1 rolls a 5.
+Player 1 holds and has a new score of 47.
+Player 2 rolls a 1, so turn is over.
+Player 3 rolls a 2.
+Player 3 rolls a 1, so turn is over.
+Player 4 rolls a 5.
+Player 4 rolls a 5.
+Player 4 wins.
+
+             Strategy                % of wins (N = 1000000)
+------------------------------------------------------------
+roll to 20 then if not losing stop              45.8
+                        roll to 20              36.9
+             variable rand to stop              15.8
+             random choice to stop               1.5

@@ -1,0 +1,2 @@
+Bézier curves/Intersections
+https://rosettacode.org/wiki/Bézier_curves/Intersections

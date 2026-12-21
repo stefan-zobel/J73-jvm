@@ -1,0 +1,5 @@
+The 1st power of 2 that starts with 12 is 7 [i.e. 128]
+The 2nd power of 2 that starts with 12 is 80 [i.e. 1208925819614629174706176]
+The 45th power of 2 that starts with 123 is 12710 [i.e. 12338...09024 (3,827 digits)]
+The 12345th power of 2 that starts with 123 is 3510491 [i.e. 12317...80448 (1,056,764 digits)]
+The 678910th power of 2 that starts with 123 is 193060223 [i.e. 58,116,919 digits]

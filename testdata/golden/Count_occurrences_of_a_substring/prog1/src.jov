@@ -1,0 +1,33 @@
+START !COMPOOL ('J73IO');
+PROGRAM COUNTSUB;
+BEGIN
+  "The number of non-overlapping occurrences of a substring"
+  PUTI(SYSOUT, COUNTIN('th', 2, 'the three truths', 16), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, COUNTIN('abab', 4, 'ababababab', 10), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, COUNTIN('a*b', 3, 'abaabba*bbaba*bbab', 18), 0);
+  ENDREC(SYSOUT);
+
+  PROC COUNTIN(NEEDLE, NLEN, HAY, HLEN) S 15;
+    BEGIN
+    ITEM NEEDLE C 10;
+    ITEM NLEN S 15;
+    ITEM HAY C 20;
+    ITEM HLEN S 15;
+    ITEM AT S 15;
+    ITEM COUNT S 15;
+    AT = 0;
+    COUNT = 0;
+    WHILE AT + NLEN <= HLEN;
+      IF BYTE(HAY, AT, NLEN) = BYTE(NEEDLE, 0, NLEN);
+        BEGIN
+        COUNT = COUNT + 1;
+        AT = AT + NLEN;
+        END
+      ELSE
+        AT = AT + 1;
+    COUNTIN = COUNT;
+    END
+END
+TERM

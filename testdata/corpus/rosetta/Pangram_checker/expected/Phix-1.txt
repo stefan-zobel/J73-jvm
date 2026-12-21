@@ -1,0 +1,10 @@
+The quick brown fox jumped over the lazy dog       - no s
+The quick brown fox jumps over the lazy dog        - yes
+.!$"AbCdEfghijklmnoprqstuvwxyz                     - yes
+THE FIVE BOXING WIZARDS DUMP QUICKLY.              - no j
+THE FIVE BOXING WIZARDS JUMP QUICKLY.              - yes
+HEAVY BOXES PERFORM WALTZES AND JIGS.              - no c
+PACK MY BOX WITH FIVE DOZEN LIQUOR JUGS.           - yes
+Big fjiords vex quick waltz nymph                  - yes
+The quick onyx goblin jumps over the lazy dwarf.   - yes
+no                                                 - no a

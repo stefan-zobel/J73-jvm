@@ -1,0 +1,6 @@
+func step_up()
+{
+    while not step() {
+        step_up();
+    }
+}

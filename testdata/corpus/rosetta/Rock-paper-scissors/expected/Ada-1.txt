@@ -1,0 +1,42 @@
+./rock_paper_scissors 
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: SCISSORS       RESULT: HUMAN_WINS
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: ROCK       RESULT: DRAW
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: SCISSORS       RESULT: HUMAN_WINS
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: ROCK       RESULT: DRAW
+
+
+[...]
+
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: ROCK       RESULT: DRAW
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+r
+COMPUTER'S CHOICE: PAPER       RESULT: COMPUTER_WINS
+
+enter "r" for Rock, "p" for Paper, or "s" for Scissors"!
+or enter "q" to Quit the game
+q
+
+HUMAN_WINS 2
+DRAW 5
+COMPUTER_WINS 21

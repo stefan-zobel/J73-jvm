@@ -1,0 +1,133 @@
+START !COMPOOL ('J73IO');
+PROGRAM BRAZIL;
+BEGIN
+  "N is Brazilian if it is written with one repeated digit in some base B
+   with 1 < B < N - 1. With two digits that is N = D (B + 1) with D < B, so
+   it is enough to look for a divisor D of N with D < N/D - 1; with three
+   or more digits, B**2 < N, so only small bases need to be tried."
+  ITEM COUNT S 31;
+  ITEM NN S 31;
+  FIRSTTWENTY('First 20 Brazilian numbers:', 1, 1);
+  COUNT = 0;
+  NN = 0;
+  WHILE COUNT < 100000;
+    BEGIN
+    NN = NN + 1;
+    IF ISBRAZIL(NN);
+      COUNT = COUNT + 1;
+    END
+  PUTA(SYSOUT, 'The 100000th Brazilian number is:', 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, NN, 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  FIRSTTWENTY('First 20 odd Brazilian numbers:', 1, 2);
+  PUTA(SYSOUT, 'First 20 prime Brazilian numbers:', 0);
+  ENDREC(SYSOUT);
+  COUNT = 0;
+  NN = 1;
+  WHILE COUNT < 20;
+    BEGIN
+    NN = NN + 1;
+    IF ISPRIME(NN) AND ISBRAZIL(NN);
+      BEGIN
+      PUTI(SYSOUT, NN, 0);
+      PUTX(SYSOUT, 1);
+      COUNT = COUNT + 1;
+      END
+    END
+  ENDREC(SYSOUT);
+
+  "Is NN written with one repeated digit in base BB?"
+  PROC SAMEDIGITS (NN, BB) B 1;
+    BEGIN
+    ITEM NN S 31;
+    ITEM BB S 31;
+    ITEM RR S 31;
+    ITEM DD S 31;
+    SAMEDIGITS = FALSE;
+    DD = NN MOD BB;
+    RR = NN;
+    WHILE RR > 0;
+      BEGIN
+      IF RR MOD BB <> DD;
+        RETURN;
+      RR = RR / BB;
+      END
+    SAMEDIGITS = TRUE;
+    END
+
+  PROC ISBRAZIL (NN) B 1;
+    BEGIN
+    ITEM NN S 31;
+    ITEM DD S 31;
+    ITEM BB S 31;
+    ISBRAZIL = TRUE;
+    IF NN < 7;
+      BEGIN
+      ISBRAZIL = FALSE;
+      RETURN;
+      END
+    IF NN MOD 2 = 0;
+      RETURN;
+    DD = 2;
+    WHILE DD * (DD + 1) < NN;
+      BEGIN
+      IF NN MOD DD = 0;
+        RETURN;
+      DD = DD + 1;
+      END
+    BB = 2;
+    WHILE BB * BB < NN;
+      BEGIN
+      IF SAMEDIGITS(NN, BB);
+        RETURN;
+      BB = BB + 1;
+      END
+    ISBRAZIL = FALSE;
+    END
+
+  PROC ISPRIME (NN) B 1;
+    BEGIN
+    ITEM NN S 31;
+    ITEM DD S 31;
+    ISPRIME = FALSE;
+    IF NN < 2;
+      RETURN;
+    DD = 2;
+    WHILE DD * DD <= NN;
+      BEGIN
+      IF NN MOD DD = 0;
+        RETURN;
+      DD = DD + 1;
+      END
+    ISPRIME = TRUE;
+    END
+
+  "Prints the title and the first 20 Brazilian numbers from FROM in steps of BY"
+  PROC FIRSTTWENTY (TITLE, FROMN, STEPN);
+    BEGIN
+    ITEM TITLE C 40;
+    ITEM FROMN S 31;
+    ITEM STEPN S 31;
+    ITEM CNT S 31;
+    ITEM KK S 31;
+    PUTA(SYSOUT, TITLE, 0);
+    ENDREC(SYSOUT);
+    CNT = 0;
+    KK = FROMN;
+    WHILE CNT < 20;
+      BEGIN
+      IF ISBRAZIL(KK);
+        BEGIN
+        PUTI(SYSOUT, KK, 0);
+        PUTX(SYSOUT, 1);
+        CNT = CNT + 1;
+        END
+      KK = KK + STEPN;
+      END
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

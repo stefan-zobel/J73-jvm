@@ -1,0 +1,16 @@
+START !COMPOOL ('J73IO');
+PROGRAM DEPARTMENTS;
+BEGIN
+  PUTA(SYSOUT, 'P S F', 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, '- - -', 0); ENDREC(SYSOUT);
+  FOR P : 2 BY 2 WHILE P <= 7;
+    FOR S : 1 BY 1 WHILE S <= 7;
+      FOR F : 1 BY 1 WHILE F <= 7;
+        IF P <> S AND S <> F AND P <> F AND P + S + F = 12;
+          BEGIN
+          PUTI(SYSOUT, P, 0); PUTX(SYSOUT, 1);
+          PUTI(SYSOUT, S, 0); PUTX(SYSOUT, 1);
+          PUTI(SYSOUT, F, 0); ENDREC(SYSOUT);
+          END
+END
+TERM

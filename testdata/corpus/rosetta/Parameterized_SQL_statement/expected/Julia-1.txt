@@ -1,0 +1,5 @@
+1×5 DataFrame
+ Row │ id     name          score  active  jerseynum 
+     │ Int64  String        Int64  String  Int64     
+─────┼───────────────────────────────────────────────
+   1 │     1  Smith, Steve     42  TRUE           99

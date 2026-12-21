@@ -1,0 +1,5 @@
+julia> add2 = addN(2)
+(::adder) (generic function with 1 method)
+
+julia> add2(1)
+3

@@ -1,0 +1,2 @@
+In [45]: cmpd.cache_info()
+Out[45]: CacheInfo(hits=2148761, misses=1190, maxsize=None, currsize=1190)

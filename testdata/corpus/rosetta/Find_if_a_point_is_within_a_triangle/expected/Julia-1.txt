@@ -1,0 +1,17 @@
+Using triangle [[1.5, 2.4], [0.51, -0.31], [-0.38, 1.2]]:
+Point [0.0, 0.0] is not within the triangle.
+Point [0.0, 1.0] is within the triangle.
+Point [3.0, 1.0] is not within the triangle.
+Point [5.4142857, 14.349206] is not within the triangle.
+
+Using triangle [[0.1, 0.11111111], [12.5, 33.333332], [25.0, 11.111111]]:
+Point [0.0, 0.0] is not within the triangle.
+Point [0.0, 1.0] is not within the triangle.
+Point [3.0, 1.0] is not within the triangle.
+Point [5.4142857, 14.349206] is within the triangle.
+
+Using triangle [[0.1, 0.11111111], [12.5, 33.333332], [-12.5, 16.666666]]:
+Point [0.0, 0.0] is not within the triangle.
+Point [0.0, 1.0] is within the triangle.
+Point [3.0, 1.0] is not within the triangle.
+Point [5.4142857, 14.349206] is within the triangle.

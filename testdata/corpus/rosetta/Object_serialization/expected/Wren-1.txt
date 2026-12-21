@@ -1,0 +1,7 @@
+Calling print methods gives:
+{name: John}
+{name: Fred, age: 35}
+
+Contents of objects.dat are:
+{name: John}
+{name: Fred, age: 35}

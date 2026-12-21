@@ -1,0 +1,2 @@
+2
+entry: 6 bytes, table: 16 bytes

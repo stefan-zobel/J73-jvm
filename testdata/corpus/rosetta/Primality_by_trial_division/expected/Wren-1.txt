@@ -1,0 +1,8 @@
+Are the following prime?
+ 2 -> yes
+ 5 -> yes
+12 -> no
+19 -> yes
+57 -> no
+61 -> yes
+97 -> yes

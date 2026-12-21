@@ -1,0 +1,4 @@
+in main proc
+spawned waiting proc
+send signal/event notification
+thread ended after waiting 1 second, 61 microseconds, and 311 nanoseconds.

@@ -1,0 +1,11 @@
+created:
+   live animal, unspecified type
+   dead cat
+   yellow lab, not trained
+   trained collie, but doesn't catch frisbee
+
+loaded from objects.dat:
+   live animal, unspecified type
+   dead cat
+   yellow lab, not trained
+   trained collie, but doesn't catch frisbee

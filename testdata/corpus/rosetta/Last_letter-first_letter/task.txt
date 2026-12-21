@@ -1,0 +1,2 @@
+Last letter-first letter
+https://rosettacode.org/wiki/Last_letter-first_letter

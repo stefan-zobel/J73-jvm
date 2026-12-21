@@ -1,0 +1,59 @@
+Avalanche:
+ 4 3 3
+ 3 1 2
+ 0 2 3
+
+stable? FALSE
+
+ 0 4 3
+ 4 1 2
+ 0 2 3
+
+stable? FALSE
+
+ 1 0 4
+ 4 2 2
+ 0 2 3
+
+stable? FALSE
+
+ 1 1 0
+ 4 2 3
+ 0 2 3
+
+stable? FALSE
+
+ 2 1 0
+ 0 3 3
+ 1 2 3
+
+stable? TRUE
+
+Commutivity:
+s1 + s2 equals s2 + s2? TRUE
+
+S1 : s2 =
+ 3 3 3
+ 3 1 2
+ 0 2 3
+
+
+s2 + s1 =
+ 3 3 3
+ 3 1 2
+ 0 2 3
+
+
+Identity:
+s3 + s3_id equals s3? TRUE
+s3_id + s3_id equals s3_id? TRUE
+
+s3 + s3_id =
+ 3 3 3
+ 3 3 3
+ 3 3 3
+
+s3_id + s3_id =
+ 2 1 2
+ 1 0 1
+ 2 1 2

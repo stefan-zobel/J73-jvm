@@ -1,0 +1,2 @@
+C:\rosettaCode>perlin.exe perlinData.txt 3.14 42 7
+Perlin Noise for (3.14,42,7) is 0.13691995878400012

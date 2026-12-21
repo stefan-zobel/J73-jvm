@@ -1,0 +1,8 @@
+{
+ "task": "Find minimum number of coins that make a given value",
+ "url": "https://rosettacode.org/wiki/Find_minimum_number_of_coins_that_make_a_given_value",
+ "name": "find-minimum-number-of-coins-that-make-a-given-value",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

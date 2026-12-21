@@ -1,0 +1,30 @@
+Fields for Addresses table:
+
+name     kind    
+-------  ------  
+id       Num     
+name     String  
+street   String  
+city     String  
+state    String  
+zipCode  String  
+
+Records for Addresses table:
+
+id  name                       street                                       city        st  zipCode     
+--  -------------------------  -------------------------------------------  ----------  --  ----------  
+ 1  The White House            The Oval Office 1600 Pennsylvania Avenue NW  Washington  DC  20500       
+ 2  FSF Inc.                   51 Franklin Street                           Boston      MA  02110-1301  
+ 3  National Security Council  1700 Pennsylvania Avenue NW                  Washington  DC  20500       
+
+The record with an id of 2 is:
+[2, FSF Inc., 51 Franklin Street, Boston, MA, 02110-1301]
+
+The record with an id of 1 will be deleted, leaving:
+
+Records for Addresses table:
+
+id  name                       street                                       city        st  zipCode     
+--  -------------------------  -------------------------------------------  ----------  --  ----------  
+ 2  FSF Inc.                   51 Franklin Street                           Boston      MA  02110-1301  
+ 3  National Security Council  1700 Pennsylvania Avenue NW                  Washington  DC  20500 

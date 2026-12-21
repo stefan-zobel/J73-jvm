@@ -1,0 +1,8 @@
+   Guess 1   (5739)  bulls:0  cows:3
+   Guess 2   (7193)  bulls:2  cows:1
+   Guess 3   (3495)  bulls:0  cows:2
+   Guess 4   (7983)  bulls:3  cows:0
+   Guess 5   (7963)  bulls:3  cows:0
+   Guess 6   (7923)  bulls:4  cows:0
+
+Well done!

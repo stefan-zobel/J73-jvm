@@ -1,0 +1,6 @@
+received data: T
+010000000
+received data: T
+010000000
+40000000
+PINS: 32 bits, RAW: 9 bits

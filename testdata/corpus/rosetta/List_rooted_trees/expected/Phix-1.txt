@@ -1,0 +1,38 @@
+Number of 0-trees: 0
+Number of 1-trees: 1
+()
+Number of 2-trees: 1
+({})
+Number of 3-trees: 2
+({[]})
+({}{})
+Number of 4-trees: 4
+({[()]})
+({[][]})
+({[]}{})
+({}{}{})
+Number of 5-trees: 9
+({[({})]})
+({[()()]})
+({[()][]})
+({[][][]})
+({[()]}{})
+({[][]}{})
+({[]}{[]})
+({[]}{}{})
+({}{}{}{})
+Number of 6-trees: 20
+Number of 7-trees: 48
+Number of 8-trees: 115
+Number of 9-trees: 286
+Number of 10-trees: 719
+Number of 11-trees: 1,842
+Number of 12-trees: 4,766
+Number of 13-trees: 12,486
+Number of 14-trees: 32,973
+Number of 15-trees: 87,811
+Number of 16-trees: 235,381 (0.2s)
+Number of 17-trees: 634,847 (0.5s)
+Number of 18-trees: 1,721,159 (1.3s)
+Number of 19-trees: 4,688,676 (4.0s)
+Number of 20-trees: 12,826,228 (13.6s)

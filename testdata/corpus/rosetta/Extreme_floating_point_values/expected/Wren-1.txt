@@ -1,0 +1,11 @@
+[infinity, -infinity, nan, -0]
+[infinity, nan, nan, true]
+[nan, -infinity, nan, nan]
+
+true
+true
+false
+false
+
+true
+false

@@ -1,0 +1,10 @@
+{
+ "task": "Day of the week of Christmas and New Year",
+ "url": "https://rosettacode.org/wiki/Day_of_the_week_of_Christmas_and_New_Year",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Day_of_the_week_of_Christmas_and_New_Year/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. J73 has no date type, so the dates are day, month and year items and the month names a table"
+}

@@ -1,0 +1,9 @@
+Perimeter format equality checks:
+  Q == R is true
+  U == V is true
+
+Edge to perimeter format translations:
+  E => [1, 7, 11]
+  E => [1, 11, 23, 17]
+  E => [8, 14, 10, 12, 17, 19, 18]
+  E => Invalid edge format

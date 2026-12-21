@@ -1,0 +1,2 @@
+Awakenings over 1000000 experiments: 1499522
+Sleeping Beauty should estimate a credence of: 0.334

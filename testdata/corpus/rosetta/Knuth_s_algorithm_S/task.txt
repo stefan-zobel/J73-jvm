@@ -1,0 +1,2 @@
+Knuth's algorithm S
+https://rosettacode.org/wiki/Knuth's_algorithm_S

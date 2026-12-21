@@ -1,0 +1,64 @@
+   input number = 87,654,321
+  fraction digs = 
+specified radix = 
+     new number = 87.654321M
+
+   input number = -998,877,665,544,332,211,000
+  fraction digs = 3
+specified radix = 
+     new number = -998.878E
+
+   input number = +112,233
+  fraction digs = 0
+specified radix = 
+     new number = +112K
+
+   input number = 16,777,216
+  fraction digs = 1
+specified radix = 
+     new number = 16.8M
+
+   input number = 456,789,100,000,000
+  fraction digs = 
+specified radix = 
+     new number = 456.7891T
+
+   input number = 456,789,100,000,000
+  fraction digs = 2
+specified radix = 10
+     new number = 456.79T
+
+   input number = 456,789,100,000,000
+  fraction digs = 5
+specified radix = 2
+     new number = 415.44727Ti
+
+   input number = 456,789,100,000.000e+00
+  fraction digs = 0
+specified radix = 10
+     new number = 457G
+
+   input number = +16777216
+  fraction digs = ,
+specified radix = 2
+     new number = +16Mi
+
+   input number = 1.2e101
+  fraction digs = 
+specified radix = 
+     new number = 12googol
+
+   input number = 446,835,273,728
+  fraction digs = 1
+specified radix = 
+     new number = 446.8G
+
+   input number = 1e36
+  fraction digs = 
+specified radix = 
+     new number = 1U
+
+   input number = 1e39
+  fraction digs = 
+specified radix = 
+     new number = 1000U

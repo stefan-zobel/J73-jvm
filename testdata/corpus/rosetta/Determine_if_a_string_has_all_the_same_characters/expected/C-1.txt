@@ -1,0 +1,17 @@
+Input: "", length = 0
+All characters are identical
+Input: "   ", length = 3
+All characters are identical
+Input: "2", length = 1
+All characters are identical
+Input: "333", length = 3
+All characters are identical
+Input: ".55", length = 3
+         ^
+Difference at position 1: '.' (0x2e) != '5' (0x35)
+Input: "tttTTT", length = 6
+           ^
+Difference at position 3: 't' (0x74) != 'T' (0x54)
+Input: "4444 444k", length = 9
+            ^
+Difference at position 4: '4' (0x34) != ' ' (0x20)

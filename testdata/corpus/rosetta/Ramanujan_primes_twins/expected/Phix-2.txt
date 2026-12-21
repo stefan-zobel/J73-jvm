@@ -1,0 +1,3 @@
+The 1,000,000th Ramanujan prime is 34,072,993
+There are 74,973 twins in the first 1,000,000 Ramanujan primes
+"2.5s"

@@ -1,0 +1,17 @@
+The string:
+"((data \"quoted data\" 123 4.5)\n (data (!@# (4.5) \"(more\" \"data)\")))"
+
+Default pretty printing:
+{{"data", "\"quoted data\"", 123'{',4.5},
+ {"data", {"!@#", {4.5}, "\"(more\"", "\"data)\""}}}
+
+Bespoke pretty printing:
+((data,
+  "quoted data",
+  123,
+  4.5),
+ (data,
+  (!@#,
+   (4.5),
+   "(more",
+   "data)")))

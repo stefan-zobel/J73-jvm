@@ -1,0 +1,31 @@
+$po_gnatdist dsa.cfg
+[...]
+ ------------------------------
+ ---- Configuration report ----
+ ------------------------------
+Configuration :
+   Name        : dsa
+   Main        : run_server
+   Starter     : none
+
+Partition server_partition
+   Main        : run_server
+   Units       :
+             - server (rci)
+             - run_server (normal)
+             - polyorb.dsa_p.partitions (rci, from PCS)
+
+   Environment variables :
+             - "POLYORB_DSA_NAME_SERVICE"
+
+Partition client_partition
+   Main        : client
+   Termination : local
+   Units       :
+             - client (normal)
+
+   Environment variables :
+             - "POLYORB_DSA_NAME_SERVICE"
+
+ -------------------------------
+[...]

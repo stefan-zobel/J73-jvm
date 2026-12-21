@@ -1,0 +1,25 @@
+procedure Romberg(func,lower,upper,steps,acc)
+h0 := upper-lower
+s0 := func(lower)+func(upper)
+r[0][0] := s0*h0/2
+rr := 0
+n := 1
+for i := 1 to steps until Abs(rr-ro) < acc do
+   ro := rr
+   n := 2*n
+   h := h0/n
+   s := s0/2
+   for j := 1 to n-1 do
+      s := s+func(lower+j*h)
+   endfor
+   f := 1
+   r[i][0] := s*h
+   for k := 1 to i do
+      r1 := r[i][k-1]
+      r2 := r[i-1][k-1]
+      f := 4*f
+      rr := (f*r1-r2) / (f-1)
+      r[i][k] := rr
+   endfor
+endfor
+return rr

@@ -1,0 +1,2 @@
+Passphrase generator
+https://rosettacode.org/wiki/Passphrase_generator

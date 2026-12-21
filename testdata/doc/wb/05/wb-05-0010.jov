@@ -1,0 +1,13 @@
+TYPE GRID TABLE (1 : 10);
+
+       BEGIN
+
+       ITEM XCOORD S;
+
+       ITEM YCOORD S;
+
+       END
+
+TABLE MAP GRID;
+
+TABLE CHECKERS GRID;

@@ -1,0 +1,12 @@
+{ dg-modules "genietransput genieformats" }
+{ Rosetta Code, task "Hello world/Newbie", ALGOL 68 solution hello-world-newbie.alg.
+  https://rosettacode.org/wiki/Hello_world/Newbie#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/hello-world-newbie.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput, Genie_Formats (
+main: (
+  printf(gfmt ("""Goodbye, World!""l"))
+)
+)

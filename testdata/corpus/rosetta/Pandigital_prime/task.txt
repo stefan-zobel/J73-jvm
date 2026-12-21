@@ -1,0 +1,2 @@
+Pandigital prime
+https://rosettacode.org/wiki/Pandigital_prime

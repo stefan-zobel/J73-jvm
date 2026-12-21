@@ -1,0 +1,21 @@
+There are                        126  9-digit esthetic numbers beginning with 1
+There are                        911 12-digit esthetic numbers beginning with 1
+There are                      6,225 15-digit esthetic numbers beginning with 1
+There are                     44,744 18-digit esthetic numbers beginning with 1
+There are                    312,019 21-digit esthetic numbers beginning with 1
+There are                  2,223,504 24-digit esthetic numbers beginning with 1
+There are                 15,621,426 27-digit esthetic numbers beginning with 1
+There are                110,820,165 30-digit esthetic numbers beginning with 1
+There are                781,074,572 33-digit esthetic numbers beginning with 1
+There are              5,529,362,694 36-digit esthetic numbers beginning with 1
+There are             39,027,676,220 39-digit esthetic numbers beginning with 1
+There are            276,017,648,570 42-digit esthetic numbers beginning with 1
+There are          1,949,472,483,601 45-digit esthetic numbers beginning with 1
+There are         13,781,324,308,298 48-digit esthetic numbers beginning with 1
+There are         97,364,252,272,077 51-digit esthetic numbers beginning with 1
+There are        688,156,000,065,766 54-digit esthetic numbers beginning with 1
+There are      4,862,434,535,536,899 57-digit esthetic numbers beginning with 1
+There are     34,363,852,859,396,807 60-digit esthetic numbers beginning with 1
+There are    242,826,004,764,166,201 63-digit esthetic numbers beginning with 1
+There are  5,751,957,590,040,265,961 64-digit esthetic numbers
+There are 12,010,980,988,448,085,902 esthetic numbers with max 65 digits

@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM EQUILIBRIUM;
+BEGIN
+  "The indexes of a table where the sum before equals the sum after, printed as ALGOL 68 prints
+   integers, signed in 11 columns. The table starts at index 0, as in the ALGOL 68 solution."
+  TABLE ARR (0:6) S 15 = -7, 1, 5, 2, -4, 3, 0;
+  ITEM SUM S 15 = 0;
+  ITEM LEFT S 15 = 0;
+  ITEM RIGHT S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 6;
+    SUM = SUM + ARR(I);
+  RIGHT = SUM;
+  FOR I : 0 BY 1 WHILE I <= 6;
+    BEGIN
+    RIGHT = RIGHT - ARR(I);
+    IF LEFT = RIGHT;
+      BEGIN
+      PUTX(SYSOUT, 9);
+      PUTA(SYSOUT, '+', 1);
+      PUTI(SYSOUT, I, 0);
+      END
+    LEFT = LEFT + ARR(I);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

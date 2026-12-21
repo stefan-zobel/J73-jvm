@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM QUEENSB;
+BEGIN
+  CONSTANT ITEM MAXN S 31 = 16;
+  TABLE COLS (0 : MAXN - 1) B 1;
+  TABLE DIAG1 (0 : 2 * MAXN - 1) B 1;
+  TABLE DIAG2 (0 : 2 * MAXN - 1) B 1;
+  ITEM NN S 31;
+  ITEM SOLUTIONS S 31 = 0;
+  NN = ARGN(10);
+  PLACE(0);
+  PUTI(SYSOUT, SOLUTIONS, 0);
+  ENDREC(SYSOUT);
+
+  PROC PLACE REC (ROW);
+    BEGIN
+    ITEM ROW S 31;
+    IF ROW = NN;
+      BEGIN
+      SOLUTIONS = SOLUTIONS + 1;
+      RETURN;
+      END
+    FOR C : 0 BY 1 WHILE C < NN;
+      IF (NOT COLS(C)) AND (NOT DIAG1(ROW + C)) AND (NOT DIAG2(ROW - C + NN));
+        BEGIN
+        COLS(C) = TRUE;
+        DIAG1(ROW + C) = TRUE;
+        DIAG2(ROW - C + NN) = TRUE;
+        PLACE(ROW + 1);
+        COLS(C) = FALSE;
+        DIAG1(ROW + C) = FALSE;
+        DIAG2(ROW - C + NN) = FALSE;
+        END
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

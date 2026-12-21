@@ -1,0 +1,8 @@
+{
+ "task": "Farey sequence",
+ "url": "https://rosettacode.org/wiki/Farey_sequence",
+ "name": "farey-sequence",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

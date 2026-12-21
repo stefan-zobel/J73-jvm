@@ -1,0 +1,8 @@
+{
+ "task": "Loops/Continue",
+ "url": "https://rosettacode.org/wiki/Loops/Continue",
+ "name": "loops-continue",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

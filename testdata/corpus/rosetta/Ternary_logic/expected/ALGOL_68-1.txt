@@ -1,0 +1,54 @@
+Comparitive table of coercions:
+  TRIT BOOL         INT
+  ⌊    F             -1  
+  ?                  +0  
+  ⌈    T             +1  
+
+Specific test of the IMPLIES operator:
+  F implies F is not a contradiction!
+  F implies T is not a contradiction!
+  F implies ? is not a contradiction!
+  T implies F is a contradiction!
+  T implies T is not a contradiction!
+  ? implies T is not a contradiction!
+  T implies ? is ? a contradiction!
+  ? implies F is ? a contradiction!
+  ? implies ? is ? a contradiction!
+
+Kleene logic truth table samples:
+
+Operator: EQV
+ ≡ | ⌊ | ? | ⌈ 
+---+---+---+---
+ ⌊ | ⌈ | ? | ⌊ 
+---+---+---+---
+ ? | ? | ? | ? 
+---+---+---+---
+ ⌈ | ⌊ | ? | ⌈ 
+
+Operator: IMPLIES
+ ⊃ | ⌊ | ? | ⌈ 
+---+---+---+---
+ ⌊ | ⌈ | ⌈ | ⌈ 
+---+---+---+---
+ ? | ? | ? | ⌈ 
+---+---+---+---
+ ⌈ | ⌊ | ? | ⌈ 
+
+Operator: AND
+ ∧ | ⌊ | ? | ⌈ 
+---+---+---+---
+ ⌊ | ⌊ | ⌊ | ⌊ 
+---+---+---+---
+ ? | ⌊ | ? | ? 
+---+---+---+---
+ ⌈ | ⌊ | ? | ⌈ 
+
+Operator: OR
+ ∨ | ⌊ | ? | ⌈ 
+---+---+---+---
+ ⌊ | ⌊ | ? | ⌈ 
+---+---+---+---
+ ? | ? | ? | ⌈ 
+---+---+---+---
+ ⌈ | ⌈ | ⌈ | ⌈ 

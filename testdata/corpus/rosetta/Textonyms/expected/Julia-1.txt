@@ -1,0 +1,39 @@
+The character to digit mapping is done according to
+these regular expressions (following uppercase conversion):
+    2 -> r"A|B|C|Ä|Å|Á|Â|Ç"
+    3 -> r"D|E|F|È|Ê|É"
+    4 -> r"G|H|I|Í"
+    5 -> r"J|K|L"
+    6 -> r"M|N|O|Ó|Ö|Ô|Ñ"
+    7 -> r"P|Q|R|S"
+    8 -> r"T|U|V|Û|Ü"
+    9 -> r"W|X|Y|Z"
+Unmatched non-digit characters are mapped to 1
+
+There are 99171 words in /usr/share/dict/american-english
+  which can be represented by the digit key mapping.
+They require 89353 digit combinations to represent them.
+6860 digit combinations represent Textonyms.
+
+The degeneracies of telephone key encodings are:
+  Words Encoded   Number of codes
+         1            82493
+         2             5088
+         3             1104
+         4              383
+         5              159
+         6               72
+         7               24
+         8               16
+         9                8
+        10                4
+        11                1
+        12                1
+
+Codes mapping to 10 or more words:
+    269 (11) Amy, BMW, Cox, Coy, any, bow, box, boy, cow, cox, coy
+  22737 (12) acres, bards, barer, bares, barfs, baser, bases, caper, capes, cards, cares, cases
+   2273 (10) Case, acre, bard, bare, barf, base, cape, card, care, case
+  46637 (10) Homer, goner, goods, goofs, homer, homes, hones, hoods, hoofs, inner
+   7217 (10) PA's, PC's, Pa's, Pb's, Ra's, Rb's, SC's, Sb's, Sc's, pa's
+   4317 (10) GE's, Gd's, Ge's, HF's, He's, Hf's, ID's, he's, id's, if's

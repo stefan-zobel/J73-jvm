@@ -1,0 +1,2 @@
+SHA-1
+https://rosettacode.org/wiki/SHA-1

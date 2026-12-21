@@ -1,0 +1,3 @@
+C:\rosettaCode>eventLog.exe WARNING 458 SOmeString "This is a joke"
+
+SUCCESS: An event of type 'WARNING' was created in the 'APPLICATION' log with 'SOmeString' as the source.

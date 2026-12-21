@@ -1,0 +1,9 @@
+Age | Character Name | Nemesis
+----|----------------|--------
+27  |     Jonah      | Whales
+27  |     Jonah      | Spiders
+18  |      Alan      | Ghosts
+18  |      Alan      | Zombies
+28  |     Glory      | Buffy
+28  |      Alan      | Ghosts
+28  |      Alan      | Zombies

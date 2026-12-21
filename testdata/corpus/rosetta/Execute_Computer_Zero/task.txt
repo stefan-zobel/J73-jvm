@@ -1,0 +1,2 @@
+Execute Computer/Zero
+https://rosettacode.org/wiki/Execute_Computer/Zero

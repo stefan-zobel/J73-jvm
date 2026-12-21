@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM NQUEENS;
+BEGIN
+  CONSTANT ITEM NN S 15 = 8;
+  "HIST(C) is the row of the queen in column C."
+  TABLE HIST (0:NN-1);
+    ITEM QROW S 15;
+  ITEM COUNT S 15 = 0;
+
+  SOLVE(0);
+
+  "Is the square in row ROW of column COL attacked by the queen in column JJ?"
+  PROC ATTACK (ROW, JJ, COL) B 1;
+    BEGIN
+    ITEM ROW S 15;
+    ITEM JJ S 15;
+    ITEM COL S 15;
+    ATTACK = QROW(JJ) = ROW OR ABS(QROW(JJ) - ROW) = COL - JJ;
+    END
+
+  "Print the current solution, preceded by its number."
+  PROC PRINTSOLUTION;
+    BEGIN
+    COUNT = COUNT + 1;
+    PUTA(SYSOUT, 'No. ', 4);
+    PUTI(SYSOUT, COUNT, 0);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, '-------', 0);
+    ENDREC(SYSOUT);
+    FOR I : 0 BY 1 WHILE I <= NN - 1;
+      BEGIN
+      FOR J : 0 BY 1 WHILE J <= NN - 1;
+        IF J = QROW(I);
+          PUTA(SYSOUT, 'Q', 1);
+        ELSE IF (I + J) MOD 2 = 1;
+          PUTA(SYSOUT, ' ', 1);
+        ELSE
+          PUTA(SYSOUT, '.', 1);
+      ENDREC(SYSOUT);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  "Place queens in columns COL to NN-1, given safe queens in columns 0 to COL-1."
+  PROC SOLVE REC (COL);
+    BEGIN
+    ITEM COL S 15;
+    ITEM JJ S 15;
+    IF COL = NN;
+      BEGIN
+      PRINTSOLUTION;
+      RETURN;
+      END
+    FOR I : 0 BY 1 WHILE I <= NN - 1;
+      BEGIN
+      JJ = 0;
+      WHILE JJ < COL AND (NOT ATTACK(I, JJ, COL));
+        JJ = JJ + 1;
+      IF JJ >= COL;
+        BEGIN
+        QROW(COL) = I;
+        SOLVE(COL + 1);
+        END
+      END
+    END
+END
+TERM

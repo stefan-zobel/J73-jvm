@@ -1,0 +1,11 @@
+[ababa, 703162, 1]
+[abbe, 43966, 1]
+[abed, 44013, 3]
+[accede, 11325150, 9]
+ 
+// elided for brevity of output
+
+[facade, 16435934, 8]
+[face, 64206, 9]
+[fade, 64222, 7]
+[feed, 65261, 2]

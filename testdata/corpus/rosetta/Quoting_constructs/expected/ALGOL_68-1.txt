@@ -1,0 +1,5 @@
+String with an embedded " character
+quoted string
+[[some text]]
+                  +0                  +1                  +2                  +3
+Hello, World!

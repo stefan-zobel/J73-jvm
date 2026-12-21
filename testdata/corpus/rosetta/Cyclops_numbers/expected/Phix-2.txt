@@ -1,0 +1,20 @@
+The 1st cyclops number is 0
+The 10th cyclops number is 109
+The 100th cyclops number is 11029
+The 1,000th cyclops number is 23039
+The 10,000th cyclops number is 1150649
+The 100,000th cyclops number is 2630159
+The 1,000,000th cyclops number is 118804669
+The 10,000,000th cyclops number is 298302379
+The 100,000,000th cyclops number is 12382046189
+The 1,000,000,000th cyclops number is 35296097999
+The 10,000,000,000th cyclops number is 1287360779119
+The 100,000,000,000th cyclops number is 4171140671229
+The 1,000,000,000,000th cyclops number is 135781601473439
+The 10,000,000,000,000th cyclops number is 484596705297749
+The 100,000,000,000,000th cyclops number is 14431574037376259
+The 1,000,000,000,000,000th cyclops number is 57737327021238769
+The 10,000,000,000,000,000th cyclops number is 1545211490832627479
+The 100,000,000,000,000,000th cyclops number is 6896316490157893289
+The 1,000,000,000,000,000,000th cyclops number is 166868472401646926199
+"0s"

@@ -1,0 +1,2 @@
+Successive prime differences
+https://rosettacode.org/wiki/Successive_prime_differences

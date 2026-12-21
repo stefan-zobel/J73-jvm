@@ -1,0 +1,5 @@
+rosetta code phrase reversal:
+
+         reversedCharacters -> 'lasrever esarhp edoc attesor'
+wordsWithReversedCharacters -> 'attesor edoc esarhp lasrever'
+          reversedWordOrder -> 'reversal phrase code rosetta'

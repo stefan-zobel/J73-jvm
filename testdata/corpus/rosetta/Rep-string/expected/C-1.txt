@@ -1,0 +1,10 @@
+"1001110011" = rep-string "10011"
+"1110111011" = rep-string "1110"
+"0010010010" = rep-string "001"
+"1111111111" = rep-string "11111"
+"0100101101" = not a rep-string
+"0100100" = rep-string "010"
+"101" = not a rep-string
+"11" = rep-string "1"
+"00" = rep-string "0"
+"1" = not a rep-string

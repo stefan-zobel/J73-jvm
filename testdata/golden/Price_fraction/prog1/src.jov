@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRICEFRACTION;
+BEGIN
+  "Price fraction with fixed point values (2.1.1.3). MONEY rounds on every conversion (R), so a
+   price computed as CENTS / HUNDRED and a limit written as a literal of the same value get the
+   same representation. The quotient of an integer and a fixed value is exact and must be
+   converted explicitly (5.1.3)."
+  TYPE MONEY A,R 1, 14;
+  CONSTANT ITEM HUNDRED A 7, 0 = 100.0;
+  CONSTANT TABLE LIMITS (1:20) MONEY =
+    0.06, 0.11, 0.16, 0.21, 0.26, 0.31, 0.36, 0.41, 0.46, 0.51,
+    0.56, 0.61, 0.66, 0.71, 0.76, 0.81, 0.86, 0.91, 0.96, 1.01;
+  CONSTANT TABLE PRICES (1:20) MONEY =
+    0.10, 0.18, 0.26, 0.32, 0.38, 0.44, 0.50, 0.54, 0.58, 0.62,
+    0.66, 0.70, 0.74, 0.78, 0.82, 0.86, 0.90, 0.94, 0.98, 1.00;
+  ITEM CENTS S 15;
+  ITEM AMOUNT MONEY;
+
+  FOR CENTS : 0 BY 1 WHILE CENTS <= 100;
+    BEGIN
+    AMOUNT = (* A,R 1, 14 *)(CENTS / HUNDRED);
+    PUTF(SYSOUT, (* F *)(AMOUNT), 5, 2);
+    PUTA(SYSOUT, '->', 2);
+    PUTF(SYSOUT, (* F *)(RESCALE(AMOUNT)), 5, 2);
+    ENDREC(SYSOUT);
+    END
+
+  PROC RESCALE(VALUE) MONEY;
+  BEGIN
+    ITEM VALUE MONEY;
+    RESCALE = -1.0;
+    FOR J : LBOUND(LIMITS, 0) BY 1 WHILE J <= UBOUND(LIMITS, 0);
+      IF VALUE < LIMITS(J);
+        BEGIN
+        RESCALE = PRICES(J);
+        RETURN;
+        END
+  END
+END
+TERM

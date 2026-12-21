@@ -1,0 +1,2 @@
+Search a list of records
+https://rosettacode.org/wiki/Search_a_list_of_records

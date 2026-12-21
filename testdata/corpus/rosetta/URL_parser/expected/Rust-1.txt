@@ -1,0 +1,85 @@
+Parsing foo://example.com:8042/over/there?name=ferret#nose
+scheme: foo
+username: 
+domain: example.com
+port: 8042
+path: /over/there
+query: name=ferret
+fragment: nose
+
+Parsing urn:example:animal:ferret:nose
+scheme: urn
+username: 
+path: example:animal:ferret:nose
+
+Parsing jdbc:mysql://test_user:ouupppssss@localhost:3306/sakila?profileSQL=true
+scheme: jdbc
+username: 
+path: mysql://test_user:ouupppssss@localhost:3306/sakila
+query: profileSQL=true
+
+Parsing ftp://ftp.is.co.za/rfc/rfc1808.txt
+scheme: ftp
+username: 
+domain: ftp.is.co.za
+path: /rfc/rfc1808.txt
+
+Parsing http://www.ietf.org/rfc/rfc2396.txt#header1
+scheme: http
+username: 
+domain: www.ietf.org
+path: /rfc/rfc2396.txt
+fragment: header1
+
+Parsing ldap://[2001:db8::7]/c=GB?objectClass=one&objectClass=two
+scheme: ldap
+username: 
+path: /c=GB
+query: objectClass=one&objectClass=two
+
+Parsing mailto:John.Doe@example.com
+scheme: mailto
+username: 
+path: John.Doe@example.com
+
+Parsing news:comp.infosystems.www.servers.unix
+scheme: news
+username: 
+path: comp.infosystems.www.servers.unix
+
+Parsing tel:+1-816-555-1212
+scheme: tel
+username: 
+path: +1-816-555-1212
+
+Parsing telnet://192.0.2.16:80/
+scheme: telnet
+username: 
+domain: 192.0.2.16
+port: 80
+path: /
+
+Parsing urn:oasis:names:specification:docbook:dtd:xml:4.1.2
+scheme: urn
+username: 
+path: oasis:names:specification:docbook:dtd:xml:4.1.2
+
+Parsing ssh://alice@example.com
+scheme: ssh
+username: alice
+domain: example.com
+path: 
+
+Parsing https://bob:pass@example.com/place
+scheme: https
+username: bob
+password: pass
+domain: example.com
+path: /place
+
+Parsing http://example.com/?a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64
+scheme: http
+username: 
+domain: example.com
+path: /
+query: a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64

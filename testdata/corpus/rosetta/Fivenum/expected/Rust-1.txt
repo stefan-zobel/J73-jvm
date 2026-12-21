@@ -1,0 +1,18 @@
+Fivenum
+  Minumum: 6
+  Lower quartile: 25.5
+  Median: 40
+  Upper quartile: 42.5
+  Maximum: 49
+Fivenum
+  Minumum: 7
+  Lower quartile: 15
+  Median: 37.5
+  Upper quartile: 40
+  Maximum: 41
+Fivenum
+  Minumum: -1.95059594
+  Lower quartile: -0.676741205
+  Median: 0.23324706
+  Upper quartile: 0.746070945
+  Maximum: 1.73131507

@@ -1,0 +1,8 @@
+$ ls
+bitmap_bresenham_line.jl   completed                  single_link_list_collection.jl
+color_quantization_in.png  execute_system_command.jl  single_link_list_insert.jl
+color_quantization.jl      README.md                  support
+$ julia execute_system_command.jl
+bitmap_bresenham_line.jl   completed                  single_link_list_collection.jl
+color_quantization_in.png  execute_system_command.jl  single_link_list_insert.jl
+color_quantization.jl      README.md                  support

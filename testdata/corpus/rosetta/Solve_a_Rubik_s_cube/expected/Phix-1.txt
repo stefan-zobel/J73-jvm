@@ -1,0 +1,57 @@
+scramble: FU'F2D'BUR'F'LD'R'U'LUB'D2R'FU2D2  (20 moves)
+   ROB
+   BYG
+   GRO
+YYOYYBYYRYYG
+RBOBRGOGRGOB
+WWOWWBWWRWWG
+      OGB
+      RWO
+      GBR
+
+make cross: DLBRFL  (6 moves)
+   BRB
+   YYG
+   YYY
+ROBRBRGOYOGW
+OBRBRYRGYGOB
+RBYORGOGOBOW
+      WWW
+      WWW
+      GWG
+
+solve first two layers: FUL'R'FLRF'LRB'R'U'BU'B'U'B  (18 moves)
+   RYG
+   OYR
+   YYY
+BYRGGOBYOYBY
+BBBRRRGGGOOO
+BBBRRRGGGOOO
+      WWW
+      WWW
+      WWW
+
+orientate last layer: R'F'U'FUR  (6 moves)
+   YYY
+   YYY
+   YYY
+GGBRRGOOOBBR
+BBBRRRGGGOOO
+BBBRRRGGGOOO
+      WWW
+      WWW
+      WWW
+
+permute last layer: RU'L'UR'U2LU'L'U2LU'  (12 moves)
+   YYY      
+   YYY      
+   YYY      
+BBBRRRGGGOOO
+BBBRRRGGGOOO
+BBBRRRGGGOOO
+      WWW
+      WWW
+      WWW
+
+
+solution of 42 total moves found in 81.33s

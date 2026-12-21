@@ -1,0 +1,13 @@
+                  
+use: 1tp [OPTION] FILE COMMAND [...]
+OPTION:                                                            
+        -h, --help           display help
+        -m, --morse          use morse code alphabet
+        -p, --pad            pad encrypted text
+        -f, --file           text is read from a file
+        -o, --output FILE    write en/de-crypted text to FILE
+COMMAND:
+        -g, --generate [PAGES [ROWS [COLS [DIGITS]]]]
+        -e, --encrypt [PAGE] [TEXT]
+        -d, --decrypt [PAGE] [TEXT]
+        -r, --remove

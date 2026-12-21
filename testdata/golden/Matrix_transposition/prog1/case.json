@@ -1,0 +1,10 @@
+{
+ "task": "Matrix transposition",
+ "url": "https://rosettacode.org/wiki/Matrix_transposition",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Matrix_transposition/a68/matrix-transposition",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The layout of the ALGOL 68 formats is written out with PUTA and PUTF"
+}

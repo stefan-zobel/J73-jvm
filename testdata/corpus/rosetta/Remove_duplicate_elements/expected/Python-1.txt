@@ -1,0 +1,4 @@
+['apple', 'aPPLE', 'Apple', 'orange', 'ORANGE', 'Orange', 'ampersand']
+['ampersand', 'apple', 'orange']
+['Apple', 'ORANGE', 'apple', 'orange']
+['apple', 'orange']

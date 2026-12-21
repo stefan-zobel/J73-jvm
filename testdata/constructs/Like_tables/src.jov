@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM LIKETABLES;
+BEGIN
+  "PIXEL extends POINT: its entry holds the items of POINT, at the positions fixed by the
+   declaration of POINT, and then COLOR (2.2). A PIXEL pointer converted to a POINT pointer
+   therefore reaches the same coordinates (7.0). Items of a table type are reached with @ (6.1)."
+  TYPE POINT TABLE;
+    BEGIN
+    ITEM XC S 15;
+    ITEM YC S 15;
+    END
+  TYPE PIXEL TABLE LIKE POINT;
+    ITEM COLOR U 8;
+  TABLE PIXELS (1:3) PIXEL;
+  ITEM PP P PIXEL;
+
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PP = LOC(PIXELS(I));
+    XC @ PP = I * 3;
+    YC @ PP = 10 - I;
+    COLOR @ PP = I * 40;
+    END
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PP = LOC(PIXELS(I));
+    PUTI(SYSOUT, XC @ PP, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, YC @ PP, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, COLOR @ PP, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, DIST((* P POINT *)(PP)), 0);
+    ENDREC(SYSOUT);
+    END
+  "Unpacked entries: each item has a word of its own (2.1.2.3, 6.3.8, 6.3.10)"
+  PUTI(SYSOUT, WORDSIZE(POINT), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, WORDSIZE(PIXEL), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, NWDSEN(PIXELS), 0);
+  ENDREC(SYSOUT);
+
+  PROC DIST(PT) S 15;
+    BEGIN
+    ITEM PT P POINT;
+    DIST = ABS(XC @ PT) + ABS(YC @ PT);
+    END
+END
+TERM

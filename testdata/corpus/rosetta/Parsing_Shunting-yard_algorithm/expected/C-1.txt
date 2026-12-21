@@ -1,0 +1,132 @@
+Testing string `3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3'   <enter>
+
+Text | 3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+Stack| 
+Queue| 
+
+<press enter>
+
+Text |  + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+Stack| 
+Queue| 3 
+
+<press enter>
+
+Text |  4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+Stack| + 
+Queue| 3 
+
+<press enter>
+
+Text |  * 2 / ( 1 - 5 ) ^ 2 ^ 3
+Stack| + 
+Queue| 3 4 
+
+<press enter>
+
+Text |  2 / ( 1 - 5 ) ^ 2 ^ 3
+Stack| + * 
+Queue| 3 4 
+
+<press enter>
+
+Text |  / ( 1 - 5 ) ^ 2 ^ 3
+Stack| + * 
+Queue| 3 4 2 
+
+<press enter>
+
+Text |  ( 1 - 5 ) ^ 2 ^ 3
+Stack| + 
+Queue| 3 4 2 * 
+
+<press enter>
+
+Text |  ( 1 - 5 ) ^ 2 ^ 3
+Stack| + / 
+Queue| 3 4 2 * 
+
+<press enter>
+
+Text |  - 5 ) ^ 2 ^ 3
+Stack| + / 
+Queue| 3 4 2 * 1 
+
+<press enter>
+
+Text |  5 ) ^ 2 ^ 3
+Stack| + / - 
+Queue| 3 4 2 * 1 
+
+<press enter>
+
+Text |  ) ^ 2 ^ 3
+Stack| + / - 
+Queue| 3 4 2 * 1 5 
+
+<press enter>
+
+Text |  ^ 2 ^ 3
+Stack| + / 
+Queue| 3 4 2 * 1 5 - 
+
+<press enter>
+
+Text |  2 ^ 3
+Stack| + / ^ 
+Queue| 3 4 2 * 1 5 - 
+
+<press enter>
+
+Text |  ^ 3
+Stack| + / ^ 
+Queue| 3 4 2 * 1 5 - 2 
+
+<press enter>
+
+Text |  3
+Stack| + / ^ ^ 
+Queue| 3 4 2 * 1 5 - 2 
+
+<press enter>
+
+Text | 
+Stack| + / ^ ^ 
+Queue| 3 4 2 * 1 5 - 2 3 
+
+<press enter>
+
+Text | 
+Stack| + / ^ 
+Queue| 3 4 2 * 1 5 - 2 3 ^ 
+
+<press enter>
+
+Text | 
+Stack| + / 
+Queue| 3 4 2 * 1 5 - 2 3 ^ ^ 
+
+<press enter>
+
+Text | 
+Stack| + 
+Queue| 3 4 2 * 1 5 - 2 3 ^ ^ / 
+
+<press enter>
+
+Text | 
+Stack| 
+Queue| 3 4 2 * 1 5 - 2 3 ^ ^ / + 
+
+<press enter>
+
+Text | 
+Stack| 
+Queue| 3 4 2 * 1 5 - 2 3 ^ ^ / + 
+
+<press enter>
+
+string `3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3': Ok
+
+Testing string `123'   <enter>
+^C

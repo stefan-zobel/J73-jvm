@@ -1,0 +1,8 @@
+1210 in 154 microseconds and 723 nanoseconds
+2020 in 376 microseconds and 687 nanoseconds
+21200 in 2 milliseconds, 804 microseconds, and 259 nanoseconds
+3211000 in 165 milliseconds, 490 microseconds, and 749 nanoseconds
+42101000 in 2 seconds, 89 milliseconds, 515 microseconds, and 202 nanoseconds
+521001000 in 27 seconds, 712 milliseconds, 35 microseconds, and 660 nanoseconds
+
+Total time: 52 seconds, 969 milliseconds, 578 microseconds, and 698 nanoseconds

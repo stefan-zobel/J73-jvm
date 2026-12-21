@@ -1,0 +1,21 @@
+TABLE SCHEDULE(1 : 4, 1 : 5) D;
+
+      BEGIN
+
+      ITEM STUD'ID U 4;
+
+      ITEM SEX U 1;
+
+      TABLE COURSES (1 : 7);
+
+            BEGIN
+
+            ITEM COURSENO U4;
+
+            ITEM AUDIT B;
+
+            ITEM HONORS B;
+
+            END
+
+      END

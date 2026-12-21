@@ -1,0 +1,21 @@
+Inserting 'violet' into []
+Inserting 'red' into [violet]
+(1) Is red < violet? y
+Inserting 'green' into [red violet]
+(2) Is green < violet? y
+(3) Is green < red? n
+Inserting 'indigo' into [red green violet]
+(4) Is indigo < green? n
+(5) Is indigo < violet? y
+Inserting 'blue' into [red green indigo violet]
+(6) Is blue < indigo? y
+(7) Is blue < green? n
+Inserting 'yellow' into [red green blue indigo violet]
+(8) Is yellow < blue? y
+(9) Is yellow < green? y
+(10) Is yellow < red? n
+Inserting 'orange' into [red yellow green blue indigo violet]
+(11) Is orange < blue? y
+(12) Is orange < yellow? y
+(13) Is orange < red? n
+[red orange yellow green blue indigo violet]

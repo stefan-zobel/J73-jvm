@@ -1,0 +1,17 @@
+The 6 x 6 Polybius square:
+ | A D F G V X
+--------------
+A| 2 K 4 Q 9 8
+D| W C I M V A
+F| 5 S 0 Y B D
+G| F T O U J E
+V| 6 1 R X 3 G
+X| H L Z P 7 N
+
+The key is DISHWATER
+
+Plaintext: ATTACKAT1200AM
+
+Encrypted: DDAG XAA GDF DDF GXF DGF DDD XVX DDD 
+
+Decrypted: ATTACKAT1200AM

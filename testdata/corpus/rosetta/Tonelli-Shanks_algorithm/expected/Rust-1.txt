@@ -1,0 +1,13 @@
+n = 10, p = 13 has solutions: 7 and 6
+
+n = 56, p = 101 has solutions: 37 and 64
+
+n = 1030, p = 1009 has solutions: 651 and 358
+
+n = 1032, p = 1009 has no solutions because n is not a square modulo p
+
+n = 44402, p = 100049 has solutions: 30468 and 69581
+
+n = 665820697, p = 1000000009 has solutions: 378633312 and 621366697
+
+n = 881398088036, p = 1000000000039 has solutions: 791399408049 and 208600591990

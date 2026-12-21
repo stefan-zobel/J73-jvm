@@ -1,0 +1,2 @@
+Bioinformatics/Global alignment
+https://rosettacode.org/wiki/Bioinformatics/Global_alignment

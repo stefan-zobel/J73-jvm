@@ -1,0 +1,3 @@
+Processing string: 'eertree'
+Number of sub-palindromes: 7
+Sub-palindromes: r, eertree, ertre, rtr, t, e, ee

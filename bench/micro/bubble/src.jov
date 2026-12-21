@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO');
+PROGRAM BUBBLEB;
+BEGIN
+  CONSTANT ITEM MAXN S 31 = 20000;
+  TABLE VALS (0 : MAXN - 1) S 31;
+  ITEM NN S 31;
+  ITEM SEED S 63 = 12345;
+  ITEM TMP S 31;
+  ITEM CHECK S 63 = 0;
+  NN = ARGN(MAXN);
+  FOR I : 0 BY 1 WHILE I < NN;
+    BEGIN
+    SEED = (SEED * 1103515245 + 12345) MOD 2147483648;
+    VALS(I) = (* S 31 *)(SEED MOD 100000);
+    END
+  FOR I : 0 BY 1 WHILE I < NN - 1;
+    FOR J : 0 BY 1 WHILE J < NN - 1 - I;
+      IF VALS(J) > VALS(J + 1);
+        BEGIN
+        TMP = VALS(J);
+        VALS(J) = VALS(J + 1);
+        VALS(J + 1) = TMP;
+        END
+  FOR I : 0 BY 1 WHILE I < NN;
+    CHECK = (CHECK * 31 + VALS(I)) MOD 1000000007;
+  PUTI(SYSOUT, CHECK, 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

@@ -1,0 +1,21 @@
+IF SUM > LIMIT;
+
+      IF READY;
+
+            SUM = SUM/2;
+
+      ELSE
+
+            IF CHARGED;
+
+                    SUM = -SUM;
+
+            ELSE
+
+                    SUM = SUM-9;
+
+ELSE
+
+      SUM = SUM+1;
+
+ANSWER = SUM;

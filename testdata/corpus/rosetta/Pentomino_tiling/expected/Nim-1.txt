@@ -1,0 +1,8 @@
+T T T F - P P P
+Y T F F F X P P
+Y T F W X X X -
+Y Y W W U X U I
+Y W W Z U U U I
+- Z Z Z N N V I
+L Z N N N - V I
+L L L L V V V I

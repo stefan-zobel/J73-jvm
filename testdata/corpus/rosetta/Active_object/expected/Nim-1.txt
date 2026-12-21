@@ -1,0 +1,4 @@
+Integrator started.
+Value after 2 seconds: 2.058071586661761e-06
+K function changed.
+Value after 0.5 more second: -3.007318220146679e-09

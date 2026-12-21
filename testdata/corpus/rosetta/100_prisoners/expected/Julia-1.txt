@@ -1,0 +1,3 @@
+Simulation count: 100000
+Random play wins: 0.00000000% of simulations.
+Optimal play wins: 31.18100000% of simulations.

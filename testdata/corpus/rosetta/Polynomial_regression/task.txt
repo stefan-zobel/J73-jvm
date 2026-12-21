@@ -1,0 +1,2 @@
+Polynomial regression
+https://rosettacode.org/wiki/Polynomial_regression

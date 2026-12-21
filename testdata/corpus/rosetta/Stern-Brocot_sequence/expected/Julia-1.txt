@@ -1,0 +1,17 @@
+First 15 elements of Stern-Brocot series:
+[1, 1, 2, 1, 3, 2, 3, 1, 4, 3, 5, 2, 5, 3, 4]
+
+Index of first occurrence of   1 in the series:    1
+Index of first occurrence of   2 in the series:    3
+Index of first occurrence of   3 in the series:    5
+Index of first occurrence of   4 in the series:    9
+Index of first occurrence of   5 in the series:   11
+Index of first occurrence of   6 in the series:   33
+Index of first occurrence of   7 in the series:   19
+Index of first occurrence of   8 in the series:   21
+Index of first occurrence of   9 in the series:   35
+Index of first occurrence of  10 in the series:   39
+Index of first occurrence of 100 in the series: 1179
+
+Assertion: the greatest common divisor of all the two
+consecutive members of the series up to the 1000th member, is always one: Confirmed.

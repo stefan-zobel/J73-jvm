@@ -1,0 +1,2 @@
+Sum multiples of 3 and 5
+https://rosettacode.org/wiki/Sum_multiples_of_3_and_5

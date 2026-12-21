@@ -1,0 +1,5 @@
+2016/07/01 20:36:02 trying to claim red
+2016/07/01 20:36:02 tried red. instance: red
+2016/07/01 20:36:02 trying to claim blue
+2016/07/01 20:36:02 tried blue. instance: red
+2016/07/01 20:36:02 after trying both, instance = red

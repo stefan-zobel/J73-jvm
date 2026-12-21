@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM CATALAN;
+BEGIN
+  "The first 15 Catalan numbers from Pascal's triangle: each row is built twice in place, and
+   the difference of two middle entries is the next Catalan number. The output has a blank
+   after each number and no record end."
+  CONSTANT ITEM NN S 15 = 15;
+  TABLE TT (0:16) S 31;
+
+  TT(0) = 0;
+  TT(1) = 1;
+  FOR I : 1 BY 1 WHILE I <= NN;
+    BEGIN
+    FOR J : I BY -1 WHILE J >= 2;
+      TT(J) = TT(J) + TT(J - 1);
+    TT(I + 1) = TT(I);
+    FOR J : I + 1 BY -1 WHILE J >= 2;
+      TT(J) = TT(J) + TT(J - 1);
+    PUTI(SYSOUT, TT(I + 1) - TT(I), 0);
+    PUTX(SYSOUT, 1);
+    END
+END
+TERM

@@ -1,0 +1,10 @@
+{
+ "task": "String append",
+ "url": "https://rosettacode.org/wiki/String_append",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_append/a68/string-append",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The string is declared with room for the result, and the new text is assigned to the substring after the old one (6.1)"
+}

@@ -1,0 +1,2 @@
+Bron–Kerbosch algorithm
+https://rosettacode.org/wiki/Bron–Kerbosch_algorithm

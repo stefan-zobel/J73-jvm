@@ -1,0 +1,8 @@
+{
+ "task": "Coprimes",
+ "url": "https://rosettacode.org/wiki/Coprimes",
+ "name": "coprimes",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

@@ -1,0 +1,61 @@
+START !COMPOOL ('J73IO');
+PROGRAM CUBEPLUSTWO;
+BEGIN
+  "The n up to 200 for which n ** 3 + 2 is prime. The control item is an S 31 item: a loop
+   letter would take the type of its initial value (4.2), too small for the cubes under a
+   16-bit profile."
+  ITEM NUMBER S 31;
+  ITEM VALUE S 31;
+
+  FOR NUMBER : 1 BY 1 WHILE NUMBER <= 200;
+    BEGIN
+    VALUE = NUMBER ** 3 + 2;
+    IF PRIME(VALUE);
+      BEGIN
+      PUTA(SYSOUT, 'n = ', 4);
+      PUTI(SYSOUT, NUMBER, 3);
+      PUTA(SYSOUT, ' => n^3 + 2 = ', 14);
+      PUTI(SYSOUT, VALUE, 7);
+      ENDREC(SYSOUT);
+      END
+    END
+
+  PROC PRIME(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM DIVISOR S 31;
+    IF VALUE < 2;
+      BEGIN
+      PRIME = FALSE;
+      RETURN;
+      END
+    IF VALUE MOD 2 = 0;
+      BEGIN
+      PRIME = VALUE = 2;
+      RETURN;
+      END
+    IF VALUE MOD 3 = 0;
+      BEGIN
+      PRIME = VALUE = 3;
+      RETURN;
+      END
+    PRIME = TRUE;
+    DIVISOR = 5;
+    WHILE DIVISOR * DIVISOR <= VALUE;
+      BEGIN
+      IF VALUE MOD DIVISOR = 0;
+        BEGIN
+        PRIME = FALSE;
+        RETURN;
+        END
+      DIVISOR = DIVISOR + 2;
+      IF VALUE MOD DIVISOR = 0;
+        BEGIN
+        PRIME = FALSE;
+        RETURN;
+        END
+      DIVISOR = DIVISOR + 4;
+      END
+  END
+END
+TERM

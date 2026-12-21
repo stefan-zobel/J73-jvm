@@ -1,0 +1,9 @@
+aio.h
+aliases.h
+alloca.h
+ar.h
+argp.h
+argz.h
+asoundlib.h
+assert.h
+byteswap.h

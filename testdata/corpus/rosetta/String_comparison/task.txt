@@ -1,0 +1,2 @@
+String comparison
+https://rosettacode.org/wiki/String_comparison

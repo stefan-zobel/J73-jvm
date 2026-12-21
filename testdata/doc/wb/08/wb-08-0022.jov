@@ -1,0 +1,5 @@
+!COMPOOL (compool-file);
+
+!COMPOOL  compool-file  name, ...;
+
+!COMPOOL  compool-file  (name), ...;

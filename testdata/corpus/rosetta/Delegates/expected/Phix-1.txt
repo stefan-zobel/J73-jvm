@@ -1,0 +1,3 @@
+"default implementation"
+"no implementation"
+"delegate implementation"

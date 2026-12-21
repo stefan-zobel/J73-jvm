@@ -1,0 +1,29 @@
+START !COMPOOL ('J73IO');
+PROGRAM ALPHABET;
+BEGIN
+  PUTA(SYSOUT, ALPH, 26);
+  ENDREC(SYSOUT);
+
+  PROC ALPH C 26;
+    BEGIN
+    ITEM BASE U 8;
+    ITEM LETTERS C 26;
+    BASE = CODE('a');
+    FOR I : 0 BY 1 WHILE I <= 25;
+      BYTE(LETTERS, I, 1) = CHR(BASE + I);
+    ALPH = LETTERS;
+    END
+
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

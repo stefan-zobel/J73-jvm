@@ -1,0 +1,7 @@
+The first ten primorials are: BigInt[2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870, 6469693230]
+primorial(10) has length 10 digits in base 10.
+primorial(100) has length 220 digits in base 10.
+primorial(1000) has length 3393 digits in base 10.
+primorial(10000) has length 45337 digits in base 10.
+primorial(100000) has length 563921 digits in base 10.
+primorial(1000000) has length 6722809 digits in base 10.

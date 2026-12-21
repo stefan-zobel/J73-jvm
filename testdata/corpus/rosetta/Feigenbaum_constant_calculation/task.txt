@@ -1,0 +1,2 @@
+Feigenbaum constant calculation
+https://rosettacode.org/wiki/Feigenbaum_constant_calculation

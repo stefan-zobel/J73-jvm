@@ -1,0 +1,14 @@
+START COMPOOL SETTINGS;
+  "The block CONFIG and its presets are declared here with REF; the module that defines the
+   block creates it with BLOCK INSTANCE and takes the presets from this declaration (2.5.1,
+   2.5.2)"
+  REF BLOCK CONFIG;
+    BEGIN
+    ITEM SPEED U 8 = 120;
+    ITEM NAME C 5 = 'ALPHA';
+    TABLE LIMITS (1:3) S 15 = 10, 20, 30;
+    END
+  REF PROC BUMP;
+    BEGIN
+    END
+TERM

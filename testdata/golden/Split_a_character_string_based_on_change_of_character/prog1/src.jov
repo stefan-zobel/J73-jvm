@@ -1,0 +1,17 @@
+START !COMPOOL ('J73IO');
+PROGRAM SPLITCHANGE;
+BEGIN
+  "Splits a string into runs of equal characters and prints the runs separated by commas: a
+   separator goes before each character that differs from the one before it."
+  ITEM TEXT C 14 = 'gHHH5YYY++///\';
+
+  PUTA(SYSOUT, TEXT, 1);
+  FOR K : 1 BY 1 WHILE K < 14;
+    BEGIN
+    IF BYTE(TEXT, K, 1) <> BYTE(TEXT, K - 1, 1);
+      PUTA(SYSOUT, ', ', 2);
+    PUTA(SYSOUT, BYTE(TEXT, K, 1), 1);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

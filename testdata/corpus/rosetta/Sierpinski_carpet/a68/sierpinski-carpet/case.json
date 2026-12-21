@@ -1,0 +1,8 @@
+{
+ "task": "Sierpinski carpet",
+ "url": "https://rosettacode.org/wiki/Sierpinski_carpet",
+ "name": "sierpinski-carpet",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

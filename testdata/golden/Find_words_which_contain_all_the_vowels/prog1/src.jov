@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM ALLVOWELS;
+BEGIN
+  CONSTANT ITEM DICT IOUNIT = 10;
+  ITEM WORD C MAXREC;
+  ITEM LEN S 15;
+  OPENIN(DICT, 'unixdict.txt');
+  INPUT(DICT : WORD, LEN);
+  WHILE FSTAT(DICT) <> V(EOF);
+    BEGIN
+    IF LEN > 10;
+      IF ALLVOWELSONCE(WORD, LEN);
+        BEGIN
+        PUTA(SYSOUT, WORD, LEN);
+        ENDREC(SYSOUT);
+        END
+    INPUT(DICT : WORD, LEN);
+    END
+  SHUTIN(DICT);
+
+  "Whether each vowel occurs exactly once in the first LEN characters of SS"
+  PROC ALLVOWELSONCE (SS, LEN) B 1;
+    BEGIN
+    ITEM SS C MAXREC;
+    ITEM LEN S 15;
+    CONSTANT ITEM VOWELS C 5 = 'aeiou';
+    TABLE COUNTS (0:4) S 15;
+    FOR V : 0 BY 1 WHILE V <= 4;
+      COUNTS(V) = 0;
+    ALLVOWELSONCE = FALSE;
+    FOR I : 0 BY 1 WHILE I <= LEN - 1;
+      FOR V : 0 BY 1 WHILE V <= 4;
+        IF BYTE(SS, I, 1) = BYTE(VOWELS, V, 1);
+          BEGIN
+          COUNTS(V) = COUNTS(V) + 1;
+          IF COUNTS(V) > 1;
+            RETURN;
+          END
+    FOR V : 0 BY 1 WHILE V <= 4;
+      IF COUNTS(V) <> 1;
+        RETURN;
+    ALLVOWELSONCE = TRUE;
+    END
+END
+TERM

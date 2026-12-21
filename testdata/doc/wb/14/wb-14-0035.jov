@@ -1,0 +1,19 @@
+TYPE LSTACK ENCAPSULATION;
+      BEGIN
+      EXPORTS PUSH, POP, INIT, ASSIGN;
+      TYPE USTACK TABLE;
+            BEGIN
+            ITEM VALUE U;
+            ITEM LINK P USTACK;
+            END
+      ITEM HEADPTR P USTACK;
+      PROC PUSH (DATA, STACK);
+            BEGIN
+            ITEM DATA U;
+            TABLE STACK LSTACK;
+            ITEM P1 P USTACK;
+            P1 = NEW (USTACK);
+            VALUE @ P1 = DATA;
+            LINK @ P1 = STACK.HEADPTR;
+            STACK.HEADPTR = P1;
+            END

@@ -1,0 +1,58 @@
+START !COMPOOL ('J73IO');
+PROGRAM FORTHEN;
+BEGIN
+  "Loops whose then-phrase assigns the next value of the control letter (4.2): powers of two,
+   every second value of a status type, and the nodes of a list in the order of their links"
+  TYPE NOTE STATUS (V(DO), V(RE), V(MI), V(FA), V(SOL), V(LA), V(TI));
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VAL S 15;
+    ITEM LINK P NODE;
+    END
+  TABLE POOL (1:4) NODE;
+  ITEM HEAD P NODE;
+
+  FOR I : 1 THEN I * 2 WHILE I <= 1000;
+    BEGIN
+    IF I > 1;
+      PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, I, 0);
+    END
+  ENDREC(SYSOUT);
+
+  "NEXT(TI, 2) would be out of range (6.3.2), so the loop leaves before its then-phrase"
+  FOR C : FIRST(NOTE) THEN NEXT(C, 2);
+    BEGIN
+    CASE C;
+      BEGIN
+      (V(DO)): PUTA(SYSOUT, 'DO', 0);
+      (V(RE)): PUTA(SYSOUT, 'RE', 0);
+      (V(MI)): PUTA(SYSOUT, 'MI', 0);
+      (V(FA)): PUTA(SYSOUT, 'FA', 0);
+      (V(SOL)): PUTA(SYSOUT, 'SOL', 0);
+      (V(LA)): PUTA(SYSOUT, 'LA', 0);
+      (V(TI)): PUTA(SYSOUT, 'TI', 0);
+      END
+    IF C >= V(LA);
+      EXIT;
+    PUTX(SYSOUT, 1);
+    END
+  ENDREC(SYSOUT);
+
+  "The list 3 -> 1 -> 4 -> 2 over the entries of POOL"
+  FOR I : 1 BY 1 WHILE I <= 4;
+    VAL @ (LOC(POOL(I))) = I * 10;
+  HEAD = LOC(POOL(3));
+  LINK @ (LOC(POOL(3))) = LOC(POOL(1));
+  LINK @ (LOC(POOL(1))) = LOC(POOL(4));
+  LINK @ (LOC(POOL(4))) = LOC(POOL(2));
+  LINK @ (LOC(POOL(2))) = NULL;
+  FOR Q : HEAD THEN LINK @ (Q) WHILE Q <> NULL;
+    BEGIN
+    IF Q <> HEAD;
+      PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, VAL @ (Q), 0);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

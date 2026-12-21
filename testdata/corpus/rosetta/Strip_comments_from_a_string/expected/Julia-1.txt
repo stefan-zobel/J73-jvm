@@ -1,0 +1,8 @@
+Testing "apples, pears # and bananas":
+    "apples, pears"
+Testing "apples, pears ; and bananas":
+    "apples, pears"
+Testing "  apples, pears & bananas   ":
+    "apples, pears & bananas"
+Testing " # ":
+    ""

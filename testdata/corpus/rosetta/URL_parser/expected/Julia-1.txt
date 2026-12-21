@@ -1,0 +1,118 @@
+Attempting to parse
+  "foo://example.com:8042/over/there?name=ferret#nose" as a URI:
+This URI is parsable but may be invalid.
+    schema:  foo
+    host:  example.com
+    port:  8042
+    path:  /over/there
+    query:  name=ferret
+    fragment:  nose
+    specifies_authority:  true
+
+Attempting to parse
+  "urn:example:animal:ferret:nose" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  urn
+    path:  example:animal:ferret:nose
+    specifies_authority:  false
+
+Attempting to parse
+  "jdbc:mysql://test_user:ouupppssss@localhost:3306/sakila?profileSQL=true" as a URI:
+This URI is parsable but may be invalid.
+    schema:  jdbc
+    path:  mysql://test_user:ouupppssss@localhost:3306/sakila
+    query:  profileSQL=true
+    specifies_authority:  false
+
+Attempting to parse
+  "ftp://ftp.is.co.za/rfc/rfc1808.txt" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  ftp
+    host:  ftp.is.co.za
+    path:  /rfc/rfc1808.txt
+    specifies_authority:  true
+
+Attempting to parse
+  "http://www.ietf.org/rfc/rfc2396.txt#header1" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  http
+    host:  www.ietf.org
+    path:  /rfc/rfc2396.txt
+    fragment:  header1
+    specifies_authority:  true
+
+Attempting to parse
+  "ldap://[2001:db8::7]/c=GB?objectClass=one&objectClass=two" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  ldap
+    host:  2001:db8::7
+    path:  /c=GB
+    query:  objectClass=one&objectClass=two
+    specifies_authority:  true
+
+Attempting to parse
+  "mailto:John.Doe@example.com" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  mailto
+    path:  John.Doe@example.com
+    specifies_authority:  false
+
+Attempting to parse
+  "news:comp.infosystems.www.servers.unix" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  news
+    path:  comp.infosystems.www.servers.unix
+    specifies_authority:  false
+
+Attempting to parse
+  "tel:+1-816-555-1212" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  tel
+    path:  +1-816-555-1212
+    specifies_authority:  false
+
+Attempting to parse
+  "telnet://192.0.2.16:80/" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  telnet
+    host:  192.0.2.16
+    port:  80
+    path:  /
+    specifies_authority:  true
+
+Attempting to parse
+  "urn:oasis:names:specification:docbook:dtd:xml:4.1.2" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  urn
+    path:  oasis:names:specification:docbook:dtd:xml:4.1.2
+    specifies_authority:  false
+
+Attempting to parse
+  "This is not a URI!" as a URI:
+URIParser failed to parse this URI, is it OK?
+
+Attempting to parse
+  "ssh://alice@example.com" as a URI:
+This URI is parsable but may be invalid.
+    schema:  ssh
+    host:  example.com
+    userinfo:  alice
+    specifies_authority:  true
+
+Attempting to parse
+  "https://bob:pass@example.com/place" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  https
+    host:  example.com
+    path:  /place
+    userinfo:  bob:pass
+    specifies_authority:  true
+
+Attempting to parse
+  "http://example.com/?a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64" as a URI:
+This URI is parsable and appears to be valid.
+    schema:  http
+    host:  example.com
+    path:  /
+    query:  a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64
+    specifies_authority:  true

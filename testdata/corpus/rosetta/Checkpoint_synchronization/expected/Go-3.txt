@@ -1,0 +1,39 @@
+$ go run -race r3.go
+2018/06/04 16:11:54 A worker running
+2018/06/04 16:11:54 B worker running
+2018/06/04 16:11:54 C worker running
+2018/06/04 16:11:54 begin assembly cycle 1
+2018/06/04 16:11:54 A worker begins part
+2018/06/04 16:11:54 D worker running
+2018/06/04 16:11:54 C worker begins part
+2018/06/04 16:11:54 B worker begins part
+2018/06/04 16:11:54 D worker begins part
+2018/06/04 16:11:54 A worker completed a
+2018/06/04 16:11:54 C worker completed c
+2018/06/04 16:11:54 D worker completed d
+2018/06/04 16:11:54 B worker completed b
+2018/06/04 16:11:54 abcd assembled.  cycle 1 complete
+2018/06/04 16:11:54 begin assembly cycle 2
+2018/06/04 16:11:54 C worker begins part
+2018/06/04 16:11:54 D worker begins part
+2018/06/04 16:11:54 B worker begins part
+2018/06/04 16:11:54 A worker begins part
+2018/06/04 16:11:54 D worker completed d
+2018/06/04 16:11:54 A worker completed a
+2018/06/04 16:11:54 B worker completed b
+2018/06/04 16:11:54 C worker completed c
+2018/06/04 16:11:54 abcd assembled.  cycle 2 complete
+2018/06/04 16:11:54 begin assembly cycle 3
+2018/06/04 16:11:54 A worker begins part
+2018/06/04 16:11:54 D worker begins part
+2018/06/04 16:11:54 C worker begins part
+2018/06/04 16:11:54 B worker begins part
+2018/06/04 16:11:54 D worker completed d
+2018/06/04 16:11:54 A worker completed a
+2018/06/04 16:11:54 B worker completed b
+2018/06/04 16:11:54 C worker completed c
+2018/06/04 16:11:54 abcd assembled.  cycle 3 complete
+2018/06/04 16:11:54 D worker stopped
+2018/06/04 16:11:54 B worker stopped
+2018/06/04 16:11:54 C worker stopped
+2018/06/04 16:11:54 A worker stopped

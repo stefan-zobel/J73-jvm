@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /mw/images/
+Allow: /mw/skins/
+Allow: /mw/title.png
+Disallow: /w/
+Disallow: /mw/
+Disallow: /wiki/Special:

@@ -1,0 +1,6 @@
+pi@raspberrypi:~/doodles $ ./a.out
+For each command line argument in turn:
+  filename  -- compute hash code of file binary read
+  -sstring  -- print string & hashcode
+  -t        -- perform time trial
+  -x        -- execute standard test suite, ASCII input

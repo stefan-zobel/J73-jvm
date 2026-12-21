@@ -1,0 +1,2 @@
+Bacon cipher
+https://rosettacode.org/wiki/Bacon_cipher

@@ -1,0 +1,2 @@
+binary tree average: 2.6666666666666665
+b-tree average: 5

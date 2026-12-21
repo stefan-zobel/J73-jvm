@@ -1,0 +1,1 @@
+prompt$ dd if=infile.dat cbs=80 conv=unblock

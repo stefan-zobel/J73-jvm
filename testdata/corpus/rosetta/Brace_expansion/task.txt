@@ -1,0 +1,2 @@
+Brace expansion
+https://rosettacode.org/wiki/Brace_expansion

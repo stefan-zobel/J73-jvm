@@ -1,0 +1,10 @@
+next number 1.000000, SMA_3 = 1.000000, SMA_5 = 1.000000
+next number 2.000000, SMA_3 = 1.500000, SMA_5 = 1.500000
+next number 3.000000, SMA_3 = 2.000000, SMA_5 = 2.000000
+next number 4.000000, SMA_3 = 3.000000, SMA_5 = 2.500000
+next number 5.000000, SMA_3 = 4.000000, SMA_5 = 3.000000
+next number 5.000000, SMA_3 = 4.666667, SMA_5 = 3.800000
+next number 4.000000, SMA_3 = 4.666667, SMA_5 = 4.200000
+next number 3.000000, SMA_3 = 4.000000, SMA_5 = 4.200000
+next number 2.000000, SMA_3 = 3.000000, SMA_5 = 3.800000
+next number 1.000000, SMA_3 = 2.000000, SMA_5 = 3.000000

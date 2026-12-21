@@ -1,0 +1,44 @@
+Wrong Convergence Sequence
+  For index 3, FP value is 18.5, and rounded BigRational value is 18.50000000000000
+  For index 4, FP value is 9.378378378378379, and rounded BigRational value is 9.378378378378378
+  For index 5, FP value is 7.801152737752169, and rounded BigRational value is 7.801152737752161
+  For index 6, FP value is 7.154414480975333, and rounded BigRational value is 7.154414480975249
+  For index 7, FP value is 6.806784736924811, and rounded BigRational value is 6.806784736923633
+  For index 8, FP value is 6.592632768721792, and rounded BigRational value is 6.592632768704438
+  For index 20, FP value is 98.34950312216536, and rounded BigRational value is 6.043552110189269
+  For index 30, FP value is 99.99999999999893, and rounded BigRational value is 6.006786093031206
+  For index 50, FP value is 100.0, and rounded BigRational value is 6.000175846627187
+  For index 100, FP value is 100.0, and rounded BigRational value is 6.000000019319478
+
+Chaotic Bank Society
+DEBUG: e=2.718281828459045235360287471352662497757247093699959574966967627724076630353547594571382178525166427
+  Year=1, FP balance=0.7182818284590451, BigRational balance=0.7182818284590452
+  Year=2, FP balance=0.4365636569180902, BigRational balance=0.4365636569180905
+  Year=3, FP balance=0.30969097075427054, BigRational balance=0.3096909707542714
+  Year=4, FP balance=0.23876388301708218, BigRational balance=0.2387638830170857
+  Year=5, FP balance=0.1938194150854109, BigRational balance=0.1938194150854282
+  Year=6, FP balance=0.16291649051246537, BigRational balance=0.1629164905125695
+  Year=7, FP balance=0.1404154335872576, BigRational balance=0.1404154335879862
+  Year=8, FP balance=0.12332346869806088, BigRational balance=0.1233234687038897
+  Year=9, FP balance=0.1099112182825479, BigRational balance=0.1099112183350075
+  Year=10, FP balance=0.09911218282547907, BigRational balance=0.09911218335007541
+  Year=11, FP balance=0.09023401108026974, BigRational balance=0.09023401685082952
+  Year=12, FP balance=0.08280813296323686, BigRational balance=0.08280820220995428
+  Year=13, FP balance=0.07650572852207915, BigRational balance=0.07650662872940558
+  Year=14, FP balance=0.07108019930910814, BigRational balance=0.07109280221167809
+  Year=15, FP balance=0.06620298963662208, BigRational balance=0.06639203317517140
+  Year=16, FP balance=0.05924783418595325, BigRational balance=0.06227253080274239
+  Year=17, FP balance=0.007213181161205284, BigRational balance=0.05863302364662064
+  Year=18, FP balance=-0.8701627390983049, BigRational balance=0.05539442563917152
+  Year=19, FP balance=-17.533092042867793, BigRational balance=0.05249408714425881
+  Year=20, FP balance=-351.66184085735586, BigRational balance=0.04988174288517625
+  Year=21, FP balance=-7385.898658004473, BigRational balance=0.04751660058870116
+  Year=22, FP balance=-162490.7704760984, BigRational balance=0.04536521295142560
+  Year=23, FP balance=-3737288.7209502636, BigRational balance=0.04339989788278872
+  Year=24, FP balance=-8.969493030280632E7, BigRational balance=0.04159754918692921
+  Year=25, FP balance=-2.242373258570158E9, BigRational balance=0.03993872967323021
+
+Siegfried Rump formula
+  FP value is -1.1805916207174113E21
+  BigRational rounded value is -0.8273960599468213681411650954798162919990331157843848199178148417
+  BigRational full value is -54767/66192

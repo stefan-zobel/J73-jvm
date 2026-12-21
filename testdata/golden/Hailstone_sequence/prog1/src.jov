@@ -1,0 +1,68 @@
+START !COMPOOL ('J73IO');
+PROGRAM HAILSTONE;
+BEGIN
+  "The most elements a sequence may have; enough for every start below 100000"
+  CONSTANT ITEM MAXLEN S 31 = 1000;
+
+  TABLE SEQ (1:MAXLEN);
+    ITEM ELEM S 31;
+  ITEM SEQLEN S 31;
+  ITEM LONGNUM S 31 = 0;
+  ITEM LONGLEN S 31 = 0;
+
+  "The hailstone sequence for 27"
+  HAILSEQ(27 : SEQLEN);
+  PUTA(SYSOUT, 'The hailstone sequence for 27 has ', 34);
+  PUTI(SYSOUT, SEQLEN, 0);
+  PUTA(SYSOUT, ' elements.', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The first 4 elements are:', 0);
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTA(SYSOUT, ' ', 1);
+    PUTI(SYSOUT, ELEM(I), 0);
+    END
+  PUTA(SYSOUT, ', and the last 4 elements are:', 0);
+  FOR I : SEQLEN - 3 BY 1 WHILE I <= SEQLEN;
+    BEGIN
+    PUTA(SYSOUT, ' ', 1);
+    PUTI(SYSOUT, ELEM(I), 0);
+    END
+  ENDREC(SYSOUT);
+
+  "Find the start below 100000 with the longest sequence"
+  FOR I : 1 BY 1 WHILE I <= 99999;
+    BEGIN
+    HAILSEQ(I : SEQLEN);
+    IF SEQLEN > LONGLEN;
+      BEGIN
+      LONGNUM = I;
+      LONGLEN = SEQLEN;
+      END
+    END
+  PUTI(SYSOUT, LONGNUM, 0);
+  PUTA(SYSOUT, ' has the longest hailstone sequence < 100000: ', 46);
+  PUTI(SYSOUT, LONGLEN, 0);
+  ENDREC(SYSOUT);
+
+  "Store the hailstone sequence for FIRSTNUM in SEQ; COUNT receives its length"
+  PROC HAILSEQ (FIRSTNUM : COUNT);
+    BEGIN
+    ITEM FIRSTNUM S 31;
+    ITEM COUNT S 31;
+    ITEM NN S 31;
+    NN = FIRSTNUM;
+    COUNT = 1;
+    ELEM(1) = NN;
+    WHILE NN <> 1;
+      BEGIN
+      IF NN MOD 2 = 0;
+        NN = NN / 2;
+      ELSE
+        NN = 3 * NN + 1;
+      COUNT = COUNT + 1;
+      ELEM(COUNT) = NN;
+      END
+    END
+END
+TERM

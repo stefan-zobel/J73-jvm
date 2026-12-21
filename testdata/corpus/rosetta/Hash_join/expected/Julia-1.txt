@@ -1,0 +1,26 @@
+A = 5×2 DataFrames.DataFrame
+│ Row │ Age │ Name     │
+├─────┼─────┼──────────┤
+│ 1   │ 27  │ "Jonah"  │
+│ 2   │ 18  │ "Alan"   │
+│ 3   │ 28  │ "Glory"  │
+│ 4   │ 18  │ "Popeye" │
+│ 5   │ 28  │ "Alan"   │
+B = 5×2 DataFrames.DataFrame
+│ Row │ Name    │ Nemesis   │
+├─────┼─────────┼───────────┤
+│ 1   │ "Jonah" │ "Whales"  │
+│ 2   │ "Jonah" │ "Spiders" │
+│ 3   │ "Alan"  │ "Ghosts"  │
+│ 4   │ "Alan"  │ "Zombies" │
+│ 5   │ "Glory" │ "Buffy"   │
+AB = 7×3 DataFrames.DataFrame
+│ Row │ Age │ Name    │ Nemesis   │
+├─────┼─────┼─────────┼───────────┤
+│ 1   │ 18  │ "Alan"  │ "Ghosts"  │
+│ 2   │ 18  │ "Alan"  │ "Zombies" │
+│ 3   │ 28  │ "Alan"  │ "Ghosts"  │
+│ 4   │ 28  │ "Alan"  │ "Zombies" │
+│ 5   │ 28  │ "Glory" │ "Buffy"   │
+│ 6   │ 27  │ "Jonah" │ "Whales"  │
+│ 7   │ 27  │ "Jonah" │ "Spiders" │

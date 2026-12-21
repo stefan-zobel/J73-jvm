@@ -1,0 +1,10 @@
+{
+ "task": "Search a list",
+ "url": "https://rosettacode.org/wiki/Search_a_list",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Search_a_list/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. Where CLU signals not_found, the function SEARCH jumps to the label it receives as a formal label parameter (3.3, 4.7); the jump leaves the function and continues at the label in the calling procedure TRY, after the needle has been printed"
+}

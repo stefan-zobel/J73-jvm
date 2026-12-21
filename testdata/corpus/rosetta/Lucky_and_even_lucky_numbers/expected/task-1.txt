@@ -1,0 +1,16 @@
+                             what is displayed  (on a single line)
+       argument(s)              (optional verbiage is encouraged)
+  ╔═══════════════════╦════════════════════════════════════════════════════╗
+  ║  j                ║  Jth       lucky number                            ║
+  ║  j  ,      lucky  ║  Jth       lucky number                            ║
+  ║  j  ,  evenLucky  ║  Jth  even lucky number                            ║
+  ║                   ║                                                    ║
+  ║  j  k             ║  Jth  through  Kth (inclusive)       lucky numbers ║
+  ║  j  k      lucky  ║  Jth  through  Kth (inclusive)       lucky numbers ║
+  ║  j  k  evenLucky  ║  Jth  through  Kth (inclusive)  even lucky numbers ║
+  ║                   ║                                                    ║
+  ║  j -k             ║  all       lucky numbers in the range  j ──► |k|   ║
+  ║  j -k      lucky  ║  all       lucky numbers in the range  j ──► |k|   ║
+  ║  j -k  evenLucky  ║  all  even lucky numbers in the range  j ──► |k|   ║
+  ╚═══════════════════╩════════════════════════════════════════════════════╝
+                           where    |k|    is the absolute value of   k

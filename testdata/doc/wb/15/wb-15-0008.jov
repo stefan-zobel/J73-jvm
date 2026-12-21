@@ -1,0 +1,7 @@
+BEGIN
+
+statement ...
+
+[ condition-handler ]
+
+[ label ... ] END

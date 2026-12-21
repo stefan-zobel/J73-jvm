@@ -1,0 +1,12 @@
+START !COMPOOL ('J73IO');
+PROGRAM REPEATSTRING;
+BEGIN
+  "Repeats a string five times. J73 has no operator for repetition, so the copies are placed
+   one after the other with the BYTE pseudo-variable (6.1). The output has no record end."
+  ITEM RESULT C 10;
+
+  FOR K : 0 BY 1 WHILE K < 5;
+    BYTE(RESULT, 2 * K, 2) = 'ha';
+  PUTA(SYSOUT, RESULT, 10);
+END
+TERM

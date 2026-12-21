@@ -1,0 +1,5 @@
+Number of instances of a: 6
+Number of instances of bb: 0
+Number of instances of aa: 3
+Number of instances of abaa: 2
+Number of instances of abaaa: 1

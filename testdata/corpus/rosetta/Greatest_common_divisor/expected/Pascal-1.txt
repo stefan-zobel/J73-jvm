@@ -1,0 +1,3 @@
+GCD(49865, 69811): 9973 (iterative)
+GCD(49865, 69811): 9973 (recursive)
+GCD(49865, 69811): 9973 (binary)

@@ -1,0 +1,9 @@
+    PROC INITIALIZE
+       BEGIN
+       FOR I : 1 TO 12;
+          BEGIN
+          AVAILABLE (I) = TRUE;
+          ONESPACE (I) = 0;
+          END
+       END
+    END

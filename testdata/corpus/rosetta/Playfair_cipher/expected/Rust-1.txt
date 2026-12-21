@@ -1,0 +1,8 @@
+(E)ncode or (D)ecode? e
+Enter a en/decryption key: playfair example
+I <-> J (Y/N): y
+Enter the text: Hide the gold in the tree stump
+
+OUTPUT:
+=========
+BM OD ZB XD NA BE KU DM UI XM MO UV IF

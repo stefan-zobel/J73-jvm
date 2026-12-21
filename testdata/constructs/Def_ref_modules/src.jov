@@ -1,0 +1,48 @@
+START !COMPOOL ('SHARED.jov');
+  "A procedure module: the definitions of the names that SHARED declares with REF (2.5.1), and
+   COUNT, which is not in the compool. Data in a def-specification is STATIC (2.5.1)."
+  DEF BEGIN
+    ITEM TOTAL S 15 = 0;
+    TABLE HISTORY (1:5) S 15;
+  END
+  DEF ITEM COUNT S 15 = 0;
+
+  DEF PROC ADDTO(AMOUNT);
+    BEGIN
+    ITEM AMOUNT S 15;
+    TOTAL = TOTAL + AMOUNT;
+    COUNT = COUNT + 1;
+    HISTORY(COUNT) = TOTAL;
+    END
+
+  DEF PROC NTH(NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    NTH = HISTORY(NN);
+    END
+TERM
+START !COMPOOL ('J73IO'); !COMPOOL ('SHARED.jov');
+PROGRAM DEFREF;
+BEGIN
+  "The main program module (1.1). COUNT is reached with a ref-specification of its own (2.5.2)."
+  REF ITEM COUNT S 15;
+  FOR I : 1 BY 1 WHILE I <= LIMIT;
+    ADDTO(I * STEP);
+  PUTA(SYSOUT, 'total ', 6);
+  PUTI(SYSOUT, TOTAL, 0);
+  PUTA(SYSOUT, ' after ', 7);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' calls', 6);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'history:', 0);
+  FOR I : 1 BY 1 WHILE I <= LIMIT;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, HISTORY(I), 0);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'third: ', 7);
+  PUTI(SYSOUT, NTH(3), 0);
+  ENDREC(SYSOUT);
+END
+TERM

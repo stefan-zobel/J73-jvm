@@ -1,0 +1,36 @@
+Player 0: (0, 0) Rolling? (Y) 
+  Rolled 6
+Player 0: (0, 6) Rolling? (Y) 
+  Rolled 5
+Player 0: (0, 11) Rolling? (Y) 
+  Rolled 1
+  Bust! you lose 11 but still keep your previous 0
+Player 1: (0, 0) Rolling? (Y) 
+  Rolled 3
+Player 1: (0, 3) Rolling? (Y) 
+  Rolled 4
+Player 1: (0, 7) Rolling? (Y) 
+  Rolled 6
+Player 1: (0, 13) Rolling? (Y) n
+  Sticking with 13
+...
+Player 0: (78, 10) Rolling? (Y) n
+  Sticking with 88
+Player 1: (63, 0) Rolling? (Y) 
+  Rolled 6
+Player 1: (63, 6) Rolling? (Y) 
+  Rolled 1
+  Bust! you lose 6 but still keep your previous 63
+Player 0: (88, 0) Rolling? (Y) n
+  Sticking with 88
+Player 1: (63, 0) Rolling? (Y) n
+  Sticking with 63
+Player 0: (88, 0) Rolling? (Y) 
+  Rolled 6
+Player 0: (88, 6) Rolling? (Y) 
+  Rolled 4
+Player 0: (88, 10) Rolling? (Y) 
+  Rolled 3
+Player 0: (88, 13) Rolling? (Y) n
+
+Player 0 wins with a score of 101

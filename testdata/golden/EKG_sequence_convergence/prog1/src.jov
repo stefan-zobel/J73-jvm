@@ -1,0 +1,100 @@
+START !COMPOOL ('J73IO');
+PROGRAM EKG;
+BEGIN
+  "The EKG sequences: each term is the smallest unused number that shares a
+   factor with the previous term. Two sequences converge where they agree
+   and their prefixes hold the same numbers."
+  TABLE STARTS (1:5) S 15 = 2, 5, 7, 9, 10;
+  TABLE SEQ (1:100) S 15;
+  TABLE SEQA (1:100) S 15;
+  TABLE USED (1:1000) B 1;
+  TABLE SEEN (1:1000) S 15;
+  ITEM DIFFER S 15;
+  ITEM CONV S 15;
+  FOR X : 1 BY 1 WHILE X <= 5;
+    BEGIN
+    MAKEEKG(STARTS(X), 30);
+    PUTA(SYSOUT, 'EKG(', 4);
+    PUTI(SYSOUT, STARTS(X), 2);
+    PUTA(SYSOUT, '): [', 4);
+    FOR I : 1 BY 1 WHILE I <= 30;
+      BEGIN
+      IF I > 1;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, SEQ(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  MAKEEKG(5, 100);
+  FOR I : 1 BY 1 WHILE I <= 100;
+    SEQA(I) = SEQ(I);
+  MAKEEKG(7, 100);
+  FOR K : 1 BY 1 WHILE K <= 1000;
+    SEEN(K) = 0;
+  DIFFER = 0;
+  CONV = 0;
+  FOR I : 1 BY 1 WHILE I <= 100 AND CONV = 0;
+    BEGIN
+    COUNTSEEN(SEQA(I));
+    COUNTSEEN(SEQ(I));
+    IF I > 2 AND SEQA(I) = SEQ(I) AND DIFFER = 0;
+      CONV = I;
+    END
+  PUTA(SYSOUT, 'EKG(5) and EKG(7) converge at term ', 35);
+  PUTI(SYSOUT, CONV, 0);
+  ENDREC(SYSOUT);
+
+  "Counts XX in SEEN; DIFFER is the number of values seen once"
+  PROC COUNTSEEN (XX);
+    BEGIN
+    ITEM XX S 15;
+    SEEN(XX) = SEEN(XX) + 1;
+    IF SEEN(XX) = 1;
+      DIFFER = DIFFER + 1;
+    ELSE
+      DIFFER = DIFFER - 1;
+    END
+
+  PROC GCD (AA, BB) S 15;
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM XX S 15;
+    ITEM YY S 15;
+    ITEM TT S 15;
+    XX = AA;
+    YY = BB;
+    WHILE YY <> 0;
+      BEGIN
+      TT = XX MOD YY;
+      XX = YY;
+      YY = TT;
+      END
+    GCD = XX;
+    END
+
+  "SEQ(1:NN): the EKG sequence that starts 1, FIRST"
+  PROC MAKEEKG (FIRST0, NN);
+    BEGIN
+    ITEM FIRST0 S 15;
+    ITEM NN S 15;
+    ITEM KK S 15;
+    FOR K : 1 BY 1 WHILE K <= 10 * NN;
+      USED(K) = FALSE;
+    SEQ(1) = 1;
+    SEQ(2) = FIRST0;
+    USED(1) = TRUE;
+    USED(FIRST0) = TRUE;
+    FOR I : 3 BY 1 WHILE I <= NN;
+      BEGIN
+      KK = 2;
+      WHILE USED(KK) OR GCD(KK, SEQ(I - 1)) = 1;
+        KK = KK + 1;
+      USED(KK) = TRUE;
+      SEQ(I) = KK;
+      END
+    END
+END
+TERM

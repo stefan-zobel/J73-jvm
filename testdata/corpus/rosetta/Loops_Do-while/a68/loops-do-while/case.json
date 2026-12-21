@@ -1,0 +1,8 @@
+{
+ "task": "Loops/Do-while",
+ "url": "https://rosettacode.org/wiki/Loops/Do-while",
+ "name": "loops-do-while",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.3
+}

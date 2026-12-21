@@ -1,0 +1,15 @@
+At least 5 and at most 16 items could be carried
+Bast value: 1030 with weight: 396 is:
+    water
+    sandwich
+    waterproof overclothes
+    waterproof trousers
+    banana
+    note-case
+    glucose
+    compass
+    suntan cream
+    map
+    sunglasses
+    socks
+total: 12 items.

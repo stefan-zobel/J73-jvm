@@ -1,0 +1,8 @@
+{
+ "task": "Find square difference",
+ "url": "https://rosettacode.org/wiki/Find_square_difference",
+ "name": "find-square-difference",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

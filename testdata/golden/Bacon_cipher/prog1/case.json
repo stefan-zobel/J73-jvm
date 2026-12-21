@@ -1,0 +1,10 @@
+{
+ "task": "Bacon cipher",
+ "url": "https://rosettacode.org/wiki/Bacon_cipher",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Bacon_cipher/a68/bacon-cipher",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The template becomes one string with # as the mark of a record end; the code table of the ALGOL 68 program is the five-digit binary position of the letter, so the J73 program takes the code from a bit conversion. Decoding uses CASE on a status type with FALLTHRU and DEFAULT"
+}

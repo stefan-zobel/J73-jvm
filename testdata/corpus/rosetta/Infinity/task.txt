@@ -1,0 +1,2 @@
+Infinity
+https://rosettacode.org/wiki/Infinity

@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM REPEATS;
+BEGIN
+  "Procedures that call a procedure parameter a given number of times (3.3); the second passes
+   the number of the iteration"
+  REPEATED(3, SAYSOMETHING);
+  REPEATEDN(3, SHOWSQUARES);
+
+  PROC REPEATED(COUNT, ROUTINE);
+    BEGIN
+    ITEM COUNT S 15;
+    PROC ROUTINE; BEGIN END
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      ROUTINE;
+    END
+
+  PROC REPEATEDN(COUNT, ROUTINE);
+    BEGIN
+    ITEM COUNT S 15;
+    PROC ROUTINE(NN);
+      ITEM NN S 15;
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      ROUTINE(I);
+    END
+
+  PROC SAYSOMETHING;
+    BEGIN
+    PUTA(SYSOUT, 'something', 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOWSQUARES(NN);
+    BEGIN
+    ITEM NN S 15;
+    PUTI(SYSOUT, NN, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, NN * NN, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

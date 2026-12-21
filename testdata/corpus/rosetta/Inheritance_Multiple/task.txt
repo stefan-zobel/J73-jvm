@@ -1,0 +1,2 @@
+Inheritance/Multiple
+https://rosettacode.org/wiki/Inheritance/Multiple

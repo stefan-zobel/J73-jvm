@@ -1,0 +1,10 @@
+TYPE SHAPE STATUS (V(A), V(B), V(C), (V(D), V(E), V(F);
+ITEM JJ SHAPE;
+  .
+  .
+  .
+FOR JJ : FIRST (SHAPE) THEN NEXT (JJ, 1) WHILE JJ < LAST
+      (SHAPE);
+      .
+      .
+      .

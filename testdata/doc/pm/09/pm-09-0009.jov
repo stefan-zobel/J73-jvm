@@ -1,0 +1,7 @@
+TYPE PART
+   TABLE;
+      BEGIN
+      ITEM PARTNUMBER U 5;
+      ITEM ONHAND U 10;
+      ITEM ONORDER U 10;
+      END

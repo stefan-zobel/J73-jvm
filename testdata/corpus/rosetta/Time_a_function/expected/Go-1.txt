@@ -1,0 +1,6 @@
+$ go test -bench=.
+testing: warning: no tests to run
+PASS
+BenchmarkEmpty 2000000000           0.30 ns/op
+BenchmarkCount    10000     298734 ns/op
+ok       3.642s

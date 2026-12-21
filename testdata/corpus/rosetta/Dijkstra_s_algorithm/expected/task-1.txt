@@ -1,0 +1,11 @@
+a->b,cost=7,lastNode=a; a->c,cost=9,lastNode=a; a->d,cost=NA,lastNode=a; a->e,cost=NA,lastNode=a; a->f,cost=14,lastNode=a
+The lowest cost is a->b so we add a->b to the output. There is a connection from b->d so we update our input to 
+a->c,cost=9,lastNode=a; a->d,cost=22,lastNode=b; a->e,cost=NA,lastNode=a; a->f,cost=14,lastNode=a
+The lowest cost is a->c so we add a->c to the output. Paths to d and f are cheaper via c so we update our input to 
+a->d,cost=20,lastNode=c; a->e,cost=NA,lastNode=a; a->f,cost=11,lastNode=c
+The lowest cost is a->f so we add c->f to the output. We update our input to
+a->d,cost=20,lastNode=c; a->e,cost=NA,lastNode=a
+The lowest cost is a->d so we add c->d to the output. There is a connection from d->e so we update our input to
+a->e,cost=26,lastNode=d
+Which just leaves adding d->e to the output.
+The output should now be [d->e;c->d;c->f;a->c;a->b]

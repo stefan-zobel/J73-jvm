@@ -1,0 +1,2 @@
+Sparkline in unicode
+https://rosettacode.org/wiki/Sparkline_in_unicode

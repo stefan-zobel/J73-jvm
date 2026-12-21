@@ -1,0 +1,2 @@
+Nested templated data
+https://rosettacode.org/wiki/Nested_templated_data

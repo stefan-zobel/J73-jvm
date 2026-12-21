@@ -1,0 +1,22 @@
+.zip
+.rar
+.7z
+.gz
+.archive
+.A##
+.tar.bz2
+
+          MyData.a##  result: true   expected: true   test passed
+       MyData.tar.Gz  result: true   expected: true   test passed
+         MyData.gzip  result: false  expected: false  test passed
+    MyData.7z.backup  result: false  expected: false  test passed
+           MyData...  result: false  expected: false  test passed
+              MyData  result: false  expected: false  test passed
+ MyData_v1.0.tar.bz2  result: true   expected: true   test passed
+     MyData_v1.0.bz2  result: false  expected: false  test passed
+            filename  result: false  expected: false  test passed
+
+
+All tests passed.
+
+press enter

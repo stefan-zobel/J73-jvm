@@ -1,0 +1,16 @@
+Enter three fields to add to the Birds class:
+
+  name : finch
+  value: 6
+
+  name : magpie
+  value: 7
+
+  name : wren
+  value: 8
+
+Your fields are:
+
+  finch = 6
+  magpie = 7
+  wren = 8

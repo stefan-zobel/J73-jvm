@@ -1,0 +1,48 @@
+START !COMPOOL ('J73IO');
+PROGRAM ORDEREDWORDS;
+BEGIN
+  CONSTANT ITEM DICT IOUNIT = 10;
+  ITEM WORD C MAXREC;
+  ITEM LEN S 15;
+  ITEM MAXLEN S 15 = 0;
+  ITEM NWORDS S 15 = 0;
+  TABLE WORDS (1:100) C 32;
+  "As in the CLU program, a new longest ordered word empties the list without entering itself"
+  OPENIN(DICT, 'unixdict.txt');
+  INPUT(DICT : WORD, LEN);
+  WHILE FSTAT(DICT) <> V(EOF);
+    BEGIN
+    IF ORDERED(WORD, LEN);
+      BEGIN
+      IF LEN > MAXLEN;
+        BEGIN
+        MAXLEN = LEN;
+        NWORDS = 0;
+        END
+      ELSE IF LEN = MAXLEN;
+        BEGIN
+        NWORDS = NWORDS + 1;
+        WORDS(NWORDS) = WORD;
+        END
+      END
+    INPUT(DICT : WORD, LEN);
+    END
+  SHUTIN(DICT);
+  FOR I : 1 BY 1 WHILE I <= NWORDS;
+    BEGIN
+    PUTA(SYSOUT, WORDS(I), MAXLEN);
+    ENDREC(SYSOUT);
+    END
+
+  "Whether the first LEN characters of SS are in nondecreasing order"
+  PROC ORDERED (SS, LEN) B 1;
+    BEGIN
+    ITEM SS C MAXREC;
+    ITEM LEN S 15;
+    ORDERED = TRUE;
+    FOR I : 1 BY 1 WHILE I <= LEN - 1;
+      IF BYTE(SS, I - 1, 1) > BYTE(SS, I, 1);
+        ORDERED = FALSE;
+    END
+END
+TERM

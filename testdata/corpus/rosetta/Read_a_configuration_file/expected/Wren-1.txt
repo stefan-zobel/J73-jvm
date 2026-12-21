@@ -1,0 +1,5 @@
+Full name       = Foo Barber
+Favourite fruit = banana
+Needs peeling   = true
+Seeds removed   = false
+Other family    = [Rhu Barber, Harry Barber]

@@ -1,0 +1,14 @@
+1 & 2 = 0
+1 | 2 = 3
+1 ^ 2 = 1
+~1 = -2
+1 >>> 2 = 0
+1 >> 2 = 0
+1 << 2 = 4
+A = Bool[true,true,false,false,true]
+ror(A,1) = Bool[true,true,true,false,false]
+ror(A,2) = Bool[false,true,true,true,false]
+ror(A,5) = Bool[true,true,false,false,true]
+rol(A,1) = Bool[true,false,false,true,true]
+rol(A,2) = Bool[false,false,true,true,true]
+rol(A,5) = Bool[true,true,false,false,true]

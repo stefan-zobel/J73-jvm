@@ -1,0 +1,8 @@
+PROC FACT REC (NN) U;
+BEGIN
+ITEM NN U;
+IF NN <= 1;
+  FACT = 1;
+ELSE
+  FACT = NN * FACT(NN - 1);
+END

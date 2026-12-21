@@ -1,0 +1,66 @@
+START !COMPOOL ('J73IO');
+PROGRAM MODINVERSE;
+BEGIN
+  "The modular inverse by the extended Euclidean algorithm. Where the CLU program signals
+   no_inverse, MULINV jumps to the label it receives as a parameter (3.3, 4.7)."
+  TABLE TESTA (1:5) S 15 = 42, 40, 52, -486, 40;
+  TABLE TESTB (1:5) S 15 = 2017, 1, -217, 217, 2018;
+
+  FOR I : 1 BY 1 WHILE I <= 5;
+    SHOW(TESTA(I), TESTB(I));
+
+  PROC SHOW(AA, BB);
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    PUTI(SYSOUT, AA, 0);
+    PUTA(SYSOUT, ', ', 2);
+    PUTI(SYSOUT, BB, 0);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTI(SYSOUT, MULINV(AA, BB, NOINVERSE), 0);
+    ENDREC(SYSOUT);
+    RETURN;
+NOINVERSE:
+    PUTA(SYSOUT, 'no modular inverse', 0);
+    ENDREC(SYSOUT);
+  END
+
+  PROC MULINV(AA, BB, NONE) S 15;
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    LABEL NONE;
+    ITEM MODULUS S 15;
+    ITEM VALUE S 15;
+    ITEM TT S 15;
+    ITEM NT S 15;
+    ITEM RR S 15;
+    ITEM NR S 15;
+    ITEM QQ S 15;
+    ITEM SAVED S 15;
+    MODULUS = ABS(BB);
+    VALUE = AA;
+    IF VALUE < 0;
+      VALUE = MODULUS - (-VALUE) MOD MODULUS;
+    TT = 0;
+    NT = 1;
+    RR = MODULUS;
+    NR = VALUE MOD MODULUS;
+    WHILE NR <> 0;
+      BEGIN
+      QQ = RR / NR;
+      SAVED = NT;
+      NT = TT - QQ * NT;
+      TT = SAVED;
+      SAVED = NR;
+      NR = RR - QQ * NR;
+      RR = SAVED;
+      END
+    IF RR > 1;
+      GOTO NONE;
+    IF TT < 0;
+      TT = TT + MODULUS;
+    MULINV = TT;
+  END
+END
+TERM

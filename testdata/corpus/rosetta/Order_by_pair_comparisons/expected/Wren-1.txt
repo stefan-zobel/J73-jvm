@@ -1,0 +1,16 @@
+ 1: Is    red less than violet ? y/n: y
+ 2: Is  green less than violet ? y/n: y
+ 3: Is  green less than    red ? y/n: n
+ 4: Is indigo less than  green ? y/n: n
+ 5: Is indigo less than violet ? y/n: y
+ 6: Is   blue less than indigo ? y/n: y
+ 7: Is   blue less than  green ? y/n: n
+ 8: Is yellow less than   blue ? y/n: y
+ 9: Is yellow less than  green ? y/n: y
+10: Is yellow less than    red ? y/n: n
+11: Is orange less than   blue ? y/n: y
+12: Is orange less than yellow ? y/n: y
+13: Is orange less than    red ? y/n: n
+
+The colors of the rainbow, in sorted order, are:
+[red, orange, yellow, green, blue, indigo, violet]

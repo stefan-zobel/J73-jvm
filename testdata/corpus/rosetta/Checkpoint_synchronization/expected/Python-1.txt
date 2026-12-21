@@ -1,0 +1,12 @@
+Starting worker 1 task 1, sleeptime=0.26685336937182835
+Starting worker 2 task 1, sleeptime=0.947511912308323
+Starting worker 3 task 1, sleeptime=0.6495569605252262
+Exiting worker1
+Exiting worker3
+Exiting worker2
+Starting worker 2 task 2, sleeptime=0.5585479798026259
+Starting worker 3 task 2, sleeptime=0.4104925281220747
+Starting worker 1 task 2, sleeptime=0.15963562165203105
+Exiting worker1
+Exiting worker3
+Exiting worker2

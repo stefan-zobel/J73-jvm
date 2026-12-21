@@ -1,0 +1,27 @@
+NORMAL:
+  range(-2, 2, 1)
+    = [-2, -1, 0, 1]
+ZERO INCREMENT:
+  range(-2, 2, 0)
+  !!ERROR!! range() arg 3 must not be zero
+INCREMENTS AWAY FROM STOP VALUE:
+  range(-2, 2, -1)
+    = []
+FIRST INCREMENT IS BEYOND STOP VALUE:
+  range(-2, 2, 10)
+    = [-2]
+START MORE THAN STOP: POSITIVE INCREMENT:
+  range(2, -2, 1)
+    = []
+START EQUAL STOP: POSITIVE INCREMENT:
+  range(2, 2, 1)
+    = []
+START EQUAL STOP: NEGATIVE INCREMENT:
+  range(2, 2, -1)
+    = []
+START EQUAL STOP: ZERO INCREMENT:
+  range(2, 2, 0)
+  !!ERROR!! range() arg 3 must not be zero
+START EQUAL STOP EQUAL ZERO: ZERO INCREMENT:
+  range(0, 0, 0)
+  !!ERROR!! range() arg 3 must not be zero

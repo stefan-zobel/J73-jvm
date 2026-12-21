@@ -1,0 +1,63 @@
+START !COMPOOL ('J73IO');
+PROGRAM HUMBLE;
+BEGIN
+  "Humble numbers have no prime factor above 7. Each next one is the smallest of 2, 3, 5 and 7
+   times an earlier one; the numbers soon need more than 16 bits."
+  CONSTANT ITEM MAXHUMBLE S 15 = 2048;
+  TABLE HH (1:2048) S 31;
+  TABLE HCOUNT (0:6) S 15;
+  ITEM P2 S 31;
+  ITEM P3 S 31;
+  ITEM P5 S 31;
+  ITEM P7 S 31;
+  ITEM L2 S 15;
+  ITEM L3 S 15;
+  ITEM L5 S 15;
+  ITEM L7 S 15;
+  ITEM MM S 31;
+  ITEM DIGITS S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 6;
+    HCOUNT(I) = 0;
+  P2 = 2; P3 = 3; P5 = 5; P7 = 7;
+  L2 = 1; L3 = 1; L5 = 1; L7 = 1;
+  HH(1) = 1;
+  HCOUNT(1) = 1;
+  PUTA(SYSOUT, '1', 1);
+  FOR N : 2 BY 1 WHILE N <= MAXHUMBLE;
+    BEGIN
+    MM = P2;
+    IF P3 < MM; MM = P3;
+    IF P5 < MM; MM = P5;
+    IF P7 < MM; MM = P7;
+    HH(N) = MM;
+    IF N <= 50;
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, MM, 0);
+      END
+    IF MM = P2; BEGIN L2 = L2 + 1; P2 = 2 * HH(L2); END
+    IF MM = P3; BEGIN L3 = L3 + 1; P3 = 3 * HH(L3); END
+    IF MM = P5; BEGIN L5 = L5 + 1; P5 = 5 * HH(L5); END
+    IF MM = P7; BEGIN L7 = L7 + 1; P7 = 7 * HH(L7); END
+    IF MM < 10; DIGITS = 1;
+    ELSE IF MM < 100; DIGITS = 2;
+    ELSE IF MM < 1000; DIGITS = 3;
+    ELSE IF MM < 10000; DIGITS = 4;
+    ELSE IF MM < 100000; DIGITS = 5;
+    ELSE IF MM < 1000000; DIGITS = 6;
+    ELSE DIGITS = 0;
+    HCOUNT(DIGITS) = HCOUNT(DIGITS) + 1;
+    END
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    PUTA(SYSOUT, 'There are ', 10);
+    PUTI(SYSOUT, HCOUNT(I), 4);
+    PUTA(SYSOUT, ' Humble numbers with ', 21);
+    PUTI(SYSOUT, I, 0);
+    PUTA(SYSOUT, ' digits', 7);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

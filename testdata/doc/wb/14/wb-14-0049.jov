@@ -1,0 +1,8 @@
+   TABLE COURSE (1 : 4, 1 : 7);
+      BEGIN
+      ITEM COURSENAME C 7;
+      ITEM HOMEWORK U 0 : 5;
+      ITEM TEST U 0 : 5;
+      ITEM FINAL F 0.0 : 5.0;
+      ITEM LETTER C;
+      END

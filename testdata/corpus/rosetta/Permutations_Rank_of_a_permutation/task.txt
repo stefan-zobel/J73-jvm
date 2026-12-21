@@ -1,0 +1,2 @@
+Permutations/Rank of a permutation
+https://rosettacode.org/wiki/Permutations/Rank_of_a_permutation

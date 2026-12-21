@@ -1,0 +1,12 @@
+First 20 members of the Padovan sequence:
+[1 1 1 2 2 3 4 5 7 9 12 16 21 28 37 49 65 86 114 151]
+
+The recurrence and floor based functions give the same results for 64 terms.
+
+First 10 members of the Padovan L-System:
+[A B C AB BC CAB ABBC BCCAB CABABBC ABBCBCCAB]
+
+and their lengths:
+[1 1 1 2 2 3 4 5 7 9]
+
+The recurrence and L-system based functions give the same results for 32 terms.

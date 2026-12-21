@@ -1,0 +1,8 @@
+{
+ "task": "Non-decimal radices/Input",
+ "url": "https://rosettacode.org/wiki/Non-decimal_radices/Input",
+ "name": "non-decimal-radices-input",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

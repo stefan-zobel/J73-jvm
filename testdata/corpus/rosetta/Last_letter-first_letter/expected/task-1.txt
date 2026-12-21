@@ -1,0 +1,5 @@
+Child 1: dog 
+Child 2: goldfish
+Child 1: hippopotamus
+Child 2: snake
+...

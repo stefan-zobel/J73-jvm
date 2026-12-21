@@ -1,0 +1,133 @@
+START !COMPOOL ('J73IO');
+PROGRAM COINS01;
+BEGIN
+  "The ways to pay a sum with a selection of coins, each coin used at most once. COUNT tries
+   each coin in turn with and without it; the coins taken so far are a stack of indices."
+  TABLE COINS (0:15) S 15;
+  TABLE UIDX (1:16) S 15;
+  ITEM NCOINS S 15;
+  ITEM NUSED S 15;
+  ITEM WANT S 15;
+  ITEM WIDTH S 15;
+  ITEM COUNTU S 31;
+  ITEM COUNTI S 31;
+  TABLE SET1 (0:4) S 15 = 1, 2, 3, 4, 5;
+  TABLE SET2 (0:6) S 15 = 1, 1, 2, 3, 3, 4, 5;
+  TABLE SET3 (0:15) S 15 = 1, 2, 3, 4, 5, 5, 5, 5, 15, 15, 10, 10, 10, 10, 25, 100;
+
+  FOR I : 0 BY 1 WHILE I <= 4;
+    COINS(I) = SET1(I);
+  COUNTCOINS(6, 5, 7);
+  FOR I : 0 BY 1 WHILE I <= 6;
+    COINS(I) = SET2(I);
+  COUNTCOINS(6, 7, 9);
+  FOR I : 0 BY 1 WHILE I <= 15;
+    COINS(I) = SET3(I);
+  COUNTCOINS(40, 16, 20);
+
+  PROC COUNTCOINS(SUMWANTED, NC, RQDWIDTH);
+    BEGIN
+    ITEM SUMWANTED S 15;
+    ITEM NC S 15;
+    ITEM RQDWIDTH S 15;
+    WANT = SUMWANTED;
+    NCOINS = NC;
+    WIDTH = RQDWIDTH;
+    PUTA(SYSOUT, 'Sum ', 4);
+    PUTI(SYSOUT, WANT, 0);
+    PUTA(SYSOUT, ' from coins [', 13);
+    FOR I : 0 BY 1 WHILE I < NCOINS;
+      BEGIN
+      IF I > 0;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, COINS(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    COUNTU = 0;
+    COUNTI = 0;
+    NUSED = 0;
+    COUNT(0, 0);
+    IF COUNTU > 10;
+      BEGIN
+      PUTA(SYSOUT, '  .......', 0);
+      ENDREC(SYSOUT);
+      PUTA(SYSOUT, '  (only the first 10 ways generated are shown)', 0);
+      ENDREC(SYSOUT);
+      END
+    PUTA(SYSOUT, 'Number of ways - order unimportant : ', 37);
+    PUTI(SYSOUT, COUNTU, 0);
+    PUTA(SYSOUT, ' (as above)', 0);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Number of ways - order important   : ', 37);
+    PUTI(SYSOUT, COUNTI, 0);
+    PUTA(SYSOUT, ' (all perms of above indices)', 0);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+
+  PROC COUNT REC (SUM, KK);
+    BEGIN
+    ITEM SUM S 15;
+    ITEM KK S 15;
+    IF SUM = WANT;
+      BEGIN
+      COUNTU = COUNTU + 1;
+      COUNTI = COUNTI + FACTORIAL(NUSED);
+      IF COUNTU < 11;
+        SHOWWAY;
+      END
+    ELSE IF SUM < WANT AND KK < NCOINS;
+      BEGIN
+      NUSED = NUSED + 1;
+      UIDX(NUSED) = KK;
+      COUNT(SUM + COINS(KK), KK + 1);
+      NUSED = NUSED - 1;
+      COUNT(SUM, KK + 1);
+      END
+    END
+
+  PROC FACTORIAL(NN) S 31;
+    BEGIN
+    ITEM NN S 15;
+    ITEM PROD S 31;
+    PROD = 1;
+    FOR I : 2 BY 1 WHILE I <= NN;
+      PROD = PROD * I;
+    FACTORIAL = PROD;
+    END
+
+  "The indices, padded to WIDTH characters, and the coins they denote"
+  PROC SHOWWAY;
+    BEGIN
+    ITEM LEN S 15;
+    PUTA(SYSOUT, '  indices [', 11);
+    LEN = 2;
+    FOR I : 1 BY 1 WHILE I <= NUSED;
+      BEGIN
+      IF I > 1;
+        BEGIN
+        PUTX(SYSOUT, 1);
+        LEN = LEN + 1;
+        END
+      PUTI(SYSOUT, UIDX(I), 0);
+      IF UIDX(I) >= 10;
+        LEN = LEN + 2;
+      ELSE
+        LEN = LEN + 1;
+      END
+    PUTA(SYSOUT, ']', 1);
+    IF WIDTH > LEN;
+      PUTX(SYSOUT, WIDTH - LEN);
+    PUTA(SYSOUT, ' => used [', 10);
+    FOR I : 1 BY 1 WHILE I <= NUSED;
+      BEGIN
+      IF I > 1;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, COINS(UIDX(I)), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

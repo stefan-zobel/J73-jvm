@@ -1,0 +1,2 @@
+C:\rosettaCode>biggleman.exe substitutionCipher.c a e E
+File substitutionCipher.c_ENC has been written to the same location as input file.

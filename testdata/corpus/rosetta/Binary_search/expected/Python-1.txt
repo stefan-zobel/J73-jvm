@@ -1,0 +1,2 @@
+Word found at index 6
+Word of given length found at index 11

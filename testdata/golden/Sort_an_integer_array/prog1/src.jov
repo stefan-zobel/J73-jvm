@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('SORTING');
+PROGRAM SORTARRAY;
+BEGIN
+  "Sorts a table with the procedure SHELLSORT of the compool SORTING and prints the values as
+   ALGOL 68 prints integers: signed and right-justified in 11 columns."
+  TABLE VALUES (1:5) S 15 = 2, 4, 3, 1, 2;
+  ITEM DIGITS S 15;
+  ITEM REST S 15;
+
+  SHELLSORT(: VALUES);
+  FOR I : 1 BY 1 WHILE I <= 5;
+    BEGIN
+    DIGITS = 1;
+    REST = VALUES(I) / 10;
+    WHILE REST > 0;
+      BEGIN
+      DIGITS = DIGITS + 1;
+      REST = REST / 10;
+      END
+    PUTX(SYSOUT, 10 - DIGITS);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, VALUES(I), 0);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

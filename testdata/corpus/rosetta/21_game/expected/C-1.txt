@@ -1,0 +1,91 @@
+21 Game
+
+21 is a two player game, the game is played by choosing a number
+(1, 2, or 3) to be added to the running total. The game is won by
+the player whose chosen number causes the running total to reach
+exactly 21. The running total starts at zero.
+
+
+
+---- NEW GAME ----
+
+
+The running total is currently zero.
+
+The first move is AI move.
+
+      AI:  1 = 0 + 1
+
+enter your move to play (or enter 0 to exit game): 1
+
+   human:  2 = 1 + 1
+
+      AI:  5 = 2 + 3
+
+enter your move to play (or enter 0 to exit game): 3
+
+   human:  6 = 5 + 1
+
+      AI:  9 = 6 + 3
+
+enter your move to play (or enter 0 to exit game): asd ?
+
+Your answer is not a valid choice.
+
+enter your move to play (or enter 0 to exit game): -1
+
+Your answer is not a valid choice.
+
+enter your move to play (or enter 0 to exit game): 4
+
+Your answer is not a valid choice.
+
+enter your move to play (or enter 0 to exit game): 2
+
+   human:  10 = 9 + 1
+
+      AI:  13 = 10 + 3
+
+enter your move to play (or enter 0 to exit game): 3
+
+   human:  14 = 13 + 1
+
+      AI:  17 = 14 + 3
+
+enter your move to play (or enter 0 to exit game): 2
+
+   human:  18 = 17 + 1
+
+      AI:  21 = 18 + 3
+
+The winner is AI.
+
+
+---- NEW GAME ----
+
+
+The running total is currently zero.
+
+The first move is AI move.
+
+      AI:  1 = 0 + 1
+
+enter your move to play (or enter 0 to exit game): 1
+
+   human:  2 = 1 + 1
+
+      AI:  5 = 2 + 3
+
+enter your move to play (or enter 0 to exit game): 2
+
+   human:  6 = 5 + 1
+
+      AI:  9 = 6 + 3
+
+enter your move to play (or enter 0 to exit game): 3
+
+   human:  10 = 9 + 1
+
+      AI:  13 = 10 + 3
+
+enter your move to play (or enter 0 to exit game): 0

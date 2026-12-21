@@ -1,0 +1,9 @@
+The year 1800 is leaper: false / false.
+The year 1900 is leaper: false / false.
+The year 1994 is leaper: false / false.
+The year 1998 is leaper: false / false.
+The year 1999 is leaper: false / false.
+The year 2000 is leaper: true / true.
+The year 2001 is leaper: false / false.
+The year 2004 is leaper: true / true.
+The year 2100 is leaper: false / false.

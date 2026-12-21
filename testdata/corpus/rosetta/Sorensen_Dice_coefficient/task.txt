@@ -1,0 +1,2 @@
+Sorensen–Dice coefficient
+https://rosettacode.org/wiki/Sorensen–Dice_coefficient

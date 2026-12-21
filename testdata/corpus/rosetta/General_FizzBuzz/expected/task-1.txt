@@ -1,0 +1,4 @@
+>20      #This is the maximum number, supplied by the user
+>3 Fizz  #The user now enters the starting factor (3) and the word they want associated with it (Fizz)
+>5 Buzz  #The user now enters the next factor (5) and the word they want associated with it (Buzz)
+>7 Baxx  #The user now enters the next factor (7) and the word they want associated with it (Baxx)

@@ -1,0 +1,3 @@
+["Rosetta", "Code", "is", "a", "programming", "chrestomathy", "site"] => 
+    cached:    ["a", "is", "Code", "site", "Rosetta", "programming", "chrestomathy"]
+    transform: ["a", "is", "Code", "site", "Rosetta", "programming", "chrestomathy"]

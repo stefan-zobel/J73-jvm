@@ -1,0 +1,11 @@
+ 1:  0 pennies,  0 nickels,  0 dimes,  4 quarters
+ 2:  0 pennies,  0 nickels,  5 dimes,  2 quarters
+ 3:  0 pennies,  0 nickels,  10 dimes,  0 quarters
+ 4:  0 pennies,  1 nickels,  2 dimes,  3 quarters
+ 5:  0 pennies,  1 nickels,  7 dimes,  1 quarters
+.....................
+ 239:  90 pennies,  0 nickels,  1 dimes,  0 quarters
+ 240:  90 pennies,  2 nickels,  0 dimes,  0 quarters
+ 241:  95 pennies,  1 nickels,  0 dimes,  0 quarters
+ 242:  100 pennies,  0 nickels,  0 dimes,  0 quarters
+The number of ways to make change for a dollar is:  242

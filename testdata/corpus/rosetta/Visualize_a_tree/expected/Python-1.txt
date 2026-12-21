@@ -1,0 +1,39 @@
+Fully compacted (parents not all centered):
+
+       ┌ 4 ─ 7 
+   ┌ 2 ┴ 5 
+ 1 ┤       ┌ 8 
+   └ 3 ─ 6 ┴ 9 
+
+Expanded with vertically centered parents:
+
+               ┌ Epsilon 
+               │
+               ├─── Zeta 
+               │
+       ┌─ Beta ┼──── Eta 
+       │       │
+       │       │         ┌───── Mu 
+       │       └── Theta ┤
+ Alpha ┤                 └───── Nu 
+       │
+       ├ Gamma ────── Xi ─ Omicron 
+       │
+       │       ┌─── Iota 
+       │       │
+       └ Delta ┼── Kappa 
+               │
+               └─ Lambda 
+
+Centered parents with nodeless lines pruned out:
+
+               ┌ Epsilon 
+               ├─── Zeta 
+       ┌─ Beta ┼──── Eta 
+       │       │         ┌───── Mu 
+       │       └── Theta ┤
+ Alpha ┤                 └───── Nu 
+       ├ Gamma ────── Xi ─ Omicron 
+       │       ┌─── Iota 
+       └ Delta ┼── Kappa 
+               └─ Lambda 

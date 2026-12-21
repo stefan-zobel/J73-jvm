@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIVSUMS;
+BEGIN
+  CONSTANT ITEM MAX S 15 = 100;
+  TABLE DS (1:MAX) S 15;
+  FOR I : 1 BY 1 WHILE I <= MAX;
+    DS(I) = 1;
+  "Every multiple of I is divisible by I"
+  FOR I : 2 BY 1 WHILE I <= MAX;
+    FOR J : I BY I WHILE J <= MAX;
+      DS(J) = DS(J) + I;
+  FOR I : 1 BY 1 WHILE I <= MAX;
+    BEGIN
+    PUTI(SYSOUT, DS(I), 5);
+    IF I MOD 10 = 0;
+      ENDREC(SYSOUT);
+    END
+END
+TERM

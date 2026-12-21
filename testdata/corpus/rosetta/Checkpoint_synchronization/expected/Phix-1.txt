@@ -1,0 +1,72 @@
+worker A running
+worker A begins part
+worker B running
+worker B begins part
+worker C running
+worker C begins part
+worker B completes part
+worker C completes part
+worker A completes part
+checkpoint
+worker B begins part
+worker C begins part
+worker A begins part
+worker B completes part
+worker A completes part
+worker C completes part
+checkpoint
+worker B begins part
+worker C begins part
+worker A begins part
+worker B completes part
+worker C completes part
+worker A completes part
+checkpoint
+worker B begins part
+worker B completes part
+worker C begins part
+worker C completes part
+worker A begins part
+worker A completes part
+checkpoint
+worker A leaves
+worker C begins part
+worker B begins part
+worker D running
+worker D begins part
+worker D completes part
+worker C completes part
+worker B completes part
+checkpoint
+worker B begins part
+worker D begins part
+worker B completes part
+worker D completes part
+worker C begins part
+worker C completes part
+checkpoint
+worker B begins part
+worker D begins part
+worker C begins part
+worker B completes part
+worker C completes part
+worker D completes part
+checkpoint
+worker B begins part
+worker D begins part
+worker C begins part
+worker D completes part
+worker B completes part
+worker C completes part
+checkpoint
+worker C begins part
+worker D begins part
+worker B begins part
+worker C completes part
+worker B completes part
+worker D completes part
+checkpoint
+escape keyed
+worker C leaves
+worker D leaves
+worker B leaves

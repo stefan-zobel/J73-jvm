@@ -1,0 +1,10 @@
+{
+ "task": "Exactly three adjacent 3 in lists",
+ "url": "https://rosettacode.org/wiki/Exactly_three_adjacent_3_in_lists",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Exactly_three_adjacent_3_in_lists/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The lists are rows of a two-dimensional table"
+}

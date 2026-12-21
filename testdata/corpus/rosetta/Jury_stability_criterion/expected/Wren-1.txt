@@ -1,0 +1,98 @@
+--- Test Case 1 ---
+
+*****************************************
+
+Polynomial under test: z³ + 3.3z² + 4z + 0.8
+
+Polynomial order = 3
+
+Necessary conditions:
+
+	       P(z = 1)  > 0    =>      9.1    > 0         => TRUE
+	 (-1)³ P(z = -1) > 0    =>      0.9    > 0         => TRUE
+	            |an| > |a0| =>   |  1.0  | > |  0.8  | => TRUE
+
+The necessary conditions are met. 
+
+It is necessary to build the Jury table.
+
+  Row		 Table
+
+  3	| 	 0.8  	 4.0  	 3.3  	 1.0  
+
+	| 	 1.0  	 3.3  	 4.0  	 0.8  
+
+	-------	-------	-------	-------	----------
+
+  2	| 	-0.36 	-0.1  	-1.36 	
+
+
+
+Additional condition to test = 1 
+
+	|    -0.36  | > |    -1.36  | 		 => FALSE
+
+*** The system IS NOT STABLE ***. 
+
+The roots are:
+
+	 z1 =  -0.246 		 => modulus =   0.246
+	 z2 =  -1.527 +   0.957i => modulus =   1.802
+	 z3 =  -1.527 -   0.957i => modulus =   1.802
+
+--- Test Case 2 ---
+
+*****************************************
+
+Polynomial under test: z⁴ + 1.4z³ + 0.71z² + 0.154z + 0.012
+
+Polynomial order = 4
+
+Necessary conditions:
+
+	       P(z = 1)  > 0    =>      3.276  > 0         => TRUE
+	 (-1)⁴ P(z = -1) > 0    =>      0.168  > 0         => TRUE
+	            |an| > |a0| =>   |  1.0  | > |  0.012| => TRUE
+
+The necessary conditions are met. 
+
+It is necessary to build the Jury table.
+
+  Row		 Table
+
+  4	| 	 0.012	 0.154	 0.71 	 1.4  	 1.0  
+
+	| 	 1.0  	 1.4  	 0.71 	 0.154	 0.012
+
+	-------	-------	-------	-------	-------	----------
+
+  3	| 	-1.0  	-1.398	-0.701	-0.137
+
+	| 	-0.137	-0.701	-1.398	-1.0  
+
+	-------	-------	-------	-------	----------
+
+  2	| 	 0.981	 1.302	 0.51 	
+
+
+
+Additional condition to test = 2 
+
+	|    -1.0   | > |    -0.137 | 		 => TRUE
+	|     0.981 | > |     0.51  | 		 => TRUE
+
+The system is stable. The roots are:
+
+	 z1 =  -0.2   		 => modulus =   0.2  
+	 z2 =  -0.3   		 => modulus =   0.3  
+	 z3 =  -0.5   		 => modulus =   0.5  
+	 z4 =  -0.4   		 => modulus =   0.4  
+
+--- Test Cases for printing polynomials ---
+    z⁴ - 2z² + 5
+    z² + z + 1
+    -z² + 2.5z - 3
+    z² + 2z
+    5
+    0
+    0

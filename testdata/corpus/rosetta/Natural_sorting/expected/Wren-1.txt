@@ -1,0 +1,49 @@
+The 9 string lists, sorted 'naturally':
+
+'  ignore leading spaces: 2+0'
+'   ignore leading spaces: 2+1'
+' ignore leading spaces: 2-1'
+'ignore leading spaces: 2-2'
+
+'ignore m.a.s   spaces: 2+0'
+'ignore m.a.s    spaces: 2+1'
+'ignore m.a.s  spaces: 2-1'
+'ignore m.a.s spaces: 2-2'
+
+'Equiv.
+       spaces: 3+0'
+'Equiv.
+spaces: 3+1'
+'Equiv.	spaces: 3+2'
+'Equiv.
+       spaces: 3-1'
+spaces: 3-2'
+'Equiv. spaces: 3-3'
+
+'casE INDEPENENT: 3+0'
+'case INDEPENENT: 3+1'
+'caSE INDEPENENT: 3-1'
+'cASE INDEPENENT: 3-2'
+
+'foo100bar10baz0.txt'
+'foo100bar99baz0.txt'
+'foo1000bar99baz9.txt'
+'foo1000bar99baz10.txt'
+
+'The 39 steps'
+'The 40th step more'
+'Wanda'
+'The Wind in the Willows'
+
+'Equiv. y accents: 2+0'
+'Equiv. Y accents: 2+1'
+'Equiv. Ý accents: 2-1'
+'Equiv. ý accents: 2-2'
+
+'Ĳ ligatured ij'
+'no ligature'
+
+'Start with an s: 2+1'
+'Start with an ſ: 2-1'
+'Start with an ʒ: 2-2'
+'Start with an ß: 2+0'

@@ -1,0 +1,12 @@
+START !COMPOOL ('J73IO');
+PROGRAM FOREACH;
+BEGIN
+  "J73 has no iteration over the elements of a table; the loop runs over its index range"
+  TABLE WORDS (1:5) C 7 = 'enemy', 'lasagna', 'robust', 'below', 'wax';
+  FOR I : LBOUND(WORDS, 0) BY 1 WHILE I <= UBOUND(WORDS, 0);
+    BEGIN
+    PUTA(SYSOUT, WORDS(I), 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

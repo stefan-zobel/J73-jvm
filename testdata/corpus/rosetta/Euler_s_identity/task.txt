@@ -1,0 +1,2 @@
+Euler's identity
+https://rosettacode.org/wiki/Euler's_identity

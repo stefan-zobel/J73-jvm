@@ -1,0 +1,2 @@
+Unsorted: blue blue blue blue red white white red white red white blue
+Sorted: red red red white white white white blue blue blue blue blue

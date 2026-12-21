@@ -1,0 +1,12 @@
+First distance > 10 betweeen prime gaps:
+    16 between 7(4)11 and 23(6)29
+First distance > 100 betweeen prime gaps:
+    1718 between 113(14)127 and 1831(16)1847
+First distance > 1000 betweeen prime gaps:
+    1718 between 113(14)127 and 1831(16)1847
+First distance > 10000 betweeen prime gaps:
+    21042 between 9551(36)9587 and 30593(38)30631
+First distance > 100000 betweeen prime gaps:
+    141962 between 173359(70)173429 and 31397(72)31469
+First distance > 1000000 betweeen prime gaps:
+    1047576 between 396733(100)396833 and 1444309(102)1444411

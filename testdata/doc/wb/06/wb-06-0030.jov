@@ -1,0 +1,9 @@
+statement
+.
+.
+.
+XX = ZZ + 4 * SAMPLE'FUNC(IN'ARG);
+statement
+.
+.
+.

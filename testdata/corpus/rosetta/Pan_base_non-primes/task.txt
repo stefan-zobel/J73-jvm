@@ -1,0 +1,2 @@
+Pan base non-primes
+https://rosettacode.org/wiki/Pan_base_non-primes

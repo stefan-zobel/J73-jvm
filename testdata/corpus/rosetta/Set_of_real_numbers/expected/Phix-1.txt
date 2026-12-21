@@ -1,0 +1,15 @@
+0 in (0,1] u [0,2) : true
+1 in (0,1] u [0,2) : true
+2 in (0,1] u [0,2) : false
+
+0 in [0,2) n (1,2] : false
+1 in [0,2) n (1,2] : false
+2 in [0,2) n (1,2] : false
+
+0 in [0,3) - (0,1) : true
+1 in [0,3) - (0,1) : true
+2 in [0,3) - (0,1) : true
+
+0 in [0,3) - [0,1] : false
+1 in [0,3) - [0,1] : false
+2 in [0,3) - [0,1] : true

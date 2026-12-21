@@ -1,0 +1,12 @@
+TABLE SAMPLE (1 : 10) D;
+        BEGIN
+        ITEM TEST U 3;
+        ITEM GUESS U 4;
+        ITEM RESULT B;
+        CASE RESULT
+              BEGIN
+              (TRUE)  :  ITEM TCOUNT U 5;
+                         ITEM AVE U 3;
+              (FALSE) :  ITEM FCOUNT U 4;
+              END
+        END

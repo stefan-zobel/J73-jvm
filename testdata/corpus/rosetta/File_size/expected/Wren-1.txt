@@ -1,0 +1,1 @@
+'input.txt' has a a size of 26 bytes

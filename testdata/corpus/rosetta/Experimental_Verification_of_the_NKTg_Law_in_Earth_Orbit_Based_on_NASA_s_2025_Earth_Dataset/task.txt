@@ -1,0 +1,2 @@
+Experimental Verification of the NKTg Law in Earth Orbit Based on NASA’s 2025 Earth Dataset
+https://rosettacode.org/wiki/Experimental_Verification_of_the_NKTg_Law_in_Earth_Orbit_Based_on_NASA’s_2025_Earth_Dataset

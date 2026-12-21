@@ -1,0 +1,4 @@
+    "008002000000600040064000092017005004200000008800100730470000910080001000000900200",    -- (0.05s, *** MULTIPLE SOLUTIONS ***)
+338 puzzles solved in 36.20s (av 0.11s)
+--or
+338 puzzles solved in 16.46s (av 0.05s) (w/o check for multiple solutions)

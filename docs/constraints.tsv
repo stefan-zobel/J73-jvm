@@ -1,0 +1,295 @@
+id	class	cites	cases	note
+1.1/C1	program			a constraint on the complete program; a check processes each module as though it were submitted separately (1.1, Note)
+1.2.3/C1	static	1.2.3		
+1.3.2/C1	static	1.3.2		
+1.3.2/C2	commentary			parenthetical remark on 1.3.2/C1
+1.3.2/C3	commentary			parenthetical remark on 1.3.2/C1
+1.3.2/C4	program			external names of different modules meet only when the modules are bound together
+2.0/C1	static	2.0		
+2.1.1/C1	static	2.1.1		
+2.1.1/C2	static	2.1.1		
+2.1.1/C3	static	2.1.1		
+2.1.1.1/C1	static	2.1.1.1		
+2.1.1.1/C2	static	2.1.1.1		
+2.1.1.1/C3	static	2.1.1		
+2.1.1.2/C1	static	2.1.1.2		
+2.1.1.2/C2	static	2.1.1.2		
+2.1.1.2/C3	static	2.1.1		
+2.1.1.3/C1	static	2.1.1.3		
+2.1.1.3/C2	static	2.1.1.3		
+2.1.1.3/C3	static	2.1.1		
+2.1.1.4/C1	static	2.1.1.4		
+2.1.1.4/C2	static	2.1.1.4		
+2.1.1.4/C3	static	2.1.1		
+2.1.1.5/C1	static	2.1.1.5		
+2.1.1.5/C2	static	2.1.1.5		
+2.1.1.5/C3	static	2.1.1		
+2.1.1.6/C1	static	2.1.1.6		
+2.1.1.6/C2	static	2.1.1.6		
+2.1.1.6/C3	static	2.1.1.6		
+2.1.1.6/C4	static	2.1.1.6		
+2.1.1.6/C5	static	2.1.1		
+2.1.1.7/C1	static	2.1.1		
+2.1.2/C1	static	2.1.2		
+2.1.2/C2	static	2.1.2		
+2.1.2/C3	static	2.1.2		
+2.1.2/C4	static	2.1.2		
+2.1.2/C5	static	2.1.2		
+2.1.2/C6	static	2.1.2		
+2.1.2.1/C1	static	2.1.2.1		
+2.1.2.1/C2	static	2.1.2.1		
+2.1.2.1/C3	static	2.1.2.1		
+2.1.2.1/C4	static	2.1.2.1		
+2.1.2.1/C5	static	2.1.2.1		
+2.1.2.1/C6	static	2.1.2.1		
+2.1.2.1/C7	static	2.1.2.1		
+2.1.2.1/C8	static	2.1.2.1		
+2.1.2.2/C1	static	2.1.2.2		
+2.1.2.2/C2	static	2.1.2.2		
+2.1.2.2/C3	static	2.1.2.2		
+2.1.2.2/C4	static	2.1.2.2		
+2.1.2.3/C1	static	2.1.2		
+2.1.2.3/C2	static	2.1.2		
+2.1.2.3/C3	static	2.1.2.3		
+2.1.2.3/C4	static	2.1.2.3		
+2.1.2.3/C5	front-end			checked by the parser; a table body without an item declaration is a syntax error
+2.1.2.3/C6	static	2.1.2.3		
+2.1.2.3/C7	static	2.1.2.3		
+2.1.2.4/C1	static	2.1.2.4		
+2.1.2.4/C2	static	2.1.2.4		
+2.1.2.4/C3	static	2.1.2.4		
+2.1.2.4/C4	static	2.1.2.4		
+2.1.2.4/C5	static	2.1.2.4		
+2.1.2.4/C6	static	2.1.2.4		
+2.1.2.4/C7	static	2.1.2.4		
+2.1.2.4/C8	static	2.1.2.4		
+2.1.2.4/C9	static	2.1.2		
+2.1.2.4/C10	static	2.1.2		
+2.1.2.4/C11	static	2.1.2.4		
+2.1.2.4/C12	static	2.1.2.4		
+2.1.2.4/C13	static	2.1.2.4		
+2.1.2.4/C14	front-end			checked by the parser; a table body without an item declaration is a syntax error
+2.1.2.4/C15	static	2.1.2.4		
+2.1.2.4/C16	static	2.1.2.4		
+2.1.2.4/C17	commentary			a permission, not a restriction
+2.1.2.4/C18	commentary			a permission for implementations; this implementation imposes no restriction
+2.1.2.4/C19	static	2.1.2.4		
+2.1.4/C1	static	2.1.4		
+2.1.4/C2	static	2.1.4		
+2.1.4/C3	static	2.1.4		
+2.1.4/C4	static	2.1.4		
+2.1.4/C5	static	2.1.4		
+2.1.6/C1	static	2.1.6		
+2.1.6/C2	static	2.1.6		
+2.1.6/C3	static	2.1.6		
+2.1.6/C4	static	2.1.6		
+2.1.6/C5	static	2.1.6		
+2.1.6/C6	static	2.1.6		
+2.1.6/C7	static	2.1.6		
+2.1.6/C8	commentary			transcription marker, not a constraint
+2.2/C1	static	2.2		
+2.2/C2	static	2.2		
+2.2/C3	static	2.2		
+2.2/C4	commentary			introduces the characterizations of 2.2/C5
+2.2/C5	static	2.2		
+2.2/C6	static	2.2		
+2.2/C7	static	2.2		
+2.2/C8	static	2.2		
+2.2/C9	static	2.2		
+2.3/C1	static	2.3		
+2.4/C1	front-end			a quotation mark after the define-name begins the define-string (2.4), so no comment can stand there
+2.4/C2	static	2.4		
+2.4/C3	front-end			checked by the define layer when it reads the formal define parameter list
+2.4.1/C1	front-end			checked by the define layer when it expands a define-call
+2.4.1/C2	front-end			checked by the define layer when it expands a define-call
+2.4.1/C3	front-end			checked by the define layer when it expands a define-call
+2.4.1/C4	front-end			checked by the define layer when it expands a define-call
+2.4.1/C5	front-end			checked by the define layer when it expands a define-call
+2.4.1/C6	front-end			checked by the define layer when it expands a define-call
+2.5/C1	static	2.5		
+2.5.1/C1	static	2.5.1		
+2.5.1/C2	commentary			limits where 2.5.1/C1 is checked: only with a compool connection
+2.5.1/C3	static	2.5.1		
+2.5.1/C4	commentary			parenthetical remark on the preceding constraint
+2.5.2/C1	program			the DEF may be in another module
+2.5.2/C2	program			the DEF may be in another module
+2.5.2/C3	static	2.5.2		
+2.5.2/C4	program			the def-block-instantiation may be in another module
+2.5.2/C5	static	2.5.2		
+2.5.2/C6	commentary			parenthetical remark on the preceding constraint
+2.6/C1	static	2.6		
+2.6/C2	static	2.6		
+2.6/C3	static	2.6		
+2.6/C4	static	2.6		
+2.6/C5	static	2.6		
+2.6/C6	static	2.6		
+2.6/C7	static	2.6		
+2.6/C8	static	2.6		
+2.6/C9	static	2.6		
+3.0/C1	static	3.0		
+3.0/C2	commentary			limits where 3.0/C1 is checked; the names of declaration and definition are the same by construction
+3.1/C1	static	3.1		
+3.1/C2	commentary			restates 3.1/C1 and 3.2/C3
+3.1/C3	runtime			a call within the subroutine's own body is reported as a warning; whether it executes is known only at run time; checked by the interpreter
+3.1/C4	runtime			re-entrant invocation happens only at run time; the interpreter runs a single task, so a re-entrant invocation is a recursive one and is checked as such
+3.1/C5	front-end			checked by the parser
+3.2/C1	static	3.2		
+3.2/C2	static	3.2		
+3.2/C3	static	3.2		
+3.2/C4	commentary			restates 3.1/C1 and 3.2/C3
+3.2/C5	runtime			a call within the subroutine's own body is reported as a warning; whether it executes is known only at run time; checked by the interpreter
+3.2/C6	runtime			re-entrant invocation happens only at run time; the interpreter runs a single task, so a re-entrant invocation is a recursive one and is checked as such
+3.2/C7	runtime			whether the function name was assigned before the exit is known only at run time; checked by the interpreter
+3.3/C1	static	3.3		
+3.3/C2	static	3.3		
+3.3/C3	static	3.3		
+3.3/C4	static	3.3		
+3.3/C5	static	3.3		
+3.3/C6	static	3.3		
+3.3/C7	static	3.3		
+3.3/C8	static	3.3		
+3.3/C9	static	3.3		
+3.3/C10	commentary			extends 3.3/C9, which table equivalence (7.0) already covers
+3.3/C11	static	3.3		
+3.3/C12	static	3.3		
+3.3/C13	commentary			continues 3.3/C12
+3.3/C14	static	3.3		
+3.3/C15	static	3.3		
+3.3/C16	static	3.3		
+3.3/C17	static	3.3		
+3.4/C1	static	3.4		
+3.4/C2	static	3.4		
+3.4/C3	static	3.4		
+3.4/C4	static	5.1.1		
+4.1/C1	static	4.1		
+4.1/C2	static	4.1		
+4.1/C3	static	4.1		
+4.2/C1	static	4.2		
+4.2/C2	warning			assignments to a control variable in the controlled statement are reported as warnings
+4.2/C3	static	4.2		
+4.2/C4	static	4.2		
+4.2/C5	static	4.2		
+4.2/C6	static	4.2		
+4.2/C7	static	4.2		
+4.2/C8	static	4.2		
+4.2/C9	static	4.2		
+4.2/C10	static	4.2		
+4.3/C1	static	4.3		
+4.3/C2	static	4.3		
+4.4/C1	static	4.4		
+4.4/C2	runtime			checked when the selector's value is known at compile time; otherwise checked by the interpreter
+4.4/C3	static	4.4		
+4.4/C4	static	4.4		
+4.4/C5	static	4.4		
+4.4/C6	static	4.4		
+4.5/C1	static	4.5		
+4.5/C2	static	4.5		
+4.6/C1	static	4.6		
+4.7/C1	static	4.7		
+4.7/C2	static	4.7		
+4.7/C3	static	4.7		
+4.8/C1	static	4.8		
+4.9/C1	runtime			checked when the value is known at compile time; otherwise checked by the interpreter
+5.1.1/C1	runtime			checked for values known at compile time; otherwise checked by the interpreter
+5.1.1/C2	static	5.1.1		
+5.1.1/C3	static	5.1.1		
+5.1.1/C4	runtime			checked when the divisor is known at compile time; otherwise checked by the interpreter
+5.1.2/C1	runtime			checked for values known at compile time; otherwise checked by the interpreter
+5.1.2/C2	static	5.1		
+5.1.2/C3	static	5.1.2		
+5.1.2/C4	runtime			checked when the base is known at compile time; otherwise checked by the interpreter
+5.1.2/C5	static	5.1.2		
+5.1.2/C6	commentary			continues 5.1.2/C5
+5.1.2/C7	runtime			checked when the divisor is known at compile time; otherwise checked by the interpreter
+5.1.3/C1	runtime			checked for values known at compile time; otherwise checked by the interpreter
+5.1.3/C2	static	5.1		
+5.1.3/C3	static	5.1.3		
+5.1.3/C4	static	5.1.3		
+5.1.3/C5	runtime			checked when the divisor is known at compile time; otherwise checked by the interpreter
+5.2/C1	static	5.2		
+5.2/C2	static	5.2		
+5.2/C3	static	5.2		
+5.2/C4	static	5.2		
+5.2.1/C1	static	5.2.1		
+5.2.1/C2	static	5.2.1		
+5.2.1/C3	static	5.2.1		
+5.2.1/C4	static	5.2.1		
+5.2.2/C1	static	5.2.2		
+5.3/C1	static	5.2.1		
+5.3/C2	static	5.2.1		
+5.3/C3	static	5.2.1		
+5.3/C4	static	5.3		
+5.4/C1	static	5.2.1		
+5.4/C2	static	5.2.1		
+5.4/C3	static	5.2.1		
+5.4/C4	static	5.4		
+5.5/C1	static	5.2.1		
+5.5/C2	static	5.2.1		
+5.5/C3	static	5.2.1		
+5.5/C4	static	5.5		
+5.6/C1	static	5.2.1		
+5.6/C2	static	5.2.1		
+6.1/C1	static	6.1		
+6.1/C2	static	6.1		
+6.1/C3	static	6.1		
+6.1/C4	static	6.1		
+6.1/C5	static	6.1		
+6.1/C6	static	6.1		
+6.1/C7	runtime			checked when the index is known at compile time; otherwise checked by the interpreter
+6.1/C8	static	6.1		
+6.1/C9	static	6.1		
+6.1/C10	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.1/C11	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.1/C12	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.1/C13	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.1/C14	static	6.1		
+6.1/C15	commentary			refers to 3.2
+6.1/C16	vacuous			checked, but no program can violate it: a structure specifier is prohibited in an undimensioned table (2.1.2/C5), and a table type described by a dimensioned type is dimensioned
+6.1/C17	runtime			pointer values are known only at run time; checked by the interpreter
+6.1/C18	runtime			checked for the literal NULL; other pointer values are known only at run time; checked by the interpreter
+6.2/C1	static	6.2		
+6.2/C2	static	6.2		
+6.2/C3	static	6.2		
+6.2/C4	static	5.0		
+6.2/C5	static	6.2		
+6.3/C1	static	6.3		
+6.3.1/C1	commentary			leaves the value to the implementation; it restricts no program
+6.3.2/C1	static	6.3.2		
+6.3.2/C2	static	6.3.2		
+6.3.2/C3	runtime			checked when the argument and increment are known at compile time; otherwise checked by the interpreter
+6.3.2/C4	runtime			pointer values are known only at run time; checked by the interpreter
+6.3.3/C1	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.3.3/C2	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.3.4/C1	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.3.4/C2	runtime			checked when the position and length are known at compile time; otherwise checked by the interpreter
+6.3.5/C1	runtime			checked when the shift count is known at compile time; otherwise checked by the interpreter
+6.3.8/C1	static	6.3.8		
+6.3.8/C2	static	6.3.8		
+6.3.9/C1	static	6.3.9		
+8.1/C1	front-end			this implementation does not accept the substitute brackets, so the constraint cannot be violated
+8.1/C2	front-end			this implementation does not accept the substitute brackets, so the constraint cannot be violated
+8.2.1/C1	front-end			checked by the lexer
+8.3.1/C1	static	8.3.1		
+8.3.1/C2	static	8.3.1		
+8.3.1/C3	static	8.3.1		
+8.3.1/C4	static	8.3.1		
+8.4/C1	front-end			checked by the lexer
+8.4/C2	front-end			checked by the lexer
+8.5/C1	front-end			checked by the lexer
+8.5/C2	front-end			checked by the lexer
+9.1/C1	front-end			checked by the parser (directive placement)
+9.1/C2	static	9.1		
+9.1/C3	static	9.1		
+9.2.2/C1	front-end			checked by the token stream that carries out !SKIP, !BEGIN and !END
+9.3/C1	static	9.3		
+9.3/C2	static	9.3		
+9.4/C1	static	9.4		
+9.4/C2	static	9.4		
+9.5/C1	static	9.5		
+9.5/C2	static	9.5		
+9.6/C1	static	9.6		
+9.6/C2	static	9.6		
+9.7.2/C1	static	9.7.2		
+9.10/C1	static	9.10		
+9.11/C1	static	9.11		
+9.11/C2	static	9.11		

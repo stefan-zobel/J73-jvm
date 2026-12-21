@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM TWOSCOMP;
+BEGIN
+  "The two's complement of AA is its bits inverted, plus one. (* B 16 *) takes the rightmost
+   16 bits of the representation and (* S 15 *) reads 16 bits back as a value (7.0); the profile
+   represents negative integers in two's complement."
+  ITEM AA S 15 = 3;
+  ITEM NEG S 15;
+  NEG = 1 + (* S 15 *)(NOT (* B 16 *)(AA));
+  PUTI(SYSOUT, -AA, 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, NEG, 0);
+  ENDREC(SYSOUT);
+  PUTB(SYSOUT, (* B 16 *)(AA), 4, 4);
+  PUTX(SYSOUT, 1);
+  PUTB(SYSOUT, (* B 16 *)(NEG), 4, 4);
+  ENDREC(SYSOUT);
+END
+TERM

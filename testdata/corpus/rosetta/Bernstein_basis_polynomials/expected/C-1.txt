@@ -1,0 +1,26 @@
+Subprogram(1) examples:
+mono {1, 0, 0} --> bern {1, 1, 1}
+mono {1, 2, 3} --> bern {1, 2, 6}
+
+Subprogram(2) examples:
+p(0.25) = 1 (mono 1)
+p(7.50) = 1 (mono 1)
+q(0.25) = 1.6875 (mono 1.6875)
+q(7.50) = 184.75 (mono 184.75)
+
+Subprogram(3) examples:
+mono {1, 0, 0, 0} --> bern {1, 1, 1, 1}
+mono {1, 2, 3, 0} --> bern {1, 1.6666666666667, 3.3333333333333, 6}
+mono {1, 2, 3, 4} --> bern {1, 1.6666666666667, 3.3333333333333, 10}
+
+Subprogram(4) examples:
+p(0.25) = 1 (mono 1)
+p(7.50) = 1 (mono 1)
+q(0.25) = 1.6875 (mono 1.6875)
+q(7.50) = 184.75 (mono 184.75)
+r(0.25) = 1.75 (mono 1.75)
+r(7.50) = 1872.25 (mono 1872.25)
+
+Subprogram(5) examples:
+mono {1, 1, 1} --> bern {1, 1, 1, 1}
+mono {1, 2, 6} --> bern {1, 1.6666666666667, 3.3333333333333, 6}

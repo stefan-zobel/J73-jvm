@@ -1,0 +1,5 @@
+     TABLE STOCKS STATIC (1:10);
+         BEGIN
+         ITEM NAME C 6;
+         ITEM QUOTE C 3;
+         END

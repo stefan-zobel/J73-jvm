@@ -1,0 +1,7 @@
+the argument #1 is /usr/bin/a68g
+the argument #2 is ./Command-line_arguments.a68
+the argument #3 is -
+the argument #4 is 1
+the argument #5 is 2
+the argument #6 is 3
+the argument #7 is ...

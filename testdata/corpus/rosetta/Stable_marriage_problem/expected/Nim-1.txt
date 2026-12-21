@@ -1,0 +1,27 @@
+abe 💑 ivy
+bob 💑 cath
+col 💑 dee
+dan 💑 fay
+ed 💑 jan
+fred 💑 bea
+gav 💑 gay
+hal 💑 eve
+ian 💑 hope
+jon 💑 abi
+Current pair analysis:
+✓ Stable
+Swapping hal & abe partners
+abe 💑 eve
+bob 💑 cath
+col 💑 dee
+dan 💑 fay
+ed 💑 jan
+fred 💑 bea
+gav 💑 gay
+hal 💑 ivy
+ian 💑 hope
+jon 💑 abi
+Current pair analysis:
+💔 hal prefers eve over ivy
+💔 eve prefers hal over abe
+✗ Unstable

@@ -1,0 +1,2 @@
+Window management
+https://rosettacode.org/wiki/Window_management

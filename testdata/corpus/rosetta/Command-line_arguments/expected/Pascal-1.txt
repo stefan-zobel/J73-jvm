@@ -1,0 +1,6 @@
+./Commandlinearguments -c "alpha beta" -h "gamma"
+program was called from: /home/user/Documents/GitHub/rosettacode/Commandlinearguments
+argument 1 : -c
+argument 2 : alpha beta
+argument 3 : -h
+argument 4 : gamma

@@ -1,0 +1,21 @@
+DEFINE SWITCH ( A, B, C, D, E, F )
+
+     "IF !A;
+
+           GOTO !D;
+
+     ELSE
+
+           IF !B;
+
+                 GOTO !E;
+
+           ELSE
+
+                 IF !C;
+
+                       GOTO !F;
+
+                 ELSE
+
+                       GOTO ERROR(5);";

@@ -1,0 +1,11 @@
+ For sokoban level:
+ #######
+ #     #
+ #     #
+ #. #  #
+ #. $$ #
+ #.$$  #
+ #.#  @#
+ #######
+ ...solution is :
+ ulULLulDDurrrddlULrruLrUruLLLulD

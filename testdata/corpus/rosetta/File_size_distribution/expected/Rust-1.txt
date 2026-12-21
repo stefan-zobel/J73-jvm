@@ -1,0 +1,14 @@
+++ File size distribution for : .\Documents ++
+
+Files @ 0B            :  956
+Files > 1B  - 1,023B  : 3724
+Files > 1KB - 1,023KB : 4511
+Files > 1MB - 1,023MB :  930
+Files > 1GB - 1,023GB :    0
+Files > 1TB+          :    0
+
+Files encountered: 10121
+Directories traversed: 2057
+Total size of all files: 5264133277 KBs
+
+Run time: 1.5671626s

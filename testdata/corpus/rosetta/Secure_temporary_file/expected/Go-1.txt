@@ -1,0 +1,1 @@
+Wrote and read: Using temporary file: /tmp/foo054003078

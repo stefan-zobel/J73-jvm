@@ -1,0 +1,6 @@
+Version 1: simply stepping x:
+root found at x =  7.91830063542152E-012
+root found at x =  1.00000000001584E+000
+root found at x =  1.99999999993357E+000
+Version 2: secant method:
+Exact root found at x =  1.00000000000000E+000

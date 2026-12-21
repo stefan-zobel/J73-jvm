@@ -1,0 +1,22 @@
+input:
+((data "quoted data" 123 4.5)
+ (data (!@# (4.5) "(more" "data)")))
+
+parsed:
+((data "quoted data" 123 4.5) (data (!@# (4.5) "(more" "data)")))
+
+representation:
+main.list: 2 elements
+   main.list: 4 elements
+      string: data
+      main.qString: "quoted data"
+      int: 123
+      float64: 4.5
+   main.list: 2 elements
+      string: data
+      main.list: 4 elements
+         string: !@#
+         main.list: 1 elements
+            float64: 4.5
+         main.qString: "(more"
+         main.qString: "data)"

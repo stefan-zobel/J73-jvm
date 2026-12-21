@@ -1,0 +1,10 @@
+{
+ "task": "Gray code",
+ "url": "https://rosettacode.org/wiki/Gray_code",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Gray_code/a68/gray-code",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with B 5 items, XOR and SHIFTR; reproduces its output byte for byte"
+}

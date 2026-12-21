@@ -1,0 +1,5 @@
+The first 10 values of R are:
+ 1 3 7 12 18 26 35 45 56 69
+
+The first 40 values of ffr plus the first 960 values of ffs
+includes all integers from 1 to 1000 exactly once is true.

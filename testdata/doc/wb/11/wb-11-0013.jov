@@ -1,0 +1,19 @@
+IF READY;
+
+      GOTO ENABLE;
+
+ELSE
+
+      IF SET;
+
+            GOTO STEADY;
+
+      ELSE
+
+            IF GO;
+
+                  GOTO TAKEOFF;
+
+            ELSE
+
+                  GOTO ERROR(5);

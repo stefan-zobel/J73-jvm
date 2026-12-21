@@ -1,0 +1,9 @@
+ITEM FF F 24 = -0.1;             "equivalent to presetting
+                                      with (*F 24*) (-0.1)"
+ITEM RR F,R 24 = -0.1;           "-0.1 is rounded to a 24 bit
+                                      mantissa"
+ITEM TT F,T 24 = -0.1;           "-0.1 is truncated toward minus
+                                      infinity"
+CONSTANT ITEM CC F,R 24 = 2.5;
+ITEM JJ F,R 24 = CC + .3;        ".3 is converted to CC's type"
+IF RR > .3; ...                  ".3 is rounded to a 24 bit mantissa"

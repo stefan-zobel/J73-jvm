@@ -1,0 +1,3 @@
+test.exw line 9 error: not edible
+foodbox contains 1 item
+mmm... banana

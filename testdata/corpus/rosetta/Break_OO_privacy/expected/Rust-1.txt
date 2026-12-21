@@ -1,0 +1,6 @@
+Widget spawning. There are now 1 Widgets instantiated.
+Widget spawning. There are now 2 Widgets instantiated.
+Widget dying. There are now 1 Widgets instantiated.
+Widget spawning. There are now 2 Widgets instantiated.
+Widget dying. There are now 1 Widgets instantiated.
+Widget dying. There are now 0 Widgets instantiated.

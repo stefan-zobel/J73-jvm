@@ -1,0 +1,6 @@
+null
+true
+true
+true
+I'm a function with no explicit return value.
+null

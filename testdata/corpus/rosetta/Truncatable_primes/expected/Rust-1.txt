@@ -1,0 +1,2 @@
+Largest left truncatable prime is 998443
+Largest right truncatable prime is 739399

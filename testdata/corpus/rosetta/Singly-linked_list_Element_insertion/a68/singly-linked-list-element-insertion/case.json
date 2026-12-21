@@ -1,0 +1,8 @@
+{
+ "task": "Singly-linked list/Element insertion",
+ "url": "https://rosettacode.org/wiki/Singly-linked_list/Element_insertion",
+ "name": "singly-linked-list-element-insertion",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

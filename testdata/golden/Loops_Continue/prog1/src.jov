@@ -1,0 +1,18 @@
+START !COMPOOL ('J73IO');
+PROGRAM CONTINUE;
+BEGIN
+  "J73 has no continue statement: a GOTO to a label just before the END of the controlled
+   statement starts the next iteration (4.2, 4.7, 4.0)"
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTI(SYSOUT, I, 0);
+    IF I MOD 5 = 0;
+      BEGIN
+      ENDREC(SYSOUT);
+      GOTO NEXTITER;
+      END
+    PUTA(SYSOUT, ',', 1);
+  NEXTITER:
+    END
+END
+TERM

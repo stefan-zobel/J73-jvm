@@ -1,0 +1,10 @@
+The value 10 is encoded in base -2 as: 11110
+and is decoded back in base 10 as: 10
+
+The value 146 is encoded in base -3 as: 21102
+and is decoded back in base 10 as: 146
+
+The value 15 is encoded in base -10 as: 195
+and is decoded back in base 10 as: 15
+
+The string “Nim” is decoded from base -62 to base 10 as: 85732

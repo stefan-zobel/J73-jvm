@@ -1,0 +1,27 @@
+There are 24978 words in 'http://www.puzzlers.org/pub/wordlists/unixdict.txt' which can be represented by the digit key mapping.
+They require 22903 digit combinations to represent them.
+1473 digit combinations represent Textonyms.
+
+Top 8 in ambiguity:
+
+Count   Textonym  Words
+======  ========  =====
+   9         729  paw, pax, pay, paz, raw, ray, saw, sax, say
+   9         269  amy, any, bmw, bow, box, boy, cow, cox, coy
+   8        2273  acre, bard, bare, base, cape, card, care, case
+   8         726  pam, pan, ram, ran, sam, san, sao, scm
+   7        4663  gone, good, goof, home, hone, hood, hoof
+   7        7283  pate, pave, rate, rave, saud, save, scud
+   7         782  pta, pub, puc, pvc, qua, rub, sub
+   7         426  gam, gao, ham, han, ian, ibm, ibn
+
+Top 6 in length:
+
+Length  Textonym        Words
+======  ==============  =====
+  14    25287876746242  claustrophobia, claustrophobic
+  13     7244967473642  schizophrenia, schizophrenic
+  12      666628676342  onomatopoeia, onomatopoeic
+  11       49376746242  hydrophobia, hydrophobic
+  10        2668368466  contention, convention
+  10        6388537663  mettlesome, nettlesome

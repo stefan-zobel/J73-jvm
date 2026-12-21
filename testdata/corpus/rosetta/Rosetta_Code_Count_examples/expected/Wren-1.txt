@@ -1,0 +1,25 @@
+100 doors : 364 examples
+100 prisoners : 91 examples
+15 puzzle game : 90 examples
+15 puzzle solver : 32 examples
+2048 : 67 examples
+21 game : 52 examples
+24 game : 114 examples
+24 game/Solve : 65 examples
+4-rings or 4-squares puzzle : 75 examples
+9 billion names of God the integer : 69 examples
+99 bottles of beer : 387 examples
+A+B : 311 examples
+Abbreviations, automatic : 63 examples
+Abbreviations, easy : 51 examples
+Abbreviations, simple : 48 examples
+ABC correlation : 38 examples
+ABC problem : 158 examples
+ABC words : 64 examples
+Abelian sandpile model : 44 examples
+Abelian sandpile model/Identity : 30 examples
+Abstract type : 96 examples
+Abundant odd numbers : 72 examples
+Abundant, deficient and perfect number classifications : 111 examples
+Accumulator factory : 116 examples
+Achilles numbers : 30 examples

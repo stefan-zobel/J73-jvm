@@ -1,0 +1,2 @@
+Walsh matrix
+https://rosettacode.org/wiki/Walsh_matrix

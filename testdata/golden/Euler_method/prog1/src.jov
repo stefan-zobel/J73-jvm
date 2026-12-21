@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM EULER;
+BEGIN
+  "Euler's method for y' = SLOPE(t, y) with Newton's law of cooling as SLOPE. The function is
+   passed to APPROXIMATE as a subroutine parameter (3.0, 3.3)."
+  ITEM FINAL F;
+
+  FINAL = APPROXIMATE(COOLING, 100.0, 0.0, 100.0, 10.0);
+
+  PROC APPROXIMATE(SLOPE, YSTART, TSTART, TEND, STEP) F;
+  BEGIN
+    PROC SLOPE(TIME, VALUE) F;
+      BEGIN
+      ITEM TIME F;
+      ITEM VALUE F;
+      END
+    ITEM YSTART F;
+    ITEM TSTART F;
+    ITEM TEND F;
+    ITEM STEP F;
+    ITEM YY F;
+    ITEM TT F;
+    YY = YSTART;
+    TT = TSTART;
+    WHILE TT < TEND;
+      BEGIN
+      PUTF(SYSOUT, TT, 6, 3);
+      PUTA(SYSOUT, ': ', 2);
+      PUTF(SYSOUT, YY, 7, 3);
+      ENDREC(SYSOUT);
+      YY = YY + STEP * SLOPE(TT, YY);
+      TT = TT + STEP;
+      END
+    PUTA(SYSOUT, 'done', 4);
+    ENDREC(SYSOUT);
+    APPROXIMATE = YY;
+  END
+
+  PROC COOLING(TIME, VALUE) F;
+  BEGIN
+    ITEM TIME F;
+    ITEM VALUE F;
+    COOLING = -0.07 * (VALUE - 20.0);
+  END
+END
+TERM

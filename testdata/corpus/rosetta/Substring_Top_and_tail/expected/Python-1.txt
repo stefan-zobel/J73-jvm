@@ -1,0 +1,3 @@
+['nights', 'knight', 'night']
+['ocks', 'sock', 'ock']
+['rooms', 'broom', 'room']

@@ -1,0 +1,14 @@
+10e18
+//658 small counts out of 1000000000
+there are 118226055080025491  1s 
+there are 881773944919974509 89s 
+
+real	5m54.431s
+user	5m53.977s
+
+10e14
+there are 13770853279685  1s
+there are 86229146720315 89s
+
+real  0m2.699s
+user  0m2.693s

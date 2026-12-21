@@ -1,0 +1,2 @@
+Currying
+https://rosettacode.org/wiki/Currying

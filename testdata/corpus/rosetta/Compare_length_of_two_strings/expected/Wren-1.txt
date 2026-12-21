@@ -1,0 +1,26 @@
+Comparison by codepoints:
+niño : length 4
+nino : length 4
+
+Comparison by bytes:
+niño : length 5
+nino : length 4
+
+Comparison by grapheme clusters:
+niño : length 4
+nino : length 4
+
+Comparison by codepoints:
+👨‍👩‍👧‍👦 : length 7
+🤔🇺🇸 : length 3
+
+Comparison by bytes:
+👨‍👩‍👧‍👦 : length 25
+🤔🇺🇸 : length 12
+
+Comparison by grapheme clusters:
+🤔🇺🇸 : length 2
+👨‍👩‍👧‍👦 : length 1
+
+Sorting in descending order by length in codepoints:
+[abcd, 123456789, abcdef, 1234567] -> [123456789, 1234567, abcdef, abcd]

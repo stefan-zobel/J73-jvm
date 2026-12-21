@@ -1,0 +1,2 @@
+Pierpont primes
+https://rosettacode.org/wiki/Pierpont_primes

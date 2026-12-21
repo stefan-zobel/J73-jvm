@@ -1,0 +1,14 @@
+" Run-time constraint 3.1/C3 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT31C3;
+BEGIN
+  ITEM NN S 15 = 2;
+  COUNT;
+  PROC COUNT;
+    BEGIN
+    NN = NN - 1;
+    IF NN > 0;
+      COUNT;
+    END
+END
+TERM

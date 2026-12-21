@@ -1,0 +1,6 @@
+Numbers of pairs found: 158
+mn, nm
+map, pam
+saw, was
+deep, peed
+door, rood

@@ -1,0 +1,4 @@
+name: Rocket Skates
+year: 1974
+price:        15.25
+color: red

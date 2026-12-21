@@ -1,0 +1,3 @@
+The first 20 super-Poulet numbers are: [341, 1387, 2047, 2701, 3277, 4033, 4369, 4681, 5461, 7957, 8321, 10261, 13747, 14491, 15709, 18721, 19951, 23377, 31417, 31609]
+The first super-Poulet number over 1 million is the 109th one, which is 1016801
+The first super-Poulet number over 10 million is the 317th one, which is 10031653

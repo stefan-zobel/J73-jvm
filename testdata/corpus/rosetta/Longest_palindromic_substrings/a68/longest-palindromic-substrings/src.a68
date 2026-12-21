@@ -1,0 +1,86 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Longest palindromic substrings", ALGOL 68 solution longest-palindromic-substrings.alg.
+  https://rosettacode.org/wiki/Longest_palindromic_substrings#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/longest-palindromic-substrings.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin { find the longest palindromic substring of a string }
+    { returns the length of s }
+    op   LENGTH = ( string s )int: ( UPB s + 1 ) - LWB s;
+    { returns s right-padded with blanks to at least w characters or s if it is already wide enough }
+    prio PAD = 1;
+    op   PAD = ( string s, int w )string:
+         begin
+            string result := s;
+            while LENGTH result < w do result +:= " " od;
+            result
+         end { PAD } ;
+    { returns the longest palindromic substring of s }
+    {         if there are multiple substrings with the longest length, the leftmost is returned }
+    proc longest_palindromic_substring = ( string s )string:
+         if   LENGTH s < 2
+         then s
+         else
+            int lwb_s = LWB s;
+            int upb_s = UPB s;
+            string result := s[ lwb_s ];
+            if s[ lwb_s + 1 ] = s[ lwb_s ] then
+                { the first two characters are a palindrome }
+                result +:= s[ lwb_s + 1 ]
+            fi;
+            for i from lwb_s + 1 to upb_s - 1 do
+                int  p_start := i;
+                int  p_end   := i + 1;
+                if  if   s[ i - 1 ] = s[ i + 1 ] then
+                         { odd length palindrome at i - 1 }
+                         p_start -:= 1;
+                         true
+                    elif s[ i ] = s[ i + 1 ] then
+                         { even length palindrome at i }
+                         true
+                    else false
+                    fi
+                then
+                    { have a palindrome at p start : p end }
+                    { attempt to enlarge the range }
+                    while if   p_start = lwb_s OR p_end = upb_s
+                          then false
+                          else s[ p_start - 1 ] = s[ p_end + 1 ]
+                          fi
+                    do    { can extend he palindrome }
+                          p_start -:= 1;
+                          p_end   +:= 1
+                    od;
+                    if ( p_end + 1 ) - p_start > LENGTH result
+                    then
+                        { have a longer palindrome }
+                        result := s[ p_start : p_end ]
+                    fi
+                fi
+            od;
+            result
+         fi { longest palindromic substring } ;
+    { finds the longest palindromic substring of s and checks it is the expacted value }
+    proc test = ( string s, expected_value )void:
+         begin
+            string palindrome = longest_palindromic_substring( s );
+            print( ( ( """" + s + """" ) PAD 38, " -> ", ( """" + palindrome + """" ) PAD 36
+                   , if palindrome = expected_value then "" else " NOT " + expected_value + " ???" fi
+                   , newline
+                   )
+                 )
+         end { test longest palindromic substring } ;
+    test( "three old rotators",                 "rotator"                     );
+    test( "never reverse",                      "ever reve"                   );
+    test( "stable was I ere I saw elbatrosses", "table was I ere I saw elbat" );
+    test( "abracadabra",                        "aca"                         );
+    test( "drome",                              "d"                           );
+    test( "x",                                  "x"                           );
+    test( "the abbatial palace",                "abba"                        );
+    test( "",                                   ""                            );
+    test( "abcc",                               "cc"                          );
+    test( "abbccc",                             "ccc"                         )
+end
+)

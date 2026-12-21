@@ -1,0 +1,2 @@
+% ./HashFromTwoArrays
+Length of hash table: 3

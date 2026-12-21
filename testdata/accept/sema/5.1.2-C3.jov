@@ -1,0 +1,2 @@
+ITEM F1 F;
+ITEM F2 F = F1;

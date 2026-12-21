@@ -1,0 +1,4 @@
+List monad and set comprehension - parallel routes:
+
+    mcNuggetsByListMonad -> 43
+mcNuggetsByComprehension -> 43

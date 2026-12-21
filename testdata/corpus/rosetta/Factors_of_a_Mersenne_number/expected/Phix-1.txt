@@ -1,0 +1,28 @@
+M2 is prime
+M3 is prime
+M4 is not prime
+M5 is prime
+M7 is prime
+A factor of M11 is 23
+M13 is prime
+M17 is prime
+M19 is prime
+A factor of M23 is 47
+A factor of M29 is 233
+M31 is prime
+A factor of M37 is 223
+A factor of M41 is 13367
+A factor of M43 is 431
+A factor of M47 is 2351
+A factor of M53 is 6361
+A factor of M59 is 179951
+A factor of M67 is 193707721
+A factor of M71 is 228479
+A factor of M73 is 439
+A factor of M79 is 2687
+A factor of M83 is 167
+A factor of M929 is 13007
+A factor of M937 is 28111
+A factor of M941 is 7529
+A factor of M953 is 343081
+A factor of M967 is 23209

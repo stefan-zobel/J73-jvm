@@ -1,0 +1,2 @@
+ITEM S1 STATUS (V(AA), V(BB));
+ITEM S2 STATUS (V(AA), V(BB)) = S1;

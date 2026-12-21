@@ -1,0 +1,50 @@
+Base = 10
+dgtNumber 0 = 0 in Base 0
+dgtNumber 1 = 1 in Base 1
+dgtNumber 2 = 2 in Base 2
+dgtNumber 3 = 3 in Base 3
+dgtNumber 4 = 4 in Base 4
+dgtNumber 5 = 5 in Base 5
+dgtNumber 6 = 6 in Base 6
+dgtNumber 7 = 7 in Base 7
+dgtNumber 8 = 8 in Base 8
+dgtNumber 9 = 9 in Base 9
+dgtNumber 89 = 89 in Base 89
+dgtNumber 135 = 135 in Base 135
+dgtNumber 175 = 175 in Base 175
+dgtNumber 518 = 518 in Base 518
+dgtNumber 598 = 598 in Base 598
+dgtNumber 1306 = 1306 in Base 1306
+dgtNumber 1676 = 1676 in Base 1676
+dgtNumber 2427 = 2427 in Base 2427
+dgtNumber 2646798 = 2646798 in Base 2646798
+2646799 increments and found 19
+   0.008 s
+
+Base = 11
+dgtNumber 0 = 0 in Base 0
+dgtNumber 1 = 1 in Base 1
+dgtNumber 2 = 2 in Base 2
+dgtNumber 3 = 3 in Base 3
+dgtNumber 4 = 4 in Base 4
+dgtNumber 5 = 5 in Base 5
+dgtNumber 6 = 6 in Base 6
+dgtNumber 7 = 7 in Base 7
+dgtNumber 8 = 8 in Base 8
+dgtNumber 9 = 9 in Base 9
+dgtNumber 10 = 10 in Base A
+dgtNumber 27 = 27 in Base 25
+dgtNumber 39 = 39 in Base 36
+dgtNumber 109 = 109 in Base 9A
+dgtNumber 126 = 126 in Base 105
+dgtNumber 525 = 525 in Base 438
+dgtNumber 580 = 580 in Base 488
+dgtNumber 735 = 735 in Base 609
+dgtNumber 1033 = 1033 in Base 85A
+dgtNumber 1044 = 1044 in Base 86A
+dgtNumber 2746 = 2746 in Base 2077
+dgtNumber 59178 = 59178 in Base 40509
+dgtNumber 63501 = 63501 in Base 43789
+dgtNumber 100173171 = 100173171 in Base 515AA64A
+100173172 increments and found 24
+   0.294 s

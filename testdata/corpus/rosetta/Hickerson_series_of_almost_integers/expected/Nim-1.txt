@@ -1,0 +1,17 @@
+Fractional part of h(1) is 0.04068..., so h(1) is nearly an integer.
+Fractional part of h(2) is 0.00278..., so h(2) is nearly an integer.
+Fractional part of h(3) is 0.99629..., so h(3) is nearly an integer.
+Fractional part of h(4) is 0.99874..., so h(4) is nearly an integer.
+Fractional part of h(5) is 0.00152..., so h(5) is nearly an integer.
+Fractional part of h(6) is 0.00125..., so h(6) is nearly an integer.
+Fractional part of h(7) is 0.99873..., so h(7) is nearly an integer.
+Fractional part of h(8) is 0.99791..., so h(8) is nearly an integer.
+Fractional part of h(9) is 0.00162..., so h(9) is nearly an integer.
+Fractional part of h(10) is 0.00527..., so h(10) is nearly an integer.
+Fractional part of h(11) is 0.99755..., so h(11) is nearly an integer.
+Fractional part of h(12) is 0.98157..., so h(12) is nearly an integer.
+Fractional part of h(13) is 0.00125..., so h(13) is nearly an integer.
+Fractional part of h(14) is 0.08453..., so h(14) is nearly an integer.
+Fractional part of h(15) is 0.03744..., so h(15) is nearly an integer.
+Fractional part of h(16) is 0.51308..., so h(16) is not nearly an integer.
+Fractional part of h(17) is 0.45799..., so h(17) is not nearly an integer.

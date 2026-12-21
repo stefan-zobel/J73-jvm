@@ -1,0 +1,16 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "2.5.1",
+  "2.5.2",
+  "2.1.4",
+  "9.1"
+ ],
+ "units": [
+  "SETTINGS.jov"
+ ],
+ "note": "A block declared with REF and presets in a compool and created with DEF BLOCK INSTANCE in a procedure module; the presets come from the REF declaration (2.5.1)."
+}

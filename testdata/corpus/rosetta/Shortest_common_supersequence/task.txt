@@ -1,0 +1,2 @@
+Shortest common supersequence
+https://rosettacode.org/wiki/Shortest_common_supersequence

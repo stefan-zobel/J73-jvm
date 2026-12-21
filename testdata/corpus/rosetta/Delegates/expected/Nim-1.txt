@@ -1,0 +1,3 @@
+Without any delegate: default implementation
+With a delegate which desn’t provide the “thing” method: default implementation
+With a delegate which provided the “thing” method: delegate implementation

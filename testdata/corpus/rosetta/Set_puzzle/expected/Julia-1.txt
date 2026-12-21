@@ -1,0 +1,66 @@
+ Dealt 9 cards:
+    ("green", "one", "oval", "open")
+    ("green", "three", "diamond", "open")
+    ("purple", "one", "diamond", "striped")
+    ("purple", "three", "oval", "solid")
+    ("red", "two", "diamond", "open")
+    ("red", "one", "oval", "striped")
+    ("green", "one", "squiggle", "striped")
+    ("green", "two", "oval", "solid")
+    ("purple", "two", "squiggle", "open")
+ 
+ Formed these cards into 4 sets:
+    ("green", "three", "diamond", "open")
+    ("green", "one", "squiggle", "striped")
+    ("green", "two", "oval", "solid")
+ 
+    ("purple", "one", "diamond", "striped")
+    ("purple", "three", "oval", "solid")
+    ("purple", "two", "squiggle", "open")
+ 
+    ("purple", "one", "diamond", "striped")
+    ("red", "one", "oval", "striped")
+    ("green", "one", "squiggle", "striped")
+ 
+    ("purple", "three", "oval", "solid")
+    ("red", "two", "diamond", "open")
+    ("green", "one", "squiggle", "striped")
+ 
+ Dealt 12 cards:
+    ("red", "one", "squiggle", "open")
+    ("green", "one", "diamond", "striped")
+    ("red", "two", "oval", "solid")
+    ("green", "three", "squiggle", "striped")
+    ("green", "three", "squiggle", "open")
+    ("red", "one", "oval", "solid")
+    ("purple", "two", "oval", "striped")
+    ("green", "two", "oval", "striped")
+    ("green", "three", "oval", "open")
+    ("purple", "two", "diamond", "open")
+    ("purple", "three", "diamond", "striped")
+    ("purple", "two", "squiggle", "solid")
+ 
+ Formed these cards into 6 sets:
+    ("red", "one", "squiggle", "open")
+    ("green", "three", "squiggle", "striped")
+    ("purple", "two", "squiggle", "solid")
+ 
+    ("red", "one", "squiggle", "open")
+    ("green", "three", "oval", "open")
+    ("purple", "two", "diamond", "open")
+ 
+    ("green", "one", "diamond", "striped")
+    ("green", "three", "squiggle", "striped")
+    ("green", "two", "oval", "striped")
+ 
+    ("green", "three", "squiggle", "striped")
+    ("red", "one", "oval", "solid")
+    ("purple", "two", "diamond", "open")
+ 
+    ("red", "one", "oval", "solid")
+    ("purple", "two", "oval", "striped")
+    ("green", "three", "oval", "open")
+ 
+    ("purple", "two", "oval", "striped")
+    ("purple", "two", "diamond", "open")
+    ("purple", "two", "squiggle", "solid")

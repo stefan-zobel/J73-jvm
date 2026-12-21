@@ -1,0 +1,137 @@
+START !COMPOOL ('J73IO');
+PROGRAM CALENDAR;
+BEGIN
+  "A calendar of a year for a page of a given width: as many months side by
+   side as fit (1, 2, 3, 4, 6 or 12), each a block of 8 lines of 20
+   characters."
+  TABLE MONTHNAMES (1:12) C 9 = 'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December';
+  TABLE DAYS (1:12) S 15 = 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31;
+  TABLE TT (1:12) S 15 = 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4;
+  TABLE MBLOCK (1:12, 1:8) C 20;
+  ITEM LINE C 200;
+  CALENDAR(1969, 80);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  CALENDAR(1969, 132);
+
+  PROC LEAP (YY) B 1;
+    BEGIN
+    ITEM YY S 15;
+    LEAP = YY MOD 4 = 0 AND (YY MOD 100 <> 0 OR YY MOD 400 = 0);
+    END
+
+  PROC DAYSIN (YY, MM) S 15;
+    BEGIN
+    ITEM YY S 15;
+    ITEM MM S 15;
+    DAYSIN = DAYS(MM);
+    IF MM = 2 AND LEAP(YY);
+      DAYSIN = 29;
+    END
+
+  "The day of the week of YY-MM-DD, 0 for Sunday"
+  PROC WEEKDAY (YY, MM, DD) S 15;
+    BEGIN
+    ITEM YY S 15;
+    ITEM MM S 15;
+    ITEM DD S 15;
+    ITEM YR S 15;
+    YR = YY;
+    IF MM < 3;
+      YR = YR - 1;
+    WEEKDAY = (YR + YR / 4 - YR / 100 + YR / 400 + TT(MM) + DD) MOD 7;
+    END
+
+  "Writes TEXT (of NN characters) centered in WIDTH, without trailing blanks"
+  PROC PUTCENTERED (TEXT, NN, WIDTH);
+    BEGIN
+    ITEM TEXT C 20;
+    ITEM NN S 15;
+    ITEM WIDTH S 15;
+    PUTX(SYSOUT, (WIDTH - NN) / 2);
+    PUTA(SYSOUT, TEXT, NN);
+    ENDREC(SYSOUT);
+    END
+
+  "MBLOCK(MM, 1:8): the lines of the month MM of the year YY"
+  PROC MONTHBLOCK (YY, MM);
+    BEGIN
+    ITEM YY S 15;
+    ITEM MM S 15;
+    ITEM NN S 15;
+    ITEM ROW S 15;
+    ITEM COL S 15;
+    FOR R : 1 BY 1 WHILE R <= 8;
+      MBLOCK(MM, R) = ' ';
+    NN = 9;
+    WHILE BYTE(MONTHNAMES(MM), NN - 1, 1) = ' ';
+      NN = NN - 1;
+    BYTE(MBLOCK(MM, 1), (20 - NN) / 2, NN) = MONTHNAMES(MM);
+    MBLOCK(MM, 2) = 'Su Mo Tu We Th Fr Sa';
+    ROW = 3;
+    COL = 3 * WEEKDAY(YY, MM, 1);
+    FOR D : 1 BY 1 WHILE D <= DAYSIN(YY, MM);
+      BEGIN
+      IF D >= 10;
+        BYTE(MBLOCK(MM, ROW), COL, 1) = BYTE('0123456789', D / 10, 1);
+      BYTE(MBLOCK(MM, ROW), COL + 1, 1) = BYTE('0123456789', D MOD 10, 1);
+      COL = COL + 3;
+      IF COL > 20;
+        BEGIN
+        ROW = ROW + 1;
+        COL = 0;
+        END
+      END
+    END
+
+  PROC CALENDAR (YY, WIDTH);
+    BEGIN
+    ITEM YY S 15;
+    ITEM WIDTH S 15;
+    CONSTANT TABLE CHOICES (1:5) S 15 = 2, 3, 4, 6, 12;
+    ITEM PERROW S 15;
+    ITEM GAP S 15;
+    ITEM USED S 15;
+    ITEM MARGIN S 15;
+    ITEM COL S 15;
+    PERROW = 1;
+    FOR K : 1 BY 1 WHILE K <= 5;
+      IF 20 * CHOICES(K) + (CHOICES(K) - 1) <= WIDTH;
+        PERROW = CHOICES(K);
+    GAP = 0;
+    IF PERROW > 1;
+      BEGIN
+      GAP = (WIDTH - 20 * PERROW) / (PERROW - 1);
+      IF GAP > 4;
+        GAP = 4;
+      END
+    USED = 20 * PERROW + GAP * (PERROW - 1);
+    MARGIN = (WIDTH - USED) / 2;
+    PUTCENTERED('[Snoopy picture]', 16, WIDTH);
+    ENDREC(SYSOUT);
+    PUTCENTERED('1969', 4, WIDTH);
+    FOR M : 1 BY 1 WHILE M <= 12;
+      MONTHBLOCK(YY, M);
+    FOR F : 1 BY PERROW WHILE F <= 12;
+      BEGIN
+      ENDREC(SYSOUT);
+      FOR R : 1 BY 1 WHILE R <= 8;
+        BEGIN
+        LINE = ' ';
+        COL = MARGIN;
+        FOR M : F BY 1 WHILE M <= F + PERROW - 1;
+          BEGIN
+          IF M > F;
+            COL = COL + GAP;
+          BYTE(LINE, COL, 20) = MBLOCK(M, R);
+          COL = COL + 20;
+          END
+        "PUTA with width 0 drops the trailing blanks"
+        PUTA(SYSOUT, LINE, 0);
+        ENDREC(SYSOUT);
+        END
+      END
+    END
+END
+TERM

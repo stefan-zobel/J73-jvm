@@ -1,0 +1,1 @@
+    Writeln(modInv(42,2017));

@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTILOOP;
+BEGIN
+  "Three arrays as the items of one parallel table: an entry holds the I-th element of each,
+   and each item is laid out in a block of words of its own (2.1.2.2)"
+  TABLE TRIPLES (1:3) PARALLEL;
+    BEGIN
+    ITEM XX C 1 = 'a', 'b', 'c';
+    ITEM YY C 1 = 'A', 'B', 'C';
+    ITEM ZZ U 8 = 1, 2, 3;
+    END
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PUTA(SYSOUT, XX(I), 1);
+    PUTA(SYSOUT, YY(I), 1);
+    PUTI(SYSOUT, ZZ(I), 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

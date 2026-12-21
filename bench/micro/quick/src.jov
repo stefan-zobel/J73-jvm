@@ -1,0 +1,71 @@
+START !COMPOOL ('J73IO');
+PROGRAM QUICKB;
+BEGIN
+  CONSTANT ITEM MAXN S 31 = 1000000;
+  TABLE VALS (0 : MAXN - 1) S 31;
+  ITEM NN S 31;
+  ITEM SEED S 63 = 12345;
+  ITEM CHECK S 63 = 0;
+  NN = ARGN(MAXN);
+  FOR I : 0 BY 1 WHILE I < NN;
+    BEGIN
+    SEED = (SEED * 1103515245 + 12345) MOD 2147483648;
+    VALS(I) = (* S 31 *)(SEED MOD 1000000);
+    END
+  SORT(0, NN - 1);
+  FOR I : 0 BY 1 WHILE I < NN;
+    CHECK = (CHECK * 31 + VALS(I)) MOD 1000000007;
+  PUTI(SYSOUT, CHECK, 0);
+  ENDREC(SYSOUT);
+
+  PROC SORT REC (LO, HI);
+    BEGIN
+    ITEM LO S 31;
+    ITEM HI S 31;
+    ITEM PIVOT S 31;
+    ITEM II S 31;
+    ITEM JJ S 31;
+    ITEM TMP S 31;
+    IF LO >= HI;
+      RETURN;
+    PIVOT = VALS((LO + HI) / 2);
+    II = LO;
+    JJ = HI;
+    WHILE II <= JJ;
+      BEGIN
+      WHILE VALS(II) < PIVOT;
+        II = II + 1;
+      WHILE VALS(JJ) > PIVOT;
+        JJ = JJ - 1;
+      IF II <= JJ;
+        BEGIN
+        TMP = VALS(II);
+        VALS(II) = VALS(JJ);
+        VALS(JJ) = TMP;
+        II = II + 1;
+        JJ = JJ - 1;
+        END
+      END
+    SORT(LO, JJ);
+    SORT(II, HI);
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

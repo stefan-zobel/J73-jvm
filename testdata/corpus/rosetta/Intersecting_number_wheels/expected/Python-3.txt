@@ -1,0 +1,19 @@
+Intersecting Number Wheel group:
+  {'A': '123'}
+  Generates:
+   1 2 3 1 2 3 1 2 3 1 2 3 1 2 3 1 2 3 1 2 ...
+
+Intersecting Number Wheel group:
+  {'A': '1B2', 'B': '34'}
+  Generates:
+   1 3 2 1 4 2 1 3 2 1 4 2 1 3 2 1 4 2 1 3 ...
+
+Intersecting Number Wheel group:
+  {'A': '1DD', 'D': '678'}
+  Generates:
+   1 6 7 1 8 6 1 7 8 1 6 7 1 8 6 1 7 8 1 6 ...
+
+Intersecting Number Wheel group:
+  {'A': '1BC', 'B': '34', 'C': '5B'}
+  Generates:
+   1 3 5 1 4 3 1 4 5 1 3 4 1 3 5 1 4 3 1 4 ...

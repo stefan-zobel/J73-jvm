@@ -1,0 +1,2 @@
+Clipboard manager/display
+https://rosettacode.org/wiki/Clipboard_manager/display

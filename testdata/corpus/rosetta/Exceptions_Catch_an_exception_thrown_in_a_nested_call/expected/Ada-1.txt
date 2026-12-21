@@ -1,0 +1,3 @@
+Procedure Foo caught exception U0
+
+raised EXCEPTIONS_FROM_NESTED_CALLS.U1 : exceptions_from_nested_calls.adb:13

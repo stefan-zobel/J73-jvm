@@ -1,0 +1,13 @@
+-- 10 --
+     1 Ancestors  : [ 7 ]
+     5 Descendants: [ 21 25 30 32 36 ]
+
+-- 46 --
+     3 Ancestors  : [ 7 10 25 ]
+   557 Descendants: [ 129 205 ... 19131876 ]
+
+-- 99 --
+     1 Ancestors  : [ 17 ]
+ 38257 Descendants: [ 194 1869 ... 5559060566555523 ]
+
+546986 total descendants

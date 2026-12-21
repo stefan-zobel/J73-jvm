@@ -1,0 +1,11 @@
+OUTERLOOP: FOR 1 : 1 to 100;     [sic]
+
+      INNERLOOP: FOR J : 1 TO 100;
+
+            BEGIN
+
+            SUM = SUM + COUNT (I, J);
+
+            IF SUM > IMAX;
+
+                  EXIT OUTERLOOP;

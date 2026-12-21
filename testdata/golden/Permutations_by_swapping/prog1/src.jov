@@ -1,0 +1,88 @@
+START !COMPOOL ('J73IO');
+PROGRAM HEAPPERMS;
+BEGIN
+  "Heap's algorithm: each permutation differs from the one before by one swap, so the sign
+   alternates. The three parameter bindings of 3.3 appear once each: SWAP receives two table
+   entries bound by reference, SHOW receives the table bound by value, and SIGN delivers the
+   sign text through result binding."
+  TABLE PERM (0:3) S 15;
+  TABLE COUNTS (0:3) S 15;
+
+  HEAP(3);
+  ENDREC(SYSOUT);
+  HEAP(4);
+
+  PROC HEAP(SIZE);
+  BEGIN
+    ITEM SIZE S 15;
+    ITEM PLUS B 1;
+    ITEM LEVEL S 15;
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      BEGIN
+      PERM(K) = K;
+      COUNTS(K) = 0;
+      END
+    SHOW(PERM, SIZE, TRUE);
+    PLUS = FALSE;
+    LEVEL = 0;
+    WHILE LEVEL < SIZE;
+      IF COUNTS(LEVEL) < LEVEL;
+        BEGIN
+        IF LEVEL MOD 2 = 0;
+          SWAP(: PERM(0), PERM(LEVEL));
+        ELSE
+          SWAP(: PERM(COUNTS(LEVEL)), PERM(LEVEL));
+        SHOW(PERM, SIZE, PLUS);
+        PLUS = NOT PLUS;
+        COUNTS(LEVEL) = COUNTS(LEVEL) + 1;
+        LEVEL = 0;
+        END
+      ELSE
+        BEGIN
+        COUNTS(LEVEL) = 0;
+        LEVEL = LEVEL + 1;
+        END
+  END
+
+  PROC SWAP(: BYREF AA, BYREF BB);
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM TMP S 15;
+    TMP = AA;
+    AA = BB;
+    BB = TMP;
+  END
+
+  "VALUES is a copy of the caller's table (BYVAL), so SHOW sees the permutation as it was at the
+   call."
+  PROC SHOW(BYVAL VALUES, SIZE, PLUS);
+  BEGIN
+    TABLE VALUES (0:3) S 15;
+    ITEM SIZE S 15;
+    ITEM PLUS B 1;
+    ITEM MARK C 2;
+    PUTA(SYSOUT, '[', 1);
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      BEGIN
+      IF K > 0;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, VALUES(K), 0);
+      END
+    SIGN(PLUS : MARK);
+    PUTA(SYSOUT, '] ', 2);
+    PUTA(SYSOUT, MARK, 2);
+    ENDREC(SYSOUT);
+  END
+
+  PROC SIGN(PLUS : BYRES MARK);
+  BEGIN
+    ITEM PLUS B 1;
+    ITEM MARK C 2;
+    IF PLUS;
+      MARK = '+1';
+    ELSE
+      MARK = '-1';
+  END
+END
+TERM

@@ -1,0 +1,27 @@
+Task 1 started when count = 3.
+Task 1 has acquired the semaphore.
+Task 2 started when count = 2.
+Task 2 has acquired the semaphore.
+Task 3 started when count = 1.
+Task 3 has acquired the semaphore.
+Task 4 started when count = 0.
+Task 4 waiting for semaphore.
+Task 1 has released the semaphore.
+Task 4 has acquired the semaphore.
+Task 5 started when count = 0.
+Task 5 waiting for semaphore.
+Task 2 has released the semaphore.
+Task 5 has acquired the semaphore.
+Task 6 started when count = 0.
+Task 6 waiting for semaphore.
+Task 3 has released the semaphore.
+Task 6 has acquired the semaphore.
+Task 4 has released the semaphore.
+Task 5 has released the semaphore.
+Task 6 has released the semaphore.
+
+All 6 tasks completed!
+
+real	0m4.011s
+user	0m0.007s
+sys	0m0.000s

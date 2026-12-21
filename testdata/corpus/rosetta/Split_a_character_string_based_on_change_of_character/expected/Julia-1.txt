@@ -1,0 +1,2 @@
+string: gHHH5YY++///\
+separated: g, HHH, 5, YY, ++, ///, \

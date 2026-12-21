@@ -1,0 +1,6 @@
+BEGIN
+    PR precision 200 PR
+    INT x := 1;
+
+    IF x > 0 THEN print( ( x, newline ) ) FI
+END

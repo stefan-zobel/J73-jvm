@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM CASTINGOUT;
+BEGIN
+  "The numbers up to 100 that have the same residue modulo 9 as their square, and the share of
+   the numbers that need not be tried, as a float with two decimals."
+  ITEM COUNT S 15 = 0;
+  ITEM TOTAL S 15 = 0;
+
+  FOR I : 1 BY 1 WHILE I <= 100;
+    BEGIN
+    TOTAL = TOTAL + 1;
+    IF I MOD 9 = (I * I) MOD 9;
+      BEGIN
+      COUNT = COUNT + 1;
+      PUTI(SYSOUT, I, 0);
+      PUTX(SYSOUT, 1);
+      END
+    END
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Trying ', 7);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' numbers instead of ', 20);
+  PUTI(SYSOUT, TOTAL, 0);
+  PUTA(SYSOUT, ' numbers saves ', 15);
+  PUTF(SYSOUT, 100.0 - (* F *)(100 * COUNT) / (* F *)(TOTAL), 6, 2);
+  PUTA(SYSOUT, '%', 1);
+  ENDREC(SYSOUT);
+END
+TERM

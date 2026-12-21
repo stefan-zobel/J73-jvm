@@ -1,0 +1,43 @@
+Robort picks TTT
+Enter your sequence of 3 (H/T):TTT
+You may not pick the same as Robort!
+Enter your sequence of 3 (H/T):HHH
+Rolling: HTTT
+Robort wins!
+Robort:1  You:0  out of 1 games
+==================================
+
+Enter your sequence of 3 (H/T):HTH
+Robort picks HHT
+Rolling: THTTTHHHHHHT
+Robort wins!
+Robort:2  You:0  out of 2 games
+==================================
+
+Enter your sequence of 3 (H/T):TTH
+Robort picks HTT
+Rolling: THTT
+Robort wins!
+Robort:3  You:0  out of 3 games
+==================================
+
+Enter your sequence of 3 (H/T):HTH
+Robort picks HHT
+Rolling: TTHHHHHHT
+Robort wins!
+Robort:4  You:0  out of 4 games
+==================================
+
+Enter your sequence of 3 (H/T):HHT
+Robort picks THH
+Rolling: TTHH
+Robort wins!
+Robort:5  You:0  out of 5 games
+==================================
+
+Enter your sequence of 3 (H/T):THH
+Robort picks TTH
+Rolling: THH
+User wins!
+Robort:5  You:1  out of 6 games
+==================================

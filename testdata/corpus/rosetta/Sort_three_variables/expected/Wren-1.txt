@@ -1,0 +1,14 @@
+After sorting strings:
+  x = (from the "Wizard of OZ")
+  y = bears, oh my!
+  z = lions, tigers, and
+
+After sorting integers:
+  x = -12
+  y = 0
+  z = 77444
+
+After sorting floats:
+  x = -9.7
+  y = 11.17
+  z = 11.3

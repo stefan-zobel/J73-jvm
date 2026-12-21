@@ -1,0 +1,2 @@
+Epoch for Posix systems:  1970-01-01T00:00:00Z
+Epoch for Windows system: 1601-01-01T00:00:00Z

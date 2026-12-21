@@ -1,0 +1,8 @@
+    Name    Score  Std  Mod  Den  Ord  Frac
+   Solomon   44     1    1    1    1   1.00
+   Jason     42     2    3    2    2   2.50
+   Errol     42     2    3    2    3   2.50
+   Garry     41     4    6    3    4   5.00
+   Bernard   41     4    6    3    5   5.00
+   Barry     41     4    6    3    6   5.00
+   Stephen   39     7    7    4    7   7.00

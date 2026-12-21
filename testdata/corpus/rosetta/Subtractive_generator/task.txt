@@ -1,0 +1,2 @@
+Subtractive generator
+https://rosettacode.org/wiki/Subtractive_generator

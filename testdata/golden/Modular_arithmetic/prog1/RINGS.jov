@@ -1,0 +1,18 @@
+START COMPOOL RINGS;
+  "Arithmetic on residues modulo MODULUS. MODULUS is defined in the procedure module MODRING.jov
+   and set by the module that uses the operations; residues lie in 0 .. MODULUS - 1, and
+   MODULUS must be below 2**15 (2.5)."
+  REF ITEM MODULUS S 31;
+
+  REF PROC MODADD(AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    END
+
+  REF PROC MODPOW(AA, EXPONENT) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM EXPONENT S 31;
+    END
+TERM

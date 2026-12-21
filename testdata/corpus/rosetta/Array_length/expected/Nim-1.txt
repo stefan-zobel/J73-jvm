@@ -1,0 +1,1 @@
+The length of the fruit array is 2

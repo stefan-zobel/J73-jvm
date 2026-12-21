@@ -1,0 +1,2 @@
+Jacobi symbol
+https://rosettacode.org/wiki/Jacobi_symbol

@@ -1,0 +1,7 @@
+julia> @time ethmult(17, 34)
+  0.000003 seconds (5 allocations: 176 bytes)
+578
+
+julia> @time ethmult2(17, 34)
+  0.000007 seconds (18 allocations: 944 bytes)
+578

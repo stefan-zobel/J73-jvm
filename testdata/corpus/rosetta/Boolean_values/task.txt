@@ -1,0 +1,2 @@
+Boolean values
+https://rosettacode.org/wiki/Boolean_values

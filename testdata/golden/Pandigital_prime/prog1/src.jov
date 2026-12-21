@@ -1,0 +1,60 @@
+START !COMPOOL ('J73IO');
+PROGRAM PANDIGITAL;
+BEGIN
+  "The largest prime whose digits are exactly 0 to 7, and the largest whose digits are exactly 1
+   to 7, searched downward over odd numbers. The digit test and the trial division by 6k - 1
+   and 6k + 1 follow the second ALGOL 68 solution step by step."
+  ITEM XX S 31;
+  ITEM II S 31;
+  ITEM DONE B 1;
+  TABLE SEEN (0:9) B 1;
+  ITEM REST S 31;
+
+  FOR S : 0 BY 1 WHILE S <= 1;
+    BEGIN
+    DONE = FALSE;
+    IF S = 1;
+      XX = 7654321;
+    ELSE
+      XX = 76543211;
+    WHILE XX >= 0 AND (NOT DONE);
+      BEGIN
+      IF XX MOD 3 <> 0;
+        BEGIN
+        FOR D : 0 BY 1 WHILE D <= 9;
+          SEEN(D) = FALSE;
+        REST = XX;
+        WHILE REST > 0;
+          BEGIN
+          SEEN(REST MOD 10) = TRUE;
+          REST = REST / 10;
+          END
+        DONE = TRUE;
+        FOR C : S BY 1 WHILE C <= 7 AND DONE;
+          DONE = SEEN(C);
+        IF DONE;
+          BEGIN
+          II = 1;
+          WHILE II * II < XX AND DONE;
+            BEGIN
+            DONE = XX MOD (II + 4) <> 0;
+            IF DONE;
+              II = II + 4;
+            DONE = DONE AND XX MOD (II + 2) <> 0;
+            IF DONE;
+              II = II + 2;
+            END
+          END
+        IF DONE;
+          BEGIN
+          PUTI(SYSOUT, S, 0);
+          PUTA(SYSOUT, '..7: ', 5);
+          PUTI(SYSOUT, XX, 0);
+          ENDREC(SYSOUT);
+          END
+        END
+      XX = XX - 2;
+      END
+    END
+END
+TERM

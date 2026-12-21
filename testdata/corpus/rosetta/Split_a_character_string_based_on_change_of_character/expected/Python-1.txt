@@ -1,0 +1,2 @@
+Input: gHHH5YY++///\
+Split: g, HHH, 5, YY, ++, ///, \

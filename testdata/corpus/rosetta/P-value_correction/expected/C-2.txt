@@ -1,0 +1,1 @@
+Same as Kotlin (Version 2) output.

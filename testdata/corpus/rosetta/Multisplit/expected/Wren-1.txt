@@ -1,0 +1,8 @@
+The separators matched and their starting/ending indices are:
+  "!=" between [1, 2]
+  "==" between [3, 4]
+  "="  between [6, 6]
+  "!=" between [7, 8]
+
+The substrings between the separators are:
+["a", empty string, "b", empty string, "c"]

@@ -1,0 +1,2 @@
+Solve equations with substitution method
+https://rosettacode.org/wiki/Solve_equations_with_substitution_method

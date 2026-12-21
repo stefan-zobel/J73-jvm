@@ -1,0 +1,9 @@
+$ fpc PatienceSortTask.pas && ./PatienceSortTask
+Free Pascal Compiler version 3.2.2 [2021/06/27] for x86_64
+Copyright (c) 1993-2021 by Florian Klaempfl and others
+Target OS: Linux for x86-64
+Compiling PatienceSortTask.pas
+Linking PatienceSortTask
+278 lines compiled, 0.1 sec
+unsorted   22 15 98 82 22 4 58 70 80 38 49 48 46 54 93 8 54 2 72 84 86 76 53 37 90
+sorted     2 4 8 15 22 22 37 38 46 48 49 53 54 54 58 70 72 76 80 82 84 86 90 93 98

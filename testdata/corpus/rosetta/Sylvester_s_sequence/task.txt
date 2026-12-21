@@ -1,0 +1,2 @@
+Sylvester's sequence
+https://rosettacode.org/wiki/Sylvester's_sequence

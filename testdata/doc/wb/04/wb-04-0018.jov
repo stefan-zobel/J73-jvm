@@ -1,0 +1,11 @@
+TYPE B'MED'ID TABLE LIKE SHORT'ID;
+
+      BEGIN
+
+      ITEM BIRTH C 6;
+
+      ITEM EDUC STATUS (V(GRADE), V(HS), V(BACH));
+
+      ITEM EMPLOYED B;
+
+      END

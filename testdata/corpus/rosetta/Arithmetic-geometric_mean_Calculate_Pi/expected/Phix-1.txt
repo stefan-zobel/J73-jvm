@@ -1,0 +1,9 @@
+iteration 2 matches previous to 1 places
+iteration 3 matches previous to 3 places
+iteration 4 matches previous to 9 places
+iteration 5 matches previous to 20 places
+iteration 6 matches previous to 42 places
+iteration 7 matches previous to 85 places
+iteration 8 matches previous to 173 places
+identical result to last iteration:
+3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196

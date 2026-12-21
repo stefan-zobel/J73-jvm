@@ -1,0 +1,5 @@
+{"AA","BB","CC"}       allsame:false, strict_order: true
+{"AA","AA","AA"}       allsame: true, strict_order:false
+{"AA","CC","BB"}       allsame:false, strict_order:false
+{"AA","ACB","BB","CC"} allsame:false, strict_order: true
+{"single_element"}     allsame: true, strict_order: true

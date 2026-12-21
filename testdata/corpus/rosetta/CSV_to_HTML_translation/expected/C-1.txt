@@ -1,0 +1,2 @@
+$ gcc -Wall -W -ansi -pedantic csv.c -o csv
+$ ./csv

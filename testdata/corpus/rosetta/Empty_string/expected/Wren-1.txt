@@ -1,0 +1,2 @@
+'s' is empty? true
+'t' is empty? false

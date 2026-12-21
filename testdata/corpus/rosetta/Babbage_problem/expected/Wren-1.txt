@@ -1,0 +1,2 @@
+The lowest number whose square ends in 269,696 is 25,264.
+Its square is 638,269,696.

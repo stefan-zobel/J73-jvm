@@ -1,0 +1,34 @@
+Indent form:
+{{1, `RosettaCode`},
+ {2, `encourages`},
+ {3, `code`},
+ {4, `diversity`},
+ {4, `comparison`},
+ {2, `discourages`},
+ {3, `emphasising execution speed`},
+ {1, `code-golf.io`},
+ {2, `encourages`},
+ {3, `golfing`},
+ {2, `discourages`},
+ {3, `comparison`}}
+
+Nested form:
+{{`RosettaCode`,
+  {{`encourages`,
+    {{`code`,
+      {{`diversity`,
+        {}},
+       {`comparison`,
+        {}}}}}},
+   {`discourages`,
+    {{`emphasising execution speed`,
+      {}}}}}},
+ {`code-golf.io`,
+  {{`encourages`,
+    {{`golfing`,
+      {}}}},
+   {`discourages`,
+    {{`comparison`,
+      {}}}}}}}
+
+Nested to indent:same

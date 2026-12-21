@@ -1,0 +1,24 @@
+Using exact arithmetic:
+
+  25.000000 is integer? true
+  24.999999 is integer? false
+  25.000100 is integer? false
+
+  -2.1e120  is integer? true
+  -0.050000 is integer? false
+  nan       is integer? false
+  infinity  is integer? false
+
+  5 + 0i    is integer? true
+  5 - 5i    is integer? false
+
+  3/1       is integer? true
+  -5/1      is integer? true
+  17/2      is integer? false
+
+Within a tolerance of 0.00001:
+
+  25.000000 is integer? true
+  24.999999 is integer? true
+  25.000100 is integer? false
+  -0.050000 is integer? false

@@ -1,0 +1,29 @@
+Scanning '' with 0 characters:
+  String has all the same characters.
+
+Scanning '   ' with 3 characters:
+  String has all the same characters.
+
+Scanning '2' with 1 characters:
+  String has all the same characters.
+
+Scanning '333' with 3 characters:
+  String has all the same characters.
+
+Scanning '.55' with 3 characters:
+  Characters differ at index 1:  '.' (0x2e) != '5' (0x35).
+
+Scanning 'tttTTT' with 6 characters:
+  Characters differ at index 3:  't' (0x74) != 'T' (0x54).
+
+Scanning '4444   444k' with 11 characters:
+  Characters differ at index 4:  '4' (0x34) != ' ' (0x20).
+
+Scanning 'pépé' with 4 characters:
+  Characters differ at index 1:  'p' (0x70) != 'é' (0xe9).
+
+Scanning '🐶🐶🐺🐶' with 4 characters:
+  Characters differ at index 2:  '🐶' (0x1f436) != '🐺' (0x1f43a).
+
+Scanning '🎄🎄🎄🎄' with 4 characters:
+  String has all the same characters.

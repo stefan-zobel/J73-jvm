@@ -1,0 +1,20 @@
+text1 = GCTAGCTCTACGAGTCTA
+text2 = GGCTATAATGCGTA
+text3 = there would have been a time for such a word
+text4 = needle need noodle needle
+text5 = InhisbookseriesTheArtofComputerProgrammingpublishedbyAddisonWesleyDKnuthusesanimaginarycomputertheMIXanditsassociatedmachinecodeandassemblylanguagestoillustratetheconceptsandalgorithmsastheyarepresented
+text6 = Nearby farms grew a half acre of alfalfa on the dairy's behalf, with bales of all that alfalfa exchanged for milk.
+text7 = Due to a malfunction, alfredo halfheartedly wore calfskin severalfold on behalf of alfa.
+text8 = alfalfa
+text9 = zzzzzz
+
+Found 'TCTA' in 'text1' at indices [6, 14]
+Found 'TAATAAA' in 'text2' at indices []
+Found 'word' in 'text3' at indices [40]
+Found 'needle' in 'text4' at indices [0, 19]
+Found 'put' in 'text5' at indices [26, 90]
+Found 'and' in 'text5' at indices [101, 128, 171]
+Found 'alfalfa' in 'text6' at indices [33, 87]
+Found 'alfa' in 'text7' at indices [83]
+Found 'alfa' in 'text8' at indices [0, 3]
+Found 'zzz' in 'text9' at indices [0, 1, 2, 3]

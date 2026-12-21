@@ -1,0 +1,26 @@
+    {{a,"b"}}
+ -> {{a<tab>b}}
+    {{"a","b""c"}}
+ -> {{a<tab>b"c}}
+    {{}}
+ -> {{}}
+    {{,a}}
+ -> {{<tab>a}}
+    {{a,"}}
+ -> {{a<tab>}}
+    {{ a , "b"}}
+ -> {{ a <tab>b}}
+    {{"12",34}}
+ -> {{12<tab>34}}
+    {{a<tab>b, That is a TAB character}}
+ -> {{a\tb<tab> That is a TAB character}}
+    {{a\tb}}
+ -> {{a\\tb}}
+    {{a\n\rb}}
+ -> {{a\\n\\rb}}
+    {{a<nul>b, That is a NUL character}}
+ -> {{a\0b<tab> That is a NUL character}}
+    {{a<cr>b, Be sure to change RETURN to the '\r' control character (#xd)}}
+ -> {{a\rb<tab> Be sure to change RETURN to the '\\r' control character (#xd)}}
+    {{a\b}}
+ -> {{a\\b}}

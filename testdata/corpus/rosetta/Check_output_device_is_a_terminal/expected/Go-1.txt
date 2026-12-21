@@ -1,0 +1,4 @@
+> hello
+Hello terminal
+> hello | cat
+Who are you? You're not a terminal.

@@ -1,0 +1,207 @@
+Performing calculations using BigFloat, which has 256-bit precision.
+
+Hickerson series result for n = 1
+    ->                     1.0407 
+    0>                     1.0407 
+    +>                     1.0407 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 2
+    ->                     3.0028 
+    0>                     3.0028 
+    +>                     3.0028 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 3
+    ->                    12.9963 
+    0>                    12.9963 
+    +>                    12.9963 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 4
+    ->                    74.9987 
+    0>                    74.9987 
+    +>                    74.9987 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 5
+    ->                   541.0015 
+    0>                   541.0015 
+    +>                   541.0015 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 6
+    ->                  4683.0012 
+    0>                  4683.0012 
+    +>                  4683.0012 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 7
+    ->                 47292.9987 
+    0>                 47292.9987 
+    +>                 47292.9987 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 8
+    ->                545834.9979 
+    0>                545834.9979 
+    +>                545834.9979 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 9
+    ->               7087261.0016 
+    0>               7087261.0016 
+    +>               7087261.0016 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 10
+    ->             102247563.0053 
+    0>             102247563.0053 
+    +>             102247563.0053 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 11
+    ->            1622632572.9976 
+    0>            1622632572.9976 
+    +>            1622632572.9976 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 12
+    ->           28091567594.9816 
+    0>           28091567594.9816 
+    +>           28091567594.9816 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 13
+    ->          526858348381.0012 
+    0>          526858348381.0012 
+    +>          526858348381.0012 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 14
+    ->        10641342970443.0845 
+    0>        10641342970443.0845 
+    +>        10641342970443.0845 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 15
+    ->       230283190977853.0374 
+    0>       230283190977853.0374 
+    +>       230283190977853.0374 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 16
+    ->      5315654681981354.5131 
+    0>      5315654681981354.5131 
+    +>      5315654681981354.5131 
+The precision is adequate, but the result is not an almost integer.
+
+Hickerson series result for n = 17
+    ->    130370767029135900.4580 
+    0>    130370767029135900.4580 
+    +>    130370767029135900.4580 
+The precision is adequate, but the result is not an almost integer.
+
+Performing calculations using Float64, which has 53-bit precision.
+
+Hickerson series result for n = 1
+    ->                     1.0407 
+    0>                     1.0407 
+    +>                     1.0407 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 2
+    ->                     3.0028 
+    0>                     3.0028 
+    +>                     3.0028 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 3
+    ->                    12.9963 
+    0>                    12.9963 
+    +>                    12.9963 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 4
+    ->                    74.9987 
+    0>                    74.9987 
+    +>                    74.9987 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 5
+    ->                   541.0015 
+    0>                   541.0015 
+    +>                   541.0015 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 6
+    ->                  4683.0012 
+    0>                  4683.0012 
+    +>                  4683.0012 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 7
+    ->                 47292.9987 
+    0>                 47292.9987 
+    +>                 47292.9987 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 8
+    ->                545834.9979 
+    0>                545834.9979 
+    +>                545834.9979 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 9
+    ->               7087261.0016 
+    0>               7087261.0016 
+    +>               7087261.0016 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 10
+    ->             102247563.0053 
+    0>             102247563.0053 
+    +>             102247563.0053 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 11
+    ->            1622632572.9976 
+    0>            1622632572.9976 
+    +>            1622632572.9975 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 12
+    ->           28091567594.9816 
+    0>           28091567594.9816 
+    +>           28091567594.9815 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 13
+    ->          526858348381.0024 
+    0>          526858348381.0015 
+    +>          526858348381.0003 
+The precision is adequate, and the result is an almost integer.
+
+Hickerson series result for n = 14
+    ->        10641342970443.1094 
+    0>        10641342970443.0898 
+    +>        10641342970443.0645 
+The precision is inadequate for a definite result.
+
+Hickerson series result for n = 15
+    ->       230283190977853.5938 
+    0>       230283190977853.1563 
+    +>       230283190977852.5625 
+The precision is inadequate for a definite result.
+
+Hickerson series result for n = 16
+    ->      5315654681981368.0000 
+    0>      5315654681981357.0000 
+    +>      5315654681981343.0000 
+The precision is inadequate for a definite result.
+
+Hickerson series result for n = 17
+    ->    130370767029136256.0000 
+    0>    130370767029135968.0000 
+    +>    130370767029135600.0000 
+The precision is inadequate for a definite result.

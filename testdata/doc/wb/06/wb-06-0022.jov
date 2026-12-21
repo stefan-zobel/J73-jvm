@@ -1,0 +1,23 @@
+PROC ANALYSIS;
+BEGIN
+↓
+ANSWER = ROOT'FINDER (FUNC'OF'Z,      "Find root of FUNC'OF'Z"
+  -1.0, 1.0);
+↓
+END
+PROC ROOT'FINDER (FUNC, LOBOUND,
+  HIBOUND) F;
+      BEGIN
+      PROC FUNC (XX) F;               "Find a root of the
+          ITEM XX F;                  FUNCTION, given a lower
+      ITEM LOBOUND F;                 bound and an upper bound
+      ITEM HIBOUND F;                 inside which a root can be
+      TEMP = FUNC(LOBOUND);           found."
+      ↓                               "Call to FUNC'OF'Z"
+      END
+PROC FUNC'OF'Z (ZZ) F;
+      BEGIN
+      ITEM ZZ F;
+      FUNC'OF'Z = ZZ ** 3 + 2. * ZZ
+        ** 2 + 18. * ZZ - 36. ;
+      END

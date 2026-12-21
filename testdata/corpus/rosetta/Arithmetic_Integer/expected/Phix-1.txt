@@ -1,0 +1,8 @@
+a = 2
+b = 3
+a + b = 5
+a - b = -1
+a * b = 6
+a / b = 0.666667  (does not truncate)
+remainder(a,b) = 2 (same sign as first operand)
+power(a,b) = 8

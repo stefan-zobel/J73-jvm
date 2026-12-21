@@ -1,0 +1,4 @@
+The 6 random numbers generated are:
+[9 15 15 17 13 8]
+
+Their sum is 77 and 3 of them are >= 15

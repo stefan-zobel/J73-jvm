@@ -1,0 +1,46 @@
+$ julia penneys_game.jl
+Playing Penney's Game Against the computer.
+You bet first.
+Your bet? tht
+You bet THT and the computer bet TTH.
+This game lasted 10 turns yielding
+    HHTTTTTTTH
+so the computer won.
+
+$ julia penneys_game.jl
+Playing Penney's Game Against the computer.
+You bet first.
+Your bet? hhh
+You bet HHH and the computer bet THH.
+This game lasted 8 turns yielding
+    TTHTHTHH
+so the computer won.
+
+$ julia penneys_game.jl
+Playing Penney's Game Against the computer.
+The computer bet first, chosing HTT.
+Now you can bet.
+Your bet? hht
+You bet HHT and the computer bet HTT.
+This game lasted 6 turns yielding
+    TTHHHT
+so you won.
+
+$ julia penneys_game.jl
+Playing Penney's Game Against the computer.
+The computer bet first, chosing HTT.
+Now you can bet.
+Your bet? hht
+You bet HHT and the computer bet HTT.
+This game lasted 6 turns yielding
+    THTHHT
+so you won.
+
+$ julia penneys_game.jl
+Playing Penney's Game Against the computer.
+You bet first.
+Your bet? htt
+You bet HTT and the computer bet HHT.
+This game lasted 10 turns yielding
+    TTTTHHHHHT
+so the computer won.

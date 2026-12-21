@@ -1,0 +1,7 @@
+error: attempt to divide with overflow
+ --> src/main.rs:3:23
+  |
+3 |     let i32_5 : i32 = (-2_147_483_647 - 1) / -1;
+  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[deny(const_err)]` on by default

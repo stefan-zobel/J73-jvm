@@ -1,0 +1,7 @@
+Type your question or an empty line to quit.
+? Is Nim a good language?
+As I see it, yes.
+
+Type your question or an empty line to quit.
+? 
+Bye.

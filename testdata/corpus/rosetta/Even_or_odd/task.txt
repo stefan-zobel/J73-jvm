@@ -1,0 +1,2 @@
+Even or odd
+https://rosettacode.org/wiki/Even_or_odd

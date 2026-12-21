@@ -1,0 +1,8 @@
+point p is {107.5,3.375}
+p[x]:107.5, p[y]:3.375
+
+C:\Program Files (x86)\Phix\test.exw:12
+type check failure, p is {0,"string"}
+
+--> see C:\Program Files (x86)\Phix\ex.err
+Press Enter...

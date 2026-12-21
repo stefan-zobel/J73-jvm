@@ -1,0 +1,15 @@
+Race 4
+
+Position  Horse  Weight  Distance  Gender
+   1        I     8.11     0.0     FILLY
+   2        J     8.11     2.0     FILLY
+   3        A     9.00     1.0      COLT
+   4        F     9.00     0.5      COLT
+   5        H     9.00     0.5      COLT
+   6        E     9.00     0.5      COLT
+   7        B     8.11     1.0     FILLY
+   8        D     8.11     0.0     FILLY
+   9        C     9.00     1.0      COLT
+  10        G     9.00     0.5      COLT
+
+Time 1 minute 35.4 seconds

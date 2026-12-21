@@ -1,0 +1,2 @@
+Compiler/virtual machine interpreter
+https://rosettacode.org/wiki/Compiler/virtual_machine_interpreter

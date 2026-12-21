@@ -1,0 +1,2 @@
+Bitmap/Midpoint circle algorithm
+https://rosettacode.org/wiki/Bitmap/Midpoint_circle_algorithm

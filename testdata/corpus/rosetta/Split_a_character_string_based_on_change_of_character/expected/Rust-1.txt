@@ -1,0 +1,6 @@
+input string: g
+output string: g
+input string: 
+output string: 
+input string: gHHH5YY++///\
+output string: g, HHH, 5, YY, ++, ///, \

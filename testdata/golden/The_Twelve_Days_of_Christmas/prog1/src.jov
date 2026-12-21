@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM TWELVEDAYS;
+BEGIN
+  "The twelve verses: each names the day and lists the gifts from that day back to the first."
+  TABLE ORDINALS (1:12) C 8 = 'first', 'second', 'third', 'fourth', 'fifth', 'sixth',
+                              'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth';
+  TABLE GIFTS (1:12) C 27 = 'A partridge in a pear tree.', 'Two turtle doves, and',
+                            'Three french hens,', 'Four calling birds,', 'Five golden rings,',
+                            'Six geese a-laying,', 'Seven swans a-swimming,',
+                            'Eight maids a-milking,', 'Nine ladies dancing,',
+                            'Ten lords a-leaping,', 'Eleven pipers piping,',
+                            'Twelve drummers drumming,';
+
+  FOR N : 1 BY 1 WHILE N <= 12;
+    BEGIN
+    PUTA(SYSOUT, 'On the ', 7);
+    PUTA(SYSOUT, ORDINALS(N), 0);
+    PUTA(SYSOUT, ' day of Christmas,', 18);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'My true love gave to me:', 0);
+    ENDREC(SYSOUT);
+    FOR G : N BY -1 WHILE G >= 1;
+      BEGIN
+      PUTA(SYSOUT, GIFTS(G), 0);
+      ENDREC(SYSOUT);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

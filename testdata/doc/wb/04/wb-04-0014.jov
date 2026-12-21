@@ -1,0 +1,9 @@
+TYPE MAP TABLE;
+
+      BEGIN
+
+      ITEM LONGITUDE F 20;
+
+      ITEM LATITUDE S 15;
+
+      END

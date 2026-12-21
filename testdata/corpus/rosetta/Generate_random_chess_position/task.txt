@@ -1,0 +1,2 @@
+Generate random chess position
+https://rosettacode.org/wiki/Generate_random_chess_position

@@ -1,0 +1,14 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "6.3.8",
+  "6.3.10",
+  "2.1.2.2",
+  "2.1.2.3",
+  "2.1.2.4"
+ ],
+ "note": "NWDSEN and the size functions for a serial, a parallel, a tight and a specified table; the expected values are computed for BITSINWORD = 32 and BYTESINWORD = 4 of j73-32."
+}

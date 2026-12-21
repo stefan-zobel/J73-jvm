@@ -1,0 +1,9 @@
+For 3-digit primes, a largest anagram group, [379, ..937], has a group size of 4.   
+For 4-digit primes, a largest anagram group, [1279, ..9721], has a group size of 11.
+For 5-digit primes, a largest anagram group, [13789, ..98731], has a group size of 39.
+For 6-digit primes, a largest anagram group, [123479, ..974213], has a group size of 148.
+For 7-digit primes, a largest anagram group, [1235789, ..9875321], has a group size of 731.
+For 8-digit primes, a largest anagram group, [12345769, ..97654321], has a group size of 4333.
+For 9-digit primes, a largest anagram group, [102345697, ..976542103], has a group size of 26519.
+For 10-digit primes, a largest anagram group, [1123465789, ..9876543211], has a group size of 152526.
+186.920326 seconds (455.94 M allocations: 72.961 GiB, 1.54% gc time, 0.02% compilation time)

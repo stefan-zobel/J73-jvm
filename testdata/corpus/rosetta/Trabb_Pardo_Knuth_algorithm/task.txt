@@ -1,0 +1,2 @@
+Trabb Pardo–Knuth algorithm
+https://rosettacode.org/wiki/Trabb_Pardo–Knuth_algorithm

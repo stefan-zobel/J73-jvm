@@ -1,0 +1,2 @@
+C:\Program Files (x86)\Phix\test.exw:2
+type check failure, bad is {5,4,6}

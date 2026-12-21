@@ -1,0 +1,29 @@
+Differences: 2
+– first: (3, 5)
+– last:  (999959, 999961)
+– count: 8169
+
+Differences: 1
+– first: (2, 3)
+– last:  (2, 3)
+– count: 1
+
+Differences: 2, 2
+– first: (3, 5, 7)
+– last:  (3, 5, 7)
+– count: 1
+
+Differences: 2, 4
+– first: (5, 7, 11)
+– last:  (999431, 999433, 999437)
+– count: 1393
+
+Differences: 4, 2
+– first: (7, 11, 13)
+– last:  (997807, 997811, 997813)
+– count: 1444
+
+Differences: 6, 4, 2
+– first: (31, 37, 41, 43)
+– last:  (997141, 997147, 997151, 997153)
+– count: 306

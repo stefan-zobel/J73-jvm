@@ -1,0 +1,3 @@
+Make 24 using these digits: [2, 3, 5, 1]
+> 23*51-*
+Correct!

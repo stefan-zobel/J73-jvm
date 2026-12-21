@@ -1,0 +1,14 @@
+{
+ "task": "Vector",
+ "url": "https://rosettacode.org/wiki/Vector",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Vector/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "units": [
+  "VECTORS.jov",
+  "VECOPS.jov"
+ ],
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. A vector is a table of the table type PAIR from the compool VECTORS (2.2); the operations are declared there with REF and defined with DEF in the procedure module VECOPS.jov (2.5), with whole tables as input and output parameters (3.3). J73 has no parameterized types, so the vectors hold floats, which are 1750A floats under this profile"
+}

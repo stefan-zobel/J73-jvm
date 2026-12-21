@@ -1,0 +1,2 @@
+Identifier String Integer Sequence If Prtc Prts Prti While Assign Negate Not Multiply Divide Mod
+Add Subtract Less LessEqual Greater GreaterEqual Equal NotEqual And Or

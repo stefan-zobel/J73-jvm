@@ -1,0 +1,5 @@
+Numerator   : x^3 - 12x^2 - 42
+Denominator : x - 3
+-------------------------------------
+Quotient    : x^2 - 9x - 27
+Remainder   : -123

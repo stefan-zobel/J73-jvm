@@ -1,0 +1,2 @@
+Before sorting : [Blue, Blue, White, Blue, White, Blue, Red, White, White]
+After sorting  : [Red, White, White, White, White, Blue, Blue, Blue, Blue]

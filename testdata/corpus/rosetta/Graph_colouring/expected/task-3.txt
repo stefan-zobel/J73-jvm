@@ -1,0 +1,4 @@
+0 maps-to 1 and 2
+1 maps to 2 and 0
+2 maps-to 1 and 0
+3 maps-to <nothing>

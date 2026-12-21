@@ -1,0 +1,31 @@
+DEF PROC NEW'LISTYPE P LISTYPE;
+        BEGIN
+        ITEM TEMPTR P LISTYPE;
+        IF HEAPTR = NULL;
+                ERROR (NEW'LISTYPE);
+        ELSE
+                BEGIN
+                TEMPTR = HEAPTR;
+                HEAPTR = NEXTOPTR @ TEMPTR;
+                NEXTOPTR @ TEMPTR = NULL;
+                NEW'LISTYPE = TEMPTR;
+                END
+        END
+
+DEF PROC ERROR (IN'MSG);
+        BEGIN
+        ITEM IN'MSG C 20;
+        !TRACE IN'MSG;
+        IN'MSG = IN'MSG;
+        STOP;
+        END
+
+
+
+DEF PROC FREE'LISTYPE (IN'PTR);
+        BEGIN
+        ITEM IN'PTR P LISTYPE;
+        NEXTOPTR @ IN'PTR = HEAPTR;
+        HEAPTR = IN'PTR;
+        END
+TERM

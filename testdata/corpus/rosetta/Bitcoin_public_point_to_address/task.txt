@@ -1,0 +1,2 @@
+Bitcoin/public point to address
+https://rosettacode.org/wiki/Bitcoin/public_point_to_address

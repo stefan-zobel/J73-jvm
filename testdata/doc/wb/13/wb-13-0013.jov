@@ -1,0 +1,15 @@
+TYPE WAGES PROC(EMPTAB) F;
+
+      TABLE EMPTAB;
+
+            BEGIN
+
+            ITEM PERSON C 20;
+
+            ITEM PAY F;
+
+            END
+
+ITEM PAYCHECK WAGES;
+
+ITEM EXTRAPAY WAGES = PAY'SUN(EMPTAB);

@@ -1,0 +1,8 @@
+{
+ "task": "Shortest common supersequence",
+ "url": "https://rosettacode.org/wiki/Shortest_common_supersequence",
+ "name": "shortest-common-supersequence",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

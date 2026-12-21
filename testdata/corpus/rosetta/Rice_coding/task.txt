@@ -1,0 +1,2 @@
+Rice coding
+https://rosettacode.org/wiki/Rice_coding

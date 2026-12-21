@@ -1,0 +1,3 @@
+ITEM SS STATUS (V(AA), V(BB));
+ITEM XX B 1;
+XX = SS = 1;

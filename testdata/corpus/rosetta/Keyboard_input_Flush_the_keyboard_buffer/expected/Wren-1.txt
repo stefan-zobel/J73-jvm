@@ -1,0 +1,8 @@
+Press some keys followed by enter.
+abcd
+Removed key with code 97.
+Removed key with code 98.
+Removed key with code 99.
+Removed key with code 100.
+Removed key with code 10.
+Keyboard buffer is now empty.

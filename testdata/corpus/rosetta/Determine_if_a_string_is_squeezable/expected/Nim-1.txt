@@ -1,0 +1,43 @@
+Specified character: ' '
+Original: length = 0, string = «««»»»
+Squeezed: length = 0, string = «««»»»
+
+Specified character: '-'
+Original: length = 72, string = «««"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln »»»
+Squeezed: length = 70, string = «««"If I were two-faced, would I be wearing this one?" - Abraham Lincoln »»»
+
+Specified character: '7'
+Original: length = 72, string = «««..1111111111111111111111111111111111111111111111111111111111111117777888»»»
+Squeezed: length = 69, string = «««..1111111111111111111111111111111111111111111111111111111111111117888»»»
+
+Specified character: '.'
+Original: length = 72, string = «««I never give 'em hell, I just tell the truth, and they think it's hell. »»»
+Squeezed: length = 72, string = «««I never give 'em hell, I just tell the truth, and they think it's hell. »»»
+
+Specified character: ' '
+Original: length = 72, string = «««                                                   ---  Harry S Truman  »»»
+Squeezed: length = 20, string = ««« --- Harry S Truman »»»
+
+Specified character: '-'
+Original: length = 72, string = «««                                                   ---  Harry S Truman  »»»
+Squeezed: length = 70, string = «««                                                   -  Harry S Truman  »»»
+
+Specified character: 'r'
+Original: length = 72, string = «««                                                   ---  Harry S Truman  »»»
+Squeezed: length = 71, string = «««                                                   ---  Hary S Truman  »»»
+
+Specified character: 'e'
+Original: length = 80, string = «««The better the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Squeezed: length = 79, string = «««The better the 4-whel drive, the further you'll be from help when ya get stuck!»»»
+
+Specified character: 's'
+Original: length = 16, string = «««headmistressship»»»
+Squeezed: length = 14, string = «««headmistreship»»»
+
+Specified character: 'a'
+Original: length = 8, string = «««aardvark»»»
+Squeezed: length = 7, string = «««ardvark»»»
+
+Specified character: '😍'
+Original: length = 8, string = «««😍😀🙌💃😍😍😍🙌»»»
+Squeezed: length = 6, string = «««😍😀🙌💃😍🙌»»»

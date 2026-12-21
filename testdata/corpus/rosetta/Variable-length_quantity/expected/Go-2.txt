@@ -1,0 +1,18 @@
+0 encodes into 1 bytes: 00
+0 decoded
+1 encodes into 1 bytes: 02
+1 decoded
+2 encodes into 1 bytes: 04
+2 decoded
+-1 encodes into 1 bytes: 01
+-1 decoded
+-2 encodes into 1 bytes: 03
+-2 decoded
+63 encodes into 1 bytes: 7e
+63 decoded
+64 encodes into 2 bytes: 8001
+64 decoded
+589723405834 encodes into 6 bytes: 94b888e4a922
+589723405834 decoded
+3679899543542109203 encodes into 9 bytes: a6d098dfe9c8d09166
+3679899543542109203 decoded

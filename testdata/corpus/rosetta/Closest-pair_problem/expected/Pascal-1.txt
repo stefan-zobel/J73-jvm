@@ -1,0 +1,16 @@
+PointCnt = 10000
+//without randomize always same results
+//32-Bit
+P[ 324]= x: 0.26211815 y: 0.45851455
+P[3391]= x: 0.26217852 y: 0.45849116
+real  0m0.114s  //fpc 3.1.1 32 Bit -O4 -MDelphi..cpu i4330 3.5 Ghz
+//64-Bit doubles the speed   comp switch -O2 ..-O4 same timings
+P[ 324]= x: 0.26211815 y: 0.45851455
+P[3391]= x: 0.26217852 y: 0.45849116
+real    0m0.059s //fpc 3.1.1 64 Bit -O4 -MDelphi..cpu i4330 3.5 Ghz
+
+//with randomize
+P[  47]= x: 0.12408823 y: 0.04501338
+P[9429]= x: 0.12399629 y: 0.04496700
+//32-Bit
+PointCnt = { 10000*sqrt(10) } 31623;-> real 0m1.112s 10x times runtime

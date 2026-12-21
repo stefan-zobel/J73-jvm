@@ -1,0 +1,3 @@
+4 Perfect Numbers
+4953 Abundant Numbers
+15043 Deficient Numbers

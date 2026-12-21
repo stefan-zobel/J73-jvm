@@ -1,0 +1,2 @@
+FOR I : 1 BY 1 WHILE I < 5;
+  REP(I) = 1B'0';

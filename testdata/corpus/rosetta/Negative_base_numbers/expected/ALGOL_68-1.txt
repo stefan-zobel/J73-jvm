@@ -1,0 +1,9 @@
+10 encodes to: 11110 base -2
+11110 decodes to: 10 base -2
+146 encodes to: 21102 base -3
+21102 decodes to: 146 base -3
+15 encodes to: 195 base -10
+195 decodes to: 15 base -10
+-36492107981104 encodes to: Algol 68 base -63
+Algol 68 decodes to: -36492107981104 base -63
+1 decodes to 1 in base -2

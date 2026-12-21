@@ -1,0 +1,20 @@
+  1: 397 - C
+  2: 278 - C++
+  =: 278 - Java
+  4: 266 - Python
+  5: 240 - JavaScript
+  6: 171 - Perl
+  7: 168 - PHP
+  8: 139 - SQL
+  9: 131 - UNIX Shell
+ 10: 121 - C sharp
+ 11: 120 - BASIC
+ 12: 118 - Pascal
+ 13: 102 - Haskell
+ 14: 93 - Ruby
+ 15: 81 - Fortran
+ 16: 70 - Visual Basic
+ 17: 65 - Prolog
+ 18: 61 - Scheme
+ 19: 59 - Common Lisp
+ 20: 58 - AWK

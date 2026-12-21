@@ -1,0 +1,9 @@
+C:\rosettaCode>searchChatLogs.exe available
+Today is : 2017-10-18
+Retrieving chat logs from http://tclers.tk/conferences/tcl/2017-10-18.tcl
+m 2017-10-18T08:21:17Z {} {AvL_42 has become available}
+m 2017-10-18T08:50:17Z {} {de has become available}
+m 2017-10-18T09:42:20Z {} {rmax_ has become available}
+m 2017-10-18T10:23:54Z {} {dburns has become available}
+m 2017-10-18T10:35:37Z {} {lyro has become available}
+m 2017-10-18T10:38:48Z {} {rmax has become available}

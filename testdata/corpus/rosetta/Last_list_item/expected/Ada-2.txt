@@ -1,0 +1,9 @@
+[ 6 81 243 14 25 49 123 69 11]. Smallest: 6 and 11. Sum: 17
+[ 81 243 14 25 49 123 69 17]. Smallest: 14 and 17. Sum: 31
+[ 81 243 25 49 123 69 31]. Smallest: 25 and 31. Sum: 56
+[ 81 243 49 123 69 56]. Smallest: 49 and 56. Sum: 105
+[ 81 243 123 69 105]. Smallest: 69 and 81. Sum: 150
+[ 243 123 105 150]. Smallest: 105 and 123. Sum: 228
+[ 243 150 228]. Smallest: 150 and 228. Sum: 378
+[ 243 378]. Smallest: 243 and 378. Sum: 621
+[ 621]

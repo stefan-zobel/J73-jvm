@@ -1,0 +1,8 @@
+{
+ "task": "Four sides of square",
+ "url": "https://rosettacode.org/wiki/Four_sides_of_square",
+ "name": "four-sides-of-square",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

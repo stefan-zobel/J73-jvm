@@ -1,0 +1,6 @@
+Queue contains [1, 2]
+Number of elements in queue = 2
+'1' popped from the queue
+First element is now 2
+Queue cleared
+Is queue now empty? yes

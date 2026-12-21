@@ -1,0 +1,6 @@
+opening foo
+100
+opening bar
+101
+opening baz
+102

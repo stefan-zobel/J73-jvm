@@ -1,0 +1,2 @@
+Bitmap/Read a PPM file
+https://rosettacode.org/wiki/Bitmap/Read_a_PPM_file

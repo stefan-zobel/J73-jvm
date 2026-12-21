@@ -1,0 +1,3 @@
+TABLE TT(2) U;
+ITEM XX S;
+XX = LBOUND(TT, 1);

@@ -1,0 +1,2 @@
+Monads/Writer monad
+https://rosettacode.org/wiki/Monads/Writer_monad

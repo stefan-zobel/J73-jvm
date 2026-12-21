@@ -1,0 +1,32 @@
+Page 1:
+=======
+title:Rosetta Code
+link:rosettacode.org
+desc:Jan 29, 2016 * Rosetta Code is a programming chrestomathy site. The idea is t..
+
+title:Rosetta Code - Wikipedia
+link:en.wikipedia.org/wiki/Rosetta_Code
+desc:Rosetta Code is a wiki -based programming website with implementations of com..
+
+
+title:Rosetta Code - Simple English Wikipedia, the free encyclopedia
+link:simple.wikipedia.org/wiki/Rosetta_Code
+desc:Rosetta Code is a wiki-based website that features ways to solve various prog..
+
+<snip>
+
+Page 2:
+=======
+title:Category:Guile - Rosetta Code
+link:rosettacode.org/wiki/Category:Guile
+desc:May 30, 2020 * Listed below are all of the tasks on Rosetta Code which have b..
+
+title:Rosetta Code - c2.com
+link:wiki.c2.com/?RosettaCode
+desc:Rosetta Code is a repository for code examples that go beyond the traditional..
+
+<snip>
+
+title:Rosetta Stone | Discovery, History, & Facts | Britannica
+link:www.britannica.com/topic/Rosetta-Stone
+desc:Rosetta Stone, ancient Egyptian stone bearing inscriptions in several languag..

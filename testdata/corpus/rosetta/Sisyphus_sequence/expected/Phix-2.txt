@@ -1,0 +1,2 @@
+77,534,485,877th member is: 36 and highest prime needed: 677,121,348,413
+"1 hour, 16 minutes and 23s"

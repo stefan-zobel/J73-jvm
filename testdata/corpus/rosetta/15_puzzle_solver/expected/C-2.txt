@@ -1,0 +1,27 @@
+Phase1: IDA* search for 1234 permutation..
+id:1 src:0; h=36, g=0, udlr=?, Start
+ 15 14  1  6
+  9 11  4 12
+  0 10  7  3
+ 13  8  5  2
+
+total nodes=838133, g=32 
+id:838132 src:838131; h=12, g=32, udlr=D, Found..
+  1  2  3  4
+ 15  0  7  6
+  9 10  5 12
+ 13 14 11  8
+
+Phase2: IDA* search phase1 seed..
+id:1 src:0; h=12, g=0, udlr=?, Start
+  1  2  3  4
+ 15  0  7  6
+  9 10  5 12
+ 13 14 11  8
+
+total nodes=8598744, g=26 
+id:8598743 src:8598742; h=0, g=26, udlr=D, Found..
+  1  2  3  4
+  5  6  7  8
+  9 10 11 12
+ 13 14 15  0

@@ -1,0 +1,2 @@
+Scope modifiers
+https://rosettacode.org/wiki/Scope_modifiers

@@ -1,0 +1,14 @@
+START PROGRAM CELSIUS;
+      BEGIN
+      REF PROC WRTCEL (ICEL, IFAH);
+            !LINKAGE FORTRAN;
+            BEGIN
+            ITEM ICEL S 31;
+            ITEM IFAH S 31;
+            END
+      .
+      .
+      .
+      WRTCEL (CELSIUS, FAHRENHEIT);
+      END
+TERM

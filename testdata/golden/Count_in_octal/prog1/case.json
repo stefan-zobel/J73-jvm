@@ -1,0 +1,10 @@
+{
+ "task": "Count in octal",
+ "url": "https://rosettacode.org/wiki/Count_in_octal",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Count_in_octal/a68/count-in-octal",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Each number is converted to a bit string (7.0) and printed with PUTB in eleven beads of three bits"
+}

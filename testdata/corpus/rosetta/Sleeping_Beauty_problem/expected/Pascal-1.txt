@@ -1,0 +1,2 @@
+Wakings over 1000000 repetitions = 1499741
+Percentage probability of heads on waking = 33.35636%

@@ -1,0 +1,8 @@
+{
+ "task": "Sort an integer array",
+ "url": "https://rosettacode.org/wiki/Sort_an_integer_array",
+ "name": "sort-an-integer-array",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

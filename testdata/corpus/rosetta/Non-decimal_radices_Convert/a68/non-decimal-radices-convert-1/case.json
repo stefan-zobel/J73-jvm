@@ -1,0 +1,8 @@
+{
+ "task": "Non-decimal radices/Convert",
+ "url": "https://rosettacode.org/wiki/Non-decimal_radices/Convert",
+ "name": "non-decimal-radices-convert-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

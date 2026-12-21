@@ -1,0 +1,25 @@
+Expansions of "It{{em,alic}iz,erat}e{d,}, please.":
+  Itemized, please.
+  Italicized, please.
+  Iterated, please.
+  Itemize, please.
+  Italicize, please.
+  Iterate, please.
+
+Expansions of "~/{Downloads,Pictures}/*.{jpg,gif,png}":
+  ~/Downloads/*.jpg
+  ~/Pictures/*.jpg
+  ~/Downloads/*.gif
+  ~/Pictures/*.gif
+  ~/Downloads/*.png
+  ~/Pictures/*.png
+
+Expansions of "{,{,gotta have{ ,\, again\, }}more }cowbell!":
+  cowbell!
+  more cowbell!
+  gotta have more cowbell!
+  gotta have\, again\, more cowbell!
+
+Expansions of "{}} some }{,{\\{ edge, edge} \,}{ cases, {here} \\\\\}":
+  {}} some }{,{\\ edge \,}{ cases, {here} \\\\\}
+  {}} some }{,{\\ edge \,}{ cases, {here} \\\\\}

@@ -1,0 +1,39 @@
+Program ExponentiationOperator(output);
+
+function newpower (base, exponent: integer): longint;
+  var
+    i: integer;
+
+  begin
+    if (exponent < 0) then
+      if (base = 1) then
+        newpower := 1
+      else
+        newpower := 0
+    else
+    begin
+      newpower := 1;
+      for i := 1 to exponent do
+        newpower := newpower * base;
+    end;
+  end;
+
+function newpower (base: real; exponent: integer): real;
+  var
+    i: integer;
+
+  begin
+    newpower := 1.0;
+    if (exponent < 0) then
+      for i := exponent to -1 do
+        newpower := newpower / base
+    else
+      for i := 1 to exponent do
+        newpower := newpower * base;
+  end;
+
+begin
+  writeln('2^30: ', newpower(2, 30));
+  writeln('2.0^30: ', newpower(2.0, 30));
+  readln;
+end.

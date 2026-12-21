@@ -1,0 +1,64 @@
+START !COMPOOL ('J73IO');
+PROGRAM ZODIAC;
+BEGIN
+  "The animals and elements of the Chinese sexagenary cycle as status types with the default
+   representation; NEXT counts forward from the first value (6.3.2)"
+  TYPE ANIMAL STATUS (V(RAT), V(OX), V(TIGER), V(RABBIT), V(DRAGON), V(SNAKE), V(HORSE),
+                      V(GOAT), V(MONKEY), V(ROOSTER), V(DOG), V(PIG));
+  TYPE ELEMENT STATUS (V(WOOD), V(FIRE), V(EARTH), V(METAL), V(WATER));
+  CONSTANT TABLE YEARS (1:8) S 15 = 1935, 1938, 1968, 1972, 1976, 1984, 1985, 2017;
+  ITEM YEAR S 15;
+
+  PUTA(SYSOUT, 'year element animal  aspect', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 8;
+    BEGIN
+    YEAR = YEARS(I);
+    PUTI(SYSOUT, YEAR, 4);
+    PUTX(SYSOUT, 1);
+    PUTELEMENT(NEXT(FIRST(ELEMENT), (YEAR - 4) MOD 10 / 2));
+    PUTX(SYSOUT, 1);
+    PUTANIMAL(NEXT(FIRST(ANIMAL), (YEAR - 4) MOD 12));
+    PUTX(SYSOUT, 1);
+    IF YEAR MOD 2 = 1;
+      PUTA(SYSOUT, 'Yin', 0);
+    ELSE
+      PUTA(SYSOUT, 'Yang', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "Each name in a field of seven characters: PUTA with a width pads with blanks"
+  PROC PUTELEMENT(EL);
+    BEGIN
+    ITEM EL ELEMENT;
+    CASE EL;
+      BEGIN
+      (V(WOOD)): PUTA(SYSOUT, 'Wood', 7);
+      (V(FIRE)): PUTA(SYSOUT, 'Fire', 7);
+      (V(EARTH)): PUTA(SYSOUT, 'Earth', 7);
+      (V(METAL)): PUTA(SYSOUT, 'Metal', 7);
+      (V(WATER)): PUTA(SYSOUT, 'Water', 7);
+      END
+    END
+
+  PROC PUTANIMAL(AN);
+    BEGIN
+    ITEM AN ANIMAL;
+    CASE AN;
+      BEGIN
+      (V(RAT)): PUTA(SYSOUT, 'Rat', 7);
+      (V(OX)): PUTA(SYSOUT, 'Ox', 7);
+      (V(TIGER)): PUTA(SYSOUT, 'Tiger', 7);
+      (V(RABBIT)): PUTA(SYSOUT, 'Rabbit', 7);
+      (V(DRAGON)): PUTA(SYSOUT, 'Dragon', 7);
+      (V(SNAKE)): PUTA(SYSOUT, 'Snake', 7);
+      (V(HORSE)): PUTA(SYSOUT, 'Horse', 7);
+      (V(GOAT)): PUTA(SYSOUT, 'Goat', 7);
+      (V(MONKEY)): PUTA(SYSOUT, 'Monkey', 7);
+      (V(ROOSTER)): PUTA(SYSOUT, 'Rooster', 7);
+      (V(DOG)): PUTA(SYSOUT, 'Dog', 7);
+      (V(PIG)): PUTA(SYSOUT, 'Pig', 7);
+      END
+    END
+END
+TERM

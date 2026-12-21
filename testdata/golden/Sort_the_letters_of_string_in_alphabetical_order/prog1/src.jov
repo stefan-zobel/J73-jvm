@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM SORTLETTERS;
+BEGIN
+  "Sorts the characters of a string by counting them: COUNTS has an entry for every character
+   code, the integer value of the character's representation (7.0). The sorted string is
+   built by assigning each code back to the representation of a character (6.1)."
+  CONSTANT ITEM SIZE S 15 = 69;
+  ITEM TEXT C 69 = 'Now is the time for all good men to come to the aid of their country.';
+  ITEM SORTED C 69;
+  ITEM CHARACTER C 1;
+  ITEM FILLED S 15;
+  TABLE COUNTS (0:255) S 15;
+
+  PUTA(SYSOUT, TEXT, SIZE);
+  ENDREC(SYSOUT);
+  FOR C : 0 BY 1 WHILE C <= 255;
+    COUNTS(C) = 0;
+  FOR K : 0 BY 1 WHILE K < SIZE;
+    COUNTS(CODE(BYTE(TEXT, K, 1))) = COUNTS(CODE(BYTE(TEXT, K, 1))) + 1;
+  FILLED = 0;
+  FOR C : 0 BY 1 WHILE C <= 255;
+    BEGIN
+    REP(CHARACTER) = (* B 8 *)(C);
+    FOR J : 1 BY 1 WHILE J <= COUNTS(C);
+      BEGIN
+      BYTE(SORTED, FILLED, 1) = CHARACTER;
+      FILLED = FILLED + 1;
+      END
+    END
+  PUTA(SYSOUT, SORTED, SIZE);
+  ENDREC(SYSOUT);
+
+  PROC CODE(CHAR) S 15;
+  BEGIN
+    ITEM CHAR C 1;
+    CODE = (* S 15 *)((* B 8 *)(CHAR));
+  END
+END
+TERM

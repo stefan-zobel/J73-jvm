@@ -1,0 +1,15 @@
+Total Weight:  396
+Total Value:   1030
+Items:
+   map
+   compass
+   water
+   sandwich
+   glucose
+   banana
+   suntan cream
+   waterproof trousers
+   waterproof overclothes
+   note-case
+   sunglasses
+   socks

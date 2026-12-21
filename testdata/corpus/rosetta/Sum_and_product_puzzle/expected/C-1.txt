@@ -1,0 +1,5 @@
+2352 candidates
+145 candidates
+86 candidates
+one candidate
+[4, 13] S=17 P=52

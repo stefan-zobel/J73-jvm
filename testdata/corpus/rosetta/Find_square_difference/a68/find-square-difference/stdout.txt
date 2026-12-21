@@ -1,0 +1,3 @@
+Smallest n where n^2 - (n-1)^2 is >         1000 is:          501
+Smallest n where n^2 - (n-1)^2 is >        32000 is:        16001
+Smallest n where n^2 - (n-1)^2 is >   2000000000 is:   1000000001

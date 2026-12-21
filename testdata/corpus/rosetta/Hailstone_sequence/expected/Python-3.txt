@@ -1,0 +1,6 @@
+The hailstone sequence for 27 has 112 elements,
+starting with [27, 82, 41, 124],
+and ending with [8, 4, 2, 1].
+
+The number in the range 1..99999 which produces the longest sequence is 77031,
+generating a hailstone sequence of 351 integers.

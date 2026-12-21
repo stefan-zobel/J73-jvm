@@ -1,0 +1,4 @@
++99999999999999999999999999999999999
+3        print (1+ long max int)
+                 1              
+a68g: runtime error: 1: LONG INT value out of bounds (numerical result out of range) (detected in VOID closed-clause starting at "BEGIN" in line 1).

@@ -1,0 +1,6 @@
+Starting with 25 circles.
+Removing redundant ones leaves 14 circles.
+Using 4 workers with maxprocs = 8
+Area = 21.565036586751035±9.999999912935209e-05
+Area ≈ 21.56504
+       18.76 real        54.83 user        13.94 sys

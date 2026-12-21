@@ -1,0 +1,5 @@
+GADGET has been designed to encapsulate the complicated (and basically utilitarian, that is, what will always be programmed in the same way) without losing the spirit of the C language (the possibility of working at a low level).
+
+From Chile with love,
+
+   Mr Dalien.

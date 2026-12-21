@@ -1,0 +1,8 @@
+:> ./SelfDescribingNumber
+Autodescriptive numbers from 1 to 100000000:
+ 1210
+ 2020
+ 21200
+ 3211000
+ 42101000
+Job done.

@@ -1,0 +1,38 @@
+Choose a number with four unique digits between 1 and 9.
+Give the number of bulls and cows separated by one or more spaces.
+My 1st guess is 3748
+How many bulls and cows? 0 2
+My 2nd guess is 4139
+How many bulls and cows? 1 2
+My 3rd guess is 4971
+How many bulls and cows? 0 2
+My 4th guess is 8193
+How many bulls and cows? 0 2
+My 5th guess is 9436
+How many bulls and cows? 1 1
+My 6th guess is 1234
+How many bulls and cows? 4 0
+Victory! I found the number in 6 attempts.
+
+----
+
+Choose a number with four unique digits between 1 and 9.
+Give the number of bulls and cows separated by one or more spaces.
+My 1st guess is 6251
+How many bulls and cows? 0 2
+My 2nd guess is 1597
+How many bulls and cows? 1 0
+My 3rd guess is 3692
+How many bulls and cows? 1 1
+My 4th guess is 2687
+How many bulls and cows? 1 0
+My 5th guess is 1634
+How many bulls and cows? 3 0
+There is an impossibility. For some guess you made an error in scoring.
+What was the number to find? 1234
+For guess 6251, score was wrong:
+  Expected 1 / 1, got 0 / 2.
+For guess 3692, score was wrong:
+  Expected 0 / 2, got 1 / 1.
+For guess 2687, score was wrong:
+  Expected 0 / 1, got 1 / 0.

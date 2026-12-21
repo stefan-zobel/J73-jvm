@@ -1,0 +1,34 @@
+julia> dict1 = Dict("name" => "Rocket Skates", "price" => 12.75, "color" => "yellow")
+Dict{String,Any} with 3 entries:
+  "name"  => "Rocket Skates"
+  "price" => 12.75
+  "color" => "yellow"
+
+julia> dict2 = Dict("price" => 15.25, "color" => "red", "year" => 1974)
+Dict{String,Any} with 3 entries:
+  "price" => 15.25
+  "year"  => 1974
+  "color" => "red"
+
+julia> merge(dict1, dict2)
+Dict{String,Any} with 4 entries:
+  "name"  => "Rocket Skates"
+  "price" => 15.25
+  "year"  => 1974
+  "color" => "red"
+
+julia> merge(dict2, dict1)
+Dict{String,Any} with 4 entries:
+  "name"  => "Rocket Skates"
+  "price" => 12.75
+  "year"  => 1974
+  "color" => "yellow"
+
+julia> union(dict1, dict2)
+6-element Array{Pair{String,Any},1}:
+  "name" => "Rocket Skates"
+ "price" => 12.75
+ "color" => "yellow"
+ "price" => 15.25
+  "year" => 1974
+ "color" => "red"

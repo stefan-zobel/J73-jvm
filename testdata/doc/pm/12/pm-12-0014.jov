@@ -1,0 +1,1 @@
+SUBMASK = BIT(MASK,3,4);

@@ -1,0 +1,2 @@
+Ternary logic
+https://rosettacode.org/wiki/Ternary_logic

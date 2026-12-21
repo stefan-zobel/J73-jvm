@@ -1,0 +1,7 @@
+1 solution found, namely:
+
+Floor 1 -> Smith
+Floor 2 -> Cooper
+Floor 3 -> Baker
+Floor 4 -> Fletcher
+Floor 5 -> Miller

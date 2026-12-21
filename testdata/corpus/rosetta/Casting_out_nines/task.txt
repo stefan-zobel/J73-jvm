@@ -1,0 +1,2 @@
+Casting out nines
+https://rosettacode.org/wiki/Casting_out_nines

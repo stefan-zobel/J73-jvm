@@ -1,0 +1,10 @@
+{
+ "task": "Hello world/Newline omission",
+ "url": "https://rosettacode.org/wiki/Hello_world/Newline_omission",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Hello_world_Newline_omission/a68/hello-world-newline-omission",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte: the record is never ended and is written without a record end when the program ends"
+}

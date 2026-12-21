@@ -1,0 +1,10 @@
+Before:
+  name:Roethlisberger, Ben   score:94.1  active:   1  jerseyNum:   7
+  name:Smith, Alex           score:85.3  active:   1  jerseyNum:  11
+  name:Doe, John             score:  15  active:   0  jerseyNum:  99
+  name:Manning, Payton       score:96.5  active:   0  jerseyNum: 123
+After:
+  name:Roethlisberger, Ben   score:94.1  active:   1  jerseyNum:   7
+  name:Smith, Alex           score:85.3  active:   1  jerseyNum:  11
+  name:Smith, Steve          score:  42  active:   1  jerseyNum:  99
+  name:Manning, Payton       score:96.5  active:   0  jerseyNum: 123

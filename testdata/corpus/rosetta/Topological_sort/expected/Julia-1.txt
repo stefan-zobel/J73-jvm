@@ -1,0 +1,16 @@
+# Topologically sorted:
+ - synopsys
+ - ieee
+ - std
+ - ramlib
+ - dware
+ - gtech
+ - std_cell_lib
+ - dw07
+ - dw05
+ - dw02
+ - dw01
+ - dw06
+ - des_system_lib
+ - dw03
+ - dw04

@@ -1,0 +1,58 @@
+START !COMPOOL ('J73IO');
+PROGRAM CALLBACK;
+BEGIN
+  TYPE INTS TABLE (1:5) S 15;
+  TYPE WORDS TABLE (1:5) C 7;
+  TABLE NUMS INTS = 2, 3, 5, 7, 11;
+  TABLE STRS WORDS = 'enemy', 'lasagna', 'robust', 'below', 'wax';
+  PUTA(SYSOUT, 'Ints: ', 6); ENDREC(SYSOUT);
+  APPLYINT(NUMS, SHOWINT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Strings: ', 9); ENDREC(SYSOUT);
+  APPLYSTR(STRS, SHOWSTR);
+
+  "Call FN for every element of AA, with its index and its value"
+  PROC APPLYINT (AA, FN);
+    BEGIN
+    TABLE AA INTS;
+    PROC FN (II, VV);
+      BEGIN
+      ITEM II S 15;
+      ITEM VV S 15;
+      END
+    FOR I : LBOUND(AA, 0) BY 1 WHILE I <= UBOUND(AA, 0);
+      FN(I, AA(I));
+    END
+
+  "Call FN for every element of AA, with its index and its value"
+  PROC APPLYSTR (AA, FN);
+    BEGIN
+    TABLE AA WORDS;
+    PROC FN (II, VV);
+      BEGIN
+      ITEM II S 15;
+      ITEM VV C 7;
+      END
+    FOR I : LBOUND(AA, 0) BY 1 WHILE I <= UBOUND(AA, 0);
+      FN(I, AA(I));
+    END
+
+  PROC SHOWINT (II, VV);
+    BEGIN
+    ITEM II S 15;
+    ITEM VV S 15;
+    PUTA(SYSOUT, 'array[', 6); PUTI(SYSOUT, II, 0); PUTA(SYSOUT, '] = ', 4);
+    PUTI(SYSOUT, VV, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOWSTR (II, VV);
+    BEGIN
+    ITEM II S 15;
+    ITEM VV C 7;
+    PUTA(SYSOUT, 'array[', 6); PUTI(SYSOUT, II, 0); PUTA(SYSOUT, '] = ', 4);
+    PUTA(SYSOUT, VV, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

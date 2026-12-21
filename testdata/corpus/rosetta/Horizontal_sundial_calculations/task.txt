@@ -1,0 +1,2 @@
+Horizontal sundial calculations
+https://rosettacode.org/wiki/Horizontal_sundial_calculations

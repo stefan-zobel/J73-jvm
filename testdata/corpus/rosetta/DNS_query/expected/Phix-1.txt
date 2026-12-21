@@ -1,0 +1,12 @@
+Windows:
+>nslookup www.kame.net
+Addresses:  2001:200:dff:fff1:216:3eff:feb1:44d7
+          203.178.141.194
+>p test
+{"203.178.141.194"}
+
+Linux:
+$ nslookup www.kame.net
+Address: 203.178.141.194
+$ ./p test
+{"203.178.141.194","2001:200:dff:fff1:216:3eff:feb1:44d7"}

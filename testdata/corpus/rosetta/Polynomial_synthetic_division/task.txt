@@ -1,0 +1,2 @@
+Polynomial synthetic division
+https://rosettacode.org/wiki/Polynomial_synthetic_division

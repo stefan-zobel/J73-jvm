@@ -1,0 +1,27 @@
+# Testing String["RC", "RC", "RC"]:
+The elements are all equal.
+The elements are strictly increasing.
+
+# Testing String["RC", "RC", "Rc"]:
+The elements are not all equal.
+The elements are strictly increasing.
+
+# Testing String["RA", "RB", "RC"]:
+The elements are not all equal.
+The elements are strictly increasing.
+
+# Testing String["RC"]:
+The elements are all equal.
+The elements are strictly increasing.
+
+# Testing String[]:
+The elements are all equal.
+The elements are strictly increasing.
+
+# Testing [1, 1, 1, 1]:
+The elements are all equal.
+The elements are strictly increasing.
+
+# Testing 1:4:
+The elements are not all equal.
+The elements are strictly increasing.

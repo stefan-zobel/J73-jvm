@@ -1,0 +1,2 @@
+Long multiplication
+https://rosettacode.org/wiki/Long_multiplication

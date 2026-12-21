@@ -1,0 +1,11 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRINGAPPEND;
+BEGIN
+  "Appends to a string: the string is declared with room for the result, and the new text is
+   assigned to the substring after the old one (6.1). The output has no record end."
+  ITEM STR C 10 = '12345678';
+
+  BYTE(STR, 8, 2) = '9!';
+  PUTA(SYSOUT, STR, 10);
+END
+TERM

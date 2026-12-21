@@ -1,0 +1,2 @@
+Averages/Mean angle
+https://rosettacode.org/wiki/Averages/Mean_angle

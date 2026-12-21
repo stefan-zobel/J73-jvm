@@ -1,0 +1,2 @@
+Caught expected exception U0 in foo: U0("first call to baz")
+Otherwise uncaught exception in foo: U1("second call to baz")

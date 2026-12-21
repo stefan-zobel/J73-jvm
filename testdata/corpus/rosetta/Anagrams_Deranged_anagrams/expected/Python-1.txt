@@ -1,0 +1,5 @@
+Word count: 25104
+Anagram count: 1303 
+
+Longest anagrams with no characters in the same position:
+  excitation, intoxicate

@@ -1,0 +1,5 @@
+TABLE ONE (1 : 10, 2 : 5, 2 : 3);
+      BEGIN
+      ITEM AA U;
+      ITEM BB F;
+      END

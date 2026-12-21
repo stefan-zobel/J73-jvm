@@ -1,0 +1,4 @@
+I have chosen a number from 4 unique digits from 1 to 9 arranged in a random order.
+You need to input a 4 digit, unique digit number as a guess at what I have chosen
+
+Next guess [1] (or Q to quit): 

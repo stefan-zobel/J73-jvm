@@ -1,0 +1,2 @@
+The 6 random numbers generated are: [10, 18, 9, 15, 14, 14]
+Their sum is 80 and 2 of them are >= 15

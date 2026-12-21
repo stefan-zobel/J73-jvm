@@ -1,0 +1,23 @@
+Enter number of rows(1..9):2
+Enter number of columns(1..26):2
+board:  AB     target:  AB
+      1 11            1 10
+      2 00            2 10
+moves taken 0, solveable in 2, enter your move (A..B or 1..2) or ?:?
+press '!' (or 's' if width<19) to solve the board automatically,
+      '.' (or 'h' if width<8) to show hint,
+      escape (or 'q' if width<17) to quit
+moves taken 0, solveable in 2, enter your move (A..B or 1..2) or ?:H
+hint: A
+moves taken 0, solveable in 2, enter your move (A..B or 1..2) or ?:A
+board:  *B     target:  AB
+      1 01            1 10
+      2 10            2 10
+moves taken 1, solveable in 1, enter your move (A..B or 1..2) or ?:H
+hint: 1
+moves taken 1, solveable in 1, enter your move (A..B or 1..2) or ?:1
+board:  AB     target:  AB
+      * 10            1 10
+      2 10            2 10
+
+Well cheated!

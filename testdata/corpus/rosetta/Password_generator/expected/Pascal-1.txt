@@ -1,0 +1,24 @@
+Engleberts random password generator
+Writen in FreePascal on Linux
+This is free software distributed under the GNU GPL v3
+
+Useage:-
+passwords   produce 8 passwords each 8 characters long.
+Use one or more of the following switches to control the output.
+passwords --number=xx -nxx --length=xx -lxx --exclude -e --about -a --help -h
+passwords ll nn produce nn passwords of length ll
+The exclude option excludes easily confused characters such as `0` and `O` from
+the generated passwords.
+
+G6ZnfCMoR8)8
+]V-Y"L8tFPYM
+gveA]%2onN)g
+j?4Rz)C(x?RY
+mQ]2c)RP~dvU
+8<GT{w)]>w^t
+Fw"^~73zY8`"
+d4KGQmTB4#Nn
+PwqYLMEpegv3
+mbe^NCTF'a~t
+g@vc"B{X+9kg
+4tD3w?Vgo_R@

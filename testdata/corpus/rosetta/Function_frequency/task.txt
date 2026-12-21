@@ -1,0 +1,2 @@
+Function frequency
+https://rosettacode.org/wiki/Function_frequency

@@ -1,0 +1,5 @@
+Consolidation of sets of characters:
+                    ['ba', 'cd'] -> [{'b', 'a'}, {'c', 'd'}]
+                    ['ba', 'bd'] -> [{'b', 'd', 'a'}]
+              ['ba', 'cd', 'db'] -> [{'d', 'a', 'c', 'b'}]
+['ikh', 'ba', 'cd', 'db', 'gfh'] -> [{'d', 'a', 'c', 'b'}, {'i', 'k', 'g', 'h', 'f'}]

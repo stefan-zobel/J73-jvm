@@ -1,0 +1,147 @@
+Base  2 test from  1 to 1 with step size 1 -> 0 steps
+ 1^2 = 1|
+count: 1
+
+Base  3 test from  1 to 2 with step size 2 -> 0 steps
+count: 0
+
+Base  4 test from  12 to 13 with step size 3 -> 0 steps
+count: 0
+
+Base  6 test from  113 to 223 with step size 5 -> 8 steps
+ 122^2 = 15324| 221^2 = 53241|
+count: 2
+
+Base  7 test from  306 to 666 with step size 6 -> 31 steps
+ 645^2 = 623514|
+count: 1
+
+Base  8 test from  1114 to 2647 with step size 7 -> 122 steps
+ 2453^2 = 6532471|
+count: 1
+
+Base  9 test from  3335 to 8888 with step size 4 -> 1024 steps
+ 3825^2 = 16328547| 3847^2 = 16523874| 4617^2 = 23875614| 4761^2 = 25487631|
+ 6561^2 = 47865231| 6574^2 = 48162537| 6844^2 = 53184267| 7285^2 = 58624317|
+ 7821^2 = 68573241| 8554^2 = 82314657|
+count: 10
+
+Base 10 test from  11112 to 31621 with step size 3 -> 6836 steps
+ 11826^2 = 139854276| 12363^2 = 152843769| 12543^2 = 157326849| 14676^2 = 215384976|
+ 15681^2 = 245893761| 15963^2 = 254817369| 18072^2 = 326597184| 19023^2 = 361874529|
+ 19377^2 = 375468129| 19569^2 = 382945761| 19629^2 = 385297641| 20316^2 = 412739856|
+ 22887^2 = 523814769| 23019^2 = 529874361| 23178^2 = 537219684| 23439^2 = 549386721|
+ 24237^2 = 587432169| 24276^2 = 589324176| 24441^2 = 597362481| 24807^2 = 615387249|
+ 25059^2 = 627953481| 25572^2 = 653927184| 25941^2 = 672935481| 26409^2 = 697435281|
+ 26733^2 = 714653289| 27129^2 = 735982641| 27273^2 = 743816529| 29034^2 = 842973156|
+ 29106^2 = 847159236| 30384^2 = 923187456|
+count: 30
+
+ Base 11 starting n in decimal 53,415
+ DeltaSqr: 1,068,400 DeltaDeltaSqr: 200
+ Steps: 10,763
+ Split at 7        19,487,171  18.2395835
+ 123#4599011
+ count 20
+
+ Base 12 starting n in decimal 271,458
+ DeltaSqr: 5,972,197 DeltaDeltaSqr: 242
+ Steps: 53,683
+ Split at 8       429,981,696  71.9972392
+ 123#46543230
+ count 23
+
+ Base 13 starting n in decimal 1,450,287
+ DeltaSqr: 2,900,575 DeltaDeltaSqr: 2
+ Steps: 3,376,521
+ Split at 7        62,748,517  21.6331303
+ 12346#5835AA
+
+ Base 14 starting n in decimal 8,108,737
+ DeltaSqr: 210,827,331 DeltaDeltaSqr: 338
+ Steps: 1,543,400
+ Split at 9    20,661,046,784  97.9998499
+ 1234#576543237
+ count 160
+
+ Base 15 starting n in decimal 47,266,835
+ DeltaSqr: 1,323,471,576 DeltaDeltaSqr: 392
+ Steps: 8,828,038
+ Split at 9    38,443,359,375  29.0473631
+ 12345#6E806A71A
+ count 419
+ Base 16 starting n in decimal 286,331,160
+ DeltaSqr: 8,589,935,025 DeltaDeltaSqr: 450
+ Steps: 52,334,794
+ Split at 10  1,099,511,627,776  127.9999935
+ 12345#6876543240
+11111118
+ 12546#4977243240
+11201118       65536     24960   38.0859 % MaxDiff 16
+
+From 123DA7F85BCE964 to FEC81B69573DA24
+ count 740
+
+ Base 18 starting n in decimal 11,668,193,559
+ DeltaSqr: 396,718,581,295 DeltaDeltaSqr: 578
+ Steps: 2,059,092,979
+ Split at 11  64,268,410,079,232  161.9999998
+ 123456#79876543249
+111111119
+ 125464#89883543249
+112011119     1889568    625144   33.0840 % MaxDiff 51
+
+From 123CD8ABH5G79F6E4 to HGEF25738D496BC1A
+ count 5116
+
+Real time: 7.882 s CPU share: 98.46
+
+@home 16..20 and 22
+ Base 16 starting n in decimal 286,331,160
+From 123DA7F85BCE964 to FEC81B69573DA24
+ count 740
+
+ Base 18 starting n in decimal 11,668,193,559
+From 123CD8ABH5G79F6E4 to HGEF25738D496BC1A
+ count 5116
+//real  0m2,162s
+
+ Base 19 starting n in decimal 78,142,392,501
+ DeltaSqr: 937,708,710,048 DeltaDeltaSqr: 72
+ Steps: 40,674,490,933
+ Split at 11  116,490,258,898,219  124.2286199
+ 1234567#8BB48EGB321
+4B7ICE111
+ 12373AA#2C8H27GB321
+4B85CE111     2476099   1028160   41.5234 % MaxDiff 134
+
+From 1234978CIBD6GFHEA5 to IHG8F71C6DA59BE324
+ count 47677
+//real  0m41,967s
+
+ Base 20 starting n in decimal 538,947,368,430
+ DeltaSqr: 20,480,000,000,701 DeltaDeltaSqr: 722
+ Steps: 91,979,613,949
+ Split at 12  4,096,000,000,000,000  200.0000000
+ 1234567#8A9876543250
+111111111A
+ 1254648#8A9946543250
+112011111A    64000000  17492532   27.3321 % MaxDiff 215
+
+From 1236I4HCE7AJ9DBF58G to JIHF62GE485CB93D7A1
+ count 37914
+
+real  2m4,802s dt = 124-42s = 82s
+//older version real  2m29,998s older 4m6
+
+... test for
+// new version would need 9,6 GB not testet 
+ Base 22 starting n in decimal 27,824,681,019,597
+ DeltaSqr: 1,168,636,602,823,515 DeltaDeltaSqr: 882
+ Steps: 4,607,257,115,285
+ Split at 13  282,810,057,883,082,752  242.0000000
+ 12345678#9BA987654325B
+       1  123486BD7GI9KCAJEHL5F
+  324937  LKJIB48C21DH736EG5FA9
+ count 324937
+12565.48user 0.25system 3:29:27elapsed 99%CPU (0avgtext+0avgdata 652maxresident)k

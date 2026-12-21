@@ -1,0 +1,4 @@
+tests/check_file.c is a regular file? yes
+tests is a directory? yes
+some.txt is a regular file? no
+/tests is a directory? no

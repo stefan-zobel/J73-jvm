@@ -1,0 +1,8 @@
+Message-ID: <4a4a1e78.0717d00a.1ba8.ffcfdbdd@xx.google.com>
+Date: Tue, 30 Jun 2009 22:04:56 -0700 (PDT)
+From: python@RC.net
+To: RC@gmail.com
+Cc: RC@xx.co.uk
+Subject: Howdy
+
+Howdy from a python function

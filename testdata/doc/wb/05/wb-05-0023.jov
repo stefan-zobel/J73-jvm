@@ -1,0 +1,15 @@
+TYPE COORD TABLE;
+
+       BEGIN
+
+       ITEM LONG S;
+
+       ITEM LAT S;
+
+       END
+
+TABLE SPOT COORD;
+
+TABLE HOUSE (1 : 10, 1 : 10) COORD;
+
+ITEM CITPTR P COORD;

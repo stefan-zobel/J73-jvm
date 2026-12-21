@@ -1,0 +1,16 @@
+Starting Test:
+III	=  3	[pass]
+XXX	=  30	[pass]
+CCC	=  300	[pass]
+MMM	=  3000	[pass]
+VII	=  7	[pass]
+LXVI	=  66	[pass]
+CL	=  150	[pass]
+MCC	=  1200	[pass]
+IV	=  4	[pass]
+IX	=  9	[pass]
+XC	=  90	[pass]
+ICM	=  901	[pass]
+CIM	=  899	[pass]
+MDCLXVI	=  1666	[pass]
+Testing complete.

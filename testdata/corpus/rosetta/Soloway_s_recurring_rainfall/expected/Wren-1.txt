@@ -1,0 +1,13 @@
+Enter integral rainfall (99999 to quit): 5.4
+Must be an integer, try again.
+Enter integral rainfall (99999 to quit): five
+Must be an integer, try again.
+Enter integral rainfall (99999 to quit): 5
+  The current average rainfall is 5
+Enter integral rainfall (99999 to quit): -2
+  The current average rainfall is 1.5
+Enter integral rainfall (99999 to quit): 4
+  The current average rainfall is 2.3333333333333
+Enter integral rainfall (99999 to quit): 10
+  The current average rainfall is 4.25
+Enter integral rainfall (99999 to quit): 99999

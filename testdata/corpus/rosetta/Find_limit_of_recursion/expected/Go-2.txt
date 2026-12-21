@@ -1,0 +1,6 @@
+[…]
+1117000
+1118000
+runtime: goroutine stack exceeds 262144000-byte limit
+fatal error: stack overflow
+[…]

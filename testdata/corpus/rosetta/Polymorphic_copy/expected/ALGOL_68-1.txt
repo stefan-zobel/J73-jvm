@@ -1,0 +1,9 @@
+horse: silver blaze
+zebra: stripy
+zebra: second zebra
+----
+zebra: stripy
+zebra: stripy
+----
+zebra: ed
+zebra: stripy

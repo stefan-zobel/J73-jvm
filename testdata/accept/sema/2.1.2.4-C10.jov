@@ -1,0 +1,6 @@
+PROC PP(TT);
+BEGIN
+TABLE TT(2) W 1 = 1, 2, 3;
+  ITEM AA U 5 POS(0,0);
+RETURN;
+END

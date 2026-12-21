@@ -1,0 +1,55 @@
+# Oracles of the J73 test corpus
+#
+# No working reference implementation of standard J73 (MIL-STD-1589C) is available; the two
+# open-source compilers known to the project accept a dialect of their own. The expectations of
+# the corpus therefore come from the following independent sources.
+
+doc        Examples of the transcribed documents (doc/cases.tsv):
+           - MIL-STD-1589C (USAF), 6 July 1984, "JOVIAL (J73)"                     dialect 1589C
+           - Computer Programming Manual for the JOVIAL (J73) Language,
+             SofTech, Inc., January 1980, NTIS PB82-135062 (based on MIL-STD-1589A)  dialect 1589A
+           - The JOVIAL (J73) Workbook, SofTech, Inc., 1981, DTIC AD-A108527/8/9
+             (based on MIL-STD-1589A; segments 13-15 describe CHOL extensions)     dialect 1589A
+           Transcriptions: ../MIL-STD-1589C/, ../J73-Programming-Manual/, ../J73-Workbook/ (j73.docs)
+expr       Result tables of the documents: formula, value and type (expr/expr.tsv)
+workbook   The exercises of the workbook with their printed answers (workbook/exercises.tsv),
+           each reviewed against the rules of the language; wrong answers are corrected and
+           flagged, answers that MIL-STD-1589C changes are flagged differs-1589C
+layout     Storage layouts stated in the documents (layout/layout.tsv)
+spec       The clauses of MIL-STD-1589C (spec/clauses.tsv) and its cross-reference index
+           (coverage/constructs.tsv): the checklist for hand-written conformance cases (accept/).
+           The hand-written construct programs (constructs/<Name>/) name in case.json the
+           sections whose rules fix their output (key clauses); the expected output is derived
+           from those rules before the program is run.
+clu-golden Standard output, standard error and exit status of Rosetta Code solutions in CLU,
+           produced by the reference CLU implementation PCLU (32-bit int) and collected by the
+           CLU-jvm project; imported into corpus/rosetta/<Task>/clu/ (see clu-import.json).
+           A golden J73 program that follows the CLU program must reproduce this output.
+clu-solutions
+           Standard output, standard error and exit status of the new CLU solutions of the
+           CLU-jvm oracle harness, written for Rosetta Code tasks whose page has no CLU section,
+           produced by PCLU (the 32-bit and the 64-bit build agree for all of them) and checked
+           against the solutions of other languages on the task page; imported into
+           corpus/rosetta/<Task>/clu/golden-solutions/ and sorted in
+           corpus/clu-triage-solutions.tsv. A golden J73 program that follows the CLU program
+           must reproduce this output.
+a68j       Standard output, standard error and exit status of ALGOL 68 solutions from Rosetta
+           Code, prepared and listed as passing by the a68j project (ga68 and a68j give the same
+           output and exit status) and run with a68j; imported into
+           corpus/rosetta/<Task>/a68/<name>/ by scripts/import_a68.py (see a68-import.json) and
+           sorted in corpus/a68-triage.tsv. A golden J73 program that follows the ALGOL 68
+           program must reproduce this output. Where ALGOL 68 transput fixes the layout (numbers
+           right-aligned with a sign, the field width of whole), stdout.txt keeps the values and
+           the line structure but follows the layout of J73IO, and the note of case.json says so.
+           A golden case may print more than the ALGOL 68 program to exercise a construct; the
+           note names the extra lines and the sections that fix them.
+rc-page    <pre> output blocks of the Rosetta Code task pages (corpus/rosetta/<Task>/expected/),
+           for tasks without a CLU output; formats differ between languages, so such cases need
+           a reviewed stdout.txt of their own. The CLU block of the page also replaces the
+           clu-golden output where PCLU stops with an integer overflow that the page output does
+           not show; such programs need integers of more than 32 bits and run under j73-32 only.
+           For tasks outside the cached task list (draft tasks), the CLU output block of the
+           task page is stored in corpus/rosetta/<Task>/expected/CLU-1.txt as well.
+           Where a J73 program cannot print what CLU prints (exponentiation associates to the
+           left in J73; PUTE writes the exponent letter E), stdout.txt differs from the CLU
+           output in exactly that respect, and the note of case.json says so.

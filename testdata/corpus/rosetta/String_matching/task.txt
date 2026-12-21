@@ -1,0 +1,2 @@
+String matching
+https://rosettacode.org/wiki/String_matching

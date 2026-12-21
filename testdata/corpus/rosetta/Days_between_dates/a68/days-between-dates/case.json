@@ -1,0 +1,8 @@
+{
+ "task": "Days between dates",
+ "url": "https://rosettacode.org/wiki/Days_between_dates",
+ "name": "days-between-dates",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM FLOYD;
+BEGIN
+  TRIANGLE(5);
+  ENDREC(SYSOUT);
+  TRIANGLE(14);
+  ENDREC(SYSOUT);
+
+  "The number of decimal digits of NN (NN >= 0)."
+  PROC WIDTH (NN) S 15;
+    BEGIN
+    ITEM NN S 31;
+    ITEM REST S 31;
+    ITEM WW S 15;
+    WW = 1;
+    REST = NN;
+    WHILE REST >= 10;
+      BEGIN
+      WW = WW + 1;
+      REST = REST / 10;
+      END
+    WIDTH = WW;
+    END
+
+  "Print Floyd's triangle with ROWS rows; each column is as wide as"
+  "the largest number in it, plus one blank."
+  PROC TRIANGLE (ROWS);
+    BEGIN
+    ITEM ROWS S 15;
+    ITEM MAXNO S 31;
+    ITEM NUM S 31;
+    MAXNO = ROWS * (ROWS + 1) / 2;
+    NUM = 1;
+    FOR R : 1 BY 1 WHILE R <= ROWS;
+      BEGIN
+      FOR C : 1 BY 1 WHILE C <= R;
+        BEGIN
+        PUTI(SYSOUT, NUM, 1 + WIDTH(MAXNO - ROWS + C));
+        NUM = NUM + 1;
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

@@ -1,0 +1,21 @@
+Primitive Heronian triangles with sides up to 200: 517
+
+First ten when ordered by increasing area, then perimeter,then maximum sides:
+       (3, 4, 5) perim:  12 area: 6
+       (5, 5, 6) perim:  16 area: 12
+       (5, 5, 8) perim:  18 area: 12
+     (4, 13, 15) perim:  32 area: 24
+     (5, 12, 13) perim:  30 area: 30
+     (9, 10, 17) perim:  36 area: 36
+     (3, 25, 26) perim:  54 area: 36
+     (7, 15, 20) perim:  42 area: 42
+    (10, 13, 13) perim:  36 area: 60
+     (8, 15, 17) perim:  40 area: 60
+
+All with area 210 subject to the previous ordering:
+    (17, 25, 28) perim:  70 area: 210
+    (20, 21, 29) perim:  70 area: 210
+    (12, 35, 37) perim:  84 area: 210
+    (17, 28, 39) perim:  84 area: 210
+     (7, 65, 68) perim: 140 area: 210
+   (3, 148, 149) perim: 300 area: 210

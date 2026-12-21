@@ -1,0 +1,42 @@
+START !COMPOOL ('J73IO');
+PROGRAM NTH;
+BEGIN
+  TABLE SUFFIX (0:3) C 2 = 'th', 'st', 'nd', 'rd';
+  DORANGE(0, 25);
+  DORANGE(250, 265);
+  DORANGE(1000, 1025);
+
+  "Write NN with its ordinal suffix"
+  PROC PUTNTH (NN);
+    BEGIN
+    ITEM NN S 15;
+    PUTI(SYSOUT, NN, 0);
+    IF NN / 10 MOD 10 = 1 OR NN MOD 10 > 3;
+      PUTA(SYSOUT, SUFFIX(0), 2);
+    ELSE
+      PUTA(SYSOUT, SUFFIX(NN MOD 10), 2);
+    END
+
+  "Write the ordinals from LOW to HIGH, ten in a line, in fields of 7 characters"
+  PROC DORANGE (LOW, HIGH);
+    BEGIN
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    ITEM COL S 15;
+    COL = 0;
+    FOR I : LOW BY 1 WHILE I <= HIGH;
+      BEGIN
+      PUTNTH(I);
+      COL = COL + 1;
+      PUTT(SYSOUT, 7 * COL + 1);
+      IF COL = 10;
+        BEGIN
+        ENDREC(SYSOUT);
+        COL = 0;
+        END
+      END
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,10 @@
+{
+ "task": "Erd\u0151s-Nicolas numbers",
+ "url": "https://rosettacode.org/wiki/Erd_s-Nicolas_numbers",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Erd_s-Nicolas_numbers/clu/golden-solutions/main",
+ "status": "draft",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte; the tables of 2000001 S 31 items exceed MAXTABLESIZE of the 16-bit machines, so the program runs under j73-32 only; later: 17.3 s in the interpreter"
+}

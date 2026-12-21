@@ -1,0 +1,22 @@
+START !COMPOOL ('J73IO');
+PROGRAM REVERSESTRING;
+BEGIN
+  ITEM GREETING C 13 = '!dlrow ,olleH';
+
+  PUTA(SYSOUT, REVERSE(GREETING, 13), 13);
+  ENDREC(SYSOUT);
+
+  "Returns the first LEN characters of TEXT in reverse order,"
+  "padded with blanks on the right."
+  PROC REVERSE (TEXT, LEN) C 80;
+    BEGIN
+    ITEM TEXT C 80;
+    ITEM LEN S 15;
+    ITEM RSLT C 80;
+    RSLT = ' ';
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BYTE(RSLT, LEN - 1 - I, 1) = BYTE(TEXT, I, 1);
+    REVERSE = RSLT;
+    END
+END
+TERM

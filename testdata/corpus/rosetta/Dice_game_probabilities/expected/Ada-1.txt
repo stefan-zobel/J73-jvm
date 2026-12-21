@@ -1,0 +1,2 @@
+Dice D1 wins = 0.5727800
+Dice D2 wins = 0.6427660

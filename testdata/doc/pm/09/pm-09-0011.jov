@@ -1,0 +1,7 @@
+TYPE SPECIFICATIONS
+   TABLE ( 100 );
+      BEGIN
+      ITEM LENGTH U;
+      ITEM WIDTH U;
+      ITEM HEIGHT U;
+      END

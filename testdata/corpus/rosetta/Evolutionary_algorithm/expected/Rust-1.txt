@@ -1,0 +1,27 @@
+METHINKS IT IS LIKE A WEASEL
+ZPNUDZUKIHR SRD SZNRWOZDAXJX
+ZPNUDZKKIHR SRD SZNJWOZDAXJX : generation 1 with fitness 25
+ZPHUDZKKIHR SRD SZNJWOWDAXJX : generation 2 with fitness 24
+ZPGUDZKSIHR SRD SZNJWOWDAXJX : generation 3 with fitness 23
+ZPGUDZKSIIR SRD SUNJWOWXAXJX : generation 4 with fitness 22
+ZEGUDZKSIIR SRD SUNJWOWXAXJX : generation 5 with fitness 21
+ZECUDZKSIIR SRD SUN WOWEAXJX : generation 6 with fitness 19
+ZECUDZKSIIN SRD SUN AOWEAXJX : generation 7 with fitness 18
+ZECUDSKSIIN IRD SUN AOWEAXJX : generation 8 with fitness 17
+ZECUDSKSIIN IRDLSUN AOWEAXJX : generation 9 with fitness 16
+ZETUDSKSIIN IRDLSUN AOWEAXJX : generation 10 with fitness 15
+ZETUDSKSIIN IRDLSUN A WEAXJX : generation 11 with fitness 14
+ZETUDSKSIIT IRDLSUN A WEAXJX : generation 12 with fitness 13
+ZETUDSKSIIT IRDLSUN A WEAXER : generation 13 with fitness 12
+ZETHDSKSIIT IRDLSUN A WEAXER : generation 14 with fitness 11
+ZETHDSKSIIT IRDLSKN A WEAXER : generation 15 with fitness 10
+ZETHDSKSIIT IRDLIKN A WEAXER : generation 17 with fitness 9
+ZETHDSKSIIT IR LIKN A WEAXER : generation 19 with fitness 8
+ZETHDSKS IT IR LIKN A WEAXER : generation 23 with fitness 7
+ZETHDSKS IT IR LIKN A WEASER : generation 26 with fitness 6
+ZETHDOKS IT IR LIKE A WEASER : generation 28 with fitness 5
+ZETHDNKS IT IR LIKE A WEASER : generation 31 with fitness 4
+ZETHCNKS IT IR LIKE A WEASEL : generation 45 with fitness 3
+ZETHCNKS IT IS LIKE A WEASEL : generation 46 with fitness 2
+METHCNKS IT IS LIKE A WEASEL : generation 68 with fitness 1
+METHINKS IT IS LIKE A WEASEL : generation 79 with fitness 0

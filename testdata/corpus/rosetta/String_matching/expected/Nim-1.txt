@@ -1,0 +1,4 @@
+Starts with “The quick”.
+Contains “ brown ”.
+Contains “quick”.
+“ brown ” is located at position: 9

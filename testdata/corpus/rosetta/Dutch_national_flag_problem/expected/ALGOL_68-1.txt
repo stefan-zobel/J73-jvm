@@ -1,0 +1,6 @@
+before: BWWRWRBWBRR
+after:  RRRRWWWWBBB sorted
+before: BBRBWWRWBRRBBW
+after:  RRRRWWWWBBBBBB sorted
+before: WRRWRRRBBWBRRWBWB
+after:  RRRRRRRWWWWWBBBBB sorted

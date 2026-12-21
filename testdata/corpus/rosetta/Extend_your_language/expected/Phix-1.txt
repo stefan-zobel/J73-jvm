@@ -1,0 +1,9 @@
+if2 condition1, condition2 then
+    <block1>
+else1
+    <block2>
+else2
+    <block3>
+else
+    <block4>
+end if2

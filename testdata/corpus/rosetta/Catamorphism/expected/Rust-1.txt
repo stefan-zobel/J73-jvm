@@ -1,0 +1,3 @@
+Sum: 45
+Product: 362880
+Concatenation: bcdef

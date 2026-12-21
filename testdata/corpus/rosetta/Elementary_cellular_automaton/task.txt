@@ -1,0 +1,2 @@
+Elementary cellular automaton
+https://rosettacode.org/wiki/Elementary_cellular_automaton

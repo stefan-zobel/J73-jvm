@@ -1,0 +1,9 @@
+Mapping a composed function:
+101
+110010
+10001100101000
+
+Tabulating a string display from binary data:
+   5 -> 101
+  50 -> 110010
+9000 -> 10001100101000

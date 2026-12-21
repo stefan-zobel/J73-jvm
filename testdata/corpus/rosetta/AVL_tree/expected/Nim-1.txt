@@ -1,0 +1,65 @@
+Insert test:
+{
+  "root": {
+    "data": 3,
+    "balance": 0,
+    "links": [
+      {
+        "data": 1,
+        "balance": -1,
+        "links": [
+          {
+            "data": 1,
+            "balance": 0,
+            "links": [
+              null,
+              null
+            ]
+          },
+          null
+        ]
+      },
+      {
+        "data": 4,
+        "balance": 1,
+        "links": [
+          null,
+          {
+            "data": 5,
+            "balance": 0,
+            "links": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+Remove test:
+{
+  "root": {
+    "data": 4,
+    "balance": 0,
+    "links": [
+      {
+        "data": 1,
+        "balance": 0,
+        "links": [
+          null,
+          null
+        ]
+      },
+      {
+        "data": 5,
+        "balance": 0,
+        "links": [
+          null,
+          null
+        ]
+      }
+    ]
+  }
+}

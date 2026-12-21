@@ -1,0 +1,1 @@
+gamma 0.577216164901  (max 12d.p. of accuracy)

@@ -1,0 +1,103 @@
+--- Testing Case: Stable: s^3 + 6s^2 + 11s + 6 ---
+
+For coefficient vector: [1, 6, 11, 6]
+Routh-Hurwitz Table:
+ 1.0 | 11.0
+ 6.0 |  6.0
+10.0
+ 6.0
+
+System is STABLE.
+
+Roots of the polynomial:
+  -3.0
+  -2.0
+  -1.0
+----------------------------------------------------------------------------------------
+
+--- Testing Case: Unstable: s^3 - 6s^2 + 11s - 6 ---
+
+For coefficient vector: [1, -6, 11, -6]
+Routh-Hurwitz Table:
+ 1.0 | 11.0
+-6.0 | -6.0
+10.0
+-6.0
+
+System is UNSTABLE with 3 pole(s) in the RHP.
+
+Roots of the polynomial:
+  1.0
+  2.0
+  3.0
+----------------------------------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (jw-axis, Row of Zeros): s^3 + s^2 + s + 1 ---
+
+For coefficient vector: [1, 1, 1, 1]
+Routh-Hurwitz Table:
+ 1.0 |  1.0
+ 1.0 |  1.0
+0.01
+ 1.0
+
+System is STABLE.
+
+Roots of the polynomial:
+  -1.0
+  -0.0 - 1.0im
+  -0.0 + 1.0im
+----------------------------------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (jw-axis, Row of Zeros): s^2 + 1 ---
+
+For coefficient vector: [1, 0, 1]
+Routh-Hurwitz Table:
+1.0 | 1.0
+2.0
+1.0
+
+System is STABLE.
+
+Roots of the polynomial:
+  -0.0 + 1.0im
+  0.0 - 1.0im
+----------------------------------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (epsilon case): s^3 + 2s^2 + s + 2 ---
+
+For coefficient vector: [1, 2, 1, 2]
+Routh-Hurwitz Table:
+ 1.0 |  1.0
+ 2.0 |  2.0
+0.01
+ 2.0
+
+System is STABLE.
+
+Roots of the polynomial:
+  -2.0
+  0.0 - 1.0im
+  0.0 + 1.0im
+----------------------------------------------------------------------------------------
+
+--- Testing Case: Unstable (row of zeros & RHP): s^5 + 2s^4 + 3s^3 + 6s^2 + 5s + 10 ---
+
+For coefficient vector: [1, 2, 3, 6, 5, 10]
+Routh-Hurwitz Table:
+    1.0 |     3.0 |     5.0
+    2.0 |     6.0 |    10.0
+   0.01
+    6.0 |    10.0
+-0.0167
+   10.0
+
+System is UNSTABLE with 2 pole(s) in the RHP.
+
+Roots of the polynomial:
+  -2.0
+  -0.6067 - 1.3668im
+  -0.6067 + 1.3668im
+  0.6067 - 1.3668im
+  0.6067 + 1.3668im
+----------------------------------------------------------------------------------------

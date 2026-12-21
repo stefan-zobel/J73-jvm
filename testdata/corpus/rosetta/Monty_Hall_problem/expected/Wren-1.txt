@@ -1,0 +1,3 @@
+Simulating 1000000 games:
+Staying   wins 333970 times
+Switching wins 666030 times

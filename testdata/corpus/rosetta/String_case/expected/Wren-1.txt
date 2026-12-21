@@ -1,0 +1,40 @@
+Using 'Str' class methods:
+  original   : alphaBETA
+  lower      : alphabeta
+  upper      : ALPHABETA
+  capitalize : AlphaBETA
+  title      : AlphaBETA
+  swapCase   : ALPHAbeta
+
+  original   : ação
+  lower      : ação
+  upper      : AÇÃO
+  capitalize : Ação
+  title      : Ação
+  swapCase   : AÇÃO
+
+  original   : o'hare O'HARE o’hare don't
+  lower      : o'hare o'hare o’hare don't
+  upper      : O'HARE O'HARE O’HARE DON'T
+  capitalize : O'hare O'HARE o’hare don't
+  title      : O'hare O'HARE O’hare Don't
+  swapCase   : O'HARE o'hare O’HARE DON'T
+
+Using 'Utf8' class methods:
+  original   : Stroßbùrri
+  lower      : stroßbùrri
+  upper      : STROẞBÙRRI
+  capitalize : Stroßbùrri
+  title      : Stroßbùrri
+
+  original   : ĥåçýджк
+  lower      : ĥåçýджк
+  upper      : ĤÅÇÝДЖК
+  capitalize : Ĥåçýджк
+  title      : Ĥåçýджк
+
+  original   : Ǆǈǌ
+  lower      : ǆǉǌ
+  upper      : ǄǇǊ
+  capitalize : ǅǈǌ
+  title      : ǅǈǌ

@@ -1,0 +1,22 @@
+START !COMPOOL ('J73IO');
+PROGRAM NULLDEREF;
+BEGIN
+  "A NULL pointer dereferenced in a formula: the error is reported at the dereference (6.1)"
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VAL S 15;
+    ITEM NXT P NODE;
+    END
+  TABLE NODES (1:2) NODE;
+  ITEM PC P NODE;
+  ITEM SUM S 15 = 0;
+  PC = LOC(NODES(1));
+  VAL @ PC = 5;
+  NXT @ PC = NULL;
+  SUM = SUM + VAL @ PC;
+  PC = NXT @ PC;
+  SUM = SUM + VAL @ PC;
+  PUTI(SYSOUT, SUM, 0);
+  ENDREC(SYSOUT);
+END
+TERM

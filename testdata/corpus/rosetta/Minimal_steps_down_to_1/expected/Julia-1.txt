@@ -1,0 +1,67 @@
+With goal 1, divisors [2, 3], subtractors [1]:
+For start of 1, no steps needed.
+
+There are 2 solutions for path of length 1 from 2 to 1.
+Example: divide 2 yields 1
+
+There is 1 solution for path of length 1 from 3 to 1.
+Example: divide 3 yields 1
+
+There are 3 solutions for path of length 2 from 4 to 1.
+Example: divide 2 yields 2, divide 2 yields 1
+
+There are 3 solutions for path of length 3 from 5 to 1.
+Example: subtract 1 yields 4, divide 2 yields 2, divide 2 yields 1
+
+There are 3 solutions for path of length 2 from 6 to 1.
+Example: divide 2 yields 3, divide 3 yields 1
+
+There are 3 solutions for path of length 3 from 7 to 1.
+Example: subtract 1 yields 6, divide 2 yields 3, divide 3 yields 1
+
+There are 3 solutions for path of length 3 from 8 to 1.
+Example: divide 2 yields 4, divide 2 yields 2, divide 2 yields 1
+
+There is 1 solution for path of length 2 from 9 to 1.
+Example: divide 3 yields 3, divide 3 yields 1
+
+There is 1 solution for path of length 3 from 10 to 1.
+Example: subtract 1 yields 9, divide 3 yields 3, divide 3 yields 1
+
+There are 16 with 14 steps for start between 1 and 2000: [863, 1079, 1295, 1439, 1511, 1583, 1607, 1619, 1691, 1727, 1823, 1871, 1895, 1907, 1919, 1943]
+There are 5 with 20 steps for start between 1 and 20000: [12959, 15551, 17279, 18143, 19439]
+There are 3 with 22 steps for start between 1 and 50000: [25919, 31103, 38879]
+
+With goal 1, divisors [2, 3], subtractors [2]:
+For start of 1, no steps needed.
+
+There is 1 solution for path of length 1 from 2 to 1.
+Example: divide 2 yields 1
+
+There are 2 solutions for path of length 1 from 3 to 1.
+Example: divide 3 yields 1
+
+There are 2 solutions for path of length 2 from 4 to 1.
+Example: divide 2 yields 2, divide 2 yields 1
+
+There are 2 solutions for path of length 2 from 5 to 1.
+Example: subtract 2 yields 3, divide 3 yields 1
+
+There are 3 solutions for path of length 2 from 6 to 1.
+Example: divide 2 yields 3, divide 3 yields 1
+
+There are 2 solutions for path of length 3 from 7 to 1.
+Example: subtract 2 yields 5, subtract 2 yields 3, divide 3 yields 1
+
+There are 5 solutions for path of length 3 from 8 to 1.
+Example: divide 2 yields 4, divide 2 yields 2, divide 2 yields 1
+
+There are 2 solutions for path of length 2 from 9 to 1.
+Example: divide 3 yields 3, divide 3 yields 1
+
+There are 2 solutions for path of length 3 from 10 to 1.
+Example: divide 2 yields 5, subtract 2 yields 3, divide 3 yields 1
+
+There are 1 with 17 steps for start between 1 and 2000: [1699]
+There are 1 with 24 steps for start between 1 and 20000: [19681]
+There are 1 with 26 steps for start between 1 and 50000: [45925]

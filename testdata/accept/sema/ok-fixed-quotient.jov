@@ -1,0 +1,5 @@
+ITEM TT A 10, 5;
+ITEM DD A 10, 5;
+TT = (* A 10, 5 *)(TT / DD);
+TT = TT / 3;
+TT = 6 * TT;

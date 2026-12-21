@@ -1,0 +1,35 @@
+Atomic number   1 -> (1, 1)
+Atomic number   2 -> (1, 18)
+Atomic number  29 -> (4, 11)
+Atomic number  42 -> (5, 6)
+Atomic number  57 -> (8, 4)
+Atomic number  58 -> (8, 5)
+Atomic number  59 -> (8, 6)
+Atomic number  71 -> (8, 18)
+Atomic number  72 -> (6, 4)
+Atomic number  89 -> (9, 4)
+Atomic number  90 -> (9, 5)
+Atomic number 103 -> (9, 18)
+Atomic number 113 -> (7, 13)
+
+  __________________________________________________________________________
+  |                                                                        |
+  |  H                                                                  He |
+  |                                                                        |
+  | Li  Be                                           B   C   N   O   F  Ne |
+  |                                                                        |
+  | Na  Mg                                          Al  Si   P   S  Cl  Ar |
+  |                                                                        |
+  |  K  Ca  Sc  Ti   V  Cr  Mn  Fe  Co  Ni  Cu  Zn  Ga  Ge  As  Se  Br  Kr |
+  |                                                                        |
+  | Rb  Sr   Y  Zr  Nb  Mo  Tc  Ru  Rh  Pd  Ag  Cd  In  Sn  Sb  Te   I  Xe |
+  |                                                                        |
+  | Cs  Ba   *  Hf  Ta   W  Re  Os  Ir  Pt  Au  Hg  Tl  Pb  Bi  Po  At  Rn |
+  |                                                                        |
+  | Fr  Ra   °  Rf  Db  Sg  Bh  Hs  Mt  Ds  Rg  Cn  Nh  Fl  Mc  Lv  Ts  Og |
+  |                                                                        |
+  | *Lanthanide La  Ce  Pr  Nd  Pm  Sm  Eu  Gd  Tb  Dy  Ho  Er  Tm  Yb  Lu |
+  |                                                                        |
+  | ° Actinide  Ak  Th  Pa   U  Np  Pu  Am  Cm  Bk  Cf  Es  Fm  Md  No  Lr |
+  |                                                                        |
+  __________________________________________________________________________

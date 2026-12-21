@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM INTROSPECT;
+BEGIN
+  "A table knows its bounds (6.3.9) and its sizes (6.3.8): an entry of type S 15 has 16 bits,
+   the table has five entries of one word each"
+  CONSTANT TABLE XX (1:5) S 15 = 5, 4, 3, 2, 1;
+  PUTA(SYSOUT, 'x =', 3);
+  FOR I : LBOUND(XX, 0) BY 1 WHILE I <= UBOUND(XX, 0);
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, XX(I), 0);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'LWB x = ', 8);
+  PUTI(SYSOUT, LBOUND(XX, 0), 0);
+  PUTA(SYSOUT, ', UPB x = ', 10);
+  PUTI(SYSOUT, UBOUND(XX, 0), 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'entry: ', 7);
+  PUTI(SYSOUT, BITSIZE(XX(1)), 0);
+  PUTA(SYSOUT, ' bits, ', 7);
+  PUTI(SYSOUT, BYTESIZE(XX(1)), 0);
+  PUTA(SYSOUT, ' bytes, ', 8);
+  PUTI(SYSOUT, WORDSIZE(XX(1)), 0);
+  PUTA(SYSOUT, ' word; table: ', 14);
+  PUTI(SYSOUT, WORDSIZE(XX), 0);
+  PUTA(SYSOUT, ' words', 6);
+  ENDREC(SYSOUT);
+END
+TERM

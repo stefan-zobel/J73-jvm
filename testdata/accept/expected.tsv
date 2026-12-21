@@ -1,0 +1,225 @@
+case	start	expected	lines	clauses	profile	units	note
+sema/1.2.3-C1.jov	MODULE	reject	2	1.2.3/C1	j73-32		
+sema/1.3.2-C1.jov	DECLARATIONS	reject	2	1.3.2/C1	j73-32		
+sema/2.0-C1.jov	DECLARATIONS	reject	1	2.0/C1	j73-32		
+sema/2.1.1-C1.jov	DECLARATIONS	reject	3	2.1.1/C1	j73-32		
+sema/2.1.1-C2.jov	DECLARATIONS	reject	3	2.1.1/C2 3.3/C4	j73-32		
+sema/2.1.1-C3.jov	DECLARATIONS	reject	3	2.1.1/C3 2.1.4/C3	j73-32		
+sema/2.1.1.1-C1.jov	DECLARATIONS	reject	1	2.1.1.1/C1	j73-32		
+sema/2.1.1.1-C2.jov	DECLARATIONS	reject	1	2.1.1.1/C2	j73-32		
+sema/2.1.1.1-C3.jov	DECLARATIONS	reject	5	2.1.1.1/C3 2.1.1.2/C3 2.1.1.3/C3 2.1.1.4/C3 2.1.1.5/C3 2.1.1.6/C5 2.1.1.7/C1	j73-32		
+sema/2.1.1.2-C1.jov	DECLARATIONS	reject	1	2.1.1.2/C1	j73-32		
+sema/2.1.1.2-C2.jov	DECLARATIONS	reject	1	2.1.1.2/C2	j73-32		
+sema/2.1.1.3-C1.jov	DECLARATIONS	reject	1	2.1.1.3/C1	j73-32		
+sema/2.1.1.3-C2.jov	DECLARATIONS	reject	1	2.1.1.3/C2	j73-32		
+sema/2.1.1.4-C1.jov	DECLARATIONS	reject	1	2.1.1.4/C1	j73-32		
+sema/2.1.1.4-C2.jov	DECLARATIONS	reject	1	2.1.1.4/C2	j73-32		
+sema/2.1.1.5-C1.jov	DECLARATIONS	reject	1	2.1.1.5/C1	j73-32		
+sema/2.1.1.5-C2.jov	DECLARATIONS	reject	1	2.1.1.5/C2	j73-32		
+sema/2.1.1.6-C1.jov	DECLARATIONS	reject	1	2.1.1.6/C1	j73-32		
+sema/2.1.1.6-C2.jov	DECLARATIONS	reject	1	2.1.1.6/C2	j73-32		
+sema/2.1.1.6-C3.jov	DECLARATIONS	reject	1	2.1.1.6/C3	j73-32		
+sema/2.1.1.6-C4.jov	DECLARATIONS	reject	1	2.1.1.6/C4	pm16		
+sema/2.1.2-C1.jov	DECLARATIONS	reject	3	2.1.2/C1 2.1.2.3/C1	j73-32		
+sema/2.1.2-C2.jov	DECLARATIONS	reject	3	2.1.2/C2 2.1.2.3/C2	j73-32		
+sema/2.1.2-C3.jov	DECLARATIONS	reject	3	2.1.2/C3	j73-32		
+sema/2.1.2-C4.jov	DECLARATIONS	reject	2	2.1.2/C4	j73-32		
+sema/2.1.2-C5.jov	DECLARATIONS	reject	1	2.1.2/C5	j73-32		
+sema/2.1.2-C6.jov	STATEMENTS	reject	7	2.1.2/C6 6.1/C5	j73-32		
+sema/2.1.2.1-C1.jov	DECLARATIONS	reject	2	2.1.2.1/C1	j73-32		
+sema/2.1.2.1-C2.jov	DECLARATIONS	reject	1	2.1.2.1/C2	j73-32		
+sema/2.1.2.1-C3.jov	DECLARATIONS	reject	2	2.1.2.1/C3	j73-32		
+sema/2.1.2.1-C4.jov	DECLARATIONS	reject	1	2.1.2.1/C4	j73-32		
+sema/2.1.2.1-C5.jov	DECLARATIONS	reject	1	2.1.2.1/C5	j73-32		
+sema/2.1.2.1-C6.jov	DECLARATIONS	reject	3	2.1.2.1/C6	j73-32		
+sema/2.1.2.1-C7.jov	DECLARATIONS	reject	1	2.1.2.1/C7	pm16		
+sema/2.1.2.1-C8.jov	DECLARATIONS	reject	3	2.1.2.1/C8	j73-32		
+sema/2.1.2.2-C1.jov	DECLARATIONS	reject	1	2.1.2.2/C1	j73-32		
+sema/2.1.2.2-C2.jov	DECLARATIONS	reject	1	2.1.2.2/C2	j73-32		
+sema/2.1.2.2-C3.jov	DECLARATIONS	reject	1	2.1.2.2/C3	j73-32		
+sema/2.1.2.2-C4.jov	DECLARATIONS	reject	3	2.1.2.2/C4	j73-32		
+sema/2.1.2.3-C3.jov	DECLARATIONS	reject	3	2.1.2.3/C3	j73-32		
+sema/2.1.2.3-C4.jov	DECLARATIONS	reject	1	2.1.2.3/C4 2.2/C1	j73-32		
+sema/2.1.2.3-C6.jov	DECLARATIONS	reject	1	2.1.2.3/C6	j73-32		
+sema/2.1.2.3-C7.jov	DECLARATIONS	reject	1	2.1.2.3/C7	pm16		
+sema/2.1.2.4-C1.jov	DECLARATIONS	reject	1	2.1.2.4/C1	j73-32		
+sema/2.1.2.4-C2.jov	DECLARATIONS	reject	1	2.1.2.4/C2	j73-32		
+sema/2.1.2.4-C3.jov	DECLARATIONS	reject	2	2.1.2.4/C3	j73-32		
+sema/2.1.2.4-C4.jov	DECLARATIONS	reject	2	2.1.2.4/C4	j73-32		
+sema/2.1.2.4-C5.jov	DECLARATIONS	reject	2	2.1.2.4/C5	j73-32		
+sema/2.1.2.4-C6.jov	DECLARATIONS	reject	2	2.1.2.4/C6	j73-32		
+sema/2.1.2.4-C7.jov	DECLARATIONS	reject	2	2.1.2.4/C7	j73-32		
+sema/2.1.2.4-C8.jov	DECLARATIONS	reject	1,2	2.1.2.4/C8	j73-32		
+sema/2.1.2.4-C9.jov	DECLARATIONS	reject	3	2.1.2.4/C9	j73-32		
+sema/2.1.2.4-C10.jov	DECLARATIONS	reject	3	2.1.2.4/C10	j73-32		
+sema/2.1.2.4-C11.jov	DECLARATIONS	reject	2	2.1.2.4/C11	j73-32		
+sema/2.1.2.4-C12.jov	DECLARATIONS	reject	4	2.1.2.4/C12	j73-32		
+sema/2.1.2.4-C13.jov	DECLARATIONS	reject	1	2.1.2.4/C13 2.2/C1	j73-32		
+sema/2.1.2.4-C15.jov	DECLARATIONS	reject	2	2.1.2.4/C15	j73-32		
+sema/2.1.2.4-C16.jov	DECLARATIONS	reject	2	2.1.2.4/C16	j73-32		
+sema/2.1.2.4-C19.jov	DECLARATIONS	reject	1	2.1.2.4/C19	j73-32		
+sema/2.1.4-C1.jov	DECLARATIONS	reject	3,4	2.1.4/C1	j73-32		
+sema/2.1.4-C2.jov	DECLARATIONS	reject	3	2.1.4/C2	j73-32		
+sema/2.1.4-C4.jov	DECLARATIONS	reject	3	2.1.4/C4	j73-32		
+sema/2.1.4-C5.jov	STATEMENTS	reject	7	2.1.4/C5 6.1/C6	j73-32		
+sema/2.1.6-C1.jov	DECLARATIONS	reject	1	2.1.6/C1	j73-32		
+sema/2.1.6-C2.jov	DECLARATIONS	reject	1	2.1.6/C2	j73-32		
+sema/2.1.6-C3.jov	DECLARATIONS	reject	1	2.1.6/C3	j73-32		
+sema/2.1.6-C4.jov	DECLARATIONS	reject	1	2.1.6/C4	j73-32		
+sema/2.1.6-C5.jov	DECLARATIONS	reject	1	2.1.6/C5	j73-32		
+sema/2.1.6-C6.jov	DECLARATIONS	reject	1	2.1.6/C6	j73-32		
+sema/2.1.6-C7.jov	DECLARATIONS	reject	4	2.1.6/C7	j73-32		
+sema/2.2-C1.jov	DECLARATIONS	reject	1	2.2/C1	j73-32		
+sema/2.2-C2.jov	DECLARATIONS	reject	1	2.2/C2	j73-32		
+sema/2.2-C3.jov	DECLARATIONS	reject	2	2.2/C3	j73-32		
+sema/2.2-C5.jov	DECLARATIONS	reject	3	2.2/C5	j73-32		
+sema/2.2-C6.jov	DECLARATIONS	reject	3	2.2/C6	j73-32		
+sema/2.2-C7.jov	DECLARATIONS	reject	3	2.2/C7	j73-32		
+sema/2.2-C8.jov	DECLARATIONS	reject	2	2.2/C8	j73-32		
+sema/2.2-C9.jov	DECLARATIONS	reject	2	2.2/C9	j73-32		
+sema/2.3-C1.jov	STATEMENTS	reject	1	2.3/C1	j73-32		
+sema/2.4-C2.jov	DECLARATIONS	reject	1	2.4/C2	j73-32		
+sema/2.5-C1.jov	DECLARATIONS	reject	3	2.5/C1 3.3/C5	j73-32		
+sema/2.5.1-C1.jov	MODULE	reject	2	2.5.1/C1	j73-32	sema/units/CP251.jov	
+sema/2.5.1-C1-table.jov	MODULE	reject	3	2.5.1/C1	j73-32	sema/units/CP251T.jov	the entries of the tables GG differ in the size of GB
+sema/2.5.1-C3.jov	DECLARATIONS	reject	1	2.5.1/C3	j73-32		
+sema/2.5.2-C3.jov	DECLARATIONS	reject	1	2.5.2/C3	j73-32		
+sema/2.5.2-C5.jov	DECLARATIONS	reject	1	2.5.2/C5	j73-32		
+sema/2.6-C1.jov	DECLARATIONS	reject	5	2.6/C1	j73-32		
+sema/2.6-C2.jov	DECLARATIONS	reject	5	2.6/C2	j73-32		
+sema/2.6-C3.jov	DECLARATIONS	reject	4	2.6/C3	j73-32		
+sema/2.6-C4.jov	DECLARATIONS	reject	4	2.6/C4	j73-32		
+sema/2.6-C5.jov	DECLARATIONS	reject	6	2.6/C5 9.11/C1	j73-32		
+sema/2.6-C6.jov	DECLARATIONS	reject	2	2.6/C6	j73-32		
+sema/2.6-C7.jov	DECLARATIONS	reject	3	2.6/C7	j73-32		
+sema/2.6-C8.jov	DECLARATIONS	reject	5	2.6/C8 3.3/C3	j73-32		
+sema/2.6-C9.jov	DECLARATIONS	reject	4	2.6/C9	j73-32		
+sema/3.0-C1.jov	DECLARATIONS	reject	3	3.0/C1	j73-32		
+sema/3.0-C1-binding.jov	DECLARATIONS	reject	3	3.0/C1	j73-32		a parameter binding differs between declaration and definition (3.0)
+sema/3.1-C1.jov	DECLARATIONS	reject	4	3.1/C1 3.2/C3	j73-32		
+sema/3.2-C1.jov	DECLARATIONS	reject	12	3.2/C1	j73-32		
+sema/3.2-C2.jov	DECLARATIONS	reject	3	3.2/C2	j73-32		
+sema/3.3-C1.jov	DECLARATIONS	reject	1	3.3/C1	j73-32		
+sema/3.3-C2.jov	DECLARATIONS	reject	9	3.3/C2	j73-32		
+sema/3.3-C6.jov	DECLARATIONS	reject	1	3.3/C6	j73-32		
+sema/3.3-C7.jov	DECLARATIONS	reject	8	3.3/C7	j73-32		
+sema/3.3-C8.jov	DECLARATIONS	reject	3	3.3/C8	j73-32		
+sema/3.3-C9.jov	DECLARATIONS	reject	9	3.3/C9	j73-32		
+sema/3.3-C11.jov	DECLARATIONS	reject	8	3.3/C11	j73-32		
+sema/3.3-C12.jov	DECLARATIONS	reject	11	3.3/C12	j73-32		
+sema/3.3-C14.jov	DECLARATIONS	reject	8	3.3/C14	j73-32		
+sema/3.3-C15.jov	DECLARATIONS	reject	9	3.3/C15	j73-32		
+sema/3.3-C16.jov	DECLARATIONS	reject	14	3.3/C16	j73-32		
+sema/3.3-C16-binding.jov	DECLARATIONS	reject	14	3.3/C16	j73-32		the actual subroutine has a parameter binding the formal one lacks (3.3, 3.0)
+sema/3.3-C17.jov	DECLARATIONS	reject	1	3.3/C17	j73-32		
+sema/3.4-C1.jov	DECLARATIONS	reject	2	3.4/C1	j73-32		
+sema/3.4-C2.jov	DECLARATIONS	reject	5	3.4/C2	j73-32		
+sema/3.4-C3.jov	DECLARATIONS	reject	1	3.4/C3	j73-32		
+sema/3.4-C4.jov	DECLARATIONS	reject	5	3.4/C4	j73-32		
+sema/4.1-C1.jov	STATEMENTS	reject	2	4.1/C1	j73-32		
+sema/4.1-C2.jov	STATEMENTS	reject	3	4.1/C2	j73-32		
+sema/4.1-C3.jov	DECLARATIONS	reject	4	4.1/C3	j73-32		
+sema/4.2-C1.jov	STATEMENTS	reject	2	4.2/C1	j73-32		
+sema/4.2-C3.jov	STATEMENTS	reject	2	4.2/C3 4.7/C3	j73-32		
+sema/4.2-C4.jov	STATEMENTS	reject	2	4.2/C4	j73-32		
+sema/4.2-C5.jov	STATEMENTS	reject	3	4.2/C5	j73-32		
+sema/4.2-C6.jov	STATEMENTS	reject	2	4.2/C6	j73-32		
+sema/4.2-C7.jov	STATEMENTS	reject	2	4.2/C7	j73-32		
+sema/4.2-C8.jov	STATEMENTS	reject	3	4.2/C8	j73-32		
+sema/4.2-C9.jov	STATEMENTS	reject	2	4.2/C9	j73-32		
+sema/4.2-C10.jov	STATEMENTS	reject	2	4.2/C10 5.2.2/C1	j73-32		
+sema/4.3-C1.jov	STATEMENTS	reject	2	4.3/C1	j73-32		
+sema/4.3-C2.jov	STATEMENTS	reject	2	4.3/C2 5.2.2/C1	j73-32		
+sema/4.4-C1.jov	STATEMENTS	reject	5	4.4/C1	j73-32		
+sema/4.4-C3.jov	STATEMENTS	reject	4	4.4/C3	j73-32		
+sema/4.4-C4.jov	STATEMENTS	reject	5	4.4/C4	j73-32		
+sema/4.4-C5.jov	STATEMENTS	reject	4	4.4/C5	j73-32		
+sema/4.4-C6.jov	STATEMENTS	reject	5	4.4/C6	j73-32		
+sema/4.5-C1.jov	DECLARATIONS	reject	7	4.5/C1	j73-32		
+sema/4.5-C2.jov	DECLARATIONS	reject	7	4.5/C2	j73-32		
+sema/4.6-C1.jov	STATEMENTS	reject	1	4.6/C1	j73-32		
+sema/4.7-C1.jov	STATEMENTS	reject	1	4.7/C1	j73-32		
+sema/4.7-C2.jov	DECLARATIONS	reject	6	4.7/C2	j73-32		
+sema/4.8-C1.jov	STATEMENTS	reject	1	4.8/C1	j73-32		
+sema/5.1.1-C2.jov	STATEMENTS	reject	3	5.1.1/C2	j73-32		
+sema/5.1.1-C3.jov	DECLARATIONS	reject	2	5.1.1/C3	j73-32		
+sema/5.1.2-C2.jov	STATEMENTS	reject	3	5.1.2/C2	j73-32		
+sema/5.1.2-C3.jov	DECLARATIONS	reject	2	5.1.2/C3	j73-32		
+sema/5.1.2-C5.jov	STATEMENTS	reject	3	5.1.2/C5	j73-32		
+sema/5.1.3-C2.jov	STATEMENTS	reject	3	5.1.3/C2	j73-32		
+sema/5.1.3-C3.jov	STATEMENTS	reject	3	5.1.3/C3	j73-32		
+sema/5.1.3-C4.jov	DECLARATIONS	reject	2	5.1.3/C4	j73-32		
+sema/5.2-C1.jov	STATEMENTS	reject	3	5.2/C1 5.2/C2 5.2/C3	j73-32		
+sema/5.2-C4.jov	DECLARATIONS	reject	2	5.2/C4	j73-32		
+sema/5.2.1-C1.jov	STATEMENTS	reject	4	5.2.1/C1	j73-32		
+sema/5.2.1-C2.jov	STATEMENTS	reject	6	5.2.1/C2	j73-32		
+sema/5.2.1-C3.jov	STATEMENTS	reject	6	5.2.1/C3	j73-32		
+sema/5.2.1-C4.jov	STATEMENTS	reject	4	5.2.1/C4	j73-32		
+sema/5.3-C1.jov	STATEMENTS	reject	4	5.3/C1 5.3/C2 5.3/C3	j73-32		
+sema/5.3-C4.jov	DECLARATIONS	reject	2	5.3/C4	j73-32		
+sema/5.4-C1.jov	STATEMENTS	reject	3	5.4/C1 5.4/C2 5.4/C3	j73-32		
+sema/5.4-C4.jov	DECLARATIONS	reject	2	5.4/C4	j73-32		
+sema/5.5-C1.jov	STATEMENTS	reject	3	5.5/C1 5.5/C2 5.5/C3	j73-32		
+sema/5.5-C4.jov	DECLARATIONS	reject	2	5.5/C4	j73-32		
+sema/5.6-C1.jov	STATEMENTS	reject	3	5.6/C1 5.6/C2	j73-32		
+sema/6.1-C1.jov	STATEMENTS	reject	4	6.1/C1	j73-32		
+sema/6.1-C2.jov	STATEMENTS	reject	4	6.1/C2	j73-32		
+sema/6.1-C3.jov	STATEMENTS	reject	4	6.1/C3	j73-32		
+sema/6.1-C4.jov	DECLARATIONS	reject	6	6.1/C4	j73-32		
+sema/6.1-C8.jov	STATEMENTS	reject	7	6.1/C8	j73-32		
+sema/6.1-C9.jov	STATEMENTS	reject	7	6.1/C9	j73-32		
+sema/6.1-C14.jov	DECLARATIONS	reject	7	6.1/C14	j73-32		
+sema/6.2-C1.jov	STATEMENTS	reject	4	6.2/C1	j73-32		
+sema/6.2-C2.jov	STATEMENTS	reject	4	6.2/C2	j73-32		
+sema/6.2-C3.jov	STATEMENTS	reject	4	6.2/C3	j73-32		
+sema/6.2-C4.jov	DECLARATIONS	reject	3	6.2/C4	j73-32		
+sema/6.2-C5.jov	STATEMENTS	reject	4	6.2/C5	j73-32		
+sema/6.3-C1.jov	DECLARATIONS	reject	9	6.3/C1	j73-32		
+sema/6.3.2-C1.jov	STATEMENTS	reject	4	6.3.2/C1	j73-32		
+sema/6.3.2-C2.jov	STATEMENTS	reject	3	6.3.2/C2	j73-32		
+sema/6.3.8-C1.jov	STATEMENTS	reject	3	6.3.8/C1	tiny16		
+sema/6.3.8-C2.jov	STATEMENTS	reject	3	6.3.8/C2	tiny16		
+sema/6.3.9-C1.jov	STATEMENTS	reject	3	6.3.9/C1	j73-32		
+sema/8.3.1-C1.jov	DECLARATIONS	reject	1	8.3.1/C1	j73-32		
+sema/8.3.1-C2.jov	STATEMENTS	reject	2	8.3.1/C2	j73-32		
+sema/8.3.1-C3.jov	DECLARATIONS	reject	1	8.3.1/C3	j73-32		
+sema/8.3.1-C4.jov	DECLARATIONS	reject	1	8.3.1/C4	j73-32		
+sema/9.1-C2.jov	MODULE	reject	1	9.1/C2	j73-32	sema/units/CP91.jov	
+sema/9.1-C3.jov	MODULE	reject	1	9.1/C3	j73-32	sema/units/CP91.jov	
+sema/9.3-C1.jov	MODULE	reject	3	9.3/C1	j73-32		
+sema/9.3-C2.jov	MODULE	reject	5	9.3/C2	j73-32		
+sema/9.4-C1.jov	MODULE	reject	3	9.4/C1	j73-32		
+sema/9.4-C2.jov	MODULE	reject	5	9.4/C2	j73-32		
+sema/9.5-C1.jov	MODULE	reject	6	9.5/C1	j73-32		
+sema/9.5-C2.jov	MODULE	reject	5	9.5/C2	j73-32		
+sema/9.6-C1.jov	MODULE	reject	3	9.6/C1	j73-32		
+sema/9.6-C2.jov	MODULE	reject	5	9.6/C2	j73-32		
+sema/9.7.2-C1.jov	MODULE	reject	5	9.7.2/C1	j73-32		
+sema/9.10-C1.jov	MODULE	reject	5	9.10/C1	j73-32		
+sema/9.11-C2.jov	MODULE	reject	3	9.11/C2	j73-32		
+sema/rt-4.4-C2.jov	STATEMENTS	reject	2	4.4/C2	j73-32		
+sema/rt-4.9-C1.jov	STATEMENTS	reject	1	4.9/C1	j73-32		
+sema/rt-5.1.1-C1.jov	DECLARATIONS	reject	1	5.1.1/C1	j73-32		
+sema/rt-5.1.1-C4.jov	DECLARATIONS	reject	1	5.1.1/C4	j73-32		
+sema/rt-5.1.2-C4.jov	DECLARATIONS	reject	1	5.1.2/C4	j73-32		
+sema/rt-5.1.2-C7.jov	DECLARATIONS	reject	1	5.1.2/C7	j73-32		
+sema/rt-5.1.3-C5.jov	DECLARATIONS	reject	2	5.1.3/C5	j73-32		
+sema/rt-6.1-C7.jov	STATEMENTS	reject	3	6.1/C7	j73-32		
+sema/rt-6.1-C10.jov	STATEMENTS	reject	2	6.1/C10	j73-32		
+sema/rt-6.1-C11.jov	STATEMENTS	reject	2	6.1/C11	j73-32		
+sema/rt-6.1-C12.jov	STATEMENTS	reject	2	6.1/C12	j73-32		
+sema/rt-6.1-C18.jov	STATEMENTS	reject	3	6.1/C18	j73-32		
+sema/rt-6.3.2-C3.jov	DECLARATIONS	reject	2	6.3.2/C3	j73-32		
+sema/rt-6.3.3-C1.jov	DECLARATIONS	reject	1	6.3.3/C1	j73-32		
+sema/rt-6.3.4-C2.jov	DECLARATIONS	reject	1	6.3.4/C2	j73-32		
+sema/rt-6.3.5-C1.jov	DECLARATIONS	reject	1	6.3.5/C1	j73-32		
+sema/ok-status-contexts.jov	STATEMENTS	accept	-	2.1.6/C1 4.1/C1 4.4/C3 3.3/C11 2.1.2.1/C8	j73-32		a status constant of two status types takes its type from the context (7.0, Status, contexts 1-8)
+sema/ok-real-literals.jov	STATEMENTS	accept	-	8.3.1/C1	j73-32		real literals take the type of the context (8.3.1, examples)
+sema/ok-loc-typed.jov	STATEMENTS	accept	-	6.1/C5	j73-32		LOC yields typed pointers as listed in 6.3.1; an untyped pointer is converted explicitly (7.0)
+sema/ok-compool-import.jov	MODULE	accept	-	9.1/C2	j73-32	sema/units/CPOK.jov	a compool-declared item makes its type name available; a parenthesized table makes its items available (9.1)
+sema/ok-def-ref-tables.jov	MODULE	accept	-	2.5.1/C1	j73-32	sema/units/CP251T.jov	a DEF table or block agrees with its REF in a compool when their entries and components agree (2.5.1)
+sema/ok-forward-declaration.jov	DECLARATIONS	accept	-	3.0/C1	j73-32		a subroutine-declaration agrees with its definition (3.0)
+sema/ok-recursion.jov	DECLARATIONS	accept	-		j73-32		a REC function may call itself (3.2)
+sema/ok-fixed-quotient.jov	STATEMENTS	accept	-	5.1.3/C3	j73-32		a fixed quotient with a fixed divisor is converted explicitly (5.1.3)
+sema/ok-machine-parameters.jov	DECLARATIONS	accept	-		j73-32		implementation parameters are system-scope names that may be redeclared (1.3.2, 1.4)
+sema/ok-input-table-item.jov	DECLARATIONS	accept	-	3.3/C2	j73-32		an item of a formal input table may be changed with a warning; the Notes of 3.3 exclude components from formal parameters

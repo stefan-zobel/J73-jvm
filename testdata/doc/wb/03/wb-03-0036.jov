@@ -1,0 +1,6 @@
+CASE INDEX;
+      BEGIN
+      (1:10):         ACTION1;
+      (11:100):       ACTION2;
+      (DEFAULT):      ERROR9;
+      END

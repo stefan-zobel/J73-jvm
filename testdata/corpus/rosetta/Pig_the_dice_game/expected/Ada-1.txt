@@ -1,0 +1,25 @@
+Alice you: 0 (opponent: 0) this round: 3 this roll: 3;  add to score(+)? 
+Alice you: 0 (opponent: 0) this round: 5 this roll: 2;  add to score(+)? 
+Alice you: 0 (opponent: 0) this round: 10 this roll: 5;  add to score(+)? 
+Alice you: 0 (opponent: 0) this round: 13 this roll: 3;  add to score(+)?+
+Bob   you: 0 (opponent: 13) this round: 6 this roll: 6;  add to score(+)? 
+Bob   you: 0 (opponent: 13) this round: 8 this roll: 2;  add to score(+)? 
+Bob   you: 0 (opponent: 13) this round: 11 this roll: 3;  add to score(+)? 
+Bob   you: 0 (opponent: 13) this round: 16 this roll: 5;  add to score(+)? 
+Bob   you: 0 (opponent: 13) this round: 18 this roll: 2;  add to score(+)? 
+Bob   you: 0 (opponent: 13) this round: 20 this roll: 2;  add to score(+)?+
+Alice you: 13 (opponent: 20) this round: 2 this roll: 2;  add to score(+)?
+
+... lots of more lines ...
+
+Alice you: 76 (opponent: 66) this round: 8 this roll: 5;  add to score(+)? 
+Alice you: 76 (opponent: 66) this round: 13 this roll: 5;  add to score(+)?+
+Bob   you: 66 (opponent: 89) this round: 4 this roll: 4;  add to score(+)? 
+Bob   you: 66 (opponent: 89) this round: 7 this roll: 3;  add to score(+)? 
+Bob   you: 66 (opponent: 89) this round: 12 this roll: 5;  add to score(+)? 
+Bob   you: 66 (opponent: 89) this round: 15 this roll: 3;  add to score(+)? 
+Bob   you: 66 (opponent: 89) this round: 21 this roll: 6;  add to score(+)? 
+Bob   you: 66 (opponent: 89) this round: 0 this roll: 1;  add to score(+)? 
+Alice you: 89 (opponent: 66) this round: 6 this roll: 6;  add to score(+)? 
+Alice you: 89 (opponent: 66) this round: 11 this roll: 5;  add to score(+)?+
+Winner = Alice!

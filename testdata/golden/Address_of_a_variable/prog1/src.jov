@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM ADDRESSOF;
+BEGIN
+  "LOC of a table item declared with the item type CELL is a typed pointer P CELL (6.3.1);
+   @ REFR denotes the item it points to (6.1)"
+  TYPE CELL S 15;
+  TABLE TEST (1:4);
+    ITEM TV CELL = 222, 444, 666, 888;
+  ITEM REFR P CELL;
+  REFR = LOC(TV(3));
+  @ REFR = @ REFR + 111;
+  PUTA(SYSOUT, 'test value is now:', 0);
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, TV(I), 0);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

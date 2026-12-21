@@ -1,0 +1,8 @@
+First ten primorials: [1, 2, 6, 30, 210, 2310, 30030, 510510, 9699690, 223092870]
+primorial(1) has 1 digits
+primorial(10) has 10 digits
+primorial(100) has 220 digits
+primorial(1000) has 3393 digits
+primorial(10000) has 45337 digits
+primorial(100000) has 563921 digits
+primorial(1000000) has 6722809 digits

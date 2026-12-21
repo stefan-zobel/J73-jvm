@@ -1,0 +1,199 @@
+Player 1's turn:
+    Rolls 4
+    4 points pending
+    Holds after 1 turns, adding 4 points for a total of 4
+Player 2's turn:
+    Rolls 4
+    4 points pending
+    Rolls 1
+    Pigged out after 2 rolls
+Player 1's turn:
+    Rolls 6
+    6 points pending
+    Holds after 1 turns, adding 6 points for a total of 10
+Player 2's turn:
+    Rolls 6
+    6 points pending
+    Rolls 3
+    9 points pending
+    Rolls 4
+    13 points pending
+    Holds after 3 turns, adding 13 points for a total of 13
+Player 1's turn:
+    Rolls 4
+    4 points pending
+    Holds after 1 turns, adding 4 points for a total of 14
+Player 2's turn:
+    Rolls 4
+    4 points pending
+    Rolls 6
+    10 points pending
+    Rolls 1
+    Pigged out after 3 rolls
+Player 1's turn:
+    Rolls 4
+    4 points pending
+    Holds after 1 turns, adding 4 points for a total of 18
+Player 2's turn:
+    Rolls 3
+    3 points pending
+    Rolls 4
+    7 points pending
+    Rolls 2
+    9 points pending
+    Holds after 3 turns, adding 9 points for a total of 22
+Player 1's turn:
+    Rolls 2
+    2 points pending
+    Rolls 1
+    Pigged out after 2 rolls
+Player 2's turn:
+    Rolls 1
+    Pigged out after 1 roll
+Player 1's turn:
+    Rolls 4
+    4 points pending
+    Rolls 1
+    Pigged out after 2 rolls
+Player 2's turn:
+    Rolls 5
+    5 points pending
+    Rolls 1
+    Pigged out after 2 rolls
+Player 1's turn:
+    Rolls 5
+    5 points pending
+    Holds after 1 turns, adding 5 points for a total of 23
+Player 2's turn:
+    Rolls 5
+    5 points pending
+    Rolls 4
+    9 points pending
+    Rolls 4
+    13 points pending
+    Holds after 3 turns, adding 13 points for a total of 35
+Player 1's turn:
+    Rolls 1
+    Pigged out after 1 roll
+Player 2's turn:
+    Rolls 3
+    3 points pending
+    Rolls 3
+    6 points pending
+    Rolls 2
+    8 points pending
+    Holds after 3 turns, adding 8 points for a total of 43
+Player 1's turn:
+    Rolls 1
+    Pigged out after 1 roll
+Player 2's turn:
+    Rolls 6
+    6 points pending
+    Rolls 4
+    10 points pending
+    Rolls 1
+    Pigged out after 3 rolls
+Player 1's turn:
+    Rolls 4
+    4 points pending
+    Rolls 1
+    Pigged out after 2 rolls
+Player 2's turn:
+    Rolls 2
+    2 points pending
+    Rolls 4
+    6 points pending
+    Rolls 2
+    8 points pending
+    Holds after 3 turns, adding 8 points for a total of 51
+Player 1's turn:
+    Rolls 1
+    Pigged out after 1 roll
+Player 2's turn:
+    Rolls 4
+    4 points pending
+    Rolls 2
+    6 points pending
+    Rolls 3
+    9 points pending
+    Holds after 3 turns, adding 9 points for a total of 60
+Player 1's turn:
+    Rolls 2
+    2 points pending
+    Rolls 6
+    8 points pending
+    Rolls 3
+    11 points pending
+    Rolls 6
+    17 points pending
+    Rolls 4
+    21 points pending
+    Holds after 5 turns, adding 21 points for a total of 44
+Player 2's turn:
+    Rolls 4
+    4 points pending
+    Rolls 2
+    6 points pending
+    Rolls 3
+    9 points pending
+    Holds after 3 turns, adding 9 points for a total of 69
+Player 1's turn:
+    Rolls 6
+    6 points pending
+    Rolls 5
+    11 points pending
+    Rolls 6
+    17 points pending
+    Rolls 5
+    22 points pending
+    Rolls 4
+    26 points pending
+    Holds after 5 turns, adding 26 points for a total of 70
+Player 2's turn:
+    Rolls 5
+    5 points pending
+    Rolls 4
+    9 points pending
+    Rolls 2
+    11 points pending
+    Holds after 3 turns, adding 11 points for a total of 80
+Player 1's turn:
+    Rolls 6
+    6 points pending
+    Rolls 6
+    12 points pending
+    Holds after 2 turns, adding 12 points for a total of 82
+Player 2's turn:
+    Rolls 2
+    2 points pending
+    Rolls 3
+    5 points pending
+    Rolls 3
+    8 points pending
+    Holds after 3 turns, adding 8 points for a total of 88
+Player 1's turn:
+    Rolls 5
+    5 points pending
+    Rolls 2
+    7 points pending
+    Holds after 2 turns, adding 7 points for a total of 89
+Player 2's turn:
+    Rolls 3
+    3 points pending
+    Rolls 2
+    5 points pending
+    Rolls 5
+    10 points pending
+    Holds after 3 turns, adding 10 points for a total of 98
+Player 1's turn:
+    Rolls 6
+    6 points pending
+    Rolls 3
+    9 points pending
+    Rolls 6
+    15 points pending
+    Holds after 3 turns, adding 15 points for a total of 104
+Player 2's turn:
+Game over after 32 turns
+ player 1 104
+ player 2 98

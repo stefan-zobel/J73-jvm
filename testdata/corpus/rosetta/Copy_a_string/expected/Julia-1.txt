@@ -1,0 +1,2 @@
+s = "Rosetta Code" and, after "t = s", t = "Rosetta Code"
+s = "Julia at Rosetta Code" and, after this change, t = "Rosetta Code"

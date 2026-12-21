@@ -1,0 +1,7 @@
+TABLE table-name [ dimension-list ] [ structure-spec ]
+      W [ entry-size ] [ table-preset ];
+            BEGIN
+            ITEM item-name item-description
+                  POS ( startbit , startword ) [ table-preset ];
+            ...
+            END

@@ -1,0 +1,10 @@
+{
+ "task": "Largest number divisible by its digits",
+ "url": "https://rosettacode.org/wiki/Largest_number_divisible_by_its_digits",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Largest_number_divisible_by_its_digits/clu/golden-solutions/main",
+ "status": "draft",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte; later: 37.1 s in the interpreter"
+}

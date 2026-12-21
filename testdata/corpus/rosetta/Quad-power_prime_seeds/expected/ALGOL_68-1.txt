@@ -1,0 +1,17 @@
+First 50 Quad power prime seeds:
+        1        2        5        6       69      131      426     1665     2129     2696
+     5250     7929     9689    13545    14154    14286    16434    19760    25739    27809
+    29631    36821    41819    46619    48321    59030    60500    61955    62321    73610
+    77685    79646    80535    82655    85251    86996    91014    96566    97739   105939
+   108240   108681   119754   122436   123164   126489   140636   150480   153179   163070
+
+First element over    1000000:    1009286, index:    141
+First element over    2000000:    2015496, index:    234
+First element over    3000000:    3005316, index:    319
+First element over    4000000:    4004726, index:    383
+First element over    5000000:    5023880, index:    452
+First element over    6000000:    6000554, index:    514
+First element over    7000000:    7047129, index:    567
+First element over    8000000:    8005710, index:    601
+First element over    9000000:    9055151, index:    645
+First element over   10000000:   10023600, index:    701

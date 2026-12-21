@@ -1,0 +1,18 @@
+Colourful numbers less than 100:
+  0  1  2  3  4  5  6  7  8  9 23
+ 24 25 26 27 28 29 32 34 35 36 37
+ 38 39 42 43 45 46 47 48 49 52 53
+ 54 56 57 58 59 62 63 64 65 67 68
+ 69 72 73 74 75 76 78 79 82 83 84
+ 85 86 87 89 92 93 94 95 96 97 98
+
+The largest colourful number is: 98746253
+Colourful numbers below         10: 10
+Colourful numbers below        100: 56
+Colourful numbers below       1000: 328
+Colourful numbers below      10000: 1540
+Colourful numbers below     100000: 5514
+Colourful numbers below    1000000: 13956
+Colourful numbers below   10000000: 21596
+Colourful numbers below  100000000: 14256
+Total number of colourful numbers : 57256

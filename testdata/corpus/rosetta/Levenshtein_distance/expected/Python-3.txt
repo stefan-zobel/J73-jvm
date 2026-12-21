@@ -1,0 +1,2 @@
+0 1 2 3 4 8 17 17
+True True True True False False False False

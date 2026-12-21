@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM STEADY;
+BEGIN
+  "The numbers up to 10000 whose square ends in the number itself. A power has the larger size
+   of its two operands (5.1.1); with the literal 10 and the S 15 digit count it would be S 15
+   and overflow at 10 ** 5 under a 16-bit profile, so the base is the S 31 constant TEN."
+  CONSTANT ITEM TEN S 31 = 10;
+  ITEM NUMBER S 31;
+
+  FOR NUMBER : 1 BY 1 WHILE NUMBER <= 10000;
+    IF STEADYSQUARE(NUMBER);
+      BEGIN
+      PUTI(SYSOUT, NUMBER, 4);
+      PUTA(SYSOUT, '^2 = ', 5);
+      PUTI(SYSOUT, NUMBER ** 2, 8);
+      ENDREC(SYSOUT);
+      END
+
+  PROC DIGITCOUNT(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM REST S 31;
+    ITEM COUNT S 15;
+    COUNT = 0;
+    REST = VALUE;
+    WHILE REST > 0;
+      BEGIN
+      COUNT = COUNT + 1;
+      REST = REST / 10;
+      END
+    DIGITCOUNT = COUNT;
+  END
+
+  PROC STEADYSQUARE(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 31;
+    STEADYSQUARE = VALUE ** 2 MOD TEN ** DIGITCOUNT(VALUE) = VALUE;
+  END
+END
+TERM

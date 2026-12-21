@@ -1,0 +1,3 @@
+Calculating pi, from the Schönhage-Grotefeld-Vetter formula, using only the standard Java language
+3.1415926535897932384626433832 ... 399634646042209010610577945815
+Time taken = 20 seconds

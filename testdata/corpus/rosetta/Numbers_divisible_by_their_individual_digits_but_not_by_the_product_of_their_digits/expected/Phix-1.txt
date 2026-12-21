@@ -1,0 +1,1 @@
+found 45 didbntp thingies less than one thousand: 22,33,44,48,55,...,848,864,888,936,999

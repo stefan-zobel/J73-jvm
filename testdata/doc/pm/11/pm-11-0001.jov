@@ -1,0 +1,4 @@
+ALPHA                          ALPHA + 1
+FLAG OR STATBIT                NOT MASK
+LOC(BOLTS)                     SIZE(INDEX) < BITSINWORD
+(ALPHA+1) / (BETA * GAMMA)

@@ -1,0 +1,7 @@
+158 pairs
+examples:
+   able/elba
+   abut/tuba
+   ac/ca
+   ah/ha
+   al/la

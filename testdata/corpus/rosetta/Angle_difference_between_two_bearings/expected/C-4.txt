@@ -1,0 +1,14 @@
+C:\rosettaCode>bearingDiff.exe bearingList.txt
+
+Difference between b2(45.000000) and b1(20.000000) is 25.000000
+Difference between b2(45.000000) and b1(-45.000000) is 90.000000
+Difference between b2(90.000000) and b1(-85.000000) is 175.000000
+Difference between b2(90.000000) and b1(-95.000000) is -175.000000
+Difference between b2(125.000000) and b1(-45.000000) is 170.000000
+Difference between b2(145.000000) and b1(-45.000000) is -170.000000
+Difference between b2(-88.638100) and b1(29.480300) is -118.118400
+Difference between b2(-159.036000) and b1(-78.325100) is -80.710900
+Difference between b2(29840.674379) and b1(-70099.742338) is -139.583283
+Difference between b2(33693.989452) and b1(-165313.666630) is -72.343919
+Difference between b2(-154146.664901) and b1(1174.838051) is -161.502952
+Difference between b2(42213.071924) and b1(60175.773068) is 37.298856

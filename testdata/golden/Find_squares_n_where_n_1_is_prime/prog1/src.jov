@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM SQUAREPLUSONE;
+BEGIN
+  "The squares n below 1000 for which n + 1 is prime, from a sieve and an integer square root
+   by Newton's iteration. The output has a blank after each number and no record end."
+  TABLE PRIME (2:1000) B 1;
+
+  FOR I : 2 BY 1 WHILE I <= 1000;
+    PRIME(I) = TRUE;
+  FOR P : 2 BY 1 WHILE P <= ISQRT(1000);
+    IF PRIME(P);
+      FOR C : P * P BY P WHILE C <= 1000;
+        PRIME(C) = FALSE;
+  FOR P : 2 BY 1 WHILE P <= 1000;
+    IF PRIME(P) AND ISQRT(P - 1) ** 2 = P - 1;
+      BEGIN
+      PUTI(SYSOUT, P - 1, 0);
+      PUTX(SYSOUT, 1);
+      END
+
+  PROC ISQRT(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM X0 S 15;
+    ITEM X1 S 15;
+    X0 = VALUE / 2;
+    IF X0 = 0;
+      BEGIN
+      ISQRT = VALUE;
+      RETURN;
+      END
+    X1 = (X0 + VALUE / X0) / 2;
+    WHILE X1 < X0;
+      BEGIN
+      X0 = X1;
+      X1 = (X0 + VALUE / X0) / 2;
+      END
+    ISQRT = X0;
+  END
+END
+TERM

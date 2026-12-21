@@ -1,0 +1,7 @@
+House 1:  yellow  Norwegian  water    Dunhill    cats
+House 2:   blue     Dane      tea      Blend    horse
+House 3:   red     English   milk    Pall Mall  birds
+House 4:  green    German   coffee    Prince    zebra
+House 5:  white     Swede    beer   Blue Master  dog
+The German owns the Zebra
+1 solution found (0.000s).

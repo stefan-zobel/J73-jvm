@@ -1,0 +1,29 @@
+START !COMPOOL ('J73IO');
+PROGRAM LCSUBSTR;
+BEGIN
+  "The longest common substring: from each pair of equal characters, count how far the two
+   strings agree, and keep the longest run"
+  CONSTANT ITEM S1 C 11 = 'thisisatest';
+  CONSTANT ITEM S2 C 17 = 'testing123testing';
+  ITEM BEST S 15;
+  ITEM ATPOS S 15;
+  ITEM KK S 15;
+  BEST = 0;
+  ATPOS = 0;
+  FOR I : 0 BY 1 WHILE I < 11;
+    FOR J : 0 BY 1 WHILE J < 17;
+      IF BYTE(S1, I, 1) = BYTE(S2, J, 1);
+        BEGIN
+        KK = 1;
+        WHILE I + KK < 11 AND J + KK < 17 AND BYTE(S1, I + KK, 1) = BYTE(S2, J + KK, 1);
+          KK = KK + 1;
+        IF KK > BEST;
+          BEGIN
+          BEST = KK;
+          ATPOS = I;
+          END
+        END
+  PUTA(SYSOUT, BYTE(S1, ATPOS, BEST), BEST);
+  ENDREC(SYSOUT);
+END
+TERM

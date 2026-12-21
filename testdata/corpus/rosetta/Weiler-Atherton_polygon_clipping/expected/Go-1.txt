@@ -1,0 +1,11 @@
+IsInLine test 1: PASS
+IsInLine test 2: PASS
+Clip test: PASS - Found 2 polygons
+First polygon points:
+  Point: (367, 315)
+  Point: (320, 220)
+  Point: (278, 280)
+  Point: (180, 253)
+  Point: (180, 176)
+  Point: (330, 120)
+  Point: (410, 290)

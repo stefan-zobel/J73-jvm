@@ -1,0 +1,2 @@
+Steffensen's method
+https://rosettacode.org/wiki/Steffensen's_method

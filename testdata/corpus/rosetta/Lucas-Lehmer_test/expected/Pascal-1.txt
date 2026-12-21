@@ -1,0 +1,9 @@
+:> ./LucasLehmer
+M2 is PRIME!
+M3 is PRIME!
+M5 is PRIME!
+M7 is PRIME!
+M13 is PRIME!
+M17 is PRIME!
+M19 is PRIME!
+M31 is PRIME!

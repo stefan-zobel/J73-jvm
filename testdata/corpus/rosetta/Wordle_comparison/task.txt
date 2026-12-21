@@ -1,0 +1,2 @@
+Wordle comparison
+https://rosettacode.org/wiki/Wordle_comparison

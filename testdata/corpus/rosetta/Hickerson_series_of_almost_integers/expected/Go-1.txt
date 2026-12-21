@@ -1,0 +1,17 @@
+n:  1  h:                  1.041  Nearly integer: true
+n:  2  h:                  3.003  Nearly integer: true
+n:  3  h:                 12.996  Nearly integer: true
+n:  4  h:                 74.999  Nearly integer: true
+n:  5  h:                541.002  Nearly integer: true
+n:  6  h:               4683.001  Nearly integer: true
+n:  7  h:              47292.999  Nearly integer: true
+n:  8  h:             545834.998  Nearly integer: true
+n:  9  h:            7087261.002  Nearly integer: true
+n: 10  h:          102247563.005  Nearly integer: true
+n: 11  h:         1622632572.998  Nearly integer: true
+n: 12  h:        28091567594.982  Nearly integer: true
+n: 13  h:       526858348381.001  Nearly integer: true
+n: 14  h:     10641342970443.085  Nearly integer: true
+n: 15  h:    230283190977853.037  Nearly integer: true
+n: 16  h:   5315654681981354.513  Nearly integer: false
+n: 17  h: 130370767029135900.458  Nearly integer: false

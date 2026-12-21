@@ -1,0 +1,1 @@
+gcc -Wall -Wextra -ansi -pedantic -O2 $(pkg-config --cflags csfml-graphics csfml-window) peano.c -o peano $(pkg-config --libs csfml-graphics csfml-window)

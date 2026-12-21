@@ -1,0 +1,10 @@
+1990-01-01  out:  2  in: 22  tot:    590.000  avg:     26.818
+1990-01-02  out:  0  in: 24  tot:    410.000  avg:     17.083
+1990-01-03  out:  0  in: 24  tot:   1415.000  avg:     58.958
+
+total    = 1358393.400
+readings = 129403
+average  = 000010.497
+
+maximum run(s) of 589 invalid measurements: 
+begins at 1993-02-09 and ends at 1993-03-05

@@ -1,0 +1,2 @@
+“marché”, byte length = 7, code points: 6
+“marche”, byte length = 6, code points: 6

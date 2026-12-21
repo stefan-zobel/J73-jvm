@@ -1,0 +1,2 @@
+Matrix transposition
+https://rosettacode.org/wiki/Matrix_transposition

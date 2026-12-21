@@ -1,0 +1,22 @@
+string: \fHello\a\n\r
+encoded (upper) : |LHello|G|J|M
+decoded : \fHello\a\n\r
+string == decoded ? true
+
+string: \r\n\x00\x05\xF4\r\xFF
+encoded (lower) : |m|j|@|e|!t|m|!|?
+decoded : \r\n\x00\x05\xF4\r\xFF
+string == decoded ? true
+
+Julia strings: string -> encoded (upper) <- decoded (same or different)
+
+  ALERT|G -> ALERT||G <- ALERT|G (same)
+  wert↑ -> wert|!b|!|F|!|Q <- wert↑ (same)
+  @♂aN°$ª7Î -> @|!b|!|Y|!|BaN|!B|!0$|!B|!*7|!C|!|N <- @♂aN°$ª7Î (same)
+  ÙC▼æÔt6¤☻Ì -> |!C|!|YC|!b|!|V|!|<|!C|!&|!C|!|Tt6|!B|!$|!b|!|X|!;|!C|!|L <- ÙC▼æÔt6¤☻Ì (same)
+  "@)Ð♠qhýÌÿ -> |"@)|!C|!|P|!b|!|Y|! qh|!C|!=|!C|!|L|!C|!? <- "@)Ð♠qhýÌÿ (same)
+  +☻#o9$u♠©A -> +|!b|!|X|!;#o9$u|!b|!|Y|! |!B|!)A <- +☻#o9$u♠©A (same)
+  ♣àlæi6Ú.é -> |!b|!|Y|!#|!C|! l|!C|!&i6|!C|!|Z.|!C|!) <- ♣àlæi6Ú.é (same)
+  ÏÔ♀È♥@ë -> |!C|!|O|!C|!|T|!b|!|Y|!|@|!C|!|H|!b|!|Y|!%@|!C|!+ <- ÏÔ♀È♥@ë (same)
+  Rç÷\%◄MZûhZ -> R|!C|!'|!C|!7\%|!b|!|W|!|DMZ|!C|!;hZ <- Rç÷\%◄MZûhZ (same)
+  ç>¾AôVâ♫↓P -> |!C|!'>|!B|!>A|!C|!4V|!C|!|"|!b|!|Y|!+|!b|!|F|!|SP <- ç>¾AôVâ♫↓P (same)

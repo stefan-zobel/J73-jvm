@@ -1,0 +1,42 @@
+2023-02-11 11:09:34: ask [[Is language::+]] offset=0
+2023-02-11 11:09:35: ask [[Is language::+]] offset=500
+2023-02-11 11:09:36: ask [[Category:Programming Tasks]] offset=0
+2023-02-11 11:09:47: ask [[Category:Programming Tasks]] offset=500
+2023-02-11 11:10:04: ask [[Category:Programming Tasks]] offset=1000
+2023-02-11 11:10:12: ask [[Category:Draft Programming Tasks]] offset=0
+
+Known languages: 890
+Total tasks: 1602
+Total examples: 91075
+                           Task | Implemented In | Not Implemented In | Omitted From
+--------------------------------+----------------+--------------------+-------------
+               Hello world/Text |            498 |                392 |            0
+             99 bottles of beer |            371 |                519 |            0
+                      100 doors |            334 |                555 |            1
+                       FizzBuzz |            325 |                565 |            0
+             Fibonacci sequence |            308 |                582 |            0
+                      Factorial |            302 |                588 |            0
+                       Comments |            297 |                592 |            1
+                            A+B |            293 |                597 |            0
+                  Empty program |            274 |                616 |            0
+            Function definition |            254 |                634 |            2
+                 Loops/Infinite |            254 |                635 |            1
+                      Loops/For |            248 |                641 |            1
+                    Loops/While |            244 |                645 |            1
+                         Arrays |            237 |                652 |            1
+             Ackermann function |            234 |                653 |            3
+               Reverse a string |            231 |                657 |            2
+         Conditional structures |            223 |                666 |            1
+             Arithmetic/Integer |            213 |                677 |            0
+        Greatest common divisor |            213 |                677 |            0
+            Array concatenation |            208 |                682 |            0
+     Greatest element of a list |            208 |                682 |            0
+                    Even or odd |            207 |                683 |            0
+             Loops/Downward for |            207 |                683 |            0
+          Sieve of Eratosthenes |            203 |                687 |            0
+   Increment a numerical string |            202 |                688 |            0
+             Integer comparison |            202 |                688 |            0
+                Repeat a string |            199 |                691 |            0
+                 Boolean values |            198 |                691 |            1
+Loops/For with a specified step |            198 |                691 |            1
+                  Copy a string |            196 |                693 |            1

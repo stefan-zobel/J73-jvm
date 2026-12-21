@@ -1,0 +1,26 @@
+2×2 queens has  0 solutions, found in 1.915µs
+3×3 queens has  0 solutions, found in 1.22µs
+4×4 queens has  2 solutions, found in 3.095µs
+5×5 queens has 10 solutions, found in 7.15µs
+6×6 queens has  4 solutions, found in 17.663µs
+7×7 queens has 40 solutions, found in 54.08µs
+First 8×8 queens solution:
+    R5 F1
+    R1 F4
+    R3 F5
+    R4 F3
+    R6 F6
+    R2 F7
+    R7 F8
+    R8 F2
+8×8 queens has 92 solutions, found in 186.991µs
+9×9 queens has 352 solutions, found in 580.225µs
+10×10 queens has 724 solutions, found in 2.078235ms
+11×11 queens has 2680 solutions, found in 8.186708ms
+12×12 queens has 14200 solutions, found in 38.037841ms
+13×13 queens has 73712 solutions, found in 183.846653ms
+14×14 queens has 365596 solutions, found in 961.249859ms
+15×15 queens has 2279184 solutions, found in 5.491853276s
+16×16 queens has 14772512 solutions, found in 33.286561009s
+17×17 queens has 95815104 solutions, found in 3m34.643824374s
+18×18 queens has 666090624 solutions, found in 24m22.30241617s

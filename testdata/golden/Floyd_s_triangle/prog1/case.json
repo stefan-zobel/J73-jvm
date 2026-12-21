@@ -1,0 +1,10 @@
+{
+ "task": "Floyd's triangle",
+ "url": "https://rosettacode.org/wiki/Floyd%27s_triangle",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Floyd_s_triangle/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

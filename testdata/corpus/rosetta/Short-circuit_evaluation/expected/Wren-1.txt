@@ -1,0 +1,27 @@
+a = true, b = true, op = && :
+  a called
+  b called
+
+a = true, b = false, op = && :
+  a called
+  b called
+
+a = false, b = true, op = && :
+  a called
+
+a = false, b = false, op = && :
+  a called
+
+a = true, b = true, op = || :
+  a called
+
+a = true, b = false, op = || :
+  a called
+
+a = false, b = true, op = || :
+  a called
+  b called
+
+a = false, b = false, op = || :
+  a called
+  b called

@@ -1,0 +1,8 @@
+Quick_sort.a68
+Shell_sort.a68
+Cocktail_Sort.a68
+Selection_Sort.a68
+Merge_sort.a68
+Bobosort.a68
+Insertion_Sort.a68
+Permutation_Sort.a68

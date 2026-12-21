@@ -1,0 +1,20 @@
+Enter 1st value : 77444
+Enter 2nd value : -12
+Enter 3rd value : 0
+X = -12
+Y = 0
+Z = 77444
+
+Enter 1st value : lions, tigers, and
+Enter 2nd value : bears, oh my!
+Enter 3rd value : (from the "Wizard of OZ")
+X = (from the "Wizard of OZ")
+Y = bears, oh my!
+Z = lions, tigers, and
+
+Enter 1st value : -12
+Enter 2nd value : bears, oh my!
+Enter 3rd value : 77444
+X = -12
+Y = 77444
+Z = bears, oh my!

@@ -1,0 +1,2 @@
+Gapful numbers
+https://rosettacode.org/wiki/Gapful_numbers

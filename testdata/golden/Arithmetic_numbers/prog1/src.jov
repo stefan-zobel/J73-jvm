@@ -1,0 +1,62 @@
+START !COMPOOL ('J73IO');
+PROGRAM ARITHNUM;
+BEGIN
+  "A sieve adds each divisor D to the divisor sum and the divisor count of
+   its multiples; N is arithmetic if the count divides the sum."
+  CONSTANT ITEM LIMIT S 31 = 1230000;
+  TABLE SUMS (1:LIMIT) S 31;
+  TABLE COUNTS (1:LIMIT) S 31;
+  ITEM FOUND S 31;
+  ITEM COMPOSITE S 31;
+  ITEM TARGET S 31;
+  FOR N : 1 BY 1 WHILE N <= LIMIT;
+    BEGIN
+    SUMS(N) = 0;
+    COUNTS(N) = 0;
+    END
+  FOR D : 1 BY 1 WHILE D <= LIMIT;
+    FOR M : D BY D WHILE M <= LIMIT;
+      BEGIN
+      SUMS(M) = SUMS(M) + D;
+      COUNTS(M) = COUNTS(M) + 1;
+      END
+  FOUND = 0;
+  COMPOSITE = 0;
+  TARGET = 1000;
+  FOR N : 1 BY 1 WHILE N <= LIMIT;
+    IF SUMS(N) MOD COUNTS(N) = 0;
+      BEGIN
+      FOUND = FOUND + 1;
+      IF COUNTS(N) > 2;
+        COMPOSITE = COMPOSITE + 1;
+      IF FOUND <= 100;
+        BEGIN
+        PUTI(SYSOUT, N, 3);
+        IF FOUND MOD 10 = 0;
+          ENDREC(SYSOUT);
+        ELSE
+          PUTX(SYSOUT, 1);
+        IF FOUND = 100;
+          ENDREC(SYSOUT);
+        END
+      IF FOUND = TARGET;
+        BEGIN
+        PUTI(SYSOUT, FOUND, 0);
+        PUTA(SYSOUT, 'th arithmetic number is', 0);
+        PUTX(SYSOUT, 1);
+        PUTI(SYSOUT, N, 0);
+        ENDREC(SYSOUT);
+        PUTA(SYSOUT, 'Number of composite arithmetic numbers <=', 0);
+        PUTX(SYSOUT, 1);
+        PUTI(SYSOUT, N, 0);
+        PUTA(SYSOUT, ': ', 2);
+        PUTI(SYSOUT, COMPOSITE, 0);
+        ENDREC(SYSOUT);
+        IF TARGET = 1000000;
+          EXIT;
+        ENDREC(SYSOUT);
+        TARGET = TARGET * 10;
+        END
+      END
+END
+TERM

@@ -1,0 +1,20 @@
+Usage: C:\TurboC++\Disk\TurboC3\BIN\rosmid3_2.exe <integer>
+Examples with preloaded data shown below :
+Error, 123 has 3 digits, no 3 middle digits.
+The middle three digits of 12345 are 234.
+The middle three digits of 1234567 are 345.
+The middle three digits of 987654321 are 654.
+The middle three digits of 10001 are 000.
+The middle three digits of -10001 are 000.
+Error, -123 has 3 digits, no 3 middle digits.
+Error, -100 has 3 digits, no 3 middle digits.
+Error, 100 has 3 digits, no 3 middle digits.
+The middle three digits of -12345 are 234.
+Error, 1 is too short.
+Error, 2 is too short.
+Error, -1 is too short.
+Error, -10 has 2 digits, no 3 middle digits.
+Error, 2002 has 4 digits, no 3 middle digits.
+Error, -2002 has 4 digits, no 3 middle digits.
+Error, 0 is too short.
+The middle three digits of 1234567890 are 456.

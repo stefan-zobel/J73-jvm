@@ -1,0 +1,5 @@
+{"FAVOURITEFRUIT","banana"}
+{"FULLNAME","Foo Barber"}
+{"NEEDSPEELING",1}
+{"OTHERFAMILY",{"Rhu Barber","Harry Barber"}}
+"banana"

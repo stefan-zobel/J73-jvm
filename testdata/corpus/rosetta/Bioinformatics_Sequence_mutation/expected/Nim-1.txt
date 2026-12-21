@@ -1,0 +1,33 @@
+Initial sequence
+———————————————
+
+SQ   200 BP; 53 A; 52 C; 45 G; 50 T; 0 other; 
+     ATGGATAGAA TGGCACCTCA GTGTCACATG TCCTAGGCAC ATTCTACGTA CTAGTTTCTG        60
+     GAGGTCGATA AATACAAGAT GGAATACTCT TATCAACCGC TAGCAATGAA ACTTAGATAG       120
+     CCACCCCTCG ATCGCGGTTC GCTATGCGGC ATCGTCAACT GCGTCAAAGC ACTACGTCGT       180
+     TTCGTGACTG CCAGTCGAGC                                                   200
+//
+
+Mutations
+—————————
+
+Inserting base A at position 121
+Changing base at position 101 from T to G
+Deleting base A at position 115
+Changing base at position 126 from C to G
+Deleting base T at position 155
+Deleting base G at position 198
+Deleting base T at position 159
+Changing base at position 144 from A to T
+Inserting base C at position 34
+Changing base at position 127 from G to G
+
+Mutated sequence
+————————————————
+
+SQ   198 BP; 52 A; 52 C; 46 G; 48 T; 0 other; 
+     ATGGATAGAA TGGCACCTCA GTGTCACATG TCCCTAGGCA CATTCTACGT ACTAGTTTCT        60
+     GGAGGTCGAT AAATACAAGA TGGAATACTC TTATCAACCG CGAGCAATGA AACTTGATAG       120
+     ACCACCGCTC GATCGCGGTT CGCTTTGCGG CATCGCAACG CGTCAAAGCA CTACGTCGTT       180
+     TCGTGACTGC CAGTCGAC                                                     198
+//

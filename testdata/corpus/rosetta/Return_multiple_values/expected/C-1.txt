@@ -1,0 +1,1 @@
+Values from a function returning a structure : { 1, 2.300000, a, Hello World, 45.678000}

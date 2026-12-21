@@ -1,0 +1,2 @@
+<function f at 0xb7c2d0ac>
+8.3

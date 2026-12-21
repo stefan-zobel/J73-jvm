@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM MUNCHAUSEN;
+BEGIN
+  "The numbers up to 5000 that equal the sum of their digits raised to themselves, with zero
+   digits left out. 9 ** 9 needs S 31, so the digit is an S 31 item and the power has
+   that size (5.1.1)."
+  FOR I : 1 BY 1 WHILE I <= 5000;
+    IF MUNCHAUSEN(I);
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      ENDREC(SYSOUT);
+      END
+
+  PROC MUNCHAUSEN(NUMBER) B 1;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM REST S 15;
+    ITEM DIGIT S 31;
+    ITEM SUM S 31;
+    SUM = 0;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      DIGIT = REST MOD 10;
+      IF DIGIT <> 0;
+        SUM = SUM + DIGIT ** DIGIT;
+      REST = REST / 10;
+      END
+    MUNCHAUSEN = SUM = NUMBER;
+  END
+END
+TERM

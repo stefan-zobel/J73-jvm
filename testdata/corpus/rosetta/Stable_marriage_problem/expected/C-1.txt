@@ -1,0 +1,21 @@
+Pairing:
+   Abe - Ivy
+   Bob - Cath
+   Col - Dee
+   Dan - Fay
+    Ed - Jan
+  Fred - Bea
+   Gav - Gay
+   Hal - Eve
+   Ian - Hope
+   Jon - Abi
+Stable matchup
+
+But if Bob and Fred were to swap:
+    Fred (w/ Cath) and  Ivy (w/  Abe) prefer each other over current pairing.
+     Bob (w/  Bea) and  Fay (w/  Dan) prefer each other over current pairing.
+     Bob (w/  Bea) and Hope (w/  Ian) prefer each other over current pairing.
+     Bob (w/  Bea) and  Abi (w/  Jon) prefer each other over current pairing.
+    Fred (w/ Cath) and  Dee (w/  Col) prefer each other over current pairing.
+    Fred (w/ Cath) and  Abi (w/  Jon) prefer each other over current pairing.
+Marriages not stable

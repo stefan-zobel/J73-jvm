@@ -1,0 +1,2 @@
+Bitmap/PPM conversion through a pipe
+https://rosettacode.org/wiki/Bitmap/PPM_conversion_through_a_pipe

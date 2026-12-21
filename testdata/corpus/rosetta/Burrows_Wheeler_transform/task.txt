@@ -1,0 +1,2 @@
+Burrows–Wheeler transform
+https://rosettacode.org/wiki/Burrows–Wheeler_transform

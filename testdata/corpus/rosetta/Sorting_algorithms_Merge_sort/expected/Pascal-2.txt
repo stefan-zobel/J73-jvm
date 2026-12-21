@@ -1,0 +1,5 @@
+Free pascal 2.6.4 32bit / Win7 / i 4330 3.5 Ghz
+myText 00:03.158 / nearly worst case , all strings same sized and starting with '_000..'
+myX    00:00.360
+myY    00:00.363
+myTag  00:00.283

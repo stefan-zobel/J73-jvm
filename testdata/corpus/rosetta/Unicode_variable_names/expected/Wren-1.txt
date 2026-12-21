@@ -1,0 +1,2 @@
+[./unicode_ident line 4] Error: Invalid byte 0xce.
+[./unicode_ident line 4] Error: Invalid byte 0x94.

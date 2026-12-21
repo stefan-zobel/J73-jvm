@@ -1,0 +1,9 @@
+...
+
+PROC FASTSORT(: LIST);
+
+      subroutine-definition
+
+PROC SLOWSORT(: LIST);
+
+      subroutine-definition

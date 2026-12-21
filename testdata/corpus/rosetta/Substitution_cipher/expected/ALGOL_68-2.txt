@@ -1,0 +1,7 @@
+$ algol substitution
+$ link substitution
+$ run substitution
+"The quick brown fox jumps over the lazy dog"
+"Cqx ojrhz talcg klf wjeyu lpxa bqx sdvi nlm"
+"The quick brown fox jumps over the lazy dog"
+$ 

@@ -1,0 +1,7 @@
+Get remaining values from queue:
+Cabbage: 111 lb. = $ 4.11
+Dried Navy Beans: 285 lb. = $16.80
+Evaporated Milk: 57 cans = $ 3.84
+Spinach: 23 lb. = $ 1.85
+Wheat Flour: 370 lb. = $13.33
+Total Annual Cost:   = $39.93

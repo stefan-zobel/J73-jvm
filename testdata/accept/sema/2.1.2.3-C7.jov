@@ -1,0 +1,5 @@
+TABLE TT(2);
+  BEGIN
+  ITEM AA C 4000;
+  ITEM BB C 4000;
+  END

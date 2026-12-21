@@ -1,0 +1,40 @@
+crate:
+        caret
+        carte
+        cater
+        crate
+        trace
+
+algorithm:
+        algorithm
+        logarithm
+
+Rosetta Code:
+        se doctorate
+        sao detector
+        tad creosote
+        tee ostracod
+        coat oersted
+        coda rosette
+        code rosetta
+        coed rosetta
+        scoot derate
+        stood cetera
+        stood create
+        tease doctor
+
+Bernie Sanders:
+        sneer brandeis
+        bernie sanders
+        series brendan
+
+dough retarder:
+        durer goatherd
+        hoard gertrude
+        order daughter
+        rhoda gertrude
+        detour gerhard
+
+lol lmao even:
+        a love mellon
+...[redacted for comedic effect]

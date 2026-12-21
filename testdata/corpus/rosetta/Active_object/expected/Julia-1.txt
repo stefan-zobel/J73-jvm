@@ -1,0 +1,1 @@
+After 2.5 seconds, integrator value was 0.18016907808924687

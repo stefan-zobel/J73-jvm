@@ -1,0 +1,7 @@
+2016/07/01 20:52:18 trying to set red
+2016/07/01 20:52:18 color initialization
+2016/07/01 20:52:18 color initialized to red
+2016/07/01 20:52:18 trying to set blue
+2016/07/01 20:52:18 color initialization
+2016/07/01 20:52:18 color initialized to red
+2016/07/01 20:52:18 red

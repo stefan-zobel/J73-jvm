@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM INTERSECTION;
+BEGIN
+  "The intersection of two lines, each given by two points and turned into y = m * x + c. A
+   point and a line are pairs of floats returned through output parameters (3.3)."
+  ITEM M1 F;
+  ITEM C1 F;
+  ITEM M2 F;
+  ITEM C2 F;
+  ITEM XX F;
+
+  FINDLINE(4.0, 0.0, 6.0, 10.0 : M1, C1);
+  FINDLINE(0.0, 3.0, 10.0, 7.0 : M2, C2);
+  XX = (C2 - C1) / (M1 - M2);
+  PUTF(SYSOUT, XX, 8, 4);
+  PUTF(SYSOUT, M1 * XX + C1, 8, 4);
+  ENDREC(SYSOUT);
+
+  PROC FINDLINE(X1, Y1, X2, Y2 : SLOPE, OFFSET);
+  BEGIN
+    ITEM X1 F;
+    ITEM Y1 F;
+    ITEM X2 F;
+    ITEM Y2 F;
+    ITEM SLOPE F;
+    ITEM OFFSET F;
+    IF X1 = X2;
+      BEGIN
+      SLOPE = 0.0;
+      OFFSET = X1;
+      END
+    ELSE
+      BEGIN
+      SLOPE = (Y1 - Y2) / (X1 - X2);
+      OFFSET = Y1 - SLOPE * X1;
+      END
+  END
+END
+TERM

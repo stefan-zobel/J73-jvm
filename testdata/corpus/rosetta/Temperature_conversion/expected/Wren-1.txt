@@ -1,0 +1,14 @@
+   0.00˚ Kelvin
+-273.15˚ Celsius
+-459.67˚ Fahrenheit
+   0.00˚ Rankine
+
+  21.00˚ Kelvin
+-252.15˚ Celsius
+-421.87˚ Fahrenheit
+  37.80˚ Rankine
+
+ 100.00˚ Kelvin
+-173.15˚ Celsius
+-279.67˚ Fahrenheit
+ 180.00˚ Rankine

@@ -1,0 +1,2 @@
+Earliest difference > 10,000,000,000 between adjacent prime gap starting primes:
+Gap 332 starts at 5,893,180,121, gap 334 starts at 30,827,138,509, difference is 24,933,958,388.

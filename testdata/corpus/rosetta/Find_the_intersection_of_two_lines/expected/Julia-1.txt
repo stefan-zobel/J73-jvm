@@ -1,0 +1,2 @@
+Point{Float64}(5.0, 5.0)
+Point{Float64}(-Inf, -Inf)

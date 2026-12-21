@@ -1,0 +1,7 @@
+palindromes:
+  passed: abba
+  passed: not abc
+  failed: failure
+
+ 4 tests run, 3 passed, 1 failed, 75% success
+Press any key to continue...

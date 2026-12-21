@@ -1,0 +1,10 @@
+{
+ "task": "Minimum number of cells after, before, above and below NxN squares",
+ "url": "https://rosettacode.org/wiki/Minimum_number_of_cells_after%2C_before%2C_above_and_below_NxN_squares",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Minimum_number_of_cells_after_before_above_and_below_NxN_squares/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, including the blank after each number. J73 has no generic subroutines, so MIN is written for S 15"
+}

@@ -1,0 +1,3 @@
+n = 11 00 1111 0 1
+      ^  ^    ^ ^     4 places where change bit value
+                      so direction=4*90degrees=East

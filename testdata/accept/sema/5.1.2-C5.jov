@@ -1,0 +1,3 @@
+ITEM AA U;
+ITEM FF F;
+FF = F(AA ** FF);

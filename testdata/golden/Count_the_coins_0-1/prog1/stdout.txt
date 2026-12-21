@@ -1,0 +1,36 @@
+Sum 6 from coins [1 2 3 4 5]
+  indices [0 1 2] => used [1 2 3]
+  indices [0 4]   => used [1 5]
+  indices [1 3]   => used [2 4]
+Number of ways - order unimportant : 3 (as above)
+Number of ways - order important   : 10 (all perms of above indices)
+
+Sum 6 from coins [1 1 2 3 3 4 5]
+  indices [0 1 5]   => used [1 1 4]
+  indices [0 2 3]   => used [1 2 3]
+  indices [0 2 4]   => used [1 2 3]
+  indices [0 6]     => used [1 5]
+  indices [1 2 3]   => used [1 2 3]
+  indices [1 2 4]   => used [1 2 3]
+  indices [1 6]     => used [1 5]
+  indices [2 5]     => used [2 4]
+  indices [3 4]     => used [3 3]
+Number of ways - order unimportant : 9 (as above)
+Number of ways - order important   : 38 (all perms of above indices)
+
+Sum 40 from coins [1 2 3 4 5 5 5 5 15 15 10 10 10 10 25 100]
+  indices [0 1 2 3 4 5 6 7 10] => used [1 2 3 4 5 5 5 5 10]
+  indices [0 1 2 3 4 5 6 7 11] => used [1 2 3 4 5 5 5 5 10]
+  indices [0 1 2 3 4 5 6 7 12] => used [1 2 3 4 5 5 5 5 10]
+  indices [0 1 2 3 4 5 6 7 13] => used [1 2 3 4 5 5 5 5 10]
+  indices [0 1 2 3 4 5 6 8]    => used [1 2 3 4 5 5 5 15]
+  indices [0 1 2 3 4 5 6 9]    => used [1 2 3 4 5 5 5 15]
+  indices [0 1 2 3 4 5 7 8]    => used [1 2 3 4 5 5 5 15]
+  indices [0 1 2 3 4 5 7 9]    => used [1 2 3 4 5 5 5 15]
+  indices [0 1 2 3 4 5 10 11]  => used [1 2 3 4 5 5 10 10]
+  indices [0 1 2 3 4 5 10 12]  => used [1 2 3 4 5 5 10 10]
+  .......
+  (only the first 10 ways generated are shown)
+Number of ways - order unimportant : 464 (as above)
+Number of ways - order important   : 3782932 (all perms of above indices)
+

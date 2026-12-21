@@ -1,0 +1,8 @@
+>notes "Done: coded notes.pas for RC. It was quick."
+>notes
+2013-09-18-2243
+Notes.txt created.
+2013-09-18-2252
+To do: code notes.pas for RC.
+2013-09-18-2253
+Done: coded notes.pas for RC. It was quick.

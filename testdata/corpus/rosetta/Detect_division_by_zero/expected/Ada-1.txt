@@ -1,0 +1,2 @@
+Integer divide by zero: Division by zero detected.
+Floating point divide by zero: Division by zero detected (infinite value).

@@ -1,0 +1,4 @@
+x = 1.5
+y = infinity
+'x' is infinite?  false
+'y' is infinite?  true

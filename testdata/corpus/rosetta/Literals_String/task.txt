@@ -1,0 +1,2 @@
+Literals/String
+https://rosettacode.org/wiki/Literals/String

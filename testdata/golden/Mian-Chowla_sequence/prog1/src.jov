@@ -1,0 +1,59 @@
+START !COMPOOL ('J73IO');
+PROGRAM MIANCHOW;
+BEGIN
+  "The Mian-Chowla sequence: each term is the smallest number that keeps
+   all pairwise sums of the terms (each term with itself included) distinct;
+   SUMS marks the sums seen so far."
+  TABLE TERMS (1:100) S 31;
+  TABLE SUMS (0:60000) B 1;
+  ITEM NTERMS S 15;
+  ITEM CC S 31;
+  ITEM OK B 1;
+  FOR K : 0 BY 1 WHILE K <= 60000;
+    SUMS(K) = FALSE;
+  NTERMS = 0;
+  CC = 0;
+  WHILE NTERMS < 100;
+    BEGIN
+    CC = CC + 1;
+    OK = NOT SUMS(2 * CC);
+    IF OK;
+      FOR I : 1 BY 1 WHILE I <= NTERMS;
+        IF SUMS(TERMS(I) + CC);
+          BEGIN
+          OK = FALSE;
+          EXIT;
+          END
+    IF OK;
+      BEGIN
+      FOR I : 1 BY 1 WHILE I <= NTERMS;
+        SUMS(TERMS(I) + CC) = TRUE;
+      SUMS(2 * CC) = TRUE;
+      NTERMS = NTERMS + 1;
+      TERMS(NTERMS) = CC;
+      END
+    END
+  PUTA(SYSOUT, 'The first 30 terms of the Mian-Chowla sequence are:', 0);
+  ENDREC(SYSOUT);
+  SHOW(1, 30);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Terms 91 to 100 of the Mian-Chowla sequence are:', 0);
+  ENDREC(SYSOUT);
+  SHOW(91, 100);
+
+  PROC SHOW (FROM, UPTO);
+    BEGIN
+    ITEM FROM S 15;
+    ITEM UPTO S 15;
+    PUTA(SYSOUT, '[', 1);
+    FOR I : FROM BY 1 WHILE I <= UPTO;
+      BEGIN
+      IF I > FROM;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, TERMS(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

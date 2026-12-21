@@ -1,0 +1,14 @@
+Compiled 6 lines.
+Program completed with accumulator value 4.
+
+Compiled 15 lines.
+Program completed with accumulator value 56.
+
+Compiled 19 lines.
+Program completed with accumulator value 55.
+
+Compiled 33 lines.
+Program completed with accumulator value 6. 
+
+Compiled 33 lines.
+Program completed with accumulator value 0.

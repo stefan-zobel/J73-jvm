@@ -1,0 +1,5 @@
+TABLE SWITCHES (9) T 8 W;
+      BEGIN
+      ITEM RDY B POS (0, 0);
+      ITEM STAT U 5 POS (0, 1);
+      END

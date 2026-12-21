@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM WILSONPRIMES;
+BEGIN
+  FOR I : 1 BY 1 WHILE I <= 100;
+    IF WILSON(I);
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      PUTX(SYSOUT, 1);
+      END
+  ENDREC(SYSOUT);
+
+  "Whether NN is prime: (NN - 1)! MOD NN = NN - 1 (Wilson's theorem)"
+  PROC WILSON (NN) B 1;
+    BEGIN
+    ITEM NN S 15;
+    ITEM FACMOD S 15;
+    IF NN < 2;
+      BEGIN
+      WILSON = FALSE;
+      RETURN;
+      END
+    FACMOD = 1;
+    FOR I : 2 BY 1 WHILE I <= NN - 1;
+      FACMOD = FACMOD * I MOD NN;
+    WILSON = FACMOD + 1 = NN;
+    END
+END
+TERM

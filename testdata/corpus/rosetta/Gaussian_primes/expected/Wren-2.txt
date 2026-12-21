@@ -1,0 +1,24 @@
+Press ENTER key to plot Gaussian primes with a radius of up to 50.
+
+
+
+                         o oooooo oo ooo oo oooooo o
+                  o o ooooooooooo oooooooo  ooooo ooooooo o
+              o ooo oooo ooo o oooo oo ooo ooo ooooo oooo ooo o
+            oo oooooo ooo  o oooo ooooooooo oooooo  ooo ooooooo o
+         oooooooooo oo oo  oooooo oo o o oo oooooo  oo oo oooooooooo
+       ooooo ooooo oo oooooo ooooooooooooo oooooo oooooooo oooo  ooooo
+      oo oooooo o o ooooooooo oooooo ooo oooooo oooooooo  o o oooooo oo
+    ooo oooo  o ooooo ooooooooooooooooooooooooooo ooooooooooo o  oooooooo
+    oooooo oooooo o ooooooooooooooooooooooooooooooooooooo o oooooo oooooo
+    ooo oooooo oo ooooooooooooooooooooooooooooooooooooooooo oooooooooo oo
+    ooo  oooooooo oooo ooooooooooooooooooooooooooooooo oooo oooooooo oooo
+    ooooo  oooooo ooo oooooooooooooooooooo oooooooooooooooo ooo oo  oo oo
+    o oooooo  o ooo o oooooooooooooo ooo oooooooo ooooooo ooo o  oooooo o
+      oo ooooo oo ooooooooooooooooo oooooooooooooooooooo oo oooooooo oo
+       ooooo oo ooooooooooooooooo oo ooo oo ooooooooooooooooo o  ooooo
+         oo ooooooo o ooo  o oooo oo o o oo oooooo  oooo  ooooooo oo
+            oooooooooooooo o oooo ooooooooo oooooo oooooooooooo o
+                ooo o o  ooo oooooo oo ooo ooooooooo  oo  ooo
+                    o ooooooooooo oo ooo o  ooooooooooooo
+                         o o oooo oo ooo oo ooooo  o

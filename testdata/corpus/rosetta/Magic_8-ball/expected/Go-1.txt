@@ -1,0 +1,15 @@
+Please enter your question or a blank line to quit.
+
+? : Will Trump win the next US election?
+
+As I see it, yes
+
+? : Is it true that we live in a multiverse?
+
+Yes
+
+? : Will the singularity occur before 2030?
+
+My reply is no
+
+? : 

@@ -1,0 +1,11 @@
+Unconsolidated: [<B, A>, <C, D>]
+Consolidated  : [<B, A>, <C, D>]
+
+Unconsolidated: [<B, A>, <D, B>]
+Consolidated  : [<D, B, A>]
+
+Unconsolidated: [<B, A>, <C, D>, <D, B>]
+Consolidated  : [<C, D, B, A>]
+
+Unconsolidated: [<I, H, K>, <B, A>, <C, D>, <D, B>, <G, H, F>]
+Consolidated  : [<I, G, H, F, K>, <C, D, B, A>]

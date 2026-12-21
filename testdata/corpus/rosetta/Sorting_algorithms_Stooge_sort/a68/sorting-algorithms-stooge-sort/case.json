@@ -1,0 +1,8 @@
+{
+ "task": "Sorting algorithms/Stooge sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Stooge_sort",
+ "name": "sorting-algorithms-stooge-sort",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

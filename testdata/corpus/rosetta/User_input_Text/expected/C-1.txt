@@ -1,0 +1,9 @@
+$ ./tests/input_cons
+
+
+
+
+    Enter text   : Juanita la mañosa 
+
+    Enter ‘75000’: 75000 
+$ 

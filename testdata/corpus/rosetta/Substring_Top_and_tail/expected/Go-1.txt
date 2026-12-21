@@ -1,0 +1,8 @@
+String:                 ASCII
+First byte removed:     SCII
+Last byte removed:      ASCI
+First and last removed: SCI
+String:                 Δημοτική
+First rune removed:     ημοτική
+Last rune removed:      Δημοτικ
+First and last removed: ημοτικ

@@ -1,0 +1,24 @@
+710889 -> 7108899
+B0YBKJ -> B0YBKJ7
+406566 -> 4065663
+B0YBLH -> B0YBLH2
+228276 -> 2282765
+B0YBKL -> B0YBKL9
+557910 -> 5579107
+B0YBKR -> B0YBKR5
+585284 -> 5852842
+B0YBKT -> B0YBKT7
+B00030 -> B000300
+B000300 -> valid checksum
+B000301 -> invalid checksum
+ -> invalid length
+12 -> invalid length
+12345 -> invalid length
+BOYBKR -> invalid char
+B1F3M59 -> valid checksum
+B-1H5-4P6 -> invalid checksum
+B-123-45 -> B-123-456
+ZZZZZZ -> ZZZZZZ0
+1ZZZZZ -> no letters when starts with number
+123456 -> 1234563
+1234567 -> invalid checksum

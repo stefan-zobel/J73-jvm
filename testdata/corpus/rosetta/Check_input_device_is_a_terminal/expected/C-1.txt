@@ -1,0 +1,6 @@
+$ ./a.out
+stdin is tty
+$ ./a.out < /dev/zero
+stdin is not tty
+$ echo "" | ./a.out
+stdin is not tty

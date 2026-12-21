@@ -1,0 +1,10 @@
+Rates at which items are selected (1000000 trials).
+ Item         Count   Expected   Actual
+   א yields  199872   0.200000  0.199872
+   ב yields  166618   0.166667  0.166618
+   ג yields  143302   0.142857  0.143302
+   ד yields  125040   0.125000  0.125040
+   ה yields  110602   0.111111  0.110602
+   ו yields   99833   0.100000  0.099833
+   ז yields   91313   0.090909  0.091313
+   ח yields   63420   0.063456  0.063420

@@ -1,0 +1,125 @@
+</syntaxhighlight>JPD 2021/05/15 Updated: 2025-12-06T07:11:11
+
+./FastFibonacciGMP
+No command line argument provided. Running demonstration...
+
+========================================
+Fibonacci Sequence Demonstration
+========================================
+
+Fibonacci numbers from -10 to 10 (using fast doubling):
+Fast doubling method time: 0 ms
+F(-10) = -55
+Fast doubling method time: 0 ms
+F( -9) = 34
+Fast doubling method time: 0 ms
+F( -8) = -21
+Fast doubling method time: 0 ms
+F( -7) = 13
+Fast doubling method time: 0 ms
+F( -6) = -8
+Fast doubling method time: 0 ms
+F( -5) = 5
+Fast doubling method time: 0 ms
+F( -4) = -3
+Fast doubling method time: 0 ms
+F( -3) = 2
+Fast doubling method time: 0 ms
+F( -2) = -1
+Fast doubling method time: 0 ms
+F( -1) = 1
+Fast doubling method time: 0 ms
+F(  0) = 0
+Fast doubling method time: 0 ms
+F(  1) = 1
+Fast doubling method time: 0 ms
+F(  2) = 1
+Fast doubling method time: 0 ms
+F(  3) = 2
+Fast doubling method time: 0 ms
+F(  4) = 3
+Fast doubling method time: 0 ms
+F(  5) = 5
+Fast doubling method time: 0 ms
+F(  6) = 8
+Fast doubling method time: 0 ms
+F(  7) = 13
+Fast doubling method time: 0 ms
+F(  8) = 21
+Fast doubling method time: 0 ms
+F(  9) = 34
+Fast doubling method time: 0 ms
+F( 10) = 55
+
+Benchmark for n = 1,000,000:
+========================================
+Benchmarking F(1000000)
+========================================
+
+1. Matrix Exponentiation Method:
+Matrix method time: 24 ms
+Result length: 208988 digits
+Total time: 24 ms
+
+2. Fast Doubling Method:
+Fast doubling method time: 4 ms
+Result length: 208988 digits
+Total time: 4 ms
+
+3. Hybrid Doubling/Tripling Method:
+Operations: ² ² ² ³ ³ ³ ² ² ² ³ ³ ² ² ² ² ² ² ² 
+Hybrid method time: 3 ms
+Result length: 208988 digits
+Total time: 3 ms
+✓ All results match!
+
+4. Iterative Method: Skipped (n too large)
+
+Benchmark for n = 10,000,000:
+========================================
+Benchmarking F(10000000)
+========================================
+
+1. Matrix Exponentiation Method:
+Matrix method time: 328 ms
+Result length: 2089877 digits
+Total time: 328 ms
+
+2. Fast Doubling Method:
+Fast doubling method time: 46 ms
+Result length: 2089877 digits
+Total time: 46 ms
+
+3. Hybrid Doubling/Tripling Method:
+Operations: ² ² ² ³ ³ ³ ² ² ² ³ ³ ² ² ² ² ² ² ² ² ² ² 
+Hybrid method time: 43 ms
+Result length: 2089877 digits
+Total time: 43 ms
+✓ All results match!
+
+4. Iterative Method: Skipped (n too large)
+
+Comparison for small n (30):
+Matrix method: Matrix method time: 0 ms
+832040
+Hybrid method: Operations: ² ² ² ² ³ 
+Hybrid method time: 0 ms
+832040
+Iterative method: Iterative method time: 0 ms
+832040
+
+Usage examples:
+  ./fibonacci 100                             # Compute F(100) with matrix (default)
+  ./fibonacci 100 -a=fastdoubling             # Compute with fast doubling
+  ./fibonacci 100 -a=hybrid                   # Compute with hybrid method (recommended)
+  ./fibonacci 100 -a=iterative                # Compute with iterative (small n only)
+  ./fibonacci 1000000 -benchmark              # Benchmark all methods
+  ./fibonacci -50 -a=fastdoubling             # Compute negative Fibonacci
+  ./fibonacci 1000000000000000000             # Compute huge F(10^18)
+
+Available algorithms:
+  matrix         : Matrix exponentiation (O(log n))
+  fastdoubling   : Fast doubling iterative (O(log n), very fast)
+  hybrid         : Hybrid doubling/tripling (O(log n), fastest for large n) ★ RECOMMENDED
+  iterative      : Iterative method (O(n), for small n ≤ 100000 only)
+Program completed.

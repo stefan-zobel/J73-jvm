@@ -1,0 +1,9 @@
+                       *       
+*-----*   becomes     / \      bend to left
+                     /   \     if N odd
+                    *     *
+
+                    *     *   
+*-----*   becomes    \   /     bend to right  
+                      \ /      if N even 
+                       *

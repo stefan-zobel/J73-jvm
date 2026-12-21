@@ -1,0 +1,7 @@
+Average error :  3.000e+00
+Crowd error   :  1.111e-01
+Diversity     :  2.889e+00
+
+Average error :  1.450e+01
+Crowd error   :  4.000e+00
+Diversity     :  1.050e+01

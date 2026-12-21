@@ -1,0 +1,2 @@
+Thiele's interpolation formula
+https://rosettacode.org/wiki/Thiele's_interpolation_formula

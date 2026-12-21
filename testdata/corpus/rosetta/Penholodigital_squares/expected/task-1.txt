@@ -1,0 +1,17 @@
+There is a total of 1 penholodigital squares in base 2:
+1² = 1
+
+There is a total of 0 penholodigital squares in base 3:
+
+There is a total of 0 penholodigital squares in base 4:
+
+There is a total of 0 penholodigital squares in base 5:
+
+There is a total of 2 penholodigital squares in base 6:
+122² = 15324, 221² = 53241
+
+There is a total of 1 penholodigital squares in base 7:
+645² = 623514
+
+There is a total of 1 penholodigital squares in base 8:
+2453² = 6532471

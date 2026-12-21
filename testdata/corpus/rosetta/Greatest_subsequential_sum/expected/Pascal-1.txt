@@ -1,0 +1,7 @@
+:> ./GreatestSubsequentialSum
+Sequence: 
+ -1 -2  3  5  6 -2 -1  4 -4  2 -1
+Subsequence with greatest sum: 
+        3  5  6 -2 -1  4
+Sum:
+15

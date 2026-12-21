@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO');
+PROGRAM SIEVE;
+BEGIN
+  TABLE FLAGS (1:1000);
+    ITEM PRIME B 1 = 1000(TRUE);
+  ITEM COL S = 0;
+
+  PRIME(1) = FALSE;
+  FOR P : 2 BY 1 WHILE P <= 500;
+    IF PRIME(P);
+      FOR C : P * P BY P WHILE C <= 1000;
+        PRIME(C) = FALSE;
+
+  FOR I : 1 BY 1 WHILE I <= 1000;
+    IF PRIME(I);
+      BEGIN
+      COL = COL + 1;
+      PUTI(SYSOUT, I, 5);
+      IF COL = 10;
+        BEGIN
+        COL = 0;
+        ENDREC(SYSOUT);
+        END
+      END
+END
+TERM

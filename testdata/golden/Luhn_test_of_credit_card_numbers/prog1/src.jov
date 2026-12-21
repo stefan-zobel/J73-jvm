@@ -1,0 +1,65 @@
+START !COMPOOL ('J73IO');
+PROGRAM LUHNTEST;
+BEGIN
+  TABLE TESTS (1:4) C 16 = '49927398716', '49927398717', '1234567812345678', '1234567812345670';
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTA(SYSOUT, TESTS(I), 0);
+    PUTA(SYSOUT, ': ', 2);
+    IF LUHN(TESTS(I));
+      PUTA(SYSOUT, 'pass', 0);
+    ELSE
+      PUTA(SYSOUT, 'fail', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The value of the decimal digit CC, or -1 if CC is no digit"
+  PROC DIGIT (CC) S 15;
+    BEGIN
+    ITEM CC C 1;
+    CONSTANT ITEM DIGITS C 10 = '0123456789';
+    DIGIT = -1;
+    FOR I : 0 BY 1 WHILE I <= 9;
+      IF BYTE(DIGITS, I, 1) = CC;
+        DIGIT = I;
+    END
+
+  "The number of characters of SS without its trailing blanks"
+  PROC LENGTH (SS) S 15;
+    BEGIN
+    ITEM SS C 16;
+    ITEM NN S 15;
+    NN = 16;
+    WHILE NN > 0;
+      BEGIN
+      IF BYTE(SS, NN - 1, 1) <> ' ';
+        EXIT;
+      NN = NN - 1;
+      END
+    LENGTH = NN;
+    END
+
+  PROC LUHN (NUM) B 1;
+    BEGIN
+    ITEM NUM C 16;
+    ITEM TOTAL S 15;
+    ITEM EVEN B 1;
+    ITEM DD S 15;
+    TOTAL = 0;
+    EVEN = TRUE;
+    FOR I : LENGTH(NUM) - 1 BY -1 WHILE I >= 0;
+      BEGIN
+      DD = DIGIT(BYTE(NUM, I, 1));
+      EVEN = NOT EVEN;
+      IF EVEN;
+        BEGIN
+        DD = 2 * DD;
+        IF DD >= 10;
+          DD = DD MOD 10 + 1;
+        END
+      TOTAL = TOTAL + DD;
+      END
+    LUHN = TOTAL MOD 10 = 0;
+    END
+END
+TERM

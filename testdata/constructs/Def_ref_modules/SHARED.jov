@@ -1,0 +1,14 @@
+START COMPOOL SHARED;
+  "The interface of the accumulator: names that another module defines (2.5.2), a constant and
+   a define, which a module that names this compool may use (9.1)"
+  REF BEGIN
+    ITEM TOTAL S 15;
+    TABLE HISTORY (1:5) S 15;
+    PROC ADDTO(AMOUNT);
+      ITEM AMOUNT S 15;
+    PROC NTH(NN) S 15;
+      ITEM NN S 15;
+  END
+  CONSTANT ITEM LIMIT S 15 = 5;
+  DEFINE STEP "10";
+TERM

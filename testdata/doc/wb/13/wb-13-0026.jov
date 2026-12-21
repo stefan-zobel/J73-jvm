@@ -1,0 +1,21 @@
+TABLE TEAM;
+
+      BEGIN
+
+      ITEM NAME C 15;
+
+      ITEM CITY C 15;
+
+      TABLE RECORD;
+
+            BEGIN
+
+            ITEM WINS U;
+
+            ITEM LOSSES U;
+
+            END
+
+      ITEM OWNER C 15;
+
+      END

@@ -1,0 +1,8 @@
+{
+ "task": "Exceptions/Catch an exception thrown in a nested call",
+ "url": "https://rosettacode.org/wiki/Exceptions/Catch_an_exception_thrown_in_a_nested_call",
+ "name": "exceptions-catch-an-exception-thrown-in-a-nested-call",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

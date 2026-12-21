@@ -1,0 +1,4 @@
+Integer range: -2147483647 .. +2147483647
+Integer digits:         +10
+Float range: -1.79769313486235e+308 .. +1.79769313486235e+308
+Float digits:         +15

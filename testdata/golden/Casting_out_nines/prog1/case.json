@@ -1,0 +1,10 @@
+{
+ "task": "Casting out nines",
+ "url": "https://rosettacode.org/wiki/Casting_out_nines",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Casting_out_nines/a68/casting-out-nines",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, including the blank after the last number. The saving is computed in floats after explicit conversions and printed with PUTF"
+}

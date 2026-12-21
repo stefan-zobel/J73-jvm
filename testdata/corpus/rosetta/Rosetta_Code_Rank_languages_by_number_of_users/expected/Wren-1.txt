@@ -1,0 +1,17 @@
+Languages with at least 100 users as at 23 February, 2025:
+
+1    C            470
+2    Python       354
+3    Java         346
+4    C++          334
+5    JavaScript   312
+6    PHP          201
+7    Perl         197
+8    SQL          179
+9    UNIX Shell   161
+10   BASIC        140
+11   Pascal       139
+12   C sharp      137
+13   Haskell      118
+14   Ruby         112
+15   Fortran      100

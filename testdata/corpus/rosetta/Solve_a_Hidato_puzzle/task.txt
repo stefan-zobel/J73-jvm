@@ -1,0 +1,2 @@
+Solve a Hidato puzzle
+https://rosettacode.org/wiki/Solve_a_Hidato_puzzle

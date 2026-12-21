@@ -1,0 +1,99 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRIOQUEUE;
+BEGIN
+  "A binary min-heap of (priority, task) entries in a table, counted from 0"
+  TABLE PQ (0:15);
+    BEGIN
+    ITEM PRIO S 15;
+    ITEM VAL C 14;
+    END
+  ITEM SIZE S 15 = 0;
+  ITEM PR S 15;
+  ITEM TASK C 14;
+  PUSH(3, 'Clear drains');
+  PUSH(4, 'Feed cat');
+  PUSH(5, 'Make tea');
+  PUSH(1, 'Solve RC tasks');
+  PUSH(2, 'Tax return');
+  WHILE SIZE > 0;
+    BEGIN
+    POP(: PR, TASK);
+    PUTI(SYSOUT, PR, 0); PUTA(SYSOUT, ': ', 2); PUTA(SYSOUT, TASK, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC PARENT (KK) S 15;
+    BEGIN
+    ITEM KK S 15;
+    PARENT = (KK - 1) / 2;
+    END
+
+  PROC SWAP (AA, BB);
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM TP S 15;
+    ITEM TV C 14;
+    TP = PRIO(AA); PRIO(AA) = PRIO(BB); PRIO(BB) = TP;
+    TV = VAL(AA); VAL(AA) = VAL(BB); VAL(BB) = TV;
+    END
+
+  PROC MINHEAPIFY REC (KK);
+    BEGIN
+    ITEM KK S 15;
+    ITEM LL S 15;
+    ITEM RR S 15;
+    ITEM SMALLEST S 15;
+    LL = 2 * KK + 1;
+    RR = 2 * KK + 2;
+    SMALLEST = KK;
+    IF LL < SIZE;
+      IF PRIO(LL) < PRIO(SMALLEST);
+        SMALLEST = LL;
+    IF RR < SIZE;
+      IF PRIO(RR) < PRIO(SMALLEST);
+        SMALLEST = RR;
+    IF SMALLEST <> KK;
+      BEGIN
+      SWAP(KK, SMALLEST);
+      MINHEAPIFY(SMALLEST);
+      END
+    END
+
+  PROC PUSH (PP, VV);
+    BEGIN
+    ITEM PP S 15;
+    ITEM VV C 14;
+    ITEM II S 15;
+    PRIO(SIZE) = PP;
+    VAL(SIZE) = VV;
+    II = SIZE;
+    SIZE = SIZE + 1;
+    WHILE II <> 0;
+      BEGIN
+      IF PRIO(II) >= PRIO(PARENT(II));
+        EXIT;
+      SWAP(II, PARENT(II));
+      II = PARENT(II);
+      END
+    END
+
+  "Remove the entry with the smallest priority; abort if the queue is empty"
+  PROC POP (: PP, VV);
+    BEGIN
+    ITEM PP S 15;
+    ITEM VV C 14;
+    IF SIZE = 0;
+      ABORT;
+    PP = PRIO(0);
+    VV = VAL(0);
+    SIZE = SIZE - 1;
+    IF SIZE > 0;
+      BEGIN
+      PRIO(0) = PRIO(SIZE);
+      VAL(0) = VAL(SIZE);
+      MINHEAPIFY(0);
+      END
+    END
+END
+TERM

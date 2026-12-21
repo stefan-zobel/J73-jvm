@@ -1,0 +1,2 @@
+Nonoblock
+https://rosettacode.org/wiki/Nonoblock

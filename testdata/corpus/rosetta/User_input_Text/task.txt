@@ -1,0 +1,2 @@
+User input/Text
+https://rosettacode.org/wiki/User_input/Text

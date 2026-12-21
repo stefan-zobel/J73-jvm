@@ -1,0 +1,8 @@
+{
+ "task": "Forward difference",
+ "url": "https://rosettacode.org/wiki/Forward_difference",
+ "name": "forward-difference",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.39
+}

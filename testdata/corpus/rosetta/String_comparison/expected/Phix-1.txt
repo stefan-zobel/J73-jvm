@@ -1,0 +1,4 @@
+"The strings are not equal"
+"name is lexically first"
+"case insensitive match"
+"petes in there somewhere"

@@ -1,0 +1,9 @@
+WHILE READY;
+   CASE INDEX;
+      BEGIN
+      (DEFAULT):     READY = FALSE;
+      (1:10):        INDEX = LEVEL1(INDEX);
+      (11:20):       INDEX = LEVEL2(INDEX);
+      (21:100):      INDEX = PEAK(INDEX);
+      (101:200):     INDEX = SUPER(INDEX);
+      END

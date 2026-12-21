@@ -1,0 +1,139 @@
+START !COMPOOL ('J73IO');
+PROGRAM RBTREE;
+BEGIN
+  "A persistent red-black tree with Okasaki's balance by pattern matching.
+   J73 has no variant records or heap; the nodes live in a table, a pointer
+   to an entry stands for a node and NULL for the empty tree, and a node is
+   never changed after it is made, as in the CLU solution."
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM COLOR C 1;
+    ITEM LEFT P NODE;
+    ITEM VAL S 15;
+    ITEM RIGHT P NODE;
+    END
+  TABLE NODES (1:400) NODE;
+  ITEM USED S 15 = 0;
+  ITEM TREE P NODE;
+  ITEM TOP P NODE;
+  TREE = NULL;
+  FOR I : 1 BY 1 WHILE I <= 16;
+    BEGIN
+    TOP = INS(TREE, I);
+    TREE = MAKE('B', LEFT @ TOP, VAL @ TOP, RIGHT @ TOP);
+    END
+  PUTTREE(TREE);
+  ENDREC(SYSOUT);
+
+  "A new node; items of a table declared with a table type are reached only
+   through pointers (2.1.2)"
+  PROC MAKE (CC, LL, VV, RR) P NODE;
+    BEGIN
+    ITEM CC C 1;
+    ITEM LL P NODE;
+    ITEM VV S 15;
+    ITEM RR P NODE;
+    ITEM PP P NODE;
+    USED = USED + 1;
+    PP = LOC(NODES(USED));
+    COLOR @ PP = CC;
+    LEFT @ PP = LL;
+    VAL @ PP = VV;
+    RIGHT @ PP = RR;
+    MAKE = PP;
+    END
+
+  "XX if it is a red node, else NULL"
+  PROC RED (XX) P NODE;
+    BEGIN
+    ITEM XX P NODE;
+    RED = NULL;
+    IF XX <> NULL;
+      IF COLOR @ XX = 'R';
+        RED = XX;
+    END
+
+  PROC BALANCE (CC, LL, VV, RR) P NODE;
+    BEGIN
+    ITEM CC C 1;
+    ITEM LL P NODE;
+    ITEM VV S 15;
+    ITEM RR P NODE;
+    ITEM AA P NODE;
+    ITEM BB P NODE;
+    IF CC = 'B';
+      BEGIN
+      AA = RED(LL);
+      IF AA <> NULL;
+        BEGIN
+        BB = RED(LEFT @ AA);
+        IF BB <> NULL;
+          BEGIN
+          BALANCE = MAKE('R', MAKE('B', LEFT @ BB, VAL @ BB, RIGHT @ BB), VAL @ AA,
+                         MAKE('B', RIGHT @ AA, VV, RR));
+          RETURN;
+          END
+        BB = RED(RIGHT @ AA);
+        IF BB <> NULL;
+          BEGIN
+          BALANCE = MAKE('R', MAKE('B', LEFT @ AA, VAL @ AA, LEFT @ BB), VAL @ BB,
+                         MAKE('B', RIGHT @ BB, VV, RR));
+          RETURN;
+          END
+        END
+      AA = RED(RR);
+      IF AA <> NULL;
+        BEGIN
+        BB = RED(LEFT @ AA);
+        IF BB <> NULL;
+          BEGIN
+          BALANCE = MAKE('R', MAKE('B', LL, VV, LEFT @ BB), VAL @ BB,
+                         MAKE('B', RIGHT @ BB, VAL @ AA, RIGHT @ AA));
+          RETURN;
+          END
+        BB = RED(RIGHT @ AA);
+        IF BB <> NULL;
+          BEGIN
+          BALANCE = MAKE('R', MAKE('B', LL, VV, LEFT @ AA), VAL @ AA,
+                         MAKE('B', LEFT @ BB, VAL @ BB, RIGHT @ BB));
+          RETURN;
+          END
+        END
+      END
+    BALANCE = MAKE(CC, LL, VV, RR);
+    END
+
+  PROC INS REC (XX, VV) P NODE;
+    BEGIN
+    ITEM XX P NODE;
+    ITEM VV S 15;
+    IF XX = NULL;
+      INS = MAKE('R', NULL, VV, NULL);
+    ELSE IF VV < VAL @ XX;
+      INS = BALANCE(COLOR @ XX, INS(LEFT @ XX, VV), VAL @ XX, RIGHT @ XX);
+    ELSE IF VAL @ XX < VV;
+      INS = BALANCE(COLOR @ XX, LEFT @ XX, VAL @ XX, INS(RIGHT @ XX, VV));
+    ELSE
+      INS = XX;
+    END
+
+  PROC PUTTREE REC (XX);
+    BEGIN
+    ITEM XX P NODE;
+    IF XX = NULL;
+      PUTA(SYSOUT, 'E', 1);
+    ELSE
+      BEGIN
+      PUTA(SYSOUT, 'T[', 2);
+      PUTA(SYSOUT, COLOR @ XX, 1);
+      PUTA(SYSOUT, ', ', 2);
+      PUTTREE(LEFT @ XX);
+      PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, VAL @ XX, 0);
+      PUTA(SYSOUT, ', ', 2);
+      PUTTREE(RIGHT @ XX);
+      PUTA(SYSOUT, ']', 1);
+      END
+    END
+END
+TERM

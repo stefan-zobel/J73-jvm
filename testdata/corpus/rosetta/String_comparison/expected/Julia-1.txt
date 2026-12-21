@@ -1,0 +1,29 @@
+YUP is of type String and YUP is of type String
+YUP is less than or equal to YUP
+YUP is greater than or equal to YUP
+YUP is equal to YUP
+YUP has negated object identity with YUP
+
+a is of type Char and z is of type Char
+a is strictly less than z
+a is less than or equal to z
+a is not equal to z
+a has negated object identity with z
+
+24 is of type String and 123 is of type String
+24 is strictly greater than 123
+24 is greater than or equal to 123
+24 is not equal to 123
+24 has negated object identity with 123
+
+24 is of type Int64 and 123 is of type Int64
+24 is strictly less than 123
+24 is less than or equal to 123
+24 is not equal to 123
+24 has negated object identity with 123
+
+5.0 is of type Float64 and 5 is of type Int64
+5.0 is less than or equal to 5
+5.0 is greater than or equal to 5
+5.0 is equal to 5
+5.0 has negated object identity with 5

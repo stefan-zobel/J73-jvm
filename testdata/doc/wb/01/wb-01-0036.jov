@@ -1,0 +1,9 @@
+1.  (* U 10 *) (BOOK)       U(BOOK)              COUNTER(BOOK)
+
+2.  (* F 8 *) (MINUTES)
+
+3.  (* SUMMIT *) (PAGE)     SUMMIT(PAGE)         F(PAGE)
+
+4.  (* U 10 *) (PAGE)
+
+5.  SUMMIT(MINUTES)         (* SUMMIT *)(MINUTES)

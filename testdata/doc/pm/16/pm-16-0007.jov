@@ -1,0 +1,33 @@
+ START PROGRAM SEARCH;
+    BEGIN
+    TYPE KEY STATUS (V(RED),V(GREEN),V(YELLOW));
+    TYPE DBASE
+       TABLE (1000);
+          BEGIN
+          ITEM CODE KEY;
+          ITEM VALUE U;
+          END
+    TABLE DATA DBASE;
+    ITEM CURVAL U;
+    GETVALUE(DATA);
+    CURVAL=RETRIEVE(V(RED));
+    PROC RETRIEVE(ARG1) U;
+       BEGIN
+       ITEM ARG1 KEY;
+       FOR I:0 BY 1 WHILE I<=1000;
+         IF CODE(I) = ARG1;
+            RETRIEVE = VALUE(I);
+       ERROR(20);
+       END
+    END
+DEF PROC GETVALUE(ARGTAB);
+   BEGIN
+   TABLE ARGTAB DBASE;
+   ...
+   END
+DEF PROC ERROR(ERRNO);
+   BEGIN
+   ITEM ERRNO U;
+   ...
+   END
+TERM

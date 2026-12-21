@@ -1,0 +1,2 @@
+Average 10.47915 over 129628
+Max. 589 false readings start at 1136:20 stamped 1993-2-9

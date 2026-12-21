@@ -1,0 +1,58 @@
+START !COMPOOL ('J73IO');
+PROGRAM CRT;
+BEGIN
+  "The Chinese remainder theorem: the smallest X with X MOD N(I) = A(I), for pairwise coprime
+   N(I), from modular inverses"
+  TABLE NN (1:3) S 15 = 3, 5, 7;
+  TABLE AA (1:3) S 15 = 2, 3, 2;
+  ITEM PROD S 15;
+  ITEM SUM S 15;
+  ITEM PP S 15;
+  PROD = 1;
+  SUM = 0;
+  FOR I : 1 BY 1 WHILE I <= 3;
+    PROD = PROD * NN(I);
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PP = PROD / NN(I);
+    SUM = SUM + AA(I) * MULINV(PP, NN(I)) * PP;
+    END
+  PUTI(SYSOUT, SUM MOD PROD, 0);
+  ENDREC(SYSOUT);
+
+  "The inverse of AIN modulo BIN by the extended Euclidean algorithm"
+  PROC MULINV(AIN, BIN) S 15;
+    BEGIN
+    ITEM AIN S 15;
+    ITEM BIN S 15;
+    ITEM AX S 15;
+    ITEM BX S 15;
+    ITEM X0 S 15;
+    ITEM X1 S 15;
+    ITEM QQ S 15;
+    ITEM TT S 15;
+    IF BIN = 1;
+      BEGIN
+      MULINV = 1;
+      RETURN;
+      END
+    AX = AIN;
+    BX = BIN;
+    X0 = 0;
+    X1 = 1;
+    WHILE AX > 1;
+      BEGIN
+      QQ = AX / BX;
+      TT = BX;
+      BX = AX MOD BX;
+      AX = TT;
+      TT = X0;
+      X0 = X1 - QQ * X0;
+      X1 = TT;
+      END
+    IF X1 < 0;
+      X1 = X1 + BIN;
+    MULINV = X1;
+    END
+END
+TERM

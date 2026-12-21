@@ -1,0 +1,68 @@
+START !COMPOOL ('J73IO');
+PROGRAM STDDEV;
+BEGIN
+  "Cumulative standard deviation in fixed point (2.1.1.3). After N values the deviation is
+   SQRT(N * SUMSQ - SUM ** 2) / N; the square root is Newton's iteration on fixed values, where
+   the quotient of an integer and a fixed value is exact and is converted explicitly (5.1.3).
+   The deviation is printed as ALGOL 68 prints it, without a zero before the decimal point."
+  TYPE ROOT A,R 10, 50;
+  CONSTANT TABLE SAMPLES (1:8) S 15 = 2, 4, 4, 4, 5, 5, 7, 9;
+  ITEM COUNT S 31 = 0;
+  ITEM SUM S 31 = 0;
+  ITEM SUMSQ S 31 = 0;
+  ITEM SAMPLE S 15;
+
+  FOR J : LBOUND(SAMPLES, 0) BY 1 WHILE J <= UBOUND(SAMPLES, 0);
+    BEGIN
+    SAMPLE = SAMPLES(J);
+    COUNT = COUNT + 1;
+    SUM = SUM + SAMPLE;
+    SUMSQ = SUMSQ + SAMPLE * SAMPLE;
+    PUTA(SYSOUT, 'value: ', 7);
+    PUTF(SYSOUT, (* F *)(SAMPLE), 0, 6);
+    PUTA(SYSOUT, ' standard dev := ', 17);
+    SHOW(ROOTOF(COUNT * SUMSQ - SUM * SUM) / COUNT);
+    ENDREC(SYSOUT);
+    END
+
+  "Newton's iteration from NUMBER downward; it stops when a step no longer decreases the guess."
+  PROC ROOTOF(NUMBER) ROOT;
+  BEGIN
+    ITEM NUMBER S 31;
+    ITEM GUESS ROOT;
+    ITEM BETTER ROOT;
+    IF NUMBER = 0;
+      BEGIN
+      ROOTOF = 0.0;
+      RETURN;
+      END
+    GUESS = (* A,R 10, 50 *)(NUMBER);
+    BETTER = (GUESS + (* A,R 10, 50 *)(NUMBER / GUESS)) / 2;
+    WHILE BETTER < GUESS;
+      BEGIN
+      GUESS = BETTER;
+      BETTER = (GUESS + (* A,R 10, 50 *)(NUMBER / GUESS)) / 2;
+      END
+    ROOTOF = GUESS;
+  END
+
+  "Prints VALUE rounded to six decimals, one digit at a time."
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE ROOT;
+    ITEM REST ROOT;
+    ITEM DIGIT S 15;
+    REST = VALUE + 0.0000005;
+    DIGIT = (* S,T 15 *)(REST);
+    IF DIGIT > 0;
+      PUTI(SYSOUT, DIGIT, 0);
+    PUTA(SYSOUT, '.', 1);
+    FOR K : 1 BY 1 WHILE K <= 6;
+      BEGIN
+      REST = (REST - (* A,R 10, 50 *)(DIGIT)) * 10;
+      DIGIT = (* S,T 15 *)(REST);
+      PUTI(SYSOUT, DIGIT, 0);
+      END
+  END
+END
+TERM

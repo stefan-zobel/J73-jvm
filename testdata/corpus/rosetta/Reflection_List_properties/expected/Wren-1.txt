@@ -1,0 +1,4 @@
+List of properties available for object 'c':
+r
+q
+p

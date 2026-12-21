@@ -1,0 +1,16 @@
+chowla[1..37]: {0,0,0,2,0,5,0,6,3,7,0,15,0,9,8,14,0,20,0,21,10,13,0,35,5,15,12,27,0,41,0,30,14,19,12,54,0}
+Count of primes up to 100 = 25
+Count of primes up to 1,000 = 168
+Count of primes up to 10,000 = 1,229
+Count of primes up to 100,000 = 9,592
+Count of primes up to 1,000,000 = 78,498
+Count of primes up to 10,000,000 = 664,579
+6 is a perfect number
+28 is a perfect number
+496 is a perfect number
+8,128 is a perfect number
+33,550,336 is a perfect number
+8,589,869,056 is a perfect number
+137,438,691,328 is a perfect number
+2,305,843,008,139,952,128 is a perfect number
+There are 8 perfect numbers <= 9,223,372,036,854,775,808

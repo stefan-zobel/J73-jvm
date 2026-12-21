@@ -1,0 +1,27 @@
+Primordial primes:
+  0.6855  Sequence of primorial primes
+  0.6665  Factorial primes
+  0.5713  Primorial numbers
+  0.5454  Prime words
+   0.522  Almost prime
+
+Sunkist-Giuliani formula:
+  0.5654  Almkvist-Giullera formula for pi
+  0.3784  Faulhaber's formula
+  0.3428  Haversine formula
+  0.3333  Check Machin-like formulas
+  0.3076  Resistance calculator
+
+Sieve of Euripides:
+  0.4614  Sieve of Pritchard
+  0.4614  Four sides of square
+  0.4138  Sieve of Eratosthenes
+     0.4  Piprimes
+  0.3845  Sierpinski curve
+
+Chowder numbers:
+  0.7827  Chowla numbers
+    0.64  Powerful numbers
+   0.609  Rhonda numbers
+   0.609  Fermat numbers
+     0.6  Lah numbers

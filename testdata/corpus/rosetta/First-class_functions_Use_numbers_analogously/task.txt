@@ -1,0 +1,2 @@
+First-class functions/Use numbers analogously
+https://rosettacode.org/wiki/First-class_functions/Use_numbers_analogously

@@ -1,0 +1,9 @@
+first number:     4
+second number:    3
+sum:              7
+difference:       1
+product:          12
+integer quotient: 1
+remainder:        1
+exponentiation:   64
+divmod:           [1, 1]

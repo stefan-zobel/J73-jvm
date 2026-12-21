@@ -1,0 +1,1 @@
+Number of values whose squared digit sum is 89:   85744333

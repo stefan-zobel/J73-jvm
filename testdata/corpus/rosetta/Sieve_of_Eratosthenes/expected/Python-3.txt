@@ -1,0 +1,12 @@
+>>> foo = sieve()
+>>> for i in range(8):
+...     print(next(foo))
+... 
+2
+3
+5
+7
+11
+13
+17
+19

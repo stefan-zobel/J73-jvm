@@ -1,0 +1,11 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "3.4",
+  "3.3"
+ ],
+ "note": "Calls of INLINE functions give the results of ordinary calls (3.4), with a constant argument and through a formal function parameter."
+}

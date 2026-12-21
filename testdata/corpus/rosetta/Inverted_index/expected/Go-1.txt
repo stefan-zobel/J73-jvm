@@ -1,0 +1,16 @@
+8448 words indexed in 11 files
+enter single words to search for
+enter a blank line when done
+search word: dog
+no match
+search word: cat
+one match:
+    docs/pg28554.txt Beyond Lies the Wub
+search word: robot
+6 matches:
+    docs/pg32032.txt Second Variety
+    docs/pg32522.txt Mr. Spaceship
+    docs/pg32832.txt Piper in the Woods
+    docs/pg28698.txt The Crystal Crypt
+    docs/pg28767.txt The Defenders
+    docs/pg32154.txt The Variable Man

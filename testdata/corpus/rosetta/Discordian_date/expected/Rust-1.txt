@@ -1,0 +1,17 @@
+$ ./ddate -1166-1-1
+-1166-1-1 is Sweetmorn, the 1st day of Chaos in the YOLD 0
+$ ./ddate 2000-2-28
+2000-2-28 is Prickle-Prickle, the 59th day of Chaos in the YOLD 3166
+$ ./ddate -4004-2-29
+-4004-2-29 is St. Tib's Day, in the YOLD -2838
+$ ./ddate 1066-2-28
+1066-2-28 is Prickle-Prickle, the 59th day of Chaos in the YOLD 2232
+$ ./ddate 1492-3-1
+1492-3-1 is Setting Orange, the 60th day of Chaos in the YOLD 2658
+$ ./ddate 1492-9-26
+1492-9-26 is Prickle-Prickle, the 50th day of Bureaucracy in the YOLD 2658
+Celebrate Bureflux
+$ ./ddate 2012-10-24
+2012-10-24 is Boomtime, the 5th day of The Aftermath in the YOLD 3178
+Celebrate Maladay
+$ 

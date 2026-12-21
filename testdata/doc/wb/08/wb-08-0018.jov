@@ -1,0 +1,23 @@
+      ...
+      WW(IN : OUT);
+      ...
+      ZZ;
+      ...
+      YY = YY + 1;
+      ...
+      END
+TERM
+START
+DEF ITEM YY U;
+DEF PROC ZZ;
+      BEGIN
+      ...
+      PROC AA;
+      END
+DEF PROC WW (V1 : V2);
+      BEGIN
+      ITEM V1 F;
+      ITEM V2 F;
+      ...
+      END
+TERM

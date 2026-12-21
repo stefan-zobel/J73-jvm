@@ -1,0 +1,10 @@
+~/src/rosetta/find-duplicate $ ./find_duplicates ../ 10
+Found  2 files matching Size =>  293, MD5 => 7dda65665306da1b1b7d75442b2b8472
+../spinner/obj/development/spinner.cswi
+../draw-clock/obj/development/draw_clock.cswi
+Found  2 files matching Size =>  85, MD5 => b4498de0a622477a6e2a1d8f54a73cc4
+../spinner/alire/alire.lock.prev
+../draw-clock/alire/alire.lock.prev
+Found  2 files matching Size =>  29, MD5 => 55c838c7773bf3c7369f9897dfe0b372
+../spinner/.gitignore
+../draw-clock/.gitignore

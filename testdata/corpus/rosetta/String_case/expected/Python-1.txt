@@ -1,0 +1,53 @@
+original        : alphaBETA
+upper           : ALPHABETA
+lower           : alphabeta
+capitalize      : Alphabeta
+title           : Alphabeta
+swapcase        : ALPHAbeta
+casefold        : alphabeta
+string.capwords : Alphabeta
+
+original        : ação
+upper           : AÇÃO
+lower           : ação
+capitalize      : Ação
+title           : Ação
+swapcase        : AÇÃO
+casefold        : ação
+string.capwords : Ação
+
+original        : o'hare O'HARE o’hare don't
+upper           : O'HARE O'HARE O’HARE DON'T
+lower           : o'hare o'hare o’hare don't
+capitalize      : O'hare o'hare o’hare don't
+title           : O'Hare O'Hare O’Hare Don'T
+swapcase        : O'HARE o'hare O’HARE DON'T
+casefold        : o'hare o'hare o’hare don't
+string.capwords : O'hare O'hare O’hare Don't
+
+original        : Stroßbùrri
+upper           : STROSSBÙRRI
+lower           : stroßbùrri
+capitalize      : Stroßbùrri
+title           : Stroßbùrri
+swapcase        : sTROSSBÙRRI
+casefold        : strossbùrri
+string.capwords : Stroßbùrri
+
+original        : ĥåçýджк
+upper           : ĤÅÇÝДЖК
+lower           : ĥåçýджк
+capitalize      : Ĥåçýджк
+title           : Ĥåçýджк
+swapcase        : ĤÅÇÝДЖК
+casefold        : ĥåçýджк
+string.capwords : Ĥåçýджк
+
+original        : Ǆǈǌ
+upper           : ǄǇǊ
+lower           : ǆǉǌ
+capitalize      : ǅǉǌ
+title           : ǅǉǌ
+swapcase        : ǆǈǊ
+casefold        : ǆǉǌ
+string.capwords : ǅǉǌ

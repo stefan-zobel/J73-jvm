@@ -1,0 +1,15 @@
+ahwiueshaiu
+  2 special characters (h,u)
+  5 non-special characters (a,w,i,e,s)
+
+ajxxfioaaf
+  1 special characters (x)
+  5 non-special characters (a,j,f,i,o)
+
+ajrdsfroiwr
+  0 special characters ()
+  9 non-special characters (a,j,r,d,s,f,o,i,w)
+
+AА🇧🇬ΑAS🤔ää☃☃̂☃o🇬🇧ö🤔👨‍👩‍👧‍👧
+  4 special characters (A,🤔,ä,☃)
+  9 non-special characters (А,🇧🇬,Α,S,☃̂,o,🇬🇧,ö,👨‍👩‍👧‍👧)

@@ -1,0 +1,2 @@
+Checkpoint synchronization
+https://rosettacode.org/wiki/Checkpoint_synchronization

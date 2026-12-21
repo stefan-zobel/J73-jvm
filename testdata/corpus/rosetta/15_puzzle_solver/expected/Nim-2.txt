@@ -1,0 +1,2 @@
+Solution found with 80 moves: dddrurdruuulllddrulddrrruuullddruulldddrrurulldrruulldlddrurullddrrruullulddrdrr.
+Execution time: 3 hours 44 minutes 47 seconds 2 milliseconds.

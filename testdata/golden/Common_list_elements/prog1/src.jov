@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM COMMONELEMENTS;
+BEGIN
+  "The elements common to three lists, in the order of the last list. CURRENT holds the common
+   elements so far; each further list keeps those of its elements found in CURRENT. The output
+   has a blank after each number and no record end."
+  TABLE LISTS (1:3, 1:8) S 15 = 2, 5, 1, 3, 8, 9, 4, 6,
+                                3, 5, 6, 2, 9, 8, 4, 0,
+                                1, 3, 7, 6, 9, 0, 0, 0;
+  TABLE SIZES (1:3) S 15 = 8, 7, 5;
+  TABLE CURRENT (1:8) S 15;
+  TABLE NEXTLIST (1:8) S 15;
+  ITEM CSIZE S 15;
+  ITEM NSIZE S 15;
+
+  CSIZE = SIZES(1);
+  FOR K : 1 BY 1 WHILE K <= CSIZE;
+    CURRENT(K) = LISTS(1, K);
+  FOR L : 2 BY 1 WHILE L <= 3;
+    BEGIN
+    NSIZE = 0;
+    FOR K : 1 BY 1 WHILE K <= SIZES(L);
+      IF CONTAINS(LISTS(L, K));
+        BEGIN
+        NSIZE = NSIZE + 1;
+        NEXTLIST(NSIZE) = LISTS(L, K);
+        END
+    CURRENT = NEXTLIST;
+    CSIZE = NSIZE;
+    END
+  FOR K : 1 BY 1 WHILE K <= CSIZE;
+    BEGIN
+    PUTI(SYSOUT, CURRENT(K), 0);
+    PUTX(SYSOUT, 1);
+    END
+
+  PROC CONTAINS(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    CONTAINS = FALSE;
+    FOR K : 1 BY 1 WHILE K <= CSIZE;
+      IF CURRENT(K) = VALUE;
+        CONTAINS = TRUE;
+  END
+END
+TERM

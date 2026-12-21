@@ -1,0 +1,12 @@
+WP tree:
+  Searching for [9, 2]
+  Found [8, 1], dist = 1.41421
+  Seen 3 nodes.
+
+Big Tree:
+  Searching for [0.4851429304889259, 0.3418258981276956, 0.8257271960979238]
+  Found [0.4805897150826164, 0.3388812898131908, 0.8295219237899825], dist = 0.00662
+  Seen 47 nodes.
+
+Big tree:
+  Visited 4271480 nodes for 100000 random searches (42.71 per lookup).

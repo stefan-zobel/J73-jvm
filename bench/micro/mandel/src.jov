@@ -1,0 +1,52 @@
+START !COMPOOL ('J73IO');
+PROGRAM MANDELB;
+BEGIN
+  ITEM NN S 31;
+  ITEM INSIDE S 31 = 0;
+  ITEM CR F 53;
+  ITEM CI F 53;
+  ITEM ZR F 53;
+  ITEM ZI F 53;
+  ITEM TT F 53;
+  ITEM IT S 31;
+  NN = ARGN(600);
+  FOR Y : 0 BY 1 WHILE Y < NN;
+    FOR X : 0 BY 1 WHILE X < NN;
+      BEGIN
+      CR = 3.0 * (* F 53 *)(X) / (* F 53 *)(NN) - 2.0;
+      CI = 2.5 * (* F 53 *)(Y) / (* F 53 *)(NN) - 1.25;
+      ZR = 0.0;
+      ZI = 0.0;
+      IT = 0;
+      WHILE IT < 100 AND ZR * ZR + ZI * ZI <= 4.0;
+        BEGIN
+        TT = ZR * ZR - ZI * ZI + CR;
+        ZI = 2.0 * ZR * ZI + CI;
+        ZR = TT;
+        IT = IT + 1;
+        END
+      IF IT = 100;
+        INSIDE = INSIDE + 1;
+      END
+  PUTI(SYSOUT, INSIDE, 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

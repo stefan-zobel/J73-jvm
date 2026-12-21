@@ -1,0 +1,1 @@
+The first 4 Giuga numbers are: {30,858,1722,66198}

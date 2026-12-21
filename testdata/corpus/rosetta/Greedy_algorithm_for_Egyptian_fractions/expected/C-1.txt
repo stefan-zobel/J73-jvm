@@ -1,0 +1,6 @@
+Egyptian fraction for 43/48: 1/2 + 1/3 + 1/16
+Egyptian fraction for 5/121: 1/25 + 1/757 + 1/763309 + 1/873960180913 + 1/1025410058030422033
+Egyptian fraction for 2014/59: 34 + 1/8 + 1/95 + 1/14947 + 1/670223480
+Term max is 97/53 with 9 terms.
+Denominator max is 69/97
+Egyptian fraction for 69/97: 1/2 + 1/5 + 1/89 + 1/9593 + 1/118309099 + 1/32659766662805104 + 1/2591418766870639376

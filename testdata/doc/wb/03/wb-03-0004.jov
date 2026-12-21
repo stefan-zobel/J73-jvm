@@ -1,0 +1,9 @@
+IF SUM > LIMIT;
+
+      SUM = SUM/2;
+
+ELSE
+
+      SUM = SUM+1;
+
+ANSWER = SUM;

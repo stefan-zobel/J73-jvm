@@ -1,0 +1,4 @@
+ITEM AA U;
+GOTO LL;
+FOR I : 1 BY 1 WHILE I < 5;
+  LL: AA = I;

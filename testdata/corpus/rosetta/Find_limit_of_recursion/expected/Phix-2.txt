@@ -1,0 +1,7 @@
+depth: 8857573 (building)
+depth: 17197111 (building)
+depth: 25309477 (building)
+depth: 20023696 (tearing down)
+depth: 14825154 (tearing down)
+depth: 9601027 (tearing down)
+depth: 3725849 (tearing down)

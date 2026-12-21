@@ -1,0 +1,39 @@
+input: 127.0.0.1
+address family: IPv4
+address: 7F000001
+port not specified
+
+input: 127.0.0.1:80
+address family: IPv4
+address: 7F000001
+port: 80
+
+input: ::ffff:127.0.0.1
+address family: IPv6
+address: 00000000000000000000FFFF7F000001
+port not specified
+
+input: ::1
+address family: IPv6
+address: 00000000000000000000000000000001
+port not specified
+
+input: [::1]:80
+address family: IPv6
+address: 00000000000000000000000000000001
+port: 80
+
+input: 1::80
+address family: IPv6
+address: 00010000000000000000000000000080
+port not specified
+
+input: 2605:2700:0:3::4713:93e3
+address family: IPv6
+address: 260527000000000300000000471393E3
+port not specified
+
+input: [2605:2700:0:3::4713:93e3]:80
+address family: IPv6
+address: 260527000000000300000000471393E3
+port: 80

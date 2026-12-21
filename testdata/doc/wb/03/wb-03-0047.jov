@@ -1,0 +1,9 @@
+FOR NUMBER:  2 THEN NUMBER**2 WHILE NUMBER < = 1000;
+
+      BEGIN
+
+      TWO'SQUARES = NUMBER;
+      .
+      .
+      .
+      END

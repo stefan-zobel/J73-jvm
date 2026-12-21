@@ -1,0 +1,10 @@
+0: Even: true, Odd: false
+1: Even: false, Odd: true
+2: Even: true, Odd: false
+3: Even: false, Odd: true
+4: Even: true, Odd: false
+5: Even: false, Odd: true
+6: Even: true, Odd: false
+7: Even: false, Odd: true
+8: Even: true, Odd: false
+9: Even: false, Odd: true

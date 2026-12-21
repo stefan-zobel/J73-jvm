@@ -1,0 +1,2 @@
+Largest product in a grid
+https://rosettacode.org/wiki/Largest_product_in_a_grid

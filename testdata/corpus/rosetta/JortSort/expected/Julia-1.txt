@@ -1,0 +1,11 @@
+julia> jortsort([1, 2, 3])
+true
+
+julia> jortsort([1, 4, 3])
+false
+
+julia> jortsort(['a', 'b', 'c'])
+true
+
+julia> jortsort(['a', 'd', 'c'])
+false

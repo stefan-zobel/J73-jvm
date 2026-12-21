@@ -1,0 +1,7 @@
+new stack: []
+empty? true
+push 3. stack: [3]
+empty? false
+push "four" stack: [3 four]
+top value: four
+four popped.  stack: [3]

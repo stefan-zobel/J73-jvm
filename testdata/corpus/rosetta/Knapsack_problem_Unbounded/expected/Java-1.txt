@@ -1,0 +1,3 @@
+Maximum value achievable is: 54500
+This is achieved by carrying (one solution): 0 panacea, 15 ichor, 11 gold, 
+The weight to carry is: 25   and the volume used is: 0,247

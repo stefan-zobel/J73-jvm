@@ -1,0 +1,13 @@
+FOR I : 1 BY 2 WHILE I < = 100;
+
+      BEGIN
+
+      SUM = 0;
+
+      FOR J : 1 BY 1 WHILE J < I;
+
+            SUM = SUM + J;
+
+      TOTAL = SUM / J;
+
+      END

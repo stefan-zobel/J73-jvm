@@ -1,0 +1,12 @@
+$ gcc 100prisoners.c && ./a.out 100 50 10000
+Running random trials...
+
+Games Played : 10000
+Games Won : 0
+Chances : 0.000000 % 
+
+Running strategic trials...
+
+Games Played : 10000
+Games Won : 3051
+Chances : 30.510000 % 

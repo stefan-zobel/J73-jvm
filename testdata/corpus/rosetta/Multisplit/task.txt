@@ -1,0 +1,2 @@
+Multisplit
+https://rosettacode.org/wiki/Multisplit

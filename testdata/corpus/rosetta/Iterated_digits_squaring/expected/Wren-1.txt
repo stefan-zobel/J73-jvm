@@ -1,0 +1,2 @@
+There are 85744333 numbers from 1 to 100 million ending with 89.
+Took 4 milliseconds.

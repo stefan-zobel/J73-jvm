@@ -1,0 +1,4 @@
+Computed e = 2.7182818284590446
+Real e = 2.718281828459045
+Error = 4.440892098500626e-16
+Number of iterations = 9

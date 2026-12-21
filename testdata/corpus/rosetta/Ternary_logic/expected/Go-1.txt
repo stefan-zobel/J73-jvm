@@ -1,0 +1,37 @@
+t     not t
+False True 
+Maybe Maybe
+True  False
+
+s     t     s and t
+False False False
+False Maybe False
+False True  False
+Maybe False False
+Maybe Maybe Maybe
+Maybe True  Maybe
+True  False False
+True  Maybe Maybe
+True  True  True 
+
+s     t     s or t
+False False False
+False Maybe Maybe
+False True  True 
+Maybe False Maybe
+Maybe Maybe Maybe
+Maybe True  True 
+True  False True 
+True  Maybe True 
+True  True  True 
+
+s     t     s eq t
+False False True 
+False Maybe Maybe
+False True  False
+Maybe False Maybe
+Maybe Maybe Maybe
+Maybe True  Maybe
+True  False False
+True  Maybe Maybe
+True  True  True 

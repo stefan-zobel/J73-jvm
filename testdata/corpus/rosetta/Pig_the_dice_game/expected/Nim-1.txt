@@ -1,0 +1,53 @@
+Player 1 - Enter your name : 
+Player 2 - Enter your name : 
+
+PLAYER 1
+  Your total score is currently 0
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 4
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 10
+  Roll or Hold r/h : h
+  Your total score is now 10
+
+PLAYER 2
+  Your total score is currently 0
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 2
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 8
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 12
+  Roll or Hold r/h : h
+  Your total score is now 12
+
+PLAYER 1
+  Your total score is currently 10
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 4
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 9
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 14
+  Roll or Hold r/h : h
+  Your total score is now 24
+
+PLAYER 2
+  Your total score is currently 12
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 5
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 11
+  Roll or Hold r/h : h
+  Your total score is now 23
+.........

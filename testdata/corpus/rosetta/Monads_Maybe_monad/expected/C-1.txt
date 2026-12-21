@@ -1,0 +1,5 @@
+Just 7 : INT
+Just "lorem ipsum dolor sit amet" : STRING
+Just 49 : INT
+Just "xxxxxxx" : STRING
+Just "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" : STRING

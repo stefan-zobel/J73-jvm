@@ -1,0 +1,9 @@
+Point at (0, 0)
+Point at (1, 0)
+Point at (2, 3)
+Point at (3, 4)
+Circle at center(0, 0), radius 0
+Circle at center(1, 0), radius 0
+Circle at center(2, 0), radius 3
+Circle at center(4, 5), radius 6
+Circle at center(7, 8), radius 9

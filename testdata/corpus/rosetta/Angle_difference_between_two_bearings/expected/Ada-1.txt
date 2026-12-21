@@ -1,0 +1,11 @@
+Difference between      45.0000 and      20.0000 is   25.0000
+Difference between      45.0000 and     -45.0000 is   90.0000
+Difference between      90.0000 and     -85.0000 is  175.0000
+Difference between      90.0000 and     -95.0000 is -175.0000
+Difference between     125.0000 and     -14.0000 is  139.0000
+Difference between     -88.6381 and      29.4803 is -118.1184
+Difference between    -159.0360 and     -78.3251 is  -80.7109
+Difference between   29840.6744 and  -70099.7423 is -139.5833
+Difference between   33693.9895 and -165313.6666 is  -72.3439
+Difference between -154146.6649 and    1174.8381 is -161.5030
+Difference between   42213.0719 and   60175.7731 is   37.2989

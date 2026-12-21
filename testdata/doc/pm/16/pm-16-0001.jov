@@ -1,0 +1,5 @@
+DEF TABLE GRID (20,20);
+       BEGIN
+       XCOORD U 5;
+       YCOORD U 5;
+       END

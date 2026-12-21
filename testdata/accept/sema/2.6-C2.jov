@@ -1,0 +1,6 @@
+ITEM AA U;
+BLOCK BB;
+  BEGIN
+  ITEM CC U;
+  OVERLAY CC : AA;
+  END

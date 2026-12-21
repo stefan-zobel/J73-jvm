@@ -1,0 +1,16 @@
+h = 5  # h is a global variable
+
+function triangle(b)
+    return  h * b / 2
+end
+
+triangle(10) # returns 25, no error
+
+function changeh(b)
+    h = b  # error here!
+end
+
+function change_declared_h(b)
+    global h
+    h = b  # no error here!
+end

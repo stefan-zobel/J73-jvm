@@ -1,0 +1,2 @@
+Doubly-linked list/Traversal
+https://rosettacode.org/wiki/Doubly-linked_list/Traversal

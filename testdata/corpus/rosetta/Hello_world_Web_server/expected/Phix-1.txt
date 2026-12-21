@@ -1,0 +1,8 @@
+server started, open http://localhost:8080/ in browser or curl, press Esc or Q to quit
+Client IP: 127.0.0.1
+GET / HTTP/1.1
+Host: localhost:8080
+User-Agent: curl/7.55.1
+Accept: */*
+
+352 bytes successfully sent

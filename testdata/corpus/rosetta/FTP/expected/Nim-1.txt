@@ -1,0 +1,17 @@
+Connected.
+227 Entering Passive Mode (90,130,70,73,94,108).
+Changed to directory: upload
+Contents of directory: upload
+  1_2758858854070946631_17-9ULspeedtest.upt
+  2MB.zip
+  2_2758858854070946631_17-9ULspeedtest.upt
+  3_2758858854070946631_17-9ULspeedtest.upt
+  DCS-932LB1-WEBCAM-12021010316232001.jpg
+  DCS-932LB1-WEBCAM-12021010316292601.jpg
+  DCS-932LB1-WEBCAM-12021010316314601.jpg
+  speedtest_uplink_1.1G.zip
+  upload_file.txt
+  
+Returned to root directory.
+Downloaded file: 1KB.zip
+221 Goodbye.

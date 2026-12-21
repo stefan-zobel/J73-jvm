@@ -1,0 +1,14 @@
+$ mkdir -p foo/bar
+$ ./unix_ls
+foo
+unix_ls
+$ cd foo/bar
+$ touch a b 1 2
+$ cd ../..
+$ ./unix_ls foo
+bar
+$ ./unix_ls foo/bar
+1
+2
+a
+b

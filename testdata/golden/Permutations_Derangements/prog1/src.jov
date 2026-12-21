@@ -1,0 +1,100 @@
+START !COMPOOL ('J73IO');
+PROGRAM DERANGE;
+BEGIN
+  "The derangements of 0 .. N-1 by placing at each position a value that is
+   neither its own index nor used yet; their number is counted and compared
+   with the subfactorial !N = (N - 1) (!(N - 1) + !(N - 2)). !20 needs 60
+   bits, so the program runs under j73-32 only."
+  TABLE PERM (0:9) S 15;
+  TABLE USED (0:9) B 1;
+  ITEM COUNT S 31;
+  ITEM SHOW B 1;
+  PUTA(SYSOUT, 'derangements for n = 4', 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  SHOW = TRUE;
+  DERANGEMENTS(4);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'table of n vs counted vs calculated derangements', 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  SHOW = FALSE;
+  FOR N : 0 BY 1 WHILE N <= 9;
+    BEGIN
+    DERANGEMENTS(N);
+    PUTI(SYSOUT, N, 0);
+    PUTT(SYSOUT, 4);
+    PUTI(SYSOUT, COUNT, 0);
+    PUTT(SYSOUT, 12);
+    PUTI(SYSOUT, SUBFACTORIAL(N), 0);
+    PUTT(SYSOUT, 19);
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '!20 = ', 6);
+  PUTI(SYSOUT, SUBFACTORIAL(20), 20);
+  ENDREC(SYSOUT);
+
+  "COUNT: the number of derangements of 0 .. NN-1; each one is written if
+   SHOW"
+  PROC DERANGEMENTS (NN);
+    BEGIN
+    ITEM NN S 15;
+    FOR V : 0 BY 1 WHILE V < NN;
+      USED(V) = FALSE;
+    COUNT = 0;
+    PLACE(0, NN);
+    END
+
+  PROC PLACE REC (II, NN);
+    BEGIN
+    ITEM II S 15;
+    ITEM NN S 15;
+    IF II = NN;
+      BEGIN
+      COUNT = COUNT + 1;
+      IF SHOW;
+        BEGIN
+        PUTA(SYSOUT, '[', 1);
+        FOR K : 0 BY 1 WHILE K < NN;
+          BEGIN
+          IF K > 0;
+            PUTA(SYSOUT, ', ', 2);
+          PUTI(SYSOUT, PERM(K), 0);
+          END
+        PUTA(SYSOUT, ']', 1);
+        ENDREC(SYSOUT);
+        END
+      RETURN;
+      END
+    FOR V : 0 BY 1 WHILE V < NN;
+      IF V <> II AND (NOT USED(V));
+        BEGIN
+        PERM(II) = V;
+        USED(V) = TRUE;
+        PLACE(II + 1, NN);
+        USED(V) = FALSE;
+        END
+    END
+
+  PROC SUBFACTORIAL (NN) S 63;
+    BEGIN
+    ITEM NN S 15;
+    ITEM AA S 63;
+    ITEM BB S 63;
+    ITEM TT S 63;
+    AA = 1;
+    BB = 0;
+    SUBFACTORIAL = 1;
+    IF NN = 0;
+      RETURN;
+    FOR K : 2 BY 1 WHILE K <= NN;
+      BEGIN
+      TT = (K - 1) * (AA + BB);
+      AA = BB;
+      BB = TT;
+      END
+    SUBFACTORIAL = BB;
+    END
+END
+TERM

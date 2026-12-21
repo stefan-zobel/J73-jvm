@@ -1,0 +1,2 @@
+Canny edge detector
+https://rosettacode.org/wiki/Canny_edge_detector

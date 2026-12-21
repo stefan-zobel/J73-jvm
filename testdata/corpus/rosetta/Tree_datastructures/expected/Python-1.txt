@@ -1,0 +1,26 @@
+Start Nest format:
+('RosettaCode',
+ [('rocks',
+   [('code', []),
+    ('comparison', []),
+    ('wiki', [])]),
+  ('mocks',
+   [('trolling', [])])])
+
+... To Indent format:
+[(0, 'RosettaCode'),
+ (1, 'rocks'),
+ (2, 'code'),
+ (2, 'comparison'),
+ (2, 'wiki'),
+ (1, 'mocks'),
+ (2, 'trolling')]
+
+... To Nest format:
+('RosettaCode',
+ [('rocks',
+   [('code', []),
+    ('comparison', []),
+    ('wiki', [])]),
+  ('mocks',
+   [('trolling', [])])])

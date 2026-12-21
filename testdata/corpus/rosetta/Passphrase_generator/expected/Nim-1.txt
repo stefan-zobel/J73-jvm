@@ -1,0 +1,3 @@
+example = Elephant18-Hello19-Butterfly75-Sunshine99-Rainbow30
+xPass = Affix96+Biaxial269+Oxeye609
+knowledgePass = Embryology5->Terminology8->Enzymology1->Psychophysiology4

@@ -1,0 +1,9 @@
+Enter your sequence:
+tht
+You gave the sequence:
+tht
+The computer generated sequence is:
+hhh
+The generated sequence is:hhtht
+You have won!!!
+Do you want to continue(0/1):

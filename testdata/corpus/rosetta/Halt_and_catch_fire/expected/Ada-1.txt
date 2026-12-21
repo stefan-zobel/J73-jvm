@@ -1,0 +1,1 @@
+raised PROGRAM_ERROR : Halt and catch fire

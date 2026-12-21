@@ -1,0 +1,3 @@
+:> ./EquilibriumIndex
+List of numbers:  -7  1  5  2 -4  3  0
+Equilibirum indices:   4  7

@@ -1,0 +1,24 @@
+  q = 1+2i+3j+4k
+ q1 = 2+3i+4j+5k
+ q2 = 3+4i+5j+6k
+
+1.  norm(q) = 5.47723
+2.  negative(q) = -1-2i-3j-4k
+3.  conjugate(q) = 1-2i-3j-4k
+
+4.a   q + 7  = 8+2i+3j+4k
+ .b   7 + q  = 8+2i+3j+4k
+
+5.a  q1 + q2 = 5+7i+9j+11k
+ .b  q2 + q1 = 5+7i+9j+11k
+
+6.a   q * 49 = 49+98i+147j+196k
+ .b  49 * q  = 49+98i+147j+196k
+
+7.a  q1 * q2 = -56+16i+24j+26k
+ .b  q2 * q1 = -56+18i+20j+28k
+
+8.a  4.a === 4.b: true
+ .b  5.a === 5.b: true
+ .c  6.a === 6.b: true
+ .d  7.a === 7.b: false

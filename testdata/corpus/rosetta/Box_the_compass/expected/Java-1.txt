@@ -1,0 +1,33 @@
+0  North                 0.00
+1  North by east        16.87
+2  North-northeast      16.88
+3  Northeast by north   33.75
+4  Northeast            50.62
+5  Northeast by east    50.63
+6  East-northeast       67.50
+7  East by north        84.37
+8  East                 84.38
+9  East by south       101.25
+10 East-southeast      118.12
+11 Southeast by east   118.13
+12 Southeast           135.00
+13 Southeast by south  151.87
+14 South-southeast     151.88
+15 South by east       168.75
+16 South               185.62
+17 South by west       185.63
+18 South-southwest     202.50
+19 Southwest by south  219.37
+20 Southwest           219.38
+21 Southwest by west   236.25
+22 West-southwest      253.12
+23 West by south       253.13
+24 West                270.00
+25 West by north       286.87
+26 West-northwest      286.88
+27 Northwest by west   303.75
+28 Northwest           320.62
+29 Northwest by north  320.63
+30 North-northwest     337.50
+31 North by west       354.37
+0  North               354.38

@@ -1,0 +1,8 @@
+{
+ "task": "Length of an arc between two angles",
+ "url": "https://rosettacode.org/wiki/Length_of_an_arc_between_two_angles",
+ "name": "length-of-an-arc-between-two-angles",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

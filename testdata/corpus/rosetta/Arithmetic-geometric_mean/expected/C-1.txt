@@ -1,0 +1,2 @@
+Enter two numbers: 1.0 2.0
+The arithmetic-geometric mean is 1.456791

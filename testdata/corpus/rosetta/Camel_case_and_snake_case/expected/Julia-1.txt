@@ -1,0 +1,181 @@
+Testing function snakeToCamelCase:
+                           snakeCase  =>  snakeCase     
+                          snake_case  =>  snakeCase     
+                          snake-case  =>  snake-case    
+                          snake case  =>  snake case    
+                          snake CASE  =>  snake CASE    
+                          snake.case  =>  snake.case    
+                    variable_10_case  =>  variable10Case
+                      variable10Case  =>  variable10Case
+                        ɛrgo rE tHis  =>  ɛrgo rE tHis
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happyFlag-Day/12.doc
+                             spaces   =>  spaces
+
+Testing function spaceToCamelCase:
+                           snakeCase  =>  snakeCase
+                          snake_case  =>  snake_case
+                          snake-case  =>  snake-case
+                          snake case  =>  snakeCase
+                          snake CASE  =>  snakeCASE
+                          snake.case  =>  snake.case
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10Case
+                        ɛrgo rE tHis  =>  ɛrgoRETHis
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happy_Flag-Day/12.doc
+                             spaces   =>  spaces
+
+Testing function kebabToCamelCase:
+                           snakeCase  =>  snakeCase
+                          snake_case  =>  snake_case
+                          snake-case  =>  snakeCase
+                          snake case  =>  snake case
+                          snake CASE  =>  snake CASE
+                          snake.case  =>  snake.case
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10Case
+                        ɛrgo rE tHis  =>  ɛrgo rE tHis
+                       hurry-up-joe!  =>  hurryUpJoe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://myDocs/happy_FlagDay/12.doc
+                             spaces   =>  spaces
+
+Testing function periodToCamelCase:
+                           snakeCase  =>  snakeCase
+                          snake_case  =>  snake_case
+                          snake-case  =>  snake-case
+                          snake case  =>  snake case
+                          snake CASE  =>  snake CASE
+                          snake.case  =>  snakeCase
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10Case
+                        ɛrgo rE tHis  =>  ɛrgo rE tHis
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happy_Flag-Day/12Doc
+                             spaces   =>  spaces
+
+Testing function allsepToCamelCase:
+                           snakeCase  =>  snakeCase
+                          snake_case  =>  snakeCase
+                          snake-case  =>  snakeCase
+                          snake case  =>  snakeCase
+                          snake CASE  =>  snakeCASE
+                          snake.case  =>  snakeCase
+                    variable_10_case  =>  variable10Case
+                      variable10Case  =>  variable10Case
+                        ɛrgo rE tHis  =>  ɛrgoRETHis
+                       hurry-up-joe!  =>  hurryUpJoe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://myDocs/happyFlagDay/12Doc
+                             spaces   =>  spaces
+
+Testing function lowermiddle_allsepToCamelCase:
+                           snakeCase  =>  snakecase
+                          snake_case  =>  snakeCase
+                          snake-case  =>  snakeCase
+                          snake case  =>  snakeCase
+                          snake CASE  =>  snakeCase
+                          snake.case  =>  snakeCase
+                    variable_10_case  =>  variable10Case
+                      variable10Case  =>  variable10case
+                        ɛrgo rE tHis  =>  ɛrgoReThis
+                       hurry-up-joe!  =>  hurryUpJoe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://myDocs/happyFlagDay/12Doc
+                             spaces   =>  spaces
+
+Testing function camel_to_snake_case:
+                           snakeCase  =>  snake_case
+                          snake_case  =>  snake_case
+                          snake-case  =>  snake-case
+                          snake case  =>  snake case
+                          snake CASE  =>  snake _case
+                          snake.case  =>  snake.case
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10_case
+                        ɛrgo rE tHis  =>  ɛrgo r_e t_his
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happy_flag-_day/12.doc
+                             spaces   =>  spaces
+
+Testing function preserve_midcaps_camel_to_snake_case:
+                           snakeCase  =>  snake_case
+                          snake_case  =>  snake_case
+                          snake-case  =>  snake-case
+                          snake case  =>  snake case
+                          snake CASE  =>  snake _cASE
+                          snake.case  =>  snake.case
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10_case
+                        ɛrgo rE tHis  =>  ɛrgo r_e t_his
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happy_flag-_day/12.doc
+                             spaces   =>  spaces
+
+Testing function allsep_to_snake_case:
+                           snakeCase  =>  snake_case
+                          snake_case  =>  snake_case
+                          snake-case  =>  snake_case
+                          snake case  =>  snake_case
+                          snake CASE  =>  snake_case
+                          snake.case  =>  snake_case
+                    variable_10_case  =>  variable_10_case
+                      variable10Case  =>  variable10_case
+                        ɛrgo rE tHis  =>  ɛrgo_r_e_t_his
+                       hurry-up-joe!  =>  hurry_up_joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my_docs/happy_flag_day/12_doc
+                             spaces   =>  spaces
+
+Testing function allsep_to_kebab_case:
+                           snakeCase  =>  snake-case
+                          snake_case  =>  snake-case
+                          snake-case  =>  snake-case
+                          snake case  =>  snake-case
+                          snake CASE  =>  snake-case
+                          snake.case  =>  snake-case
+                    variable_10_case  =>  variable-10-case
+                      variable10Case  =>  variable10-case
+                        ɛrgo rE tHis  =>  ɛrgo-r-e-t-his
+                       hurry-up-joe!  =>  hurry-up-joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my-docs/happy-flag-day/12-doc
+                             spaces   =>  spaces
+
+Testing function allsep_to_space_case:
+                           snakeCase  =>  snake case
+                          snake_case  =>  snake case
+                          snake-case  =>  snake case
+                          snake case  =>  snake case
+                          snake CASE  =>  snake case
+                          snake.case  =>  snake case
+                    variable_10_case  =>  variable 10 case
+                      variable10Case  =>  variable10 case
+                        ɛrgo rE tHis  =>  ɛrgo r e t his
+                       hurry-up-joe!  =>  hurry up joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my docs/happy flag day/12 doc
+                             spaces   =>  spaces
+
+Testing function allsep_to_period_case:
+                           snakeCase  =>  snake.case
+                          snake_case  =>  snake.case
+                          snake-case  =>  snake.case
+                          snake case  =>  snake.case
+                          snake CASE  =>  snake.case
+                          snake.case  =>  snake.case
+                    variable_10_case  =>  variable.10.case
+                      variable10Case  =>  variable10.case
+                        ɛrgo rE tHis  =>  ɛrgo.r.e.t.his
+                       hurry-up-joe!  =>  hurry.up.joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my.docs/happy.flag.day/12.doc
+                             spaces   =>  spaces
+
+Testing function allsep_to_slash_case:
+                           snakeCase  =>  snake/case
+                          snake_case  =>  snake/case
+                          snake-case  =>  snake/case
+                          snake case  =>  snake/case
+                          snake CASE  =>  snake//case
+                          snake.case  =>  snake/case
+                    variable_10_case  =>  variable/10/case
+                      variable10Case  =>  variable10/case
+                        ɛrgo rE tHis  =>  ɛrgo/r/e/t/his
+                       hurry-up-joe!  =>  hurry/up/joe!
+   c://my-docs/happy_Flag-Day/12.doc  =>  c://my/docs/happy//flag//day/12/doc
+                             spaces   =>  spaces

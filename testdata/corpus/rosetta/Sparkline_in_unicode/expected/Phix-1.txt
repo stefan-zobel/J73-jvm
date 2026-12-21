@@ -1,0 +1,12 @@
+Min :0, Max :20, Range :20
+▁▁██
+Min :0, Max :1, Range :1
+▁▁██
+Min :0, Max :7999, Range :7999
+▁▁▅▅██
+Min :1, Max :3, Range :2
+▁▁▅▅██
+Min :1, Max :8, Range :7
+▁▂▃▄▅▆▇█▇▆▅▄▃▂▁
+Min :0.5, Max :7.5, Range :7
+▂▁▄▃▆▅█▇

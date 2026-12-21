@@ -1,0 +1,2 @@
+Verhoeff algorithm
+https://rosettacode.org/wiki/Verhoeff_algorithm

@@ -1,0 +1,8 @@
+{
+ "task": "Substring/Top and tail",
+ "url": "https://rosettacode.org/wiki/Substring/Top_and_tail",
+ "name": "substring-top-and-tail",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

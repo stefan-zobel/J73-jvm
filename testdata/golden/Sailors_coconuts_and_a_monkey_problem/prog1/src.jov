@@ -1,0 +1,60 @@
+START !COMPOOL ('J73IO');
+PROGRAM COCONUTS;
+BEGIN
+  "The smallest pile for 2 to 9 sailors: each sailor in turn gives one coconut to the monkey and
+   hides a share, and in the morning the rest divides evenly. The piles need S 31."
+  TABLE HIDDEN (1:9) S 31;
+  ITEM COCONUTS S 31;
+  ITEM NC S 31;
+  ITEM FOUND B 1;
+  ITEM FAILED B 1;
+  ITEM NS S 31;
+  COCONUTS = 11;
+  FOR NS : 2 BY 1 WHILE NS <= 9;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= 9;
+      HIDDEN(I) = 0;
+    COCONUTS = COCONUTS / NS * NS + 1;
+    FOUND = FALSE;
+    WHILE NOT FOUND;
+      BEGIN
+      NC = COCONUTS;
+      FAILED = FALSE;
+      FOR S : 1 BY 1 WHILE S <= NS AND (NOT FOUND) AND (NOT FAILED);
+        IF NC MOD NS = 1;
+          BEGIN
+          HIDDEN(S) = NC / NS;
+          NC = NC - (HIDDEN(S) + 1);
+          IF S = NS AND NC MOD NS = 0;
+            BEGIN
+            PUTI(SYSOUT, NS, 0);
+            PUTA(SYSOUT, ' sailors require a minimum of ', 30);
+            PUTI(SYSOUT, COCONUTS, 0);
+            PUTA(SYSOUT, ' coconuts', 9);
+            ENDREC(SYSOUT);
+            FOR T : 1 BY 1 WHILE T <= NS;
+              BEGIN
+              PUTA(SYSOUT, '    Sailor ', 11);
+              PUTI(SYSOUT, T, 0);
+              PUTA(SYSOUT, ' hides ', 7);
+              PUTI(SYSOUT, HIDDEN(T), 0);
+              ENDREC(SYSOUT);
+              END
+            PUTA(SYSOUT, '    The monkey gets ', 20);
+            PUTI(SYSOUT, NS, 0);
+            ENDREC(SYSOUT);
+            PUTA(SYSOUT, '    Finally, each sailor takes ', 31);
+            PUTI(SYSOUT, NC / NS, 0);
+            ENDREC(SYSOUT);
+            ENDREC(SYSOUT);
+            FOUND = TRUE;
+            END
+          END
+        ELSE
+          FAILED = TRUE;
+      IF NOT FOUND;
+        COCONUTS = COCONUTS + NS;
+      END
+    END
+END
+TERM

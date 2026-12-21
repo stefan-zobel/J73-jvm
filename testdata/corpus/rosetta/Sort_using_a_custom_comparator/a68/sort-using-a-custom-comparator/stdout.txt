@@ -1,0 +1,2 @@
+Before: Here are some sample strings to be sorted
+After : strings sample sorted Here some are be to

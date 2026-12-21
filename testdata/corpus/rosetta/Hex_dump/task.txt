@@ -1,0 +1,2 @@
+Hex dump
+https://rosettacode.org/wiki/Hex_dump

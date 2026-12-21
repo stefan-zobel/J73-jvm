@@ -1,0 +1,5 @@
+U3 F1 L1 F3 B2 U1 B2 R2 D1 R1 U2 L3 U1 F2 R2 U3 L2 U3 B2 F2 R2 F2 B2 U2 R2 F2 L2 U2 L2  (moves 29)
+
+Average number of moves = 29.0
+
+Average time = 69.01 milliseconds

@@ -1,0 +1,8 @@
+{
+ "task": "String case",
+ "url": "https://rosettacode.org/wiki/String_case",
+ "name": "string-case",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

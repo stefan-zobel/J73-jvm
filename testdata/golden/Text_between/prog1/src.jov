@@ -1,0 +1,82 @@
+START !COMPOOL ('J73IO');
+PROGRAM TEXTBETWEEN;
+BEGIN
+  "The text between a start and an end delimiter; the delimiter 'start' stands for the
+   beginning of the text and 'end' for its end. Strings are character items with lengths."
+  BETWEEN('Hello Rosetta Code world', 24, 'Hello ', 6, ' world', 6);
+  BETWEEN('Hello Rosetta Code world', 24, 'start', 5, ' world', 6);
+  BETWEEN('Hello Rosetta Code world', 24, 'Hello ', 6, 'end', 3);
+  BETWEEN('</div><div style="french">bonjour</div>', 39, '<div style="french">', 20, '</div>', 6);
+  BETWEEN('<text>Hello <span>Rosetta Code</span> world</text><table style="myTable">', 73,
+          '<text>', 6, '<table>', 7);
+  BETWEEN('<table style="myTable"><tr><td>hello world</td></tr></table>', 60,
+          '<table>', 7, '</table>', 8);
+  BETWEEN('The quick brown fox jumps over the lazy other fox', 49, 'quick ', 6, ' fox', 4);
+  BETWEEN('One fish two fish red fish blue fish', 36, 'fish ', 5, ' red', 4);
+  BETWEEN('FooBarBazFooBuxQuux', 19, 'Foo', 3, 'Foo', 3);
+
+  PROC BETWEEN(TXT, TLEN, LEFT, LLEN, RIGHT, RLEN);
+    BEGIN
+    ITEM TXT C 80;
+    ITEM TLEN S 15;
+    ITEM LEFT C 20;
+    ITEM LLEN S 15;
+    ITEM RIGHT C 20;
+    ITEM RLEN S 15;
+    ITEM FROM S 15;
+    ITEM UPTO S 15;
+    ITEM AT S 15;
+    FROM = 0;
+    UPTO = TLEN;
+    IF BYTE(LEFT, 0, LLEN) <> 'start';
+      BEGIN
+      AT = INDEXOF(TXT, 0, TLEN, LEFT, LLEN);
+      IF AT >= TLEN;
+        FROM = TLEN;
+      ELSE
+        FROM = AT + LLEN;
+      END
+    IF BYTE(RIGHT, 0, RLEN) <> 'end' AND FROM < TLEN;
+      BEGIN
+      AT = INDEXOF(TXT, FROM, TLEN, RIGHT, RLEN);
+      IF AT < TLEN;
+        UPTO = AT;
+      END
+    PUTQ('Text: "', TXT, 0, TLEN);
+    PUTQ('Start delimiter: "', LEFT, 0, LLEN);
+    PUTQ('End delimiter: "', RIGHT, 0, RLEN);
+    PUTQ('Output: "', TXT, FROM, UPTO - FROM);
+    ENDREC(SYSOUT);
+    END
+
+  "The first position at or after FROM where PAT occurs, or TLEN if there is none"
+  PROC INDEXOF(TXT, FROM, TLEN, PAT, PLEN) S 15;
+    BEGIN
+    ITEM TXT C 80;
+    ITEM FROM S 15;
+    ITEM TLEN S 15;
+    ITEM PAT C 20;
+    ITEM PLEN S 15;
+    ITEM AT S 15;
+    AT = FROM;
+    WHILE AT + PLEN <= TLEN AND BYTE(TXT, AT, PLEN) <> BYTE(PAT, 0, PLEN);
+      AT = AT + 1;
+    IF AT + PLEN > TLEN;
+      AT = TLEN;
+    INDEXOF = AT;
+    END
+
+  PROC PUTQ(LABELTEXT, TXT, FROM, LEN);
+    BEGIN
+    ITEM LABELTEXT C 20;
+    ITEM TXT C 80;
+    ITEM FROM S 15;
+    ITEM LEN S 15;
+    PUTA(SYSOUT, LABELTEXT, 0);
+    IF LEN > 0;
+      PUTA(SYSOUT, BYTE(TXT, FROM, LEN), LEN);
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

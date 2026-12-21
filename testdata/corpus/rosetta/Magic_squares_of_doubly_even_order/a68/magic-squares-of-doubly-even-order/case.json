@@ -1,0 +1,8 @@
+{
+ "task": "Magic squares of doubly even order",
+ "url": "https://rosettacode.org/wiki/Magic_squares_of_doubly_even_order",
+ "name": "magic-squares-of-doubly-even-order",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

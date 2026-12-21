@@ -1,0 +1,9 @@
+    START !COMPOOL ('DATA');
+       PROGRAM MAIN;
+         BEGIN
+         FOR I:0 BY 1 WHILE I < UBOUND(PRIVILEGE,0);
+           IF FIND(I,PRIVILEGE) = FIND(I**2,ASSIGNMENT);
+              STOP 21;
+         STOP 22;
+         END
+    TERM

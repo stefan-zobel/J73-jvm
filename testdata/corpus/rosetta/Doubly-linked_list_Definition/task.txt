@@ -1,0 +1,2 @@
+Doubly-linked list/Definition
+https://rosettacode.org/wiki/Doubly-linked_list/Definition

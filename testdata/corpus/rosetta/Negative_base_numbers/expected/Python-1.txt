@@ -1,0 +1,9 @@
+Encode 10 as negabinary (expect 11110)
+11110
+Converted back to decimal
+Encode 146 as negaternary (expect 21102)
+21102
+Converted back to decimal
+Encode 15 as negadecimal (expect 195)
+195
+Converted back to decimal

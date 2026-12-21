@@ -1,0 +1,48 @@
+Use the Gale Shapley algorithm to find a stable set of engagements.
+Original Data Table
+   Man     Woman
+   -----   -----
+   bob     cath
+   dan     fay
+   fred     bea
+   jon     abi
+   ian     hope
+   gav     gay
+   ed     jan
+   col     dee
+   hal     eve
+   abe     ivy
+----STABLE----
+
+To check this is not a one-off solution, run the function on a randomized sample.
+Shuffled Preferences
+   Man     Woman
+   -----   -----
+   bob     gay
+   dan     abi
+   fred     hope
+   jon     jan
+   ian     ivy
+   gav     bea
+   ed     cath
+   col     eve
+   hal     fay
+   abe     dee
+----STABLE----
+
+Perturb this set of engagements to form an unstable set of engagements then check this new set for stability.
+bob prefers cath and cath prefers bob over their current partners.
+Original Data With Bob and Abe Switched
+   Man     Woman
+   -----   -----
+   bob     ivy
+   dan     fay
+   fred     bea
+   jon     abi
+   ian     hope
+   gav     gay
+   ed     jan
+   col     dee
+   hal     eve
+   abe     cath
+----UNSTABLE----

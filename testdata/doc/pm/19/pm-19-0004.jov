@@ -1,0 +1,8 @@
+     TABLE SUPERTRACK(100);
+        BEGIN
+        ITEM DIST U 5;
+        ITEM SB B 3 D;
+        ITEM ANGLE S 10;
+        ITEM MASK1 B 4 D
+        ITEM MASK2 B 2 D;
+        END

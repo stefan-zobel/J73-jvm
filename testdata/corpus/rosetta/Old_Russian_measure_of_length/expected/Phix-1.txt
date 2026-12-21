@@ -1,0 +1,18 @@
+Enter length & measure or CR to exit:7.4676 km
+---------------- metric -----------------
+              7.4676 kilometer
+             7,467.6 meter
+             746,760 centimeter
+-------------- old russian --------------
+          29,400,000 tochka
+           2,940,000 liniya
+             294,000 diuym
+             168,000 vershok
+              42,000 piad
+              24,500 fut
+              10,500 arshin
+               3,500 sazhen
+                   7 versta
+                   1 milia
+
+Enter length & measure or CR to exit:

@@ -1,0 +1,9 @@
+>>> distcheck(dice5, 1000000, 1)
+{1: 200244, 2: 199831, 3: 199548, 4: 199853, 5: 200524}
+>>> distcheck(dice5, 1000, 1)
+Traceback (most recent call last):
+  File "<pyshell#30>", line 1, in <module>
+    distcheck(dice5, 1000, 1)
+  File "C://Paddys/rand7fromrand5.py", line 54, in distcheck
+    for key, count in sorted(bin.items()) ]
+AssertionError: Bin distribution skewed from 200 +/- 2: [(1, 4), (2, -33), (3, 6), (4, 11), (5, 12)]

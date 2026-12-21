@@ -1,0 +1,17 @@
+//compiled 64-Bit
+Speedtest for statesize of 64 bits
+44
+cycles per Byte : 30.95
+
+The task
+ 220 197 147 174 117  97 149 171 100 151
+ <ENTER>
+
+//compiled 32-Bit
+Speedtest for statesize of 64 bits
+44
+cycles per Byte : 128.56
+
+The task
+ 220 197 147 174 117  97 149 171 100 151
+ <ENTER>

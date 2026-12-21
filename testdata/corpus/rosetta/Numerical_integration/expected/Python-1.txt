@@ -1,0 +1,80 @@
+cube integrated using left_rect
+  from 0.0 to 1.0 (100 steps) = 0.24502500000000005
+cube integrated using mid_rect
+  from 0.0 to 1.0 (100 steps) = 0.24998750000000006
+cube integrated using right_rect
+  from 0.0 to 1.0 (100 steps) = 0.25502500000000006
+cube integrated using trapezium
+  from 0.0 to 1.0 (100 steps) = 0.250025
+cube integrated using simpson
+  from 0.0 to 1.0 (100 steps) = 0.25
+cube integrated using left_rect
+  from Fraction(0, 1) to Fraction(1, 1) (100 steps and fractions) = 0.245025
+cube integrated using mid_rect
+  from Fraction(0, 1) to Fraction(1, 1) (100 steps and fractions) = 0.2499875
+cube integrated using right_rect
+  from Fraction(0, 1) to Fraction(1, 1) (100 steps and fractions) = 0.255025
+cube integrated using trapezium
+  from Fraction(0, 1) to Fraction(1, 1) (100 steps and fractions) = 0.250025
+cube integrated using simpson
+  from Fraction(0, 1) to Fraction(1, 1) (100 steps and fractions) = 0.25
+reciprocal integrated using left_rect
+  from 1.0 to 100.0 (1000 steps) = 4.65499105751468
+reciprocal integrated using mid_rect
+  from 1.0 to 100.0 (1000 steps) = 4.604762548678376
+reciprocal integrated using right_rect
+  from 1.0 to 100.0 (1000 steps) = 4.55698105751468
+reciprocal integrated using trapezium
+  from 1.0 to 100.0 (1000 steps) = 4.605986057514676
+reciprocal integrated using simpson
+  from 1.0 to 100.0 (1000 steps) = 4.605170384957133
+reciprocal integrated using left_rect
+  from Fraction(1, 1) to Fraction(100, 1) (1000 steps and fractions) = 4.654991057514676
+reciprocal integrated using mid_rect
+  from Fraction(1, 1) to Fraction(100, 1) (1000 steps and fractions) = 4.604762548678376
+reciprocal integrated using right_rect
+  from Fraction(1, 1) to Fraction(100, 1) (1000 steps and fractions) = 4.556981057514676
+reciprocal integrated using trapezium
+  from Fraction(1, 1) to Fraction(100, 1) (1000 steps and fractions) = 4.605986057514677
+reciprocal integrated using simpson
+  from Fraction(1, 1) to Fraction(100, 1) (1000 steps and fractions) = 4.605170384957134
+identity integrated using left_rect
+  from 0.0 to 5000.0 (5000000 steps) = 12499997.5
+identity integrated using mid_rect
+  from 0.0 to 5000.0 (5000000 steps) = 12500000.0
+identity integrated using right_rect
+  from 0.0 to 5000.0 (5000000 steps) = 12500002.5
+identity integrated using trapezium
+  from 0.0 to 5000.0 (5000000 steps) = 12500000.0
+identity integrated using simpson
+  from 0.0 to 5000.0 (5000000 steps) = 12500000.0
+identity integrated using left_rect
+  from Fraction(0, 1) to Fraction(5000, 1) (5000000 steps and fractions) = 12499997.5
+identity integrated using mid_rect
+  from Fraction(0, 1) to Fraction(5000, 1) (5000000 steps and fractions) = 12500000.0
+identity integrated using right_rect
+  from Fraction(0, 1) to Fraction(5000, 1) (5000000 steps and fractions) = 12500002.5
+identity integrated using trapezium
+  from Fraction(0, 1) to Fraction(5000, 1) (5000000 steps and fractions) = 12500000.0
+identity integrated using simpson
+  from Fraction(0, 1) to Fraction(5000, 1) (5000000 steps and fractions) = 12500000.0
+identity integrated using left_rect
+  from 0.0 to 6000.0 (6000000 steps) = 17999997.000000004
+identity integrated using mid_rect
+  from 0.0 to 6000.0 (6000000 steps) = 17999999.999999993
+identity integrated using right_rect
+  from 0.0 to 6000.0 (6000000 steps) = 18000003.000000004
+identity integrated using trapezium
+  from 0.0 to 6000.0 (6000000 steps) = 17999999.999999993
+identity integrated using simpson
+  from 0.0 to 6000.0 (6000000 steps) = 17999999.999999993
+identity integrated using left_rect
+  from Fraction(0, 1) to Fraction(6000, 1) (6000000 steps and fractions) = 17999997.0
+identity integrated using mid_rect
+  from Fraction(0, 1) to Fraction(6000, 1) (6000000 steps and fractions) = 18000000.0
+identity integrated using right_rect
+  from Fraction(0, 1) to Fraction(6000, 1) (6000000 steps and fractions) = 18000003.0
+identity integrated using trapezium
+  from Fraction(0, 1) to Fraction(6000, 1) (6000000 steps and fractions) = 17999999.999999993
+identity integrated using simpson
+  from Fraction(0, 1) to Fraction(6000, 1) (6000000 steps and fractions) = 17999999.999999993

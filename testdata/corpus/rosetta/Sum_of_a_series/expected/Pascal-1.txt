@@ -1,0 +1,8 @@
+different version of type and calculation
+extended low to high 1.64393456668155980263E+0000
+extended high to low 1.64393456668155980307E+0000
+  double low to high 1.6439345666815612E+000
+  double high to low 1.6439345666815597E+000
+Out:
+The sum of 1/x^2 from 1 to 1000 is:  1.6439345666815612E+000
+Whereas pi^2/6 is:                  1.64493407

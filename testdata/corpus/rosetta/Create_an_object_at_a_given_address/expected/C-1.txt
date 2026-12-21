@@ -1,0 +1,2 @@
+0xbfc5675c: 0000ffff (=0000ffff)
+0xbfc5675c: ffff0000 (=ffff0000)

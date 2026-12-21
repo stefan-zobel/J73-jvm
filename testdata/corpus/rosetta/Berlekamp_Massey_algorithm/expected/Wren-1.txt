@@ -1,0 +1,3 @@
+Coefficients: [1, 1, 0, 1] (lowest to highest degree)
+Hence connection polynomial: x³ + x + 1
+and linear complexity: 3

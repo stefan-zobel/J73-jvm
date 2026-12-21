@@ -1,0 +1,6 @@
+After first Albert's sentence, possible months are {"August", "July"}.
+After Bernard's sentence, possible days are {16, 17, 15}.
+After second Albert's sentence, remaining month is July...
+and thus remaining day is 16.
+
+So birthday date is July 16

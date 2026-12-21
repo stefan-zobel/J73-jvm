@@ -1,0 +1,23 @@
+Largest group(s) of anaprimes before 1,000: 4 members:
+  First: 149  Last: 941
+  First: 179  Last: 971
+  First: 379  Last: 937
+
+Largest group(s) of anaprimes before 10,000: 11 members:
+  First: 1,237  Last: 7,321
+  First: 1,279  Last: 9,721
+
+Largest group(s) of anaprimes before 100,000: 39 members:
+  First: 13,789  Last: 98,731
+
+Largest group(s) of anaprimes before 1,000,000: 148 members:
+  First: 123,479  Last: 974,213
+
+Largest group(s) of anaprimes before 10,000,000: 731 members:
+  First: 1,235,789  Last: 9,875,321
+
+Largest group(s) of anaprimes before 100,000,000: 4,333 members:
+  First: 12,345,769  Last: 97,654,321
+
+Largest group(s) of anaprimes before 1,000,000,000: 26,519 members:
+  First: 102,345,697  Last: 976,542,103

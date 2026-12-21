@@ -1,0 +1,10 @@
+The gcd of     33 and     77 is     11
+The gcd of     33 and      0 is     33
+The gcd of     33 and    -77 is     11
+The gcd of      0 and     77 is     77
+The gcd of      0 and      0 is      0
+The gcd of      0 and    -77 is     77
+The gcd of    -33 and     77 is     11
+The gcd of    -33 and      0 is     33
+The gcd of    -33 and    -77 is     11
+The gcd of  49865 and  69811 is   9973

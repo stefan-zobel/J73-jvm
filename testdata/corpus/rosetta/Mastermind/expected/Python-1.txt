@@ -1,0 +1,20 @@
+Welcome to Mastermind.
+You will need to guess a random code.
+For each guess, you will receive a hint.
+In this hint, X denotes a correct letter, and O a letter in the original string but a different position.
+
+Select a number of possible letters for the code (2-20): 4
+Select a length for the code (4-10): 4
+
+*omitted first guesses*
+
+Enter a guess of length 4 (ABCD): cdaa
+------------------------------------
+1: A A B B => O O - -
+------------------------------------
+2: C D A A => O X X O
+------------------------------------
+
+Enter a guess of length 4 (ABCD): ddac
+
+Your guess DDAC was correct!

@@ -1,0 +1,4 @@
+Caught exception U0
+Uncaught exception U1 rethrown
+[./exceptions_nested line 23] in new(_) block argument
+[./exceptions_nested line 28] in (script)

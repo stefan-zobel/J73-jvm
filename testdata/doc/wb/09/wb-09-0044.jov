@@ -1,0 +1,9 @@
+TABLE PERSONNEL W 4;
+      BEGIN
+      ITEM FLAG B 3 POS(10,0);
+      ITEM NAME C 4 POS(0,1);
+      ITEM RANK C 2 POS(0,2);
+      ITEM ID C 4 POS(0,1);
+      ITEM RATING C 2 POS(16,2);
+      ITEM CASE1 U (*,3);
+      END

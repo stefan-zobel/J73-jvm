@@ -1,0 +1,16 @@
+Initial word: sage
+Computer's move: sake
+Computer's move: take
+Computer's move: wake
+Computer's move: wave
+Computer's move: ware
+Computer's move: aware
+Computer's move: awake
+Computer's move: awaken
+Computer's move: waken
+Computer's move: taken
+Computer's move: oaken
+no more moves possible
+GAME OVER:
+Computer: 0.000
+And the winner is: Computer

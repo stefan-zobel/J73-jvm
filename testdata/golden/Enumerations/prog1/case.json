@@ -1,0 +1,10 @@
+{
+ "task": "Enumerations",
+ "url": "https://rosettacode.org/wiki/Enumerations",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Enumerations/a68/enumerations-1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution: the fruits are a status type with specified representations 1, 2 and 4, selected with CASE; the first line is the a68j output without the field width and plus sign of ALGOL 68 transput. The other lines are extra: a status type with the default representation, run through with FIRST, NEXT in a then-phrase and LAST (6.3.2, 6.3.11, 4.2), and its representations 0, 1, 2 (2.1.1.6, 7.0)"
+}

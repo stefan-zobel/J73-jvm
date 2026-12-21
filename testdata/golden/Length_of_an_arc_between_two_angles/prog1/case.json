@@ -1,0 +1,10 @@
+{
+ "task": "Length of an arc between two angles",
+ "url": "https://rosettacode.org/wiki/Length_of_an_arc_between_two_angles",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Length_of_an_arc_between_two_angles/a68/length-of-an-arc-between-two-angles",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Pi is a constant item, since J73 has no predefined pi"
+}

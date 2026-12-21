@@ -1,0 +1,14 @@
+Processing: pg-les-misrables.txt
+pg-les-misrables.txt contains 578381 words
+10 most used words:
+ count  word
+ 39333: THE
+ 19154: OF
+ 14628: AND
+ 14229: A
+ 13431: TO
+ 11275: HE
+ 10879: IN
+  8236: WAS
+  7527: THAT
+  6491: IT

@@ -1,0 +1,123 @@
+Using the 'Greedy' algorithm:
+
+  Example 1
+    Edge  0-1 -> Color 0, 1
+    Edge  1-2 -> Color 1, 2
+    Edge  2-0 -> Color 2, 0
+    Node  3   -> Color 0
+    Number of nodes  : 4
+    Number of edges  : 3
+    Number of colors : 3
+
+  Example 2
+    Edge  1-6 -> Color 0, 1
+    Edge  1-7 -> Color 0, 1
+    Edge  1-8 -> Color 0, 1
+    Edge  2-5 -> Color 0, 1
+    Edge  2-7 -> Color 0, 1
+    Edge  2-8 -> Color 0, 1
+    Edge  3-5 -> Color 0, 1
+    Edge  3-6 -> Color 0, 1
+    Edge  3-8 -> Color 0, 1
+    Edge  4-5 -> Color 0, 1
+    Edge  4-6 -> Color 0, 1
+    Edge  4-7 -> Color 0, 1
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 2
+
+  Example 3
+    Edge  1-4 -> Color 0, 1
+    Edge  1-6 -> Color 0, 2
+    Edge  1-8 -> Color 0, 3
+    Edge  3-2 -> Color 1, 0
+    Edge  3-6 -> Color 1, 2
+    Edge  3-8 -> Color 1, 3
+    Edge  5-2 -> Color 2, 0
+    Edge  5-4 -> Color 2, 1
+    Edge  5-8 -> Color 2, 3
+    Edge  7-2 -> Color 3, 0
+    Edge  7-4 -> Color 3, 1
+    Edge  7-6 -> Color 3, 2
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 4
+
+  Example 4
+    Edge  1-6 -> Color 0, 1
+    Edge  7-1 -> Color 1, 0
+    Edge  8-1 -> Color 1, 0
+    Edge  5-2 -> Color 1, 0
+    Edge  2-7 -> Color 0, 1
+    Edge  2-8 -> Color 0, 1
+    Edge  3-5 -> Color 0, 1
+    Edge  6-3 -> Color 1, 0
+    Edge  3-8 -> Color 0, 1
+    Edge  4-5 -> Color 0, 1
+    Edge  4-6 -> Color 0, 1
+    Edge  4-7 -> Color 0, 1
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 2
+
+Using the Welsh-Powell algorithm:
+
+  Example 1
+    Edge  0-1 -> Color 0, 1
+    Edge  1-2 -> Color 1, 2
+    Edge  2-0 -> Color 2, 0
+    Node  3   -> Color 0
+    Number of nodes  : 4
+    Number of edges  : 3
+    Number of colors : 3
+
+  Example 2
+    Edge  1-6 -> Color 0, 1
+    Edge  1-7 -> Color 0, 1
+    Edge  1-8 -> Color 0, 1
+    Edge  2-5 -> Color 0, 1
+    Edge  2-7 -> Color 0, 1
+    Edge  2-8 -> Color 0, 1
+    Edge  3-5 -> Color 0, 1
+    Edge  3-6 -> Color 0, 1
+    Edge  3-8 -> Color 0, 1
+    Edge  4-5 -> Color 0, 1
+    Edge  4-6 -> Color 0, 1
+    Edge  4-7 -> Color 0, 1
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 2
+
+  Example 3
+    Edge  1-4 -> Color 0, 1
+    Edge  1-6 -> Color 0, 2
+    Edge  1-8 -> Color 0, 3
+    Edge  3-2 -> Color 1, 0
+    Edge  3-6 -> Color 1, 2
+    Edge  3-8 -> Color 1, 3
+    Edge  5-2 -> Color 2, 0
+    Edge  5-4 -> Color 2, 1
+    Edge  5-8 -> Color 2, 3
+    Edge  7-2 -> Color 3, 0
+    Edge  7-4 -> Color 3, 1
+    Edge  7-6 -> Color 3, 2
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 4
+
+  Example 4
+    Edge  1-6 -> Color 0, 1
+    Edge  7-1 -> Color 1, 0
+    Edge  8-1 -> Color 1, 0
+    Edge  5-2 -> Color 1, 0
+    Edge  2-7 -> Color 0, 1
+    Edge  2-8 -> Color 0, 1
+    Edge  3-5 -> Color 0, 1
+    Edge  6-3 -> Color 1, 0
+    Edge  3-8 -> Color 0, 1
+    Edge  4-5 -> Color 0, 1
+    Edge  4-6 -> Color 0, 1
+    Edge  4-7 -> Color 0, 1
+    Number of nodes  : 8
+    Number of edges  : 12
+    Number of colors : 2

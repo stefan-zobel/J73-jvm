@@ -1,0 +1,63 @@
+START !COMPOOL ('J73IO');
+PROGRAM KOSARAJU;
+BEGIN
+  "Kosaraju's algorithm: a depth-first search gives the nodes in the order
+   in which they are finished; then, in the reverse of that order, every
+   node not yet assigned gets as root itself and all nodes that reach it.
+   The graph is a list of edges, in the order of their start nodes."
+  CONSTANT ITEM NN S 15 = 8;
+  CONSTANT ITEM NE S 15 = 13;
+  TABLE EFROM (1:NE) S 15 = 0, 1, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 7;
+  TABLE ETO (1:NE) S 15 = 1, 2, 0, 1, 2, 4, 3, 5, 2, 6, 5, 4, 6;
+  TABLE VISITED (0:NN - 1) B 1;
+  TABLE ORDER (1:NN) S 15;
+  TABLE ROOT (0:NN - 1) S 15;
+  ITEM NORDER S 15;
+  FOR V : 0 BY 1 WHILE V < NN;
+    BEGIN
+    VISITED(V) = FALSE;
+    ROOT(V) = -1;
+    END
+  NORDER = 0;
+  FOR V : 0 BY 1 WHILE V < NN;
+    VISIT(V);
+  FOR I : NORDER BY -1 WHILE I >= 1;
+    ASSIGN(ORDER(I), ORDER(I));
+  PUTA(SYSOUT, '[', 1);
+  FOR V : 0 BY 1 WHILE V < NN;
+    BEGIN
+    IF V > 0;
+      PUTA(SYSOUT, ', ', 2);
+    PUTI(SYSOUT, ROOT(V), 0);
+    END
+  PUTA(SYSOUT, ']', 1);
+  ENDREC(SYSOUT);
+
+  PROC VISIT REC (UU);
+    BEGIN
+    ITEM UU S 15;
+    IF VISITED(UU);
+      RETURN;
+    VISITED(UU) = TRUE;
+    FOR E : 1 BY 1 WHILE E <= NE;
+      IF EFROM(E) = UU;
+        VISIT(ETO(E));
+    NORDER = NORDER + 1;
+    ORDER(NORDER) = UU;
+    END
+
+  "Assigns the root RR to UU and to the nodes that reach it (the edges of
+   the transposed graph)"
+  PROC ASSIGN REC (UU, RR);
+    BEGIN
+    ITEM UU S 15;
+    ITEM RR S 15;
+    IF ROOT(UU) >= 0;
+      RETURN;
+    ROOT(UU) = RR;
+    FOR E : 1 BY 1 WHILE E <= NE;
+      IF ETO(E) = UU;
+        ASSIGN(EFROM(E), RR);
+    END
+END
+TERM

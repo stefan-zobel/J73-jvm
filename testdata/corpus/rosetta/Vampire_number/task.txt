@@ -1,0 +1,2 @@
+Vampire number
+https://rosettacode.org/wiki/Vampire_number

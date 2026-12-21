@@ -1,0 +1,2 @@
+Semiprime
+https://rosettacode.org/wiki/Semiprime

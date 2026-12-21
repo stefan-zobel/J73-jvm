@@ -1,0 +1,31 @@
+Some Wagstaff primes:
+The  1st is     3: 3
+The  2nd is     5: 11
+The  3rd is     7: 43
+The  4th is    11: 683
+The  5th is    13: 2,731
+The  6th is    17: 43,691
+The  7th is    19: 174,763
+The  8th is    23: 2,796,203
+The  9th is    31: 715,827,883
+The 10th is    43: 2,932,031,007,403
+The 11th is    61 (18 digits)
+The 12th is    79 (24 digits)
+The 13th is   101 (30 digits)
+The 14th is   127 (38 digits)
+The 15th is   167 (50 digits)
+The 16th is   191 (58 digits)
+The 17th is   199 (60 digits)
+The 18th is   313 (94 digits)
+The 19th is   347 (104 digits)
+The 20th is   701 (211 digits, 0.2s)
+The 21st is  1709 (514 digits, 1.2s)
+The 22nd is  2617 (788 digits, 2.9s)
+The 23rd is  3539 (1,065 digits, 5.6s)
+The 24th is  5807 (1,748 digits, 18.1s)
+The 25th is 10501 (3,161 digits, 1 minute and 31s)
+The 26th is 10691 (3,218 digits, 1 minute and 36s)
+The 27th is 11279 (3,395 digits, 1 minute and 52s)
+The 28th is 12391 (3,730 digits, 2 minutes and 28s)
+The 29th is 14479 (4,359 digits, 3 minutes and 51s)
+The 30th is 42737 (12,865 digits, 1 hour, 49 minutes and 55s)

@@ -1,0 +1,17 @@
+primorial(0) = 1
+primorial(1) = 2
+primorial(2) = 6
+primorial(3) = 30
+primorial(4) = 210
+primorial(5) = 2310
+primorial(6) = 30030
+primorial(7) = 510510
+primorial(8) = 9699690
+primorial(9) = 223092870
+primorial(10) has 10 digits
+primorial(100) has 220 digits
+primorial(1000) has 3393 digits
+primorial(10000) has 45337 digits
+primorial(1000000) has 6722809 digits
+
+Total time: (seconds: 5, nanosecond: 270238339)

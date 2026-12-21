@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM NSTEP;
+BEGIN
+  "The first ten terms of the Fibonacci, tribonacci, tetranacci and Lucas sequences. A window of
+   the last n terms moves on by dropping its first term and appending the sum of all of them."
+  TABLE NAMES (1:4) C 12 = 'Fibonacci', 'Tribonacci', 'Tetranacci', 'Lucas';
+  TABLE STARTS (1:4, 1:4) S 15 = 1, 1, 0, 0,
+                                 1, 1, 2, 0,
+                                 1, 1, 2, 4,
+                                 2, 1, 0, 0;
+  TABLE ORDERS (1:4) S 15 = 2, 3, 4, 2;
+  TABLE WINDOW (1:4) S 15;
+  ITEM SUM S 15;
+
+  FOR S : 1 BY 1 WHILE S <= 4;
+    BEGIN
+    PUTA(SYSOUT, NAMES(S), 12);
+    FOR N : 0 BY 1 WHILE N <= 9;
+      BEGIN
+      FOR K : 1 BY 1 WHILE K <= ORDERS(S);
+        WINDOW(K) = STARTS(S, K);
+      FOR I : 1 BY 1 WHILE I <= N;
+        BEGIN
+        SUM = 0;
+        FOR K : 1 BY 1 WHILE K <= ORDERS(S);
+          SUM = SUM + WINDOW(K);
+        FOR K : 1 BY 1 WHILE K < ORDERS(S);
+          WINDOW(K) = WINDOW(K + 1);
+        WINDOW(ORDERS(S)) = SUM;
+        END
+      PUTI(SYSOUT, WINDOW(1), 4);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

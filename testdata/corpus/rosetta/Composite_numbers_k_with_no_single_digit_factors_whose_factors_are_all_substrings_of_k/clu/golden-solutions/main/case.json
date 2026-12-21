@@ -1,0 +1,9 @@
+{
+ "task": "Composite numbers k with no single digit factors whose factors are all substrings of k",
+ "url": "https://rosettacode.org/wiki/Composite_numbers_k_with_no_single_digit_factors_whose_factors_are_all_substrings_of_k",
+ "unit": "main",
+ "oracle": "oracle32",
+ "oracle_commit": "0f941acdde4b673d197104782f1ee76fee8e38db",
+ "exit_status": 0,
+ "seconds": 5.45
+}

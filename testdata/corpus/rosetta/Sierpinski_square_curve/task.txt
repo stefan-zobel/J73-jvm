@@ -1,0 +1,2 @@
+Sierpinski square curve
+https://rosettacode.org/wiki/Sierpinski_square_curve

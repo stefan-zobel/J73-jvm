@@ -1,0 +1,22 @@
+D A C E B
+A D B C E
+B E D A C
+E C A B D
+C B E D A
+
+E C D A B
+B A C E D
+C B A D E
+A D E B C
+D E B C A
+
+D I J B H F G E A C
+H E C G A I F D B J
+I J G A F E C B D H
+C D H J E A I G F B
+G B A F I H E C J D
+B F D E J C H I G A
+F C B H D G A J I E
+A H E I B D J F C G
+J A I C G B D H E F
+E G F D C J B A H I

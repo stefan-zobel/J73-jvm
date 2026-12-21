@@ -1,0 +1,16 @@
+Number of letters in first 201 words in the sequence:
+ 4  2  3  6  2  7  2  3  5  4  2  4  8  3  2  3  6  5  2  3  5  3  2  3  6
+ 3  2  3  5  5  2  3  5  3  2  3  7  5  2  3  6  4  2  3  5  4  2  3  5  3
+ 2  3  8  4  2  3  7  5  2  3 10  5  2  3 10  3  2  3  9  5  2  3  9  3  2
+ 3 11  4  2  3 10  3  2  3 10  5  2  3  9  4  2  3 11  5  2  3 12  3  2  3
+11  5  2  3 12  3  2  3 11  5  2  3 11  3  2  3 13  5  2  3 12  4  2  3 11
+ 4  2  3  9  3  2  3 11  5  2  3 12  4  2  3 11  5  2  3 12  3  2  3 11  5
+ 2  3 11  5  2  3 13  4  2  3 12  3  2  3 11  5  2  3  8  3  2  3 10  4  2
+ 3 11  3  2  3 10  5  2  3 11  4  2  3 10  4  2  3 10  3  2  3 12  5  2  3
+11
+Sentence length: 1203
+The 1000th word is 'in' and has 2 letters. Sentence length: 6279
+The 10000th word is 'in' and has 2 letters. Sentence length: 64140
+The 100000th word is 'one' and has 3 letters. Sentence length: 659474
+The 1000000th word is 'the' and has 3 letters. Sentence length: 7113621
+The 10000000th word is 'thousand' and has 8 letters. Sentence length: 70995756

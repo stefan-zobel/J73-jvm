@@ -1,0 +1,4 @@
+ITEM CC C 2;
+ITEM AA U;
+ITEM XX B 1;
+XX = CC = AA;

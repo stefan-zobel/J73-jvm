@@ -1,0 +1,2 @@
+First class environments
+https://rosettacode.org/wiki/First_class_environments

@@ -1,0 +1,2 @@
+Max delta: 356.1428571428696 Flat enough: true
+Max delta: 787.8571428571304 Flat enough: false

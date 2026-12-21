@@ -1,0 +1,9 @@
+1. Use a web browser to go to http://juliabox.com. With email or Google signin, sign up for a free account.
+    1a.(optional) JuliaBox has Julia tutorials. You will find them in the default file directories when JuliaBox first loads.
+    1b. (optional) download and install Julia from https://julialang.org/
+
+2. Start a JuliaBox session and choose "New" then "Julia 1.0 ."
+
+3. Type in the box: println("Hello world")
+
+4. Choose the |> symbol to run that line of Julia code.

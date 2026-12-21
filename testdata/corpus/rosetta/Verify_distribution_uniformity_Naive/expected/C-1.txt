@@ -1,0 +1,6 @@
+Count = 10: bin 1 out of range: 1 (-30% vs 3%), NOT flat
+Count = 100: bin 1 out of range: 11 (-23% vs 3%), NOT flat
+Count = 1000: bin 1 out of range: 150 (5% vs 3%), NOT flat
+Count = 10000: bin 3 out of range: 1477 (3.39% vs 3%), NOT flat
+Count = 100000: flat
+Count = 1000000: flat

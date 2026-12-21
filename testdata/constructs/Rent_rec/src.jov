@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM RENTREC;
+BEGIN
+  ITEM CALLS S 15;
+  "REC: each invocation of a recursive subroutine has its own automatic data, while its STATIC
+   data is allocated once for all invocations (3.1). RENT: the subroutine may be executed
+   concurrently (3.1); here it is called twice, the inner call completing before the outer one
+   starts."
+  PUTA(SYSOUT, 'fact(10) = ', 11);
+  PUTI(SYSOUT, FACT(10), 0);
+  PUTA(SYSOUT, ' in ', 4);
+  PUTI(SYSOUT, CALLS, 0);
+  PUTA(SYSOUT, ' calls', 6);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'sum 1..6 = ', 11);
+  PUTI(SYSOUT, SUMTO(6), 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'twice(twice(3)) = ', 18);
+  PUTI(SYSOUT, TWICE(TWICE(3)), 0);
+  ENDREC(SYSOUT);
+
+  PROC FACT REC (NN) S 31;
+    BEGIN
+    ITEM NN S 15;
+    ITEM COUNTER STATIC S 15 = 0;
+    COUNTER = COUNTER + 1;
+    CALLS = COUNTER;
+    IF NN <= 1;
+      FACT = 1;
+    ELSE
+      FACT = NN * FACT(NN - 1);
+    END
+
+  "LOCALV keeps the value of its own invocation across the recursive call"
+  PROC SUMTO REC (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    ITEM LOCALV S 15;
+    ITEM REST S 15;
+    LOCALV = NN;
+    IF NN <= 0;
+      REST = 0;
+    ELSE
+      REST = SUMTO(NN - 1);
+    SUMTO = LOCALV + REST;
+    END
+
+  PROC TWICE RENT (VV) S 15;
+    BEGIN
+    ITEM VV S 15;
+    TWICE = 2 * VV;
+    END
+END
+TERM

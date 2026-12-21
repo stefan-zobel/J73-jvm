@@ -1,0 +1,2 @@
+Dinesman's multiple-dwelling problem
+https://rosettacode.org/wiki/Dinesman's_multiple-dwelling_problem

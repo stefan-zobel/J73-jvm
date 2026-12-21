@@ -1,0 +1,15 @@
+After 10000 rolls
+Player 1 with 9 dice of 4 sides
+Player 2 with 6 dice of 6 sides
+  Player 1 wins 5698 times
+  Player 2 wins 3621 times
+      they draw 681 times
+Probability of Player 1 beating Player 2: 0.6355
+
+After 10000 rolls
+Player 1 with 5 dice of 10 sides
+Player 2 with 6 dice of 7 sides
+  Player 1 wins 6472 times
+  Player 2 wins 3105 times
+      they draw 423 times
+Probability of Player 1 beating Player 2: 0.4798

@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM NESTEDEXC;
+BEGIN
+  "FOO calls BAR twice; BAR calls BAZ, which raises exception U0 the first time and U1 the
+   second. FOO handles U0: it passes the label of its handler down as a statement-name
+   parameter, and BAZ raises U0 with a GOTO to that formal label, which ends the intervening
+   invocations (3.3, 4.7). Nobody handles U1: BAZ writes a message and stops (4.9)."
+  FOO;
+
+  PROC FOO;
+    BEGIN
+    FOR V : 0 BY 1 WHILE V <= 1;
+      BEGIN
+      BAR(V, EXCEPTU0);
+      GOTO ENDONU0;
+    EXCEPTU0:
+      BEGIN
+      PUTA(SYSOUT, 'Function foo caught exception u0', 0);
+      ENDREC(SYSOUT);
+      END
+    ENDONU0:
+      END
+    END
+
+  PROC BAR(VALUE, ONU0);
+    BEGIN
+    ITEM VALUE S 15;
+    LABEL ONU0;
+    BAZ(VALUE, ONU0);
+    END
+
+  PROC BAZ(VALUE, ONU0);
+    BEGIN
+    ITEM VALUE S 15;
+    LABEL ONU0;
+    IF VALUE = 0;
+      GOTO ONU0;
+    PUTA(SYSERR, 'OBJ Exception not caught - stop', 0);
+    ENDREC(SYSERR);
+    STOP;
+    END
+END
+TERM

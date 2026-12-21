@@ -1,0 +1,2 @@
+$ wren Scope_modifiers.wren
+[./Scope_modifiers line 10] Error at '_a': Expect method name after '.'.

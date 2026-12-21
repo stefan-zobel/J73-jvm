@@ -1,0 +1,2 @@
+Colour bars/Display
+https://rosettacode.org/wiki/Colour_bars/Display

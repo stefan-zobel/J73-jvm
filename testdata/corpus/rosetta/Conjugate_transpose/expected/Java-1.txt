@@ -1,0 +1,31 @@
+Matrix:
+[ 0.000 + 4.000i, -1.000 + 1.000i ]
+[ 1.000 - 1.000i,  0.000 + 4.000i ]
+Conjugate transpose:
+[ 0.000 - 4.000i,  1.000 + 1.000i ]
+[-1.000 - 1.000i,  0.000 - 4.000i ]
+Hermitian: false
+Normal: true
+Unitary: false
+
+Matrix:
+[ 1.000 + 0.000i,  1.000 + 1.000i,  0.000 + 2.000i ]
+[ 1.000 - 1.000i,  5.000 + 0.000i, -3.000 + 0.000i ]
+[ 0.000 - 2.000i, -3.000 + 0.000i,  0.000 + 0.000i ]
+Conjugate transpose:
+[ 1.000 + 0.000i,  1.000 + 1.000i,  0.000 + 2.000i ]
+[ 1.000 - 1.000i,  5.000 + 0.000i, -3.000 + 0.000i ]
+[ 0.000 - 2.000i, -3.000 + 0.000i,  0.000 + 0.000i ]
+Hermitian: true
+Normal: true
+Unitary: false
+
+Matrix:
+[ 0.707 + 0.000i,  0.707 + 0.000i ]
+[ 0.000 + 0.707i,  0.000 - 0.707i ]
+Conjugate transpose:
+[ 0.707 + 0.000i,  0.000 - 0.707i ]
+[ 0.707 + 0.000i,  0.000 + 0.707i ]
+Hermitian: false
+Normal: true
+Unitary: true

@@ -1,0 +1,8 @@
+Before sorting :
+x = 77444
+y = -12
+z = 0
+After sorting :
+x = -12
+y = 0
+z = 77444

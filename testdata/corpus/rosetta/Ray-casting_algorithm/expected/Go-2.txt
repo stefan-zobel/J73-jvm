@@ -1,0 +1,12 @@
+square:
+{1 2} true
+{2 1} true
+square hole:
+{1 2} true
+{2 1} true
+strange:
+{1 2} false
+{2 1} false
+exagon:
+{1 2} false
+{2 1} false

@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM BOTTLES99;
+BEGIN
+  FOR N : 99 BY -1 WHILE N >= 0;
+    BEGIN
+    BOTTLES(N);
+    PUTA(SYSOUT, ' bottles of beer on the wall,', 0);
+    ENDREC(SYSOUT);
+    BOTTLES(N);
+    PUTA(SYSOUT, ' bottles of beer,', 0);
+    ENDREC(SYSOUT);
+    IF N = 0;
+      PUTA(SYSOUT, 'Go to the store and buy some more,', 0);
+    ELSE IF N = 1;
+      PUTA(SYSOUT, 'Take it down and pass it around,', 0);
+    ELSE
+      PUTA(SYSOUT, 'Take one down and pass it around,', 0);
+    ENDREC(SYSOUT);
+    BOTTLES(N - 1);
+    PUTA(SYSOUT, ' bottles of beer on the wall.', 0);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+
+  " Writes the count as the original program words it, including its
+    duplicated 'bottles' in each line. "
+  PROC BOTTLES(COUNT);
+    BEGIN
+    ITEM COUNT S;
+    IF COUNT < 0;
+      PUTA(SYSOUT, '99 bottles', 0);
+    ELSE IF COUNT = 0;
+      PUTA(SYSOUT, 'No more bottles', 0);
+    ELSE IF COUNT = 1;
+      PUTA(SYSOUT, '1 bottle', 0);
+    ELSE
+      BEGIN
+      PUTI(SYSOUT, COUNT, 0);
+      PUTA(SYSOUT, ' bottles', 0);
+      END
+    END
+END
+TERM

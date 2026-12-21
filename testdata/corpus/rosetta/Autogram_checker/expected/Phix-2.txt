@@ -1,0 +1,2 @@
+This sentence contains one hundred and seventy-nine letters:...ix u's, seven v's,  four w's, four x's, five y's, and one z.
+Autogram? false  (differences: claimed:letters:179 , actual:letters:197 )

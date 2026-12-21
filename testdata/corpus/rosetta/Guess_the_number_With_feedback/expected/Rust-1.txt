@@ -1,0 +1,33 @@
+I have chosen my number between 1 and 100. Guess the number!
+Please input your guess.
+5
+You guessed: 5
+Too small!
+Please input your guess.
+50
+You guessed: 50
+Too small!
+Please input your guess.
+80
+You guessed: 80
+Too big!
+Please input your guess.
+67
+You guessed: 67
+Too big!
+Please input your guess.
+57
+You guessed: 57
+Too small!
+Please input your guess.
+63
+You guessed: 63
+Too small!
+Please input your guess.
+65
+You guessed: 65
+Too small!
+Please input your guess.
+66
+You guessed: 66
+You win!

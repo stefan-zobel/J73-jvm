@@ -1,0 +1,2 @@
+Prime triangle
+https://rosettacode.org/wiki/Prime_triangle

@@ -1,0 +1,10 @@
+Checking plausibility of "I before E except after C":
+
+  Checking plausibility of: I before E when not preceded by C
+    PLAUSIBLE. As we have counts of 465 vs 213, a ratio of  2.2 times
+
+  Checking plausibility of: E before I when preceded by C
+    IMPLAUSIBLE, probably contra-indicated. As we have counts of 13 vs 24, a ratio of  0.5 times
+
+OVERALL IT IS IMPLAUSIBLE!
+(To be plausible, one count must exceed another by 2 times)

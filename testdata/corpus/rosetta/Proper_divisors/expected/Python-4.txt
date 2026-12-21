@@ -1,0 +1,15 @@
+There are no proper divisors of 1
+1 is the only proper divisor of 2
+1 is the only proper divisor of 3
+[1, 2] are the proper divisors of 4
+1 is the only proper divisor of 5
+[1, 2, 3] are the proper divisors of 6
+1 is the only proper divisor of 7
+[1, 2, 4] are the proper divisors of 8
+[1, 3] are the proper divisors of 9
+[1, 2, 5] are the proper divisors of 10
+
+The lowest number up to and including 20000 with the highest number of proper divisors is 15120, which has 79
+The highest number up to and including 20000 with the highest number of proper divisors is 18480, which has 79
+
+The only number up to and including 25000 with the highest number of proper divisors is 20160, which has 83

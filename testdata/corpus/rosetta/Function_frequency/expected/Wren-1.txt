@@ -1,0 +1,14 @@
+Top ten method/function calls in catmull_clark.wren:
+
+Called  Method/Function
+------  ----------------
+ 13     Point.new
+  8     List.filled
+  6     sumPoint.call
+  5     Int.cantorPair
+  4     mulPoint.call
+  4     switchNums.call
+  4     newFaces.add
+  4     divPoint.call
+  3     mergedEdges.add
+  3     centerPoint.call

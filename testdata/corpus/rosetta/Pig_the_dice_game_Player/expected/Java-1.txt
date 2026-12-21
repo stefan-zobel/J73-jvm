@@ -1,0 +1,46 @@
+Hello, welcome to Pig Dice the game! How many players? 
+4
+Alright, starting with 4 players. 
+
+Player 0  is alive! 
+Player 1  is alive! 
+Player 2  is alive! 
+Player 3  is alive! 
+Each strategy is numbered 0 - 4. They are as follows: 
+>> Enter '0' for a human player. 
+>> Strategy 1 is a basic strategy where the AI rolls until 20+ points and holds unless the current max is 75+.
+>> Strategy 2 is a basic strategy where the AI, after 3 successful rolls, will randomly decide to roll or hold. 
+>> Strategy 3 is similar to strategy 2, except it's a little gutsier and will attempt 5 successful rolls. 
+>> Strategy 4 is like a mix between strategies 1 and 3. After turn points are >= 20 and while max points are still less than 75, it will randomly hold or roll. 
+
+What strategy would you like player 0 to use? 
+1
+What strategy would you like player 1 to use? 
+2
+What strategy would you like player 2 to use? 
+3
+What strategy would you like player 3 to use? 
+4
+>> Beginning Player 0's turn. 
+   Player 0's turn points are 0. Their total is 0. 
+   The max points any player currently has is 0. 
+   A 4 was rolled. 
+   Player 0's turn points are 4. Their total is 0. 
+   The max points any player currently has is 0. 
+   A 4 was rolled. 
+   Player 0's turn points are 8. Their total is 0. 
+   The max points any player currently has is 0. 
+   A 1 was rolled. 
+   Player 0's turn is now over. Their total is 0. 
+
+>> Beginning Player 1's turn. 
+...
+...
+*SNIP*
+...
+...
+Player 3 wins with 102 points! End scores: 
+Player 0 had 20 points. 
+Player 1 had 73 points. 
+Player 2 had 66 points. 
+Player 3 had 102 points. 

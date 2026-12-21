@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM MIDDLESQUARE;
+BEGIN
+  "Integers of 63 bits hold the square of a six-digit state"
+  TYPE INT S 63;
+  ITEM STATE INT;
+  SEED(675248);
+  FOR I : 1 BY 1 WHILE I <= 5;
+    BEGIN
+    PUTI(SYSOUT, NEXTRAND, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SEED (SS);
+    BEGIN
+    ITEM SS INT;
+    STATE = SS;
+    END
+
+  "The middle six digits of the square of the state"
+  PROC NEXTRAND INT;
+    BEGIN
+    STATE = STATE ** 2 / 1000 MOD 1000000;
+    NEXTRAND = STATE;
+    END
+END
+TERM

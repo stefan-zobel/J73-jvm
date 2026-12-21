@@ -1,0 +1,3 @@
+NEWNAME(S, T) = FACTOR / 12;
+
+yields ITEM S$$$T U 5 ≈ FACTOR / 12;

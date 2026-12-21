@@ -1,0 +1,5 @@
+TABLE TT(9) T N;
+  BEGIN
+  ITEM AA U 2;
+  ITEM BB U 2;
+  END

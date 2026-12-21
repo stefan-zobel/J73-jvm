@@ -1,0 +1,15 @@
+Possible IBAN: GB82 WEST 1234 5698 7654 32
+Possible IBAN: GB82WEST12345698765432
+Possible IBAN: GR16 0110 1250 0000 0001 2300 695
+Possible IBAN: GB29 NWBK 6016 1331 9268 19
+Possible IBAN: SA03 8000 0000 6080 1016 7519
+Possible IBAN: CH93 0076 2011 6238 5295 7
+Possible IBAN: IL62 0108 0000 0009 9999 999
+Invalid  IBAN: gb82 west 1234 5698 7654 32: Invalid character: g
+Invalid  IBAN: GB82 TEST 1234 5698 7654 32: Incorrect checksum
+Invalid  IBAN: IL62-0108-0000-0009-9999-999: Invalid character: -
+Invalid  IBAN: US12 3456 7890 0987 6543 210: Not a known IBAN country: US
+Invalid  IBAN: GR16 0110 1250 0000 0001 2300 695X: Expected code length: 27 but actual length is: 28
+Invalid  IBAN: : Code is too short
+Invalid  IBAN: G2: Code is too short
+Invalid  IBAN: GB271: Expected code length: 22 but actual length is: 5

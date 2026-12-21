@@ -1,0 +1,10 @@
+{
+ "task": "Count the coins",
+ "url": "https://rosettacode.org/wiki/Count_the_coins",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Count_the_coins/a68/count-the-coins-1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the first ALGOL 68 solution; reproduces its output byte for byte. The slices of the denomination row become the index of the first denomination still in use, passed to a recursive (REC) function (3.1)"
+}

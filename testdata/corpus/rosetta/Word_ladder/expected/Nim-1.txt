@@ -1,0 +1,8 @@
+boy → bon → ban → man
+girl → gill → gall → gale → gaze → laze → lazy → lady
+john → cohn → conn → cone → cane → jane
+No path from “child” to “adult”.
+cat → cot → cog → dog
+lead → load → goad → gold
+white → whine → chine → chink → clink → clank → blank → black
+bubble → babble → gabble → garble → gargle → gaggle → waggle → wangle → tangle → tingle → tinkle → tickle

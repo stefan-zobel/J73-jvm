@@ -1,0 +1,12 @@
+Target -> Guess -> Scores
+
+ALLOW -> LOLLY -> [1, 1, 2, 0, 0] -> amber amber green gray gray
+CHANT -> LATTE -> [0, 1, 1, 0, 0] -> gray amber amber gray gray
+ROBIN -> ALERT -> [0, 0, 0, 1, 0] -> gray gray gray amber gray
+ROBIN -> SONIC -> [0, 2, 1, 2, 0] -> gray green amber green gray
+ROBIN -> ROBIN -> [2, 2, 2, 2, 2] -> green green green green green
+BULLY -> LOLLY -> [0, 0, 2, 2, 2] -> gray gray green green green
+ADAPT -> SÅLÅD -> [0, 0, 0, 0, 1] -> gray gray gray gray amber
+Ukraine: Expected 5 character target.
+BBBBBAA: Expected 5 character guess.
+BBAABBB: Expected 5 character target.

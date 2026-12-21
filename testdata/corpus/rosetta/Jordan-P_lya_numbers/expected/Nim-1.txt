@@ -1,0 +1,20 @@
+First 50 Jordan-Pólya numbers:
+   1    2    4    6    8   12   16   24   32   36
+  48   64   72   96  120  128  144  192  216  240
+ 256  288  384  432  480  512  576  720  768  864
+ 960 1024 1152 1296 1440 1536 1728 1920 2048 2304
+2592 2880 3072 3456 3840 4096 4320 4608 5040 5184
+
+Largest Jordan-Pólya number less than 100 million: 99_532_800
+
+The 800th Jordan-Pólya number is:
+18_345_885_696 = (4!)⁷(2!)²
+
+The 1800th Jordan-Pólya number is:
+9_784_472_371_200 = (6!)²(4!)²(2!)¹⁵
+
+The 2800th Jordan-Pólya number is:
+439_378_587_648_000 = (14!)(7!)
+
+The 3800th Jordan-Pólya number is:
+7_213_895_789_838_336 = (4!)⁸(2!)¹⁶

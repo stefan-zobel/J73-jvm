@@ -1,0 +1,4 @@
+'abcd' starts with 'ab'
+'abab' ends with 'ab'
+'ab' first appears in 'abcd' at 1
+'ab' appears in 'abab' 2 times

@@ -1,0 +1,14 @@
+Primes added         M
+------------  --------------
+          1   0.384068484341 (accurate to 0 d.p.)
+          3   0.288793158252 (accurate to 1 d.p.)
+          6   0.269978901636 (accurate to 2 d.p.)
+         38   0.261990332075 (accurate to 3 d.p.)
+      1,940   0.261499998883 (accurate to 5 d.p.)
+      1,941   0.261499997116 (accurate to 5 d.p.)
+      5,471   0.261497999951 (accurate to 6 d.p.)
+     34,891   0.261497299999 (accurate to 7 d.p.)
+    303,447   0.261497219999 (accurate to 8 d.p.)
+  9,246,426   0.261497212999 (accurate to 9 d.p.)
+ 24,304,615   0.261497212899 (accurate to 10 d.p.)
+(actual value 0.26149721284764278375542683860869)

@@ -1,0 +1,10 @@
+{"Solve RC tasks",1}
+{"Tax return",2}
+{"Clear drains",3}
+{"Feed cat",4}
+{"Feed cat",4}
+{"Feed cat",4}
+{"Feed cat",4}
+{"Feed cat",4}
+{"Feed cat",4}
+{"Make tea",5}

@@ -1,0 +1,51 @@
+00:00     First watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+00:30    Middle watch   One bell   ding!
+01:00    Middle watch   Two bells  ding!ding!
+01:30    Middle watch Three bells  ding!ding! ding!
+02:00    Middle watch  Four bells  ding!ding! ding!ding!
+02:30    Middle watch  Five bells  ding!ding! ding!ding! ding!
+03:00    Middle watch   Six bells  ding!ding! ding!ding! ding!ding!
+03:30    Middle watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+04:00    Middle watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+04:30   Morning watch   One bell   ding!
+05:00   Morning watch   Two bells  ding!ding!
+05:30   Morning watch Three bells  ding!ding! ding!
+06:00   Morning watch  Four bells  ding!ding! ding!ding!
+06:30   Morning watch  Five bells  ding!ding! ding!ding! ding!
+07:00   Morning watch   Six bells  ding!ding! ding!ding! ding!ding!
+07:30   Morning watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+08:00   Morning watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+08:30  Forenoon watch   One bell   ding!
+09:00  Forenoon watch   Two bells  ding!ding!
+09:30  Forenoon watch Three bells  ding!ding! ding!
+10:00  Forenoon watch  Four bells  ding!ding! ding!ding!
+10:30  Forenoon watch  Five bells  ding!ding! ding!ding! ding!
+11:00  Forenoon watch   Six bells  ding!ding! ding!ding! ding!ding!
+11:30  Forenoon watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+12:00  Forenoon watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+12:30 Afternoon watch   One bell   ding!
+13:00 Afternoon watch   Two bells  ding!ding!
+13:30 Afternoon watch Three bells  ding!ding! ding!
+14:00 Afternoon watch  Four bells  ding!ding! ding!ding!
+14:30 Afternoon watch  Five bells  ding!ding! ding!ding! ding!
+15:00 Afternoon watch   Six bells  ding!ding! ding!ding! ding!ding!
+15:30 Afternoon watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+16:00 Afternoon watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+16:30 First dog watch   One bell   ding!
+17:00 First dog watch   Two bells  ding!ding!
+17:30 First dog watch Three bells  ding!ding! ding!
+18:00 First dog watch  Four bells  ding!ding! ding!ding!
+18:30  Last dog watch  Five bells  ding!ding! ding!ding! ding!
+19:00  Last dog watch   Six bells  ding!ding! ding!ding! ding!ding!
+19:30  Last dog watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+20:00  Last dog watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+20:30     First watch   One bell   ding!
+21:00     First watch   Two bells  ding!ding!
+21:30     First watch Three bells  ding!ding! ding!
+22:00     First watch  Four bells  ding!ding! ding!ding!
+22:30     First watch  Five bells  ding!ding! ding!ding! ding!
+23:00     First watch   Six bells  ding!ding! ding!ding! ding!ding!
+23:30     First watch Seven bells  ding!ding! ding!ding! ding!ding! ding!
+00:00     First watch Eight bells  ding!ding! ding!ding! ding!ding! ding!ding!
+13:00 Afternoon watch   Two bells  ding!ding!
+13:30 Afternoon watch Three bells  ding!ding! ding!

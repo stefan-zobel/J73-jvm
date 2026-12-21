@@ -1,0 +1,10 @@
+{
+ "task": "Multiplication tables",
+ "url": "https://rosettacode.org/wiki/Multiplication_tables",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Multiplication_tables/a68/multiplication-tables",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The ALGOL 68 program computes the field width 3 from log(12); the J73 program states it"
+}

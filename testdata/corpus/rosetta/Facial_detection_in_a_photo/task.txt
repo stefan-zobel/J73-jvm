@@ -1,0 +1,2 @@
+Facial detection in a photo
+https://rosettacode.org/wiki/Facial_detection_in_a_photo

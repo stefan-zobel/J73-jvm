@@ -1,0 +1,2 @@
+Quine–McCluskey algorithm
+https://rosettacode.org/wiki/Quine–McCluskey_algorithm

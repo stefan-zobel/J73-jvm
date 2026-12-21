@@ -1,0 +1,3 @@
+BITS and BYTES are fixed width:
+bits width:        +32, max bits: TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT, bits:TTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+bytes width:         +32, UPB:        +32, string:Hello, world!

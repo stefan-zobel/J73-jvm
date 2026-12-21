@@ -1,0 +1,71 @@
+-------------------- Test Case 1 --------------------
+************************************************************
+        Polynomial under test: 
+0.8 + 4.0*x + 3.3*x^2 + 1.0*x^3
+
+Polynomial order = 3
+necessary conditions:
+               P(z = 1)  > 0       =>   9.1 > 0     => TRUE 
+         (-1)ⁿ  P(z = -1) > 0      =>   0.9 > 0     => TRUE 
+                    |an| > |a0|    => |1.0| > |0.8| => TRUE 
+The necessary conditions are met.
+
+Jury table:
+   Row          | Table
+        3       |       0.8     4.0     3.3     1.0
+                |       1.0     3.3     4.0     0.8
+        ------- ------- ------- ------- ----------
+        2       |       -0.36   -0.1    -1.36
+
+        Additional condition(s) to test = 1
+        | -0.36 | > | -1.36 |   => FALSE
+
+*** The system IS NOT STABLE ***.
+
+The roots are:
+         z1 = -1.527 -0.9574 i  => modulus = 1.802
+         z2 = -1.527 +0.9574 i  => modulus = 1.802
+         z{i + 1} = -0.2463     => modulus = 0.2463
+
+-------------------- Test Case 2 --------------------
+************************************************************
+        Polynomial under test:
+0.012 + 0.154*x + 0.71*x^2 + 1.4*x^3 + 1.0*x^4
+
+Polynomial order = 4
+necessary conditions:
+               P(z = 1)  > 0       =>   3.276 > 0     => TRUE
+         (-1)ⁿ  P(z = -1) > 0      =>   0.168 > 0     => TRUE
+                    |an| > |a0|    => |1.0| > |0.012| => TRUE
+The necessary conditions are met.
+
+Jury table:
+   Row          | Table
+        4       |       0.012   0.154   0.71    1.4     1.0
+                |       1.0     1.4     0.71    0.154   0.012
+        ------- ------- ------- ------- ------- ----------
+        3       |       -0.9999 -1.398  -0.7015 -0.1372
+                |       -0.1372 -0.7015 -1.398  -0.9999
+        ------- ------- ------- ------- ----------
+        2       |       0.9809  1.302   0.5096
+
+        Additional condition(s) to test = 2
+        | -0.9999 | > | -0.1372 |       => TRUE
+        | 0.9809 | > | 0.5096 | => TRUE
+
+The system is stable. The roots are:
+         z{i + 1} = -0.5        => modulus = 0.5
+         z{i + 1} = -0.4        => modulus = 0.4
+         z{i + 1} = -0.3        => modulus = 0.3
+         z{i + 1} = -0.2        => modulus = 0.2
+
+
+----- print_poly_py Test Cases -----
+
+5.0 - 2.0*x^2 + 1.0*x^4
+1.0 + 1.0*x + 1.0*x^2
+-3.0 + 2.5*x - 1.0*x^2
+2.0*x + 1.0*x^2
+5.0
+0.0
+0.0

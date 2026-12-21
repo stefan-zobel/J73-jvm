@@ -1,0 +1,55 @@
+chowla( 1) == 0
+chowla( 2) == 0
+chowla( 3) == 0
+chowla( 4) == 2
+chowla( 5) == 0
+chowla( 6) == 5
+chowla( 7) == 0
+chowla( 8) == 6
+chowla( 9) == 3
+chowla(10) == 7
+chowla(11) == 0
+chowla(12) == 15
+chowla(13) == 0
+chowla(14) == 9
+chowla(15) == 8
+chowla(16) == 14
+chowla(17) == 0
+chowla(18) == 20
+chowla(19) == 0
+chowla(20) == 21
+chowla(21) == 10
+chowla(22) == 13
+chowla(23) == 0
+chowla(24) == 35
+chowla(25) == 5
+chowla(26) == 15
+chowla(27) == 12
+chowla(28) == 27
+chowla(29) == 0
+chowla(30) == 41
+chowla(31) == 0
+chowla(32) == 30
+chowla(33) == 14
+chowla(34) == 19
+chowla(35) == 12
+chowla(36) == 54
+chowla(37) == 0
+primes_to(100) == 25
+primes_to(1_000) == 168
+primes_to(10_000) == 1_229
+primes_to(100_000) == 9_592
+
+Perfect numbers between [1, 1_000_000)
+  6
+  28
+  496
+  8_128
+Found 4 Perfect numbers between [1, 1_000_000)
+
+primes_to(1_000_000) == 78_498
+primes_to(10_000_000) == 664_579
+
+Perfect numbers between [1_000_000, 35_000_000)
+  33_550_336
+Found 1 Perfect numbers between [1_000_000, 35_000_000)

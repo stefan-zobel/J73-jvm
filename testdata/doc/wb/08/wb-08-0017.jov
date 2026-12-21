@@ -1,0 +1,11 @@
+START
+PROGRAM XX;
+      BEGIN
+      REF ITEM YY U;
+      REF PROC ZZ;
+            BEGIN      END
+      REF PROC WW (V1 : V2);
+            BEGIN
+            ITEM V1 F;
+            ITEM V2 F;
+            END

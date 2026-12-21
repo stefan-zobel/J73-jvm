@@ -1,0 +1,4 @@
+$ sudo nc -l 256 & go run sock.go
+[2] 19754
+hello socket world[2]+  Done                    sudo nc -l 256
+$ 

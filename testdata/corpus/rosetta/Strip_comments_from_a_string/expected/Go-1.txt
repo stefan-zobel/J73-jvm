@@ -1,0 +1,6 @@
+source:   "apples, pears # and bananas"
+stripped: "apples, pears"
+source:   "apples, pears ; and bananas"
+stripped: "apples, pears"
+source:   "no bananas"
+stripped: "no bananas"

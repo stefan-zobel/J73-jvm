@@ -1,0 +1,59 @@
+First 199 terms of the merten function are as follows:
+     1   0  -1  -1  -2  -1  -2  -2  -2  -1  -2  -2  -3  -2  -1  -1  -2  -2  -3  
+-3  -2  -1  -2  -2  -2  -1  -1  -1  -2  -3  -4  -4  -3  -2  -1  -1  -2  -1   0  
+ 0  -1  -2  -3  -3  -3  -2  -3  -3  -3  -3  -2  -2  -3  -3  -2  -2  -1   0  -1  
+-1  -2  -1  -1  -1   0  -1  -2  -2  -1  -2  -3  -3  -4  -3  -3  -3  -2  -3  -4  
+-4  -4  -3  -4  -4  -3  -2  -1  -1  -2  -2  -1  -1   0   1   2   2   1   1   1  
+ 1   0  -1  -2  -2  -3  -2  -3  -3  -4  -5  -4  -4  -5  -6  -5  -5  -5  -4  -3  
+-3  -3  -2  -1  -1  -1  -1  -2  -2  -1  -2  -3  -3  -2  -1  -1  -1  -2  -3  -4  
+-4  -3  -2  -1  -1   0   1   1   1   0   0  -1  -1  -1  -2  -1  -1  -2  -1   0  
+ 0   1   1   0   0  -1   0  -1  -1  -1  -2  -2  -2  -3  -4  -4  -4  -3  -2  -3  
+-3  -4  -5  -4  -4  -3  -4  -3  -3  -3  -4  -5  -5  -6  -5  -6  -6  -7  -7  -8  
+
+For M(x) with x from 1 to 1,000
+The maximum of M(x) is M(586) = 7.
+The minimum of M(x) is M(665) = -12.
+The sum of M(x) is -1,572.
+The count of positive M(x) is 254, count of negative M(x) is 654.
+M(x) has 92 zeroes in the interval.
+M(x) has 59 crossings in the interval.
+
+For M(x) with x from 1 to 10,000
+The maximum of M(x) is M(8,511) = 35.
+The minimum of M(x) is M(9,861) = -43.
+The sum of M(x) is -20,409.
+The count of positive M(x) is 3,965, count of negative M(x) is 5,629.
+M(x) has 406 zeroes in the interval.
+M(x) has 256 crossings in the interval.
+
+For M(x) with x from 1 to 100,000
+The maximum of M(x) is M(48,433) = 96.
+The minimum of M(x) is M(96,014) = -132.
+The sum of M(x) is -516,879.
+The count of positive M(x) is 47,830, count of negative M(x) is 50,621.
+M(x) has 1,549 zeroes in the interval.
+M(x) has 949 crossings in the interval.
+
+For M(x) with x from 1 to 1,000,000
+The maximum of M(x) is M(992,998) = 311.
+The minimum of M(x) is M(926,265) = -368.
+The sum of M(x) is -14,244,200.
+The count of positive M(x) is 472,963, count of negative M(x) is 521,676.
+M(x) has 5,361 zeroes in the interval.
+M(x) has 3,269 crossings in the interval.
+
+For M(x) with x from 1 to 10,000,000
+The maximum of M(x) is M(9,993,034) = 1,143.
+The minimum of M(x) is M(7,109,110) = -1,078.
+The sum of M(x) is -194,680,528.
+The count of positive M(x) is 4,938,188, count of negative M(x) is 5,049,266.
+M(x) has 12,546 zeroes in the interval.
+M(x) has 7,646 crossings in the interval.
+
+For M(x) with x from 1 to 100,000,000
+The maximum of M(x) is M(92,418,127) = 3,290.
+The minimum of M(x) is M(76,015,339) = -3,448.
+The sum of M(x) is -608,757,258.
+The count of positive M(x) is 54,659,906, count of negative M(x) is 45,298,186.
+M(x) has 41,908 zeroes in the interval.
+M(x) has 25,525 crossings in the interval.

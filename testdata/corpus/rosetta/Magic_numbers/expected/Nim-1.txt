@@ -1,0 +1,32 @@
+Number of magic numbers: 20_457
+Largest magic number: 3_608_528_850_368_400_786_036_725
+
+Magic number counts by number of digits:
+ 1: 10
+ 2: 45
+ 3: 150
+ 4: 375
+ 5: 750
+ 6: 1200
+ 7: 1713
+ 8: 2227
+ 9: 2492
+10: 2492
+11: 2225
+12: 2041
+13: 1575
+14: 1132
+15: 770
+16: 571
+17: 335
+18: 180
+19: 90
+20: 44
+21: 18
+22: 12
+23: 6
+24: 3
+25: 1
+
+Minimally pandigital 1-9 magic numbers: 381_654_729 
+Minimally pandigital 0-9 magic numbers: 3_816_547_290 

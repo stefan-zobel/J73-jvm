@@ -1,0 +1,6 @@
+Perfect numbers from 1 to 33550337:
+6 is a perfect number.
+28 is a perfect number.
+496 is a perfect number.
+8128 is a perfect number.
+33550336 is a perfect number.

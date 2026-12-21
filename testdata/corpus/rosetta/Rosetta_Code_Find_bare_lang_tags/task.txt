@@ -1,0 +1,2 @@
+Rosetta Code/Find bare lang tags
+https://rosettacode.org/wiki/Rosetta_Code/Find_bare_lang_tags

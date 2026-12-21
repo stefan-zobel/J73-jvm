@@ -1,0 +1,2 @@
+In balanced ternary, f999 has 5376 digits and f1000 has 5383 digits
+It took 1000 subtractions to reach 0. (9.30s)

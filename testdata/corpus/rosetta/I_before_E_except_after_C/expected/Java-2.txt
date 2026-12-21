@@ -1,0 +1,3 @@
+Plausible count: 384
+Implausible count: 204
+Rule is not plausible.

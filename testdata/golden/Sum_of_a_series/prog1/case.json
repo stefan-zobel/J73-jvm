@@ -1,0 +1,10 @@
+{
+ "task": "Sum of a series",
+ "url": "https://rosettacode.org/wiki/Sum_of_a_series",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sum_of_a_series/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. Floats are F MAXFLOATPRECISION (53 bits under j73-32, like the CLU reals)"
+}

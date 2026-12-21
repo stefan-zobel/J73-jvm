@@ -1,0 +1,4 @@
+lcsrecursive("thisisatest", "testing123testing") = "tsitest"
+  0.038153 seconds (537.77 k allocations: 16.415 MiB)
+lcsdynamic("thisisatest", "testing123testing") = "tsitest"
+  0.000004 seconds (12 allocations: 2.141 KiB)

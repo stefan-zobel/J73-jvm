@@ -1,0 +1,2 @@
+Symmetric difference
+https://rosettacode.org/wiki/Symmetric_difference

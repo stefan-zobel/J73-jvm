@@ -1,0 +1,7 @@
+Lychrel from 1 to 10000
+number of cached 10 digit 9
+number of lychrel seed                 5
+196,879,1997,7059,9999
+number of lychrel related            244
+number of palindromatic lychrel        3
+    4994,    8778,    9999

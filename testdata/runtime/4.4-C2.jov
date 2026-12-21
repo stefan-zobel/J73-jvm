@@ -1,0 +1,13 @@
+" Run-time constraint 4.4/C2 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT44C2;
+BEGIN
+  ITEM SEL S 15 = 7;
+  ITEM NN S 15;
+  CASE SEL;
+    BEGIN
+    (1): NN = 1;
+    (2:5): NN = 2;
+    END
+END
+TERM

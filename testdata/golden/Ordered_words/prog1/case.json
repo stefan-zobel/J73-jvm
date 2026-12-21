@@ -1,0 +1,13 @@
+{
+ "task": "Ordered words",
+ "url": "https://rosettacode.org/wiki/Ordered_words",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Ordered_words/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, including its quirk that a new longest ordered word empties the list without entering itself",
+ "data": [
+  "unixdict.txt"
+ ]
+}

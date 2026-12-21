@@ -1,0 +1,2 @@
+Primes - allocate descendants to their ancestors
+https://rosettacode.org/wiki/Primes_-_allocate_descendants_to_their_ancestors

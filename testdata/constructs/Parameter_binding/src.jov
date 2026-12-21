@@ -1,0 +1,66 @@
+START !COMPOOL ('J73IO');
+PROGRAM BINDINGS;
+BEGIN
+  "Explicit parameter bindings (3.3). BYVAL: reference binding is prohibited, so the input table
+   is passed by value and the output table by value-result. BYRES: result binding, the formal
+   parameter is undefined on entry and is assigned before it is used. BYREF: reference binding."
+  TABLE DATA (1:5) S 15 = 4, 9, 2, 7, 5;
+  ITEM SUM S 15;
+  ITEM MAXV S 15;
+  ITEM COUNT S 15 = 0;
+
+  STATS(DATA : SUM, MAXV);
+  PUTA(SYSOUT, 'sum ', 4);
+  PUTI(SYSOUT, SUM, 0);
+  PUTA(SYSOUT, ', max ', 6);
+  PUTI(SYSOUT, MAXV, 0);
+  ENDREC(SYSOUT);
+  NORMALIZE(: DATA, COUNT);
+  SHOW;
+  NORMALIZE(: DATA, COUNT);
+  SHOW;
+
+  PROC STATS(BYVAL TT : BYRES SS, BYRES MX);
+    BEGIN
+    TABLE TT (1:5) S 15;
+    ITEM SS S 15;
+    ITEM MX S 15;
+    SS = 0;
+    MX = TT(1);
+    FOR I : 1 BY 1 WHILE I <= 5;
+      BEGIN
+      SS = SS + TT(I);
+      IF TT(I) > MX;
+        MX = TT(I);
+      END
+    END
+
+  "Subtract the smallest entry from every entry and count the calls"
+  PROC NORMALIZE(: BYVAL TT, BYREF CNT);
+    BEGIN
+    TABLE TT (1:5) S 15;
+    ITEM CNT S 15;
+    ITEM MN S 15;
+    MN = TT(1);
+    FOR I : 2 BY 1 WHILE I <= 5;
+      IF TT(I) < MN;
+        MN = TT(I);
+    FOR I : 1 BY 1 WHILE I <= 5;
+      TT(I) = TT(I) - MN;
+    CNT = CNT + 1;
+    END
+
+  PROC SHOW;
+    BEGIN
+    PUTA(SYSOUT, 'data:', 0);
+    FOR I : 1 BY 1 WHILE I <= 5;
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, DATA(I), 0);
+      END
+    PUTA(SYSOUT, ', calls: ', 9);
+    PUTI(SYSOUT, COUNT, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

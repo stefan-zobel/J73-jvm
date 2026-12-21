@@ -1,0 +1,2 @@
+Cuban primes
+https://rosettacode.org/wiki/Cuban_primes

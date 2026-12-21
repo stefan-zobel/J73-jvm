@@ -1,0 +1,53 @@
+$ ./Retrieve_and_search_chat_history "now known as"
+It's January 9 2022 4:07pm CET just now in Germany.
+Searching for 'now known as' in the TCL Chatroom logs for the last 10 days:
+
+http://tclers.tk/conferences/tcl/2022-01-09.tcl
+-----------------------------------------------
+m 2022-01-08T23:29:00Z ijchain {*** wilk_ is now known as wilk}
+m 2022-01-09T01:45:17Z ijchain {*** rhobart1 is now known as rhobart}
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-08.tcl
+-----------------------------------------------
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-07.tcl
+-----------------------------------------------
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-06.tcl
+-----------------------------------------------
+m 2022-01-06T22:01:29Z ijchain {*** Ellenor is now known as Reinhilde}
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-05.tcl
+-----------------------------------------------
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-04.tcl
+-----------------------------------------------
+m 2022-01-04T11:45:20Z ijchain {*** tinytoas1 is now known as tinystoat}
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-03.tcl
+-----------------------------------------------
+m 2022-01-03T20:28:27Z ijchain {*** MrChristmas is now known as MrC}
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-02.tcl
+-----------------------------------------------
+m 2022-01-02T18:51:07Z ijchain {*** Festive_Dragon is now known as A_Dragon}
+m 2022-01-02T20:21:14Z ijchain {*** uhu- is now known as uhu}
+m 2022-01-02T20:40:40Z ijchain {*** ninex_ is now known as ninex}
+m 2022-01-02T21:41:13Z ijchain {*** Akuli is now known as Akuli[testing]}
+m 2022-01-02T21:41:18Z ijchain {*** Akuli[testing] is now known as Akuli}
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2022-01-01.tcl
+-----------------------------------------------
+-----------------------------------------------
+
+http://tclers.tk/conferences/tcl/2021-12-31.tcl
+-----------------------------------------------
+-----------------------------------------------

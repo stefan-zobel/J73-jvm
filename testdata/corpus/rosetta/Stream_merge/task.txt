@@ -1,0 +1,2 @@
+Stream merge
+https://rosettacode.org/wiki/Stream_merge

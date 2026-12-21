@@ -1,0 +1,2 @@
+Sisyphus sequence
+https://rosettacode.org/wiki/Sisyphus_sequence

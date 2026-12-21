@@ -1,0 +1,8 @@
+{
+ "task": "Longest palindromic substrings",
+ "url": "https://rosettacode.org/wiki/Longest_palindromic_substrings",
+ "name": "longest-palindromic-substrings",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

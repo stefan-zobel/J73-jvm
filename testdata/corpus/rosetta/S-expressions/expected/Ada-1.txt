@@ -1,0 +1,23 @@
+ ( 
+    ( 
+      data
+      "quoted data"
+       123
+       4.50000E+00
+    ) 
+    ( 
+      data
+      "quoted data"
+       123
+       4.50000E+00
+      data
+       ( 
+         !@#
+          ( 
+             4.50000E+00
+          ) 
+         "(more"
+         "data)"
+       ) 
+    ) 
+ ) 

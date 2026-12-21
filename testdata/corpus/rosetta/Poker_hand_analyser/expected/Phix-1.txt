@@ -1,0 +1,22 @@
+1. joker  7♥  7♦  7♠  7♣ five of a kind
+2. joker  j♥  q♥  k♥  A♥ straight flush
+2. joker  Q♦  joker  A♦ 10♦ straight flush
+2. 10♥ j♥ q♥ k♥ a♥ straight flush
+3. 2♥ 7♥ 7♦ 7♣ 7♠ four of a kind
+3. joker  3♥  2♦  3♠  3♦ four of a kind
+3. joker  2♦  2♠  joker  q♦ four of a kind
+4. 2♥ 3♥ 2♦ 3♣ 3♦ full house
+5. joker  k♣  7♣  6♣  4♣ flush
+5. q♣ 10♣ 7♣ 6♣ 4♣ flush
+6. joker  Q♦  joker  A♠ 10♠ straight
+6. joker  5♥  7♦  8♠  9♦ straight
+6. joker  2♦  joker  4♠  5♠ straight
+6. joker  2♦  3♠  4♠  5♠ straight
+6. a♥ 2♦ 3♣ 4♣ 5♦ straight
+7. joker  7♥  2♦  3♠  3♦ three of a kind
+7. joker  2♦  2♠  k♠  q♦ three of a kind
+7. 2♥ 2♦ 2♣ k♣ q♦ three of a kind
+8. 2♥ 7♥ 2♦ 3♣ 3♦ two pair
+9. joker  4♣  k♣  5♦ 10♠ one pair
+9. 4♥ 4♠ k♠ 5♦ 10♠ one pair
+10. 2♥ 5♥ 7♦ 8♣ 9♠ high card

@@ -1,0 +1,41 @@
+ 22 September 1792 <==> 1 Vendemiaire 1           ok
+       20 May 1795 <==> 1 Prairial 3              ok
+      15 July 1799 <==> 27 Messidor 7             ok
+ 23 September 1803 <==> Fete de la Revolution 11  ok
+  31 December 1805 <==> 10 Nivose 14              ok
+     18 March 1871 <==> 27 Ventose 79             ok
+    25 August 1944 <==> 7 Fructidor 152           ok
+ 19 September 2016 <==> Fete du travail 224       ok
+       06 May 1871 <==> 16 Floreal 79             ok
+       23 May 1871 <==> 3 Prairial 79             ok
+  09 November 1799 <==> 18 Brumaire 8             ok
+  02 December 1804 <==> 11 Frimaire 13            ok
+   30 October 1794 <==> 9 Brumaire 3              ok
+      27 July 1794 <==> 9 Thermidor 2             ok
+       27 May 1799 <==> 8 Prairial 7              ok
+ 22 September 1792 <==> 1 Vendemiaire 1           ok
+ 22 September 1793 <==> 1 Vendemiaire 2           ok
+ 22 September 1794 <==> 1 Vendemiaire 3           ok
+ 23 September 1795 <==> 1 Vendemiaire 4           ok
+ 22 September 1796 <==> 1 Vendemiaire 5           ok
+ 22 September 1797 <==> 1 Vendemiaire 6           ok
+ 22 September 1798 <==> 1 Vendemiaire 7           ok
+ 23 September 1799 <==> 1 Vendemiaire 8           ok
+ 23 September 1800 <==> 1 Vendemiaire 9           ok
+ 23 September 1801 <==> 1 Vendemiaire 10          ok
+ 23 September 1802 <==> 1 Vendemiaire 11          ok
+ 24 September 1803 <==> 1 Vendemiaire 12          ok
+ 23 September 1804 <==> 1 Vendemiaire 13          ok
+ 23 September 1805 <==> 1 Vendemiaire 14          ok
+ 23 September 1806 <==> 1 Vendemiaire 15          ok
+ 24 September 1807 <==> 1 Vendemiaire 16          ok
+ 23 September 1808 <==> 1 Vendemiaire 17          ok
+ 23 September 1809 <==> 1 Vendemiaire 18          ok
+ 23 September 1810 <==> 1 Vendemiaire 19          ok
+ 24 September 1811 <==> 1 Vendemiaire 20          ok
+ 23 September 2015 <==> 1 Vendemiaire 224         ok
+ 21 September 2016 <==> Fete des recompenses 224  ok
+ 22 September 2016 <==> 1 Vendemiaire 225         ok
+ 23 September 2016 <==> 2 Vendemiaire 225         ok
+ 22 September 2017 <==> 1 Vendemiaire 226         ok
+ 28 September 2017 <==> 7 Vendemiaire 226         ok

@@ -1,0 +1,2 @@
+Empty directory
+https://rosettacode.org/wiki/Empty_directory

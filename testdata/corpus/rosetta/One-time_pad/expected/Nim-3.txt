@@ -1,0 +1,3 @@
+$ cp mypad.1tp shared.1tp
+$ echo "like all shared secrets, the pad has to be at least as long as the message" > message.txt
+$ ./one_time_pad --encrypt message.txt --outfile secret.dat mypad

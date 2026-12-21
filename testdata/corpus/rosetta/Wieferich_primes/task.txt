@@ -1,0 +1,2 @@
+Wieferich primes
+https://rosettacode.org/wiki/Wieferich_primes

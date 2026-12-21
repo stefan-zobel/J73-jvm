@@ -1,0 +1,8 @@
+{
+ "task": "Multisplit",
+ "url": "https://rosettacode.org/wiki/Multisplit",
+ "name": "multisplit",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

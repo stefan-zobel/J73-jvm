@@ -1,0 +1,10 @@
+{
+ "task": "Longest palindromic substrings",
+ "url": "https://rosettacode.org/wiki/Longest_palindromic_substrings",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Longest_palindromic_substrings/a68/longest-palindromic-substrings",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, the trailing blanks of the padded fields included. The empty string is a length of 0, as J73 has no empty character literal (8.3.4)"
+}

@@ -1,0 +1,13 @@
+Assigning three values: 1, 2, 3
+History (oldest values first):
+0: 0
+1: 1
+2: 2
+3: 3
+Current value is 3
+Recall the three values:
+3
+2
+1
+History (note that initial value can never be removed):
+0: 0

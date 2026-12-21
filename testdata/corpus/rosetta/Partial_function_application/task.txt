@@ -1,0 +1,2 @@
+Partial function application
+https://rosettacode.org/wiki/Partial_function_application

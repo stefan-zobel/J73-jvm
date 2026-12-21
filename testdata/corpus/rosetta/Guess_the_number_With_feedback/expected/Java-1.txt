@@ -1,0 +1,13 @@
+The number is between 1 and 100.
+Guess what the number is: 50
+Your guess is too high!
+Guess what the number is: 25
+Your guess is too high!
+Guess what the number is: 17
+Your guess is too high!
+Guess what the number is: 10
+Your guess is too high!
+Guess what the number is: 5
+Your guess is too low!
+Guess what the number is: 7
+You got it!

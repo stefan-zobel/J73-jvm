@@ -1,0 +1,8 @@
+{
+ "task": "Factorions",
+ "url": "https://rosettacode.org/wiki/Factorions",
+ "name": "factorions",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.51
+}

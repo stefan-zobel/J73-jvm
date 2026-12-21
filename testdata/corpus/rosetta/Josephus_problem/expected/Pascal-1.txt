@@ -1,0 +1,1 @@
+N = 41, K = 3, Final survivor = 30

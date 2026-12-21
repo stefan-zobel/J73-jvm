@@ -1,0 +1,17 @@
+Normal : Range(-2,  2,  1) => -2-1 0 1 2
+
+Zero increment : Range(-2,  2,  0) => Error: increment must be greater than 0!
+
+Increments away from stop value : Range(-2,  2, -1) => Error: increment must be greater than 0!
+
+First increment is beyond stop value : Range(-2,  2,  10) => -2
+
+Start more than stop: positive increment : Range( 2, -1,  1) => Error: stop must be no less than start!
+
+Start equal stop: positive increment : Range( 2,  2,  1) =>  2
+
+Start equal stop: negative increment : Range( 2,  2, -1) => Error: increment must be greater than 0!
+
+Start equal stop: zero increment : Range( 2,  2,  0) => Error: increment must be greater than 0!
+
+Start equal stop equal zero: zero increment : Range( 0,  0,  0) => Error: increment must be greater than 0!

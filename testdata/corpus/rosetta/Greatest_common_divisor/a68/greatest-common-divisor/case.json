@@ -1,0 +1,8 @@
+{
+ "task": "Greatest common divisor",
+ "url": "https://rosettacode.org/wiki/Greatest_common_divisor",
+ "name": "greatest-common-divisor",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

@@ -1,0 +1,67 @@
+% Rosetta Code: MD4
+% https://rosettacode.org/wiki/MD4
+% MD4 (RFC 1320) from scratch, with the test vectors of the RFC. The 32-bit
+% words and their operations come from the CLU-word32 library, the padding
+% and the hexadecimal output from CLU-digest; both give the same results
+% with 32-bit and with 64-bit integers.
+
+md4 = proc (msg: string) returns (string)
+    m: array[int] := digest$pad(digest$string_bytes(msg), false)
+    h: array[word32] := array[word32]$[word32$parse("67452301"), word32$parse("efcdab89"),
+                                       word32$parse("98badcfe"), word32$parse("10325476")]
+    k2: word32 := word32$parse("5a827999")
+    k3: word32 := word32$parse("6ed9eba1")
+    r2: sequence[int] := sequence[int]$[0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]
+    r3: sequence[int] := sequence[int]$[0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15]
+    s1: sequence[int] := sequence[int]$[3, 7, 11, 19]
+    s2: sequence[int] := sequence[int]$[3, 5, 9, 13]
+    s3: sequence[int] := sequence[int]$[3, 9, 11, 15]
+    for block: int in int$from_to_by(1, array[int]$size(m), 64) do
+        x: array[word32] := array[word32]$new()
+        array[word32]$set_low(x, 0)
+        for t: int in int$from_to(0, 15) do
+            i: int := block + 4 * t
+            array[word32]$addh(x, word32$from_bytes(m[i + 3], m[i + 2], m[i + 1], m[i]))
+        end
+        v: array[word32] := array[word32]$copy(h)
+        array[word32]$set_low(v, 0)
+        for j: int in int$from_to(0, 47) do
+            a: word32 := v[(64 - j) // 4]
+            b: word32 := v[(65 - j) // 4]
+            c: word32 := v[(66 - j) // 4]
+            d: word32 := v[(67 - j) // 4]
+            f: word32
+            s: int
+            if j < 16 then
+                f := ((b & c) | (~b & d)) + x[j]
+                s := s1[j // 4 + 1]
+            elseif j < 32 then
+                f := ((b & c) | (b & d) | (c & d)) + x[r2[j - 15]] + k2
+                s := s2[j // 4 + 1]
+            else
+                f := word32$xor(word32$xor(b, c), d) + x[r3[j - 31]] + k3
+                s := s3[j // 4 + 1]
+            end
+            v[(64 - j) // 4] := word32$rotl(a + f, s)
+        end
+        for i: int in int$from_to(0, 3) do h[i + 1] := h[i + 1] + v[i] end
+    end
+    out: array[int] := array[int]$new()
+    for x: word32 in array[word32]$elements(h) do
+        for j: int in int$from_to(0, 3) do array[int]$addh(out, word32$byte(x, j)) end
+    end
+    return (digest$hex(out))
+end md4
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, md4("Rosetta Code"))
+    stream$putl(po, "")
+    stream$putl(po, "Test vectors of RFC 1320:")
+    for s: string in sequence[string]$elements(sequence[string]$["", "a", "abc", "message digest",
+            "abcdefghijklmnopqrstuvwxyz",
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+            "12345678901234567890123456789012345678901234567890123456789012345678901234567890"]) do
+        stream$putl(po, md4(s) || "  \"" || s || "\"")
+    end
+end start_up

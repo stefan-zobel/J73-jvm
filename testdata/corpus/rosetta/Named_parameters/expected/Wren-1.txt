@@ -1,0 +1,5 @@
+Abraham Lincoln
+Donald Trump
+Argument must be a map with keys "first" and "last"
+[./named_params line 3] in new(_) block argument
+[./named_params line 10] in (script)

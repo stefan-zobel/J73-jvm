@@ -1,0 +1,111 @@
+START !COMPOOL ('J73IO');
+PROGRAM QUATERNIONS;
+BEGIN
+  "A quaternion A + Bi + Cj + Dk is a table of its four components"
+  TYPE QUAT TABLE (1:4) F;
+  TABLE Q0 QUAT = 1.0, 2.0, 3.0, 4.0;
+  TABLE Q1 QUAT = 2.0, 3.0, 4.0, 5.0;
+  TABLE Q2 QUAT = 3.0, 4.0, 5.0, 6.0;
+  TABLE QR QUAT;
+  TABLE QS QUAT;
+  ITEM RR F = 7.0;
+  PUTA(SYSOUT, '      q0 = ', 11); QFORM(Q0);
+  PUTA(SYSOUT, '      q1 = ', 11); QFORM(Q1);
+  PUTA(SYSOUT, '      q2 = ', 11); QFORM(Q2);
+  PUTA(SYSOUT, '       r = ', 11); PUTF(SYSOUT, RR, 0, 3); ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'norm(q0) = ', 11); PUTF(SYSOUT, NORM(Q0), 0, 3); ENDREC(SYSOUT);
+  MINUS(Q0 : QR); PUTA(SYSOUT, '     -q0 = ', 11); QFORM(QR);
+  CONJ(Q0 : QR); PUTA(SYSOUT, 'conj(q0) = ', 11); QFORM(QR);
+  ADDR(Q0, RR : QR); PUTA(SYSOUT, '  q0 + r = ', 11); QFORM(QR);
+  ADD(Q1, Q2 : QR); PUTA(SYSOUT, ' q1 + q2 = ', 11); QFORM(QR);
+  MULR(Q0, RR : QR); PUTA(SYSOUT, '  q0 * r = ', 11); QFORM(QR);
+  MUL(Q1, Q2 : QR); PUTA(SYSOUT, ' q1 * q2 = ', 11); QFORM(QR);
+  MUL(Q2, Q1 : QS); PUTA(SYSOUT, ' q2 * q1 = ', 11); QFORM(QS);
+  IF NOT EQUAL(QR, QS);
+    BEGIN
+    PUTA(SYSOUT, 'q1 * q2 ~= q2 * q1', 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC NORM (QQ) F;
+    BEGIN
+    TABLE QQ QUAT;
+    NORM = (QQ(1) ** 2 + QQ(2) ** 2 + QQ(3) ** 2 + QQ(4) ** 2) ** 0.5;
+    END
+
+  PROC MINUS (QQ : RES);
+    BEGIN
+    TABLE QQ QUAT;
+    TABLE RES QUAT;
+    FOR I : 1 BY 1 WHILE I <= 4;
+      RES(I) = -QQ(I);
+    END
+
+  PROC CONJ (QQ : RES);
+    BEGIN
+    TABLE QQ QUAT;
+    TABLE RES QUAT;
+    RES(1) = QQ(1);
+    RES(2) = -QQ(2);
+    RES(3) = -QQ(3);
+    RES(4) = QQ(4);
+    END
+
+  PROC ADD (AA, BB : RES);
+    BEGIN
+    TABLE AA QUAT;
+    TABLE BB QUAT;
+    TABLE RES QUAT;
+    FOR I : 1 BY 1 WHILE I <= 4;
+      RES(I) = AA(I) + BB(I);
+    END
+
+  PROC ADDR (QQ, XX : RES);
+    BEGIN
+    TABLE QQ QUAT;
+    ITEM XX F;
+    TABLE RES QUAT;
+    FOR I : 1 BY 1 WHILE I <= 4;
+      RES(I) = QQ(I) + XX;
+    END
+
+  PROC MUL (AA, BB : RES);
+    BEGIN
+    TABLE AA QUAT;
+    TABLE BB QUAT;
+    TABLE RES QUAT;
+    RES(1) = AA(1) * BB(1) - AA(2) * BB(2) - AA(3) * BB(3) - AA(4) * BB(4);
+    RES(2) = AA(1) * BB(2) + AA(2) * BB(1) + AA(3) * BB(4) - AA(4) * BB(3);
+    RES(3) = AA(1) * BB(3) - AA(2) * BB(4) + AA(3) * BB(1) + AA(4) * BB(2);
+    RES(4) = AA(1) * BB(4) + AA(2) * BB(3) - AA(3) * BB(2) + AA(4) * BB(1);
+    END
+
+  PROC MULR (QQ, XX : RES);
+    BEGIN
+    TABLE QQ QUAT;
+    ITEM XX F;
+    TABLE RES QUAT;
+    FOR I : 1 BY 1 WHILE I <= 4;
+      RES(I) = QQ(I) * XX;
+    END
+
+  PROC EQUAL (AA, BB) B 1;
+    BEGIN
+    TABLE AA QUAT;
+    TABLE BB QUAT;
+    EQUAL = AA(1) = BB(1) AND AA(2) = BB(2) AND AA(3) = BB(3) AND AA(4) = BB(4);
+    END
+
+  "Write QQ as A + Bi + Cj + Dk with three decimals"
+  PROC QFORM (QQ);
+    BEGIN
+    TABLE QQ QUAT;
+    PUTF(SYSOUT, QQ(1), 0, 3); PUTA(SYSOUT, ' + ', 3);
+    PUTF(SYSOUT, QQ(2), 0, 3); PUTA(SYSOUT, 'i + ', 4);
+    PUTF(SYSOUT, QQ(3), 0, 3); PUTA(SYSOUT, 'j + ', 4);
+    PUTF(SYSOUT, QQ(4), 0, 3); PUTA(SYSOUT, 'k', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

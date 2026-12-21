@@ -1,0 +1,2 @@
+"longer" has length: 6 bytes.
+"short" has length: 5 bytes.

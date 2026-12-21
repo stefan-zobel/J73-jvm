@@ -1,0 +1,2 @@
+Cramer's rule
+https://rosettacode.org/wiki/Cramer's_rule

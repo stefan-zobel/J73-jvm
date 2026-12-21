@@ -1,0 +1,104 @@
+START !COMPOOL ('J73IO');
+PROGRAM PALINDROMES;
+BEGIN
+  TABLE TESTS (0:7);
+    ITEM TEST C 40 = 'rotor', 'racecar', 'RACEcar', 'level', 'rosetta',
+                     'A man, a plan, a canal: Panama',
+                     'Egad, a base tone denotes a bad age',
+                     'This is not a palindrome';
+  ITEM LEN S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 7;
+    BEGIN
+    LEN = STRLEN(TEST(I));
+    PUTA(SYSOUT, '"', 1);
+    PUTA(SYSOUT, TEST(I), LEN);
+    PUTA(SYSOUT, '": ', 3);
+    IF PALINDROME(TEST(I), LEN);
+      PUTA(SYSOUT, 'exact palindrome', 0);
+    ELSE IF INEXACT(TEST(I), LEN);
+      PUTA(SYSOUT, 'inexact palindrome', 0);
+    ELSE
+      PUTA(SYSOUT, 'not a palindrome', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The number of characters of TEXT without its trailing blanks."
+  PROC STRLEN (TEXT) S 15;
+    BEGIN
+    ITEM TEXT C 40;
+    ITEM SIZE S 15;
+    SIZE = 40;
+    WHILE SIZE > 0 AND BYTE(TEXT, SIZE - 1, 1) = ' ';
+      SIZE = SIZE - 1;
+    STRLEN = SIZE;
+    END
+
+  "Reverse the first LEN characters of TEXT."
+  PROC REVERSE (TEXT, LEN) C 40;
+    BEGIN
+    ITEM TEXT C 40;
+    ITEM LEN S 15;
+    ITEM RSLT C 40;
+    RSLT = ' ';
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BYTE(RSLT, LEN - 1 - I, 1) = BYTE(TEXT, I, 1);
+    REVERSE = RSLT;
+    END
+
+  "Normalize a string: remove everything but letters and make"
+  "the letters upper case."
+  PROC NORMALIZE (TEXT, LEN) C 40;
+    BEGIN
+    ITEM TEXT C 40;
+    ITEM LEN S 15;
+    ITEM RSLT C 40;
+    ITEM SIZE S 15;
+    ITEM CH C 1;
+    RSLT = ' ';
+    SIZE = 0;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      CH = BYTE(TEXT, I, 1);
+      IF CH >= 'a' AND CH <= 'z';
+        CH = CHR(CODE(CH) - 32);
+      IF CH >= 'A' AND CH <= 'Z';
+        BEGIN
+        BYTE(RSLT, SIZE, 1) = CH;
+        SIZE = SIZE + 1;
+        END
+      END
+    NORMALIZE = RSLT;
+    END
+
+  "Check if a string is an exact palindrome."
+  PROC PALINDROME (TEXT, LEN) B 1;
+    BEGIN
+    ITEM TEXT C 40;
+    ITEM LEN S 15;
+    PALINDROME = (TEXT = REVERSE(TEXT, LEN));
+    END
+
+  "Check if a string is an inexact palindrome."
+  PROC INEXACT (TEXT, LEN) B 1;
+    BEGIN
+    ITEM TEXT C 40;
+    ITEM LEN S 15;
+    ITEM NORM C 40;
+    NORM = NORMALIZE(TEXT, LEN);
+    INEXACT = PALINDROME(NORM, STRLEN(NORM));
+    END
+
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

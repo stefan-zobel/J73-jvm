@@ -1,0 +1,18 @@
+Please enter a multi-line story template with <parts> to replace, terminated by a blank line.
+
+<name> went for a walk in the park. <he or she>
+found a <noun>. <name> decided to take it home.
+
+Please provide a replacement for <name>:
+John Wick
+
+Please provide a replacement for <he or she>:
+He
+
+Please provide a replacement for <noun>:
+puppy
+
+Resulting story:
+
+John Wick went for a walk in the park. He
+found a puppy. John Wick decided to take it home.

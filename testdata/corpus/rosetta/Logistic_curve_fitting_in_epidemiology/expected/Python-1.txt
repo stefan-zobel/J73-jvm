@@ -1,0 +1,2 @@
+The r for the world Covid-19 data is: [0.11230218] , with covariance of [[2.46164331e-08]]
+The calculated R0 is then [3.8482793]

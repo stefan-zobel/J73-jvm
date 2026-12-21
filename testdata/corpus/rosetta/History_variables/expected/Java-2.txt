@@ -1,0 +1,10 @@
+The current value is :And now to something completely different.
+The history is:[And now to something completely different., See you later History!, Hello History!]
+Rolling back:
+returns what was the current value: And now to something completely different.
+after rollback: See you later History!
+returns what was the current value: See you later History!
+after rollback: Hello History!
+Rolling back only works to the original value: Hello History!
+Rolling back only works to the original value: Hello History!
+So there is no way to 'null' the variable: Hello History!

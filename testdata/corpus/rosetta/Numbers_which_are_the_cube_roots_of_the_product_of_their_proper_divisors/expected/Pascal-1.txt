@@ -1,0 +1,18 @@
+First 50 numbers which are the cube roots of the products of their proper divisors:
+    1   24   30   40   42   54   56   66   70   78
+   88  102  104  105  110  114  128  130  135  136
+  138  152  154  165  170  174  182  184  186  189
+  190  195  222  230  231  232  238  246  248  250
+  255  258  266  273  282  285  286  290  296  297
+     500.th:        2526
+    5000.th:       23118
+   50000.th:      223735
+Total found: 243069 til 1100000
+
+Real time: 0.144 s CPU share: 99.00 %
+..
+  500000.th:     2229229
+ 5000000.th:    22553794
+Total found: 24073906 til 110000000
+
+Real time: 1.452 s CPU share: 99.05 %

@@ -1,0 +1,22 @@
+START !COMPOOL ('J73IO');
+PROGRAM ASCIITABLE;
+BEGIN
+  "The character with code JJ: the integer is converted to its 8-bit representation and
+   that to a character (7.0); the character set of the implementation is ASCII"
+  FOR I : 32 BY 1 WHILE I <= 47;
+    BEGIN
+    FOR J : I BY 16 WHILE J <= 127;
+      BEGIN
+      PUTI(SYSOUT, J, 3);
+      PUTA(SYSOUT, ': ', 2);
+      IF J = 32;
+        PUTA(SYSOUT, 'Spc', 5);
+      ELSE IF J = 127;
+        PUTA(SYSOUT, 'Del', 5);
+      ELSE
+        PUTA(SYSOUT, (* C 1 *)((* B 8 *)(J)), 5);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

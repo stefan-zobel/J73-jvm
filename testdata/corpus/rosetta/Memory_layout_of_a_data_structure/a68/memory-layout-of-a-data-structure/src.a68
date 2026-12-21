@@ -1,0 +1,29 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Memory layout of a data structure", ALGOL 68 solution memory-layout-of-a-data-structure.alg.
+  https://rosettacode.org/wiki/Memory_layout_of_a_data_structure#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/memory-layout-of-a-data-structure.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+mode Rstwothreetwo = bits;
+int ofs = bits_width - 9;
+int
+   lwb_rs232           = ofs + 1,
+   carrier_detect      = ofs + 1,
+   received_data       = ofs + 2,
+   transmitted_data    = ofs + 3,
+   data_terminal_ready = ofs + 4,
+   signal_ground       = ofs + 5,
+   data_set_ready      = ofs + 6,
+   request_to_send     = ofs + 7,
+   clear_to_send       = ofs + 8,
+   ring_indicator      = ofs + 9,
+   upb_rs232           = ofs + 9;
+
+Rstwothreetwo rs232_bits := 2r10000000; { up to bits width, OR }
+print(("received data: ",received_data ELEM rs232bits, new_line));
+
+rs232_bits := bits_pack((false, true, false, false, false, false, false, false, false));
+print(("received data: ",received_data ELEM rs232bits, new_line))
+)

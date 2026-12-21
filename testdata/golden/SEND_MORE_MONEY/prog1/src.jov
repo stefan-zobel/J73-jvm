@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM SENDMORE;
+BEGIN
+  "SEND + MORE = MONEY with distinct digits: M is 1 and S is 8 or 9, the other letters are tried
+   in nested loops"
+  CONSTANT ITEM MM S 15 = 1;
+  CONSTANT ITEM DIGITS C 10 = '0123456789';
+  FOR S : 8 BY 1 WHILE S <= 9;
+    FOR E : 0 BY 1 WHILE E <= 9;
+      IF E <> MM AND E <> S;
+        FOR N : 0 BY 1 WHILE N <= 9;
+          IF N <> MM AND N <> S AND N <> E;
+            FOR D : 0 BY 1 WHILE D <= 9;
+              IF D <> MM AND D <> S AND D <> E AND D <> N;
+                FOR O : 0 BY 1 WHILE O <= 9;
+                  IF O <> MM AND O <> S AND O <> E AND O <> N AND O <> D;
+                    FOR R : 0 BY 1 WHILE R <= 9;
+                      IF R <> MM AND R <> S AND R <> E AND R <> N AND R <> D AND R <> O;
+                        FOR Y : 0 BY 1 WHILE Y <= 9;
+                          IF Y <> MM AND Y <> S AND Y <> E AND Y <> N AND Y <> D AND Y <> O
+                             AND Y <> R;
+                            IF 1000 * (S + MM) + 100 * (E + O) + 10 * (N + R) + (D + E)
+                               = 10000 * MM + 1000 * O + 100 * N + 10 * E + Y;
+                              BEGIN
+                              PUTD(S); PUTD(E); PUTD(N); PUTD(D);
+                              PUTA(SYSOUT, ' + ', 3);
+                              PUTD(MM); PUTD(O); PUTD(R); PUTD(E);
+                              PUTA(SYSOUT, ' = ', 3);
+                              PUTD(MM); PUTD(O); PUTD(N); PUTD(E); PUTD(Y);
+                              ENDREC(SYSOUT);
+                              END
+
+  PROC PUTD(DD);
+    BEGIN
+    ITEM DD S 15;
+    PUTA(SYSOUT, BYTE(DIGITS, DD, 1), 1);
+    END
+END
+TERM

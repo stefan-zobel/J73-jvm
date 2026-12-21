@@ -1,0 +1,7 @@
+For the string "abracadabra":
+1: Starts with "abra": true.
+   Starts with "bar": false.
+2: Contains "abra": true, at 1 and 8.
+   Contains "bar": false.
+3: Ends with "abra": true.
+   Ends with "bar": false.

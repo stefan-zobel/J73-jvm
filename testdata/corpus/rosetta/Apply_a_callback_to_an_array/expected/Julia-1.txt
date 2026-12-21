@@ -1,0 +1,10 @@
+pow2.(numbers) = [1, 9, 25, 49]
+[n ^ 2 for n = numbers] = [1, 9, 25, 49]
+map(square, numbers) = [1, 9, 25, 49]
+map((x->begin
+            #= c:\Users\wherr\Documents\Julia Programs\test3.jl:5 =#
+            x ^ 2
+        end), numbers) = [1, 9, 25, 49]
+[n * n for n = numbers] = [1, 9, 25, 49]
+numbers .* numbers = [1, 9, 25, 49]
+numbers .^ 2 = [1, 9, 25, 49]

@@ -1,0 +1,10 @@
+TABLE SQUARE (3, 3) = POS(0, 2) : -3, 4, 6,, -2, POS(1,2)
+  : , 2(, -7), (POS(2, 2) : 3 (-4,, 2(1));
+
+      BEGIN
+
+      ITEM EVENS S;
+
+      ITEM ODDS S;
+
+      END

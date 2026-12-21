@@ -1,0 +1,85 @@
+START !COMPOOL ('J73IO');
+PROGRAM SYNTHDIV;
+BEGIN
+  "Extended synthetic division of polynomials, coefficients from the highest power down; the
+   tables of the coefficients are formal tables with * dimensions (6.3.12)"
+  TABLE N1 (0:3) S 15 = 1, -12, 0, -42;
+  TABLE D1 (0:1) S 15 = 1, -3;
+  TABLE N2 (0:4) S 15 = 1, 0, 0, 0, -2;
+  TABLE D2 (0:3) S 15 = 1, 1, 1, 1;
+  PUTA(SYSOUT, 'POLYNOMIAL SYNTHETIC DIVISION', 0);
+  ENDREC(SYSOUT);
+  TEST(N1, D1);
+  ENDREC(SYSOUT);
+  TEST(N2, D2);
+
+  PROC TEST(DIVIDEND, DIVISOR);
+    BEGIN
+    TABLE DIVIDEND (*) S 15;
+    TABLE DIVISOR (*) S 15;
+    TABLE OUT (0:9) S 15;
+    ITEM SEP S 15;
+    ITEM COEF S 15;
+    FOR I : 0 BY 1 WHILE I < NENT(DIVIDEND);
+      OUT(I) = DIVIDEND(I);
+    SEP = NENT(DIVIDEND) - NENT(DIVISOR) + 1;
+    FOR I : 0 BY 1 WHILE I < SEP;
+      BEGIN
+      OUT(I) = OUT(I) / DIVISOR(0);
+      COEF = OUT(I);
+      IF COEF <> 0;
+        FOR J : 1 BY 1 WHILE J < NENT(DIVISOR);
+          OUT(I + J) = OUT(I + J) - DIVISOR(J) * COEF;
+      END
+    SHOWPOLY(DIVIDEND, 0, NENT(DIVIDEND));
+    PUTA(SYSOUT, ' / ', 3);
+    SHOWPOLY(DIVISOR, 0, NENT(DIVISOR));
+    PUTA(SYSOUT, '     ->     ', 12);
+    SHOWPOLY(OUT, 0, SEP);
+    PUTA(SYSOUT, ', remainder ', 12);
+    SHOWPOLY(OUT, SEP, NENT(DIVIDEND) - SEP);
+    ENDREC(SYSOUT);
+    END
+
+  "The polynomial of the LEN coefficients of PP from FROM on"
+  PROC SHOWPOLY(PP, FROM, LEN);
+    BEGIN
+    TABLE PP (*) S 15;
+    ITEM FROM S 15;
+    ITEM LEN S 15;
+    ITEM FIRSTTERM B 1;
+    ITEM POWER S 15;
+    ITEM EE S 15;
+    FIRSTTERM = TRUE;
+    POWER = LEN - 1;
+    FOR I : FROM BY 1 WHILE I < FROM + LEN;
+      BEGIN
+      EE = PP(I);
+      IF EE <> 0;
+        BEGIN
+        IF EE < 0 AND FIRSTTERM;
+          PUTA(SYSOUT, '-', 1);
+        ELSE IF EE < 0;
+          PUTA(SYSOUT, ' - ', 3);
+        ELSE IF NOT FIRSTTERM;
+          PUTA(SYSOUT, ' + ', 3);
+        IF ABS(EE) <> 1 OR POWER = 0;
+          PUTI(SYSOUT, ABS(EE), 0);
+        IF POWER > 0;
+          BEGIN
+          PUTA(SYSOUT, 'x', 1);
+          IF POWER > 1;
+            BEGIN
+            PUTA(SYSOUT, '^', 1);
+            PUTI(SYSOUT, POWER, 0);
+            END
+          END
+        FIRSTTERM = FALSE;
+        END
+      POWER = POWER - 1;
+      END
+    IF FIRSTTERM;
+      PUTA(SYSOUT, '(negative degree)', 0);
+    END
+END
+TERM

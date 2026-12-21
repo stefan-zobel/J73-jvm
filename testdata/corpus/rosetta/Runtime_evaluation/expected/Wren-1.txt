@@ -1,0 +1,11 @@
+$ wren-cli
+\\/"-
+ \_/   wren v0.4.0
+> 20 + 22
+42
+> 5 * 81.sqrt
+45
+> var triple = Fn.new { |x| x * 3 }
+> triple.call(16)
+48
+> 

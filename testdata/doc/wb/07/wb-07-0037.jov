@@ -1,0 +1,3 @@
+ITEM SUBMASK B 4 = 1B'1101';
+        SHIFTL(SUBMASK, 2) returns 1B'0100'
+        SHIFTR(SUBMASK, 3) returns 1B'0001'

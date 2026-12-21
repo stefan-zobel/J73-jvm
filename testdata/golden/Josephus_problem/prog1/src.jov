@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM JOSEPHUS;
+BEGIN
+  "The survivor of N prisoners when every K-th is killed, numbered from 0, by the recurrence
+   J(A) = (J(A-1) + K) MOD A"
+  CONSTANT ITEM NN S 15 = 41;
+  CONSTANT ITEM KK S 15 = 3;
+  ITEM LM S 15;
+  LM = 0;
+  FOR A : 1 BY 1 WHILE A <= NN;
+    LM = (LM + KK) MOD A;
+  PUTA(SYSOUT, 'n = ', 4);
+  PUTI(SYSOUT, NN, 0);
+  PUTA(SYSOUT, ', k = ', 6);
+  PUTI(SYSOUT, KK, 0);
+  PUTA(SYSOUT, ', final survivor: ', 18);
+  PUTI(SYSOUT, LM, 0);
+  ENDREC(SYSOUT);
+END
+TERM

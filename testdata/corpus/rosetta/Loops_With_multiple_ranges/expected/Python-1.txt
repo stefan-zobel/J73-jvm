@@ -1,0 +1,4 @@
+list(_range(x, y, z)) = [5, 3, 1, -1, -3, -5]
+list(_range(-seven, seven, x)) = [-7, -2, 3]
+ sum= 348173
+prod= -793618560

@@ -1,0 +1,69 @@
+Test:
+ 1 North                0.00
+ 2 North by East       16.87
+ 3 North-Northeast     16.88
+ 4 Northeast by North  33.75
+ 5 Northeast           50.62
+ 6 Northeast by East   50.63
+ 7 East-Northeast      67.50
+ 8 East by North       84.37
+ 9 East                84.38
+10 East by South      101.25
+11 East-Southeast     118.12
+12 Southeast by East  118.13
+13 Southeast          135.00
+14 Southeast by South 151.87
+15 South-Southeast    151.88
+16 South by East      168.75
+17 South              185.62
+18 South by West      185.63
+19 South-Southwest    202.50
+20 Southwest by South 219.37
+21 Southwest          219.38
+22 Southwest by West  236.25
+23 West-Southwest     253.12
+24 West by South      253.13
+25 West               270.00
+26 West by North      286.87
+27 West-Northwest     286.88
+28 Northwest by West  303.75
+29 Northwest          320.62
+30 Northwest by North 320.63
+31 North-Northwest    337.50
+32 North by West      354.37
+ 1 North              354.38
+
+Table:
+ #|Compass point     |Abbr|Traditional wind point| Lowest°′ | Middle°′ | Highest°′
+ 1|North             |N   |Tramontana            |354°22.50′|  0°00.00′|  5°37.49′
+ 2|North by East     |NbE |                      |  5°37.50′| 11°15.00′| 16°52.49′
+ 3|North-Northeast   |N-NE|                      | 16°52.50′| 22°30.00′| 28°07.49′
+ 4|Northeast by North|NEbN|                      | 28°07.50′| 33°45.00′| 39°22.49′
+ 5|Northeast         |NE  |Greco or Bora         | 39°22.50′| 45°00.00′| 50°37.49′
+ 6|Northeast by East |NEbE|                      | 50°37.50′| 56°15.00′| 61°52.49′
+ 7|East-Northeast    |E-NE|                      | 61°52.50′| 67°30.00′| 73°07.49′
+ 8|East by North     |EbN |                      | 73°07.50′| 78°45.00′| 84°22.49′
+ 9|East              |E   |Levante               | 84°22.50′| 90°00.00′| 95°37.49′
+10|East by South     |EbS |                      | 95°37.50′|101°15.00′|106°52.49′
+11|East-Southeast    |E-SE|                      |106°52.50′|112°30.00′|118°07.49′
+12|Southeast by East |SEbE|                      |118°07.50′|123°45.00′|129°22.49′
+13|Southeast         |SE  |Sirocco               |129°22.50′|135°00.00′|140°37.49′
+14|Southeast by South|SEbS|                      |140°37.50′|146°15.00′|151°52.49′
+15|South-Southeast   |S-SE|                      |151°52.50′|157°30.00′|163°07.49′
+16|South by East     |SbE |                      |163°07.50′|168°45.00′|174°22.49′
+17|South             |S   |Ostro                 |174°22.50′|180°00.00′|185°37.49′
+18|South by West     |SbW |                      |185°37.50′|191°15.00′|196°52.49′
+19|South-Southwest   |S-SW|                      |196°52.50′|202°30.00′|208°07.49′
+20|Southwest by South|SWbS|                      |208°07.50′|213°45.00′|219°22.49′
+21|Southwest         |SW  |Libeccio              |219°22.50′|225°00.00′|230°37.49′
+22|Southwest by West |SWbW|                      |230°37.50′|236°15.00′|241°52.49′
+23|West-Southwest    |W-SW|                      |241°52.50′|247°30.00′|253°07.49′
+24|West by South     |WbS |                      |253°07.50′|258°45.00′|264°22.49′
+25|West              |W   |Poniente or Zephyrus  |264°22.50′|270°00.00′|275°37.49′
+26|West by North     |WbN |                      |275°37.50′|281°15.00′|286°52.49′
+27|West-Northwest    |W-NW|                      |286°52.50′|292°30.00′|298°07.49′
+28|Northwest by West |NWbW|                      |298°07.50′|303°45.00′|309°22.49′
+29|Northwest         |NW  |Mistral               |309°22.50′|315°00.00′|320°37.49′
+30|Northwest by North|NWbN|                      |320°37.50′|326°15.00′|331°52.49′
+31|North-Northwest   |N-NW|                      |331°52.50′|337°30.00′|343°07.49′
+32|North by West     |NbW |                      |343°07.50′|348°45.00′|354°22.49′

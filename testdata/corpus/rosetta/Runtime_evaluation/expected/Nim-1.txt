@@ -1,0 +1,4 @@
+nim c runtime_eval.nim
+./runtime_eval bar 'exp(bar.float)'
+./runtime_eval foo 'sum(collect(for i in 1..foo+1: i*i))'
+./runtime_eval baz '["hello","dynamic","world"][baz]'

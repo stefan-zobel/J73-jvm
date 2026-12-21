@@ -1,0 +1,20 @@
+julia> function main()
+for i = 1:10
+	println(fannkuch(i))
+end
+end
+# methods for generic function main
+main() at none:2
+
+julia> @time main()
+0
+1
+2
+4
+7
+10
+16
+22
+30
+38
+elapsed time: 0.299617582 seconds

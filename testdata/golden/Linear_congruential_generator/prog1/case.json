@@ -1,0 +1,10 @@
+{
+ "task": "Linear congruential generator",
+ "url": "https://rosettacode.org/wiki/Linear_congruential_generator",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Linear_congruential_generator/a68/linear-congruential-generator",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Each generator keeps its state in a STATIC item of its function (2.1.5), so no union of integer widths is needed; the intermediate values need 62 bits, so the program runs under j73-32 only"
+}

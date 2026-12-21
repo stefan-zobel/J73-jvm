@@ -1,0 +1,2 @@
+Haversine formula
+https://rosettacode.org/wiki/Haversine_formula

@@ -1,0 +1,15 @@
+% python3 anagram_generator.py rosettacode
+coat oersted
+coda rosette
+code rosetta
+coed rosetta
+cetera stood
+create stood
+derate scoot
+doctor tease
+
+% python3 anagram_generator.py The quick brown fox jumps over the lazy dog
+.
+.
+.
+(just you wait, the result will be here any minute now)

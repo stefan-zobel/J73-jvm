@@ -1,0 +1,2 @@
+$ ./dome color_of_screen_pixel.wren
+The color of the pixel at (152, 115) is {255, 163, 0}

@@ -1,0 +1,4 @@
+current values        : '3', 123, 3.12
+char value history    : [0]  '3', [1]  '2', [2]  '1',
+unsigned value history: [0]  123, [1]   12, [2]    1,
+double value history  : [0] 3.12, [1] 2.31, [2] 1.23,

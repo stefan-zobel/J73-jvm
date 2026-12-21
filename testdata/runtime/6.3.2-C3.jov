@@ -1,0 +1,10 @@
+" Run-time constraint 6.3.2/C3 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT632C3;
+BEGIN
+  TYPE COLOR STATUS (V(RED), V(GREEN));
+  ITEM CC COLOR = V(GREEN);
+  ITEM KK S 15 = 1;
+  CC = NEXT(CC, KK);
+END
+TERM

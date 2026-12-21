@@ -1,0 +1,8 @@
+a      : 4
+b      : 5
+a + b  : 9
+a - b  : -1
+a * b  : 20
+a div b: 4
+a mod b: 4
+a ^ b  : 1024

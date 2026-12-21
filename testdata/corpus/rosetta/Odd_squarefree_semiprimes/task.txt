@@ -1,0 +1,2 @@
+Odd squarefree semiprimes
+https://rosettacode.org/wiki/Odd_squarefree_semiprimes

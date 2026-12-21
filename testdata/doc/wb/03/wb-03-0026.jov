@@ -1,0 +1,32 @@
+IF NUMBER < 0 OR NUMBER > = 12;
+
+      COUNT = 0;
+
+ELSE
+
+      IF NUMBER = 1;
+
+            COUNT = COUNT + 1;
+
+      ELSE
+
+            IF NUMBER = 2 OR NUMBER = 3;
+
+                  COUNT = COUNT + 2;
+
+            ELSE
+
+                  IF (NUMBER > = 4 and NUMBER < - 7) OR
+                  NUMBER = 11;
+
+                        COUNT = COUNT + 3;
+
+                  ELSE
+
+                        IF NUMBER = 8 OR NUBMER = 10;
+
+                              COUNT = COUNT + 4;
+
+                        ELSE
+
+                              COUNT = COUNT + 5;

@@ -1,0 +1,4 @@
+(Discards: R B R R B B R R R B B B B R R R B R R B B B B R B R )
+
+Swapping 11
+Yeha! The mathematicians assertion is correct.

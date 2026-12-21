@@ -1,0 +1,2 @@
+foo:SF_PRIVATE+SF_FUNC
+bar:SF_PROC

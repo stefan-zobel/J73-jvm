@@ -1,0 +1,11 @@
+There are:
+16386 twins,
+2900 triplets,
+325 quadruplets, and
+1 quintuplets less than 1000035.
+The last 5 twin primes start with [999371, 999431, 999721, 999763, 999953]
+The last 5 triplet primes start with [997427, 997541, 998071, 998617, 998737]
+The last 5 quadruplet primes start with [977351, 983771, 986131, 990371, 997091]
+The quintuplet primes start with [5]
+There are 48627 unsexy primes less than 1000035.
+The last 10 unsexy primes are: [999853, 999863, 999883, 999907, 999917, 999931, 999961, 999979, 999983, 1000003]

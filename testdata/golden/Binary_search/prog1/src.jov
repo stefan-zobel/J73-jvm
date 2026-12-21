@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM BINSEARCH;
+BEGIN
+  TYPE SORTED TABLE (1:8) S 15;
+  TABLE PRIMES SORTED = 2, 3, 5, 7, 11, 13, 17, 19;
+  ITEM FOUND B 1;
+  ITEM INDX S 15;
+  FOR N : 1 BY 1 WHILE N <= 20;
+    BEGIN
+    BSEARCH(PRIMES, N : FOUND, INDX);
+    PUTI(SYSOUT, N, 0);
+    IF FOUND;
+      PUTA(SYSOUT, ' found at location ', 19);
+    ELSE
+      PUTA(SYSOUT, ' not found, would be inserted at location ', 42);
+    PUTI(SYSOUT, INDX, 0);
+    ENDREC(SYSOUT);
+    END
+
+  "Search VAL in the sorted table AA; INDX is its index, or the index where it would be inserted"
+  PROC BSEARCH (AA, VAL : FOUND, INDX);
+    BEGIN
+    TABLE AA SORTED;
+    ITEM VAL S 15;
+    ITEM FOUND B 1;
+    ITEM INDX S 15;
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    ITEM MID S 15;
+    LOW = LBOUND(AA, 0);
+    HIGH = UBOUND(AA, 0);
+    FOUND = FALSE;
+    WHILE LOW <= HIGH;
+      BEGIN
+      MID = LOW + (HIGH - LOW) / 2;
+      IF AA(MID) > VAL;
+        HIGH = MID - 1;
+      ELSE IF AA(MID) < VAL;
+        LOW = MID + 1;
+      ELSE
+        BEGIN
+        FOUND = TRUE;
+        INDX = MID;
+        RETURN;
+        END
+      END
+    INDX = LOW;
+    END
+END
+TERM

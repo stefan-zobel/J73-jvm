@@ -1,0 +1,8 @@
+{
+ "task": "Evaluate binomial coefficients",
+ "url": "https://rosettacode.org/wiki/Evaluate_binomial_coefficients",
+ "name": "evaluate-binomial-coefficients",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

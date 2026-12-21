@@ -1,0 +1,19 @@
+Number of video screens: 1
+
+Full screen display is supported: true
+
+This screen has number of configurations: 1
+Configuration supports translucency: true
+
+This screen has 11 modes of operation
+640 X 480 with refresh rate 60 Hz
+800 X 600 with refresh rate 60 Hz
+1024 X 768 with refresh rate 60 Hz
+1128 X 634 with refresh rate 60 Hz
+1280 X 720 with refresh rate 60 Hz
+1280 X 1024 with refresh rate 60 Hz
+1366 X 768 with refresh rate 60 Hz
+1600 X 900 with refresh rate 60 Hz
+1680 X 1050 with refresh rate 60 Hz
+1760 X 990 with refresh rate 60 Hz
+1920 X 1080 with refresh rate 60 Hz

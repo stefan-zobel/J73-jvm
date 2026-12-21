@@ -1,0 +1,2 @@
+Vector         : [1, 2, 3, -1, -2, -3]
+Sum of squares : 28

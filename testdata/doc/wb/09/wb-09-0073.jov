@@ -1,0 +1,2 @@
+   OVERLAY POS(6002) : TIME, W 1, SPEED
+                     : DISTANCE, DIM;

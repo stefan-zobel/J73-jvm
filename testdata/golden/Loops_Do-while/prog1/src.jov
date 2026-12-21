@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM DOWHILE;
+BEGIN
+  "The body runs before the test: the loop prints the value and then tests whether it is a
+   multiple of 6. The values are printed as ALGOL 68 prints integers, signed in 11 columns, and
+   the output has no record end."
+  ITEM VALUE S 15 = 0;
+
+  FOR K : 1 BY 1;
+    BEGIN
+    VALUE = VALUE + 1;
+    PUTX(SYSOUT, 9);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, VALUE, 0);
+    IF VALUE MOD 6 = 0;
+      EXIT;
+    END
+END
+TERM

@@ -1,0 +1,11 @@
+C:\rosettaCode>xPather.exe testXML.xml //price
+Value 1: 14.50
+Value 2: 23.99
+Value 3: 4.95
+Value 4: 3.56
+
+C:\rosettaCode>xPather.exe testXML.xml //name
+Value 1: Invisibility Cream
+Value 2: Levitation Salve
+Value 3: Blork and Freen Instameal
+Value 4: Grob winglets

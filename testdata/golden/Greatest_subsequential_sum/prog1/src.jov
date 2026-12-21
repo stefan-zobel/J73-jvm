@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM GREATESTSUM;
+BEGIN
+  "The run of consecutive entries with the greatest sum, found by trying every run. The output
+   has a blank before each number and no record end."
+  TABLE AA (1:11) S 15 = -1, -2, 3, 5, 6, -2, -1, 4, -4, 2, -1;
+  ITEM SUM S 15;
+  ITEM BEGINMAX S 15 = 0;
+  ITEM ENDMAX S 15 = -1;
+  ITEM MAXSUM S 15 = 0;
+
+  FOR B : 1 BY 1 WHILE B <= 11;
+    BEGIN
+    SUM = 0;
+    FOR E : B BY 1 WHILE E <= 11;
+      BEGIN
+      SUM = SUM + AA(E);
+      IF SUM > MAXSUM;
+        BEGIN
+        MAXSUM = SUM;
+        BEGINMAX = B;
+        ENDMAX = E;
+        END
+      END
+    END
+  FOR I : BEGINMAX BY 1 WHILE I <= ENDMAX;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, AA(I), 0);
+    END
+END
+TERM

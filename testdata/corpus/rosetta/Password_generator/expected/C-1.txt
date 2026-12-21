@@ -1,0 +1,7 @@
+./password
+5zK@
+
+./password -c 3 -l 10
+L=C17QQn<$
+uyC;X5kc76
+D8Yw.827$]

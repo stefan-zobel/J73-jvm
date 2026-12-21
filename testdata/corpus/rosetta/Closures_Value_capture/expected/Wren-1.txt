@@ -1,0 +1,9 @@
+Function #0:  0
+Function #1:  1
+Function #2:  4
+Function #3:  9
+Function #4:  16
+Function #5:  25
+Function #6:  36
+Function #7:  49
+Function #8:  64

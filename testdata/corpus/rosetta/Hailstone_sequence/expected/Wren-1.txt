@@ -1,0 +1,8 @@
+For the Hailstone sequence starting with n = 27:
+   Number of elements  = 112
+   First four elements = [27, 82, 41, 124]
+   Final four elements = [8, 4, 2, 1]
+
+The Hailstone sequence for n < 100,000 with the longest length is:
+   Longest = 77031
+   Length  = 351

@@ -1,0 +1,114 @@
+START !COMPOOL ('J73IO');
+PROGRAM MAGICSQUARES;
+BEGIN
+  CONSTANT ITEM MAXORDER S 15 = 7;
+  TABLE SQUARE (1:MAXORDER, 1:MAXORDER);
+    ITEM CELL S 15;
+  ITEM ORDER S 15;
+
+  FOR N : 1 BY 2 WHILE N <= 7;
+    PRINTMAGIC(N);
+
+  "Fill the first ORDER rows and columns of SQUARE with a magic square"
+  "of odd order ORDER (Siamese method). Rows are the first index."
+  PROC CREATE (ORD);
+    BEGIN
+    ITEM ORD S 15;
+    ITEM XX S 15;
+    ITEM YY S 15;
+    ITEM NEXTX S 15;
+    ITEM NEXTY S 15;
+    ORDER = ORD;
+    FOR I : 1 BY 1 WHILE I <= ORDER;
+      FOR J : 1 BY 1 WHILE J <= ORDER;
+        CELL(I, J) = 0;
+    XX = (ORDER + 1) / 2;
+    YY = 1;
+    FOR I : 1 BY 1 WHILE I <= ORDER ** 2;
+      BEGIN
+      CELL(YY, XX) = I;
+      NEXTX = INC(XX);
+      NEXTY = DEC(YY);
+      IF CELL(NEXTY, NEXTX) = 0;
+        BEGIN
+        XX = NEXTX;
+        YY = NEXTY;
+        END
+      ELSE
+        YY = INC(YY);
+      END
+    END
+
+  PROC INC (CO) S 15;
+    BEGIN
+    ITEM CO S 15;
+    IF CO = ORDER;
+      INC = 1;
+    ELSE
+      INC = CO + 1;
+    END
+
+  PROC DEC (CO) S 15;
+    BEGIN
+    ITEM CO S 15;
+    IF CO = 1;
+      DEC = ORDER;
+    ELSE
+      DEC = CO - 1;
+    END
+
+  "The number of decimal digits of NN (NN >= 0)."
+  PROC DIGITS (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    ITEM REST S 15;
+    ITEM DD S 15;
+    DD = 1;
+    REST = NN;
+    WHILE REST >= 10;
+      BEGIN
+      DD = DD + 1;
+      REST = REST / 10;
+      END
+    DIGITS = DD;
+    END
+
+  "Print the square, each number right-justified in a column one"
+  "character wider than the largest number."
+  PROC UNPARSE;
+    BEGIN
+    ITEM COLSIZE S 15;
+    COLSIZE = DIGITS(ORDER ** 2) + 1;
+    FOR Y : 1 BY 1 WHILE Y <= ORDER;
+      BEGIN
+      FOR X : 1 BY 1 WHILE X <= ORDER;
+        PUTI(SYSOUT, CELL(Y, X), COLSIZE);
+      ENDREC(SYSOUT);
+      END
+    END
+
+  "The sum of the first row."
+  PROC MAGICNUMBER S 15;
+    BEGIN
+    ITEM SUM S 15;
+    SUM = 0;
+    FOR X : 1 BY 1 WHILE X <= ORDER;
+      SUM = SUM + CELL(1, X);
+    MAGICNUMBER = SUM;
+    END
+
+  PROC PRINTMAGIC (ORD);
+    BEGIN
+    ITEM ORD S 15;
+    CREATE(ORD);
+    PUTA(SYSOUT, 'Magic square of order ', 22);
+    PUTI(SYSOUT, ORDER, 0);
+    PUTA(SYSOUT, ' with magic number ', 19);
+    PUTI(SYSOUT, MAGICNUMBER, 0);
+    PUTA(SYSOUT, ': ', 2);
+    ENDREC(SYSOUT);
+    UNPARSE;
+    ENDREC(SYSOUT);
+    END
+END
+TERM

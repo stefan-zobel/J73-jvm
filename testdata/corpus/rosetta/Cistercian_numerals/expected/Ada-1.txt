@@ -1,0 +1,89 @@
+How large would you like your Cistercian numerals?
+(You must supply an odd number greater than 5)
+> 8
+The Cistercian representation of 0 is:
+         
+    X    
+    X    
+    X    
+    X    
+    X    
+    X    
+    X    
+         
+
+The Cistercian representation of 1 is:
+         
+    XXXX 
+    X    
+    X    
+    X    
+    X    
+    X    
+    X    
+         
+
+The Cistercian representation of 20 is:
+         
+    X    
+    X    
+ XXXX    
+    X    
+    X    
+    X    
+    X    
+         
+
+The Cistercian representation of 300 is:
+         
+    X    
+    X    
+    X    
+    X    
+    X  X 
+    X X  
+    XX   
+         
+
+The Cistercian representation of 4000 is:
+         
+    X    
+    X    
+    X    
+    X    
+   XX    
+  X X    
+ X  X    
+         
+
+The Cistercian representation of 5555 is:
+         
+ XXXXXXX 
+  X X X  
+   XXX   
+    X    
+   XXX   
+  X X X  
+ XXXXXXX 
+         
+
+The Cistercian representation of 6789 is:
+         
+ X  XXXX 
+ X  X  X 
+ XXXXXXX 
+    X    
+ X  X  X 
+ X  X  X 
+ X  XXXX 
+         
+
+The Cistercian representation of 1983 is:
+         
+ X  XX   
+ X  X X  
+ XXXX  X 
+    X    
+    XXXX 
+    X  X 
+ XXXXXXX 

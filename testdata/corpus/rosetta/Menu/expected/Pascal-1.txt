@@ -1,0 +1,17 @@
+$ bin/menu 
+ 1) fee fie
+ 2) huff and puff
+ 3) mirror mirror
+ 4) tick tock
+Make your choice: abc
+ 1) fee fie
+ 2) huff and puff
+ 3) mirror mirror
+ 4) tick tock
+Make your choice: 99
+ 1) fee fie
+ 2) huff and puff
+ 3) mirror mirror
+ 4) tick tock
+Make your choice: 3
+You chose: mirror mirror

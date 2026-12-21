@@ -1,0 +1,2 @@
+s1 and s2 are same object = true
+I'm a singleton.

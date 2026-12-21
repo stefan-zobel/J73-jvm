@@ -1,0 +1,31 @@
+Harmonic number 1 = 1
+Harmonic number 2 = 3/2
+Harmonic number 3 = 11/6
+Harmonic number 4 = 25/12
+Harmonic number 5 = 137/60
+Harmonic number 6 = 49/20
+Harmonic number 7 = 363/140
+Harmonic number 8 = 761/280
+Harmonic number 9 = 7129/2520
+Harmonic number 10 = 7381/2520
+Harmonic number 11 = 83711/27720
+Harmonic number 12 = 86021/27720
+Harmonic number 13 = 1145993/360360
+Harmonic number 14 = 1171733/360360
+Harmonic number 15 = 1195757/360360
+Harmonic number 16 = 2436559/720720
+Harmonic number 17 = 42142223/12252240
+Harmonic number 18 = 14274301/4084080
+Harmonic number 19 = 275295799/77597520
+Harmonic number 20 = 55835135/15519504
+Harmonic number 100 = 14466636279520351160221518043104131447711/2788815009188499086581352357412492142272
+Position of first term > 1 is 2
+Position of first term > 2 is 4
+Position of first term > 3 is 11
+Position of first term > 4 is 31
+Position of first term > 5 is 83
+Position of first term > 6 is 227
+Position of first term > 7 is 616
+Position of first term > 8 is 1674
+Position of first term > 9 is 4550
+Position of first term > 10 is 12367

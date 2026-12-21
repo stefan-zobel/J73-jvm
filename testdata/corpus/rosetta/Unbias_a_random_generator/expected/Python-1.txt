@@ -1,0 +1,8 @@
+Biased(3)  = Stats(count1=331800, count0=668200, percent=33.18)
+  Unbiased = Stats(count1=499740, count0=500260, percent=49.973999999999997)
+Biased(4)  = Stats(count1=249770, count0=750230, percent=24.977)
+  Unbiased = Stats(count1=499707, count0=500293, percent=49.970700000000001)
+Biased(5)  = Stats(count1=199764, count0=800236, percent=19.976400000000002)
+  Unbiased = Stats(count1=499456, count0=500544, percent=49.945599999999999)
+Biased(6)  = Stats(count1=167561, count0=832439, percent=16.7561)
+  Unbiased = Stats(count1=499963, count0=500037, percent=49.996299999999998)

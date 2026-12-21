@@ -1,0 +1,3 @@
+     ITEM IVY STATIC STATUS
+         (V(ENGLISH),V(GRAPE),
+          V(POISON)) = V(ENGLISH);

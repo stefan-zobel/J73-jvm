@@ -1,0 +1,8 @@
+{
+ "task": "Count in octal",
+ "url": "https://rosettacode.org/wiki/Count_in_octal",
+ "name": "count-in-octal",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

@@ -1,0 +1,12 @@
+Top 10 words
+Rank  Count Word
+1 41039 the
+2 19951 of
+3 14942 and
+4 14527 a
+5 13941 to
+6 11209 in
+7 9646  he
+8 8620  was
+9 7922  that
+10  6659  it

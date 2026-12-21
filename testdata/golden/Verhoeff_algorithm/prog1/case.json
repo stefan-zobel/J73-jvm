@@ -1,0 +1,10 @@
+{
+ "task": "Verhoeff algorithm",
+ "url": "https://rosettacode.org/wiki/Verhoeff_algorithm",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Verhoeff_algorithm/a68/verhoeff-algorithm",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The tables are two-dimensional tables with presets in row order (2.1.6)"
+}

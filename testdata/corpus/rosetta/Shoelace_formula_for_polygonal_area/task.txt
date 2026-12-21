@@ -1,0 +1,2 @@
+Shoelace formula for polygonal area
+https://rosettacode.org/wiki/Shoelace_formula_for_polygonal_area

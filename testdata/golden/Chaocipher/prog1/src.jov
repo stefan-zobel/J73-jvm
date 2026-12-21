@@ -1,0 +1,87 @@
+START !COMPOOL ('J73IO');
+PROGRAM CHAO;
+BEGIN
+  "Chaocipher: two alphabets that are permuted after every letter."
+  CONSTANT ITEM PLAIN C 28 = 'WELLDONEISBETTERTHANWELLSAID';
+  ITEM CIPHER C 28;
+  ITEM RECOVERED C 28;
+  PUTA(SYSOUT, 'The original plaintext is : ', 28);
+  PUTA(SYSOUT, PLAIN, 28);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The left and right alphabets after each permutation during encryption are:', 0);
+  ENDREC(SYSOUT);
+  CHAOS(PLAIN, TRUE, TRUE : CIPHER);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The cipher text is : ', 21);
+  PUTA(SYSOUT, CIPHER, 28);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  CHAOS(CIPHER, FALSE, FALSE : RECOVERED);
+  PUTA(SYSOUT, 'The recovered plaintext is : ', 29);
+  PUTA(SYSOUT, RECOVERED, 28);
+  ENDREC(SYSOUT);
+
+  "SS rotated so that its character II (counted from 1) comes first"
+  PROC ROTATE (SS, II : RR);
+    BEGIN
+    ITEM SS C 26;
+    ITEM II S 15;
+    ITEM RR C 26;
+    FOR K : 0 BY 1 WHILE K < 26;
+      BYTE(RR, K, 1) = BYTE(SS, (II - 1 + K) MOD 26, 1);
+    END
+
+  "SS with its character FROMPOS (counted from 1) moved to position 14"
+  PROC TOMIDDLE (SS, FROMPOS : RR);
+    BEGIN
+    ITEM SS C 26;
+    ITEM FROMPOS S 15;
+    ITEM RR C 26;
+    RR = SS;
+    FOR K : FROMPOS BY 1 WHILE K < 14;
+      BYTE(RR, K - 1, 1) = BYTE(SS, K, 1);
+    BYTE(RR, 13, 1) = BYTE(SS, FROMPOS - 1, 1);
+    END
+
+  PROC CHAOS (TEXT, ENCRYPT, SHOW : OUT);
+    BEGIN
+    ITEM TEXT C 28;
+    ITEM ENCRYPT B 1;
+    ITEM SHOW B 1;
+    ITEM OUT C 28;
+    ITEM LEFT C 26;
+    ITEM RIGHT C 26;
+    ITEM TMP C 26;
+    ITEM IDX S 15;
+    LEFT = 'HXUCZVAMDSLKPEFJRIGTWOBNYQ';
+    RIGHT = 'PTLNBQDEOYSFAVZKGJRIHWXUMC';
+    FOR K : 0 BY 1 WHILE K < 28;
+      BEGIN
+      IF SHOW;
+        BEGIN
+        PUTA(SYSOUT, LEFT, 26);
+        PUTA(SYSOUT, '  ', 2);
+        PUTA(SYSOUT, RIGHT, 26);
+        ENDREC(SYSOUT);
+        END
+      FOR J : 0 BY 1 WHILE J < 26;
+        IF (ENCRYPT AND BYTE(RIGHT, J, 1) = BYTE(TEXT, K, 1))
+            OR ((NOT ENCRYPT) AND BYTE(LEFT, J, 1) = BYTE(TEXT, K, 1));
+          IDX = J + 1;
+      IF ENCRYPT;
+        BYTE(OUT, K, 1) = BYTE(LEFT, IDX - 1, 1);
+      ELSE
+        BYTE(OUT, K, 1) = BYTE(RIGHT, IDX - 1, 1);
+      IF K = 27;
+        EXIT;
+      ROTATE(LEFT, IDX : TMP);
+      TOMIDDLE(TMP, 2 : LEFT);
+      ROTATE(RIGHT, IDX : TMP);
+      ROTATE(TMP, 2 : RIGHT);
+      TOMIDDLE(RIGHT, 3 : TMP);
+      RIGHT = TMP;
+      END
+    END
+END
+TERM

@@ -1,0 +1,2 @@
+Arithmetic numbers
+https://rosettacode.org/wiki/Arithmetic_numbers

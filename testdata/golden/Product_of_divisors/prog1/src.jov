@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIVISORPRODUCT;
+BEGIN
+  "The product of the divisors of n = 1 .. 50, five to a line in columns of ten, by a sieve
+   that multiplies each number by its divisors."
+  TABLE DIVIS (1:50) S 31;
+
+  FOR I : 1 BY 1 WHILE I <= 50;
+    DIVIS(I) = 1;
+  FOR I : 2 BY 1 WHILE I <= 50;
+    FOR J : I BY I WHILE J <= 50;
+      DIVIS(J) = DIVIS(J) * I;
+  FOR I : 1 BY 1 WHILE I <= 50;
+    BEGIN
+    PUTI(SYSOUT, DIVIS(I), 10);
+    IF I MOD 5 = 0;
+      ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,23 @@
+Earliest difference > 10 between adjacent prime gap starting primes:
+Gap 4 starts at 7, gap 6 starts at 23, difference is 16.
+
+Earliest difference > 100 between adjacent prime gap starting primes:
+Gap 14 starts at 113, gap 16 starts at 1831, difference is 1718.
+
+Earliest difference > 1000 between adjacent prime gap starting primes:
+Gap 14 starts at 113, gap 16 starts at 1831, difference is 1718.
+
+Earliest difference > 10000 between adjacent prime gap starting primes:
+Gap 36 starts at 9551, gap 38 starts at 30593, difference is 21042.
+
+Earliest difference > 100000 between adjacent prime gap starting primes:
+Gap 70 starts at 173359, gap 72 starts at 31397, difference is 141962.
+
+Earliest difference > 1000000 between adjacent prime gap starting primes:
+Gap 100 starts at 396733, gap 102 starts at 1444309, difference is 1047576.
+
+Earliest difference > 10000000 between adjacent prime gap starting primes:
+Gap 148 starts at 2010733, gap 150 starts at 13626257, difference is 11615524.
+
+Earliest difference > 100000000 between adjacent prime gap starting primes:
+Gap 198 starts at 46006769, gap 200 starts at 378043979, difference is 332037210.

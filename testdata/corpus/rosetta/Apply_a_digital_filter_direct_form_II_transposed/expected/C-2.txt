@@ -1,0 +1,2 @@
+C:\rosettaCode>filterSignal.exe signalData.txt signalOut1.txt
+Filtered signal written to signalOut1.txt

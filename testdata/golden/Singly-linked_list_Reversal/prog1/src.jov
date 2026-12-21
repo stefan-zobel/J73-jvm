@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM LISTREVERSE;
+BEGIN
+  "The list is printed while a reversed copy is built in front of REVERSE. J73 has no heap, so
+   the nodes of the copy are taken in turn from the table SPARE; all nodes are entries of the
+   table type NODE and are linked by typed pointers (6.3.1, 6.1)."
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VALUE C 6;
+    ITEM LINK P NODE;
+    END
+  TABLE POOL (1:6) NODE;
+  TABLE SPARE (1:6) NODE;
+  CONSTANT TABLE WORDS (1:6) C 6 = 'Big', 'fjords', 'vex', 'quick', 'waltz', 'nymph';
+  ITEM CURSOR P NODE;
+  ITEM REVERSE P NODE;
+  ITEM FRESH P NODE;
+  ITEM USED S 15;
+
+  FOR J : LBOUND(WORDS, 0) BY 1 WHILE J <= UBOUND(WORDS, 0);
+    BEGIN
+    CURSOR = LOC(POOL(J));
+    VALUE @ CURSOR = WORDS(J);
+    IF J < 6;
+      LINK @ CURSOR = LOC(POOL(J + 1));
+    ELSE
+      LINK @ CURSOR = NULL;
+    END
+  CURSOR = LOC(POOL(1));
+  REVERSE = NULL;
+  USED = 0;
+  WHILE CURSOR <> NULL;
+    BEGIN
+    USED = USED + 1;
+    FRESH = LOC(SPARE(USED));
+    VALUE @ FRESH = VALUE @ CURSOR;
+    LINK @ FRESH = REVERSE;
+    REVERSE = FRESH;
+    PUTA(SYSOUT, VALUE @ CURSOR, 0);
+    PUTX(SYSOUT, 1);
+    CURSOR = LINK @ CURSOR;
+    END
+  ENDREC(SYSOUT);
+  CURSOR = REVERSE;
+  WHILE CURSOR <> NULL;
+    BEGIN
+    PUTA(SYSOUT, VALUE @ CURSOR, 0);
+    PUTX(SYSOUT, 1);
+    CURSOR = LINK @ CURSOR;
+    END
+  ENDREC(SYSOUT);
+END
+TERM

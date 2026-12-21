@@ -1,0 +1,3 @@
+:> ./FactorsMersenneNumber
+Enter the exponent of the Mersenne number (suggestion: 929): 929
+M929 (2**929 - 1) has the factor: 13007

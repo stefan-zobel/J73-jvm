@@ -1,0 +1,18 @@
+PROC GETCHAR (STRING, INDEX) C;
+
+       BEGIN
+
+       ITEM STRING C *;
+
+       ITEM INDEX U;
+
+       FOR INDEX : INDEX BY 1 WHILE BYTE (STRING, INDEX, 1) =
+       ' ';
+
+              BEGIN
+
+              END
+
+       GET CHAR = BYTE (STRING, INDEX, 1);
+
+       END

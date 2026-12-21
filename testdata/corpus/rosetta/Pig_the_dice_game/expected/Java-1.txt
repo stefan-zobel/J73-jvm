@@ -1,0 +1,34 @@
+ Player 0: (0, 0) Rolling? (y/n) y 
+ Rolled 3
+ Player 0: (0, 3) Rolling? (y/n) Y
+ Rolled 5
+ Player 0: (0, 8) Rolling? (y/n) 
+ Rolled 2
+ Player 0: (0, 10) Rolling? (y/n) n
+ Sticking with 10
+
+ Player 1: (0, 0) Rolling? (y/n) 
+ Rolled 1
+ Bust! You lose 0 but keep 0
+
+ Player 0: (10, 0) Rolling? (y/n) 
+ Rolled 1
+ Bust! You lose 0 but keep 10
+
+ Player 1: (0, 0) Rolling? (y/n) 
+ Rolled 4
+ Player 1: (0, 4) Rolling? (y/n) 
+ Rolled 5
+ Player 1: (0, 9) Rolling? (y/n) 
+ Rolled 1
+ Bust! You lose 9 but keep 0
+
+(...)
+
+ Player 1: (96, 0) Rolling? (y/n) 
+ Rolled 4
+ Player 1: (96, 4) Rolling? (y/n) 
+ Rolled 2
+ Player 1: (96, 6) Rolling? (y/n) n
+
+Player 1 wins with a score of 102

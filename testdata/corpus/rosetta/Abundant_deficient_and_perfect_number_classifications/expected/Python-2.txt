@@ -1,0 +1,4 @@
+Size of each sub-class of integers drawn from [1..20000]:
+ Deficient -> 15043
+   Perfect -> 4
+  Abundant -> 4953

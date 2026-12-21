@@ -1,0 +1,31 @@
+START !COMPOOL ('J73IO');
+PROGRAM ERDOSNIC;
+BEGIN
+  "The divisors I of every J are added to SUMS(J) in increasing order. If
+   SUMS(J) = J before the divisor I is added, J is the sum of its first
+   COUNTS(J) divisors, and as I is not yet in the sum, J is not perfect."
+  CONSTANT ITEM LIMIT S 31 = 2000000;
+  TABLE SUMS (0:LIMIT) S 31;
+  TABLE COUNTS (0:LIMIT) S 31;
+  FOR J : 0 BY 1 WHILE J <= LIMIT;
+    BEGIN
+    SUMS(J) = 1;
+    COUNTS(J) = 1;
+    END
+  FOR I : 2 BY 1 WHILE I <= LIMIT / 2;
+    FOR J : I + I BY I WHILE J <= LIMIT;
+      BEGIN
+      IF SUMS(J) = J;
+        BEGIN
+        PUTI(SYSOUT, J, 8);
+        PUTA(SYSOUT, ' equals the sum of its first', 0);
+        PUTX(SYSOUT, 1);
+        PUTI(SYSOUT, COUNTS(J), 0);
+        PUTA(SYSOUT, ' divisors', 0);
+        ENDREC(SYSOUT);
+        END
+      SUMS(J) = SUMS(J) + I;
+      COUNTS(J) = COUNTS(J) + 1;
+      END
+END
+TERM

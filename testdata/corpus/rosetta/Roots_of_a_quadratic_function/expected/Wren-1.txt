@@ -1,0 +1,5 @@
+coefficients: 1, -2, 1 -> one real root: 1
+coefficients: 1, 0, 1 -> two complex roots: 0 + i and 0 - i
+coefficients: 1, -10, 1 -> two real roots: 9.8989794855664 and 0.10102051443364
+coefficients: 1, -1000, 1 -> two real roots: 999.998999999 and 0.001000001000002
+coefficients: 1, -1000000000, 1 -> two real roots: 1000000000 and 1e-09

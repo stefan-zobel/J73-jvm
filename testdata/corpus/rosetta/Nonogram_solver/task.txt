@@ -1,0 +1,2 @@
+Nonogram solver
+https://rosettacode.org/wiki/Nonogram_solver

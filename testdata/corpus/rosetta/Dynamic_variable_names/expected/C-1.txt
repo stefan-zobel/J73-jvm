@@ -1,0 +1,9 @@
+Enter: pi=3.141592
+Enter: e=2.718281
+Enter: pi
+pi = 3.141592
+Enter: e
+e = 2.718281
+Enter: pie
+pie = NAN
+Enter:

@@ -1,0 +1,7 @@
+Playing Bulls & Cows with 4 unique digits
+
+Guess  1 is 1549. Answer (Bulls, cows)? 0,0
+Guess  2 is 3627. Answer (Bulls, cows)? 1,0
+Bad scoring? nothing fits those scores you gave:
+  1549 -> (0, 0)
+  3627 -> (1, 0)

@@ -1,0 +1,12 @@
+TABLE SAMPLE(1 : 3) W 2;
+        BEGIN
+        ITEM TEST U 3 POS(0, 0);
+        ITEM GUESS U 4 POS(6, 0);
+        ITEM RESULT B POS(15, 0);
+        CASE RESULT
+              BEGIN
+              (TRUE)  :  ITEM TCOUNT U 5 POS(0, 1);
+                         ITEM AVE U 3 POS(5, 1);
+              (FALSE) :  ITEM FCOUNT U 4 POS(12, 1);
+              END
+        END

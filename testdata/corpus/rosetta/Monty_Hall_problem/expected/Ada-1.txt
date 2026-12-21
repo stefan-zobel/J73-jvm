@@ -1,0 +1,2 @@
+Stay : count 34308 = 34.31%
+Switch : count 65695 = 65.69%

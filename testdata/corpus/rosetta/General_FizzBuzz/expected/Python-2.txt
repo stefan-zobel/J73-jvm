@@ -1,0 +1,24 @@
+>>> mods = [
+...   (4, 'Four '),
+...   (6, 'six '),
+...   (2, 'Two '),
+...   (8, 'eight... '),
+...   (6, 'HA! SIX!'),
+... ]
+>>> print(fizzbuzz(16, mods))
+1
+Two 
+3
+Four Two 
+5
+six Two HA! SIX!
+7
+Four Two eight... 
+9
+Two 
+11
+Four six Two HA! SIX!
+13
+Two 
+15
+Four Two eight... 

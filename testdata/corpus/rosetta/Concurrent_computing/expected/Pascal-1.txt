@@ -1,0 +1,8 @@
+   Enjoy    4  16 0
+    Code    0  22 0
+    Code    1  32 0
+ Rosetta    7 117 0
+   Enjoy    2 137 0
+    Code    6 214 0
+    Code    5 252 0
+   Enjoy    3 299 0

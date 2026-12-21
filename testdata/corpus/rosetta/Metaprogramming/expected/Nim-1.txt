@@ -1,0 +1,23 @@
+StmtList
+  IfStmt
+    ElifBranch
+      Ident !"x"
+      StmtList
+        IfStmt
+          ElifBranch
+            Ident !"y"
+            StmtList
+              Ident !"p0"
+          Else
+            StmtList
+              Ident !"p1"
+    Else
+      StmtList
+        IfStmt
+          ElifBranch
+            Ident !"y"
+            StmtList
+              Ident !"p2"
+          Else
+            StmtList
+              Ident !"p3"

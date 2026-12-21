@@ -1,0 +1,17 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "1.1",
+  "2.5",
+  "2.5.1",
+  "2.5.2",
+  "9.1"
+ ],
+ "units": [
+  "SHARED.jov"
+ ],
+ "note": "A compool with REF declarations, a constant and a define; a procedure module with DEF data and DEF procedures; a main program module that imports the compool and reaches a further DEF item with its own REF. The expected output follows from the arithmetic of the program."
+}

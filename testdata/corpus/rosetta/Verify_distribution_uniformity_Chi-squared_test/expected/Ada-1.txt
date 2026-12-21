@@ -1,0 +1,4 @@
+$ ./Test_Chi_Square 199809 200665 199607 200270 199649  
+Degrees of Freedom: 4, Distance:      4.15; (apparently uniform)
+$ ./Test_Chi_Square 522573 244456 139979 71531 21461
+Degrees of Freedom: 4, Distance: 790063.28; (deviates significantly from uniform)

@@ -1,0 +1,7 @@
+US0378331005 : valid
+US0373831005 : wrong checksum
+U50378331005 : wrong country
+US03378331005 : wrong length
+AU0000XVGZA3 : valid
+AU0000VXGZA3 : valid
+FR0000988040 : valid

@@ -1,0 +1,2 @@
+Approximate equality
+https://rosettacode.org/wiki/Approximate_equality

@@ -1,0 +1,10 @@
+empty? true
+push black
+empty? false
+black popped
+pushing blue
+pushing red
+pushing green
+blue popped
+red popped
+green popped

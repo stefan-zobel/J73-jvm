@@ -1,0 +1,16 @@
+200 204 206 208 320 322 324 325 326 328 510 512 514 515 516 518 530 532 534 535 536 538 620 622 624 625 626 628 840 842 844 845 846 848 890
+
+the 600.th unprimable number: 5242
+
+lowest digit 0 found first     200
+lowest digit 1 found first  595631
+lowest digit 2 found first     322
+lowest digit 3 found first 1203623
+lowest digit 4 found first     204
+lowest digit 5 found first     325
+lowest digit 6 found first     206
+lowest digit 7 found first  872897
+lowest digit 8 found first     208
+lowest digit 9 found first  212159
+
+There are 298326 unprimable numbers upto 1203630

@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM POINTERSB;
+BEGIN
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VALUE S 31;
+    ITEM LINK P NODE;
+    END
+  CONSTANT ITEM MAXN S 31 = 1000;
+  TABLE POOL (1 : MAXN) NODE;
+  ITEM HEAD P NODE;
+  ITEM PP P NODE;
+  ITEM ROUNDS S 31;
+  ITEM SUM S 63 = 0;
+  ROUNDS = ARGN(2000);
+  HEAD = NULL;
+  FOR I : 1 BY 1 WHILE I <= MAXN;
+    BEGIN
+    VALUE @ (LOC(POOL(I))) = I;
+    LINK @ (LOC(POOL(I))) = HEAD;
+    HEAD = LOC(POOL(I));
+    END
+  FOR R : 1 BY 1 WHILE R <= ROUNDS;
+    BEGIN
+    PP = HEAD;
+    WHILE PP <> NULL;
+      BEGIN
+      SUM = SUM + VALUE @ PP;
+      PP = LINK @ PP;
+      END
+    END
+  PUTI(SYSOUT, SUM, 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

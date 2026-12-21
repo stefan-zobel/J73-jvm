@@ -1,0 +1,149 @@
+//Busy Beaver 5 state 2-symbol
+
+program project1;
+uses
+ Classes, sysutils;
+
+type
+
+ TCurrent = record
+   state : string;
+   input : char;
+ end;
+
+ TMovesTo = record
+   state : string;
+   output : char;
+   moves : char;
+ end;
+
+ var
+   C:TCurrent;
+   M:TMovesTo;
+   Tape, Rules : TStringList;
+   TP:integer; // TP = Tape position
+   Blank : char;
+   FinalState , InitialState, R: string;
+   ST, ET: TDateTime;
+   j, Count:integer;
+
+Function ApplyRule(C:TCurrent):TMovesTo;
+var
+  x,k:integer;
+begin
+  //Find the appropriate rule (given the state and input) and get the result
+  For k:= 0 to Rules.Count-1 do
+  begin
+     If (k mod 5 = 0) and (Rules[k] = C.state) and (Rules[k+1] = C.input) then
+     begin
+        with result do
+        begin
+           output := Rules[k+2][1];
+           moves := Rules[k+3][1];
+           state := Rules[k+4];
+        end;
+     end;
+  end;
+end;
+
+Procedure ChangeTape(var TapePosition:integer; N:TMovesTo);
+begin
+   Tape[TapePosition]:=N.output;
+   Case N.moves of
+   'l':begin
+         TapePosition := TapePosition-1;
+       end;
+   'r':begin
+         TapePosition := TapePosition+1;
+       end;
+   end;
+end;
+
+function GetInput(TapePosition:integer):char;
+begin
+  Result:=Tape[TapePosition][1];
+end;
+
+procedure ShowResult;
+var
+  k:integer;
+begin
+  writeln('Current State  :',C.state);
+  writeln('Input          :',C.input);
+  write(' Tape ');
+  For k:= 0 to Tape.count-1 do
+  begin
+     write(Tape[k]);
+  end;
+  writeln;
+  writeln('New    State  :',M.state);
+  writeln('Tape position :',TP);
+  writeln('-----------------------');
+end;
+
+begin
+  writeln('Universal Turing Machine');
+  writeln('------------------------');
+
+  //Number of steos and time taken
+  Count:=0;
+  ST:=Time;
+
+  //Set up the rules
+  Rules := TStringList.create;
+  R:='A, 0, 1, right, B,A, 1, 1, left, C, B, 0, 1, right, C,B, 1, 1, right, B,C, 0, 1, right, D,C, 1, 0, left, E,D, 0, 1, left, A,D, 1, 1, left, D,E, 0, 1, stay, H,E, 1, 0, left, A';
+  Rules.CommaText := R;
+  InitialState := 'A';
+  FinalState := 'H';
+  Blank := '0';
+
+  //Set up the blank tape
+  Tape:=TStringList.create;
+  For j:= 1 to  15000 do
+  begin
+       Tape.add(Blank);
+  end;
+
+  //Set up the initial state
+  //I discovered by trial and error a suitable start point (TP)
+  writeln('Initial state');
+  C.state:=InitialState;
+  C.input:=' ';
+  M.state:='';
+  M.output:=' ';
+  M.moves:=' ';
+  TP:=14000;
+
+
+  //Run the machine
+  While (TP >= 0) and (M.State <> FinalState) do
+  begin
+    C.Input := GetInput(TP);
+    If M.state <> '' then
+    begin
+      C.State := M.State;
+    end;
+    M := ApplyRule(C);
+    ChangeTape(TP,M);
+    Count:=Count+1;
+  end;
+
+  //State the outcome.
+  If TP < 0 then
+  begin
+     writeln('Error! Tape has slipped off at left!');
+  end;
+  If M.state = FinalState then
+  begin
+     ShowResult;
+     writeln('Program has finished');
+     ET:=Time;
+     writeln('Time taken ');
+     writeln(FormatDateTime('sss:zzz',ET-ST));
+     writeln(Count, ' steps taken');
+  end;
+
+  Tape.free;
+  Rules.free;
+  readln;
+end.

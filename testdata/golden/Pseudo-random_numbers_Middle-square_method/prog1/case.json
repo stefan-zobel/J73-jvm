@@ -1,0 +1,10 @@
+{
+ "task": "Pseudo-random numbers/Middle-square method",
+ "url": "https://rosettacode.org/wiki/Pseudo-random_numbers/Middle-square_method",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Pseudo-random_numbers_Middle-square_method/expected/CLU-1.txt",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; prints the output shown for CLU on the task page. The 32-bit CLU oracle overflows at the first square, so the page output is the expectation; the squares need 63-bit integers, available only under j73-32 (MAXINTSIZE 63)"
+}

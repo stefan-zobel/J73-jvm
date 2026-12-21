@@ -1,0 +1,11 @@
+TYPE DATA TABLE;
+
+       BEGIN
+
+       ITEM VALUE U;
+
+       ITEM FIND B;
+
+       END
+
+ITEM DATAPTR P DATA;

@@ -1,0 +1,9 @@
+" Run-time constraint 5.1.2/C4 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT512C4;
+BEGIN
+  ITEM XX F 24 = -2.0;
+  ITEM YY F 24 = 0.5;
+  XX = XX ** YY;
+END
+TERM

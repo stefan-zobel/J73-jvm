@@ -1,0 +1,13 @@
+TABLE FULL'ID;
+
+      BEGIN
+
+      ITEM NAME  C 20 = 'MR.X';
+
+      ITEM SOC'SEC'NO C 9 = '111559999;'
+
+      ITEM AGE U 7 = 42;
+
+      ITEM GRAD'HS B = TRUE;
+
+      END

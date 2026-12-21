@@ -1,0 +1,11 @@
+CONSTANT ITEM SALARY PROC(EMPTAB) F;
+
+      TABLE EMPTAB;
+
+            BEGIN
+
+            ITEM PERSON C 20;
+
+            ITEM PAY F;
+
+            END = PAY'WEEK(EMPTAB);

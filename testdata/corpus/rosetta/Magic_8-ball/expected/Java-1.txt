@@ -1,0 +1,11 @@
+Hello.  The Magic 8 Ball knows all.  Type your question.
+
+?  Is this task hard?
+8 Ball Response:  Very doubtful. 
+?  Can you code the Magic 8 Ball task?
+8 Ball Response:  As I see it, yes.
+?  Are the other Magic 8 Ball programs better?
+8 Ball Response:  Don't count on it.
+?  
+
+8 Ball Done.  Bye.

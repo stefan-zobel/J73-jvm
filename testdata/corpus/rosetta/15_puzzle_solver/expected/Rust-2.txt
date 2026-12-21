@@ -1,0 +1,9 @@
+There are 22525454 entries in the open list.
+There are 24568220 entries in the closed list.
+Reaching the final board took 52 moves.
+The moves used were rrruldluuldrurdddluulurrrdlddruldluurddlulurruldrrdd.
+The final order is:
+[1, 2, 3, 4]
+[5, 6, 7, 8]
+[9, 10, 11, 12]
+[13, 14, 15, 0].

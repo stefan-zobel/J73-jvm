@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM FIBB;
+BEGIN
+  PUTI(SYSOUT, FIB(ARGN(32)), 0);
+  ENDREC(SYSOUT);
+
+  PROC FIB REC (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    IF NN < 2;
+      FIB = NN;
+    ELSE
+      FIB = FIB(NN - 1) + FIB(NN - 2);
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

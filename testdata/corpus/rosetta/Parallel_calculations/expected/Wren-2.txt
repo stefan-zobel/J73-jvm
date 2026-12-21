@@ -1,0 +1,10 @@
+Thread 0: found larger: 3 of 12757923
+Thread 2: found larger: 29 of 15808973
+Thread 1: found larger: 47 of 12878893
+Thread 0: not larger:   47 of 12878611
+Thread 2: not larger:   7 of 15780709
+Thread 1: not larger:   3 of 12757923
+Thread 3: not larger:   3 of 197622519
+
+Largest minimal prime factor: 47 of 12878893
+All prime factors for this number: 47 274019 

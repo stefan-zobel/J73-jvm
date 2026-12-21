@@ -1,0 +1,36 @@
+Through points:
+  Pt(x=0.1234, y=0.9876),
+  Pt(x=0.8765, y=0.2345)
+  and radius 2.000000
+You can construct the following circles:
+  Circle(x=1.8631118016581893, y=1.974211801658189, r=2.0)
+  Circle(x=-0.8632118016581896, y=-0.7521118016581892, r=2.0)
+
+Through points:
+  Pt(x=0.0, y=2.0),
+  Pt(x=0.0, y=0.0)
+  and radius 1.000000
+You can construct the following circles:
+  Circle(x=0.0, y=1.0, r=1.0)
+  Circle(x=0.0, y=1.0, r=1.0)
+
+Through points:
+  Pt(x=0.1234, y=0.9876),
+  Pt(x=0.1234, y=0.9876)
+  and radius 2.000000
+You can construct the following circles:
+  ERROR: coincident points gives infinite number of Circles
+
+Through points:
+  Pt(x=0.1234, y=0.9876),
+  Pt(x=0.8765, y=0.2345)
+  and radius 0.500000
+You can construct the following circles:
+  ERROR: separation of points > diameter
+
+Through points:
+  Pt(x=0.1234, y=0.9876),
+  Pt(x=0.1234, y=0.9876)
+  and radius 0.000000
+You can construct the following circles:
+  ERROR: radius of zero

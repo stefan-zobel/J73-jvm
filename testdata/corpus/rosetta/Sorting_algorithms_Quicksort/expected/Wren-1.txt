@@ -1,0 +1,8 @@
+Before: [4, 65, 2, -31, 0, 99, 2, 83, 782, 1]
+After : [-31, 0, 1, 2, 2, 4, 65, 83, 99, 782]
+
+Before: [7, 5, 2, 6, 1, 4, 2, 6, 3]
+After : [1, 2, 2, 3, 4, 5, 6, 6, 7]
+
+Before: [echo, lima, charlie, whiskey, golf, papa, alfa, india, foxtrot, kilo]
+After : [alfa, charlie, echo, foxtrot, golf, india, kilo, lima, papa, whiskey]

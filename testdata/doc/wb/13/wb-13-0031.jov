@@ -1,0 +1,23 @@
+TABLE LIBRARY(1 : 100);
+
+      BEGIN
+
+      ITEM AUTHOR C 20;
+
+      TABLE BOOKS(1 : 3);
+
+            BEGIN
+
+            ITEM TITLE C 10;
+
+            ITEM DATE C 8;
+
+            ITEM PAGES U;
+
+            END
+
+      ITEM SHELF C 3;
+
+      ITEM USED B     [sic]
+
+      END

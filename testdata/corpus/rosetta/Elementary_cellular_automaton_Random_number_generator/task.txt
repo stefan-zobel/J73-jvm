@@ -1,0 +1,2 @@
+Elementary cellular automaton/Random number generator
+https://rosettacode.org/wiki/Elementary_cellular_automaton/Random_number_generator

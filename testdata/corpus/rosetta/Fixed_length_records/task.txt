@@ -1,0 +1,2 @@
+Fixed length records
+https://rosettacode.org/wiki/Fixed_length_records

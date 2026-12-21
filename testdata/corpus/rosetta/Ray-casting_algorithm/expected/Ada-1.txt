@@ -1,0 +1,35 @@
+Testing Square:
+Point(5.0,5.0): TRUE
+Point(5.0,8.0): TRUE
+Point(-10.0,5.0): FALSE
+Point(0.0,5.0): FALSE
+Point(10.0,5.0): TRUE
+Point(8.0,5.0): TRUE
+Point(10.0,10.0): FALSE
+
+Testing Square_Hole:
+Point(5.0,5.0): FALSE
+Point(5.0,8.0): TRUE
+Point(-10.0,5.0): FALSE
+Point(0.0,5.0): FALSE
+Point(10.0,5.0): TRUE
+Point(8.0,5.0): TRUE
+Point(10.0,10.0): FALSE
+
+Testing Strange:
+Point(5.0,5.0): TRUE
+Point(5.0,8.0): FALSE
+Point(-10.0,5.0): FALSE
+Point(0.0,5.0): FALSE
+Point(10.0,5.0): TRUE
+Point(8.0,5.0): TRUE
+Point(10.0,10.0): FALSE
+
+Testing Exagon:
+Point(5.0,5.0): TRUE
+Point(5.0,8.0): TRUE
+Point(-10.0,5.0): FALSE
+Point(0.0,5.0): FALSE
+Point(10.0,5.0): TRUE
+Point(8.0,5.0): TRUE
+Point(10.0,10.0): FALSE

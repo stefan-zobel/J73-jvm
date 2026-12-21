@@ -1,0 +1,4 @@
+test1: 4 nodes, 3 edges, 3 colours:{1,2,3,1}
+test2: 8 nodes, 12 edges, 2 colours:{1,2,2,2,1,2,1,1}
+test3: 8 nodes, 12 edges, 2 colours:{1,2,2,2,1,2,1,1}
+test4: 8 nodes, 12 edges, 2 colours:{1,2,2,2,2,1,1,1}

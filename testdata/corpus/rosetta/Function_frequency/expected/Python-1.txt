@@ -1,0 +1,11 @@
+Enter a filename to parse: c:\Python32\Lib\ftplib.py
+error_reply called 10 times
+print called 10 times
+error_proto called 8 times
+callback called 8 times
+int called 7 times
+repr called 7 times
+isinstance called 6 times
+len called 6 times
+ValueError called 3 times
+parse257 called 2 times

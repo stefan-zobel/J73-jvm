@@ -1,0 +1,10 @@
+boy -> man:
+        boy bay may man
+girl -> lady:
+        girl gill gall gale gaze laze lazy lady
+john -> jane:
+        john cohn conn cone cane jane
+child -> adult:
+        None
+alien -> drool:
+        alien alden alder alter aster ester eater bater bator baton baron boron moron moran moral morel monel money monty month mouth south sooth sloth slosh slash flash flask flank blank bland blend bleed breed bread tread triad trial trill drill droll drool

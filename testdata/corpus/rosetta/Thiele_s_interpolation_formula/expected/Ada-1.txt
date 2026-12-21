@@ -1,0 +1,4 @@
+Internal Math.Pi:     3.14159265358979E+00
+Thiele 6*InvSin(0.5): 3.14159265358979E+00
+Thiele 3*InvCos(0.5): 3.14159265358979E+00
+Thiele 4*InvTan(1):   3.14159265358979E+00

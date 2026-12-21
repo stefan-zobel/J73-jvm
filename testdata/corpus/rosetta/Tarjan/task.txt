@@ -1,0 +1,2 @@
+Tarjan
+https://rosettacode.org/wiki/Tarjan

@@ -1,0 +1,10 @@
+{
+ "task": "Product of min and max prime factors",
+ "url": "https://rosettacode.org/wiki/Product_of_min_and_max_prime_factors",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Product_of_min_and_max_prime_factors/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The prime test for the factors relies on the short-circuited AND (5.2)"
+}

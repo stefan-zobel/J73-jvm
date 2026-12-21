@@ -1,0 +1,1 @@
+(1.618033988749895, "obtained square root, added 1, divided by 2, ")

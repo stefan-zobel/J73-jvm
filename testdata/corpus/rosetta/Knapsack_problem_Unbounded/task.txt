@@ -1,0 +1,2 @@
+Knapsack problem/Unbounded
+https://rosettacode.org/wiki/Knapsack_problem/Unbounded

@@ -1,0 +1,2 @@
+Multiton
+https://rosettacode.org/wiki/Multiton

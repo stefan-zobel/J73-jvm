@@ -1,0 +1,2 @@
+Primes: n*2^m+1
+https://rosettacode.org/wiki/Primes:_n*2^m+1

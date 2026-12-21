@@ -1,0 +1,40 @@
+Shortest path from a to e: a → c → d → e (cost 26)
+
+ src | dst | path
+----------------
+   f |   f | f (0)
+   f |   c | no possible path
+   f |   e | no possible path
+   f |   b | no possible path
+   f |   a | no possible path
+   f |   d | no possible path
+   c |   f | c → f (2)
+   c |   c | c (0)
+   c |   e | c → d → e (17)
+   c |   b | no possible path
+   c |   a | no possible path
+   c |   d | c → d (11)
+   e |   f | e → f (9)
+   e |   c | no possible path
+   e |   e | e (0)
+   e |   b | no possible path
+   e |   a | no possible path
+   e |   d | no possible path
+   b |   f | b → c → f (12)
+   b |   c | b → c (10)
+   b |   e | b → d → e (21)
+   b |   b | b (0)
+   b |   a | no possible path
+   b |   d | b → d (15)
+   a |   f | a → c → f (11)
+   a |   c | a → c (9)
+   a |   e | a → c → d → e (26)
+   a |   b | a → b (7)
+   a |   a | a (0)
+   a |   d | a → c → d (20)
+   d |   f | d → e → f (15)
+   d |   c | no possible path
+   d |   e | d → e (6)
+   d |   b | no possible path
+   d |   a | no possible path
+   d |   d | d (0)

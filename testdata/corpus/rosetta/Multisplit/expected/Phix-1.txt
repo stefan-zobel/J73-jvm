@@ -1,0 +1,5 @@
+Token: [a] at 1, delimiter (!=) at 2
+Token: [] at 4, delimiter (==) at 4
+Token: [b] at 6, delimiter (=) at 7
+Token: [] at 8, delimiter (!=) at 8
+Token: [c] at 10

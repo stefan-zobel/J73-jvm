@@ -1,0 +1,24 @@
+Enter: (r)ock, (p)aper, (s)cissors or (q)uit
+
+Wins: You 0, Computer 0, Neither 0
+
+Your choice r/p/s/q : r
+Computer's choice   : r
+It's a draw!
+
+Wins: You 0, Computer 0, Neither 1
+
+Your choice r/p/s/q : p
+Computer's choice   : s
+Scissors cut paper - Computer wins!
+
+Wins: You 0, Computer 1, Neither 1
+
+Your choice r/p/s/q : s
+Computer's choice   : p
+Scissors cut paper - You win!
+
+Wins: You 1, Computer 1, Neither 1
+
+Your choice r/p/s/q : q
+OK, quitting

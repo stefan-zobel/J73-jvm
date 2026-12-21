@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM TOKENIZE;
+BEGIN
+  "Splits a string at the separator | unless it is escaped by ^; an escaped character is kept
+   as it is. Each token is printed in quotes as soon as it is complete."
+  ITEM TEXT C 36 = 'one^|uno||three^^^^|four^^^|^quatro|';
+  ITEM PART C 36;
+  ITEM SIZE S 15;
+  ITEM ESCAPE B 1;
+  ITEM CHARACTER C 1;
+
+  PART = ' ';
+  SIZE = 0;
+  ESCAPE = FALSE;
+  FOR K : 0 BY 1 WHILE K < 36;
+    BEGIN
+    CHARACTER = BYTE(TEXT, K, 1);
+    IF ESCAPE;
+      BEGIN
+      ESCAPE = FALSE;
+      ADD(CHARACTER);
+      END
+    ELSE IF CHARACTER = '^';
+      ESCAPE = TRUE;
+    ELSE IF CHARACTER = '|';
+      EMIT;
+    ELSE
+      ADD(CHARACTER);
+    END
+  EMIT;
+
+  PROC ADD(NEXTCHAR);
+  BEGIN
+    ITEM NEXTCHAR C 1;
+    BYTE(PART, SIZE, 1) = NEXTCHAR;
+    SIZE = SIZE + 1;
+  END
+
+  PROC EMIT;
+  BEGIN
+    PUTA(SYSOUT, '"', 1);
+    IF SIZE > 0;
+      PUTA(SYSOUT, PART, SIZE);
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    PART = ' ';
+    SIZE = 0;
+  END
+END
+TERM

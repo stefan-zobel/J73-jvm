@@ -1,0 +1,9 @@
+DEF BEGIN
+      ITEM RATE U 10;
+      ITEM TIME U 15;
+      TABLE STOCKS (100);
+            BEGIN
+            ITEM NAME C 6;
+            ITEM QUOTE C 3;
+            END
+      END

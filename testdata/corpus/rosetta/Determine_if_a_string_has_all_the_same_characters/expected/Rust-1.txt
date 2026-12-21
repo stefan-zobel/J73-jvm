@@ -1,0 +1,25 @@
+Checking string "" of length 0:
+        All characters in the string are the same
+Checking string "   " of length 3:
+        All characters in the string are the same
+Checking string "2" of length 1:
+        All characters in the string are the same
+Checking string "333" of length 3:
+        All characters in the string are the same
+Checking string ".55" of length 3:
+        Not all characters are the same.
+        '5' (0x35) at position 2 differs.
+Checking string "tttTTT" of length 6:
+        Not all characters are the same.
+        'T' (0x54) at position 4 differs.
+Checking string "4444 444k" of length 9:
+        Not all characters are the same.
+        ' ' (0x20) at position 5 differs.
+Checking string "pépé" of length 4:
+        Not all characters are the same.
+        'é' (0xE9) at position 2 differs.
+Checking string "🐶🐶🐺🐶" of length 4:
+        Not all characters are the same.
+        '🐺' (0x1F43A) at position 3 differs.
+Checking string "🎄🎄🎄🎄" of length 4:
+        All characters in the string are the same

@@ -1,0 +1,26 @@
+All timings in microseconds
+
+Sequence length       1         10        100       1000      10000      50000   
+
+  All Ones:
+    Bubble            1          2          9         61        643       3225   
+    Insert            1          3         16        118       1256       6338   
+    Quick             1          8         92        983      14746      87660   
+    Radix             6         13         62        460       4823      24379   
+    Shell             1          5         59        770       9542      48873   
+
+
+  Ascending:
+    Bubble            1          2          8         61        637       3221   
+    Insert            1          3         16        118       1251       6371   
+    Quick             1          7         65        643       9149      54199   
+    Radix             7         23        169       1648      21428     130609   
+    Shell             1          5         60        779       9537      49041   
+
+
+  Shuffled:
+    Bubble            1          7        451      37271    4025966   99834073   
+    Insert            0          7        295      24040    2597162   64875212   
+    Quick             1          8        101       1149      16256      95590   
+    Radix             5         24        163       1688      22443     136228   
+    Shell             1          8        111       1514      25180     230897   

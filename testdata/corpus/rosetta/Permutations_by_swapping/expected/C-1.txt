@@ -1,0 +1,8 @@
+C:\rosettaCode>heapPermute.exe 1,2,3
+
+[1,2,3] Sign : 1
+[2,1,3] Sign : -1
+[3,1,2] Sign : 1
+[1,3,2] Sign : -1
+[2,3,1] Sign : 1
+[3,2,1] Sign : -1

@@ -1,0 +1,6 @@
+...
+Y combinator: 40
+Yahoo! search interface: 10
+Yin and yang: 18
+Zig-zag matrix: 50
+Total: 18290 examples.

@@ -1,0 +1,2 @@
+Next highest int from digits
+https://rosettacode.org/wiki/Next_highest_int_from_digits

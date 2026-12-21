@@ -1,0 +1,35 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Sattolo cycle", ALGOL 68 solution sattolo-cycle.alg.
+  https://rosettacode.org/wiki/Sattolo_cycle#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/sattolo-cycle.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin
+    { reorders the elements of a using the Sattolo cycle              }
+    { this operates on integer arrays, additional SATTOLO operators   }
+    { could be defined for other types                                }
+    { a is returned so we can write e.g. SATTOLO SATTOLO a to cycle   }
+    { the elements twice                                              }
+    op SATTOLO = ( ref[]int a )ref[]int:
+       begin
+            ref[]int aa := a[ @ 0 ];
+            for i from UPB aa by -1 to 1 do
+                int j    = ENTIER ( next_random * i );
+                int t    = aa[ i ];
+                aa[ i ] := aa[ j ];
+                aa[ j ] := t
+            od;
+            a
+       end { SATTOLO } ;
+    begin
+        [ 1 : 10 ]int a := []int( 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 )[ @ 1 ];
+        to 5 do
+            SATTOLO a;
+            for i from LWB a to UPB a do print( ( " ", whole( a[ i ], -3 ) ) ) od;
+            print( ( newline ) )
+        od
+    end
+end
+)

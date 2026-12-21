@@ -1,0 +1,36 @@
+C:\rosettaCode>rpn2Infix.exe "3 4 2 * 1 5 - 2 3 ^ ^ / +"
+
+Final infix expression :  3  + ( 4  *  2 ) / ( 1  -  5 ) ^  2  ^  3
+C:\rosettaCode>rpn2Infix.exe "1 2 + 3 4 + ^ 5 6 + ^"
+
+Final infix expression : (( 1  +  2 ) ^ ( 3  +  4 )) ^ ( 5  +  6 )
+C:\rosettaCode>rpn2Infix.exe "3 4 2 * 1 5 - 2 3 ^ ^ / +" yes
+
+ 3
+ 2
+ 2  ^  3
+ 5
+ 1
+ 1  -  5
+( 1  -  5 ) ^  2  ^  3
+ 2
+ 4
+ 4  *  2
+( 4  *  2 ) / ( 1  -  5 ) ^  2  ^  3
+ 3
+ 3  + ( 4  *  2 ) / ( 1  -  5 ) ^  2  ^  3
+Final infix expression :  3  + ( 4  *  2 ) / ( 1  -  5 ) ^  2  ^  3
+C:\rosettaCode>rpn2Infix.exe "1 2 + 3 4 + ^ 5 6 + ^" yes
+
+ 6
+ 5
+ 5  +  6
+ 4
+ 3
+ 3  +  4
+ 2
+ 1
+ 1  +  2
+( 1  +  2 ) ^ ( 3  +  4 )
+(( 1  +  2 ) ^ ( 3  +  4 )) ^ ( 5  +  6 )
+Final infix expression : (( 1  +  2 ) ^ ( 3  +  4 )) ^ ( 5  +  6 )

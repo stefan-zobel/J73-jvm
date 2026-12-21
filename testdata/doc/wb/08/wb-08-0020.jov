@@ -1,0 +1,6 @@
+START COMPOOL TYPEDEFS;
+      TYPE KEY STATUS (V(RED), V(GREEN), V(YELLOW));
+      TYPE DBASE
+            TABLE (1000);
+                  BEGIN
+                  ITEM CODE KEY;

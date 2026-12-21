@@ -1,0 +1,15 @@
+ONE :              COUNT = COUNT + 1;
+
+                     IF READY;
+
+TWO : THREE:           BEGIN
+
+                       SUM = COUNT;
+
+                       ANSWER = TRUE;
+
+                       END
+
+                   ELSE
+
+                       COUNT = 0;

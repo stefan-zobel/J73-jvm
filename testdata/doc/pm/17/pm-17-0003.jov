@@ -1,0 +1,18 @@
+START PROGRAM MAIN;
+   BEGIN
+
+    ( declarations and statements )
+
+   !SKIP A;
+   !BEGIN A;
+
+     ( time efficient computation )
+
+   !END;
+   !BEGIN B;
+
+    ( space-efficient computation )
+
+   !END;
+   END
+TERM

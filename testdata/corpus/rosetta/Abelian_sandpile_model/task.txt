@@ -1,0 +1,2 @@
+Abelian sandpile model
+https://rosettacode.org/wiki/Abelian_sandpile_model

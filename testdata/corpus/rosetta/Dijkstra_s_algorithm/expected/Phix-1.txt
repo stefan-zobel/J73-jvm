@@ -1,0 +1,3 @@
+A->E: length 26:ACDE (expected 26:ACDE)
+A->F: length 11:ACF (expected 11:ACF)
+F->A: length -1:no path found (expected -1:none)

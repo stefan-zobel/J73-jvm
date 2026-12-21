@@ -1,0 +1,8 @@
+{
+ "task": "Find common directory path",
+ "url": "https://rosettacode.org/wiki/Find_common_directory_path",
+ "name": "find-common-directory-path",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

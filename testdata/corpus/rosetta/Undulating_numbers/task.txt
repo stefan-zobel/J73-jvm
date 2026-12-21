@@ -1,0 +1,2 @@
+Undulating numbers
+https://rosettacode.org/wiki/Undulating_numbers

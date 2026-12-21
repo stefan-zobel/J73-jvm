@@ -1,0 +1,27 @@
+IF MASK = CODE;
+
+      BEGIN (compound-statement)
+
+      IF FINAL = LIMIT;
+
+            TOTAL = 100;
+
+      END
+
+ELSE
+
+      TOTAL = 0;
+
+IF MASK = CODE;
+
+      IF FINAL = LIMIT;
+
+            TOTAL = 100;
+
+      ELSE
+
+            ; (null-statement)
+
+ELSE
+
+      TOTAL = 0;

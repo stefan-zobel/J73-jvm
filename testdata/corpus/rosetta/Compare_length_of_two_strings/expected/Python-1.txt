@@ -1,0 +1,2 @@
+"I am string too" has length 15 and is the longest of the two strings
+"I am string" has length 11 and is the shortest of the two strings

@@ -1,0 +1,16 @@
+TIO.RUN Xeon 2.2 Ghz
+67108863 increments in base
+11111111111111111111111111 base  2   0.398 s
+         11200021111001110 base  3   0.376 s
+             3333333333333 base  4   0.312 s
+              114134440423 base  5   0.327 s
+               10354213103 base  6   0.300 s
+                1443262443 base  7   0.285 s
+                 377777777 base  8   0.391 s
+                 150244043 base  9   0.286 s
+ IncAnsiString 
+                  67108863 base 10   0.273 s
+ val -> str 
+                  67108863 base 10   9.696 s
+ readstr -> writestring 
+                  67108863 base 10  30.156 s

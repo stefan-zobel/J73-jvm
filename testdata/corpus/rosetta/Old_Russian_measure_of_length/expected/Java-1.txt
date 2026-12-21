@@ -1,0 +1,31 @@
+1 meter to: 
+
+    tochka: 3937,01
+    liniya: 393,701
+centimeter: 100,000
+     diuym: 39,3701
+   vershok: 22,4972
+      piad: 5,62430
+       fut: 3,28084
+    arshin: 1,40607
+     meter: 1,00000
+    sazhen: 0,468691
+ kilometer: 0,00100000
+    versta: 0,000937383
+     milia: 0,000133912
+
+1 milia to: 
+
+    tochka: 2,94000e+07
+    liniya: 2,94000e+06
+centimeter: 746760
+     diuym: 294000
+   vershok: 168000
+      piad: 42000,0
+       fut: 24500,0
+    arshin: 10500,0
+     meter: 7467,60
+    sazhen: 3500,00
+ kilometer: 7,46760
+    versta: 7,00000
+     milia: 1,00000

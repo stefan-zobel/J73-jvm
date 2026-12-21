@@ -1,0 +1,4 @@
+55.73% deaths for scenario Load, Spin, Load, Spin, Fire, Spin, Fire.
+58.09% deaths for scenario Load, Spin, Load, Spin, Fire, Fire.
+55.74% deaths for scenario Load, Load, Spin, Fire, Spin, Fire.
+50.14% deaths for scenario Load, Load, Spin, Fire, Fire.

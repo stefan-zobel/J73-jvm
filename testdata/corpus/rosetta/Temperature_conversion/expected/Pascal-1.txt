@@ -1,0 +1,5 @@
+Temperature to convert (in kelvins): 373.15
+373.15 in kelvins is 
+    100.00 in degrees Celsius.
+    212.00 in degrees Fahrenheit.
+    671.67 in degrees Rankine.

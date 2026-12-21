@@ -1,0 +1,9 @@
+1: one
+102: one hundred and two
+102003: one hundred and two thousand and three
+1020030004: one millard, twenty million, thirty thousand and four
+102003000400005: one hundred and two billion, three millard, four hundred thousand and five
+102003000400005000006: one hundred and two trillion, three billard, four hundred millard, five million and six
+1278: one thousand, two hundred and seventy-eight
+1572: one thousand, five hundred and seventy-two
+2010: two thousand and ten

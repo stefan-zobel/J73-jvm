@@ -1,0 +1,15 @@
+Longest Repeated Substring in:
+  CAAAABAAAABD$ is: AAAAB
+  GEEKSFORGEEKS$ is: GEEKS
+  AAAAAAAAAA$ is: AAAAAAAAA
+  ABCDEFG$ is: No repeated substring
+  ABABABA$ is: ABABA
+  ATCGATCGA$ is: ATCGA
+  banana$ is: ana
+  abcpqrabpqpq$ is: ab
+  pqrpqpqabab$ is: ab
+
+  first 1,000 d.p. of Pi is: 23846 (0s)
+  first 10,000 d.p. of Pi is: 7111369 (0.0s)
+  first 100,000 d.p. of Pi is: 041021944 (0.3s)
+  first 1,000,000 d.p. of Pi is: 756130190263 (3.2s)

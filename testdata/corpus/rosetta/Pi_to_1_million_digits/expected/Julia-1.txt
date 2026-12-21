@@ -1,0 +1,6 @@
+Calculating pi using built-in constant...
+  9.600 μs (4 allocations: 405.63 KiB)
+3.1415926535897932384626433832 ... 399634646042209010610577945815
+Calculating pi without compiler constant optimization, using Schönhage-Grotefeld-Vetter formula...
+  1.896 s (50011 allocations: 1.30 GiB)
+3.1415926535897932384626433832 ... 399634646042209010610577945815

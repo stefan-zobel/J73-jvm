@@ -1,0 +1,3 @@
+   0.000 approximate
+   1.000 exact
+   2.000 approximate

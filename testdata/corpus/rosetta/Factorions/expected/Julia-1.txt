@@ -1,0 +1,4 @@
+Factorians for base 9: [1, 2, 41282]
+Factorians for base 10: [1, 2, 145, 40585]
+Factorians for base 11: [1, 2, 26, 48, 40472]
+Factorians for base 12: [1, 2]

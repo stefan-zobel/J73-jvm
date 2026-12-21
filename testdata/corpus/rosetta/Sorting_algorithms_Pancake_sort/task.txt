@@ -1,0 +1,2 @@
+Sorting algorithms/Pancake sort
+https://rosettacode.org/wiki/Sorting_algorithms/Pancake_sort

@@ -1,0 +1,140 @@
+# Ignoring leading spaces
+Text strings:
+['ignore leading spaces: 2-2',
+ ' ignore leading spaces: 2-1',
+ '  ignore leading spaces: 2+0',
+ '   ignore leading spaces: 2+1']
+Normally sorted :
+['   ignore leading spaces: 2+1',
+ '  ignore leading spaces: 2+0',
+ ' ignore leading spaces: 2-1',
+ 'ignore leading spaces: 2-2']
+Naturally sorted:
+['  ignore leading spaces: 2+0',
+ '   ignore leading spaces: 2+1',
+ ' ignore leading spaces: 2-1',
+ 'ignore leading spaces: 2-2']
+
+# Ignoring multiple adjacent spaces (m.a.s)
+Text strings:
+['ignore m.a.s spaces: 2-2',
+ 'ignore m.a.s  spaces: 2-1',
+ 'ignore m.a.s   spaces: 2+0',
+ 'ignore m.a.s    spaces: 2+1']
+Normally sorted :
+['ignore m.a.s    spaces: 2+1',
+ 'ignore m.a.s   spaces: 2+0',
+ 'ignore m.a.s  spaces: 2-1',
+ 'ignore m.a.s spaces: 2-2']
+Naturally sorted:
+['ignore m.a.s   spaces: 2+0',
+ 'ignore m.a.s    spaces: 2+1',
+ 'ignore m.a.s  spaces: 2-1',
+ 'ignore m.a.s spaces: 2-2']
+
+# Equivalent whitespace characters
+Text strings:
+['Equiv. spaces: 3-3',
+ 'Equiv.\rspaces: 3-2',
+ 'Equiv.\x0cspaces: 3-1',
+ 'Equiv.\x0bspaces: 3+0',
+ 'Equiv.\nspaces: 3+1',
+ 'Equiv.\tspaces: 3+2']
+Normally sorted :
+['Equiv.\tspaces: 3+2',
+ 'Equiv.\nspaces: 3+1',
+ 'Equiv.\x0bspaces: 3+0',
+ 'Equiv.\x0cspaces: 3-1',
+ 'Equiv.\rspaces: 3-2',
+ 'Equiv. spaces: 3-3']
+Naturally sorted:
+['Equiv.\x0bspaces: 3+0',
+ 'Equiv.\nspaces: 3+1',
+ 'Equiv.\tspaces: 3+2',
+ 'Equiv.\x0cspaces: 3-1',
+ 'Equiv.\rspaces: 3-2',
+ 'Equiv. spaces: 3-3']
+
+# Case Indepenent sort
+Text strings:
+['cASE INDEPENENT: 3-2',
+ 'caSE INDEPENENT: 3-1',
+ 'casE INDEPENENT: 3+0',
+ 'case INDEPENENT: 3+1']
+Normally sorted :
+['cASE INDEPENENT: 3-2',
+ 'caSE INDEPENENT: 3-1',
+ 'casE INDEPENENT: 3+0',
+ 'case INDEPENENT: 3+1']
+Naturally sorted:
+['casE INDEPENENT: 3+0',
+ 'case INDEPENENT: 3+1',
+ 'caSE INDEPENENT: 3-1',
+ 'cASE INDEPENENT: 3-2']
+
+# Numeric fields as numerics
+Text strings:
+['foo100bar99baz0.txt',
+ 'foo100bar10baz0.txt',
+ 'foo1000bar99baz10.txt',
+ 'foo1000bar99baz9.txt']
+Normally sorted :
+['foo1000bar99baz10.txt',
+ 'foo1000bar99baz9.txt',
+ 'foo100bar10baz0.txt',
+ 'foo100bar99baz0.txt']
+Naturally sorted:
+['foo100bar10baz0.txt',
+ 'foo100bar99baz0.txt',
+ 'foo1000bar99baz9.txt',
+ 'foo1000bar99baz10.txt']
+
+# Title sorts
+Text strings:
+['The Wind in the Willows', 'The 40th step more', 'The 39 steps', 'Wanda']
+Normally sorted :
+['The 39 steps', 'The 40th step more', 'The Wind in the Willows', 'Wanda']
+Naturally sorted:
+['The 39 steps', 'The 40th step more', 'Wanda', 'The Wind in the Willows']
+
+# Equivalent accented characters (and case)
+Text strings:
+[u'Equiv. \xfd accents: 2-2',
+ u'Equiv. \xdd accents: 2-1',
+ u'Equiv. y accents: 2+0',
+ u'Equiv. Y accents: 2+1']
+Normally sorted :
+[u'Equiv. Y accents: 2+1',
+ u'Equiv. y accents: 2+0',
+ u'Equiv. \xdd accents: 2-1',
+ u'Equiv. \xfd accents: 2-2']
+Naturally sorted:
+[u'Equiv. y accents: 2+0',
+ u'Equiv. Y accents: 2+1',
+ u'Equiv. \xdd accents: 2-1',
+ u'Equiv. \xfd accents: 2-2']
+
+# Separated ligatures
+Text strings:
+[u'\u0132 ligatured ij', 'no ligature']
+Normally sorted :
+['no ligature', u'\u0132 ligatured ij']
+Naturally sorted:
+[u'\u0132 ligatured ij', 'no ligature']
+
+# Character replacements
+Text strings:
+[u'Start with an \u0292: 2-2',
+ u'Start with an \u017f: 2-1',
+ u'Start with an \xdf: 2+0',
+ u'Start with an s: 2+1']
+Normally sorted :
+Start with an s: 2+1
+Start with an ß: 2+0
+Start with an ſ: 2-1
+Start with an ʒ: 2-2
+Naturally sorted:
+Start with an s: 2+1
+Start with an ſ: 2-1
+Start with an ʒ: 2-2
+Start with an ß: 2+0

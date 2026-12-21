@@ -1,0 +1,2 @@
+Cycles of a permutation
+https://rosettacode.org/wiki/Cycles_of_a_permutation

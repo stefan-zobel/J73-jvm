@@ -1,0 +1,2 @@
+GSTrans string conversion
+https://rosettacode.org/wiki/GSTrans_string_conversion

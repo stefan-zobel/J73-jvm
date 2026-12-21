@@ -1,0 +1,9 @@
+{
+ "task": "Ruth-Aaron numbers",
+ "url": "https://rosettacode.org/wiki/Ruth-Aaron_numbers",
+ "unit": "main",
+ "oracle": "oracle32",
+ "oracle_commit": "f50bf8b779dfb39af7aaa74c3267f84e7d9d0f34",
+ "exit_status": 0,
+ "seconds": 5.68
+}

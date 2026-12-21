@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Starts the J73 command line tool:  scripts/j73 run --profile testdata/profiles/j73-32.properties prog.jov
+# Needs target/j73-jvm.jar (./mvnw -o -q package -DskipTests) and JDK 25 (. scripts/env.sh, or java on PATH).
+#
+# Start-up uses an AOT cache, target/j73.aot. When it is missing or older than the jar, a training
+# run of scripts/aot-training.jov records the classes the tool loads and the cache is built from
+# them; this takes a few seconds once after each build, and roughly halves the start-up time of
+# later runs. J73_AOT=0 turns the cache off. The JVM ignores a cache that does not fit (one made
+# with another JDK, say) and starts without it.
+set -u
+cd_here="$(cd "$(dirname "$0")/.." && pwd)"
+# a Windows JDK under Git Bash wants Windows paths: pwd -W gives one without starting a process
+here="$(cd "$cd_here" && { pwd -W 2>/dev/null || pwd; })"
+jar="$here/target/j73-jvm.jar"
+aot="$here/target/j73.aot"
+conf="$here/target/j73.aotconf"
+if [ -n "${JAVA_HOME:-}" ]; then java="$JAVA_HOME/bin/java"; else java=java; fi
+if [ ! -f "$cd_here/target/j73-jvm.jar" ]; then
+  echo "j73: $jar is missing; build it with ./mvnw -o -q package -DskipTests" >&2
+  exit 2
+fi
+if [ "${J73_AOT:-1}" != 0 ] && ! [ "$cd_here/target/j73.aot" -nt "$cd_here/target/j73-jvm.jar" ]; then
+  echo "j73: building the AOT cache $aot (once after each build)" >&2
+  "$java" -XX:AOTMode=record -XX:AOTConfiguration="$conf" -jar "$jar" run \
+    --profile "$here/testdata/profiles/j73-32.properties" "$here/scripts/aot-training.jov" >/dev/null 2>&1
+  if [ -f "$cd_here/target/j73.aotconf" ]; then
+    "$java" -XX:AOTMode=create -XX:AOTConfiguration="$conf" -XX:AOTCache="$aot" -jar "$jar" >/dev/null 2>&1
+    rm -f -- "$cd_here/target/j73.aotconf"
+  fi
+fi
+if [ "${J73_AOT:-1}" != 0 ] && [ -f "$cd_here/target/j73.aot" ]; then
+  exec "$java" -XX:AOTCache="$aot" -jar "$jar" "$@"
+fi
+exec "$java" -jar "$jar" "$@"

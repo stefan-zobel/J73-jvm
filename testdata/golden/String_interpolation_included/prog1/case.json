@@ -1,0 +1,10 @@
+{
+ "task": "String interpolation (included)",
+ "url": "https://rosettacode.org/wiki/String_interpolation_(included)",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_interpolation_included/a68/string-interpolation-included--1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The three lines are written piece by piece, by replacing a placeholder with BYTE as a target, and by a define with a parameter"
+}

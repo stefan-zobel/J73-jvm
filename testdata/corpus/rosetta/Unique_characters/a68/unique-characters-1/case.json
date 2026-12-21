@@ -1,0 +1,8 @@
+{
+ "task": "Unique characters",
+ "url": "https://rosettacode.org/wiki/Unique_characters",
+ "name": "unique-characters-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

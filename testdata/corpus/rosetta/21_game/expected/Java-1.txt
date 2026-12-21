@@ -1,0 +1,136 @@
+The 21 game.
+Each player chooses to add 1, 2 or 3 to a running total.
+The player whose turn it is when the total reaches 21 will win the game.
+Winner of the game starts the next game.  Enter q to quit.
+
+Start game 1
+ROUND 1:
+
+The computer chooses 3
+Running total is now 3
+
+Your choice among 1, 2 or 3: 4
+Invalid input - must be a number among 1, 2 or 3.  Try again.
+Your choice among 1, 2 or 3: r
+Invalid input - must be a number among 1, 2 or 3.  Try again.
+Your choice among 1, 2 or 3: 1
+Running total is now 4
+
+ROUND 2:
+
+The computer chooses 1
+Running total is now 5
+
+Your choice among 1, 2 or 3: 3
+Running total is now 8
+
+ROUND 3:
+
+The computer chooses 1
+Running total is now 9
+
+Your choice among 1, 2 or 3: 3
+Running total is now 12
+
+ROUND 4:
+
+The computer chooses 3
+Running total is now 15
+
+Your choice among 1, 2 or 3: 2
+Running total is now 17
+
+ROUND 5:
+
+The computer chooses 3
+Running total is now 20
+
+Your choice among 1, 2 or 3: 1
+Running total is now 21
+
+You win and probably had help from another computer!!
+Computer wins 0 games, human wins 1 game
+
+Another game (y/n)? y
+
+Start game 2
+ROUND 1:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 3
+
+The computer chooses 1
+Running total is now 4
+
+ROUND 2:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 7
+
+The computer chooses 3
+Running total is now 10
+
+ROUND 3:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 13
+
+The computer chooses 2
+Running total is now 15
+
+ROUND 4:
+
+Your choice among 1, 2 or 3: 2
+Running total is now 17
+
+The computer chooses 1
+Running total is now 18
+
+ROUND 5:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 21
+
+You win and probably had help from another computer!!
+Computer wins 0 games, human wins 2 games
+
+Another game (y/n)? y
+
+Start game 3
+ROUND 1:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 3
+
+The computer chooses 3
+Running total is now 6
+
+ROUND 2:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 9
+
+The computer chooses 2
+Running total is now 11
+
+ROUND 3:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 14
+
+The computer chooses 2
+Running total is now 16
+
+ROUND 4:
+
+Your choice among 1, 2 or 3: 3
+Running total is now 19
+
+The computer chooses 2
+Running total is now 21
+
+Computer wins!!
+Computer wins 1 game, human wins 2 games
+
+Another game (y/n)? n
+Quitting.

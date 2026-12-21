@@ -1,0 +1,3 @@
+PROC procedure-name [ use-attribute ] [ ( formal-list ) ]
+        type-description;
+    parameter-declaration

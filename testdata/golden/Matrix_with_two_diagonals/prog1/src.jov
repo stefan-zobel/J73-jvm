@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIAGONALS;
+BEGIN
+  TABLE MAT (1:10, 1:10) S 15;
+  DIAG(9);
+  PRINT(9);
+  ENDREC(SYSOUT);
+  DIAG(10);
+  PRINT(10);
+
+  "Fill the first SIZE rows and columns of MAT: 1 on both diagonals, 0 elsewhere"
+  PROC DIAG (SIZE);
+    BEGIN
+    ITEM SIZE S 15;
+    FOR Y : 1 BY 1 WHILE Y <= SIZE;
+      FOR X : 1 BY 1 WHILE X <= SIZE;
+        IF X = Y OR SIZE - X = Y - 1;
+          MAT(Y, X) = 1;
+        ELSE
+          MAT(Y, X) = 0;
+    END
+
+  PROC PRINT (SIZE);
+    BEGIN
+    ITEM SIZE S 15;
+    FOR Y : 1 BY 1 WHILE Y <= SIZE;
+      BEGIN
+      FOR X : 1 BY 1 WHILE X <= SIZE;
+        BEGIN
+        PUTX(SYSOUT, 1);
+        PUTI(SYSOUT, MAT(Y, X), 0);
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

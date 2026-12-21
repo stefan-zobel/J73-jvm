@@ -1,0 +1,1365 @@
+task	slug	url	clu_cases	outputs	needs	tier	note
+100 doors	100_doors	https://rosettacode.org/wiki/100_doors	1	8		A	
+100 prisoners	100_prisoners	https://rosettacode.org/wiki/100_prisoners	0	16	random	C	
+15 puzzle game	15_puzzle_game	https://rosettacode.org/wiki/15_puzzle_game	0	7	files	C	
+15 puzzle solver	15_puzzle_solver	https://rosettacode.org/wiki/15_puzzle_solver	0	21	random	X	
+2048	2048	https://rosettacode.org/wiki/2048	0	3	random	C	
+21 game	21_game	https://rosettacode.org/wiki/21_game	0	7	random	C	
+24 game	24_game	https://rosettacode.org/wiki/24_game	0	9	stdin,float,random	C	
+24 game/Solve	24_game_Solve	https://rosettacode.org/wiki/24_game/Solve	1	13	stdin,random	B	
+4-rings or 4-squares puzzle	4-rings_or_4-squares_puzzle	https://rosettacode.org/wiki/4-rings_or_4-squares_puzzle	0	15	strings	C	
+9 billion names of God the integer	9_billion_names_of_God_the_integer	https://rosettacode.org/wiki/9_billion_names_of_God_the_integer	0	15		C	
+99 bottles of beer	99_bottles_of_beer	https://rosettacode.org/wiki/99_bottles_of_beer	1	4	strings	X	
+A+B	A_B	https://rosettacode.org/wiki/A+B	0	8		C	
+ABC correlation	ABC_correlation	https://rosettacode.org/wiki/ABC_correlation	0	13	strings	C	
+ABC problem	ABC_problem	https://rosettacode.org/wiki/ABC_problem	1	15	strings	A	
+ABC words	ABC_words	https://rosettacode.org/wiki/ABC_words	1	15	unixdict,strings	X	
+ADFGVX cipher	ADFGVX_cipher	https://rosettacode.org/wiki/ADFGVX_cipher	1	8	unixdict,random,strings	X	
+AKS test for primes	AKS_test_for_primes	https://rosettacode.org/wiki/AKS_test_for_primes	0	13	float	X	
+ASCII art diagram converter	ASCII_art_diagram_converter	https://rosettacode.org/wiki/ASCII_art_diagram_converter	1	9	strings,bignum	X	
+AVL tree	AVL_tree	https://rosettacode.org/wiki/AVL_tree	1	7		A	
+Abbreviations, automatic	Abbreviations_automatic	https://rosettacode.org/wiki/Abbreviations,_automatic	0	13	files,strings	C	
+Abbreviations, easy	Abbreviations_easy	https://rosettacode.org/wiki/Abbreviations,_easy	0	11	stdin,strings	X	
+Abbreviations, simple	Abbreviations_simple	https://rosettacode.org/wiki/Abbreviations,_simple	0	12	stdin,strings	X	
+Abelian sandpile model	Abelian_sandpile_model	https://rosettacode.org/wiki/Abelian_sandpile_model	0	9	files,strings	X	
+Abelian sandpile model/Identity	Abelian_sandpile_model_Identity	https://rosettacode.org/wiki/Abelian_sandpile_model/Identity	0	16		C	
+Abstract type	Abstract_type	https://rosettacode.org/wiki/Abstract_type	0	4	strings	X	
+Abundant odd numbers	Abundant_odd_numbers	https://rosettacode.org/wiki/Abundant_odd_numbers	1	15		A	
+Abundant, deficient and perfect number classifications	Abundant_deficient_and_perfect_number_classifications	https://rosettacode.org/wiki/Abundant,_deficient_and_perfect_number_classifications	1	18		A	
+Accumulator factory	Accumulator_factory	https://rosettacode.org/wiki/Accumulator_factory	0	13	strings	X	
+Achilles numbers	Achilles_numbers	https://rosettacode.org/wiki/Achilles_numbers	1	12	float,strings	B	
+Ackermann function	Ackermann_function	https://rosettacode.org/wiki/Ackermann_function	1	11	bignum	B	
+Active Directory/Connect	Active_Directory_Connect	https://rosettacode.org/wiki/Active_Directory/Connect	0	1	files	C	
+Active Directory/Search for a user	Active_Directory_Search_for_a_user	https://rosettacode.org/wiki/Active_Directory/Search_for_a_user	0	1	files	C	
+Active object	Active_object	https://rosettacode.org/wiki/Active_object	0	9	float	X	
+Add a variable to a class instance at runtime	Add_a_variable_to_a_class_instance_at_runtime	https://rosettacode.org/wiki/Add_a_variable_to_a_class_instance_at_runtime	0	6	files	X	
+Additive primes	Additive_primes	https://rosettacode.org/wiki/Additive_primes	1	14		A	
+Address of a variable	Address_of_a_variable	https://rosettacode.org/wiki/Address_of_a_variable	0	5		C	
+Aho–Corasick algorithm	Aho_Corasick_algorithm	https://rosettacode.org/wiki/Aho–Corasick_algorithm	1	7	strings	A	
+Algebraic data types	Algebraic_data_types	https://rosettacode.org/wiki/Algebraic_data_types	1	8		X	
+Align columns	Align_columns	https://rosettacode.org/wiki/Align_columns	1	13	files,strings	B	
+Aliquot sequence classifications	Aliquot_sequence_classifications	https://rosettacode.org/wiki/Aliquot_sequence_classifications	1	14		A	
+Almkvist-Giullera formula for pi	Almkvist-Giullera_formula_for_pi	https://rosettacode.org/wiki/Almkvist-Giullera_formula_for_pi	1	10	float,strings,bignum	B	
+Almost prime	Almost_prime	https://rosettacode.org/wiki/Almost_prime	1	13		A	
+Amb	Amb	https://rosettacode.org/wiki/Amb	0	16	random,strings	X	
+Amicable pairs	Amicable_pairs	https://rosettacode.org/wiki/Amicable_pairs	1	20		A	
+Anadromes	Anadromes	https://rosettacode.org/wiki/Anadromes	0	13	files,strings	C	
+Anagram generator	Anagram_generator	https://rosettacode.org/wiki/Anagram_generator	1	9	unixdict,files,strings	X	
+Anagrams	Anagrams	https://rosettacode.org/wiki/Anagrams	1	13	unixdict,strings	X	
+Anagrams/Deranged anagrams	Anagrams_Deranged_anagrams	https://rosettacode.org/wiki/Anagrams/Deranged_anagrams	1	14	unixdict,strings	X	
+Anaprimes	Anaprimes	https://rosettacode.org/wiki/Anaprimes	1	11		A	
+Angle difference between two bearings	Angle_difference_between_two_bearings	https://rosettacode.org/wiki/Angle_difference_between_two_bearings	0	17		C	
+Angles (geometric), normalization and conversion	Angles_geometric_normalization_and_conversion	https://rosettacode.org/wiki/Angles_(geometric),_normalization_and_conversion	0	9	float,strings	C	
+Animate a pendulum	Animate_a_pendulum	https://rosettacode.org/wiki/Animate_a_pendulum	0	2	files	C	
+Animated Spinners	Animated_Spinners	https://rosettacode.org/wiki/Animated_Spinners	0	0	files	X	
+Animation	Animation	https://rosettacode.org/wiki/Animation	0	0	strings	X	
+Anonymous recursion	Anonymous_recursion	https://rosettacode.org/wiki/Anonymous_recursion	0	11		C	
+Anti-primes	Anti-primes	https://rosettacode.org/wiki/Anti-primes	1	14		A	
+Append a record to the end of a text file	Append_a_record_to_the_end_of_a_text_file	https://rosettacode.org/wiki/Append_a_record_to_the_end_of_a_text_file	0	11	files,strings	X	
+Apply a callback to an array	Apply_a_callback_to_an_array	https://rosettacode.org/wiki/Apply_a_callback_to_an_array	1	9		A	
+Apply a digital filter (direct form II transposed)	Apply_a_digital_filter_direct_form_II_transposed	https://rosettacode.org/wiki/Apply_a_digital_filter_(direct_form_II_transposed)	0	12		C	
+Approximate equality	Approximate_equality	https://rosettacode.org/wiki/Approximate_equality	0	13	float,bignum	C	
+Apéry's constant	Ap_ry_s_constant	https://rosettacode.org/wiki/Apéry's_constant	0	10	float,bignum,time	C	
+Arbitrary-precision integers (included)	Arbitrary-precision_integers_included	https://rosettacode.org/wiki/Arbitrary-precision_integers_(included)	1	12	bignum	B	
+Archimedean spiral	Archimedean_spiral	https://rosettacode.org/wiki/Archimedean_spiral	0	2	files	X	
+Arena storage pool	Arena_storage_pool	https://rosettacode.org/wiki/Arena_storage_pool	0	4		C	
+Arithmetic derivative	Arithmetic_derivative	https://rosettacode.org/wiki/Arithmetic_derivative	1	12	strings,bignum	B	
+Arithmetic evaluation	Arithmetic_evaluation	https://rosettacode.org/wiki/Arithmetic_evaluation	1	5	strings	A	
+Arithmetic numbers	Arithmetic_numbers	https://rosettacode.org/wiki/Arithmetic_numbers	1	16		A	
+Arithmetic-geometric mean	Arithmetic-geometric_mean	https://rosettacode.org/wiki/Arithmetic-geometric_mean	0	15	float	X	
+Arithmetic-geometric mean/Calculate Pi	Arithmetic-geometric_mean_Calculate_Pi	https://rosettacode.org/wiki/Arithmetic-geometric_mean/Calculate_Pi	0	13	float,files	X	
+Arithmetic/Complex	Arithmetic_Complex	https://rosettacode.org/wiki/Arithmetic/Complex	0	6		C	
+Arithmetic/Integer	Arithmetic_Integer	https://rosettacode.org/wiki/Arithmetic/Integer	0	9	stdin	C	
+Arithmetic/Rational	Arithmetic_Rational	https://rosettacode.org/wiki/Arithmetic/Rational	1	9		A	
+Array concatenation	Array_concatenation	https://rosettacode.org/wiki/Array_concatenation	0	5		C	
+Array length	Array_length	https://rosettacode.org/wiki/Array_length	0	8	strings	C	
+Arrays	Arrays	https://rosettacode.org/wiki/Arrays	0	6		C	
+Ascending primes	Ascending_primes	https://rosettacode.org/wiki/Ascending_primes	0	15		C	
+Assertions	Assertions	https://rosettacode.org/wiki/Assertions	0	4		X	
+Associative array/Creation	Associative_array_Creation	https://rosettacode.org/wiki/Associative_array/Creation	0	3		C	
+Associative array/Iteration	Associative_array_Iteration	https://rosettacode.org/wiki/Associative_array/Iteration	0	9		C	
+Associative array/Merging	Associative_array_Merging	https://rosettacode.org/wiki/Associative_array/Merging	0	13		X	
+Atomic updates	Atomic_updates	https://rosettacode.org/wiki/Atomic_updates	0	8		C	
+Attractive numbers	Attractive_numbers	https://rosettacode.org/wiki/Attractive_numbers	1	14		A	
+Autogram checker	Autogram_checker	https://rosettacode.org/wiki/Autogram_checker	1	9	strings	A	
+Average loop length	Average_loop_length	https://rosettacode.org/wiki/Average_loop_length	0	11	random	X	
+Averages/Arithmetic mean	Averages_Arithmetic_mean	https://rosettacode.org/wiki/Averages/Arithmetic_mean	0	5		C	
+Averages/Mean angle	Averages_Mean_angle	https://rosettacode.org/wiki/Averages/Mean_angle	0	9	float	C	
+Averages/Mean time of day	Averages_Mean_time_of_day	https://rosettacode.org/wiki/Averages/Mean_time_of_day	0	11	time	C	
+Averages/Median	Averages_Median	https://rosettacode.org/wiki/Averages/Median	0	5	float	C	
+Averages/Mode	Averages_Mode	https://rosettacode.org/wiki/Averages/Mode	0	10		C	
+Averages/Pythagorean means	Averages_Pythagorean_means	https://rosettacode.org/wiki/Averages/Pythagorean_means	0	9	float	C	
+Averages/Root mean square	Averages_Root_mean_square	https://rosettacode.org/wiki/Averages/Root_mean_square	0	10	float	C	
+Averages/Simple moving average	Averages_Simple_moving_average	https://rosettacode.org/wiki/Averages/Simple_moving_average	0	12	strings	C	
+Babbage problem	Babbage_problem	https://rosettacode.org/wiki/Babbage_problem	0	15	files,strings	C	
+Babylonian spiral	Babylonian_spiral	https://rosettacode.org/wiki/Babylonian_spiral	0	7	files	X	
+Balanced brackets	Balanced_brackets	https://rosettacode.org/wiki/Balanced_brackets	0	11	strings	C	
+Balanced ternary	Balanced_ternary	https://rosettacode.org/wiki/Balanced_ternary	1	12	float,bignum,strings	B	
+Barnsley fern	Barnsley_fern	https://rosettacode.org/wiki/Barnsley_fern	0	0	files	X	
+Base64 decode data	Base64_decode_data	https://rosettacode.org/wiki/Base64_decode_data	0	10	files	C	
+Bell numbers	Bell_numbers	https://rosettacode.org/wiki/Bell_numbers	1	17	float	B	
+Benford's law	Benford_s_law	https://rosettacode.org/wiki/Benford's_law	0	13	files	C	
+Berlekamp–Massey algorithm	Berlekamp_Massey_algorithm	https://rosettacode.org/wiki/Berlekamp–Massey_algorithm	1	9		A	
+Bernoulli numbers	Bernoulli_numbers	https://rosettacode.org/wiki/Bernoulli_numbers	1	12	bignum	B	
+Bernoulli's triangle	Bernoulli_s_triangle	https://rosettacode.org/wiki/Bernoulli's_triangle	0	11		C	
+Bernstein basis polynomials	Bernstein_basis_polynomials	https://rosettacode.org/wiki/Bernstein_basis_polynomials	1	9		A	
+Best shuffle	Best_shuffle	https://rosettacode.org/wiki/Best_shuffle	0	16	random,strings	C	
+Bifid cipher	Bifid_cipher	https://rosettacode.org/wiki/Bifid_cipher	1	15	strings	A	
+Bin given limits	Bin_given_limits	https://rosettacode.org/wiki/Bin_given_limits	1	13		A	
+Binary digits	Binary_digits	https://rosettacode.org/wiki/Binary_digits	1	17		A	
+Binary search	Binary_search	https://rosettacode.org/wiki/Binary_search	1	10		A	
+Binary strings	Binary_strings	https://rosettacode.org/wiki/Binary_strings	0	4	strings	C	
+Binomial transform	Binomial_transform	https://rosettacode.org/wiki/Binomial_transform	0	9		C	
+Bioinformatics/Base count	Bioinformatics_Base_count	https://rosettacode.org/wiki/Bioinformatics/Base_count	0	17	strings	C	
+Bioinformatics/Global alignment	Bioinformatics_Global_alignment	https://rosettacode.org/wiki/Bioinformatics/Global_alignment	1	9	random,strings	B	
+Bioinformatics/Sequence mutation	Bioinformatics_Sequence_mutation	https://rosettacode.org/wiki/Bioinformatics/Sequence_mutation	1	13	random,strings	B	
+Biorhythms	Biorhythms	https://rosettacode.org/wiki/Biorhythms	0	10	float,time,strings	C	
+Bitcoin/address validation	Bitcoin_address_validation	https://rosettacode.org/wiki/Bitcoin/address_validation	1	9	strings	A	
+Bitcoin/public point to address	Bitcoin_public_point_to_address	https://rosettacode.org/wiki/Bitcoin/public_point_to_address	1	9	strings	A	
+Bitmap	Bitmap	https://rosettacode.org/wiki/Bitmap	0	4	files	X	
+Bitmap/Bresenham's line algorithm	Bitmap_Bresenham_s_line_algorithm	https://rosettacode.org/wiki/Bitmap/Bresenham's_line_algorithm	0	4		X	
+Bitmap/Bézier curves/Cubic	Bitmap_B_zier_curves_Cubic	https://rosettacode.org/wiki/Bitmap/Bézier_curves/Cubic	0	3		X	
+Bitmap/Bézier curves/Quadratic	Bitmap_B_zier_curves_Quadratic	https://rosettacode.org/wiki/Bitmap/Bézier_curves/Quadratic	0	3		X	
+Bitmap/Flood fill	Bitmap_Flood_fill	https://rosettacode.org/wiki/Bitmap/Flood_fill	0	0		X	
+Bitmap/Histogram	Bitmap_Histogram	https://rosettacode.org/wiki/Bitmap/Histogram	0	0	files	X	
+Bitmap/Midpoint circle algorithm	Bitmap_Midpoint_circle_algorithm	https://rosettacode.org/wiki/Bitmap/Midpoint_circle_algorithm	0	3		X	
+Bitmap/PPM conversion through a pipe	Bitmap_PPM_conversion_through_a_pipe	https://rosettacode.org/wiki/Bitmap/PPM_conversion_through_a_pipe	0	0	files	X	
+Bitmap/Read a PPM file	Bitmap_Read_a_PPM_file	https://rosettacode.org/wiki/Bitmap/Read_a_PPM_file	0	0	files	X	
+Bitmap/Read an image through a pipe	Bitmap_Read_an_image_through_a_pipe	https://rosettacode.org/wiki/Bitmap/Read_an_image_through_a_pipe	0	0	files	X	
+Bitmap/Write a PPM file	Bitmap_Write_a_PPM_file	https://rosettacode.org/wiki/Bitmap/Write_a_PPM_file	0	0	files	X	
+Bitwise IO	Bitwise_IO	https://rosettacode.org/wiki/Bitwise_IO	1	5	strings	A	
+Bitwise operations	Bitwise_operations	https://rosettacode.org/wiki/Bitwise_operations	0	8		C	
+Blossom algorithm	Blossom_algorithm	https://rosettacode.org/wiki/Blossom_algorithm	1	7	float	B	
+Blum integer	Blum_integer	https://rosettacode.org/wiki/Blum_integer	0	10	float,strings	C	
+Boolean values	Boolean_values	https://rosettacode.org/wiki/Boolean_values	0	3		C	
+Borůvka algorithm	Bor_vka_algorithm	https://rosettacode.org/wiki/Borůvka_algorithm	1	6		A	
+Boustrophedon transform	Boustrophedon_transform	https://rosettacode.org/wiki/Boustrophedon_transform	1	10	strings,bignum	B	
+Box the compass	Box_the_compass	https://rosettacode.org/wiki/Box_the_compass	0	13		X	
+Boyer-Moore string search	Boyer-Moore_string_search	https://rosettacode.org/wiki/Boyer-Moore_string_search	1	10	strings	A	
+Brace expansion	Brace_expansion	https://rosettacode.org/wiki/Brace_expansion	1	11	strings	X	
+Brazilian numbers	Brazilian_numbers	https://rosettacode.org/wiki/Brazilian_numbers	1	13	float	B	
+Break OO privacy	Break_OO_privacy	https://rosettacode.org/wiki/Break_OO_privacy	0	12		X	
+Brilliant numbers	Brilliant_numbers	https://rosettacode.org/wiki/Brilliant_numbers	0	12		C	
+Bron–Kerbosch algorithm	Bron_Kerbosch_algorithm	https://rosettacode.org/wiki/Bron–Kerbosch_algorithm	1	11	strings	A	
+Brownian tree	Brownian_tree	https://rosettacode.org/wiki/Brownian_tree	0	0	files,random	X	
+Bulls and cows	Bulls_and_cows	https://rosettacode.org/wiki/Bulls_and_cows	0	8	random	C	
+Bulls and cows/Player	Bulls_and_cows_Player	https://rosettacode.org/wiki/Bulls_and_cows/Player	0	11		C	
+Burrows–Wheeler transform	Burrows_Wheeler_transform	https://rosettacode.org/wiki/Burrows–Wheeler_transform	1	10	strings	A	
+Bézier curves/Intersections	B_zier_curves_Intersections	https://rosettacode.org/wiki/Bézier_curves/Intersections	0	13	files	X	
+CRC-32	CRC-32	https://rosettacode.org/wiki/CRC-32	1	13	strings	X	
+CSV data manipulation	CSV_data_manipulation	https://rosettacode.org/wiki/CSV_data_manipulation	0	20	files	X	
+CSV to HTML translation	CSV_to_HTML_translation	https://rosettacode.org/wiki/CSV_to_HTML_translation	0	4	strings	C	
+CUSIP	CUSIP	https://rosettacode.org/wiki/CUSIP	1	16	strings	A	
+Caesar cipher	Caesar_cipher	https://rosettacode.org/wiki/Caesar_cipher	0	11	strings	C	
+Calculating the value of e	Calculating_the_value_of_e	https://rosettacode.org/wiki/Calculating_the_value_of_e	0	18		C	
+Calendar	Calendar	https://rosettacode.org/wiki/Calendar	1	8	time,strings	X	
+Calendar - for "REAL" programmers	Calendar_-_for_REAL_programmers	https://rosettacode.org/wiki/Calendar_-_for_"REAL"_programmers	0	7	files,time,strings	X	
+Calkin-Wilf sequence	Calkin-Wilf_sequence	https://rosettacode.org/wiki/Calkin-Wilf_sequence	1	12	float	B	
+Call a foreign-language function	Call_a_foreign-language_function	https://rosettacode.org/wiki/Call_a_foreign-language_function	0	10	strings	X	
+Call a function	Call_a_function	https://rosettacode.org/wiki/Call_a_function	0	1		C	
+Call a function in a shared library	Call_a_function_in_a_shared_library	https://rosettacode.org/wiki/Call_a_function_in_a_shared_library	0	7		X	
+Call an object method	Call_an_object_method	https://rosettacode.org/wiki/Call_an_object_method	0	4		X	
+Camel case and snake case	Camel_case_and_snake_case	https://rosettacode.org/wiki/Camel_case_and_snake_case	0	10	strings	C	
+Canny edge detector	Canny_edge_detector	https://rosettacode.org/wiki/Canny_edge_detector	0	1	float	X	
+Canonicalize CIDR	Canonicalize_CIDR	https://rosettacode.org/wiki/Canonicalize_CIDR	0	13	bignum	C	
+Cantor set	Cantor_set	https://rosettacode.org/wiki/Cantor_set	1	15		X	
+Carmichael 3 strong pseudoprimes	Carmichael_3_strong_pseudoprimes	https://rosettacode.org/wiki/Carmichael_3_strong_pseudoprimes	0	11		X	
+Cartesian product of two or more lists	Cartesian_product_of_two_or_more_lists	https://rosettacode.org/wiki/Cartesian_product_of_two_or_more_lists	0	13		C	
+Case-sensitivity of identifiers	Case-sensitivity_of_identifiers	https://rosettacode.org/wiki/Case-sensitivity_of_identifiers	0	11		C	
+Casting out nines	Casting_out_nines	https://rosettacode.org/wiki/Casting_out_nines	0	12		X	
+Catalan numbers	Catalan_numbers	https://rosettacode.org/wiki/Catalan_numbers	1	17	strings	A	
+Catalan numbers/Pascal's triangle	Catalan_numbers_Pascal_s_triangle	https://rosettacode.org/wiki/Catalan_numbers/Pascal's_triangle	0	14		X	
+Catamorphism	Catamorphism	https://rosettacode.org/wiki/Catamorphism	1	12		X	
+Catmull–Clark subdivision surface	Catmull_Clark_subdivision_surface	https://rosettacode.org/wiki/Catmull–Clark_subdivision_surface	0	5		X	
+Centre and radius of a circle passing through 3 points in a plane	Centre_and_radius_of_a_circle_passing_through_3_points_in_a_plane	https://rosettacode.org/wiki/Centre_and_radius_of_a_circle_passing_through_3_points_in_a_plane	0	12		C	
+Chaocipher	Chaocipher	https://rosettacode.org/wiki/Chaocipher	1	12		X	
+Chaos game	Chaos_game	https://rosettacode.org/wiki/Chaos_game	0	0	random	X	
+Character codes	Character_codes	https://rosettacode.org/wiki/Character_codes	1	8	strings	A	
+Chat server	Chat_server	https://rosettacode.org/wiki/Chat_server	0	0	strings	C	
+Check Machin-like formulas	Check_Machin-like_formulas	https://rosettacode.org/wiki/Check_Machin-like_formulas	1	8	float,strings,bignum	B	
+Check if a polygon overlaps with a rectangle	Check_if_a_polygon_overlaps_with_a_rectangle	https://rosettacode.org/wiki/Check_if_a_polygon_overlaps_with_a_rectangle	0	10		C	
+Check if two polygons overlap	Check_if_two_polygons_overlap	https://rosettacode.org/wiki/Check_if_two_polygons_overlap	0	10		C	
+Check input device is a terminal	Check_input_device_is_a_terminal	https://rosettacode.org/wiki/Check_input_device_is_a_terminal	0	8		X	
+Check output device is a terminal	Check_output_device_is_a_terminal	https://rosettacode.org/wiki/Check_output_device_is_a_terminal	0	9		X	
+Check that file exists	Check_that_file_exists	https://rosettacode.org/wiki/Check_that_file_exists	0	3	files	C	
+Checkpoint synchronization	Checkpoint_synchronization	https://rosettacode.org/wiki/Checkpoint_synchronization	0	12		C	
+Chernick's Carmichael numbers	Chernick_s_Carmichael_numbers	https://rosettacode.org/wiki/Chernick's_Carmichael_numbers	1	10	bignum	B	
+Cheryl's birthday	Cheryl_s_birthday	https://rosettacode.org/wiki/Cheryl's_birthday	1	12		A	
+Chinese remainder theorem	Chinese_remainder_theorem	https://rosettacode.org/wiki/Chinese_remainder_theorem	0	12		C	
+Chinese zodiac	Chinese_zodiac	https://rosettacode.org/wiki/Chinese_zodiac	0	11	time,strings	C	
+Cholesky decomposition	Cholesky_decomposition	https://rosettacode.org/wiki/Cholesky_decomposition	0	17	float	C	
+Chowla numbers	Chowla_numbers	https://rosettacode.org/wiki/Chowla_numbers	1	13		A	
+Christofides algorithm	Christofides_algorithm	https://rosettacode.org/wiki/Christofides_algorithm	1	7	strings	A	
+Chrome simulated search	Chrome_simulated_search	https://rosettacode.org/wiki/Chrome_simulated_search	0	0		X	
+Church numerals	Church_numerals	https://rosettacode.org/wiki/Church_numerals	0	12	strings	C	
+Circles of given radius through two points	Circles_of_given_radius_through_two_points	https://rosettacode.org/wiki/Circles_of_given_radius_through_two_points	0	11	files	X	
+Circular primes	Circular_primes	https://rosettacode.org/wiki/Circular_primes	1	13	bignum	B	
+Cistercian numerals	Cistercian_numerals	https://rosettacode.org/wiki/Cistercian_numerals	1	11	strings	X	
+Classes	Classes	https://rosettacode.org/wiki/Classes	0	6		X	
+Clipboard manager/display	Clipboard_manager_display	https://rosettacode.org/wiki/Clipboard_manager/display	0	0	strings	X	
+Closest-pair problem	Closest-pair_problem	https://rosettacode.org/wiki/Closest-pair_problem	1	9		A	
+Closures/Value capture	Closures_Value_capture	https://rosettacode.org/wiki/Closures/Value_capture	0	11		X	
+Cocke–Younger–Kasami (CYK) Algorithm	Cocke_Younger_Kasami_CYK_Algorithm	https://rosettacode.org/wiki/Cocke–Younger–Kasami_(CYK)_Algorithm	1	8	strings	A	
+Collections	Collections	https://rosettacode.org/wiki/Collections	0	3		C	
+Color of a screen pixel	Color_of_a_screen_pixel	https://rosettacode.org/wiki/Color_of_a_screen_pixel	0	3		X	
+Color quantization	Color_quantization	https://rosettacode.org/wiki/Color_quantization	0	3	files	X	
+Color wheel	Color_wheel	https://rosettacode.org/wiki/Color_wheel	0	1		X	
+Colorful numbers	Colorful_numbers	https://rosettacode.org/wiki/Colorful_numbers	1	11	float	B	
+Colour bars/Display	Colour_bars_Display	https://rosettacode.org/wiki/Colour_bars/Display	0	1		X	
+Colour pinstripe/Display	Colour_pinstripe_Display	https://rosettacode.org/wiki/Colour_pinstripe/Display	0	1		X	
+Colour pinstripe/Printer	Colour_pinstripe_Printer	https://rosettacode.org/wiki/Colour_pinstripe/Printer	0	0	stdin	X	
+Combinations	Combinations	https://rosettacode.org/wiki/Combinations	1	13		X	
+Combinations and permutations	Combinations_and_permutations	https://rosettacode.org/wiki/Combinations_and_permutations	0	9	float	C	
+Combinations with repetitions	Combinations_with_repetitions	https://rosettacode.org/wiki/Combinations_with_repetitions	0	17		C	
+Comma quibbling	Comma_quibbling	https://rosettacode.org/wiki/Comma_quibbling	1	12	strings	A	
+Command-line arguments	Command-line_arguments	https://rosettacode.org/wiki/Command-line_arguments	1	8		A	
+Commatizing numbers	Commatizing_numbers	https://rosettacode.org/wiki/Commatizing_numbers	0	8	float,bignum,files,strings	C	
+Comments	Comments	https://rosettacode.org/wiki/Comments	0	1	files,strings	X	
+Compare a list of strings	Compare_a_list_of_strings	https://rosettacode.org/wiki/Compare_a_list_of_strings	0	5	strings	C	
+Compare length of two strings	Compare_length_of_two_strings	https://rosettacode.org/wiki/Compare_length_of_two_strings	0	17	strings	C	
+Compare sorting algorithms' performance	Compare_sorting_algorithms_performance	https://rosettacode.org/wiki/Compare_sorting_algorithms'_performance	0	7	files,random,strings	X	
+Compile-time calculation	Compile-time_calculation	https://rosettacode.org/wiki/Compile-time_calculation	0	9		C	
+Compiler/AST interpreter	Compiler_AST_interpreter	https://rosettacode.org/wiki/Compiler/AST_interpreter	1	8	strings	A	
+Compiler/Simple file inclusion pre processor	Compiler_Simple_file_inclusion_pre_processor	https://rosettacode.org/wiki/Compiler/Simple_file_inclusion_pre_processor	1	4	stdin,files,strings	B	
+Compiler/code generator	Compiler_code_generator	https://rosettacode.org/wiki/Compiler/code_generator	1	11	stdin,files,strings	B	
+Compiler/lexical analyzer	Compiler_lexical_analyzer	https://rosettacode.org/wiki/Compiler/lexical_analyzer	1	12	stdin,files,strings	X	
+Compiler/syntax analyzer	Compiler_syntax_analyzer	https://rosettacode.org/wiki/Compiler/syntax_analyzer	1	11	stdin,files,strings	B	
+Compiler/virtual machine interpreter	Compiler_virtual_machine_interpreter	https://rosettacode.org/wiki/Compiler/virtual_machine_interpreter	1	7	stdin,files,strings	B	
+Composite numbers k with no single digit factors whose factors are all substrings of k	Composite_numbers_k_with_no_single_digit_factors_whose_factors_are_all_substrings_of_k	https://rosettacode.org/wiki/Composite_numbers_k_with_no_single_digit_factors_whose_factors_are_all_substrings_of_k	1	11		A	
+Compound data type	Compound_data_type	https://rosettacode.org/wiki/Compound_data_type	0	4		C	
+Concurrent computing	Concurrent_computing	https://rosettacode.org/wiki/Concurrent_computing	0	3	random,strings	X	
+Conditional structures	Conditional_structures	https://rosettacode.org/wiki/Conditional_structures	0	1		C	
+Conjugate transpose	Conjugate_transpose	https://rosettacode.org/wiki/Conjugate_transpose	0	10		X	
+Consecutive primes with ascending or descending differences	Consecutive_primes_with_ascending_or_descending_differences	https://rosettacode.org/wiki/Consecutive_primes_with_ascending_or_descending_differences	0	10		C	
+Constrained genericity	Constrained_genericity	https://rosettacode.org/wiki/Constrained_genericity	0	6		X	
+Constrained random points on a circle	Constrained_random_points_on_a_circle	https://rosettacode.org/wiki/Constrained_random_points_on_a_circle	0	7	float,random	X	
+Continued fraction	Continued_fraction	https://rosettacode.org/wiki/Continued_fraction	0	12	float	X	
+Continued fraction/Arithmetic/Construct from rational number	Continued_fraction_Arithmetic_Construct_from_rational_number	https://rosettacode.org/wiki/Continued_fraction/Arithmetic/Construct_from_rational_number	1	9	float	B	
+Continued fraction/Arithmetic/G(matrix ng, continued fraction n)	Continued_fraction_Arithmetic_G_matrix_ng_continued_fraction_n	https://rosettacode.org/wiki/Continued_fraction/Arithmetic/G(matrix_ng,_continued_fraction_n)	1	12	float	B	
+Continued fraction/Arithmetic/G(matrix ng, continued fraction n1, continued fraction n2)	Continued_fraction_Arithmetic_G_matrix_ng_continued_fraction_n1_continued_fraction_n2	https://rosettacode.org/wiki/Continued_fraction/Arithmetic/G(matrix_ng,_continued_fraction_n1,_continued_fraction_n2)	1	10	float	B	
+Convert decimal number to rational	Convert_decimal_number_to_rational	https://rosettacode.org/wiki/Convert_decimal_number_to_rational	0	11		C	
+Convert seconds to compound duration	Convert_seconds_to_compound_duration	https://rosettacode.org/wiki/Convert_seconds_to_compound_duration	1	13	time,strings	B	
+Convex hull	Convex_hull	https://rosettacode.org/wiki/Convex_hull	1	12		X	
+Conway's Game of Life	Conway_s_Game_of_Life	https://rosettacode.org/wiki/Conway's_Game_of_Life	0	8		C	
+Copy a string	Copy_a_string	https://rosettacode.org/wiki/Copy_a_string	0	4	strings	C	
+Copy stdin to stdout	Copy_stdin_to_stdout	https://rosettacode.org/wiki/Copy_stdin_to_stdout	1	2	stdin,files	B	
+Count in factors	Count_in_factors	https://rosettacode.org/wiki/Count_in_factors	0	12		C	
+Count in octal	Count_in_octal	https://rosettacode.org/wiki/Count_in_octal	0	11		C	
+Count occurrences of a substring	Count_occurrences_of_a_substring	https://rosettacode.org/wiki/Count_occurrences_of_a_substring	0	12	strings	C	
+Count the coins	Count_the_coins	https://rosettacode.org/wiki/Count_the_coins	0	16	files,strings	C	
+Cramer's rule	Cramer_s_rule	https://rosettacode.org/wiki/Cramer's_rule	0	11	strings	X	
+Create a file	Create_a_file	https://rosettacode.org/wiki/Create_a_file	0	1	files	C	
+Create a file on magnetic tape	Create_a_file_on_magnetic_tape	https://rosettacode.org/wiki/Create_a_file_on_magnetic_tape	0	1	files	C	
+Create a two-dimensional array at runtime	Create_a_two-dimensional_array_at_runtime	https://rosettacode.org/wiki/Create_a_two-dimensional_array_at_runtime	1	2	stdin	B	
+Create an HTML table	Create_an_HTML_table	https://rosettacode.org/wiki/Create_an_HTML_table	0	5	random	C	
+Create an object at a given address	Create_an_object_at_a_given_address	https://rosettacode.org/wiki/Create_an_object_at_a_given_address	0	8		C	
+Cuban primes	Cuban_primes	https://rosettacode.org/wiki/Cuban_primes	0	12		X	
+Cullen and Woodall numbers	Cullen_and_Woodall_numbers	https://rosettacode.org/wiki/Cullen_and_Woodall_numbers	1	10		A	
+Cumulative standard deviation	Cumulative_standard_deviation	https://rosettacode.org/wiki/Cumulative_standard_deviation	0	13	float,random	C	
+Currency	Currency	https://rosettacode.org/wiki/Currency	0	12	float	C	
+Currying	Currying	https://rosettacode.org/wiki/Currying	0	6		X	
+Curzon numbers	Curzon_numbers	https://rosettacode.org/wiki/Curzon_numbers	1	13		A	
+Cut a rectangle	Cut_a_rectangle	https://rosettacode.org/wiki/Cut_a_rectangle	1	8	files	B	
+Cycles of a permutation	Cycles_of_a_permutation	https://rosettacode.org/wiki/Cycles_of_a_permutation	1	7	time,strings	B	
+Cyclops numbers	Cyclops_numbers	https://rosettacode.org/wiki/Cyclops_numbers	1	11		A	
+Cyclotomic polynomial	Cyclotomic_polynomial	https://rosettacode.org/wiki/Cyclotomic_polynomial	1	10		A	
+DNS query	DNS_query	https://rosettacode.org/wiki/DNS_query	0	8		C	
+Damm algorithm	Damm_algorithm	https://rosettacode.org/wiki/Damm_algorithm	1	13		A	
+Date format	Date_format	https://rosettacode.org/wiki/Date_format	0	10	time,strings	C	
+Date manipulation	Date_manipulation	https://rosettacode.org/wiki/Date_manipulation	0	13	time,strings	C	
+Dating agency	Dating_agency	https://rosettacode.org/wiki/Dating_agency	0	7	time	C	
+Day of the week	Day_of_the_week	https://rosettacode.org/wiki/Day_of_the_week	1	14	time	B	
+De Bruijn sequences	De_Bruijn_sequences	https://rosettacode.org/wiki/De_Bruijn_sequences	1	13	strings,bignum	B	
+De Polignac numbers	De_Polignac_numbers	https://rosettacode.org/wiki/De_Polignac_numbers	0	13		C	
+Deal cards for FreeCell	Deal_cards_for_FreeCell	https://rosettacode.org/wiki/Deal_cards_for_FreeCell	0	11	random	X	
+Death Star	Death_Star	https://rosettacode.org/wiki/Death_Star	0	1	files	X	
+Deceptive numbers	Deceptive_numbers	https://rosettacode.org/wiki/Deceptive_numbers	0	15	bignum	C	
+Deconvolution/1D	Deconvolution_1D	https://rosettacode.org/wiki/Deconvolution/1D	1	12		A	
+Deconvolution/2D+	Deconvolution_2D	https://rosettacode.org/wiki/Deconvolution/2D+	0	11		X	
+Decorate-sort-undecorate idiom	Decorate-sort-undecorate_idiom	https://rosettacode.org/wiki/Decorate-sort-undecorate_idiom	0	11	files,strings	C	
+Deepcopy	Deepcopy	https://rosettacode.org/wiki/Deepcopy	0	11		C	
+Define a primitive data type	Define_a_primitive_data_type	https://rosettacode.org/wiki/Define_a_primitive_data_type	0	4		C	
+Delegates	Delegates	https://rosettacode.org/wiki/Delegates	0	8	strings	X	
+Delete a file	Delete_a_file	https://rosettacode.org/wiki/Delete_a_file	0	1	files	C	
+Deming's funnel	Deming_s_funnel	https://rosettacode.org/wiki/Deming's_funnel	1	10	random	B	
+Department numbers	Department_numbers	https://rosettacode.org/wiki/Department_numbers	1	15		A	
+Descending primes	Descending_primes	https://rosettacode.org/wiki/Descending_primes	0	11		C	
+Detect division by zero	Detect_division_by_zero	https://rosettacode.org/wiki/Detect_division_by_zero	1	10		A	
+Determinant and permanent	Determinant_and_permanent	https://rosettacode.org/wiki/Determinant_and_permanent	1	10		A	
+Determine if a string has all the same characters	Determine_if_a_string_has_all_the_same_characters	https://rosettacode.org/wiki/Determine_if_a_string_has_all_the_same_characters	0	16	strings	C	
+Determine if a string has all unique characters	Determine_if_a_string_has_all_unique_characters	https://rosettacode.org/wiki/Determine_if_a_string_has_all_unique_characters	0	14	strings	C	
+Determine if a string is collapsible	Determine_if_a_string_is_collapsible	https://rosettacode.org/wiki/Determine_if_a_string_is_collapsible	1	13	bignum,strings	B	
+Determine if a string is numeric	Determine_if_a_string_is_numeric	https://rosettacode.org/wiki/Determine_if_a_string_is_numeric	0	11	float,strings	C	
+Determine if a string is squeezable	Determine_if_a_string_is_squeezable	https://rosettacode.org/wiki/Determine_if_a_string_is_squeezable	0	10	bignum,strings	C	
+Determine if only one instance is running	Determine_if_only_one_instance_is_running	https://rosettacode.org/wiki/Determine_if_only_one_instance_is_running	0	1		C	
+Determine if two triangles overlap	Determine_if_two_triangles_overlap	https://rosettacode.org/wiki/Determine_if_two_triangles_overlap	1	12		A	
+Determine sentence type	Determine_sentence_type	https://rosettacode.org/wiki/Determine_sentence_type	1	13	strings	A	
+Dice game probabilities	Dice_game_probabilities	https://rosettacode.org/wiki/Dice_game_probabilities	0	15		X	
+Digital root	Digital_root	https://rosettacode.org/wiki/Digital_root	0	13		C	
+Digital root/Multiplicative digital root	Digital_root_Multiplicative_digital_root	https://rosettacode.org/wiki/Digital_root/Multiplicative_digital_root	1	15		X	
+Dijkstra's algorithm	Dijkstra_s_algorithm	https://rosettacode.org/wiki/Dijkstra's_algorithm	1	13	strings	A	
+Dinesman's multiple-dwelling problem	Dinesman_s_multiple-dwelling_problem	https://rosettacode.org/wiki/Dinesman's_multiple-dwelling_problem	0	16	strings	X	
+Dining philosophers	Dining_philosophers	https://rosettacode.org/wiki/Dining_philosophers	0	2	random	X	
+Dirac delta function	Dirac_delta_function	https://rosettacode.org/wiki/Dirac_delta_function	0	6		C	
+Disarium numbers	Disarium_numbers	https://rosettacode.org/wiki/Disarium_numbers	1	16		A	
+Discordian date	Discordian_date	https://rosettacode.org/wiki/Discordian_date	0	12	time	C	
+Display a linear combination	Display_a_linear_combination	https://rosettacode.org/wiki/Display_a_linear_combination	0	12	strings	C	
+Display an outline as a nested table	Display_an_outline_as_a_nested_table	https://rosettacode.org/wiki/Display_an_outline_as_a_nested_table	1	3	strings	X	
+Distance and Bearing	Distance_and_Bearing	https://rosettacode.org/wiki/Distance_and_Bearing	0	11		C	
+Distributed programming	Distributed_programming	https://rosettacode.org/wiki/Distributed_programming	0	10		X	
+Distribution of 0 digits in factorial series	Distribution_of_0_digits_in_factorial_series	https://rosettacode.org/wiki/Distribution_of_0_digits_in_factorial_series	0	16		C	
+Diversity prediction theorem	Diversity_prediction_theorem	https://rosettacode.org/wiki/Diversity_prediction_theorem	0	13		C	
+Documentation	Documentation	https://rosettacode.org/wiki/Documentation	0	2		C	
+Dominoes	Dominoes	https://rosettacode.org/wiki/Dominoes	0	13		C	
+Doomsday rule	Doomsday_rule	https://rosettacode.org/wiki/Doomsday_rule	0	11	time	C	
+Dot product	Dot_product	https://rosettacode.org/wiki/Dot_product	1	13		A	
+Doubly-linked list/Definition	Doubly-linked_list_Definition	https://rosettacode.org/wiki/Doubly-linked_list/Definition	1	7		A	
+Doubly-linked list/Element definition	Doubly-linked_list_Element_definition	https://rosettacode.org/wiki/Doubly-linked_list/Element_definition	0	1		C	
+Doubly-linked list/Element insertion	Doubly-linked_list_Element_insertion	https://rosettacode.org/wiki/Doubly-linked_list/Element_insertion	0	6		C	
+Doubly-linked list/Traversal	Doubly-linked_list_Traversal	https://rosettacode.org/wiki/Doubly-linked_list/Traversal	0	7		C	
+Dragon curve	Dragon_curve	https://rosettacode.org/wiki/Dragon_curve	0	6	files,strings	X	
+Draw a clock	Draw_a_clock	https://rosettacode.org/wiki/Draw_a_clock	0	0	time,strings	X	
+Draw a cuboid	Draw_a_cuboid	https://rosettacode.org/wiki/Draw_a_cuboid	0	10		X	
+Draw a pixel	Draw_a_pixel	https://rosettacode.org/wiki/Draw_a_pixel	0	2		X	
+Draw a rotating cube	Draw_a_rotating_cube	https://rosettacode.org/wiki/Draw_a_rotating_cube	0	0		X	
+Draw a sphere	Draw_a_sphere	https://rosettacode.org/wiki/Draw_a_sphere	0	5		X	
+Draw a torus	Draw_a_torus	https://rosettacode.org/wiki/Draw_a_torus	0	0		X	
+Draw the Empire State Building	Draw_the_Empire_State_Building	https://rosettacode.org/wiki/Draw_the_Empire_State_Building	0	1		X	
+Duffinian numbers	Duffinian_numbers	https://rosettacode.org/wiki/Duffinian_numbers	1	9		A	
+Dutch national flag problem	Dutch_national_flag_problem	https://rosettacode.org/wiki/Dutch_national_flag_problem	0	14	files,random	X	
+Dynamic variable names	Dynamic_variable_names	https://rosettacode.org/wiki/Dynamic_variable_names	0	7	stdin,strings	C	
+EKG sequence convergence	EKG_sequence_convergence	https://rosettacode.org/wiki/EKG_sequence_convergence	1	11		X	
+Earliest difference between prime gaps	Earliest_difference_between_prime_gaps	https://rosettacode.org/wiki/Earliest_difference_between_prime_gaps	1	9	random	B	
+Eban numbers	Eban_numbers	https://rosettacode.org/wiki/Eban_numbers	0	13	strings	X	
+Echo server	Echo_server	https://rosettacode.org/wiki/Echo_server	0	1		C	
+Eertree	Eertree	https://rosettacode.org/wiki/Eertree	1	9	strings	A	
+Egyptian division	Egyptian_division	https://rosettacode.org/wiki/Egyptian_division	0	11		C	
+Element-wise operations	Element-wise_operations	https://rosettacode.org/wiki/Element-wise_operations	0	7		X	
+Elementary cellular automaton	Elementary_cellular_automaton	https://rosettacode.org/wiki/Elementary_cellular_automaton	1	11		X	
+Elementary cellular automaton/Infinite length	Elementary_cellular_automaton_Infinite_length	https://rosettacode.org/wiki/Elementary_cellular_automaton/Infinite_length	1	8	strings	A	
+Elementary cellular automaton/Random number generator	Elementary_cellular_automaton_Random_number_generator	https://rosettacode.org/wiki/Elementary_cellular_automaton/Random_number_generator	0	13	random	X	
+Elliptic Curve Digital Signature Algorithm	Elliptic_Curve_Digital_Signature_Algorithm	https://rosettacode.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm	1	10	float,random,bignum	B	
+Elliptic curve arithmetic	Elliptic_curve_arithmetic	https://rosettacode.org/wiki/Elliptic_curve_arithmetic	0	10	random	C	
+Emirp primes	Emirp_primes	https://rosettacode.org/wiki/Emirp_primes	0	16		X	
+Empty directory	Empty_directory	https://rosettacode.org/wiki/Empty_directory	0	6	files	C	
+Empty program	Empty_program	https://rosettacode.org/wiki/Empty_program	0	3		C	
+Empty string	Empty_string	https://rosettacode.org/wiki/Empty_string	0	2	strings	C	
+Enforced immutability	Enforced_immutability	https://rosettacode.org/wiki/Enforced_immutability	0	3		C	
+Engel expansion	Engel_expansion	https://rosettacode.org/wiki/Engel_expansion	1	9	float,bignum,strings	B	
+Entropy	Entropy	https://rosettacode.org/wiki/Entropy	1	12	files,random,strings	X	
+Entropy/Narcissist	Entropy_Narcissist	https://rosettacode.org/wiki/Entropy/Narcissist	0	9	files	C	
+Enumerations	Enumerations	https://rosettacode.org/wiki/Enumerations	0	5		C	
+Environment variables	Environment_variables	https://rosettacode.org/wiki/Environment_variables	0	4		C	
+Equal prime and composite sums	Equal_prime_and_composite_sums	https://rosettacode.org/wiki/Equal_prime_and_composite_sums	0	9		C	
+Equilibrium index	Equilibrium_index	https://rosettacode.org/wiki/Equilibrium_index	0	15		C	
+Erdös-Selfridge categorization of primes	Erd_s-Selfridge_categorization_of_primes	https://rosettacode.org/wiki/Erdös-Selfridge_categorization_of_primes	1	8		A	
+Erdős-Nicolas numbers	Erd_s-Nicolas_numbers	https://rosettacode.org/wiki/Erdős-Nicolas_numbers	1	12		A	
+Erdős-primes	Erd_s-primes	https://rosettacode.org/wiki/Erdős-primes	0	11		X	
+Erdős–Woods numbers	Erd_s_Woods_numbers	https://rosettacode.org/wiki/Erdős–Woods_numbers	1	4	bignum,strings	B	
+Esthetic numbers	Esthetic_numbers	https://rosettacode.org/wiki/Esthetic_numbers	1	14		A	
+Ethiopian multiplication	Ethiopian_multiplication	https://rosettacode.org/wiki/Ethiopian_multiplication	1	10		A	
+Euclid-Mullin sequence	Euclid-Mullin_sequence	https://rosettacode.org/wiki/Euclid-Mullin_sequence	1	9	bignum	B	
+Euclidean rhythm	Euclidean_rhythm	https://rosettacode.org/wiki/Euclidean_rhythm	0	8	strings	X	
+Euler method	Euler_method	https://rosettacode.org/wiki/Euler_method	0	11		C	
+Euler's constant 0.5772...	Euler_s_constant_0.5772	https://rosettacode.org/wiki/Euler's_constant_0.5772...	0	13	float	C	
+Euler's identity	Euler_s_identity	https://rosettacode.org/wiki/Euler's_identity	0	12	float	C	
+Euler's sum of powers conjecture	Euler_s_sum_of_powers_conjecture	https://rosettacode.org/wiki/Euler's_sum_of_powers_conjecture	0	15		X	
+Evaluate binomial coefficients	Evaluate_binomial_coefficients	https://rosettacode.org/wiki/Evaluate_binomial_coefficients	0	15		C	
+Even or odd	Even_or_odd	https://rosettacode.org/wiki/Even_or_odd	0	3		C	
+Events	Events	https://rosettacode.org/wiki/Events	0	8	stdin	C	
+Evolutionary algorithm	Evolutionary_algorithm	https://rosettacode.org/wiki/Evolutionary_algorithm	0	11	random,strings	C	
+Exceptions	Exceptions	https://rosettacode.org/wiki/Exceptions	0	3		X	
+Exceptions/Catch an exception thrown in a nested call	Exceptions_Catch_an_exception_thrown_in_a_nested_call	https://rosettacode.org/wiki/Exceptions/Catch_an_exception_thrown_in_a_nested_call	0	12		X	
+Executable library	Executable_library	https://rosettacode.org/wiki/Executable_library	0	17	files	X	
+Execute Brain****	Execute_Brain	https://rosettacode.org/wiki/Execute_Brain****	1	8	strings	A	
+Execute Computer/Zero	Execute_Computer_Zero	https://rosettacode.org/wiki/Execute_Computer/Zero	1	10		X	
+Execute HQ9+	Execute_HQ9	https://rosettacode.org/wiki/Execute_HQ9+	1	3		A	
+Execute SNUSP	Execute_SNUSP	https://rosettacode.org/wiki/Execute_SNUSP	1	5	strings	A	
+Execute a Markov algorithm	Execute_a_Markov_algorithm	https://rosettacode.org/wiki/Execute_a_Markov_algorithm	1	14	bignum,files,strings	X	
+Execute a system command	Execute_a_system_command	https://rosettacode.org/wiki/Execute_a_system_command	0	1		C	
+Experimental Verification of the NKT Law: Interpolating the Masses of 8 Planets Using NASA Data as of 30–31/12/2024	Experimental_Verification_of_the_NKT_Law_Interpolating_the_Masses_of_8_Planets_Using_NASA_Data_as_of_30_31_12_2024	https://rosettacode.org/wiki/Experimental_Verification_of_the_NKT_Law:_Interpolating_the_Masses_of_8_Planets_Using_NASA_Data_as_of_30–31/12/2024	0	6	float,time	C	
+Experimental Verification of the NKTg Law Using NASA Mercury Data in 2025	Experimental_Verification_of_the_NKTg_Law_Using_NASA_Mercury_Data_in_2025	https://rosettacode.org/wiki/Experimental_Verification_of_the_NKTg_Law_Using_NASA_Mercury_Data_in_2025	0	5		C	
+Experimental Verification of the NKTg Law Using NASA Neptune Data (2023–2024)	Experimental_Verification_of_the_NKTg_Law_Using_NASA_Neptune_Data_2023_2024	https://rosettacode.org/wiki/Experimental_Verification_of_the_NKTg_Law_Using_NASA_Neptune_Data_(2023–2024)	0	4	float,files,time	C	
+Experimental Verification of the NKTg Law in Earth Orbit Based on NASA’s 2025 Earth Dataset	Experimental_Verification_of_the_NKTg_Law_in_Earth_Orbit_Based_on_NASA_s_2025_Earth_Dataset	https://rosettacode.org/wiki/Experimental_Verification_of_the_NKTg_Law_in_Earth_Orbit_Based_on_NASA’s_2025_Earth_Dataset	0	6	time	C	
+Exponential digital sums	Exponential_digital_sums	https://rosettacode.org/wiki/Exponential_digital_sums	0	5	float	C	
+Exponentiation operator	Exponentiation_operator	https://rosettacode.org/wiki/Exponentiation_operator	0	9	bignum	C	
+Exponentiation order	Exponentiation_order	https://rosettacode.org/wiki/Exponentiation_order	1	10	float,bignum	X	
+Exponentiation with infix operators in (or operating on) the base	Exponentiation_with_infix_operators_in_or_operating_on_the_base	https://rosettacode.org/wiki/Exponentiation_with_infix_operators_in_(or_operating_on)_the_base	0	9	float,bignum	C	
+Extend your language	Extend_your_language	https://rosettacode.org/wiki/Extend_your_language	0	8		C	
+Extensible prime generator	Extensible_prime_generator	https://rosettacode.org/wiki/Extensible_prime_generator	1	18		A	
+Extreme floating point values	Extreme_floating_point_values	https://rosettacode.org/wiki/Extreme_floating_point_values	0	11	float	C	
+FASTA format	FASTA_format	https://rosettacode.org/wiki/FASTA_format	0	14	files,strings	C	
+FTP	FTP	https://rosettacode.org/wiki/FTP	0	4	files	C	
+Faces from a mesh	Faces_from_a_mesh	https://rosettacode.org/wiki/Faces_from_a_mesh	1	13	files	X	
+Facial detection in a photo	Facial_detection_in_a_photo	https://rosettacode.org/wiki/Facial_detection_in_a_photo	0	3	files	X	
+Factorial	Factorial	https://rosettacode.org/wiki/Factorial	1	14		A	
+Factorial base numbers indexing permutations of a collection	Factorial_base_numbers_indexing_permutations_of_a_collection	https://rosettacode.org/wiki/Factorial_base_numbers_indexing_permutations_of_a_collection	1	9	random	B	
+Factorial primes	Factorial_primes	https://rosettacode.org/wiki/Factorial_primes	1	11	bignum,strings	B	
+Factorions	Factorions	https://rosettacode.org/wiki/Factorions	0	13		C	
+Factorize string into Lyndon words	Factorize_string_into_Lyndon_words	https://rosettacode.org/wiki/Factorize_string_into_Lyndon_words	0	8	strings	C	
+Factors of a Mersenne number	Factors_of_a_Mersenne_number	https://rosettacode.org/wiki/Factors_of_a_Mersenne_number	0	11	float	C	
+Factors of an integer	Factors_of_an_integer	https://rosettacode.org/wiki/Factors_of_an_integer	1	13		A	
+Fairshare between two and more	Fairshare_between_two_and_more	https://rosettacode.org/wiki/Fairshare_between_two_and_more	0	12		C	
+Farey sequence	Farey_sequence	https://rosettacode.org/wiki/Farey_sequence	0	12	float	C	
+Fast Fourier transform	Fast_Fourier_transform	https://rosettacode.org/wiki/Fast_Fourier_transform	0	11	float	X	
+Faulhaber's formula	Faulhaber_s_formula	https://rosettacode.org/wiki/Faulhaber's_formula	1	10		A	
+Faulhaber's triangle	Faulhaber_s_triangle	https://rosettacode.org/wiki/Faulhaber's_triangle	1	12	files,bignum	X	
+Feigenbaum constant calculation	Feigenbaum_constant_calculation	https://rosettacode.org/wiki/Feigenbaum_constant_calculation	0	10		C	
+Fermat numbers	Fermat_numbers	https://rosettacode.org/wiki/Fermat_numbers	1	15	random,bignum	B	
+Fermat pseudoprimes	Fermat_pseudoprimes	https://rosettacode.org/wiki/Fermat_pseudoprimes	1	10		A	
+Fibonacci n-step number sequences	Fibonacci_n-step_number_sequences	https://rosettacode.org/wiki/Fibonacci_n-step_number_sequences	1	13	strings	X	
+Fibonacci sequence	Fibonacci_sequence	https://rosettacode.org/wiki/Fibonacci_sequence	1	23		X	
+Fibonacci word	Fibonacci_word	https://rosettacode.org/wiki/Fibonacci_word	1	12	files,strings	X	
+Fibonacci word/fractal	Fibonacci_word_fractal	https://rosettacode.org/wiki/Fibonacci_word/fractal	0	1	files,strings	X	
+File extension is in extensions list	File_extension_is_in_extensions_list	https://rosettacode.org/wiki/File_extension_is_in_extensions_list	0	12	files,strings	C	
+File input/output	File_input_output	https://rosettacode.org/wiki/File_input/output	0	0	files,strings	C	
+File modification time	File_modification_time	https://rosettacode.org/wiki/File_modification_time	0	4	files,time	X	
+File size	File_size	https://rosettacode.org/wiki/File_size	0	2	files	C	
+File size distribution	File_size_distribution	https://rosettacode.org/wiki/File_size_distribution	0	11	files	C	
+Filter	Filter	https://rosettacode.org/wiki/Filter	0	10		X	
+Find Chess960 starting position identifier	Find_Chess960_starting_position_identifier	https://rosettacode.org/wiki/Find_Chess960_starting_position_identifier	0	8	random,strings	X	
+Find common directory path	Find_common_directory_path	https://rosettacode.org/wiki/Find_common_directory_path	0	8	files,strings	C	
+Find duplicate files	Find_duplicate_files	https://rosettacode.org/wiki/Find_duplicate_files	0	7	files	C	
+Find if a point is within a triangle	Find_if_a_point_is_within_a_triangle	https://rosettacode.org/wiki/Find_if_a_point_is_within_a_triangle	0	11	float	X	
+Find largest left truncatable prime in a given base	Find_largest_left_truncatable_prime_in_a_given_base	https://rosettacode.org/wiki/Find_largest_left_truncatable_prime_in_a_given_base	1	10	bignum	B	
+Find limit of recursion	Find_limit_of_recursion	https://rosettacode.org/wiki/Find_limit_of_recursion	0	14		C	
+Find palindromic numbers in both binary and ternary bases	Find_palindromic_numbers_in_both_binary_and_ternary_bases	https://rosettacode.org/wiki/Find_palindromic_numbers_in_both_binary_and_ternary_bases	1	15	bignum	B	
+Find the intersection of a line with a plane	Find_the_intersection_of_a_line_with_a_plane	https://rosettacode.org/wiki/Find_the_intersection_of_a_line_with_a_plane	0	9		C	
+Find the intersection of two lines	Find_the_intersection_of_two_lines	https://rosettacode.org/wiki/Find_the_intersection_of_two_lines	0	13		X	
+Find the last Sunday of each month	Find_the_last_Sunday_of_each_month	https://rosettacode.org/wiki/Find_the_last_Sunday_of_each_month	0	10	time	C	
+Find the missing permutation	Find_the_missing_permutation	https://rosettacode.org/wiki/Find_the_missing_permutation	0	13	strings	C	
+First class environments	First_class_environments	https://rosettacode.org/wiki/First_class_environments	0	8		C	
+First perfect square in base n with n unique digits	First_perfect_square_in_base_n_with_n_unique_digits	https://rosettacode.org/wiki/First_perfect_square_in_base_n_with_n_unique_digits	1	14	bignum	B	
+First power of 2 that has leading decimal digits of 12	First_power_of_2_that_has_leading_decimal_digits_of_12	https://rosettacode.org/wiki/First_power_of_2_that_has_leading_decimal_digits_of_12	0	14	bignum	C	
+First-class functions	First-class_functions	https://rosettacode.org/wiki/First-class_functions	0	7	float	C	
+First-class functions/Use numbers analogously	First-class_functions_Use_numbers_analogously	https://rosettacode.org/wiki/First-class_functions/Use_numbers_analogously	0	9	float	C	
+Five weekends	Five_weekends	https://rosettacode.org/wiki/Five_weekends	0	11	time	C	
+Fivenum	Fivenum	https://rosettacode.org/wiki/Fivenum	0	16		X	
+Fixed length records	Fixed_length_records	https://rosettacode.org/wiki/Fixed_length_records	0	13	stdin,files,strings	C	
+FizzBuzz	FizzBuzz	https://rosettacode.org/wiki/FizzBuzz	1	2		X	
+Flatten a list	Flatten_a_list	https://rosettacode.org/wiki/Flatten_a_list	0	13		C	
+Flipping bits game	Flipping_bits_game	https://rosettacode.org/wiki/Flipping_bits_game	0	14	random	C	
+Flow-control structures	Flow-control_structures	https://rosettacode.org/wiki/Flow-control_structures	0	2		C	
+Floyd's triangle	Floyd_s_triangle	https://rosettacode.org/wiki/Floyd's_triangle	1	13		A	
+Floyd-Warshall algorithm	Floyd-Warshall_algorithm	https://rosettacode.org/wiki/Floyd-Warshall_algorithm	0	14	files	X	
+Forbidden numbers	Forbidden_numbers	https://rosettacode.org/wiki/Forbidden_numbers	1	12		A	
+Forest fire	Forest_fire	https://rosettacode.org/wiki/Forest_fire	0	4		C	
+Fork	Fork	https://rosettacode.org/wiki/Fork	0	6		C	
+Formal power series	Formal_power_series	https://rosettacode.org/wiki/Formal_power_series	1	9	float,strings	B	
+Formatted numeric output	Formatted_numeric_output	https://rosettacode.org/wiki/Formatted_numeric_output	0	11	strings	C	
+Fortunate numbers	Fortunate_numbers	https://rosettacode.org/wiki/Fortunate_numbers	1	9		A	
+Forward difference	Forward_difference	https://rosettacode.org/wiki/Forward_difference	0	11		X	
+Four bit adder	Four_bit_adder	https://rosettacode.org/wiki/Four_bit_adder	0	6	files	C	
+Four is magic	Four_is_magic	https://rosettacode.org/wiki/Four_is_magic	1	9	strings	A	
+Four is the number of letters in the ...	Four_is_the_number_of_letters_in_the	https://rosettacode.org/wiki/Four_is_the_number_of_letters_in_the_...	1	9	strings	A	
+Fractal tree	Fractal_tree	https://rosettacode.org/wiki/Fractal_tree	0	0		X	
+Fraction reduction	Fraction_reduction	https://rosettacode.org/wiki/Fraction_reduction	1	10		A	
+Fractran	Fractran	https://rosettacode.org/wiki/Fractran	1	13	strings	A	
+French Republican calendar	French_Republican_calendar	https://rosettacode.org/wiki/French_Republican_calendar	1	8	time	B	
+Function composition	Function_composition	https://rosettacode.org/wiki/Function_composition	0	6		X	
+Function definition	Function_definition	https://rosettacode.org/wiki/Function_definition	0	2		C	
+Function frequency	Function_frequency	https://rosettacode.org/wiki/Function_frequency	0	6		C	
+Function prototype	Function_prototype	https://rosettacode.org/wiki/Function_prototype	0	2		C	
+Functional coverage tree	Functional_coverage_tree	https://rosettacode.org/wiki/Functional_coverage_tree	1	13		A	
+Fusc sequence	Fusc_sequence	https://rosettacode.org/wiki/Fusc_sequence	1	15		A	
+GSTrans string conversion	GSTrans_string_conversion	https://rosettacode.org/wiki/GSTrans_string_conversion	0	9	strings	X	
+GUI component interaction	GUI_component_interaction	https://rosettacode.org/wiki/GUI_component_interaction	0	3	stdin,files,random	X	
+GUI enabling/disabling of controls	GUI_enabling_disabling_of_controls	https://rosettacode.org/wiki/GUI_enabling/disabling_of_controls	0	3	files	X	
+GUI/Maximum window dimensions	GUI_Maximum_window_dimensions	https://rosettacode.org/wiki/GUI/Maximum_window_dimensions	0	12		X	
+Gabow's algorithm	Gabow_s_algorithm	https://rosettacode.org/wiki/Gabow's_algorithm	1	8		A	
+Galton box animation	Galton_box_animation	https://rosettacode.org/wiki/Galton_box_animation	0	9	files,random	X	
+Gamma function	Gamma_function	https://rosettacode.org/wiki/Gamma_function	0	16		C	
+Gapful numbers	Gapful_numbers	https://rosettacode.org/wiki/Gapful_numbers	0	12		C	
+Gauss-Jordan matrix inversion	Gauss-Jordan_matrix_inversion	https://rosettacode.org/wiki/Gauss-Jordan_matrix_inversion	1	12		A	
+Gaussian elimination	Gaussian_elimination	https://rosettacode.org/wiki/Gaussian_elimination	0	9		C	
+Gaussian primes	Gaussian_primes	https://rosettacode.org/wiki/Gaussian_primes	1	10		X	
+General FizzBuzz	General_FizzBuzz	https://rosettacode.org/wiki/General_FizzBuzz	0	10	strings	C	
+Generate Chess960 starting position	Generate_Chess960_starting_position	https://rosettacode.org/wiki/Generate_Chess960_starting_position	0	12	random,strings	X	
+Generate lower case ASCII alphabet	Generate_lower_case_ASCII_alphabet	https://rosettacode.org/wiki/Generate_lower_case_ASCII_alphabet	1	12	strings	A	
+Generate random chess position	Generate_random_chess_position	https://rosettacode.org/wiki/Generate_random_chess_position	0	9	random	X	
+Generator/Exponential	Generator_Exponential	https://rosettacode.org/wiki/Generator/Exponential	0	13	float	C	
+Generic swap	Generic_swap	https://rosettacode.org/wiki/Generic_swap	0	7	strings	X	
+Geohash	Geohash	https://rosettacode.org/wiki/Geohash	0	9	float,strings	X	
+Get system command output	Get_system_command_output	https://rosettacode.org/wiki/Get_system_command_output	0	2		C	
+Giuga numbers	Giuga_numbers	https://rosettacode.org/wiki/Giuga_numbers	0	15		C	
+Globally replace text in several files	Globally_replace_text_in_several_files	https://rosettacode.org/wiki/Globally_replace_text_in_several_files	0	3	files,strings	C	
+Go Fish	Go_Fish	https://rosettacode.org/wiki/Go_Fish	0	0	random	X	
+Goldbach's comet	Goldbach_s_comet	https://rosettacode.org/wiki/Goldbach's_comet	0	10		X	
+Golden ratio/Convergence	Golden_ratio_Convergence	https://rosettacode.org/wiki/Golden_ratio/Convergence	0	10	float	C	
+Gosper's hack	Gosper_s_hack	https://rosettacode.org/wiki/Gosper's_hack	0	11		C	
+Gotchas	Gotchas	https://rosettacode.org/wiki/Gotchas	0	6		C	
+Graph colouring	Graph_colouring	https://rosettacode.org/wiki/Graph_colouring	1	15		X	
+Gray code	Gray_code	https://rosettacode.org/wiki/Gray_code	0	13		X	
+Grayscale image	Grayscale_image	https://rosettacode.org/wiki/Grayscale_image	0	0	float	X	
+Greatest common divisor	Greatest_common_divisor	https://rosettacode.org/wiki/Greatest_common_divisor	0	11		X	
+Greatest element of a list	Greatest_element_of_a_list	https://rosettacode.org/wiki/Greatest_element_of_a_list	1	8		A	
+Greatest prime dividing the n-th cubefree number	Greatest_prime_dividing_the_n-th_cubefree_number	https://rosettacode.org/wiki/Greatest_prime_dividing_the_n-th_cubefree_number	1	13	strings	A	
+Greatest subsequential sum	Greatest_subsequential_sum	https://rosettacode.org/wiki/Greatest_subsequential_sum	0	10		C	
+Greedy algorithm for Egyptian fractions	Greedy_algorithm_for_Egyptian_fractions	https://rosettacode.org/wiki/Greedy_algorithm_for_Egyptian_fractions	1	11	bignum	B	
+Greyscale bars/Display	Greyscale_bars_Display	https://rosettacode.org/wiki/Greyscale_bars/Display	0	1		C	
+Guess the number	Guess_the_number	https://rosettacode.org/wiki/Guess_the_number	0	4	stdin,random	C	
+Guess the number/With feedback	Guess_the_number_With_feedback	https://rosettacode.org/wiki/Guess_the_number/With_feedback	0	9		C	
+Guess the number/With feedback (player)	Guess_the_number_With_feedback_player	https://rosettacode.org/wiki/Guess_the_number/With_feedback_(player)	0	6		C	
+HTTP	HTTP	https://rosettacode.org/wiki/HTTP	0	2		X	
+HTTPS	HTTPS	https://rosettacode.org/wiki/HTTPS	0	1		X	
+HTTPS/Authenticated	HTTPS_Authenticated	https://rosettacode.org/wiki/HTTPS/Authenticated	0	3		C	
+HTTPS/Client-authenticated	HTTPS_Client-authenticated	https://rosettacode.org/wiki/HTTPS/Client-authenticated	0	1		X	
+Hailstone sequence	Hailstone_sequence	https://rosettacode.org/wiki/Hailstone_sequence	1	17	files	B	
+Halt and catch fire	Halt_and_catch_fire	https://rosettacode.org/wiki/Halt_and_catch_fire	0	6		C	
+Hamiltonian Cycle via Chvátal Closure	Hamiltonian_Cycle_via_Chv_tal_Closure	https://rosettacode.org/wiki/Hamiltonian_Cycle_via_Chvátal_Closure	1	8		A	
+Hamming numbers	Hamming_numbers	https://rosettacode.org/wiki/Hamming_numbers	1	35	bignum	X	
+Handle a signal	Handle_a_signal	https://rosettacode.org/wiki/Handle_a_signal	0	7	files	C	
+Happy numbers	Happy_numbers	https://rosettacode.org/wiki/Happy_numbers	1	17		A	
+Harmonic series	Harmonic_series	https://rosettacode.org/wiki/Harmonic_series	0	15	float	X	
+Harriss Spiral	Harriss_Spiral	https://rosettacode.org/wiki/Harriss_Spiral	0	0	files,strings	X	
+Harshad or Niven series	Harshad_or_Niven_series	https://rosettacode.org/wiki/Harshad_or_Niven_series	1	14		X	
+Hash from two arrays	Hash_from_two_arrays	https://rosettacode.org/wiki/Hash_from_two_arrays	0	4		C	
+Hash join	Hash_join	https://rosettacode.org/wiki/Hash_join	0	10	strings	X	
+Hashtron inference	Hashtron_inference	https://rosettacode.org/wiki/Hashtron_inference	0	13	float,bignum,random	C	
+Haversine formula	Haversine_formula	https://rosettacode.org/wiki/Haversine_formula	0	11	bignum	C	
+Held–Karp algorithm	Held_Karp_algorithm	https://rosettacode.org/wiki/Held–Karp_algorithm	1	8	float,strings	B	
+Hello world/Graphical	Hello_world_Graphical	https://rosettacode.org/wiki/Hello_world/Graphical	0	1	strings	X	
+Hello world/Line printer	Hello_world_Line_printer	https://rosettacode.org/wiki/Hello_world/Line_printer	0	1		X	
+Hello world/Newbie	Hello_world_Newbie	https://rosettacode.org/wiki/Hello_world/Newbie	0	10	files,strings	X	
+Hello world/Newline omission	Hello_world_Newline_omission	https://rosettacode.org/wiki/Hello_world/Newline_omission	0	1	strings	C	
+Hello world/Standard error	Hello_world_Standard_error	https://rosettacode.org/wiki/Hello_world/Standard_error	1	1	strings	X	
+Hello world/Text	Hello_world_Text	https://rosettacode.org/wiki/Hello_world/Text	1	0	strings	A	
+Hello world/Web server	Hello_world_Web_server	https://rosettacode.org/wiki/Hello_world/Web_server	0	1	files,strings	X	
+Here document	Here_document	https://rosettacode.org/wiki/Here_document	0	5	strings	C	
+Heronian triangles	Heronian_triangles	https://rosettacode.org/wiki/Heronian_triangles	1	13	float	X	
+Hex dump	Hex_dump	https://rosettacode.org/wiki/Hex_dump	1	19	files,strings	B	
+Hex words	Hex_words	https://rosettacode.org/wiki/Hex_words	0	11	unixdict,strings	C	
+Hickerson series of almost integers	Hickerson_series_of_almost_integers	https://rosettacode.org/wiki/Hickerson_series_of_almost_integers	0	12	bignum,strings	X	
+Higher-order functions	Higher-order_functions	https://rosettacode.org/wiki/Higher-order_functions	1	7		X	
+Hilbert curve	Hilbert_curve	https://rosettacode.org/wiki/Hilbert_curve	0	3		C	
+History variables	History_variables	https://rosettacode.org/wiki/History_variables	0	11		X	
+Hofstadter Figure-Figure sequences	Hofstadter_Figure-Figure_sequences	https://rosettacode.org/wiki/Hofstadter_Figure-Figure_sequences	1	10		X	
+Hofstadter Q sequence	Hofstadter_Q_sequence	https://rosettacode.org/wiki/Hofstadter_Q_sequence	1	14		A	
+Hofstadter-Conway $10,000 sequence	Hofstadter-Conway_10_000_sequence	https://rosettacode.org/wiki/Hofstadter-Conway_$10,000_sequence	0	12	files	X	
+Holidays related to Easter	Holidays_related_to_Easter	https://rosettacode.org/wiki/Holidays_related_to_Easter	1	11	time	X	
+Home primes	Home_primes	https://rosettacode.org/wiki/Home_primes	1	9		A	
+Honaker primes	Honaker_primes	https://rosettacode.org/wiki/Honaker_primes	1	14		A	
+Honeycombs	Honeycombs	https://rosettacode.org/wiki/Honeycombs	0	0	random,strings	X	
+Hopcroft-Karp Algorithm	Hopcroft-Karp_Algorithm	https://rosettacode.org/wiki/Hopcroft-Karp_Algorithm	1	9		A	
+Horizontal sundial calculations	Horizontal_sundial_calculations	https://rosettacode.org/wiki/Horizontal_sundial_calculations	0	10		C	
+Horner's rule for polynomial evaluation	Horner_s_rule_for_polynomial_evaluation	https://rosettacode.org/wiki/Horner's_rule_for_polynomial_evaluation	0	11		X	
+Horse racing	Horse_racing	https://rosettacode.org/wiki/Horse_racing	0	6		C	
+Host introspection	Host_introspection	https://rosettacode.org/wiki/Host_introspection	0	17	strings	X	
+Hostname	Hostname	https://rosettacode.org/wiki/Hostname	0	4		C	
+Hough transform	Hough_transform	https://rosettacode.org/wiki/Hough_transform	0	3		X	
+Huffman coding	Huffman_coding	https://rosettacode.org/wiki/Huffman_coding	1	11	strings,bignum	X	
+Humble numbers	Humble_numbers	https://rosettacode.org/wiki/Humble_numbers	0	14		X	
+Hunt the Wumpus	Hunt_the_Wumpus	https://rosettacode.org/wiki/Hunt_the_Wumpus	0	5	random	C	
+I before E except after C	I_before_E_except_after_C	https://rosettacode.org/wiki/I_before_E_except_after_C	1	13	unixdict,strings	X	
+I'm a software engineer, get me out of here	I_m_a_software_engineer_get_me_out_of_here	https://rosettacode.org/wiki/I'm_a_software_engineer,_get_me_out_of_here	1	11	bignum	X	
+IBAN	IBAN	https://rosettacode.org/wiki/IBAN	1	5	strings	A	
+ISBN13 check digit	ISBN13_check_digit	https://rosettacode.org/wiki/ISBN13_check_digit	1	15		A	
+Iccanobif primes	Iccanobif_primes	https://rosettacode.org/wiki/Iccanobif_primes	0	9		C	
+Identity matrix	Identity_matrix	https://rosettacode.org/wiki/Identity_matrix	0	13		C	
+Idiomatically determine all the characters that can be used for symbols	Idiomatically_determine_all_the_characters_that_can_be_used_for_symbols	https://rosettacode.org/wiki/Idiomatically_determine_all_the_characters_that_can_be_used_for_symbols	0	8	strings	C	
+Idiomatically determine all the lowercase and uppercase letters	Idiomatically_determine_all_the_lowercase_and_uppercase_letters	https://rosettacode.org/wiki/Idiomatically_determine_all_the_lowercase_and_uppercase_letters	0	12	files,strings	C	
+Idoneal numbers	Idoneal_numbers	https://rosettacode.org/wiki/Idoneal_numbers	1	14		A	
+Image convolution	Image_convolution	https://rosettacode.org/wiki/Image_convolution	0	2		X	
+Image noise	Image_noise	https://rosettacode.org/wiki/Image_noise	0	0	files,random	X	
+Imaginary base numbers	Imaginary_base_numbers	https://rosettacode.org/wiki/Imaginary_base_numbers	1	10	strings	X	
+Include a file	Include_a_file	https://rosettacode.org/wiki/Include_a_file	0	3	files	C	
+Inconsummate numbers in base 10	Inconsummate_numbers_in_base_10	https://rosettacode.org/wiki/Inconsummate_numbers_in_base_10	0	10		C	
+Increasing gaps between consecutive Niven numbers	Increasing_gaps_between_consecutive_Niven_numbers	https://rosettacode.org/wiki/Increasing_gaps_between_consecutive_Niven_numbers	0	11		C	
+Increment a numerical string	Increment_a_numerical_string	https://rosettacode.org/wiki/Increment_a_numerical_string	0	10	strings	C	
+Index finite lists of positive integers	Index_finite_lists_of_positive_integers	https://rosettacode.org/wiki/Index_finite_lists_of_positive_integers	0	10	random	C	
+Infinity	Infinity	https://rosettacode.org/wiki/Infinity	0	8	float	C	
+Inheritance/Multiple	Inheritance_Multiple	https://rosettacode.org/wiki/Inheritance/Multiple	0	7		X	
+Inheritance/Single	Inheritance_Single	https://rosettacode.org/wiki/Inheritance/Single	0	2		X	
+Inner classes	Inner_classes	https://rosettacode.org/wiki/Inner_classes	0	6		X	
+Input loop	Input_loop	https://rosettacode.org/wiki/Input_loop	0	1	stdin,strings	C	
+Integer comparison	Integer_comparison	https://rosettacode.org/wiki/Integer_comparison	0	3	stdin,strings	C	
+Integer overflow	Integer_overflow	https://rosettacode.org/wiki/Integer_overflow	0	14	bignum	C	
+Integer sequence	Integer_sequence	https://rosettacode.org/wiki/Integer_sequence	0	1		C	
+Interactive programming (repl)	Interactive_programming_repl	https://rosettacode.org/wiki/Interactive_programming_(repl)	0	7	stdin,strings	C	
+Intersecting number wheels	Intersecting_number_wheels	https://rosettacode.org/wiki/Intersecting_number_wheels	1	12	strings	A	
+Introspection	Introspection	https://rosettacode.org/wiki/Introspection	0	10		X	
+Inventory sequence	Inventory_sequence	https://rosettacode.org/wiki/Inventory_sequence	1	7		X	
+Inverted index	Inverted_index	https://rosettacode.org/wiki/Inverted_index	1	8	files,strings	B	
+Inverted syntax	Inverted_syntax	https://rosettacode.org/wiki/Inverted_syntax	0	5		C	
+Isograms and heterograms	Isograms_and_heterograms	https://rosettacode.org/wiki/Isograms_and_heterograms	1	8	unixdict,strings	X	
+Isqrt (integer square root) of X	Isqrt_integer_square_root_of_X	https://rosettacode.org/wiki/Isqrt_(integer_square_root)_of_X	1	12	float,strings	B	
+Iterated digits squaring	Iterated_digits_squaring	https://rosettacode.org/wiki/Iterated_digits_squaring	1	20	bignum	B	
+JSON	JSON	https://rosettacode.org/wiki/JSON	1	11	strings	X	
+JSON pointer	JSON_pointer	https://rosettacode.org/wiki/JSON_pointer	1	11	strings	X	
+Jacobi symbol	Jacobi_symbol	https://rosettacode.org/wiki/Jacobi_symbol	0	10		C	
+Jacobsthal numbers	Jacobsthal_numbers	https://rosettacode.org/wiki/Jacobsthal_numbers	0	12		C	
+Jaro similarity	Jaro_similarity	https://rosettacode.org/wiki/Jaro_similarity	1	14	strings	A	
+Jaro-Winkler distance	Jaro-Winkler_distance	https://rosettacode.org/wiki/Jaro-Winkler_distance	1	8	strings	A	
+Jensen's Device	Jensen_s_Device	https://rosettacode.org/wiki/Jensen's_Device	0	8		C	
+Jewels and stones	Jewels_and_stones	https://rosettacode.org/wiki/Jewels_and_stones	1	13	strings	A	
+Johnson's algorithm	Johnson_s_algorithm	https://rosettacode.org/wiki/Johnson's_algorithm	1	7		A	
+Jordan-Pólya numbers	Jordan-P_lya_numbers	https://rosettacode.org/wiki/Jordan-Pólya_numbers	1	12		A	
+JortSort	JortSort	https://rosettacode.org/wiki/JortSort	0	7		C	
+Josephus problem	Josephus_problem	https://rosettacode.org/wiki/Josephus_problem	0	20		C	
+Joystick position	Joystick_position	https://rosettacode.org/wiki/Joystick_position	0	1		X	
+Juggler sequence	Juggler_sequence	https://rosettacode.org/wiki/Juggler_sequence	0	12	float	C	
+Julia set	Julia_set	https://rosettacode.org/wiki/Julia_set	0	4	files	X	
+Jump anywhere	Jump_anywhere	https://rosettacode.org/wiki/Jump_anywhere	0	3		X	
+Jury stability criterion	Jury_stability_criterion	https://rosettacode.org/wiki/Jury_stability_criterion	0	4		C	
+K-d tree	K-d_tree	https://rosettacode.org/wiki/K-d_tree	1	9	random	B	
+K-means++ clustering	K-means_clustering	https://rosettacode.org/wiki/K-means++_clustering	0	3	random	X	
+Kaprekar numbers	Kaprekar_numbers	https://rosettacode.org/wiki/Kaprekar_numbers	1	15	strings	A	
+Kernighans large earthquake problem	Kernighans_large_earthquake_problem	https://rosettacode.org/wiki/Kernighans_large_earthquake_problem	0	12	files,time,strings	C	
+Keyboard input/Flush the keyboard buffer	Keyboard_input_Flush_the_keyboard_buffer	https://rosettacode.org/wiki/Keyboard_input/Flush_the_keyboard_buffer	0	1	stdin,strings	X	
+Keyboard input/Keypress check	Keyboard_input_Keypress_check	https://rosettacode.org/wiki/Keyboard_input/Keypress_check	0	1	stdin	X	
+Keyboard input/Obtain a Y or N response	Keyboard_input_Obtain_a_Y_or_N_response	https://rosettacode.org/wiki/Keyboard_input/Obtain_a_Y_or_N_response	0	2	stdin	X	
+Keyboard macros	Keyboard_macros	https://rosettacode.org/wiki/Keyboard_macros	0	0		X	
+Kirkpatrick–Seidel algorithm	Kirkpatrick_Seidel_algorithm	https://rosettacode.org/wiki/Kirkpatrick–Seidel_algorithm	1	7		A	
+Klarner-Rado sequence	Klarner-Rado_sequence	https://rosettacode.org/wiki/Klarner-Rado_sequence	0	13		C	
+Knapsack problem/0-1	Knapsack_problem_0-1	https://rosettacode.org/wiki/Knapsack_problem/0-1	1	15	strings	X	
+Knapsack problem/Bounded	Knapsack_problem_Bounded	https://rosettacode.org/wiki/Knapsack_problem/Bounded	1	15	strings	X	
+Knapsack problem/Continuous	Knapsack_problem_Continuous	https://rosettacode.org/wiki/Knapsack_problem/Continuous	0	12	strings	X	
+Knapsack problem/Unbounded	Knapsack_problem_Unbounded	https://rosettacode.org/wiki/Knapsack_problem/Unbounded	1	9	strings	X	
+Knight's tour	Knight_s_tour	https://rosettacode.org/wiki/Knight's_tour	1	13	files	X	
+Knuth shuffle	Knuth_shuffle	https://rosettacode.org/wiki/Knuth_shuffle	0	10	random,strings	C	
+Knuth's algorithm S	Knuth_s_algorithm_S	https://rosettacode.org/wiki/Knuth's_algorithm_S	0	11	files,random	C	
+Knuth's power tree	Knuth_s_power_tree	https://rosettacode.org/wiki/Knuth's_power_tree	1	10	bignum	B	
+Koch curve	Koch_curve	https://rosettacode.org/wiki/Koch_curve	0	1		X	
+Kolakoski sequence	Kolakoski_sequence	https://rosettacode.org/wiki/Kolakoski_sequence	0	11	strings	C	
+Kosaraju	Kosaraju	https://rosettacode.org/wiki/Kosaraju	1	11		A	
+Kronecker product	Kronecker_product	https://rosettacode.org/wiki/Kronecker_product	0	18		C	
+Kronecker product based fractals	Kronecker_product_based_fractals	https://rosettacode.org/wiki/Kronecker_product_based_fractals	0	6	strings	X	
+LU decomposition	LU_decomposition	https://rosettacode.org/wiki/LU_decomposition	0	14		C	
+LZW compression	LZW_compression	https://rosettacode.org/wiki/LZW_compression	1	8		A	
+Lah numbers	Lah_numbers	https://rosettacode.org/wiki/Lah_numbers	1	10	bignum	B	
+Langton's ant	Langton_s_ant	https://rosettacode.org/wiki/Langton's_ant	1	4		X	
+Largest int from concatenated ints	Largest_int_from_concatenated_ints	https://rosettacode.org/wiki/Largest_int_from_concatenated_ints	0	13		X	
+Largest number divisible by its digits	Largest_number_divisible_by_its_digits	https://rosettacode.org/wiki/Largest_number_divisible_by_its_digits	1	19		X	
+Largest proper divisor of n	Largest_proper_divisor_of_n	https://rosettacode.org/wiki/Largest_proper_divisor_of_n	0	15		C	
+Last Friday of each month	Last_Friday_of_each_month	https://rosettacode.org/wiki/Last_Friday_of_each_month	0	12	time	C	
+Last letter-first letter	Last_letter-first_letter	https://rosettacode.org/wiki/Last_letter-first_letter	1	14	strings	A	
+Last list item	Last_list_item	https://rosettacode.org/wiki/Last_list_item	0	17		C	
+Latin Squares in reduced form	Latin_Squares_in_reduced_form	https://rosettacode.org/wiki/Latin_Squares_in_reduced_form	1	9		A	
+Latin Squares in reduced form/Randomizing using Jacobson and Matthews' technique	Latin_Squares_in_reduced_form_Randomizing_using_Jacobson_and_Matthews_technique	https://rosettacode.org/wiki/Latin_Squares_in_reduced_form/Randomizing_using_Jacobson_and_Matthews'_technique	1	8	random	B	
+Law of cosines - triples	Law_of_cosines_-_triples	https://rosettacode.org/wiki/Law_of_cosines_-_triples	0	12		C	
+Leap year	Leap_year	https://rosettacode.org/wiki/Leap_year	1	8	time	B	
+Least common multiple	Least_common_multiple	https://rosettacode.org/wiki/Least_common_multiple	1	9		A	
+Least m such that n! + m is prime	Least_m_such_that_n_m_is_prime	https://rosettacode.org/wiki/Least_m_such_that_n!_+_m_is_prime	0	8		C	
+Left factorials	Left_factorials	https://rosettacode.org/wiki/Left_factorials	1	13	bignum	X	
+Legendre prime counting function	Legendre_prime_counting_function	https://rosettacode.org/wiki/Legendre_prime_counting_function	1	20	float	B	
+Leonardo numbers	Leonardo_numbers	https://rosettacode.org/wiki/Leonardo_numbers	0	15		C	
+Letter frequency	Letter_frequency	https://rosettacode.org/wiki/Letter_frequency	0	9	files,random,strings	C	
+Levenshtein distance	Levenshtein_distance	https://rosettacode.org/wiki/Levenshtein_distance	1	20	strings	A	
+Levenshtein distance/Alignment	Levenshtein_distance_Alignment	https://rosettacode.org/wiki/Levenshtein_distance/Alignment	0	11	strings	C	
+Linear congruential generator	Linear_congruential_generator	https://rosettacode.org/wiki/Linear_congruential_generator	0	9	random	X	
+List comprehensions	List_comprehensions	https://rosettacode.org/wiki/List_comprehensions	0	10		C	
+List rooted trees	List_rooted_trees	https://rosettacode.org/wiki/List_rooted_trees	1	10	strings	A	
+Literals/Floating point	Literals_Floating_point	https://rosettacode.org/wiki/Literals/Floating_point	0	6	float	C	
+Literals/Integer	Literals_Integer	https://rosettacode.org/wiki/Literals/Integer	0	5	float	C	
+Literals/String	Literals_String	https://rosettacode.org/wiki/Literals/String	0	3	strings	C	
+Logical operations	Logical_operations	https://rosettacode.org/wiki/Logical_operations	0	4		C	
+Logistic curve fitting in epidemiology	Logistic_curve_fitting_in_epidemiology	https://rosettacode.org/wiki/Logistic_curve_fitting_in_epidemiology	0	11		C	
+Long literals, with continuations	Long_literals_with_continuations	https://rosettacode.org/wiki/Long_literals,_with_continuations	0	11	time,strings	C	
+Long multiplication	Long_multiplication	https://rosettacode.org/wiki/Long_multiplication	1	10	bignum	B	
+Long primes	Long_primes	https://rosettacode.org/wiki/Long_primes	1	13		A	
+Long year	Long_year	https://rosettacode.org/wiki/Long_year	1	16		A	
+Longest common subsequence	Longest_common_subsequence	https://rosettacode.org/wiki/Longest_common_subsequence	0	7	files,strings	X	
+Longest common substring	Longest_common_substring	https://rosettacode.org/wiki/Longest_common_substring	0	16	strings	X	
+Longest increasing subsequence	Longest_increasing_subsequence	https://rosettacode.org/wiki/Longest_increasing_subsequence	0	14	strings	X	
+Longest string challenge	Longest_string_challenge	https://rosettacode.org/wiki/Longest_string_challenge	0	14	stdin,files,strings	C	
+Look-and-say sequence	Look-and-say_sequence	https://rosettacode.org/wiki/Look-and-say_sequence	1	14	strings,bignum	B	
+Loop over multiple arrays simultaneously	Loop_over_multiple_arrays_simultaneously	https://rosettacode.org/wiki/Loop_over_multiple_arrays_simultaneously	0	7		C	
+Loops/Break	Loops_Break	https://rosettacode.org/wiki/Loops/Break	0	5	random	C	
+Loops/Continue	Loops_Continue	https://rosettacode.org/wiki/Loops/Continue	0	5		C	
+Loops/Do-while	Loops_Do-while	https://rosettacode.org/wiki/Loops/Do-while	0	4		C	
+Loops/Downward for	Loops_Downward_for	https://rosettacode.org/wiki/Loops/Downward_for	0	2		C	
+Loops/For	Loops_For	https://rosettacode.org/wiki/Loops/For	1	5		A	
+Loops/For with a specified step	Loops_For_with_a_specified_step	https://rosettacode.org/wiki/Loops/For_with_a_specified_step	1	4		A	
+Loops/Foreach	Loops_Foreach	https://rosettacode.org/wiki/Loops/Foreach	1	4		A	
+Loops/Increment loop index within loop body	Loops_Increment_loop_index_within_loop_body	https://rosettacode.org/wiki/Loops/Increment_loop_index_within_loop_body	0	11		C	
+Loops/Infinite	Loops_Infinite	https://rosettacode.org/wiki/Loops/Infinite	0	1		C	
+Loops/N plus one half	Loops_N_plus_one_half	https://rosettacode.org/wiki/Loops/N_plus_one_half	0	3		C	
+Loops/Nested	Loops_Nested	https://rosettacode.org/wiki/Loops/Nested	0	6	random	C	
+Loops/While	Loops_While	https://rosettacode.org/wiki/Loops/While	1	3		A	
+Loops/With multiple ranges	Loops_With_multiple_ranges	https://rosettacode.org/wiki/Loops/With_multiple_ranges	0	11	strings	C	
+Loops/Wrong ranges	Loops_Wrong_ranges	https://rosettacode.org/wiki/Loops/Wrong_ranges	0	9		C	
+Lucas-Lehmer test	Lucas-Lehmer_test	https://rosettacode.org/wiki/Lucas-Lehmer_test	1	16	bignum	B	
+Lucky and even lucky numbers	Lucky_and_even_lucky_numbers	https://rosettacode.org/wiki/Lucky_and_even_lucky_numbers	1	9		A	
+Ludic numbers	Ludic_numbers	https://rosettacode.org/wiki/Ludic_numbers	1	14		X	
+Luhn test of credit card numbers	Luhn_test_of_credit_card_numbers	https://rosettacode.org/wiki/Luhn_test_of_credit_card_numbers	1	16	random	B	
+Lychrel numbers	Lychrel_numbers	https://rosettacode.org/wiki/Lychrel_numbers	1	14		A	
+Lyndon word	Lyndon_word	https://rosettacode.org/wiki/Lyndon_word	0	8	strings	C	
+MAC vendor lookup	MAC_vendor_lookup	https://rosettacode.org/wiki/MAC_vendor_lookup	0	11	strings	X	
+MD4	MD4	https://rosettacode.org/wiki/MD4	1	10	strings,bignum	B	
+MD5	MD5	https://rosettacode.org/wiki/MD5	1	3	strings,bignum	X	
+MD5/Implementation	MD5_Implementation	https://rosettacode.org/wiki/MD5/Implementation	1	8	bignum,strings	X	
+Machine code	Machine_code	https://rosettacode.org/wiki/Machine_code	0	4	strings	C	
+Mad Libs	Mad_Libs	https://rosettacode.org/wiki/Mad_Libs	0	11	strings	C	
+Magic 8-ball	Magic_8-ball	https://rosettacode.org/wiki/Magic_8-ball	0	10	strings	C	
+Magic constant	Magic_constant	https://rosettacode.org/wiki/Magic_constant	0	13		C	
+Magic numbers	Magic_numbers	https://rosettacode.org/wiki/Magic_numbers	1	11	bignum	B	
+Magic squares of doubly even order	Magic_squares_of_doubly_even_order	https://rosettacode.org/wiki/Magic_squares_of_doubly_even_order	0	11	strings	X	
+Magic squares of odd order	Magic_squares_of_odd_order	https://rosettacode.org/wiki/Magic_squares_of_odd_order	1	14	strings	X	
+Magic squares of singly even order	Magic_squares_of_singly_even_order	https://rosettacode.org/wiki/Magic_squares_of_singly_even_order	1	10		X	
+Magnanimous numbers	Magnanimous_numbers	https://rosettacode.org/wiki/Magnanimous_numbers	1	12		A	
+Main step of GOST 28147-89	Main_step_of_GOST_28147-89	https://rosettacode.org/wiki/Main_step_of_GOST_28147-89	0	7	strings	X	
+Make directory path	Make_directory_path	https://rosettacode.org/wiki/Make_directory_path	0	0	files,strings	X	
+Man or boy test	Man_or_boy_test	https://rosettacode.org/wiki/Man_or_boy_test	0	9		X	
+Mandelbrot set	Mandelbrot_set	https://rosettacode.org/wiki/Mandelbrot_set	0	3		X	
+Map range	Map_range	https://rosettacode.org/wiki/Map_range	0	15	float	C	
+Mastermind	Mastermind	https://rosettacode.org/wiki/Mastermind	0	7	strings	X	
+Matrix chain multiplication	Matrix_chain_multiplication	https://rosettacode.org/wiki/Matrix_chain_multiplication	1	11		A	
+Matrix digital rain	Matrix_digital_rain	https://rosettacode.org/wiki/Matrix_digital_rain	0	2		C	
+Matrix multiplication	Matrix_multiplication	https://rosettacode.org/wiki/Matrix_multiplication	0	8		C	
+Matrix transposition	Matrix_transposition	https://rosettacode.org/wiki/Matrix_transposition	0	16		C	
+Matrix-exponentiation operator	Matrix-exponentiation_operator	https://rosettacode.org/wiki/Matrix-exponentiation_operator	0	12		C	
+Maximum triangle path sum	Maximum_triangle_path_sum	https://rosettacode.org/wiki/Maximum_triangle_path_sum	0	14	files	C	
+Mayan calendar	Mayan_calendar	https://rosettacode.org/wiki/Mayan_calendar	1	8	time,strings	B	
+Mayan numerals	Mayan_numerals	https://rosettacode.org/wiki/Mayan_numerals	1	10	random,strings	X	
+Maze generation	Maze_generation	https://rosettacode.org/wiki/Maze_generation	0	12	files,random,strings	C	
+Maze solving	Maze_solving	https://rosettacode.org/wiki/Maze_solving	0	7		C	
+McNuggets problem	McNuggets_problem	https://rosettacode.org/wiki/McNuggets_problem	1	16		A	
+Median filter	Median_filter	https://rosettacode.org/wiki/Median_filter	0	0		X	
+Meissel-Mertens constant	Meissel-Mertens_constant	https://rosettacode.org/wiki/Meissel-Mertens_constant	0	10	float	C	
+Memory allocation	Memory_allocation	https://rosettacode.org/wiki/Memory_allocation	0	1		C	
+Memory layout of a data structure	Memory_layout_of_a_data_structure	https://rosettacode.org/wiki/Memory_layout_of_a_data_structure	0	7		X	
+Menu	Menu	https://rosettacode.org/wiki/Menu	0	6	stdin,strings	X	
+Merge and aggregate datasets	Merge_and_aggregate_datasets	https://rosettacode.org/wiki/Merge_and_aggregate_datasets	0	13	files,time,strings	C	
+Mertens function	Mertens_function	https://rosettacode.org/wiki/Mertens_function	1	11		A	
+Metallic ratios	Metallic_ratios	https://rosettacode.org/wiki/Metallic_ratios	1	8	float,strings,bignum	B	
+Metaprogramming	Metaprogramming	https://rosettacode.org/wiki/Metaprogramming	0	8		C	
+Metered concurrency	Metered_concurrency	https://rosettacode.org/wiki/Metered_concurrency	0	7		X	
+Metronome	Metronome	https://rosettacode.org/wiki/Metronome	0	2	files	X	
+Mian-Chowla sequence	Mian-Chowla_sequence	https://rosettacode.org/wiki/Mian-Chowla_sequence	1	15		A	
+Middle three digits	Middle_three_digits	https://rosettacode.org/wiki/Middle_three_digits	1	16		A	
+Miller-Rabin primality test	Miller-Rabin_primality_test	https://rosettacode.org/wiki/Miller-Rabin_primality_test	1	9	random,bignum	B	
+Mind boggling card trick	Mind_boggling_card_trick	https://rosettacode.org/wiki/Mind_boggling_card_trick	0	12	random	C	
+Minesweeper game	Minesweeper_game	https://rosettacode.org/wiki/Minesweeper_game	0	6	stdin,random,strings	C	
+Minimal steps down to 1	Minimal_steps_down_to_1	https://rosettacode.org/wiki/Minimal_steps_down_to_1	1	9		A	
+Minimum multiple of m where digital sum equals m	Minimum_multiple_of_m_where_digital_sum_equals_m	https://rosettacode.org/wiki/Minimum_multiple_of_m_where_digital_sum_equals_m	1	14		A	
+Minimum positive multiple in base 10 using only 0 and 1	Minimum_positive_multiple_in_base_10_using_only_0_and_1	https://rosettacode.org/wiki/Minimum_positive_multiple_in_base_10_using_only_0_and_1	1	10	bignum	B	
+Minkowski question-mark function	Minkowski_question-mark_function	https://rosettacode.org/wiki/Minkowski_question-mark_function	0	7		C	
+Modified random distribution	Modified_random_distribution	https://rosettacode.org/wiki/Modified_random_distribution	0	11	random	C	
+Modular arithmetic	Modular_arithmetic	https://rosettacode.org/wiki/Modular_arithmetic	1	11	strings	A	
+Modular exponentiation	Modular_exponentiation	https://rosettacode.org/wiki/Modular_exponentiation	0	14	bignum	C	
+Modular inverse	Modular_inverse	https://rosettacode.org/wiki/Modular_inverse	1	15	strings	X	
+Monads/List monad	Monads_List_monad	https://rosettacode.org/wiki/Monads/List_monad	0	6	strings	C	
+Monads/Maybe monad	Monads_Maybe_monad	https://rosettacode.org/wiki/Monads/Maybe_monad	0	10	strings	C	
+Monads/Writer monad	Monads_Writer_monad	https://rosettacode.org/wiki/Monads/Writer_monad	0	8	strings	C	
+Monte Carlo methods	Monte_Carlo_methods	https://rosettacode.org/wiki/Monte_Carlo_methods	0	11	float,bignum,random	C	
+Monty Hall problem	Monty_Hall_problem	https://rosettacode.org/wiki/Monty_Hall_problem	0	12	files,random	C	
+Morse code	Morse_code	https://rosettacode.org/wiki/Morse_code	0	3	files,strings	X	
+Motor	Motor	https://rosettacode.org/wiki/Motor	0	4		C	
+Motzkin numbers	Motzkin_numbers	https://rosettacode.org/wiki/Motzkin_numbers	0	9		X	
+Mouse position	Mouse_position	https://rosettacode.org/wiki/Mouse_position	0	5		X	
+Move-to-front algorithm	Move-to-front_algorithm	https://rosettacode.org/wiki/Move-to-front_algorithm	1	14	strings	A	
+Multi-base primes	Multi-base_primes	https://rosettacode.org/wiki/Multi-base_primes	1	16	strings	A	
+Multi-dimensional array	Multi-dimensional_array	https://rosettacode.org/wiki/Multi-dimensional_array	0	6	strings	C	
+Multifactorial	Multifactorial	https://rosettacode.org/wiki/Multifactorial	1	13		X	
+Multiple distinct objects	Multiple_distinct_objects	https://rosettacode.org/wiki/Multiple_distinct_objects	0	4		X	
+Multiple regression	Multiple_regression	https://rosettacode.org/wiki/Multiple_regression	0	12		C	
+Multiplication tables	Multiplication_tables	https://rosettacode.org/wiki/Multiplication_tables	0	10		C	
+Multiplicative order	Multiplicative_order	https://rosettacode.org/wiki/Multiplicative_order	1	9		A	
+Multisplit	Multisplit	https://rosettacode.org/wiki/Multisplit	0	8	strings	C	
+Multiton	Multiton	https://rosettacode.org/wiki/Multiton	0	5		X	
+Munchausen numbers	Munchausen_numbers	https://rosettacode.org/wiki/Munchausen_numbers	1	18		A	
+Munching squares	Munching_squares	https://rosettacode.org/wiki/Munching_squares	0	0		X	
+Musical scale	Musical_scale	https://rosettacode.org/wiki/Musical_scale	0	0	files	X	
+Mutex	Mutex	https://rosettacode.org/wiki/Mutex	0	1		X	
+Mutual recursion	Mutual_recursion	https://rosettacode.org/wiki/Mutual_recursion	1	7		A	
+Möbius function	M_bius_function	https://rosettacode.org/wiki/Möbius_function	0	14		C	
+N'th	N_th	https://rosettacode.org/wiki/N'th	1	14	strings	A	
+N-queens problem	N-queens_problem	https://rosettacode.org/wiki/N-queens_problem	1	12	files	B	
+N-smooth numbers	N-smooth_numbers	https://rosettacode.org/wiki/N-smooth_numbers	1	12	bignum	B	
+NKTgLaw	NKTgLaw	https://rosettacode.org/wiki/NKTgLaw	0	8		C	
+Named parameters	Named_parameters	https://rosettacode.org/wiki/Named_parameters	0	5		C	
+Naming conventions	Naming_conventions	https://rosettacode.org/wiki/Naming_conventions	0	1	strings	C	
+Narcissist	Narcissist	https://rosettacode.org/wiki/Narcissist	0	4	strings	X	
+Narcissistic decimal number	Narcissistic_decimal_number	https://rosettacode.org/wiki/Narcissistic_decimal_number	1	17		X	
+Natural sorting	Natural_sorting	https://rosettacode.org/wiki/Natural_sorting	1	9	strings	A	
+Nautical bell	Nautical_bell	https://rosettacode.org/wiki/Nautical_bell	0	7	files,time	X	
+Negative base numbers	Negative_base_numbers	https://rosettacode.org/wiki/Negative_base_numbers	0	10	strings	X	
+Nested function	Nested_function	https://rosettacode.org/wiki/Nested_function	0	7	strings	C	
+Nested templated data	Nested_templated_data	https://rosettacode.org/wiki/Nested_templated_data	0	8	strings	C	
+Next highest int from digits	Next_highest_int_from_digits	https://rosettacode.org/wiki/Next_highest_int_from_digits	0	14	bignum,random	C	
+Nim game	Nim_game	https://rosettacode.org/wiki/Nim_game	0	12		C	
+Non-continuous subsequences	Non-continuous_subsequences	https://rosettacode.org/wiki/Non-continuous_subsequences	0	13	strings	C	
+Non-decimal radices/Convert	Non-decimal_radices_Convert	https://rosettacode.org/wiki/Non-decimal_radices/Convert	0	9	strings	C	
+Non-decimal radices/Input	Non-decimal_radices_Input	https://rosettacode.org/wiki/Non-decimal_radices/Input	0	7	files,strings	X	
+Non-decimal radices/Output	Non-decimal_radices_Output	https://rosettacode.org/wiki/Non-decimal_radices/Output	0	7		C	
+Non-transitive dice	Non-transitive_dice	https://rosettacode.org/wiki/Non-transitive_dice	1	11	random	B	
+Nonoblock	Nonoblock	https://rosettacode.org/wiki/Nonoblock	1	10	strings	A	
+Nonogram solver	Nonogram_solver	https://rosettacode.org/wiki/Nonogram_solver	1	15	files,strings	B	
+Nth root	Nth_root	https://rosettacode.org/wiki/Nth_root	0	7	float	C	
+Null object	Null_object	https://rosettacode.org/wiki/Null_object	0	3		C	
+Number names	Number_names	https://rosettacode.org/wiki/Number_names	1	13	float	B	
+Number reversal game	Number_reversal_game	https://rosettacode.org/wiki/Number_reversal_game	0	7		C	
+Numbers divisible by their individual digits, but not by the product of their digits	Numbers_divisible_by_their_individual_digits_but_not_by_the_product_of_their_digits	https://rosettacode.org/wiki/Numbers_divisible_by_their_individual_digits,_but_not_by_the_product_of_their_digits	1	14		A	
+Numbers k such that the last letter of k is the same as the first letter of k+1	Numbers_k_such_that_the_last_letter_of_k_is_the_same_as_the_first_letter_of_k_1	https://rosettacode.org/wiki/Numbers_k_such_that_the_last_letter_of_k_is_the_same_as_the_first_letter_of_k+1	1	8	strings	A	
+Numbers which are not the sum of distinct squares	Numbers_which_are_not_the_sum_of_distinct_squares	https://rosettacode.org/wiki/Numbers_which_are_not_the_sum_of_distinct_squares	1	10		A	
+Numbers which are the cube roots of the product of their proper divisors	Numbers_which_are_the_cube_roots_of_the_product_of_their_proper_divisors	https://rosettacode.org/wiki/Numbers_which_are_the_cube_roots_of_the_product_of_their_proper_divisors	0	13		C	
+Numbers with equal rises and falls	Numbers_with_equal_rises_and_falls	https://rosettacode.org/wiki/Numbers_with_equal_rises_and_falls	1	12		A	
+Numeric error propagation	Numeric_error_propagation	https://rosettacode.org/wiki/Numeric_error_propagation	0	11	float,strings	C	
+Numerical and alphabetical suffixes	Numerical_and_alphabetical_suffixes	https://rosettacode.org/wiki/Numerical_and_alphabetical_suffixes	1	8	float,strings,bignum	B	
+Numerical integration	Numerical_integration	https://rosettacode.org/wiki/Numerical_integration	0	8		C	
+Numerical integration/Gauss-Legendre Quadrature	Numerical_integration_Gauss-Legendre_Quadrature	https://rosettacode.org/wiki/Numerical_integration/Gauss-Legendre_Quadrature	0	10	float	C	
+Numerical integration/Romberg integration	Numerical_integration_Romberg_integration	https://rosettacode.org/wiki/Numerical_integration/Romberg_integration	0	11		C	
+Numerical integration/Tanh-Sinh Quadrature	Numerical_integration_Tanh-Sinh_Quadrature	https://rosettacode.org/wiki/Numerical_integration/Tanh-Sinh_Quadrature	0	9	float	C	
+O'Halloran numbers	O_Halloran_numbers	https://rosettacode.org/wiki/O'Halloran_numbers	0	11		C	
+OLE automation	OLE_automation	https://rosettacode.org/wiki/OLE_automation	0	0		X	
+Object serialization	Object_serialization	https://rosettacode.org/wiki/Object_serialization	0	7	files	X	
+Odd and square numbers	Odd_and_square_numbers	https://rosettacode.org/wiki/Odd_and_square_numbers	1	16		A	
+Odd word problem	Odd_word_problem	https://rosettacode.org/wiki/Odd_word_problem	0	7	strings	X	
+Old Russian measure of length	Old_Russian_measure_of_length	https://rosettacode.org/wiki/Old_Russian_measure_of_length	0	14		C	
+Old lady swallowed a fly	Old_lady_swallowed_a_fly	https://rosettacode.org/wiki/Old_lady_swallowed_a_fly	1	0	strings	A	
+On-screen keyboard	On-screen_keyboard	https://rosettacode.org/wiki/On-screen_keyboard	0	0		X	
+One of n lines in a file	One_of_n_lines_in_a_file	https://rosettacode.org/wiki/One_of_n_lines_in_a_file	0	13	files,random	C	
+One-dimensional cellular automata	One-dimensional_cellular_automata	https://rosettacode.org/wiki/One-dimensional_cellular_automata	0	18		C	
+One-time pad	One-time_pad	https://rosettacode.org/wiki/One-time_pad	0	21	files,random,strings	X	
+One-two primes	One-two_primes	https://rosettacode.org/wiki/One-two_primes	1	12	bignum	B	
+OpenGL	OpenGL	https://rosettacode.org/wiki/OpenGL	0	1		X	
+OpenWebNet password	OpenWebNet_password	https://rosettacode.org/wiki/OpenWebNet_password	0	8		C	
+Operator precedence	Operator_precedence	https://rosettacode.org/wiki/Operator_precedence	0	1		C	
+Optional parameters	Optional_parameters	https://rosettacode.org/wiki/Optional_parameters	0	4	strings	C	
+Order by pair comparisons	Order_by_pair_comparisons	https://rosettacode.org/wiki/Order_by_pair_comparisons	0	11		C	
+Order disjoint list items	Order_disjoint_list_items	https://rosettacode.org/wiki/Order_disjoint_list_items	0	8	strings	C	
+Order two numerical lists	Order_two_numerical_lists	https://rosettacode.org/wiki/Order_two_numerical_lists	0	6		C	
+Ordered partitions	Ordered_partitions	https://rosettacode.org/wiki/Ordered_partitions	1	14	files	X	
+Ordered words	Ordered_words	https://rosettacode.org/wiki/Ordered_words	1	15	unixdict,files,strings	X	
+Ormiston pairs	Ormiston_pairs	https://rosettacode.org/wiki/Ormiston_pairs	0	11		C	
+Ormiston triples	Ormiston_triples	https://rosettacode.org/wiki/Ormiston_triples	1	11		A	
+Own digits power sum	Own_digits_power_sum	https://rosettacode.org/wiki/Own_digits_power_sum	1	15		A	
+P-Adic numbers, basic	P-Adic_numbers_basic	https://rosettacode.org/wiki/P-Adic_numbers,_basic	1	7	bignum	B	
+P-Adic square roots	P-Adic_square_roots	https://rosettacode.org/wiki/P-Adic_square_roots	1	8	float,files,bignum	B	
+P-value correction	P-value_correction	https://rosettacode.org/wiki/P-value_correction	0	10		X	
+Padovan n-step number sequences	Padovan_n-step_number_sequences	https://rosettacode.org/wiki/Padovan_n-step_number_sequences	0	9	strings	X	
+Padovan sequence	Padovan_sequence	https://rosettacode.org/wiki/Padovan_sequence	0	12	bignum,strings	C	
+Pairs with common factors	Pairs_with_common_factors	https://rosettacode.org/wiki/Pairs_with_common_factors	0	10		C	
+Palindrome dates	Palindrome_dates	https://rosettacode.org/wiki/Palindrome_dates	0	12		C	
+Palindrome detection	Palindrome_detection	https://rosettacode.org/wiki/Palindrome_detection	1	7	strings	A	
+Palindromic gapful numbers	Palindromic_gapful_numbers	https://rosettacode.org/wiki/Palindromic_gapful_numbers	1	14		A	
+Palindromic primes in base 16	Palindromic_primes_in_base_16	https://rosettacode.org/wiki/Palindromic_primes_in_base_16	0	7		C	
+Pan base non-primes	Pan_base_non-primes	https://rosettacode.org/wiki/Pan_base_non-primes	0	7	strings	C	
+Pancake numbers	Pancake_numbers	https://rosettacode.org/wiki/Pancake_numbers	1	22		A	
+Pangram checker	Pangram_checker	https://rosettacode.org/wiki/Pangram_checker	1	11	strings	A	
+Paraffins	Paraffins	https://rosettacode.org/wiki/Paraffins	1	9	files,strings,bignum	B	
+Parallel brute force	Parallel_brute_force	https://rosettacode.org/wiki/Parallel_brute_force	0	11	strings	X	
+Parallel calculations	Parallel_calculations	https://rosettacode.org/wiki/Parallel_calculations	0	12		X	
+Parameterized SQL statement	Parameterized_SQL_statement	https://rosettacode.org/wiki/Parameterized_SQL_statement	0	8		X	
+Parametric polymorphism	Parametric_polymorphism	https://rosettacode.org/wiki/Parametric_polymorphism	1	7		X	
+Parse an IP Address	Parse_an_IP_Address	https://rosettacode.org/wiki/Parse_an_IP_Address	1	11	strings,bignum	B	
+Parsing/RPN calculator algorithm	Parsing_RPN_calculator_algorithm	https://rosettacode.org/wiki/Parsing/RPN_calculator_algorithm	1	12	strings	A	
+Parsing/RPN to infix conversion	Parsing_RPN_to_infix_conversion	https://rosettacode.org/wiki/Parsing/RPN_to_infix_conversion	1	10	strings	A	
+Parsing/Shunting-yard algorithm	Parsing_Shunting-yard_algorithm	https://rosettacode.org/wiki/Parsing/Shunting-yard_algorithm	1	10	strings	A	
+Partial function application	Partial_function_application	https://rosettacode.org/wiki/Partial_function_application	0	9		C	
+Particle fountain	Particle_fountain	https://rosettacode.org/wiki/Particle_fountain	0	0		C	
+Partition an integer x into n primes	Partition_an_integer_x_into_n_primes	https://rosettacode.org/wiki/Partition_an_integer_x_into_n_primes	1	11		A	
+Partition function P	Partition_function_P	https://rosettacode.org/wiki/Partition_function_P	0	14		C	
+Pascal matrix generation	Pascal_matrix_generation	https://rosettacode.org/wiki/Pascal_matrix_generation	1	15		A	
+Pascal's triangle	Pascal_s_triangle	https://rosettacode.org/wiki/Pascal's_triangle	0	12		C	
+Pascal's triangle/Puzzle	Pascal_s_triangle_Puzzle	https://rosettacode.org/wiki/Pascal's_triangle/Puzzle	0	14		X	
+Passphrase generator	Passphrase_generator	https://rosettacode.org/wiki/Passphrase_generator	0	5	strings	C	
+Password generator	Password_generator	https://rosettacode.org/wiki/Password_generator	0	12	files,random,strings	C	
+Pathological floating point problems	Pathological_floating_point_problems	https://rosettacode.org/wiki/Pathological_floating_point_problems	0	17	float,bignum	C	
+Peaceful chess queen armies	Peaceful_chess_queen_armies	https://rosettacode.org/wiki/Peaceful_chess_queen_armies	1	9		X	
+Peano curve	Peano_curve	https://rosettacode.org/wiki/Peano_curve	0	1		C	
+Pell numbers	Pell_numbers	https://rosettacode.org/wiki/Pell_numbers	1	8	float,bignum	B	
+Pell's equation	Pell_s_equation	https://rosettacode.org/wiki/Pell's_equation	0	12		C	
+Penholodigital squares	Penholodigital_squares	https://rosettacode.org/wiki/Penholodigital_squares	0	11		X	
+Penney's game	Penney_s_game	https://rosettacode.org/wiki/Penney's_game	0	12	random	C	
+Penrose tiling	Penrose_tiling	https://rosettacode.org/wiki/Penrose_tiling	0	1	files	C	
+Penta-power prime seeds	Penta-power_prime_seeds	https://rosettacode.org/wiki/Penta-power_prime_seeds	1	9		A	
+Pentagram	Pentagram	https://rosettacode.org/wiki/Pentagram	0	1	files	X	
+Pentomino tiling	Pentomino_tiling	https://rosettacode.org/wiki/Pentomino_tiling	1	9	random	X	
+Percentage difference between images	Percentage_difference_between_images	https://rosettacode.org/wiki/Percentage_difference_between_images	0	8		X	
+Percolation/Bond percolation	Percolation_Bond_percolation	https://rosettacode.org/wiki/Percolation/Bond_percolation	1	8	random	B	
+Percolation/Mean cluster density	Percolation_Mean_cluster_density	https://rosettacode.org/wiki/Percolation/Mean_cluster_density	1	8	random	X	
+Percolation/Mean run density	Percolation_Mean_run_density	https://rosettacode.org/wiki/Percolation/Mean_run_density	0	11	random	X	
+Percolation/Site percolation	Percolation_Site_percolation	https://rosettacode.org/wiki/Percolation/Site_percolation	1	9	random	B	
+Perfect numbers	Perfect_numbers	https://rosettacode.org/wiki/Perfect_numbers	0	13		X	
+Perfect shuffle	Perfect_shuffle	https://rosettacode.org/wiki/Perfect_shuffle	0	11	strings	C	
+Perfect totient numbers	Perfect_totient_numbers	https://rosettacode.org/wiki/Perfect_totient_numbers	1	13		X	
+Periodic table	Periodic_table	https://rosettacode.org/wiki/Periodic_table	0	12	files	C	
+Peripheral drift illusion	Peripheral_drift_illusion	https://rosettacode.org/wiki/Peripheral_drift_illusion	0	0		X	
+Perlin noise	Perlin_noise	https://rosettacode.org/wiki/Perlin_noise	0	11	float,random	C	
+Permutation test	Permutation_test	https://rosettacode.org/wiki/Permutation_test	0	11	random,strings	X	
+Permutations	Permutations	https://rosettacode.org/wiki/Permutations	0	18		C	
+Permutations by swapping	Permutations_by_swapping	https://rosettacode.org/wiki/Permutations_by_swapping	1	10	files	X	
+Permutations/Derangements	Permutations_Derangements	https://rosettacode.org/wiki/Permutations/Derangements	1	12	strings	X	
+Permutations/Rank of a permutation	Permutations_Rank_of_a_permutation	https://rosettacode.org/wiki/Permutations/Rank_of_a_permutation	1	10	random,bignum	B	
+Pernicious numbers	Pernicious_numbers	https://rosettacode.org/wiki/Pernicious_numbers	1	14		A	
+Phrase reversals	Phrase_reversals	https://rosettacode.org/wiki/Phrase_reversals	0	12	strings	C	
+Pi	Pi	https://rosettacode.org/wiki/Pi	1	9	float,files,bignum	B	
+Pi to 1 million digits	Pi_to_1_million_digits	https://rosettacode.org/wiki/Pi_to_1_million_digits	0	5	float	C	
+Pick random element	Pick_random_element	https://rosettacode.org/wiki/Pick_random_element	0	5	random	C	
+Pierpont primes	Pierpont_primes	https://rosettacode.org/wiki/Pierpont_primes	1	10		A	
+Pig the dice game	Pig_the_dice_game	https://rosettacode.org/wiki/Pig_the_dice_game	0	9		C	
+Pig the dice game/Player	Pig_the_dice_game_Player	https://rosettacode.org/wiki/Pig_the_dice_game/Player	0	10		C	
+Pinstripe/Display	Pinstripe_Display	https://rosettacode.org/wiki/Pinstripe/Display	0	1	files	X	
+Pinstripe/Printer	Pinstripe_Printer	https://rosettacode.org/wiki/Pinstripe/Printer	0	0	stdin	C	
+Piprimes	Piprimes	https://rosettacode.org/wiki/Piprimes	0	8	float	X	
+Pisano period	Pisano_period	https://rosettacode.org/wiki/Pisano_period	1	8		X	
+Plasma effect	Plasma_effect	https://rosettacode.org/wiki/Plasma_effect	0	1	float	X	
+Play recorded sounds	Play_recorded_sounds	https://rosettacode.org/wiki/Play_recorded_sounds	0	0		X	
+Playfair cipher	Playfair_cipher	https://rosettacode.org/wiki/Playfair_cipher	1	11		A	
+Playing cards	Playing_cards	https://rosettacode.org/wiki/Playing_cards	0	10	random	C	
+Plot coordinate pairs	Plot_coordinate_pairs	https://rosettacode.org/wiki/Plot_coordinate_pairs	0	0		X	
+Pointers and references	Pointers_and_references	https://rosettacode.org/wiki/Pointers_and_references	0	2		C	
+Poker hand analyser	Poker_hand_analyser	https://rosettacode.org/wiki/Poker_hand_analyser	0	11	strings	C	
+Polymorphic copy	Polymorphic_copy	https://rosettacode.org/wiki/Polymorphic_copy	0	9		X	
+Polymorphism	Polymorphism	https://rosettacode.org/wiki/Polymorphism	0	7		X	
+Polynomial long division	Polynomial_long_division	https://rosettacode.org/wiki/Polynomial_long_division	0	10		C	
+Polynomial regression	Polynomial_regression	https://rosettacode.org/wiki/Polynomial_regression	1	12		A	
+Polyspiral	Polyspiral	https://rosettacode.org/wiki/Polyspiral	0	2		X	
+Population count	Population_count	https://rosettacode.org/wiki/Population_count	1	14		X	
+Power set	Power_set	https://rosettacode.org/wiki/Power_set	0	13		C	
+Pragmatic directives	Pragmatic_directives	https://rosettacode.org/wiki/Pragmatic_directives	0	3		C	
+Price fraction	Price_fraction	https://rosettacode.org/wiki/Price_fraction	0	11	float	C	
+Primality by Wilson's theorem	Primality_by_Wilson_s_theorem	https://rosettacode.org/wiki/Primality_by_Wilson's_theorem	1	13		X	
+Primality by trial division	Primality_by_trial_division	https://rosettacode.org/wiki/Primality_by_trial_division	0	7		C	
+Prime conspiracy	Prime_conspiracy	https://rosettacode.org/wiki/Prime_conspiracy	1	14	random	B	
+Prime decomposition	Prime_decomposition	https://rosettacode.org/wiki/Prime_decomposition	0	16	bignum,strings	C	
+Prime numbers whose neighboring pairs are tetraprimes	Prime_numbers_whose_neighboring_pairs_are_tetraprimes	https://rosettacode.org/wiki/Prime_numbers_whose_neighboring_pairs_are_tetraprimes	1	9		A	
+Prime reciprocal sum	Prime_reciprocal_sum	https://rosettacode.org/wiki/Prime_reciprocal_sum	0	12		C	
+Prime triangle	Prime_triangle	https://rosettacode.org/wiki/Prime_triangle	1	13		A	
+Primes - allocate descendants to their ancestors	Primes_-_allocate_descendants_to_their_ancestors	https://rosettacode.org/wiki/Primes_-_allocate_descendants_to_their_ancestors	1	12		A	
+Primes: n*2^m+1	Primes_n_2_m_1	https://rosettacode.org/wiki/Primes:_n*2^m+1	0	9		C	
+Primorial numbers	Primorial_numbers	https://rosettacode.org/wiki/Primorial_numbers	0	16		C	
+Priority queue	Priority_queue	https://rosettacode.org/wiki/Priority_queue	1	16	random	B	
+Probabilistic choice	Probabilistic_choice	https://rosettacode.org/wiki/Probabilistic_choice	0	14	float,random	C	
+Problem of Apollonius	Problem_of_Apollonius	https://rosettacode.org/wiki/Problem_of_Apollonius	0	8	files	C	
+Product of min and max prime factors	Product_of_min_and_max_prime_factors	https://rosettacode.org/wiki/Product_of_min_and_max_prime_factors	1	11		A	
+Program name	Program_name	https://rosettacode.org/wiki/Program_name	0	6		C	
+Program termination	Program_termination	https://rosettacode.org/wiki/Program_termination	0	4	files	X	
+Proper divisors	Proper_divisors	https://rosettacode.org/wiki/Proper_divisors	0	16		X	
+Pseudo-random numbers/Combined recursive generator MRG32k3a	Pseudo-random_numbers_Combined_recursive_generator_MRG32k3a	https://rosettacode.org/wiki/Pseudo-random_numbers/Combined_recursive_generator_MRG32k3a	1	10	random	B	
+Pseudo-random numbers/Middle-square method	Pseudo-random_numbers_Middle-square_method	https://rosettacode.org/wiki/Pseudo-random_numbers/Middle-square_method	1	13	random,strings	B	
+Pseudo-random numbers/PCG32	Pseudo-random_numbers_PCG32	https://rosettacode.org/wiki/Pseudo-random_numbers/PCG32	0	14	float,random	C	
+Pseudo-random numbers/Splitmix64	Pseudo-random_numbers_Splitmix64	https://rosettacode.org/wiki/Pseudo-random_numbers/Splitmix64	0	12	bignum,random	C	
+Pseudo-random numbers/Xorshift star	Pseudo-random_numbers_Xorshift_star	https://rosettacode.org/wiki/Pseudo-random_numbers/Xorshift_star	0	11	float,random	C	
+Punched cards	Punched_cards	https://rosettacode.org/wiki/Punched_cards	0	6	strings	X	
+Pythagoras tree	Pythagoras_tree	https://rosettacode.org/wiki/Pythagoras_tree	0	0	files	X	
+Pythagorean quadruples	Pythagorean_quadruples	https://rosettacode.org/wiki/Pythagorean_quadruples	0	14		C	
+Pythagorean triples	Pythagorean_triples	https://rosettacode.org/wiki/Pythagorean_triples	1	13		A	
+QR decomposition	QR_decomposition	https://rosettacode.org/wiki/QR_decomposition	0	15		C	
+Quad-power prime seeds	Quad-power_prime_seeds	https://rosettacode.org/wiki/Quad-power_prime_seeds	1	9		A	
+Quarter square multiplication	Quarter_square_multiplication	https://rosettacode.org/wiki/Quarter_square_multiplication	0	7	files,random,time	C	
+Quaternion	Quaternion	https://rosettacode.org/wiki/Quaternion	1	10	float	X	
+Queue/Definition	Queue_Definition	https://rosettacode.org/wiki/Queue/Definition	0	3	files	C	
+Queue/Usage	Queue_Usage	https://rosettacode.org/wiki/Queue/Usage	0	5	files	C	
+Quickselect algorithm	Quickselect_algorithm	https://rosettacode.org/wiki/Quickselect_algorithm	1	14		A	
+Quine	Quine	https://rosettacode.org/wiki/Quine	1	0	files,strings	B	
+Quine–McCluskey algorithm	Quine_McCluskey_algorithm	https://rosettacode.org/wiki/Quine–McCluskey_algorithm	1	7		A	
+Quoting constructs	Quoting_constructs	https://rosettacode.org/wiki/Quoting_constructs	0	5	strings	C	
+RCRPG	RCRPG	https://rosettacode.org/wiki/RCRPG	0	0		X	
+RIPEMD-160	RIPEMD-160	https://rosettacode.org/wiki/RIPEMD-160	1	12	strings,bignum	X	
+RPG attributes generator	RPG_attributes_generator	https://rosettacode.org/wiki/RPG_attributes_generator	0	16	random,strings	C	
+RSA code	RSA_code	https://rosettacode.org/wiki/RSA_code	1	11	bignum,strings	B	
+Radical of an integer	Radical_of_an_integer	https://rosettacode.org/wiki/Radical_of_an_integer	0	10		C	
+Ramanujan primes/twins	Ramanujan_primes_twins	https://rosettacode.org/wiki/Ramanujan_primes/twins	1	9		A	
+Ramanujan's constant	Ramanujan_s_constant	https://rosettacode.org/wiki/Ramanujan's_constant	0	7		X	
+Ramer-Douglas-Peucker line simplification	Ramer-Douglas-Peucker_line_simplification	https://rosettacode.org/wiki/Ramer-Douglas-Peucker_line_simplification	0	13		C	
+Random Latin squares	Random_Latin_squares	https://rosettacode.org/wiki/Random_Latin_squares	0	15	random	C	
+Random number generator (device)	Random_number_generator_device	https://rosettacode.org/wiki/Random_number_generator_(device)	0	3	random	C	
+Random number generator (included)	Random_number_generator_included	https://rosettacode.org/wiki/Random_number_generator_(included)	0	0	random	C	
+Random numbers	Random_numbers	https://rosettacode.org/wiki/Random_numbers	0	5	random	C	
+Random sentence from book	Random_sentence_from_book	https://rosettacode.org/wiki/Random_sentence_from_book	0	7	files,random,strings	X	
+Range consolidation	Range_consolidation	https://rosettacode.org/wiki/Range_consolidation	0	12		C	
+Range expansion	Range_expansion	https://rosettacode.org/wiki/Range_expansion	0	9		C	
+Range extraction	Range_extraction	https://rosettacode.org/wiki/Range_extraction	0	15	strings	C	
+Ranking methods	Ranking_methods	https://rosettacode.org/wiki/Ranking_methods	0	12		C	
+Rare numbers	Rare_numbers	https://rosettacode.org/wiki/Rare_numbers	1	12		X	
+Rate counter	Rate_counter	https://rosettacode.org/wiki/Rate_counter	0	9		C	
+Rational calculator	Rational_calculator	https://rosettacode.org/wiki/Rational_calculator	1	7	bignum	B	
+Ray-casting algorithm	Ray-casting_algorithm	https://rosettacode.org/wiki/Ray-casting_algorithm	1	11	strings	X	
+Read a configuration file	Read_a_configuration_file	https://rosettacode.org/wiki/Read_a_configuration_file	0	10	files	C	
+Read a file character by character/UTF8	Read_a_file_character_by_character_UTF8	https://rosettacode.org/wiki/Read_a_file_character_by_character/UTF8	0	2	files,strings	C	
+Read a file line by line	Read_a_file_line_by_line	https://rosettacode.org/wiki/Read_a_file_line_by_line	1	4	files,strings	B	
+Read a specific line from a file	Read_a_specific_line_from_a_file	https://rosettacode.org/wiki/Read_a_specific_line_from_a_file	0	4	stdin,files	C	
+Read entire file	Read_entire_file	https://rosettacode.org/wiki/Read_entire_file	0	2	files,strings	C	
+Real constants and functions	Real_constants_and_functions	https://rosettacode.org/wiki/Real_constants_and_functions	0	3	float	C	
+Recaman's sequence	Recaman_s_sequence	https://rosettacode.org/wiki/Recaman's_sequence	1	12		A	
+Record sound	Record_sound	https://rosettacode.org/wiki/Record_sound	0	0	files	X	
+Reduced row echelon form	Reduced_row_echelon_form	https://rosettacode.org/wiki/Reduced_row_echelon_form	0	13		C	
+Reflection/Get source	Reflection_Get_source	https://rosettacode.org/wiki/Reflection/Get_source	0	6	files	X	
+Reflection/List methods	Reflection_List_methods	https://rosettacode.org/wiki/Reflection/List_methods	0	7		X	
+Reflection/List properties	Reflection_List_properties	https://rosettacode.org/wiki/Reflection/List_properties	0	6		X	
+Regular expressions	Regular_expressions	https://rosettacode.org/wiki/Regular_expressions	0	8	strings	C	
+Remove duplicate elements	Remove_duplicate_elements	https://rosettacode.org/wiki/Remove_duplicate_elements	0	11		C	
+Remove lines from a file	Remove_lines_from_a_file	https://rosettacode.org/wiki/Remove_lines_from_a_file	0	8	files	C	
+Rename a file	Rename_a_file	https://rosettacode.org/wiki/Rename_a_file	0	1	files	C	
+Rendezvous	Rendezvous	https://rosettacode.org/wiki/Rendezvous	0	9	strings	X	
+Rep-string	Rep-string	https://rosettacode.org/wiki/Rep-string	1	15	strings	A	
+Repeat	Repeat	https://rosettacode.org/wiki/Repeat	0	13		C	
+Repeat a string	Repeat_a_string	https://rosettacode.org/wiki/Repeat_a_string	0	5	strings	C	
+Repunit primes	Repunit_primes	https://rosettacode.org/wiki/Repunit_primes	0	8	strings	C	
+Resistor mesh	Resistor_mesh	https://rosettacode.org/wiki/Resistor_mesh	0	8		X	
+Respond to an unknown method call	Respond_to_an_unknown_method_call	https://rosettacode.org/wiki/Respond_to_an_unknown_method_call	0	5		C	
+Retrieve and search chat history	Retrieve_and_search_chat_history	https://rosettacode.org/wiki/Retrieve_and_search_chat_history	0	6	stdin,files,time,strings	X	
+Return multiple values	Return_multiple_values	https://rosettacode.org/wiki/Return_multiple_values	1	10		A	
+Reverse a string	Reverse_a_string	https://rosettacode.org/wiki/Reverse_a_string	1	14	strings	A	
+Reverse words in a string	Reverse_words_in_a_string	https://rosettacode.org/wiki/Reverse_words_in_a_string	0	9	strings	C	
+Rhonda numbers	Rhonda_numbers	https://rosettacode.org/wiki/Rhonda_numbers	1	9		A	
+Riordan numbers	Riordan_numbers	https://rosettacode.org/wiki/Riordan_numbers	0	10		C	
+Rock-paper-scissors	Rock-paper-scissors	https://rosettacode.org/wiki/Rock-paper-scissors	0	11	random	C	
+Roman numerals/Decode	Roman_numerals_Decode	https://rosettacode.org/wiki/Roman_numerals/Decode	1	13	strings	A	
+Roman numerals/Encode	Roman_numerals_Encode	https://rosettacode.org/wiki/Roman_numerals/Encode	1	15	strings	A	
+Roots of a function	Roots_of_a_function	https://rosettacode.org/wiki/Roots_of_a_function	0	11		C	
+Roots of a quadratic function	Roots_of_a_quadratic_function	https://rosettacode.org/wiki/Roots_of_a_quadratic_function	0	13	float	X	
+Roots of unity	Roots_of_unity	https://rosettacode.org/wiki/Roots_of_unity	0	11		C	
+Rosetta Code/Count examples	Rosetta_Code_Count_examples	https://rosettacode.org/wiki/Rosetta_Code/Count_examples	0	8		X	
+Rosetta Code/Find bare lang tags	Rosetta_Code_Find_bare_lang_tags	https://rosettacode.org/wiki/Rosetta_Code/Find_bare_lang_tags	0	7	strings	C	
+Rosetta Code/Find unimplemented tasks	Rosetta_Code_Find_unimplemented_tasks	https://rosettacode.org/wiki/Rosetta_Code/Find_unimplemented_tasks	0	5		X	
+Rosetta Code/Fix code tags	Rosetta_Code_Fix_code_tags	https://rosettacode.org/wiki/Rosetta_Code/Fix_code_tags	1	8	stdin,strings	X	
+Rosetta Code/Rank languages by number of users	Rosetta_Code_Rank_languages_by_number_of_users	https://rosettacode.org/wiki/Rosetta_Code/Rank_languages_by_number_of_users	0	7	strings	X	
+Rosetta Code/Rank languages by popularity	Rosetta_Code_Rank_languages_by_popularity	https://rosettacode.org/wiki/Rosetta_Code/Rank_languages_by_popularity	0	12	strings	X	
+Rot-13	Rot-13	https://rosettacode.org/wiki/Rot-13	1	6	stdin,files,strings	B	
+Round-robin tournament schedule	Round-robin_tournament_schedule	https://rosettacode.org/wiki/Round-robin_tournament_schedule	0	11		C	
+Routh–Hurwitz stability criterion	Routh_Hurwitz_stability_criterion	https://rosettacode.org/wiki/Routh–Hurwitz_stability_criterion	0	3	strings	C	
+Run-length encoding	Run-length_encoding	https://rosettacode.org/wiki/Run-length_encoding	0	10	strings	C	
+Runge-Kutta method	Runge-Kutta_method	https://rosettacode.org/wiki/Runge-Kutta_method	0	11	float	C	
+Runtime evaluation	Runtime_evaluation	https://rosettacode.org/wiki/Runtime_evaluation	0	10		C	
+Runtime evaluation/In an environment	Runtime_evaluation_In_an_environment	https://rosettacode.org/wiki/Runtime_evaluation/In_an_environment	0	7	strings	C	
+Ruth-Aaron numbers	Ruth-Aaron_numbers	https://rosettacode.org/wiki/Ruth-Aaron_numbers	1	9		A	
+S-expressions	S-expressions	https://rosettacode.org/wiki/S-expressions	1	10	strings	A	
+SEDOLs	SEDOLs	https://rosettacode.org/wiki/SEDOLs	0	13	strings	C	
+SHA-1	SHA-1	https://rosettacode.org/wiki/SHA-1	1	9	strings	X	
+SHA-256	SHA-256	https://rosettacode.org/wiki/SHA-256	1	10	strings	X	
+SHA-256 Merkle tree	SHA-256_Merkle_tree	https://rosettacode.org/wiki/SHA-256_Merkle_tree	0	10	files	X	
+SOAP	SOAP	https://rosettacode.org/wiki/SOAP	0	2		X	
+SQL-based authentication	SQL-based_authentication	https://rosettacode.org/wiki/SQL-based_authentication	0	4	random,strings	X	
+Safe addition	Safe_addition	https://rosettacode.org/wiki/Safe_addition	0	8	float	C	
+Safe primes and unsafe primes	Safe_primes_and_unsafe_primes	https://rosettacode.org/wiki/Safe_primes_and_unsafe_primes	1	13		X	
+Sailors, coconuts and a monkey problem	Sailors_coconuts_and_a_monkey_problem	https://rosettacode.org/wiki/Sailors,_coconuts_and_a_monkey_problem	0	11		C	
+Same fringe	Same_fringe	https://rosettacode.org/wiki/Same_fringe	1	6		A	
+Schieber-Vishkin algorithm	Schieber-Vishkin_algorithm	https://rosettacode.org/wiki/Schieber-Vishkin_algorithm	1	7	strings	X	
+Scope modifiers	Scope_modifiers	https://rosettacode.org/wiki/Scope_modifiers	0	1		C	
+Scope/Function names and labels	Scope_Function_names_and_labels	https://rosettacode.org/wiki/Scope/Function_names_and_labels	0	5		C	
+Sealed classes and methods	Sealed_classes_and_methods	https://rosettacode.org/wiki/Sealed_classes_and_methods	0	6		X	
+Search a list	Search_a_list	https://rosettacode.org/wiki/Search_a_list	1	14	strings	A	
+Search a list of records	Search_a_list_of_records	https://rosettacode.org/wiki/Search_a_list_of_records	0	14	strings	X	
+Search in paragraph's text	Search_in_paragraph_s_text	https://rosettacode.org/wiki/Search_in_paragraph's_text	0	5	float,files,strings	C	
+Secure temporary file	Secure_temporary_file	https://rosettacode.org/wiki/Secure_temporary_file	0	7	files	C	
+Selectively replace multiple instances of a character within a string	Selectively_replace_multiple_instances_of_a_character_within_a_string	https://rosettacode.org/wiki/Selectively_replace_multiple_instances_of_a_character_within_a_string	0	10	strings	C	
+Self numbers	Self_numbers	https://rosettacode.org/wiki/Self_numbers	1	15		A	
+Self-describing numbers	Self-describing_numbers	https://rosettacode.org/wiki/Self-describing_numbers	1	15	strings	A	
+Semiprime	Semiprime	https://rosettacode.org/wiki/Semiprime	0	10		X	
+Semordnilap	Semordnilap	https://rosettacode.org/wiki/Semordnilap	0	14	unixdict,strings	X	
+Send an unknown method call	Send_an_unknown_method_call	https://rosettacode.org/wiki/Send_an_unknown_method_call	0	3		C	
+Send email	Send_email	https://rosettacode.org/wiki/Send_email	0	1	strings	X	
+Sequence of non-squares	Sequence_of_non-squares	https://rosettacode.org/wiki/Sequence_of_non-squares	1	10	float	X	
+Sequence of primes by trial division	Sequence_of_primes_by_trial_division	https://rosettacode.org/wiki/Sequence_of_primes_by_trial_division	0	14		C	
+Sequence of primorial primes	Sequence_of_primorial_primes	https://rosettacode.org/wiki/Sequence_of_primorial_primes	1	11		A	
+Sequence: nth number with exactly n divisors	Sequence_nth_number_with_exactly_n_divisors	https://rosettacode.org/wiki/Sequence:_nth_number_with_exactly_n_divisors	1	10	bignum	B	
+Sequence: smallest number greater than previous term with exactly n divisors	Sequence_smallest_number_greater_than_previous_term_with_exactly_n_divisors	https://rosettacode.org/wiki/Sequence:_smallest_number_greater_than_previous_term_with_exactly_n_divisors	0	11		C	
+Sequence: smallest number with exactly n divisors	Sequence_smallest_number_with_exactly_n_divisors	https://rosettacode.org/wiki/Sequence:_smallest_number_with_exactly_n_divisors	0	13		C	
+Set	Set	https://rosettacode.org/wiki/Set	0	9		C	
+Set consolidation	Set_consolidation	https://rosettacode.org/wiki/Set_consolidation	0	9		C	
+Set of real numbers	Set_of_real_numbers	https://rosettacode.org/wiki/Set_of_real_numbers	0	10	float	C	
+Set puzzle	Set_puzzle	https://rosettacode.org/wiki/Set_puzzle	1	10		X	
+Set right-adjacent bits	Set_right-adjacent_bits	https://rosettacode.org/wiki/Set_right-adjacent_bits	0	10	bignum	C	
+Set, the card game	Set_the_card_game	https://rosettacode.org/wiki/Set,_the_card_game	1	10	files	B	
+Seven-sided dice from five-sided dice	Seven-sided_dice_from_five-sided_dice	https://rosettacode.org/wiki/Seven-sided_dice_from_five-sided_dice	0	10	random	X	
+Sexy primes	Sexy_primes	https://rosettacode.org/wiki/Sexy_primes	0	12	strings	C	
+Shell one-liner	Shell_one-liner	https://rosettacode.org/wiki/Shell_one-liner	0	7		C	
+Shoelace formula for polygonal area	Shoelace_formula_for_polygonal_area	https://rosettacode.org/wiki/Shoelace_formula_for_polygonal_area	0	14		C	
+Short-circuit evaluation	Short-circuit_evaluation	https://rosettacode.org/wiki/Short-circuit_evaluation	0	9		C	
+Shortest common supersequence	Shortest_common_supersequence	https://rosettacode.org/wiki/Shortest_common_supersequence	0	10	strings	C	
+Show ASCII table	Show_ASCII_table	https://rosettacode.org/wiki/Show_ASCII_table	1	17	strings	A	
+Show the epoch	Show_the_epoch	https://rosettacode.org/wiki/Show_the_epoch	0	13	time,strings	C	
+Sierpinski arrowhead curve	Sierpinski_arrowhead_curve	https://rosettacode.org/wiki/Sierpinski_arrowhead_curve	0	0		C	
+Sierpinski carpet	Sierpinski_carpet	https://rosettacode.org/wiki/Sierpinski_carpet	0	8	strings	C	
+Sierpinski pentagon	Sierpinski_pentagon	https://rosettacode.org/wiki/Sierpinski_pentagon	0	1		X	
+Sierpinski square curve	Sierpinski_square_curve	https://rosettacode.org/wiki/Sierpinski_square_curve	0	0		C	
+Sierpinski triangle	Sierpinski_triangle	https://rosettacode.org/wiki/Sierpinski_triangle	1	9		A	
+Sierpinski triangle/Graphical	Sierpinski_triangle_Graphical	https://rosettacode.org/wiki/Sierpinski_triangle/Graphical	0	0	files	C	
+Sieve of Eratosthenes	Sieve_of_Eratosthenes	https://rosettacode.org/wiki/Sieve_of_Eratosthenes	1	26	float	B	
+Sieve of Pritchard	Sieve_of_Pritchard	https://rosettacode.org/wiki/Sieve_of_Pritchard	0	7		C	
+Simple database	Simple_database	https://rosettacode.org/wiki/Simple_database	0	7	files,time	X	
+Simple turtle graphics	Simple_turtle_graphics	https://rosettacode.org/wiki/Simple_turtle_graphics	0	1	files	X	
+Simple windowed application	Simple_windowed_application	https://rosettacode.org/wiki/Simple_windowed_application	0	0		X	
+Simulate input/Keyboard	Simulate_input_Keyboard	https://rosettacode.org/wiki/Simulate_input/Keyboard	0	2	files	X	
+Simulate input/Mouse	Simulate_input_Mouse	https://rosettacode.org/wiki/Simulate_input/Mouse	0	0		X	
+Sine wave	Sine_wave	https://rosettacode.org/wiki/Sine_wave	0	0	float	X	
+Singleton	Singleton	https://rosettacode.org/wiki/Singleton	0	5		C	
+Singly-linked list/Element definition	Singly-linked_list_Element_definition	https://rosettacode.org/wiki/Singly-linked_list/Element_definition	0	2		C	
+Singly-linked list/Element insertion	Singly-linked_list_Element_insertion	https://rosettacode.org/wiki/Singly-linked_list/Element_insertion	0	4		C	
+Singly-linked list/Traversal	Singly-linked_list_Traversal	https://rosettacode.org/wiki/Singly-linked_list/Traversal	0	4		C	
+Singular value decomposition	Singular_value_decomposition	https://rosettacode.org/wiki/Singular_value_decomposition	0	9		X	
+Sisyphus sequence	Sisyphus_sequence	https://rosettacode.org/wiki/Sisyphus_sequence	1	12		A	
+Sleep	Sleep	https://rosettacode.org/wiki/Sleep	0	2	strings	X	
+Sleeping Beauty problem	Sleeping_Beauty_problem	https://rosettacode.org/wiki/Sleeping_Beauty_problem	1	13		X	
+Smallest number k such that k+2^m is composite for all m less than k	Smallest_number_k_such_that_k_2_m_is_composite_for_all_m_less_than_k	https://rosettacode.org/wiki/Smallest_number_k_such_that_k+2^m_is_composite_for_all_m_less_than_k	0	7		C	
+Smarandache prime-digital sequence	Smarandache_prime-digital_sequence	https://rosettacode.org/wiki/Smarandache_prime-digital_sequence	0	11		C	
+Smarandache-Wellin primes	Smarandache-Wellin_primes	https://rosettacode.org/wiki/Smarandache-Wellin_primes	1	7	bignum	B	
+Smith numbers	Smith_numbers	https://rosettacode.org/wiki/Smith_numbers	1	13		X	
+Smith–Waterman algorithm	Smith_Waterman_algorithm	https://rosettacode.org/wiki/Smith–Waterman_algorithm	1	4	strings	A	
+Snake	Snake	https://rosettacode.org/wiki/Snake	0	1	random	C	
+Sockets	Sockets	https://rosettacode.org/wiki/Sockets	0	3		X	
+Sokoban	Sokoban	https://rosettacode.org/wiki/Sokoban	0	12	strings	X	
+Soloway's recurring rainfall	Soloway_s_recurring_rainfall	https://rosettacode.org/wiki/Soloway's_recurring_rainfall	0	3	float	C	
+Solve a Hidato puzzle	Solve_a_Hidato_puzzle	https://rosettacode.org/wiki/Solve_a_Hidato_puzzle	1	10	files	B	
+Solve a Holy Knight's tour	Solve_a_Holy_Knight_s_tour	https://rosettacode.org/wiki/Solve_a_Holy_Knight's_tour	1	12	files	B	
+Solve a Hopido puzzle	Solve_a_Hopido_puzzle	https://rosettacode.org/wiki/Solve_a_Hopido_puzzle	1	9		X	
+Solve a Numbrix puzzle	Solve_a_Numbrix_puzzle	https://rosettacode.org/wiki/Solve_a_Numbrix_puzzle	1	16		A	
+Solve a Rubik's cube	Solve_a_Rubik_s_cube	https://rosettacode.org/wiki/Solve_a_Rubik's_cube	0	9		C	
+Solve the no connection puzzle	Solve_the_no_connection_puzzle	https://rosettacode.org/wiki/Solve_the_no_connection_puzzle	1	11		A	
+Sorensen–Dice coefficient	Sorensen_Dice_coefficient	https://rosettacode.org/wiki/Sorensen–Dice_coefficient	0	8	files,strings	C	
+Sort a list of object identifiers	Sort_a_list_of_object_identifiers	https://rosettacode.org/wiki/Sort_a_list_of_object_identifiers	0	10	strings	C	
+Sort an array of composite structures	Sort_an_array_of_composite_structures	https://rosettacode.org/wiki/Sort_an_array_of_composite_structures	0	10	strings	C	
+Sort an integer array	Sort_an_integer_array	https://rosettacode.org/wiki/Sort_an_integer_array	0	3		C	
+Sort an outline at every level	Sort_an_outline_at_every_level	https://rosettacode.org/wiki/Sort_an_outline_at_every_level	1	13	strings	A	
+Sort disjoint sublist	Sort_disjoint_sublist	https://rosettacode.org/wiki/Sort_disjoint_sublist	0	11		C	
+Sort numbers lexicographically	Sort_numbers_lexicographically	https://rosettacode.org/wiki/Sort_numbers_lexicographically	0	11		C	
+Sort stability	Sort_stability	https://rosettacode.org/wiki/Sort_stability	0	7	strings	C	
+Sort three variables	Sort_three_variables	https://rosettacode.org/wiki/Sort_three_variables	1	12	float,strings	B	
+Sort using a custom comparator	Sort_using_a_custom_comparator	https://rosettacode.org/wiki/Sort_using_a_custom_comparator	0	9	strings	C	
+Sorting algorithms/Bead sort	Sorting_algorithms_Bead_sort	https://rosettacode.org/wiki/Sorting_algorithms/Bead_sort	0	9		C	
+Sorting algorithms/Bogosort	Sorting_algorithms_Bogosort	https://rosettacode.org/wiki/Sorting_algorithms/Bogosort	0	8	random	C	
+Sorting algorithms/Bubble sort	Sorting_algorithms_Bubble_sort	https://rosettacode.org/wiki/Sorting_algorithms/Bubble_sort	1	7		A	
+Sorting algorithms/Circle sort	Sorting_algorithms_Circle_sort	https://rosettacode.org/wiki/Sorting_algorithms/Circle_sort	0	9		C	
+Sorting algorithms/Cocktail sort	Sorting_algorithms_Cocktail_sort	https://rosettacode.org/wiki/Sorting_algorithms/Cocktail_sort	0	9		C	
+Sorting algorithms/Cocktail sort with shifting bounds	Sorting_algorithms_Cocktail_sort_with_shifting_bounds	https://rosettacode.org/wiki/Sorting_algorithms/Cocktail_sort_with_shifting_bounds	0	11		C	
+Sorting algorithms/Comb sort	Sorting_algorithms_Comb_sort	https://rosettacode.org/wiki/Sorting_algorithms/Comb_sort	0	8		C	
+Sorting algorithms/Counting sort	Sorting_algorithms_Counting_sort	https://rosettacode.org/wiki/Sorting_algorithms/Counting_sort	0	7		C	
+Sorting algorithms/Cycle sort	Sorting_algorithms_Cycle_sort	https://rosettacode.org/wiki/Sorting_algorithms/Cycle_sort	0	10		X	
+Sorting algorithms/Gnome sort	Sorting_algorithms_Gnome_sort	https://rosettacode.org/wiki/Sorting_algorithms/Gnome_sort	0	6		C	
+Sorting algorithms/Heapsort	Sorting_algorithms_Heapsort	https://rosettacode.org/wiki/Sorting_algorithms/Heapsort	1	10	random	X	
+Sorting algorithms/Insertion sort	Sorting_algorithms_Insertion_sort	https://rosettacode.org/wiki/Sorting_algorithms/Insertion_sort	1	12		A	
+Sorting algorithms/Merge sort	Sorting_algorithms_Merge_sort	https://rosettacode.org/wiki/Sorting_algorithms/Merge_sort	0	12		C	
+Sorting algorithms/Pancake sort	Sorting_algorithms_Pancake_sort	https://rosettacode.org/wiki/Sorting_algorithms/Pancake_sort	0	10		C	
+Sorting algorithms/Patience sort	Sorting_algorithms_Patience_sort	https://rosettacode.org/wiki/Sorting_algorithms/Patience_sort	1	11		A	
+Sorting algorithms/Permutation sort	Sorting_algorithms_Permutation_sort	https://rosettacode.org/wiki/Sorting_algorithms/Permutation_sort	0	7		C	
+Sorting algorithms/Quicksort	Sorting_algorithms_Quicksort	https://rosettacode.org/wiki/Sorting_algorithms/Quicksort	0	10		C	
+Sorting algorithms/Radix sort	Sorting_algorithms_Radix_sort	https://rosettacode.org/wiki/Sorting_algorithms/Radix_sort	0	12		C	
+Sorting algorithms/Selection sort	Sorting_algorithms_Selection_sort	https://rosettacode.org/wiki/Sorting_algorithms/Selection_sort	0	8		C	
+Sorting algorithms/Shell sort	Sorting_algorithms_Shell_sort	https://rosettacode.org/wiki/Sorting_algorithms/Shell_sort	0	9		X	
+Sorting algorithms/Sleep sort	Sorting_algorithms_Sleep_sort	https://rosettacode.org/wiki/Sorting_algorithms/Sleep_sort	0	10		X	
+Sorting algorithms/Stooge sort	Sorting_algorithms_Stooge_sort	https://rosettacode.org/wiki/Sorting_algorithms/Stooge_sort	0	8		C	
+Sorting algorithms/Strand sort	Sorting_algorithms_Strand_sort	https://rosettacode.org/wiki/Sorting_algorithms/Strand_sort	0	7		C	
+Soundex	Soundex	https://rosettacode.org/wiki/Soundex	1	8	strings	A	
+Sparkline in unicode	Sparkline_in_unicode	https://rosettacode.org/wiki/Sparkline_in_unicode	0	9	strings	C	
+Special characters	Special_characters	https://rosettacode.org/wiki/Special_characters	0	2	strings	C	
+Special variables	Special_variables	https://rosettacode.org/wiki/Special_variables	0	5		C	
+Specific characters	Specific_characters	https://rosettacode.org/wiki/Specific_characters	0	11	strings	C	
+Speech synthesis	Speech_synthesis	https://rosettacode.org/wiki/Speech_synthesis	0	0	strings	C	
+Spelling of ordinal numbers	Spelling_of_ordinal_numbers	https://rosettacode.org/wiki/Spelling_of_ordinal_numbers	1	10		A	
+Sphenic numbers	Sphenic_numbers	https://rosettacode.org/wiki/Sphenic_numbers	1	10		A	
+Spinning rod animation/Text	Spinning_rod_animation_Text	https://rosettacode.org/wiki/Spinning_rod_animation/Text	0	0	strings	X	
+Spiral matrix	Spiral_matrix	https://rosettacode.org/wiki/Spiral_matrix	0	11		C	
+Split a character string based on change of character	Split_a_character_string_based_on_change_of_character	https://rosettacode.org/wiki/Split_a_character_string_based_on_change_of_character	1	16	strings	A	
+Square but not cube	Square_but_not_cube	https://rosettacode.org/wiki/Square_but_not_cube	1	12		A	
+Square form factorization	Square_form_factorization	https://rosettacode.org/wiki/Square_form_factorization	1	11	float,random	B	
+Square-free integers	Square-free_integers	https://rosettacode.org/wiki/Square-free_integers	0	13		C	
+Stable marriage problem	Stable_marriage_problem	https://rosettacode.org/wiki/Stable_marriage_problem	1	9		A	
+Stack	Stack	https://rosettacode.org/wiki/Stack	1	7		A	
+Stack traces	Stack_traces	https://rosettacode.org/wiki/Stack_traces	0	10		X	
+Stair-climbing puzzle	Stair-climbing_puzzle	https://rosettacode.org/wiki/Stair-climbing_puzzle	0	6		X	
+Start from a main routine	Start_from_a_main_routine	https://rosettacode.org/wiki/Start_from_a_main_routine	0	4		X	
+State name puzzle	State_name_puzzle	https://rosettacode.org/wiki/State_name_puzzle	1	10	strings	X	
+Statistics/Basic	Statistics_Basic	https://rosettacode.org/wiki/Statistics/Basic	0	15	float,random	C	
+Statistics/Normal distribution	Statistics_Normal_distribution	https://rosettacode.org/wiki/Statistics/Normal_distribution	1	12	random	B	
+Steffensen's method	Steffensen_s_method	https://rosettacode.org/wiki/Steffensen's_method	0	8	files	C	
+Stem-and-leaf plot	Stem-and-leaf_plot	https://rosettacode.org/wiki/Stem-and-leaf_plot	0	13	files,strings	X	
+Stern-Brocot sequence	Stern-Brocot_sequence	https://rosettacode.org/wiki/Stern-Brocot_sequence	1	14		A	
+Stirling numbers of the first kind	Stirling_numbers_of_the_first_kind	https://rosettacode.org/wiki/Stirling_numbers_of_the_first_kind	1	10	bignum	B	
+Stirling numbers of the second kind	Stirling_numbers_of_the_second_kind	https://rosettacode.org/wiki/Stirling_numbers_of_the_second_kind	1	10	bignum	B	
+Straddling checkerboard	Straddling_checkerboard	https://rosettacode.org/wiki/Straddling_checkerboard	1	8	strings,bignum	B	
+Strassen's algorithm	Strassen_s_algorithm	https://rosettacode.org/wiki/Strassen's_algorithm	1	8		A	
+Stream merge	Stream_merge	https://rosettacode.org/wiki/Stream_merge	0	9		C	
+String append	String_append	https://rosettacode.org/wiki/String_append	0	11	strings	C	
+String case	String_case	https://rosettacode.org/wiki/String_case	0	8	strings	C	
+String comparison	String_comparison	https://rosettacode.org/wiki/String_comparison	0	10	strings	X	
+String concatenation	String_concatenation	https://rosettacode.org/wiki/String_concatenation	0	10	strings	C	
+String interpolation (included)	String_interpolation_included	https://rosettacode.org/wiki/String_interpolation_(included)	0	4	strings	C	
+String length	String_length	https://rosettacode.org/wiki/String_length	0	12	strings	C	
+String matching	String_matching	https://rosettacode.org/wiki/String_matching	0	9	strings	C	
+String prepend	String_prepend	https://rosettacode.org/wiki/String_prepend	0	8	strings	C	
+Strip a set of characters from a string	Strip_a_set_of_characters_from_a_string	https://rosettacode.org/wiki/Strip_a_set_of_characters_from_a_string	1	12	strings	A	
+Strip block comments	Strip_block_comments	https://rosettacode.org/wiki/Strip_block_comments	0	9	strings	C	
+Strip comments from a string	Strip_comments_from_a_string	https://rosettacode.org/wiki/Strip_comments_from_a_string	0	10	strings	X	
+Strip control codes and extended characters from a string	Strip_control_codes_and_extended_characters_from_a_string	https://rosettacode.org/wiki/Strip_control_codes_and_extended_characters_from_a_string	0	11	strings	C	
+Strip whitespace from a string/Top and tail	Strip_whitespace_from_a_string_Top_and_tail	https://rosettacode.org/wiki/Strip_whitespace_from_a_string/Top_and_tail	0	7	strings	C	
+Strong and weak primes	Strong_and_weak_primes	https://rosettacode.org/wiki/Strong_and_weak_primes	0	11		C	
+Sub-unit squares	Sub-unit_squares	https://rosettacode.org/wiki/Sub-unit_squares	0	12		C	
+Subleq	Subleq	https://rosettacode.org/wiki/Subleq	1	15	strings	A	
+Substitution cipher	Substitution_cipher	https://rosettacode.org/wiki/Substitution_cipher	0	13	files,strings	C	
+Substring	Substring	https://rosettacode.org/wiki/Substring	0	7	strings	C	
+Substring/Top and tail	Substring_Top_and_tail	https://rosettacode.org/wiki/Substring/Top_and_tail	0	11	strings	C	
+Subtractive generator	Subtractive_generator	https://rosettacode.org/wiki/Subtractive_generator	1	11	random	B	
+Successive prime differences	Successive_prime_differences	https://rosettacode.org/wiki/Successive_prime_differences	0	10		C	
+Sudan function	Sudan_function	https://rosettacode.org/wiki/Sudan_function	1	11	strings	A	
+Sudoku	Sudoku	https://rosettacode.org/wiki/Sudoku	0	15		C	
+Suffixation of decimal numbers	Suffixation_of_decimal_numbers	https://rosettacode.org/wiki/Suffixation_of_decimal_numbers	0	8	float,strings	C	
+Sum and product of an array	Sum_and_product_of_an_array	https://rosettacode.org/wiki/Sum_and_product_of_an_array	1	8		A	
+Sum and product puzzle	Sum_and_product_puzzle	https://rosettacode.org/wiki/Sum_and_product_puzzle	1	11		A	
+Sum digits of an integer	Sum_digits_of_an_integer	https://rosettacode.org/wiki/Sum_digits_of_an_integer	1	14		A	
+Sum multiples of 3 and 5	Sum_multiples_of_3_and_5	https://rosettacode.org/wiki/Sum_multiples_of_3_and_5	0	20		C	
+Sum of a series	Sum_of_a_series	https://rosettacode.org/wiki/Sum_of_a_series	1	8	float	B	
+Sum of elements below main diagonal of matrix	Sum_of_elements_below_main_diagonal_of_matrix	https://rosettacode.org/wiki/Sum_of_elements_below_main_diagonal_of_matrix	0	11		C	
+Sum of squares	Sum_of_squares	https://rosettacode.org/wiki/Sum_of_squares	1	12		A	
+Sum to 100	Sum_to_100	https://rosettacode.org/wiki/Sum_to_100	1	16	strings	A	
+Summarize and say sequence	Summarize_and_say_sequence	https://rosettacode.org/wiki/Summarize_and_say_sequence	1	12	bignum,strings	B	
+Summarize primes	Summarize_primes	https://rosettacode.org/wiki/Summarize_primes	0	10		C	
+Super-Poulet numbers	Super-Poulet_numbers	https://rosettacode.org/wiki/Super-Poulet_numbers	1	8		A	
+Super-d numbers	Super-d_numbers	https://rosettacode.org/wiki/Super-d_numbers	1	15		X	
+Superellipse	Superellipse	https://rosettacode.org/wiki/Superellipse	0	2		X	
+Superpermutation minimisation	Superpermutation_minimisation	https://rosettacode.org/wiki/Superpermutation_minimisation	1	10	strings	X	
+Sutherland-Hodgman polygon clipping	Sutherland-Hodgman_polygon_clipping	https://rosettacode.org/wiki/Sutherland-Hodgman_polygon_clipping	0	7		X	
+Sylvester's sequence	Sylvester_s_sequence	https://rosettacode.org/wiki/Sylvester's_sequence	0	11		C	
+Symmetric difference	Symmetric_difference	https://rosettacode.org/wiki/Symmetric_difference	0	13	strings	C	
+Sync subtitles	Sync_subtitles	https://rosettacode.org/wiki/Sync_subtitles	0	8	files	X	
+Synchronous concurrency	Synchronous_concurrency	https://rosettacode.org/wiki/Synchronous_concurrency	0	1	files	X	
+Syntax highlighting using Mediawiki formatting	Syntax_highlighting_using_Mediawiki_formatting	https://rosettacode.org/wiki/Syntax_highlighting_using_Mediawiki_formatting	0	0	strings	C	
+System time	System_time	https://rosettacode.org/wiki/System_time	0	6	random,time	X	
+Table creation/Postal addresses	Table_creation_Postal_addresses	https://rosettacode.org/wiki/Table_creation/Postal_addresses	0	5		X	
+Take notes on the command line	Take_notes_on_the_command_line	https://rosettacode.org/wiki/Take_notes_on_the_command_line	0	6	files,time,strings	C	
+Tarjan	Tarjan	https://rosettacode.org/wiki/Tarjan	1	14		A	
+Tau function	Tau_function	https://rosettacode.org/wiki/Tau_function	1	13		A	
+Tau number	Tau_number	https://rosettacode.org/wiki/Tau_number	1	15	strings	A	
+Taxicab numbers	Taxicab_numbers	https://rosettacode.org/wiki/Taxicab_numbers	1	12	files	X	
+Teacup rim text	Teacup_rim_text	https://rosettacode.org/wiki/Teacup_rim_text	1	13	unixdict,strings	B	
+Temperature conversion	Temperature_conversion	https://rosettacode.org/wiki/Temperature_conversion	1	11		A	
+Terminal control/Clear the screen	Terminal_control_Clear_the_screen	https://rosettacode.org/wiki/Terminal_control/Clear_the_screen	0	0		X	
+Terminal control/Coloured text	Terminal_control_Coloured_text	https://rosettacode.org/wiki/Terminal_control/Coloured_text	0	2	strings	X	
+Terminal control/Cursor movement	Terminal_control_Cursor_movement	https://rosettacode.org/wiki/Terminal_control/Cursor_movement	0	0	strings	X	
+Terminal control/Cursor positioning	Terminal_control_Cursor_positioning	https://rosettacode.org/wiki/Terminal_control/Cursor_positioning	0	0	strings	X	
+Terminal control/Dimensions	Terminal_control_Dimensions	https://rosettacode.org/wiki/Terminal_control/Dimensions	0	3		X	
+Terminal control/Display an extended character	Terminal_control_Display_an_extended_character	https://rosettacode.org/wiki/Terminal_control/Display_an_extended_character	0	3	strings	X	
+Terminal control/Hiding the cursor	Terminal_control_Hiding_the_cursor	https://rosettacode.org/wiki/Terminal_control/Hiding_the_cursor	0	0		X	
+Terminal control/Inverse video	Terminal_control_Inverse_video	https://rosettacode.org/wiki/Terminal_control/Inverse_video	0	0	strings	X	
+Terminal control/Positional read	Terminal_control_Positional_read	https://rosettacode.org/wiki/Terminal_control/Positional_read	0	5	strings	X	
+Terminal control/Preserve screen	Terminal_control_Preserve_screen	https://rosettacode.org/wiki/Terminal_control/Preserve_screen	0	0	strings	X	
+Terminal control/Ringing the terminal bell	Terminal_control_Ringing_the_terminal_bell	https://rosettacode.org/wiki/Terminal_control/Ringing_the_terminal_bell	0	1	strings	X	
+Terminal control/Unicode output	Terminal_control_Unicode_output	https://rosettacode.org/wiki/Terminal_control/Unicode_output	0	3	strings	X	
+Ternary logic	Ternary_logic	https://rosettacode.org/wiki/Ternary_logic	0	15		C	
+Test a function	Test_a_function	https://rosettacode.org/wiki/Test_a_function	0	10		C	
+Test integerness	Test_integerness	https://rosettacode.org/wiki/Test_integerness	0	8	float,strings	C	
+Text processing/1	Text_processing_1	https://rosettacode.org/wiki/Text_processing/1	0	12	files,time,strings	X	
+Text processing/2	Text_processing_2	https://rosettacode.org/wiki/Text_processing/2	0	12	float,files,strings	X	
+Text processing/Max licenses in use	Text_processing_Max_licenses_in_use	https://rosettacode.org/wiki/Text_processing/Max_licenses_in_use	0	9	files,strings	X	
+Textonyms	Textonyms	https://rosettacode.org/wiki/Textonyms	1	11	unixdict,strings	X	
+The Name Game	The_Name_Game	https://rosettacode.org/wiki/The_Name_Game	0	9	strings	C	
+The Twelve Days of Christmas	The_Twelve_Days_of_Christmas	https://rosettacode.org/wiki/The_Twelve_Days_of_Christmas	1	7	strings	X	
+The sieve of Sundaram	The_sieve_of_Sundaram	https://rosettacode.org/wiki/The_sieve_of_Sundaram	0	11	float	C	
+Thiele's interpolation formula	Thiele_s_interpolation_formula	https://rosettacode.org/wiki/Thiele's_interpolation_formula	0	11	float	C	
+Thue-Morse	Thue-Morse	https://rosettacode.org/wiki/Thue-Morse	1	16	bignum	X	
+Tic-tac-toe	Tic-tac-toe	https://rosettacode.org/wiki/Tic-tac-toe	0	9	files	X	
+Time a function	Time_a_function	https://rosettacode.org/wiki/Time_a_function	0	8	time	C	
+Tokenize a string	Tokenize_a_string	https://rosettacode.org/wiki/Tokenize_a_string	1	6	strings	A	
+Tokenize a string with escaping	Tokenize_a_string_with_escaping	https://rosettacode.org/wiki/Tokenize_a_string_with_escaping	1	20	strings	A	
+Tonelli-Shanks algorithm	Tonelli-Shanks_algorithm	https://rosettacode.org/wiki/Tonelli-Shanks_algorithm	1	10	bignum	B	
+Top rank per group	Top_rank_per_group	https://rosettacode.org/wiki/Top_rank_per_group	0	14		C	
+Topic variable	Topic_variable	https://rosettacode.org/wiki/Topic_variable	0	4	float	C	
+Topological sort	Topological_sort	https://rosettacode.org/wiki/Topological_sort	1	19	strings	A	
+Topswops	Topswops	https://rosettacode.org/wiki/Topswops	1	11	strings	X	
+Total circles area	Total_circles_area	https://rosettacode.org/wiki/Total_circles_area	0	13	files	C	
+Totient function	Totient_function	https://rosettacode.org/wiki/Totient_function	1	14		A	
+Towers of Hanoi	Towers_of_Hanoi	https://rosettacode.org/wiki/Towers_of_Hanoi	1	11		A	
+Trabb Pardo–Knuth algorithm	Trabb_Pardo_Knuth_algorithm	https://rosettacode.org/wiki/Trabb_Pardo–Knuth_algorithm	0	11	stdin,strings	X	
+Transliterate English text using the Greek alphabet	Transliterate_English_text_using_the_Greek_alphabet	https://rosettacode.org/wiki/Transliterate_English_text_using_the_Greek_alphabet	0	9	float,strings	C	
+Tree datastructures	Tree_datastructures	https://rosettacode.org/wiki/Tree_datastructures	1	11	strings	A	
+Tree from nesting levels	Tree_from_nesting_levels	https://rosettacode.org/wiki/Tree_from_nesting_levels	0	11		C	
+Tree traversal	Tree_traversal	https://rosettacode.org/wiki/Tree_traversal	1	11		A	
+Triangular numbers	Triangular_numbers	https://rosettacode.org/wiki/Triangular_numbers	0	10	float	C	
+Trigonometric functions	Trigonometric_functions	https://rosettacode.org/wiki/Trigonometric_functions	0	11	float	C	
+Tropical algebra overloading	Tropical_algebra_overloading	https://rosettacode.org/wiki/Tropical_algebra_overloading	0	9	float	C	
+Truncatable primes	Truncatable_primes	https://rosettacode.org/wiki/Truncatable_primes	0	11		X	
+Truncate a file	Truncate_a_file	https://rosettacode.org/wiki/Truncate_a_file	0	3	files	C	
+Truth table	Truth_table	https://rosettacode.org/wiki/Truth_table	1	12	stdin,strings	X	
+Tupper's self-referential formula	Tupper_s_self-referential_formula	https://rosettacode.org/wiki/Tupper's_self-referential_formula	1	3	bignum,strings	B	
+Twelve statements	Twelve_statements	https://rosettacode.org/wiki/Twelve_statements	1	10		X	
+Twin primes	Twin_primes	https://rosettacode.org/wiki/Twin_primes	0	24		C	
+Twin primes whose sum is square number	Twin_primes_whose_sum_is_square_number	https://rosettacode.org/wiki/Twin_primes_whose_sum_is_square_number	0	13		C	
+Two bullet roulette	Two_bullet_roulette	https://rosettacode.org/wiki/Two_bullet_roulette	0	8	random	C	
+Two identical strings	Two_identical_strings	https://rosettacode.org/wiki/Two_identical_strings	1	15	strings	A	
+Two's complement	Two_s_complement	https://rosettacode.org/wiki/Two's_complement	0	6		C	
+UPC	UPC	https://rosettacode.org/wiki/UPC	1	13	strings	A	
+URL decoding	URL_decoding	https://rosettacode.org/wiki/URL_decoding	0	8	strings	X	
+URL encoding	URL_encoding	https://rosettacode.org/wiki/URL_encoding	0	9	strings	X	
+URL parser	URL_parser	https://rosettacode.org/wiki/URL_parser	1	12	strings	X	
+UTF-8 encode and decode	UTF-8_encode_and_decode	https://rosettacode.org/wiki/UTF-8_encode_and_decode	0	12	strings	C	
+Ukkonen’s suffix tree construction	Ukkonen_s_suffix_tree_construction	https://rosettacode.org/wiki/Ukkonen’s_suffix_tree_construction	1	6	float,strings	X	
+Ulam spiral (for primes)	Ulam_spiral_for_primes	https://rosettacode.org/wiki/Ulam_spiral_(for_primes)	1	10	strings	X	
+Ultra useful primes	Ultra_useful_primes	https://rosettacode.org/wiki/Ultra_useful_primes	0	11		C	
+Unbias a random generator	Unbias_a_random_generator	https://rosettacode.org/wiki/Unbias_a_random_generator	0	10	random	X	
+Undefined values	Undefined_values	https://rosettacode.org/wiki/Undefined_values	0	6		C	
+Undulating numbers	Undulating_numbers	https://rosettacode.org/wiki/Undulating_numbers	0	7		C	
+Unicode strings	Unicode_strings	https://rosettacode.org/wiki/Unicode_strings	0	4	strings	X	
+Unicode variable names	Unicode_variable_names	https://rosettacode.org/wiki/Unicode_variable_names	0	7	strings	C	
+Universal Lambda Machine	Universal_Lambda_Machine	https://rosettacode.org/wiki/Universal_Lambda_Machine	1	10	bignum,files,strings	B	
+Universal Turing machine	Universal_Turing_machine	https://rosettacode.org/wiki/Universal_Turing_machine	1	18	bignum	B	
+Unix/ls	Unix_ls	https://rosettacode.org/wiki/Unix/ls	0	9	files	X	
+Unprimeable numbers	Unprimeable_numbers	https://rosettacode.org/wiki/Unprimeable_numbers	1	12		A	
+Untouchable numbers	Untouchable_numbers	https://rosettacode.org/wiki/Untouchable_numbers	1	12		X	
+Update a configuration file	Update_a_configuration_file	https://rosettacode.org/wiki/Update_a_configuration_file	1	10	files,strings	B	
+Upside-down numbers	Upside-down_numbers	https://rosettacode.org/wiki/Upside-down_numbers	0	13		C	
+Use another language to call a function	Use_another_language_to_call_a_function	https://rosettacode.org/wiki/Use_another_language_to_call_a_function	0	6	strings	C	
+User input/Graphical	User_input_Graphical	https://rosettacode.org/wiki/User_input/Graphical	0	1	stdin,strings	X	
+User input/Text	User_input_Text	https://rosettacode.org/wiki/User_input/Text	0	4	stdin,strings	X	
+Validate International Securities Identification Number	Validate_International_Securities_Identification_Number	https://rosettacode.org/wiki/Validate_International_Securities_Identification_Number	0	6	strings	X	
+Vampire number	Vampire_number	https://rosettacode.org/wiki/Vampire_number	1	10		X	
+Van Eck sequence	Van_Eck_sequence	https://rosettacode.org/wiki/Van_Eck_sequence	1	16		A	
+Van der Corput sequence	Van_der_Corput_sequence	https://rosettacode.org/wiki/Van_der_Corput_sequence	1	14	float,files	B	
+Variable declaration reset	Variable_declaration_reset	https://rosettacode.org/wiki/Variable_declaration_reset	0	9		X	
+Variable size/Get	Variable_size_Get	https://rosettacode.org/wiki/Variable_size/Get	0	3		X	
+Variable size/Set	Variable_size_Set	https://rosettacode.org/wiki/Variable_size/Set	0	4		C	
+Variable-length quantity	Variable-length_quantity	https://rosettacode.org/wiki/Variable-length_quantity	0	8		C	
+Variables	Variables	https://rosettacode.org/wiki/Variables	0	1		C	
+Variadic fixed-point combinator	Variadic_fixed-point_combinator	https://rosettacode.org/wiki/Variadic_fixed-point_combinator	0	4		C	
+Variadic function	Variadic_function	https://rosettacode.org/wiki/Variadic_function	0	4		C	
+Vector	Vector	https://rosettacode.org/wiki/Vector	1	12		A	
+Vector products	Vector_products	https://rosettacode.org/wiki/Vector_products	1	14		A	
+Verhoeff algorithm	Verhoeff_algorithm	https://rosettacode.org/wiki/Verhoeff_algorithm	0	8		C	
+Verify distribution uniformity/Chi-squared test	Verify_distribution_uniformity_Chi-squared_test	https://rosettacode.org/wiki/Verify_distribution_uniformity/Chi-squared_test	0	10		X	
+Verify distribution uniformity/Naive	Verify_distribution_uniformity_Naive	https://rosettacode.org/wiki/Verify_distribution_uniformity/Naive	0	9	random	C	
+Video display modes	Video_display_modes	https://rosettacode.org/wiki/Video_display_modes	0	4		C	
+Vigenère cipher	Vigen_re_cipher	https://rosettacode.org/wiki/Vigenère_cipher	0	11	strings	C	
+Vigenère cipher/Cryptanalysis	Vigen_re_cipher_Cryptanalysis	https://rosettacode.org/wiki/Vigenère_cipher/Cryptanalysis	1	7	strings	A	
+Visitor pattern	Visitor_pattern	https://rosettacode.org/wiki/Visitor_pattern	0	7		X	
+Visualize a tree	Visualize_a_tree	https://rosettacode.org/wiki/Visualize_a_tree	0	12	strings	X	
+Vogel's approximation method	Vogel_s_approximation_method	https://rosettacode.org/wiki/Vogel's_approximation_method	1	20		A	
+Voronoi diagram	Voronoi_diagram	https://rosettacode.org/wiki/Voronoi_diagram	0	0		C	
+Wagstaff primes	Wagstaff_primes	https://rosettacode.org/wiki/Wagstaff_primes	0	11	bignum	C	
+Walk a directory/Non-recursively	Walk_a_directory_Non-recursively	https://rosettacode.org/wiki/Walk_a_directory/Non-recursively	0	3	files	C	
+Walk a directory/Recursively	Walk_a_directory_Recursively	https://rosettacode.org/wiki/Walk_a_directory/Recursively	0	3	files	C	
+Walsh matrix	Walsh_matrix	https://rosettacode.org/wiki/Walsh_matrix	0	9	strings	C	
+War card game	War_card_game	https://rosettacode.org/wiki/War_card_game	0	9	stdin	C	
+Wasteful, equidigital and frugal numbers	Wasteful_equidigital_and_frugal_numbers	https://rosettacode.org/wiki/Wasteful,_equidigital_and_frugal_numbers	1	5		A	
+Water collected between towers	Water_collected_between_towers	https://rosettacode.org/wiki/Water_collected_between_towers	1	16		A	
+Wavelet Matrix	Wavelet_Matrix	https://rosettacode.org/wiki/Wavelet_Matrix	1	6		A	
+Web scraping	Web_scraping	https://rosettacode.org/wiki/Web_scraping	0	13	files,time	X	
+Weiler-Atherton polygon clipping	Weiler-Atherton_polygon_clipping	https://rosettacode.org/wiki/Weiler-Atherton_polygon_clipping	0	6		C	
+Weird numbers	Weird_numbers	https://rosettacode.org/wiki/Weird_numbers	1	10	strings	X	
+Wieferich primes	Wieferich_primes	https://rosettacode.org/wiki/Wieferich_primes	0	10		C	
+Wilson primes of order n	Wilson_primes_of_order_n	https://rosettacode.org/wiki/Wilson_primes_of_order_n	1	9		A	
+Window creation	Window_creation	https://rosettacode.org/wiki/Window_creation	0	0		X	
+Window creation/X11	Window_creation_X11	https://rosettacode.org/wiki/Window_creation/X11	0	1		X	
+Window management	Window_management	https://rosettacode.org/wiki/Window_management	0	0	files	X	
+Wireworld	Wireworld	https://rosettacode.org/wiki/Wireworld	0	6	files,strings	C	
+Wolstenholme numbers	Wolstenholme_numbers	https://rosettacode.org/wiki/Wolstenholme_numbers	1	10		A	
+Word frequency	Word_frequency	https://rosettacode.org/wiki/Word_frequency	0	15	files,strings	X	
+Word ladder	Word_ladder	https://rosettacode.org/wiki/Word_ladder	1	11	unixdict,strings	X	
+Word search	Word_search	https://rosettacode.org/wiki/Word_search	1	10	unixdict,strings	X	
+Word wheel	Word_wheel	https://rosettacode.org/wiki/Word_wheel	0	14	unixdict,files,strings	X	
+Word wrap	Word_wrap	https://rosettacode.org/wiki/Word_wrap	0	8	strings	X	
+Wordiff	Wordiff	https://rosettacode.org/wiki/Wordiff	0	8	random,strings	C	
+Wordle comparison	Wordle_comparison	https://rosettacode.org/wiki/Wordle_comparison	0	9	strings	C	
+World Cup group stage	World_Cup_group_stage	https://rosettacode.org/wiki/World_Cup_group_stage	1	8		X	
+Worthwhile task shaving	Worthwhile_task_shaving	https://rosettacode.org/wiki/Worthwhile_task_shaving	0	7		C	
+Write entire file	Write_entire_file	https://rosettacode.org/wiki/Write_entire_file	0	1	files,strings	C	
+Write float arrays to a text file	Write_float_arrays_to_a_text_file	https://rosettacode.org/wiki/Write_float_arrays_to_a_text_file	0	7	float,files,strings	C	
+Write language name in 3D ASCII	Write_language_name_in_3D_ASCII	https://rosettacode.org/wiki/Write_language_name_in_3D_ASCII	0	15		X	
+Write to Windows event log	Write_to_Windows_event_log	https://rosettacode.org/wiki/Write_to_Windows_event_log	0	2		C	
+XML/DOM serialization	XML_DOM_serialization	https://rosettacode.org/wiki/XML/DOM_serialization	0	8	strings	X	
+XML/Input	XML_Input	https://rosettacode.org/wiki/XML/Input	0	9		X	
+XML/Output	XML_Output	https://rosettacode.org/wiki/XML/Output	0	3	strings	X	
+XML/XPath	XML_XPath	https://rosettacode.org/wiki/XML/XPath	0	7	strings	X	
+Xiaolin Wu's line algorithm	Xiaolin_Wu_s_line_algorithm	https://rosettacode.org/wiki/Xiaolin_Wu's_line_algorithm	0	0		C	
+Y combinator	Y_combinator	https://rosettacode.org/wiki/Y_combinator	0	8		X	
+Yahoo! search interface	Yahoo_search_interface	https://rosettacode.org/wiki/Yahoo!_search_interface	0	6		X	
+Yellowstone sequence	Yellowstone_sequence	https://rosettacode.org/wiki/Yellowstone_sequence	0	12		X	
+Yin and yang	Yin_and_yang	https://rosettacode.org/wiki/Yin_and_yang	1	7		A	
+Zebra puzzle	Zebra_puzzle	https://rosettacode.org/wiki/Zebra_puzzle	1	16	files	X	
+Zeckendorf arithmetic	Zeckendorf_arithmetic	https://rosettacode.org/wiki/Zeckendorf_arithmetic	1	13		A	
+Zeckendorf number representation	Zeckendorf_number_representation	https://rosettacode.org/wiki/Zeckendorf_number_representation	1	15		X	
+Zero to the zero power	Zero_to_the_zero_power	https://rosettacode.org/wiki/Zero_to_the_zero_power	1	14		A	
+Zhang-Suen thinning algorithm	Zhang-Suen_thinning_algorithm	https://rosettacode.org/wiki/Zhang-Suen_thinning_algorithm	1	13	bignum,strings	X	
+Zig-zag matrix	Zig-zag_matrix	https://rosettacode.org/wiki/Zig-zag_matrix	0	19		X	
+Zsigmondy numbers	Zsigmondy_numbers	https://rosettacode.org/wiki/Zsigmondy_numbers	1	11		A	
+Zumkeller numbers	Zumkeller_numbers	https://rosettacode.org/wiki/Zumkeller_numbers	1	13		A	

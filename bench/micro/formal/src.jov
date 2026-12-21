@@ -1,0 +1,56 @@
+START !COMPOOL ('J73IO');
+PROGRAM FORMALB;
+BEGIN
+  ITEM NN S 31;
+  ITEM ACC S 63 = 0;
+  NN = ARGN(5000000);
+  FOR I : 1 BY 1 WHILE I <= NN;
+    IF I MOD 2 = 0;
+      ACC = APPLY(TWICE, I, ACC);
+    ELSE
+      ACC = APPLY(PLUSONE, I, ACC);
+  PUTI(SYSOUT, ACC, 0);
+  ENDREC(SYSOUT);
+
+  PROC APPLY(FF, XX, YY) S 63;
+    BEGIN
+    PROC FF(AA) S 63;
+      BEGIN
+      ITEM AA S 63;
+      END
+    ITEM XX S 31;
+    ITEM YY S 63;
+    APPLY = (YY + FF(XX)) MOD 1000000007;
+    END
+
+  PROC TWICE(AA) S 63;
+    BEGIN
+    ITEM AA S 63;
+    TWICE = AA * 2;
+    END
+
+  PROC PLUSONE(AA) S 63;
+    BEGIN
+    ITEM AA S 63;
+    PLUSONE = AA + 1;
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

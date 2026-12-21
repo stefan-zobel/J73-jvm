@@ -1,0 +1,2 @@
+Source file entropy: 4.75555
+Binary file entropy: 5.97036

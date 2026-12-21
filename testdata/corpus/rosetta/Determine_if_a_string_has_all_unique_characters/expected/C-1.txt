@@ -1,0 +1,7 @@
+"" (length = 0) has no duplicate characters
+"." (length = 1) has no duplicate characters
+"abcABC" (length = 6) has no duplicate characters
+"XYZ ZYX" (length = 7) has duplicate characters:
+    'X' (= 58h) appears at positions 1 and 7
+"1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ" (length = 36) has duplicate characters:
+    '0' (= 30h) appears at positions 10 and 25

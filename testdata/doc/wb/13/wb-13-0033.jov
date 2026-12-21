@@ -1,0 +1,35 @@
+            BEGIN
+
+            ITEM GRAD'HS B = TRUE;
+
+            ITEM BACH'DEG B = TRUE;
+
+            ITEM MASTER'DEG B;
+
+            END
+
+      END
+
+TABLE DETAIL'ID;
+
+      BEGIN
+
+      ITEM NAME C 20 = 'J SMITH';
+
+      ITEM SOC'SEC'NO C 9;
+
+      ITEM AGE U 7;
+
+      TABLE EDUCATION = 2 (TRUE);
+
+            BEGIN
+
+            ITEM GRAD'HS B;
+
+            ITEM BACH'DEG B;
+
+            ITEM MASTR'DEG B;
+
+            END
+
+      END

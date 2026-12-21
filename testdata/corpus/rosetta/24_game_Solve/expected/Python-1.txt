@@ -1,0 +1,20 @@
+ The 24 Game Player
+
+ Given any four digits in the range 1 to 9, which may have repetitions,
+ Using just the +, -, *, and / operators; and the possible use of
+ brackets, (), show how to make an answer of 24.
+
+ An answer of "q" will quit the game.
+ An answer of "!" will generate a new set of four digits.
+ An answer of "?" will compute an expression for the current digits.
+ 
+ Otherwise you are repeatedly asked for an expression until it evaluates to 24
+
+ Note: you cannot form multiple digit numbers from the supplied digits,
+ so an answer of 12+12 when given 1, 2, 2, and 1 would not be allowed.
+
+
+Your four digits: 6 7 9 5
+Expression 1: ?
+Solution found: 6 - ( 5 - 7 ) * 9
+Thank you and goodbye

@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO');
+PROGRAM LCS;
+BEGIN
+  "The longest common subsequence by the recurrence of the ALGOL 68 solution: if the last
+   characters match, the LCS of the shorter prefixes followed by that character, otherwise the
+   longer of the two candidates, the second on a tie. Instead of recursing, the program fills a
+   table with the LCS of every pair of prefixes, which gives the same strings."
+  TABLE RESULTS (0:11, 0:17) C 17;
+  TABLE SIZES (0:11, 0:17) S 15;
+
+  SHOWLCS('1234', 4, '1224533324', 10);
+  SHOWLCS('thisisatest', 11, 'testing123testing', 17);
+
+  PROC SHOWLCS(SS, SSIZE, TT, TSIZE);
+  BEGIN
+    ITEM SS C 17;
+    ITEM SSIZE S 15;
+    ITEM TT C 17;
+    ITEM TSIZE S 15;
+    FOR I : 0 BY 1 WHILE I <= SSIZE;
+      FOR J : 0 BY 1 WHILE J <= TSIZE;
+        IF I = 0 OR J = 0;
+          BEGIN
+          RESULTS(I, J) = ' ';
+          SIZES(I, J) = 0;
+          END
+        ELSE IF BYTE(SS, I - 1, 1) = BYTE(TT, J - 1, 1);
+          BEGIN
+          RESULTS(I, J) = RESULTS(I - 1, J - 1);
+          BYTE(RESULTS(I, J), SIZES(I - 1, J - 1), 1) = BYTE(SS, I - 1, 1);
+          SIZES(I, J) = SIZES(I - 1, J - 1) + 1;
+          END
+        ELSE IF SIZES(I - 1, J) > SIZES(I, J - 1);
+          BEGIN
+          RESULTS(I, J) = RESULTS(I - 1, J);
+          SIZES(I, J) = SIZES(I - 1, J);
+          END
+        ELSE
+          BEGIN
+          RESULTS(I, J) = RESULTS(I, J - 1);
+          SIZES(I, J) = SIZES(I, J - 1);
+          END
+    PUTA(SYSOUT, RESULTS(SSIZE, TSIZE), SIZES(SSIZE, TSIZE));
+    ENDREC(SYSOUT);
+  END
+END
+TERM

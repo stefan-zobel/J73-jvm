@@ -1,0 +1,33 @@
+TIO.RUN
+   62   63   65   75   84   95  161  173  195  216
+  261  266  272  276  326  371  372  377  381  383
+  386  387  395  411  416  422  426  431  432  438
+  441  443  461  466  471  476  482  483  486  488
+  491  492  493  494  497  498  516  521  522  527
+
+Count      Number(count) Maxfactor OneTest
+        10         216
+       100         936
+      1000        6996
+     10000       59853
+    100000      536081
+   1000000     5073249
+  10000000    50332353
+
+No_SMT
+Real time: 3.647 s User time: 3.551 s Sys. time: 0.046 s CPU share: 98.63 %
+with SMT
+Real time: 2.248 s User time: 4.111 s Sys. time: 0.051 s CPU share: 185.12 %
+
+@home 6 core with SMT 5600G 4.4 Ghz
+        10         216
+..
+   1000000     5073249
+  10000000    50332353
+ 100000000   517554035  //No_SMT real 0m3.018s user  0m17.768s
+1000000000  5260629551
+
+No_SMT
+real    0m32.873s user    3m16.116s sys     0m0.006s CPU share: 99.43 %
+with SMT
+real    0m27.240s user    5m24.619s sys     0m0.027s CPU share: 99.31 %

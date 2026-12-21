@@ -1,0 +1,1 @@
+Entropy of file "src/EntropyNarcissist.java" = 4.691381977073.

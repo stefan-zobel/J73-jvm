@@ -1,0 +1,2 @@
+Sine wave
+https://rosettacode.org/wiki/Sine_wave

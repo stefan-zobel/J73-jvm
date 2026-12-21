@@ -1,0 +1,10 @@
+Loaded 1043916 bytes from 43210.bin
+Loaded 1043916 bytes from 98765.bin
+Loaded 1043916 bytes from edcba.bin
+F E 1 6
+9 B 4 C
+_ A 7 3
+D 8 5 2
+52 steps: RRRULDLUULDRURDDDLUULURRRDLDDRULDLUURDDLULURRULDRRDD
+
+... snipped more outputs ...

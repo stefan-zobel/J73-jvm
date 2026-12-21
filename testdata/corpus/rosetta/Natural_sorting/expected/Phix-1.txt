@@ -1,0 +1,77 @@
+C:\Program Files (x86)\Phix>p demo\rosetta\Natural_sorting.exw
+original                       normal                         natural
+========                       ======                         =======
+  leading spaces: 4           |    leading spaces: 3         | leading spaces: 1
+    leading spaces: 3         |  leading spaces: 4           |leading spaces: 2
+leading spaces: 2             | leading spaces: 1            |    leading spaces: 3
+ leading spaces: 1            |leading spaces: 2             |  leading spaces: 4
+
+original                       normal                         natural
+========                       ======                         =======
+adjacent spaces: 3            |adjacent    spaces: 2         |adjacent   spaces: 1
+adjacent  spaces: 4           |adjacent   spaces: 1          |adjacent    spaces: 2
+adjacent   spaces: 1          |adjacent  spaces: 4           |adjacent spaces: 3
+adjacent    spaces: 2         |adjacent spaces: 3            |adjacent  spaces: 4
+
+original                       normal                         natural
+========                       ======                         =======
+white    space: 3-2           |white\t  space: 3+2           |white\x0bspace: 3+0
+white\r  space: 3-3           |white\n  space: 3+1           |white\n  space: 3+1
+white\x0cspace: 3-1           |white\x0bspace: 3+0           |white\t  space: 3+2
+white\x0bspace: 3+0           |white\x0cspace: 3-1           |white\x0cspace: 3-1
+white\n  space: 3+1           |white\r  space: 3-3           |white    space: 3-2
+white\t  space: 3+2           |white    space: 3-2           |white\r  space: 3-3
+
+original                       normal                         natural
+========                       ======                         =======
+caSE independent: 3-1         |cASE independent: 3-2         |casE independent: 3+0
+cASE independent: 3-2         |caSE independent: 3-1         |case independent: 3+1
+casE independent: 3+0         |casE independent: 3+0         |caSE independent: 3-1
+case independent: 3+1         |case independent: 3+1         |cASE independent: 3-2
+
+original                       normal                         natural
+========                       ======                         =======
+foo1000bar99baz9.txt          |foo1000bar99baz10.txt         |foo100bar10baz0.txt
+foo100bar99baz0.txt           |foo1000bar99baz9.txt          |foo100bar99baz0.txt
+foo100bar10baz0.txt           |foo100bar10baz0.txt           |foo1000bar99baz9.txt
+foo1000bar99baz10.txt         |foo100bar99baz0.txt           |foo1000bar99baz10.txt
+
+original                       normal                         natural
+========                       ======                         =======
+foo1bar                       |foo bar                       |foo bar
+foo100bar                     |foo1000bar                    |foo1bar
+foo bar                       |foo100bar                     |foo100bar
+foo1000bar                    |foo1bar                       |foo1000bar
+
+original                       normal                         natural
+========                       ======                         =======
+The Wind in the Willows       |The 39 steps                  |The 39 steps
+The 40th step more            |The 40th step more            |The 40th step more
+The 39 steps                  |The Wind in the Willows       |Wanda
+Wanda                         |Wanda                         |The Wind in the Willows
+
+original                       normal                         natural
+========                       ======                         =======
+ignore ý accents: 2-2         |ignore Ý accents: 2-1         |ignore y accents: 2+0
+ignore Ý accents: 2-1         |ignore ý accents: 2-2         |ignore Y accents: 2+1
+ignore y accents: 2+0         |ignore Y accents: 2+1         |ignore Ý accents: 2-1
+ignore Y accents: 2+1         |ignore y accents: 2+0         |ignore ý accents: 2-2
+
+original                       normal                         natural
+========                       ======                         =======
+Ball                          |Æon                           |above
+Card                          |Évian                         |Æon
+above                         |æon                           |æon
+aether                        |Ball                          |aether
+apple                         |Card                          |apple
+autumn                        |above                         |außen
+außen                         |aether                        |autumn
+bald                          |apple                         |bald
+car                           |außen                         |Ball
+e-mail                        |autumn                        |car
+evoke                         |bald                          |Card
+nina                          |car                           |e-mail
+niño                          |e-mail                        |Évian
+Æon                           |evoke                         |evoke
+Évian                         |niño                          |nina
+æon                           |nina                          |niño

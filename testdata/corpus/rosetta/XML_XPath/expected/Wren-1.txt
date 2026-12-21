@@ -1,0 +1,18 @@
+The first 'item' element is:
+    <item upc="123456789" stock="12">
+      <name>Invisibility Cream</name>
+      <price>14.50</price>
+      <description>Makes you invisible</description>
+    </item>
+
+The 'prices' are:
+14.50
+23.99
+4.95
+3.56
+
+The 'names' are:
+Invisibility Cream
+Levitation Salve
+Blork and Freen Instameal
+Grob winglets

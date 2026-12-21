@@ -1,0 +1,9 @@
+Guess my target number that is between 1 and 100 (inclusive).
+
+Your guess(1): 0
+  Out of range!
+Your guess(2): 101
+  Out of range!
+Your guess(3): Howdy
+  I don't understand your input of 'Howdy' ?
+Your guess(4): 

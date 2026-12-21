@@ -1,0 +1,7 @@
+Zebra is owned by german
+Houses:
+1, cats,    norwegian       yellow       water    dunhill
+2, horse,    danish       blue       tea    blend
+3, birds,    english       red       milk    pall-mall
+4, zebra,    german       green       coffee    prince
+5, dog,    swedish       white       beer    blue-master

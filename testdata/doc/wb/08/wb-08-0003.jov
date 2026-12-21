@@ -1,0 +1,10 @@
+ITEM name [ STATIC ] { type-description } [ item-preset ] ;
+                     { item-type-name   }
+
+TABLE name [ STATIC ] [ ( dimension-list ) ] [ table-preset ] ;
+
+      entry-description
+
+BLOCK name [ STATIC ] ;
+
+      block-body

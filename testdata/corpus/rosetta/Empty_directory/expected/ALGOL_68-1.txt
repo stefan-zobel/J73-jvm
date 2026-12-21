@@ -1,0 +1,4 @@
+H:\algol\rosetta>a68g emptyDirectory.a68 - . /temp \zz
+. is not empty
+/temp is not empty
+\zz is empty

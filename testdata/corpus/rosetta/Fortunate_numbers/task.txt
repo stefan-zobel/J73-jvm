@@ -1,0 +1,2 @@
+Fortunate numbers
+https://rosettacode.org/wiki/Fortunate_numbers

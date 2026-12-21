@@ -1,0 +1,16 @@
+Extract meta-data from bit-encoded text form
+-name-bits-mask-data-
+        ID 16 X0000 = 1024
+        QR  1 X8000 = 1
+    Opcode  4 X7800 = 6
+        AA  1 X0400 = 1
+        TC  1 X0200 = 0
+        RD  1 X0100 = 1
+        RA  1 X0080 = 0
+         Z  3 X0070 = 0
+     RCODE  4 X000f = 10
+   QDCOUNT 16 X0000 = 12
+   ANCOUNT 16 X0000 = 34
+   NSCOUNT 16 X0000 = 56
+   ARCOUNT 16 X0000 = 78
+bye..

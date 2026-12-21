@@ -1,0 +1,5 @@
+{ p = 12.0
+  nktg1 = 24.0
+  nktg2 = -6.0
+  tendency1 = "Moving away from stable state"
+  tendency2 = "Mass variation resists movement" }

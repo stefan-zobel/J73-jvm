@@ -1,0 +1,30 @@
+Constructed Digraph:
+13 vertices, 22 edges
+1: {2,6,7}
+2: {}
+3: {4,1}
+4: {3,6}
+5: {3}
+6: {5,4}
+7: {1,5,10}
+8: {7,9}
+9: {10,8}
+10: {11,12}
+11: {13}
+12: {13}
+13: {10}
+
+4 strongly connected components
+
+Components:
+Component 1: {2}
+Component 2: {10,11,12,13}
+Component 3: {1,3,4,5,6,7}
+Component 4: {8,9}
+
+Connectivity checks:
+Vertices 1 and 4 strongly connected? true
+Vertices 1 and 8 strongly connected? false
+Vertices 10 and 13 strongly connected? true
+ID of vertex 6: 3
+ID of vertex 9: 4

@@ -1,0 +1,16 @@
+Computer chooses HTH
+Choose a sequence: hhh
+Tossed H
+Tossed HH
+Tossed HHH
+You win!
+
+Choose a sequence: tth
+Computer chooses HTT
+Tossed H
+Tossed HT
+Tossed HTH
+Tossed HTHH
+Tossed HTHHT
+Tossed HTHHTT
+Computer wins!

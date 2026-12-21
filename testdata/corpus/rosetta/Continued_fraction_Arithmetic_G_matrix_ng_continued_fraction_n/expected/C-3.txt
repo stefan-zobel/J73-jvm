@@ -1,0 +1,1 @@
+$ convert -flatten -quality 0 foo.pdf foo.png

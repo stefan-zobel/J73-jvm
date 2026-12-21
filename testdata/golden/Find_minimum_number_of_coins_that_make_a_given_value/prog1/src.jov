@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM FEWESTCOINS;
+BEGIN
+  "The fewest coins for an amount, taking as many of each denomination as fit, from the largest
+   down, while some amount remains."
+  TABLE DENOMS (1:8) S 15 = 200, 100, 50, 20, 10, 5, 2, 1;
+  ITEM COINS S 15 = 0;
+  CONSTANT ITEM AMOUNT S 15 = 988;
+  ITEM REMAINING S 15;
+  ITEM COUNT S 15;
+
+  REMAINING = AMOUNT;
+  PUTA(SYSOUT, 'The minimum number of coins needed to make a value of ', 54);
+  PUTI(SYSOUT, AMOUNT, 0);
+  PUTA(SYSOUT, ' is as follows:', 15);
+  ENDREC(SYSOUT);
+  FOR D : 1 BY 1 WHILE D <= 8 AND REMAINING > 0;
+    BEGIN
+    COUNT = REMAINING / DENOMS(D);
+    IF COUNT > 0;
+      BEGIN
+      COINS = COINS + COUNT;
+      PUTA(SYSOUT, '  ', 2);
+      PUTI(SYSOUT, DENOMS(D), 3);
+      PUTA(SYSOUT, ' x ', 3);
+      PUTI(SYSOUT, COUNT, 0);
+      ENDREC(SYSOUT);
+      REMAINING = REMAINING MOD DENOMS(D);
+      END
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'A total of ', 11);
+  PUTI(SYSOUT, COINS, 0);
+  PUTA(SYSOUT, ' coins in all.', 14);
+  ENDREC(SYSOUT);
+END
+TERM

@@ -1,0 +1,123 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Bioinformatics/Base count", ALGOL 68 solution bioinformatics-base-count.alg.
+  https://rosettacode.org/wiki/Bioinformatics/Base_count#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/bioinformatics-base-count.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin { count DNA bases in a sequence                                        }
+    { returns an array of counts of the characters in s that are in c        }
+    {         an extra final element holds the count of characters not in c  }
+    prio COUNT = 9;
+    op   COUNT = ( string s, string c )[]int:
+         begin
+            [ LWB c : UPB c + 1 ]int results; { extra element for "other"    }
+            [ 0     : 255       ]int counts;  { only counts ASCII characters }
+            for i from LWB counts  to UPB counts  do counts[  i ] := 0 od;
+            for i from LWB results to UPB results do results[ i ] := 0 od;
+            { count the occurances of each ASCII character in s              }
+            for i from LWB s to UPB s do
+                if int ch_pos = ABS s[ i ];
+                   ch_pos >= LWB counts AND ch_pos <= UPB counts
+                then
+                    { have a character we can count                          }
+                    counts[ ch_pos ] +:= 1
+                else
+                    { not an ASCII character ?                               }
+                    results[ UPB results ] +:= 1
+                fi
+            od;
+            { return the counts of the required characters                   }
+            { set the results for the expected characters and clear their    }
+            { counts so we can count the "other" characters                  }
+            for i from LWB results to UPB results - 1 do
+                if int ch_pos = ABS c[ i ];
+                   ch_pos >= LWB counts AND ch_pos <= UPB counts
+                then
+                    results[ i ]     := counts[ ch_pos ];
+                    counts[ ch_pos ] := 0
+                fi
+            od;
+            { count the "other" characters                                   }
+            for i from LWB counts to UPB counts do
+                if counts[ i ] /= 0 then
+                    results[ UPB results ] +:= counts[ i ]
+                fi
+            od;
+            results
+         end; { COUNT }
+    { returns the combined counts of the characters in the elements of s     }
+    {         that are in c                                                  }
+    {         an extra final element holds the count of characters not in c  }
+    op   COUNT = ( []string s, string c )[]int:
+         begin
+            [ LWB c : UPB c + 1 ]int results;
+            for i from LWB results to UPB results do results[ i ] := 0 od;
+            for i from LWB s to UPB s do
+                []int counts = s[ i ] COUNT c;
+                for j from LWB results to UPB results do
+                   results[ j ] +:= counts[ j ]
+                od
+            od;
+            results
+         end; { COUNT }
+    { returns the length of s                                                }
+    op   LEN = ( string s )int: ( UPB s - LWB s ) + 1;
+
+    begin { task                                                             }
+        { count the bases in the required sequence                           }
+        []string seq = ( "CGTAAAAAATTACAACGTCCTTTGGCTATCTCTTAAACTCCTGCTAAATG"
+                       , "CTCGTGCTTTCCAATTATGTAAGCGTTCCGAGACGGGGTGGTCGATTCTG"
+                       , "AGGACAAAGGTCAAGATGGAGCGCATCGAACGCAATAAGGATCATTTGAT"
+                       , "GGGACGTTTCGTCGACAAAGTCTTGTTTCGAGAGTAACGGCTACCGTCTT"
+                       , "CGATTCTGCTTATAACACTATGTTCTTATGAAATGGATGTTCTGAGTTGG"
+                       , "TCAGTCCCAATGTGCGGGGTTTCTTTTAGTACGTCGGGAGTGGTATTATA"
+                       , "TTTAATTTTTCTATATAGCGATCTGTATTTAAGCAATTCATTTAGGTTAT"
+                       , "CGCCGCGATGCTCGGTTCGGACCGCCAAGCATCTGGCTCCACTGCTAGTG"
+                       , "TCCTAAATTTGAATGGCAAACACAAATAAGATTTAGCAATTCGTGTAGAC"
+                       , "GACCGGGGACTTGCATGATGGGAGCAGCTTTGTTAAACTACGAACGTAAT"
+                       );
+        string bases  = "ATCG";
+        []int  counts = seq COUNT bases;
+        { print the sequence with leading character positions                }
+        { find the overall length of the sequence                            }
+        int   seq_len := 0;
+        for i from LWB seq to UPB seq do
+            seq_len +:= LEN seq[ i ]
+        od;
+        { compute the minimum field width required for the positions         }
+        int   s_len   := seq_len;
+        int   width   := 1;
+        while  s_len >= 10 do
+            width +:= 1;
+            s_len OVERAB 10
+        od;
+        { show the sequence                                                  }
+        print( ( "Sequence:", newline, newline ) );
+        int start_pos := 0;
+        for i from LWB seq to UPB seq do
+            print( ( " ", whole( start_pos, - width ), " :", seq[ i ], newline ) );
+            start_pos +:= LEN seq[ i ]
+        od;
+        { show the base counts                                               }
+        print( ( newline, "Bases: ", newline, newline ) );
+        int total := 0;
+        for i from LWB bases to UPB bases do
+            print( ( "  ", bases[ i ], "  : ", whole( counts[ i ], - width ), newline ) );
+            total +:= counts[ i ]
+        od;
+        { show the count of other characters (invalid bases)                }
+        {- if there are any                                                 }
+        if int others = UPB counts;
+           counts[ others ] /= 0
+        then
+            { there were characters other than the bases                    }
+            print( ( newline, "Other: ", whole( counts[ others ], - width ), newline, newline ) );
+            total +:= counts[ UPB counts ]
+        fi;
+        { totals                                                            }
+        print( ( newline, "Total: ", whole( total, - width ), newline ) )
+    end
+end
+)

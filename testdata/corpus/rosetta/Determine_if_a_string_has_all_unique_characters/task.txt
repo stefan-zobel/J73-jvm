@@ -1,0 +1,2 @@
+Determine if a string has all unique characters
+https://rosettacode.org/wiki/Determine_if_a_string_has_all_unique_characters

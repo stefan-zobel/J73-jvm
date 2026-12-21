@@ -1,0 +1,16 @@
+The hicker should pack: 
+ - 1 map (9 kg, 150 €)
+ - 1 compass (13 kg, 35 €)
+ - 1 water (153 kg, 200 €)
+ - 1 sandwich (50 kg, 160 €)
+ - 1 glucose (15 kg, 60 €)
+ - 1 banana (27 kg, 60 €)
+ - 1 suntan cream (11 kg, 70 €)
+ - 1 waterproof trousers (42 kg, 70 €)
+ - 1 waterproof overclothes (43 kg, 75 €)
+ - 1 note-case (22 kg, 80 €)
+ - 1 sunglasses (7 kg, 20 €)
+ - 1 socks (4 kg, 50 €)
+
+Packed weight: 396 kg
+Packed value: 1030 €

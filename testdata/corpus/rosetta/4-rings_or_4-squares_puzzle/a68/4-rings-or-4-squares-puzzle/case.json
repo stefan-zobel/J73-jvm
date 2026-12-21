@@ -1,0 +1,8 @@
+{
+ "task": "4-rings or 4-squares puzzle",
+ "url": "https://rosettacode.org/wiki/4-rings_or_4-squares_puzzle",
+ "name": "4-rings-or-4-squares-puzzle",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

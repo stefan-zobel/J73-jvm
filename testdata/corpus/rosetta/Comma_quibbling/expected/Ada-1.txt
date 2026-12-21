@@ -1,0 +1,8 @@
+./comma_quibble
+{}
+./comma_quibble abc
+{abc}
+./comma_quibble abc def
+{abc and def}
+./comma_quibble abc def g h
+{abc, def, g and h}

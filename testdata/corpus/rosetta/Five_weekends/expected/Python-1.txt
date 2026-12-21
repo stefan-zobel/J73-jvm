@@ -1,0 +1,14 @@
+There are 201 months of which the first and last five are:
+  1901 03(March)
+  1902 08(August)
+  1903 05(May)
+  1904 01(January)
+  1904 07(July)
+  ...
+  2097 03(March)
+  2098 08(August)
+  2099 05(May)
+  2100 01(January)
+  2100 10(October)
+
+There are 29 years in the range that do not have months with five weekends

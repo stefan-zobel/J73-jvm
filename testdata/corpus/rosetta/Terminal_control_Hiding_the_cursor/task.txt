@@ -1,0 +1,2 @@
+Terminal control/Hiding the cursor
+https://rosettacode.org/wiki/Terminal_control/Hiding_the_cursor

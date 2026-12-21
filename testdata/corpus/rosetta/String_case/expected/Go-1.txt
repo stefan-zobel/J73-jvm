@@ -1,0 +1,27 @@
+string:          alphaBETA  len: 9 runes
+All upper case:  ALPHABETA
+All lower case:  alphabeta
+All title case:  ALPHABETA
+Title words:     AlphaBETA
+Swapping case:   ALPHAbeta
+
+string:          alpha BETA  len: 10 runes
+All upper case:  ALPHA BETA
+All lower case:  alpha beta
+All title case:  ALPHA BETA
+Title words:     Alpha BETA
+Swapping case:   ALPHA beta
+
+string:          Ǆǈǌ  len: 3 runes
+All upper case:  ǄǇǊ
+All lower case:  ǆǉǌ
+All title case:  ǅǈǋ
+Title words:     ǅǈǌ
+Swapping case:   ǅǉǊ
+
+string:          o'hare O'HARE o’hare don't  len: 26 runes
+All upper case:  O'HARE O'HARE O’HARE DON'T
+All lower case:  o'hare o'hare o’hare don't
+All title case:  O'HARE O'HARE O’HARE DON'T
+Title words:     O'Hare O'HARE O’hare Don'T
+Swapping case:   O'HARE o'hare O’HARE DON'T

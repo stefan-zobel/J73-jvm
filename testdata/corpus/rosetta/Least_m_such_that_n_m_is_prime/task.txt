@@ -1,0 +1,2 @@
+Least m such that n! + m is prime
+https://rosettacode.org/wiki/Least_m_such_that_n!_+_m_is_prime

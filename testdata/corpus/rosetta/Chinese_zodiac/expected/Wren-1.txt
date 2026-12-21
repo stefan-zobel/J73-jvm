@@ -1,0 +1,10 @@
+Year  Chinese  Pinyin     Element  Animal   Aspect  Cycle
+----  -------  ---------  -------  -------  ------  -----
+1935    乙亥   yĭ-hài     Wood     Pig       Yin    12/60
+1938    戊寅   wù-yín     Earth    Tiger     Yang   15/60
+1968    戊申   wù-shēn    Earth    Monkey    Yang   45/60
+1972    壬子   rén-zĭ     Water    Rat       Yang   49/60
+1976    丙辰   bĭng-chén  Fire     Dragon    Yang   53/60
+1984    甲子   jiă-zĭ     Wood     Rat       Yang   01/60
+2017    丁酉   dīng-yŏu   Fire     Rooster   Yin    34/60
+2020    庚子   gēng-zĭ    Metal    Rat       Yang   37/60

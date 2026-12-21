@@ -1,0 +1,6 @@
+[abel, able, bale, bela, elba]
+[alger, glare, lager, large, regal]
+[evil, levi, live, veil, vile]
+[angel, angle, galen, glean, lange]
+[elan, lane, lean, lena, neal]
+[caret, carte, cater, crate, trace]

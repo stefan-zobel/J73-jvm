@@ -1,0 +1,12 @@
+Characters valid for identifiers:
+    as first:            abcdefghijklmnopqrstuvwxyz
+    as other: 0123456789_abcdefghijklmnopqrstuvwxyz
+Characters valid for monadic operators:
+    as first: !%& +-    ?ABCDEFGHIJKLMNOPQRSTUVWXYZ^ ~
+    as other:    *  /<=> ABCDEFGHIJKLMNOPQRSTUVWXYZ _
+Characters valid for dyadic operators:
+    as first: !%&*+-/ <=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ^ ~
+    as other:    *  /:<=> ABCDEFGHIJKLMNOPQRSTUVWXYZ _
+Characters valid for mode indicants:
+    as first: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+    as other: ABCDEFGHIJKLMNOPQRSTUVWXYZ_

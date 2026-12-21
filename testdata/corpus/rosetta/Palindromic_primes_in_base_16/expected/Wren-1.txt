@@ -1,0 +1,6 @@
+Primes < 500 which are palindromic in base 16:
+  2   3   5   7   B 
+  D  11 101 151 161 
+191 1B1 1C1 
+
+Found 13 such primes.

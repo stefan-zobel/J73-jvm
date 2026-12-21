@@ -1,0 +1,7 @@
+PROC QQ(SS);
+BEGIN
+PROC SS;
+  ;
+INLINE SS;
+SS;
+END

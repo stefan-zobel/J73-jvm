@@ -1,0 +1,2 @@
+Variables
+https://rosettacode.org/wiki/Variables

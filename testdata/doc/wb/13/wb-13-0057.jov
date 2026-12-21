@@ -1,0 +1,12 @@
+TABLE DETAIL'ID (1 : 3, 1 : 5);
+      BEGIN
+      ITEM NAME C 20;
+      ITEM SOC'SEC'NO C 9;
+      ITEM AGE U 7;
+      TABLE EDUCATION;
+            BEGIN
+            ITEM GRAD'HS B;
+            ITEM BACH'DEG B;
+            ITEM MASTR'DEG B;
+            END
+      END

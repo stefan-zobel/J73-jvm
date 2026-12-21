@@ -1,0 +1,17 @@
+Highest 2 salaries by department:
+
+Dept D050 => 
+John Rappl      E21437 47000
+Nathan Adams    E41298 21900
+
+Dept D101 => 
+George Woltman  E00127 53500
+David McClellan E04242 41500
+
+Dept D190 => 
+Kim Arlich      E10001 57000
+Timothy Grove   E16398 29900
+
+Dept D202 => 
+Rich Holcomb    E01234 49500
+Claire Buckman  E39876 27800

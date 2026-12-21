@@ -1,0 +1,10 @@
+  7  15  23  28  31  39  47  55  60  63
+ 71  79  87  92  95 103 111 112 119 124
+127 135 143 151 156 159 167 175 183 188
+191 199 207 215 220 223 231 239 240 247
+252 255 263 271 279 284 287 295 303 311
+
+Numbers of forbidden numbers up to 500: 82
+Numbers of forbidden numbers up to 5_000: 831
+Numbers of forbidden numbers up to 50_000: 8_330
+Numbers of forbidden numbers up to 500_000: 83_331

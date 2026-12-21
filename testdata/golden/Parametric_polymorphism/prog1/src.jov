@@ -1,0 +1,158 @@
+START !COMPOOL ('J73IO');
+PROGRAM POLYMORPHISM;
+BEGIN
+  "A binary tree and a map that keeps its shape, for numbers and for words. J73 has no generic
+   subroutines; the defines INSERTER and MAPPER take the component and the function as
+   parameters and expand to one subroutine per element type or pair of types (2.4.1). The nodes
+   are entries of POOL, of the table type NODE, linked by typed pointers (6.3.1, 6.1); a node
+   holds a number or a word."
+  DEFINE INSERTER(I, K, T) "PROC !I REC (ROOT, VALUE) P NODE;
+                              BEGIN
+                              ITEM ROOT P NODE;
+                              ITEM VALUE !T;
+                              ITEM FRESH P NODE;
+                              IF ROOT = NULL;
+                                BEGIN
+                                FRESH = MAKENODE;
+                                !K @ FRESH = VALUE;
+                                !I = FRESH;
+                                RETURN;
+                                END
+                              IF VALUE < !K @ ROOT;
+                                LEFT @ ROOT = !I(LEFT @ ROOT, VALUE);
+                              ELSE
+                                RIGHT @ ROOT = !I(RIGHT @ ROOT, VALUE);
+                              !I = ROOT;
+                              END";
+  DEFINE MAPPER(M, F, A, B) "PROC !M REC (SOURCE) P NODE;
+                               BEGIN
+                               ITEM SOURCE P NODE;
+                               ITEM FRESH P NODE;
+                               IF SOURCE = NULL;
+                                 BEGIN
+                                 !M = NULL;
+                                 RETURN;
+                                 END
+                               FRESH = MAKENODE;
+                               LEFT @ FRESH = !M(LEFT @ SOURCE);
+                               !B @ FRESH = !F(!A @ SOURCE);
+                               RIGHT @ FRESH = !M(RIGHT @ SOURCE);
+                               !M = FRESH;
+                               END";
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM LEFT P NODE;
+    ITEM RIGHT P NODE;
+    ITEM NUMBER S 15;
+    ITEM WORD C 5;
+    END
+  TABLE POOL (1:35) NODE;
+  ITEM USED S 15 = 0;
+  TABLE ORDER (1:7) S 15 = 5, 2, 8, 1, 9, 3, 7;
+  TABLE NAMES (1:9) C 5 = 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine';
+  ITEM NUMBERS P NODE = NULL;
+  ITEM SQUARES P NODE;
+  ITEM WORDS P NODE;
+  ITEM LENGTHS P NODE;
+  ITEM SORTED P NODE = NULL;
+  ITEM STARTED B 1;
+
+  FOR I : 1 BY 1 WHILE I <= 7;
+    NUMBERS = INSERTNUMBER(NUMBERS, ORDER(I));
+  SHOW('numbers: ', NUMBERS, FALSE);
+  SQUARES = MAPSQUARE(NUMBERS);
+  SHOW('squares: ', SQUARES, FALSE);
+  WORDS = MAPSPELL(NUMBERS);
+  SHOW('words:   ', WORDS, TRUE);
+  LENGTHS = MAPLENGTH(WORDS);
+  SHOW('lengths: ', LENGTHS, FALSE);
+  RESORT(WORDS);
+  SHOW('sorted:  ', SORTED, TRUE);
+
+  INSERTER(INSERTNUMBER, NUMBER, S 15)
+  INSERTER(INSERTWORD, WORD, C 5)
+  MAPPER(MAPSQUARE, SQUARE, NUMBER, NUMBER)
+  MAPPER(MAPSPELL, SPELL, NUMBER, WORD)
+  MAPPER(MAPLENGTH, WORDLENGTH, WORD, NUMBER)
+
+  "Takes the next entry of POOL as a node without children."
+  PROC MAKENODE P NODE;
+  BEGIN
+    ITEM FRESH P NODE;
+    USED = USED + 1;
+    FRESH = LOC(POOL(USED));
+    LEFT @ FRESH = NULL;
+    RIGHT @ FRESH = NULL;
+    MAKENODE = FRESH;
+  END
+
+  PROC SQUARE(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    SQUARE = VALUE * VALUE;
+  END
+
+  PROC SPELL(VALUE) C 5;
+  BEGIN
+    ITEM VALUE S 15;
+    SPELL = NAMES(VALUE);
+  END
+
+  PROC WORDLENGTH(VALUE) S 15;
+  BEGIN
+    ITEM VALUE C 5;
+    ITEM SIZE S 15;
+    SIZE = 5;
+    WHILE SIZE > 0 AND BYTE(VALUE, SIZE - 1, 1) = ' ';
+      SIZE = SIZE - 1;
+    WORDLENGTH = SIZE;
+  END
+
+  "Inserts the words of the tree at ROOT, in order, into the tree at SORTED."
+  PROC RESORT REC (ROOT);
+  BEGIN
+    ITEM ROOT P NODE;
+    IF ROOT <> NULL;
+      BEGIN
+      RESORT(LEFT @ ROOT);
+      SORTED = INSERTWORD(SORTED, WORD @ ROOT);
+      RESORT(RIGHT @ ROOT);
+      END
+  END
+
+  PROC SHOW(CAPTION, ROOT, QUOTED);
+  BEGIN
+    ITEM CAPTION C 9;
+    ITEM ROOT P NODE;
+    ITEM QUOTED B 1;
+    PUTA(SYSOUT, CAPTION, 9);
+    PUTA(SYSOUT, '[', 1);
+    STARTED = FALSE;
+    ELEMENTS(ROOT, QUOTED);
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+  END
+
+  "Prints the elements of the tree at ROOT in order (left subtree, node, right subtree)."
+  PROC ELEMENTS REC (ROOT, QUOTED);
+  BEGIN
+    ITEM ROOT P NODE;
+    ITEM QUOTED B 1;
+    IF ROOT = NULL;
+      RETURN;
+    ELEMENTS(LEFT @ ROOT, QUOTED);
+    IF STARTED;
+      PUTX(SYSOUT, 1);
+    STARTED = TRUE;
+    IF QUOTED;
+      BEGIN
+      PUTA(SYSOUT, '"', 1);
+      PUTA(SYSOUT, WORD @ ROOT, 0);
+      PUTA(SYSOUT, '"', 1);
+      END
+    ELSE
+      PUTI(SYSOUT, NUMBER @ ROOT, 0);
+    ELEMENTS(RIGHT @ ROOT, QUOTED);
+  END
+END
+TERM

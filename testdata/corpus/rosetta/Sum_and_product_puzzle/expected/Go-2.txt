@@ -1,0 +1,4 @@
+There are 706440 pairs where a+b < 1685 (and a<b)
+S starts with 50485 possible pairs.
+P then has 17485 possible pairs.
+Answer: 4 and 13

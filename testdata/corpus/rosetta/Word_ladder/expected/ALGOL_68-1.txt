@@ -1,0 +1,19 @@
+boy->bay->ban->man
+bed->bad->bat->cat->cot
+old->odd->ode->one->nne->nee->new
+dry->dey->bey->bet->wet
+girl->gill->gall->gale->gaze->laze->lazy->lady
+john->cohn->conn->cone->cane->jane
+lead->load->goad->gold
+poor->boor->book->bock->rock->rick->rich
+lamb->lame->laue->laud->saud->spud->sped->spew->stew
+kick->dick->dock->cock->cook->cool->coal->goal
+cold->cord->card->ward->warm
+nude->node->bode->bole->bold->gold->goad->glad->clad
+No solution for "child" -> "adult"
+white->whine->chine->chink->clink->blink->blank->black
+bread->break->bleak->bleat->blest->blast->boast->toast
+lager->hager->hagen->haven->raven->ravel->navel->novel->hovel->hotel->motel->monel->money->honey->haney->handy->dandy->danny->denny->penny->peony->phony->phone->shone->shore->short->shout->stout
+bride->brice->brick->brock->brook->broom->groom
+No solution for "table" -> "chair"
+bubble->babble->gabble->garble->gargle->gaggle->giggle->jiggle->jingle->tingle->tinkle->tickle

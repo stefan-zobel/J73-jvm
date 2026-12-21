@@ -1,0 +1,5 @@
+Original: Hänsel  ««: 10,00€
+With first character removed: änsel  ««: 10,00€
+With last character removed: Hänsel  ««: 10,00
+With first and last characters removed: änsel  ««: 10,00
+With first and last characters removed (other way): änsel  ««: 10,00

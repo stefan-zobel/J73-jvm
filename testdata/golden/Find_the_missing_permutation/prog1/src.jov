@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM MISSINGPERM;
+BEGIN
+  "The missing permutation of ABCD by exclusive or: in each column every letter occurs an odd
+   number of times except the missing one, so the XOR of the column's characters as bit strings
+   (5.2, 7.0) is the missing letter, turned back into a character through its REP (6.1). The
+   output has no record end."
+  TABLE LIST (1:23) C 4 = 'ABCD', 'CABD', 'ACDB', 'DACB', 'BCDA', 'ACBD', 'ADCB', 'CDAB',
+                          'DABC', 'BCAD', 'CADB', 'CDBA', 'CBAD', 'ABDC', 'ADBC', 'BDCA',
+                          'DCBA', 'BACD', 'BADC', 'BDAC', 'CBDA', 'DBCA', 'DCAB';
+  ITEM MASK B 8;
+  ITEM LETTER C 1;
+
+  FOR C : 0 BY 1 WHILE C < 4;
+    BEGIN
+    MASK = 4B'00';
+    FOR L : 1 BY 1 WHILE L <= 23;
+      MASK = MASK XOR (* B 8 *)((* C 1 *)(BYTE(LIST(L), C, 1)));
+    REP(LETTER) = MASK;
+    PUTA(SYSOUT, LETTER, 1);
+    END
+END
+TERM

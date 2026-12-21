@@ -1,0 +1,10 @@
+{
+ "task": "Extend your language",
+ "url": "https://rosettacode.org/wiki/Extend_your_language",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Extend_your_language/a68/extend-your-language",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The IF2 statement is a CASE statement whose selector and case-index groups come from defines, the J73 way of extending the language"
+}

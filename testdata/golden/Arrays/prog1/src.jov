@@ -1,0 +1,76 @@
+START !COMPOOL ('J73IO');
+PROGRAM ARRAYS;
+BEGIN
+  "Tables: whole-table assignment between tables of equivalent type (4.1, 7.0), entries,
+   bounds (6.3.9), a two-dimensional table, and a string of varying length kept as a
+   character item with its current length"
+  TYPE ROW10 TABLE (1:10) S 15;
+  CONSTANT TABLE INIT (1:10) S 15 = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+  TABLE AA ROW10;
+  TABLE BB ROW10;
+  TABLE SLICE (1:3) S 15;
+  TABLE MATRIX (1:3, 1:3) S 15;
+  ITEM TEXT C 13;
+  ITEM TEXTLEN S 15;
+
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BB(I) = INIT(I);
+  AA = BB;
+  AA(1) = -1;
+  "copy a slice"
+  FOR I : 1 BY 1 WHILE I <= 3;
+    SLICE(I) = AA(I + 2);
+  "assign a slice"
+  SETSLICE(2, 4, -1 : AA);
+  PUTI(SYSOUT, LBOUND(SLICE, 0), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, UBOUND(SLICE, 0), 0);
+  ENDREC(SYSOUT);
+  "assign the slice once more"
+  SETSLICE(2, 4, -1 : AA);
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    IF I > 1;
+      PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, SLICE(I), 0);
+    END
+  ENDREC(SYSOUT);
+  PUTAA;
+  PUTAA;
+  MATRIX(2, 2) = NENT(MATRIX);
+  TEXT = 'Hello, world!';
+  TEXTLEN = 13;
+  PUTI(SYSOUT, 1, 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, TEXTLEN, 0);
+  ENDREC(SYSOUT);
+  TEXT = 'shorter';
+  TEXTLEN = 7;
+  PUTI(SYSOUT, 1, 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, TEXTLEN, 0);
+  ENDREC(SYSOUT);
+
+  PROC SETSLICE(V3, V4, V5 : TT);
+    BEGIN
+    ITEM V3 S 15;
+    ITEM V4 S 15;
+    ITEM V5 S 15;
+    TABLE TT ROW10;
+    TT(3) = V3;
+    TT(4) = V4;
+    TT(5) = V5;
+    END
+
+  PROC PUTAA;
+    BEGIN
+    FOR I : 3 BY 1 WHILE I <= 5;
+      BEGIN
+      IF I > 3;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, AA(I), 0);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

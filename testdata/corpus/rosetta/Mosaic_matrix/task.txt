@@ -1,0 +1,2 @@
+Mosaic matrix
+https://rosettacode.org/wiki/Mosaic_matrix

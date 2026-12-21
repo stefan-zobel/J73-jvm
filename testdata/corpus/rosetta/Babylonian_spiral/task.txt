@@ -1,0 +1,2 @@
+Babylonian spiral
+https://rosettacode.org/wiki/Babylonian_spiral

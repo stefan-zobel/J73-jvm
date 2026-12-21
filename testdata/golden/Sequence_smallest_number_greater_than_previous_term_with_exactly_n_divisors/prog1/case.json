@@ -1,0 +1,10 @@
+{
+ "task": "Sequence: smallest number greater than previous term with exactly n divisors",
+ "url": "https://rosettacode.org/wiki/Sequence:_smallest_number_greater_than_previous_term_with_exactly_n_divisors",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sequence_smallest_number_greater_than_previous_term_with_exactly_n_divisors/a68/sequence-smallest-number-greater-than-previous-term-with-exactly-n-divisors",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end"
+}

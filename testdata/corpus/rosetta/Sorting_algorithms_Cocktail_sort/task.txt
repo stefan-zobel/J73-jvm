@@ -1,0 +1,2 @@
+Sorting algorithms/Cocktail sort
+https://rosettacode.org/wiki/Sorting_algorithms/Cocktail_sort

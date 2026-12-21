@@ -1,0 +1,46 @@
+"" -> {
+  "": "Rosetta",
+  " ": "Code",
+  "abc": [
+    "is",
+    "a"
+  ],
+  "def": {
+    "": "programming"
+  },
+  "g/h": "chrestomathy",
+  "i~j": "site",
+  "wiki": {
+    "links": [
+      "https://rosettacode.org/wiki/Rosetta_Code",
+      "https://discord.com/channels/1011262808001880065"
+    ]
+  }
+}
+
+"/" -> "Rosetta"
+
+"/ " -> "Code"
+
+"/abc" -> [
+  "is",
+  "a"
+]
+
+"/def/" -> "programming"
+
+"/g~1h" -> "chrestomathy"
+
+"/i~0j" -> "site"
+
+"/wiki/links/0" -> "https://rosettacode.org/wiki/Rosetta_Code"
+
+"/wiki/links/1" -> "https://discord.com/channels/1011262808001880065"
+
+error: "/wiki/links/2" does not exist
+
+error: "/wiki/name" does not exist
+
+error: "/no" does not exist
+
+error: "bad/pointer" pointers must start with a slash or be the empty string

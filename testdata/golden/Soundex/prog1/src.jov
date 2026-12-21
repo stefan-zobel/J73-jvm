@@ -1,0 +1,111 @@
+START !COMPOOL ('J73IO');
+PROGRAM SOUNDEXPROG;
+BEGIN
+  TABLE TESTS (1:28);
+    BEGIN
+    ITEM NAME C 12;
+    ITEM EXPECTED C 4;
+    END
+  ITEM CODE C 4;
+  INIT;
+  FOR T : 1 BY 1 WHILE T <= 28;
+    BEGIN
+    PUTA(SYSOUT, NAME(T), 12);
+    PUTA(SYSOUT, ' -> ', 4);
+    CODE = SOUNDEX(NAME(T));
+    PUTA(SYSOUT, CODE, 4);
+    IF CODE <> EXPECTED(T);
+      PUTA(SYSOUT, ' (Wrong!)', 9);
+    ELSE
+      PUTA(SYSOUT, ' (OK)', 5);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SETTEST (TT, NN, CC);
+    BEGIN
+    ITEM TT S 15;
+    ITEM NN C 12;
+    ITEM CC C 4;
+    NAME(TT) = NN;
+    EXPECTED(TT) = CC;
+    END
+
+  PROC INIT;
+    BEGIN
+    SETTEST(1, 'Ashcraft', 'A261');     SETTEST(2, 'Burroughs', 'B620');
+    SETTEST(3, 'Burrows', 'B620');      SETTEST(4, 'Ekzampul', 'E251');
+    SETTEST(5, 'Ellery', 'E460');       SETTEST(6, 'Euler', 'E460');
+    SETTEST(7, 'Example', 'E251');      SETTEST(8, 'Gauss', 'G200');
+    SETTEST(9, 'Ghosh', 'G200');        SETTEST(10, 'Gutierrez', 'G362');
+    SETTEST(11, 'Heilbronn', 'H416');   SETTEST(12, 'Hilbert', 'H416');
+    SETTEST(13, 'Jackson', 'J250');     SETTEST(14, 'Kant', 'K530');
+    SETTEST(15, 'Knuth', 'K530');       SETTEST(16, 'Ladd', 'L300');
+    SETTEST(17, 'Lee', 'L000');         SETTEST(18, 'Lissajous', 'L222');
+    SETTEST(19, 'Lloyd', 'L300');       SETTEST(20, 'Lukasiewicz', 'L222');
+    SETTEST(21, 'O''Hara', 'O600');     SETTEST(22, 'Pfister', 'P236');
+    SETTEST(23, 'Soundex', 'S532');     SETTEST(24, 'Sownteks', 'S532');
+    SETTEST(25, 'Tymczak', 'T522');     SETTEST(26, 'VanDeusen', 'V532');
+    SETTEST(27, 'Washington', 'W252');  SETTEST(28, 'Wheaton', 'W350');
+    END
+
+  "The lower-case letter for an upper-case letter CC; any other character is returned as it is"
+  PROC LOWERCASE (CC) C 1;
+    BEGIN
+    ITEM CC C 1;
+    CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+    CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    LOWERCASE = CC;
+    FOR I : 0 BY 1 WHILE I <= 25;
+      IF BYTE(UPPER, I, 1) = CC;
+        LOWERCASE = BYTE(LOWER, I, 1);
+    END
+
+  "The Soundex group of the letter CC (0 for vowels), or -1 for other characters"
+  PROC GROUP (CC) S 15;
+    BEGIN
+    ITEM CC C 1;
+    CONSTANT ITEM CODING C 26 = 'aeioubfpvcgjkqsxzdtlmnr   ';
+    CONSTANT ITEM GROUPS C 26 = '00000111122222222334556   ';
+    CONSTANT ITEM DIGITS C 10 = '0123456789';
+    ITEM LC C 1;
+    LC = LOWERCASE(CC);
+    GROUP = -1;
+    FOR I : 0 BY 1 WHILE I <= 22;
+      IF BYTE(CODING, I, 1) = LC;
+        FOR D : 0 BY 1 WHILE D <= 9;
+          IF BYTE(DIGITS, D, 1) = BYTE(GROUPS, I, 1);
+            GROUP = D;
+    END
+
+  PROC SOUNDEX (NM) C 4;
+    BEGIN
+    ITEM NM C 12;
+    CONSTANT ITEM DIGITS C 10 = '0123456789';
+    TABLE NUMS (1:12) S 15;
+    ITEM NNUMS S 15;
+    ITEM GG S 15;
+    ITEM RESULT C 4;
+    ITEM LEN S 15;
+    NNUMS = 0;
+    FOR I : 0 BY 1 WHILE I <= 11;
+      BEGIN
+      GG = GROUP(BYTE(NM, I, 1));
+      IF GG >= 0;
+        BEGIN
+        NNUMS = NNUMS + 1;
+        NUMS(NNUMS) = GG;
+        END
+      END
+    RESULT = '0000';
+    BYTE(RESULT, 0, 1) = BYTE(NM, 0, 1);
+    LEN = 1;
+    FOR I : 2 BY 1 WHILE I <= NNUMS AND LEN < 4;
+      IF NUMS(I) <> 0 AND NUMS(I) <> NUMS(I - 1);
+        BEGIN
+        BYTE(RESULT, LEN, 1) = BYTE(DIGITS, NUMS(I), 1);
+        LEN = LEN + 1;
+        END
+    SOUNDEX = RESULT;
+    END
+END
+TERM

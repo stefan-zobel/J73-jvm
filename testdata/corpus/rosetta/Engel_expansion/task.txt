@@ -1,0 +1,2 @@
+Engel expansion
+https://rosettacode.org/wiki/Engel_expansion

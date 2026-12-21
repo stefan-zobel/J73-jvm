@@ -1,0 +1,5 @@
+100 doors : 370 exemples.
+100 prisoners : 90 exemples.
+15 puzzle game : 90 exemples.
+24 game : 30 exemples.
+....

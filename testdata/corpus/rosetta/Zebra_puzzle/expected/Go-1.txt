@@ -1,0 +1,9 @@
+Generated 51 valid houses
+Tested 652 different combinations of valid houses before finding solution
+Tested 750 different combinations of valid houses in total
+1 solution found
+0  Norwegian  yellow  cats   water   Dunhill
+1  Dane       blue    horse  tea     Blend
+2  English    red     birds  milk    Pall Mall
+3  German     green   zebra  coffee  Prince
+4  Swede      white   dog    beer    Blue Master

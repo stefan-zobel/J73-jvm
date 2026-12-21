@@ -1,0 +1,37 @@
+Please enter Boolean expressions using variables a, b, c, ..., z,
+operators AND, OR, NOT and XOR and literals TRUE and FALSE
+(Note operators and TRUE/FALSE must be uppercase and variables must be lower case)
+Enter a blank line to quit
+expression> a OR b
+a OR b:
+ a  b  value
+ -  -  -----
+ T  T      T
+ T  F      T
+ F  T      T
+ F  F      F
+expression> a AND ( b OR f )
+a AND ( b OR f ):
+ a  b  f  value
+ -  -  -  -----
+ T  T  T      T
+ T  T  F      T
+ T  F  T      T
+ T  F  F      F
+ F  T  T      F
+ F  T  F      F
+ F  F  T      F
+ F  F  F      F
+expression> ( NOT a ) OR ( b AND c )
+( NOT a ) OR ( b AND c ):
+ a  b  c  value
+ -  -  -  -----
+ T  T  T      T
+ T  T  F      F
+ T  F  T      F
+ T  F  F      F
+ F  T  T      T
+ F  T  F      T
+ F  F  T      T
+ F  F  F      T
+expression>

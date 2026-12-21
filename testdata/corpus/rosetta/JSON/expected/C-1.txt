@@ -1,0 +1,24 @@
+Treating numbers as strings...
+{
+    "pi": 3.14,
+    "large number": 123456789123456789123456789,
+    "an array": [
+        -1,
+        true,
+        false,
+        null,
+        "foo"
+    ]
+}
+Parsing numbers to long long or double...
+{
+    "pi": 3.1400000000000001243,
+    "large number": 1.2345678912345679134e+26,
+    "an array": [
+        -1,
+        true,
+        false,
+        null,
+        "foo"
+    ]
+}

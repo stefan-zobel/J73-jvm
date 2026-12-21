@@ -1,0 +1,5 @@
+BB(1) =          1 steps with     1 ones
+BB(2) =          6 steps with     4 ones
+BB(3) =         14 steps with     6 ones
+BB(4) =        107 steps with    13 ones
+BB(5) = 47,176,870 steps with 4,098 ones

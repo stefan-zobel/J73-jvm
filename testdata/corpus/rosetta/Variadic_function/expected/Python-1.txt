@@ -1,0 +1,7 @@
+POSITIONAL ARGS:
+  1
+  'a'
+  (1+0j)
+KEYWORD ARGS:
+  'fee' = 'fi'
+  'fo' = 'fum'

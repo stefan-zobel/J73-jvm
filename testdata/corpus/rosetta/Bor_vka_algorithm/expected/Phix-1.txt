@@ -1,0 +1,4 @@
+Edge 0 -> 3 with weight 5 is included in MST
+Edge 0 -> 1 with weight 10 is included in MST
+Edge 2 -> 3 with weight 4 is included in MST
+Weight of MST is 19

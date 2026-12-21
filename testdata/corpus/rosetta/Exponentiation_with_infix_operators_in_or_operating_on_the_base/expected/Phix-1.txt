@@ -1,0 +1,4 @@
+x = -5, p = 2, power(-x,p) =   25, -power(x,p) =  -25
+x = -5, p = 3, power(-x,p) =  125, -power(x,p) =  125
+x =  5, p = 2, power(-x,p) =   25, -power(x,p) =  -25
+x =  5, p = 3, power(-x,p) = -125, -power(x,p) = -125

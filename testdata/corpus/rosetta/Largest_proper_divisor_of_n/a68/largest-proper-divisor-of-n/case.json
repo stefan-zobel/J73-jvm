@@ -1,0 +1,8 @@
+{
+ "task": "Largest proper divisor of n",
+ "url": "https://rosettacode.org/wiki/Largest_proper_divisor_of_n",
+ "name": "largest-proper-divisor-of-n",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

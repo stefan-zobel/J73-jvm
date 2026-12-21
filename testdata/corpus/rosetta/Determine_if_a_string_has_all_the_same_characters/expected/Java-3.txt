@@ -1,0 +1,17 @@
+Examining "", which has length 0:
+    All characters in the string are the same.
+Examining "   ", which has length 3:
+    All characters in the string are the same.
+Examining "2", which has length 1:
+    All characters in the string are the same.
+Examining "333", which has length 3:
+    All characters in the string are the same.
+Examining ".55", which has length 3:
+    Not all characters in the string are the same.
+    Character "5" (35) is different at index 1
+Examining "tttTTT", which has length 6:
+    Not all characters in the string are the same.
+    Character "T" (54) is different at index 3
+Examining "4444 444k", which has length 9:
+    Not all characters in the string are the same.
+    Character " " (20) is different at index 4

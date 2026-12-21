@@ -1,0 +1,7 @@
+TABLE SPECS(10) W 2 = 2,4,,,6,8,,,10,12;
+      BEGIN
+      ITEM LENGTH U POS(0,0);
+      ITEM HEIGHT U POS(0,1);
+      ITEM HIPOINT U 8 POS(0,1);
+      ITEM LOPOINT U 8 POS(8,1);
+      END

@@ -1,0 +1,6 @@
+1234567    true
+12345abc   false
+-123.456   true
+-.456      true
+123.       true
+123.abc    false

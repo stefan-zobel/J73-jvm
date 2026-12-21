@@ -1,0 +1,18 @@
+Available digits are: 5 2 3 9. Type an expression and I'll check it for you, or make new numbers.
+Your choice? [Expr/n/q] 5*2*3/9
+Eval to: 10/3, no good.  Try again.
+
+Available digits are: 5 2 3 9. Type an expression and I'll check it for you, or make new numbers.
+Your choice? [Expr/n/q] (5*(2+3)-9
+Unbalanced parens at '(5*(2+3)-9'
+
+Available digits are: 5 2 3 9. Type an expression and I'll check it for you, or make new numbers.
+Your choice? [Expr/n/q] 3*9-(5-2)
+You got 24.  Very good.
+
+Available digits are: 5 2 3 9. Type an expression and I'll check it for you, or make new numbers.
+Your choice? [Expr/n/q] n
+
+Available digits are: 4 4 4 7. Type an expression and I'll check it for you, or make new numbers.
+Your choice? [Expr/n/q] q
+Bye

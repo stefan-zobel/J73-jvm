@@ -1,0 +1,21 @@
+# The golden programs that the interpreter needs a second or more for (one warm JVM).
+# Run: python scripts/bench.py --goldens
+Sailors_coconuts_and_a_monkey_problem/prog1
+Kaprekar_numbers/prog1
+Largest_number_divisible_by_its_digits/prog1
+The_sieve_of_Sundaram/prog1
+Erd_s-Nicolas_numbers/prog1
+Arithmetic_numbers/prog1
+Multi-base_primes/prog1
+Hailstone_sequence/prog1
+Brazilian_numbers/prog1
+Summation_of_primes/prog1
+Curzon_numbers/prog1
+Ackermann_function/prog1
+Topswops/prog1
+Sphenic_numbers/prog1
+Totient_function/prog1
+Permutations_Derangements/prog1
+Farey_sequence/prog1
+Ludic_numbers/prog1
+Digit_fifth_powers/prog1

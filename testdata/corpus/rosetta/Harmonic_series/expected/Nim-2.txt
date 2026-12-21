@@ -1,0 +1,31 @@
+ 1: 1
+ 2: 3/2
+ 3: 11/6
+ 4: 25/12
+ 5: 137/60
+ 6: 49/20
+ 7: 363/140
+ 8: 761/280
+ 9: 7129/2520
+10: 7381/2520
+11: 83711/27720
+12: 86021/27720
+13: 1145993/360360
+14: 1171733/360360
+15: 1195757/360360
+16: 2436559/720720
+17: 42142223/12252240
+18: 14274301/4084080
+19: 275295799/77597520
+20: 55835135/15519504
+
+Index of the first term greater than  1: 2
+Index of the first term greater than  2: 4
+Index of the first term greater than  3: 11
+Index of the first term greater than  4: 31
+Index of the first term greater than  5: 83
+Index of the first term greater than  6: 227
+Index of the first term greater than  7: 616
+Index of the first term greater than  8: 1674
+Index of the first term greater than  9: 4550
+Index of the first term greater than 10: 12367

@@ -1,0 +1,2 @@
+Solve a Numbrix puzzle
+https://rosettacode.org/wiki/Solve_a_Numbrix_puzzle

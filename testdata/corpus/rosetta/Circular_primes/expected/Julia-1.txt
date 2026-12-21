@@ -1,0 +1,12 @@
+The first 19 circular primes are:
+[2, 3, 5, 7, 11, 13, 17, 37, 79, 113, 197, 199, 337, 1193, 3779, 11939, 19937, 193939, 199933]
+
+The next 4 circular primes, in repunit format, are: R(19) R(23) R(317) R(1031)
+
+Checking larger repunits:
+R(5003) is not prime.
+R(9887) is not prime.
+R(15073) is not prime.
+R(25031) is not prime.
+R(35317) is not prime.
+R(49081) is prime.

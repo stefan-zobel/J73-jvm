@@ -1,0 +1,13 @@
+12 tokens remain.
+How many do you take ([1, 2, 3])?
+3
+Computer takes 1. There are 8 tokens left.
+8 tokens remain.
+How many do you take ([1, 2, 3])?
+2
+Computer takes 2. There are 4 tokens left.
+4 tokens remain.
+How many do you take ([1, 2, 3])?
+1
+Computer takes 3. There are 0 tokens left.
+Computer wins as expected.

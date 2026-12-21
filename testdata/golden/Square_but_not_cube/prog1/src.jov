@@ -1,0 +1,24 @@
+START !COMPOOL ('J73IO');
+PROGRAM SQUARENOTCUBE;
+BEGIN
+  "The first 30 squares that are not cubes, ten to a line. The cube root is advanced until its
+   cube is not below the current square."
+  ITEM CUBEROOT S 15 = 1;
+  ITEM SQUAREROOT S 15 = 1;
+  ITEM COUNT S 15 = 0;
+
+  WHILE COUNT < 30;
+    BEGIN
+    WHILE CUBEROOT ** 3 < SQUAREROOT ** 2;
+      CUBEROOT = CUBEROOT + 1;
+    IF SQUAREROOT ** 2 <> CUBEROOT ** 3;
+      BEGIN
+      PUTI(SYSOUT, SQUAREROOT ** 2, 5);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+    SQUAREROOT = SQUAREROOT + 1;
+    END
+END
+TERM

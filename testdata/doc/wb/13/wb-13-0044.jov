@@ -1,0 +1,4 @@
+TABLE EDUC;
+      BEGIN
+      ITEM NAME C 20;
+      ITEM GRADE U, 1 : 12;

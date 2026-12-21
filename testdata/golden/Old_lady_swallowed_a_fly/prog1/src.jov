@@ -1,0 +1,58 @@
+START !COMPOOL ('J73IO');
+PROGRAM OLDLADY;
+BEGIN
+  "The cumulative song of the old lady. LINES(N) is the line that follows the N-th animal; the
+   line for the fly is printed by FLYLINES, since it is two lines and a blank one."
+  TABLE ANIMALS (1:8) C 6 = 'fly', 'spider', 'bird', 'cat', 'dog', 'goat', 'cow', 'horse';
+  TABLE LINES (2:8) C 50 = 'That wiggled and jiggled and tickled inside her',
+                           'How absurd to swallow a bird',
+                           'Imagine that, she swallowed a cat!',
+                           'What a hog to swallow a dog',
+                           'She just opened her throat and swallowed that goat',
+                           'I don''t know how she swallowed that cow',
+                           'She''s dead, of course.';
+
+  FOR N : 1 BY 1 WHILE N <= 8;
+    VERSE(N);
+
+  PROC LINE(INDEX);
+  BEGIN
+    ITEM INDEX S 15;
+    IF INDEX = 1;
+      BEGIN
+      PUTA(SYSOUT, 'I don''t know why she swallowed that fly.', 0);
+      ENDREC(SYSOUT);
+      PUTA(SYSOUT, 'Perhaps she''ll die.', 0);
+      ENDREC(SYSOUT);
+      ENDREC(SYSOUT);
+      END
+    ELSE
+      BEGIN
+      PUTA(SYSOUT, LINES(INDEX), 0);
+      ENDREC(SYSOUT);
+      END
+  END
+
+  PROC VERSE(NUMBER);
+  BEGIN
+    ITEM NUMBER S 15;
+    PUTA(SYSOUT, 'There was an old lady who swallowed a ', 0);
+    PUTX(SYSOUT, 1);
+    PUTA(SYSOUT, ANIMALS(NUMBER), 0);
+    ENDREC(SYSOUT);
+    LINE(NUMBER);
+    IF NUMBER = 8;
+      RETURN;
+    FOR I : NUMBER BY -1 WHILE I >= 2;
+      BEGIN
+      PUTA(SYSOUT, 'She swallowed the ', 18);
+      PUTA(SYSOUT, ANIMALS(I), 0);
+      PUTA(SYSOUT, ' to catch the ', 14);
+      PUTA(SYSOUT, ANIMALS(I - 1), 0);
+      ENDREC(SYSOUT);
+      IF I <= 3;
+        LINE(I - 1);
+      END
+  END
+END
+TERM

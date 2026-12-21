@@ -1,0 +1,44 @@
+Rosetta:
+   treat, so
+   sea, trot
+   east, rot
+   seat, rot
+   state, or
+   taste, or
+   oar, test
+   oat, rest
+   star, toe
+   as, otter
+PureFox:
+   peru, fox
+   pure, fox
+   rex, of, up
+PeteLomax:
+   exalt, poem
+   latex, poem
+   apex, motel
+   axe, elm, pot
+   axe, let, mop
+   axe, me, plot
+   atom, expel
+   moat, expel
+Wherrera:
+   rare, wehr
+   rear, wehr
+   ware, herr
+   wear, herr
+Thundergnat:
+   ad, tenth, rung
+   dragnet, hunt
+   dang, net, hurt
+   hard, gent, nut
+   gannett, hurd
+   agent, dr, hunt
+   hang, tend, rut
+   nag, tend, hurt
+   nag, thud, rent
+   rang, thud, net
+   ah, tend, grunt
+   ah, dr, gent, nut
+   haunt, dr, gent
+   tart, dung, hen

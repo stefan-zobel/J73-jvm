@@ -1,0 +1,13 @@
+{{"any",{{"thing"},"you"}},"like"}
+still running...
+
+C:\Program Files (x86)\Phix\test.exw:27 in procedure foo()
+unhandled exception
+    i = 2
+    e = {1,7533630,11,847,"baz","test.exw","C:\\Program Files (x86)\\Phix\\"}
+... called from C:\Program Files (x86)\Phix\test.exw:35
+
+Global & Local Variables
+
+--> see C:\Program Files (x86)\Phix\ex.err
+Press Enter...

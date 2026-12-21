@@ -1,0 +1,2 @@
+Sierpinski arrowhead curve
+https://rosettacode.org/wiki/Sierpinski_arrowhead_curve

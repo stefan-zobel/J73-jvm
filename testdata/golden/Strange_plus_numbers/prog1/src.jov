@@ -1,0 +1,33 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRANGEPLUS;
+BEGIN
+  "The numbers from 101 to 499 whose first two and last two digits both add up to a prime, ten
+   to a line; the last line has no record end. A sum of two digits is prime if it is 2 or an
+   odd number other than 1, 9 and 15."
+  ITEM COUNT S 15 = 0;
+  ITEM D1 S 15;
+  ITEM D2 S 15;
+  ITEM D3 S 15;
+
+  FOR N : 101 BY 1 WHILE N <= 499;
+    BEGIN
+    D1 = N MOD 10;
+    D2 = N / 10 MOD 10;
+    D3 = N / 100;
+    IF SMALLPRIME(D1 + D2) AND SMALLPRIME(D2 + D3);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, N, 3);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+    END
+
+  PROC SMALLPRIME(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    SMALLPRIME = VALUE = 2 OR (VALUE MOD 2 = 1 AND VALUE <> 1 AND VALUE <> 9 AND VALUE <> 15);
+  END
+END
+TERM

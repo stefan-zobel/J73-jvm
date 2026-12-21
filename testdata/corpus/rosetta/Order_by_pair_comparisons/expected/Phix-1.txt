@@ -1,0 +1,12 @@
+1: Is orange < violet (Y/N)?:Y
+2: Is red < violet (Y/N)?:Y
+3: Is red < orange (Y/N)?:Y
+4: Is yellow < violet (Y/N)?:Y
+5: Is yellow < orange (Y/N)?:N
+6: Is green < violet (Y/N)?:Y
+7: Is green < yellow (Y/N)?:N
+8: Is blue < violet (Y/N)?:Y
+9: Is blue < green (Y/N)?:N
+10: Is indigo < violet (Y/N)?:Y
+11: Is indigo < blue (Y/N)?:N
+{"red","orange","yellow","green","blue","indigo","violet"}

@@ -1,0 +1,3 @@
+ITEM XX A 4, 4;
+ITEM AA U;
+XX = XX + AA;

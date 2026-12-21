@@ -1,0 +1,13 @@
+“        
+ String with spaces 
+         
+         ”
+*** Stripped of leading spaces ***
+“String with spaces 
+         
+         ”
+*** Stripped of trailing spaces ***
+“        
+ String with spaces”
+*** Stripped of leading and trailing spaces ***
+“String with spaces”

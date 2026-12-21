@@ -1,0 +1,2 @@
+Gaussian elimination
+https://rosettacode.org/wiki/Gaussian_elimination

@@ -1,0 +1,23 @@
+{ dg-modules "genietransput genieformats" }
+{ Rosetta Code, task "Substring/Top and tail", ALGOL 68 solution substring-top-and-tail.alg.
+  https://rosettacode.org/wiki/Substring/Top_and_tail#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/substring-top-and-tail.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput, Genie_Formats (
+{!/usr/local/bin/a68g --script }
+
+string str="upraisers";
+printf((gfmt ("gl"),
+  str,                      { remove no characters }
+  str[LWB str+1:         ], { remove the first character }
+  str[         :UPB str-1], { remove the last character }
+  str[LWB str+1:UPB str-1], { remove both the first and last character }
+  str[LWB str+2:         ], { remove the first 2 characters }
+  str[         :UPB str-2], { remove the last 2 characters }
+  str[LWB str+1:UPB str-2], { remove 1 before and 2 after }
+  str[LWB str+2:UPB str-1], { remove 2 before and one after }
+  str[LWB str+2:UPB str-2]  { remove both the first and last 2 characters }
+))
+)

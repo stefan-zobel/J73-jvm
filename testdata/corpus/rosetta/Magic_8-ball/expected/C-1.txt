@@ -1,0 +1,15 @@
+Please enter your question or a blank line to quit.
+
+? : Will May win the next UK election?
+
+It is certain
+
+? : Do flying saucers really exist?
+
+Signs point to yes
+
+? : Will humans ever colonize Mars?
+
+It is decidedly so
+
+? : 

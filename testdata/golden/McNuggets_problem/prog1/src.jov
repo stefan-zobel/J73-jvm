@@ -1,0 +1,22 @@
+START !COMPOOL ('J73IO');
+PROGRAM MCNUGGETS;
+BEGIN
+  "The largest number up to 100 that is not a sum of packs of 6, 9 and 20: every combination of
+   packs up to 100 is marked, and the last unmarked number is the answer."
+  TABLE NUGGETS (0:100) B 1;
+  ITEM LARGEST S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 100;
+    NUGGETS(I) = FALSE;
+  FOR A : 0 BY 6 WHILE A <= 100;
+    FOR B : A BY 9 WHILE B <= 100;
+      FOR C : B BY 20 WHILE C <= 100;
+        NUGGETS(C) = TRUE;
+  FOR I : 0 BY 1 WHILE I <= 100;
+    IF NOT NUGGETS(I);
+      LARGEST = I;
+  PUTA(SYSOUT, 'Maximum non-McNuggets number: ', 30);
+  PUTI(SYSOUT, LARGEST, 0);
+  ENDREC(SYSOUT);
+END
+TERM

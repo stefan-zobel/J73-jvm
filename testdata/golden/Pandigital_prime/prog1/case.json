@@ -1,0 +1,10 @@
+{
+ "task": "Pandigital prime",
+ "url": "https://rosettacode.org/wiki/Pandigital_prime",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Pandigital_prime/a68/pandigital-prime-2",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the second ALGOL 68 solution; reproduces its output byte for byte. The digit test and the trial division follow the ALGOL 68 program step by step; the loops with WHILE phrases stop as soon as a test fails (4.2)"
+}

@@ -1,0 +1,1 @@
+     POLY = BETA*X1**2 - GAMMA*X2 + DELTA;

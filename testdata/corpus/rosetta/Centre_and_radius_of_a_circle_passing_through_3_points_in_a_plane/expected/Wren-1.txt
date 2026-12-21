@@ -1,0 +1,5 @@
+Centre is at [18.978515660149, 16.265410797716]
+Radius is 14.708623978334
+
+Check radius as the distance between the centre and the first point:
+14.708623978334

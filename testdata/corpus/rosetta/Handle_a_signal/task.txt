@@ -1,0 +1,2 @@
+Handle a signal
+https://rosettacode.org/wiki/Handle_a_signal

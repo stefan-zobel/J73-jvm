@@ -1,0 +1,8 @@
+{
+ "task": "Text between",
+ "url": "https://rosettacode.org/wiki/Text_between",
+ "name": "text-between",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

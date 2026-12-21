@@ -1,0 +1,42 @@
+Starting task 1
+Worker 0 will work for 959 msec.
+Worker 1 will work for 905 msec.
+Worker 3 will work for 622 msec.
+Worker 2 will work for 969 msec.
+Worker 4 will work for 577 msec.
+Worker 5 will work for 727 msec.
+Worker 4 is ready
+Worker 3 is ready
+Worker 5 is ready
+Worker 1 is ready
+Worker 0 is ready
+Worker 2 is ready
+Task 1 complete
+Starting task 2
+Worker 0 will work for 305 msec.
+Worker 2 will work for 541 msec.
+Worker 4 will work for 663 msec.
+Worker 1 will work for 883 msec.
+Worker 3 will work for 324 msec.
+Worker 5 will work for 459 msec.
+Worker 0 is ready
+Worker 3 is ready
+Worker 5 is ready
+Worker 2 is ready
+Worker 4 is ready
+Worker 1 is ready
+Task 2 complete
+Starting task 3
+Worker 0 will work for 554 msec.
+Worker 2 will work for 727 msec.
+Worker 1 will work for 203 msec.
+Worker 4 will work for 249 msec.
+Worker 3 will work for 612 msec.
+Worker 5 will work for 723 msec.
+Worker 1 is ready
+Worker 4 is ready
+Worker 0 is ready
+Worker 3 is ready
+Worker 5 is ready
+Worker 2 is ready
+Task 3 complete

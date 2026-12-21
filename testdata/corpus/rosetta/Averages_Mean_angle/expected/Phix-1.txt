@@ -1,0 +1,9 @@
+        {350,10}: Mean Angle is 0
+{90,180,270,360}: Mean Angle is not meaningful
+      {10,20,30}: Mean Angle is 20
+           {180}: Mean Angle is 180
+         {0,180}: Mean Angle is not meaningful
+        {90,270}: Mean Angle is not meaningful
+        {45,225}: Mean Angle is not meaningful
+        {10,190}: Mean Angle is not meaningful
+  {1,91,181,271}: Mean Angle is not meaningful

@@ -1,0 +1,6 @@
+TABLE table-name dimension-list V;
+      BEGIN
+      ITEM item-name item-description
+            POS ( startbit , startword ) ;
+      ...
+      END

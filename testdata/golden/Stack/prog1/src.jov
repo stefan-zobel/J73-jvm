@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM STACKPROG;
+BEGIN
+  "A stack in a table with a top index; POP of an empty stack takes the abort exit
+   of the call (4.10), the J73 counterpart of the CLU signal"
+  TABLE STK (1:100) S 15;
+  ITEM TOP S 15 = 0;
+  ITEM VAL S 15;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    PUSH(I);
+  WHILE NOT EMPTY;
+    BEGIN
+    POP(: VAL);
+    PUTI(SYSOUT, VAL, 0);
+    ENDREC(SYSOUT);
+    END
+  POP(: VAL) ABORT ISEMPTY;
+  PUTA(SYSOUT, 'Still here! And I got: ', 23);
+  PUTI(SYSOUT, VAL, 0);
+  ENDREC(SYSOUT);
+  STOP;
+ISEMPTY:
+  PUTA(SYSOUT, 'The stack is empty.', 0);
+  ENDREC(SYSOUT);
+
+  PROC EMPTY B 1;
+    EMPTY = TOP = 0;
+
+  PROC PUSH (VV);
+    BEGIN
+    ITEM VV S 15;
+    TOP = TOP + 1;
+    STK(TOP) = VV;
+    END
+
+  PROC POP (: VV);
+    BEGIN
+    ITEM VV S 15;
+    IF EMPTY;
+      ABORT;
+    VV = STK(TOP);
+    TOP = TOP - 1;
+    END
+
+  PROC PEEK (: VV);
+    BEGIN
+    ITEM VV S 15;
+    IF EMPTY;
+      ABORT;
+    VV = STK(TOP);
+    END
+END
+TERM

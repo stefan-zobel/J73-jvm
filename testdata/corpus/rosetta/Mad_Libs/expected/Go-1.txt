@@ -1,0 +1,9 @@
+Enter replacements:
+character name: Wonko the Sane
+third person pronoun for character: he
+noun: wild weasel
+
+Your story:
+
+Wonko the Sane went for a walk in the park. he
+found a wild weasel. Wonko the Sane decided to take it home.

@@ -1,0 +1,4 @@
+Polygons poly1 and poly2 intersect at 0 points.
+Polygons poly1 and poly3 intersect at 5 points.
+Polygons poly2 and poly3 intersect at 5 points.
+Polygons P1 and P2 intersect at 8 points.

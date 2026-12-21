@@ -1,0 +1,11 @@
+There are 12 tokens, how many do you want to take (1, 2 or 3)> 3
+I take 1
+There are 8 tokens left, how many do you want to take (1, 2 or 3)> t
+please answer 1, 2 or 3
+There are 8 tokens left, how many do you want to take (1, 2 or 3)> 4
+please answer 1, 2 or 3
+There are 8 tokens left, how many do you want to take (1, 2 or 3)> 1
+I take 3
+There are 4 tokens left, how many do you want to take (1, 2 or 3)> 2
+I take 2
+I win!

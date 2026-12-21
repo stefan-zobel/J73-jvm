@@ -1,0 +1,5 @@
+first init called
+foo called
+second init called
+main called when count is 1
+main called when count is 2

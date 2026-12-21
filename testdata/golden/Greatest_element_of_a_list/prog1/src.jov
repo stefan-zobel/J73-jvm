@@ -1,0 +1,33 @@
+START !COMPOOL ('J73IO');
+PROGRAM GREATEST;
+BEGIN
+  TYPE INTS TABLE (1:8) S 15;
+  TYPE REALS TABLE (1:4) F;
+  TABLE IVALS INTS = 1, 5, 17, 2, 53, 99, 61, 3;
+  TABLE RVALS REALS = -0.5, 2.6, 3.14, 2.72;
+  PUTA(SYSOUT, 'maximum int: ', 13); PUTI(SYSOUT, IMAX(IVALS), 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'maximum real: ', 14); PUTE(SYSOUT, RMAX(RVALS), 0, 6); ENDREC(SYSOUT);
+
+  PROC IMAX (AA) S 15;
+    BEGIN
+    TABLE AA INTS;
+    ITEM MAX S 15;
+    MAX = AA(LBOUND(AA, 0));
+    FOR I : LBOUND(AA, 0) + 1 BY 1 WHILE I <= UBOUND(AA, 0);
+      IF AA(I) > MAX;
+        MAX = AA(I);
+    IMAX = MAX;
+    END
+
+  PROC RMAX (AA) F;
+    BEGIN
+    TABLE AA REALS;
+    ITEM MAX F;
+    MAX = AA(LBOUND(AA, 0));
+    FOR I : LBOUND(AA, 0) + 1 BY 1 WHILE I <= UBOUND(AA, 0);
+      IF AA(I) > MAX;
+        MAX = AA(I);
+    RMAX = MAX;
+    END
+END
+TERM

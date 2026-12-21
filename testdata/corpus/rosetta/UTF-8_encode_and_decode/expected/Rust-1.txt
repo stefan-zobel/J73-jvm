@@ -1,0 +1,5 @@
+Character: A, Unicode:\u{41}, UTF-8 encoded:41, Decoded: A
+Character: ö, Unicode:\u{f6}, UTF-8 encoded:C3B6, Decoded: ö
+Character: Ж, Unicode:\u{416}, UTF-8 encoded:D096, Decoded: Ж
+Character: €, Unicode:\u{20ac}, UTF-8 encoded:E282AC, Decoded: €
+Character: 𝄞, Unicode:\u{1d11e}, UTF-8 encoded:F09D849E, Decoded: 𝄞

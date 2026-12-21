@@ -1,0 +1,2 @@
+Juggler sequence
+https://rosettacode.org/wiki/Juggler_sequence

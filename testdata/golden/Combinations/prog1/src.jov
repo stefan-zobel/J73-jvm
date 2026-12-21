@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM COMBINATIONS;
+BEGIN
+  COMBS(3, 5);
+
+  "Write the combinations of MM elements out of 0 .. NN-1 in lexicographic order"
+  PROC COMBS (MM, NN);
+    BEGIN
+    ITEM MM S 15;
+    ITEM NN S 15;
+    ITEM II S 15;
+    TABLE STATE (1:10) S 15;
+    IF MM > NN;
+      RETURN;
+    FOR I : 1 BY 1 WHILE I <= MM;
+      STATE(I) = I - 1;
+    II = MM;
+    WHILE II > 0;
+      BEGIN
+      FOR I : 1 BY 1 WHILE I <= MM;
+        BEGIN
+        PUTI(SYSOUT, STATE(I), 0);
+        PUTX(SYSOUT, 1);
+        END
+      ENDREC(SYSOUT);
+      II = MM;
+      WHILE II > 0;
+        BEGIN
+        STATE(II) = STATE(II) + 1;
+        FOR J : II BY 1 WHILE J <= MM - 1;
+          STATE(J + 1) = STATE(J) + 1;
+        IF STATE(II) < NN - (MM - II);
+          EXIT;
+        II = II - 1;
+        END
+      END
+    END
+END
+TERM

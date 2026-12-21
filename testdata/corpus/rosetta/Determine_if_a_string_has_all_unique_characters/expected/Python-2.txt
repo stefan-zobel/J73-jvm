@@ -1,0 +1,6 @@
+First duplicated character, if any:
+                                     '' (0) -> None
+                                    '.' (1) -> None
+                               'abcABC' (6) -> None
+                              'XYZ ZYX' (7) -> 'X' (0x58) at [0, 6]
+'1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ' (36) -> '0' (0x30) at [9, 24]

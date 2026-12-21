@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTABLE;
+BEGIN
+  "The upper triangle of the multiplication table up to 12 x 12 in fields of three characters"
+  CONSTANT ITEM MAXN S 15 = 12;
+  CONSTANT ITEM WIDTH S 15 = 3;
+  RULE;
+  PUTA(SYSOUT, '| x |', 5);
+  FOR C : 1 BY 1 WHILE C <= MAXN;
+    BEGIN
+    PUTI(SYSOUT, C, WIDTH);
+    PUTA(SYSOUT, '|', 1);
+    END
+  ENDREC(SYSOUT);
+  RULE;
+  FOR R : 1 BY 1 WHILE R <= MAXN;
+    BEGIN
+    PUTA(SYSOUT, '|', 1);
+    PUTI(SYSOUT, R, WIDTH);
+    PUTA(SYSOUT, '|', 1);
+    FOR C : 1 BY 1 WHILE C <= MAXN;
+      BEGIN
+      IF C < R;
+        PUTX(SYSOUT, WIDTH);
+      ELSE
+        PUTI(SYSOUT, R * C, WIDTH);
+      PUTA(SYSOUT, '|', 1);
+      END
+    ENDREC(SYSOUT);
+    END
+  RULE;
+
+  PROC RULE;
+    BEGIN
+    PUTA(SYSOUT, '+', 1);
+    FOR C : 0 BY 1 WHILE C <= MAXN;
+      PUTA(SYSOUT, '---+', 4);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

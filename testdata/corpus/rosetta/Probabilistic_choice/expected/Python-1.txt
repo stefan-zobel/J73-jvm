@@ -1,0 +1,15 @@
+##
+## PROBCHOICE
+##
+Trials:               1000000
+Items:                aleph beth gimel daleth he waw zayin heth
+Target probabilities:   0.200000, 0.166667, 0.142857, 0.125000, 0.111111, 0.100000, 0.090909, 0.063456
+Attained probabilities: 0.200412, 0.166842, 0.142747, 0.124795, 0.110772, 0.100344, 0.090578, 0.063510
+
+##
+## PROBCHOICE2
+##
+Trials:               1000000
+Items:                aleph beth gimel daleth he waw zayin heth
+Target probabilities:   0.200000, 0.166667, 0.142857, 0.125000, 0.111111, 0.100000, 0.090909, 0.063456
+Attained probabilities: 0.200120, 0.166757, 0.142380, 0.124753, 0.111362, 0.100172, 0.090875, 0.063581

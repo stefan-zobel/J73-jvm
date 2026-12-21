@@ -1,0 +1,10 @@
+🂲  🃂  🃒  🃞  🃍  → three-of-a-kind
+🂲  🂵  🃇  🃘  🂩  → high-card
+🂱  🃂  🃓  🃔  🃅  → straight
+🂲  🂳  🃂  🃓  🃃  → full-house
+🂲  🂷  🃂  🃓  🃃  → two-pair
+🂲  🂷  🃇  🃗  🂧  → four-of-a-kind
+🂺  🂻  🂽  🂾  🂱  → straight-flush
+🂴  🂤  🂮  🃅  🂪  → one-pair
+🃝  🃚  🃗  🃖  🃔  → flush
+🂴  🃔  🂴  🂤  🃄  → invalid

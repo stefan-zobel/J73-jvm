@@ -1,0 +1,11 @@
+TABLE TRACK1 (1:100);       TABLE TRACK2 (1:100);
+
+        BEGIN                       BEGIN
+
+        ITEM DISTANCE U 5;          ITEM DIS2 U 5 N;
+
+        ITEM STATBIT B 3;           ITEM STB2 B 3;
+
+        ITEM ANGLE S 4;             ITEM ANG2 S 4;
+
+        END                         END

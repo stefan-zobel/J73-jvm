@@ -1,0 +1,11 @@
+TABLE TRACK (1 : 100) D;
+
+        BEGIN
+
+        ITEM DIST U 5;
+
+        ITEM SB B 3 N;
+
+        ITEM ANGLE S 10;
+
+        END

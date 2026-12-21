@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM GNOMESORT;
+BEGIN
+  "Gnome sort: an element moves back by swaps until it is in order, and the scan then continues
+   where it left off. The values print as ALGOL 68 prints integers, signed in 11 columns."
+  TABLE LIST (1:8) S 15 = -40, 77, 9, 0, 2, 1, 0, 1701;
+  ITEM II S 15;
+  ITEM JJ S 15;
+  ITEM SWAP S 15;
+  ITEM WIDTH S 15;
+  ITEM REST S 15;
+
+  II = 2;
+  JJ = 3;
+  WHILE II <= 8;
+    IF LIST(II - 1) <= LIST(II);
+      BEGIN
+      II = JJ;
+      JJ = JJ + 1;
+      END
+    ELSE
+      BEGIN
+      SWAP = LIST(II - 1);
+      LIST(II - 1) = LIST(II);
+      LIST(II) = SWAP;
+      II = II - 1;
+      IF II = 1;
+        BEGIN
+        II = JJ;
+        JJ = JJ + 1;
+        END
+      END
+  FOR K : 1 BY 1 WHILE K <= 8;
+    BEGIN
+    WIDTH = 1;
+    REST = ABS(LIST(K)) / 10;
+    WHILE REST > 0;
+      BEGIN
+      WIDTH = WIDTH + 1;
+      REST = REST / 10;
+      END
+    PUTX(SYSOUT, 10 - WIDTH);
+    IF LIST(K) < 0;
+      PUTA(SYSOUT, '-', 1);
+    ELSE
+      PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, ABS(LIST(K)), 0);
+    END
+  ENDREC(SYSOUT);
+END
+TERM

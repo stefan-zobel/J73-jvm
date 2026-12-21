@@ -1,0 +1,5 @@
+julia> invmod(42, 2017)
+1969
+
+julia> modinv(42, 2017)
+1969

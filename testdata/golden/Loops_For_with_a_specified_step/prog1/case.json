@@ -1,0 +1,10 @@
+{
+ "task": "Loops/For with a specified step",
+ "url": "https://rosettacode.org/wiki/Loops/For_with_a_specified_step",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Loops_For_with_a_specified_step/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

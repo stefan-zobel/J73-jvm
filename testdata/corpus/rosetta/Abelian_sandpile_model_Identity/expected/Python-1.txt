@@ -1,0 +1,66 @@
+In [2]: unstable
+Out[2]: 
+Sandpile(""""
+4 3 3
+3 1 2
+0 2 3""")
+
+In [3]: unstable.stabilise()
+Out[3]: 
+Sandpile(""""
+2 1 0
+0 3 3
+1 2 3""")
+
+In [4]: s1 + s2
+Out[4]: 
+Sandpile(""""
+3 3 3
+3 1 2
+0 2 3""")
+
+In [5]: s2 + s1
+Out[5]: 
+Sandpile(""""
+3 3 3
+3 1 2
+0 2 3""")
+
+In [6]: s1 + s2 == s2 + s1
+Out[6]: True
+
+In [7]: s3
+Out[7]: 
+Sandpile(""""
+3 3 3
+3 3 3
+3 3 3""")
+
+In [8]: s3_id
+Out[8]: 
+Sandpile(""""
+2 1 2
+1 0 1
+2 1 2""")
+
+In [9]: s3 + s3_id
+Out[9]: 
+Sandpile(""""
+3 3 3
+3 3 3
+3 3 3""")
+
+In [10]: s3 + s3_id == s3
+Out[10]: True
+
+In [11]: s3_id + s3_id
+Out[11]: 
+Sandpile(""""
+2 1 2
+1 0 1
+2 1 2""")
+
+In [12]: s3_id + s3_id == s3_id
+Out[12]: True
+
+In [13]: 

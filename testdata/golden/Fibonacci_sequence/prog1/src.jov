@@ -1,0 +1,48 @@
+START !COMPOOL ('J73IO');
+PROGRAM FIBONACCI;
+BEGIN
+  "Integers of 63 bits hold F(50) = 12586269025"
+  TYPE INT S 63;
+
+  TABLE PICKS (1:3);
+    ITEM PICK INT = 20, 30, 50;
+
+  "Print the first 15 Fibonacci numbers"
+  FOR I : 0 BY 1 WHILE I <= 14;
+    BEGIN
+    PUTA(SYSOUT, 'F(', 2);
+    PUTI(SYSOUT, I, 0);
+    PUTA(SYSOUT, ') = ', 4);
+    PUTI(SYSOUT, FIB(I), 0);
+    ENDREC(SYSOUT);
+    END
+
+  "Print a few selected Fibonacci numbers"
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PUTA(SYSOUT, 'F(', 2);
+    PUTI(SYSOUT, PICK(I), 0);
+    PUTA(SYSOUT, ') = ', 4);
+    PUTI(SYSOUT, FIB(PICK(I)), 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The Fibonacci number F(NN), computed from the start of the sequence."
+  PROC FIB (NN) INT;
+    BEGIN
+    ITEM NN INT;
+    ITEM AA INT;
+    ITEM BB INT;
+    ITEM TT INT;
+    AA = 0;
+    BB = 1;
+    FOR J : 1 BY 1 WHILE J <= NN;
+      BEGIN
+      TT = AA + BB;
+      AA = BB;
+      BB = TT;
+      END
+    FIB = AA;
+    END
+END
+TERM

@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM MEASUREMENT;
+BEGIN
+  "The prime numbers of measurement: a number joins the sequence if it is not the sum of a run
+   of consecutive earlier terms. The loops with WHILE phrases follow the ALGOL 68 solution; the
+   last line has no record end."
+  TABLE PRMEAS (1:1000) S 15;
+  ITEM PRIND S 15 = 1;
+  ITEM NEXTNUM S 15 = 1;
+  ITEM SUM S 15;
+
+  PRMEAS(1) = 1;
+  WHILE PRIND < 1000;
+    BEGIN
+    NEXTNUM = NEXTNUM + 1;
+    SUM = 0;
+    FOR I : 1 BY 1 WHILE I <= PRIND AND SUM <> NEXTNUM;
+      BEGIN
+      SUM = 0;
+      FOR J : I BY 1 WHILE J <= PRIND AND SUM < NEXTNUM;
+        SUM = SUM + PRMEAS(J);
+      END
+    IF SUM <> NEXTNUM;
+      BEGIN
+      PRIND = PRIND + 1;
+      PRMEAS(PRIND) = NEXTNUM;
+      END
+    END
+  PUTA(SYSOUT, 'First 100:', 0);
+  ENDREC(SYSOUT);
+  FOR N : 1 BY 1 WHILE N <= 100;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, PRMEAS(N), 5);
+    IF N MOD 10 = 0;
+      ENDREC(SYSOUT);
+    END
+  PUTA(SYSOUT, 'One Thousandth: ', 16);
+  PUTI(SYSOUT, PRMEAS(1000), 0);
+END
+TERM

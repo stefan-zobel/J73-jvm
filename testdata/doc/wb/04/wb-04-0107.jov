@@ -1,0 +1,6 @@
+TYPE SWITCH STATUS (V(ON), V(OFF));
+TABLE TWO (81 : 90, 3, V(ON) : V(OFF);
+        BEGIN
+        ITEM CC U;
+        ITEM DD F;
+        END

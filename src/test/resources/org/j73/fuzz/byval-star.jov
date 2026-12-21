@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM BYVALSTAR;
+BEGIN
+  "BYVAL prohibits reference binding (3.3), also for a table with a * dimension: the output
+   table is bound by value-result, so a GOTO out of the procedure leaves the actual table
+   unchanged, while a normal exit assigns it"
+  TABLE GT (1:3) S 15 = 1, 2, 3;
+  PP(OUT, 0 : GT);
+OUT:
+  SHOW;
+  PP(OUT2, 1 : GT);
+OUT2:
+  SHOW;
+
+  PROC PP(LL, NORMAL : BYVAL TT);
+    BEGIN
+    LABEL LL;
+    ITEM NORMAL S 15;
+    TABLE TT (*) S 15;
+    TT(1) = 77;
+    IF NORMAL = 0;
+      GOTO LL;
+    END
+
+  PROC SHOW;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= 3;
+      PUTI(SYSOUT, GT(I), 4);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

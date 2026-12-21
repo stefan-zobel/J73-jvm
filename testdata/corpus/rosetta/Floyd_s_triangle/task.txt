@@ -1,0 +1,2 @@
+Floyd's triangle
+https://rosettacode.org/wiki/Floyd's_triangle

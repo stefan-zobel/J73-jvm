@@ -1,0 +1,10 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Repeat a string", ALGOL 68 solution repeat-a-string.alg.
+  https://rosettacode.org/wiki/Repeat_a_string#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/repeat-a-string.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+print (5 * "ha")
+)

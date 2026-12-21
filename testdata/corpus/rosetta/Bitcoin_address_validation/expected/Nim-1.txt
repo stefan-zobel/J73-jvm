@@ -1,0 +1,12 @@
+3yQ : NG - address too short
+1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nK9 : OK
+1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i : OK
+1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nJ9 : NG - checksum invalid
+1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62I : NG - Invalid character: I
+1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62ix : NG - invalid version number
+1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62ixx : NG - Address string too long
+17NdbrSGoUotzeGCcMMCqnFkEvLymoou9j : OK
+1badbadbadbadbadbadbadbadbadbadbad : NG - invalid version number
+16UwLL9Risc3QfPqBUvKofHmBQ7wMtjvM : OK
+1111111111111111111114oLvT2 : OK
+BZbvjr : NG - invalid starting character

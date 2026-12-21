@@ -1,0 +1,14 @@
+1. P + 𝒪 = 𝒪 + P = P for all P ∈ E(ℤp).
+
+2. If P = (x, y) ∈ E(ℤp), then inverse -P = (x,-y), and P + (-P) = 𝒪.
+
+3. Let P = (xP, yP) and Q = (xQ, yQ), both ∈ E(ℤp), where P ≠ -Q.
+   Then R = P + Q = (xR, yR), where
+
+   xR = λ^2 - xP - xQ
+   yR = λ·(xP - xR) - yP,
+
+   with
+
+   λ = (yP - yQ) / (xP - xQ) if P ≠ Q,
+       (3·xP·xP + a) / 2·yP  if P = Q (point doubling).

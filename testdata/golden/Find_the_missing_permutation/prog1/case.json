@@ -1,0 +1,10 @@
+{
+ "task": "Find the missing permutation",
+ "url": "https://rosettacode.org/wiki/Find_the_missing_permutation",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Find_the_missing_permutation/a68/find-the-missing-permutation",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The characters of a column are combined with XOR as bit strings (5.2, 7.0), after a conversion of the BYTE result to C 1 (6.3.4), and the result becomes a character by assignment to its REP (6.1)"
+}

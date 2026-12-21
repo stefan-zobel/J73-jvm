@@ -1,0 +1,6 @@
+Largest decimal number is:9867312 found in 18 steps
+Largest hexadecimal number is: FEDCB59726A1348 found in 954461 steps
+
+TIO.RUN
+Real time: 0.186 s User time: 0.148 s Sys. time: 0.037 s CPU share: 99.04 %
+@home real  0m0,012s

@@ -1,0 +1,5 @@
+TYPE GRID TABLE;
+        BEGIN
+        ITEM XCOORD U;
+        ITEM YCOORD U;
+        END

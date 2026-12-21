@@ -1,0 +1,42 @@
+Deming simulation. 5 trials using rule D1:
+  Keep Funnel over target. 
+    Mean:  -0.161, Sdev:   0.942
+    Mean:  -0.092, Sdev:   0.924
+    Mean:  -0.199, Sdev:   1.079
+    Mean:  -0.256, Sdev:   0.820
+    Mean:  -0.211, Sdev:   0.971
+  Should have smallest deviations ~1.0, and be centered on 0.0
+
+
+Deming simulation. 5 trials using rule D2:
+  The new target starts at the center, 0,0 then is adjusted to
+    be the previous target _minus_ the offset of the new drop from the
+    previous target. 
+    Mean:  -0.067, Sdev:   4.930
+    Mean:   0.035, Sdev:   4.859
+    Mean:  -0.080, Sdev:   2.575
+    Mean:   0.147, Sdev:   4.948
+    Mean:   0.050, Sdev:   4.149
+  Should be centred on 0.0 with larger deviations than D1
+
+
+Deming simulation. 5 trials using rule D3:
+  The new target starts at the center, 0,0 then is adjusted to
+    be the previous target _minus_ the offset of the new drop from the
+    center, 0.0. 
+    Mean:   0.006, Sdev:   1.425
+    Mean:  -0.039, Sdev:   1.436
+    Mean:   0.030, Sdev:   1.305
+    Mean:   0.009, Sdev:   1.419
+    Mean:   0.001, Sdev:   1.479
+  Should be centred on 0.0 with larger deviations than D1
+
+
+Deming simulation. 5 trials using rule D4:
+  (Dumb). The new target is where it last dropped. 
+    Mean:   5.252, Sdev:   2.839
+    Mean:   1.403, Sdev:   3.073
+    Mean:  -1.525, Sdev:   3.650
+    Mean:   3.844, Sdev:   2.715
+    Mean:  -7.697, Sdev:   3.715
+  Center wanders all over the place, with deviations to match!

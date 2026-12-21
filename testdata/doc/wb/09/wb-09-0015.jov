@@ -1,0 +1,11 @@
+TABLE CLASS(1:45) T;
+
+        BEGIN
+
+        ITEM SUBJ U 5;
+
+        ITEM LV U 3;
+
+        ITEM HOURS U 6;
+
+        END

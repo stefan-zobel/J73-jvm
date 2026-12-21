@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM SQUAREDIFF;
+BEGIN
+  "The smallest n for which n ** 2 - (n - 1) ** 2 = 2 * n - 1 exceeds a given difference."
+  SHOW(1000);
+  SHOW(32000);
+  SHOW(2000000000);
+
+  PROC SHOW(DIFFERENCE);
+  BEGIN
+    ITEM DIFFERENCE S 31;
+    PUTA(SYSOUT, 'Smallest n where n^2 - (n-1)^2 is > ', 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, DIFFERENCE, 12);
+    PUTA(SYSOUT, ' is: ', 5);
+    PUTI(SYSOUT, (DIFFERENCE + 1) / 2 + 1, 12);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

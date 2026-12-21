@@ -1,0 +1,18 @@
+Not (!):
+         !False is  True         !Maybe is Maybe         !True is False
+And (∧):
+     False ∧ False is False     False ∧ Maybe is False     False ∧  True is False
+     Maybe ∧ False is False     Maybe ∧ Maybe is Maybe     Maybe ∧  True is Maybe
+      True ∧ False is False      True ∧ Maybe is Maybe      True ∧  True is  True
+Or (∨):
+     False ∨ False is False     False ∨ Maybe is Maybe     False ∨  True is  True
+     Maybe ∨ False is Maybe     Maybe ∨ Maybe is Maybe     Maybe ∨  True is  True
+      True ∨ False is  True      True ∨ Maybe is  True      True ∨  True is  True
+If Then (⊃):
+     False ⊃ False is  True     False ⊃ Maybe is  True     False ⊃  True is  True
+     Maybe ⊃ False is Maybe     Maybe ⊃ Maybe is Maybe     Maybe ⊃  True is  True
+      True ⊃ False is False      True ⊃ Maybe is Maybe      True ⊃  True is  True
+Equivalent (≡):
+     False ≡ False is  True     False ≡ Maybe is Maybe     False ≡  True is False
+     Maybe ≡ False is Maybe     Maybe ≡ Maybe is Maybe     Maybe ≡  True is Maybe
+      True ≡ False is False      True ≡ Maybe is Maybe      True ≡  True is  True

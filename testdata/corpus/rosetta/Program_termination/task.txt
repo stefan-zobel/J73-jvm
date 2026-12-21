@@ -1,0 +1,2 @@
+Program termination
+https://rosettacode.org/wiki/Program_termination

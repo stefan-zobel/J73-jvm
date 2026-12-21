@@ -1,0 +1,2 @@
+Command: ./check_input_dev
+Result: stdin is a terminal

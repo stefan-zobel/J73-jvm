@@ -1,0 +1,72 @@
+START !COMPOOL ('J73IO');
+PROGRAM ROMANENCODE;
+BEGIN
+  "The chunks of a Roman numeral, largest first: value, letters"
+  "and number of letters."
+  TABLE CHUNKS (0:12);
+    BEGIN
+    ITEM CVAL S 15 = 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1;
+    ITEM CSTR C 2 = 'M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX',
+                    'V', 'IV', 'I';
+    ITEM CLEN S 15 = 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1;
+    END
+
+  TABLE TESTS (0:5);
+    ITEM TEST S 15 = 1666, 2008, 1001, 1999, 3888, 2021;
+
+  ITEM ROMAN C 40;
+  ITEM RLEN S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 5;
+    BEGIN
+    ENCODE(TEST(I) : ROMAN, RLEN);
+    PUTI(SYSOUT, TEST(I), 0);
+    PUTA(SYSOUT, ' = ', 3);
+    PUTA(SYSOUT, ROMAN, RLEN);
+    ENDREC(SYSOUT);
+    END
+
+  "The largest chunk whose value does not exceed NUM; value 0 and"
+  "no letters if there is none."
+  PROC LARGESTCHUNK (NUM : VAL, CHUNK, SIZE);
+    BEGIN
+    ITEM NUM S 15;
+    ITEM VAL S 15;
+    ITEM CHUNK C 2;
+    ITEM SIZE S 15;
+    FOR I : 0 BY 1 WHILE I <= 12;
+      IF CVAL(I) <= NUM;
+        BEGIN
+        VAL = CVAL(I);
+        CHUNK = CSTR(I);
+        SIZE = CLEN(I);
+        RETURN;
+        END
+    VAL = 0;
+    CHUNK = ' ';
+    SIZE = 0;
+    END
+
+  "Encode NUM as a Roman numeral of RSIZE characters in RSLT."
+  PROC ENCODE (NUM : RSLT, RSIZE);
+    BEGIN
+    ITEM NUM S 15;
+    ITEM RSLT C 40;
+    ITEM RSIZE S 15;
+    ITEM REST S 15;
+    ITEM VAL S 15;
+    ITEM CHUNK C 2;
+    ITEM SIZE S 15;
+    RSLT = ' ';
+    RSIZE = 0;
+    REST = NUM;
+    WHILE REST > 0;
+      BEGIN
+      LARGESTCHUNK(REST : VAL, CHUNK, SIZE);
+      BYTE(RSLT, RSIZE, SIZE) = CHUNK;
+      RSIZE = RSIZE + SIZE;
+      REST = REST - VAL;
+      END
+    END
+END
+TERM

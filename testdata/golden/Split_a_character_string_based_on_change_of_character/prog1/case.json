@@ -1,0 +1,10 @@
+{
+ "task": "Split a character string based on change of character",
+ "url": "https://rosettacode.org/wiki/Split_a_character_string_based_on_change_of_character",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Split_a_character_string_based_on_change_of_character/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. Instead of collecting the runs, the program prints a separator before each character that differs from the one before it"
+}

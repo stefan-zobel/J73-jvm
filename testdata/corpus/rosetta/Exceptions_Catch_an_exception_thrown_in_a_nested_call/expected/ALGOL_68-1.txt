@@ -1,0 +1,2 @@
+Function foo caught exception u0
+OBJ Exception not caught - stop

@@ -1,0 +1,2 @@
+Truncatable primes
+https://rosettacode.org/wiki/Truncatable_primes

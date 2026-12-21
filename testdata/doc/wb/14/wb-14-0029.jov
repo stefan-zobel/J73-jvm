@@ -1,0 +1,7 @@
+CASE DAY;
+      BEGIN
+      (DEFAULT): ;
+      (1):   TRANSACT (-MORTGAGE);
+      (15):  TRANSACT (SALARY);
+      (28):  TRANSACT (-SAVINGS);
+      END

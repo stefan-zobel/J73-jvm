@@ -1,0 +1,2 @@
+Perfect numbers
+https://rosettacode.org/wiki/Perfect_numbers

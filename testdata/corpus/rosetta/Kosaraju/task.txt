@@ -1,0 +1,2 @@
+Kosaraju
+https://rosettacode.org/wiki/Kosaraju

@@ -1,0 +1,2 @@
+There are 1112064 valid Chars and the ASCII English ones are:
+lowercase: abcdefghijklmnopqrstuvwxyz  and uppercase: ABCDEFGHIJKLMNOPQRSTUVWXYZ  .

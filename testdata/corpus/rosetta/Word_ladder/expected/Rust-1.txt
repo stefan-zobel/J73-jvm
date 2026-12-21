@@ -1,0 +1,4 @@
+boy to man: [["boy", "bay", "may", "man"], ["boy", "bay", "ban", "man"], ["boy", "bon", "ban", "man"]]
+girl to lady: [["girl", "gill", "gall", "gale", "gaze", "laze", "lazy", "lady"]]
+john to jane: [["john", "cohn", "conn", "cone", "cane", "jane"]]
+child to adult: [["This cannot be done."]]

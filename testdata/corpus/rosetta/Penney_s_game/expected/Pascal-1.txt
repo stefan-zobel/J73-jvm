@@ -1,0 +1,56 @@
+Welcome to Penney's game!
+
+How many rounds would you like to play?  3
+
+Ok, let's play 3 rounds.
+
+*** Round #1 ***
+
+I'll pick first this time. My sequence is TTH.
+What sequence do you want? H tt
+HTT, huh? Sounds ok to me.
+Let's go!
+
+Tossing the coin: HHHHTHHHHHHTHHHHTHHTHTHTT
+
+Congratulations! You won this round.
+Your new score is 1.
+
+Press ENTER to go on...
+
+
+*** Round #2 ***
+
+I'll pick first this time. My sequence is THT.
+What sequence do you want? tth
+TTH, huh? Sounds ok to me.
+Let's go!
+
+Tossing the coin: THT
+
+Yay, I won this round!
+My new score is 1.
+
+Press ENTER to go on...
+
+
+*** Round #3 ***
+
+You pick first this time. Enter 3 letters H or T: h t h
+Ok, so you picked HTH
+My sequence will be HHT
+Let's go!
+
+Tossing the coin: HHT
+
+Yay, I won this round!
+My new score is 2.
+
+Press ENTER to go on...
+
+
+*** End Result ***
+
+Hooray! I won
+
+Press ENTER to finish.

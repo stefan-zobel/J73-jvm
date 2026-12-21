@@ -1,0 +1,2 @@
+Playfair cipher
+https://rosettacode.org/wiki/Playfair_cipher

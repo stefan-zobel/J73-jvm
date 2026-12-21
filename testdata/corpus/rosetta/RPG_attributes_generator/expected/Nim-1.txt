@@ -1,0 +1,5 @@
+The roll sums are, in order: [8, 10, 16, 17, 10, 11], which adds to 72
+Not good enough. Rerolling
+The roll sums are, in order: [13, 13, 14, 13, 10, 16], which adds to 79
+Not good enough. Rerolling
+The roll sums are, in order: [12, 18, 16, 13, 17, 8], which adds to 84

@@ -1,0 +1,6 @@
+In set A: [Mary, Bob, Serena, John]
+In set B: [Mary, Bob, Jim, John]
+Not in set A: [Jim]
+Not in set B: [Serena]
+Symmetric Difference: [Jim, Serena]
+Symmetric Difference 2: [Jim, Serena]

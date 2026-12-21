@@ -1,0 +1,11 @@
+With 10 drawers (100k runs)
+approach       : wins  (ratio)
+play_naive     :    14 (0.01%)
+play_naive_mem :    74 (0.07%)
+play_optimum   : 35410 (35.41%)
+
+With 100 drawers (10k runs)
+approach       : wins  (ratio)
+play_naive     :     0 (0.00%)
+play_naive_mem :     0 (0.00%)
+play_optimum   :  3084 (30.84%)

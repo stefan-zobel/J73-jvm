@@ -1,0 +1,10 @@
+{
+ "task": "Non-decimal radices/Output",
+ "url": "https://rosettacode.org/wiki/Non-decimal_radices/Output",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Non-decimal_radices_Output/a68/non-decimal-radices-output",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The digits come from a string, so that the letters of base 16 are lower case"
+}

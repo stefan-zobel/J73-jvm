@@ -1,0 +1,27 @@
+Mersenne : 2
+Mersenne : 5
+Mersenne : 3
+Mersenne : 7
+Mersenne : 13
+Mersenne : 17
+Mersenne : 19
+Mersenne : 31
+Mersenne : 61
+Mersenne : 89
+Mersenne : 127
+Mersenne : 107
+Mersenne : 521
+Mersenne : 607
+Mersenne : 1279
+Mersenne : 2281
+Mersenne : 2203
+Mersenne : 3217
+Mersenne : 4423
+Mersenne : 4253
+Mersenne : 9689
+Mersenne : 9941
+Mersenne : 11213
+
+real	0m8.581s
+user	0m33.894s
+sys	0m0.107s

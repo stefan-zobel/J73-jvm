@@ -1,0 +1,15 @@
+UPDATE INTEREST
+
+      CASE PERIOD;
+
+            BEGIN
+
+            (20): MORTGAGERATE = RATE (1);
+
+            (25): MORTGAGERATE = RATE (2);
+
+            (30): MORTGAGERATE = RATE (3);
+
+            END
+
+END

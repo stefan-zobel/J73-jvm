@@ -1,0 +1,2 @@
+Logistic curve fitting in epidemiology
+https://rosettacode.org/wiki/Logistic_curve_fitting_in_epidemiology

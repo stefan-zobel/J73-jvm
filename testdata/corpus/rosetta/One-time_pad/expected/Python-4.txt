@@ -1,0 +1,1 @@
+$ python otp.py shared.1tp --decrypt secret.dat -o plaintext.txt

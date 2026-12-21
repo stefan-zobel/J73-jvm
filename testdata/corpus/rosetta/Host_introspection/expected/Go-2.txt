@@ -1,0 +1,8 @@
+go1.3.1 freebsd 386
+little endian
+         strconv.IntSize = 32
+32 << uint(^uint(0)>>63) = 32
+  sizeof(int)     in bits: 32
+  sizeof(uintptr) in bits: 32
+  compiled with word size: 32
+open /proc/cpuinfo: no such file or directory

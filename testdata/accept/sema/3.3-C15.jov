@@ -1,0 +1,10 @@
+PROC PP(SS);
+BEGIN
+PROC SS;
+  ;
+SS;
+END
+PROC QQ;
+BEGIN
+PP(1);
+END

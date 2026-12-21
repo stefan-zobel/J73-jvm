@@ -1,0 +1,11 @@
+43/48 -> 1/2 + 1/3 + 1/16
+5/121 -> 1/25 + 1/757 + 1/763309 + 1/873960180913 + 1/1527612795642093418846225
+2014/59 -> [34] + 1/8 + 1/95 + 1/14947 + 1/670223480
+
+for proper fractions with 1 to 2 digits
+Largest number of terms is 8 for 8/97, 44/53
+Largest size for denominator is 150 digits (57950...89665) for 8/97
+
+for proper fractions with 1 to 3 digits
+Largest number of terms is 13 for 529/914, 641/796
+Largest size for denominator is 2847 digits (83901...92705) for 36/457, 529/914

@@ -1,0 +1,15 @@
+Generated prime  2 from the     20'th member of the fractran series
+Generated prime  3 from the     70'th member of the fractran series
+Generated prime  5 from the    281'th member of the fractran series
+Generated prime  7 from the    708'th member of the fractran series
+Generated prime 11 from the   2364'th member of the fractran series
+Generated prime 13 from the   3877'th member of the fractran series
+Generated prime 17 from the   8069'th member of the fractran series
+Generated prime 19 from the  11320'th member of the fractran series
+Generated prime 23 from the  19202'th member of the fractran series
+Generated prime 29 from the  36867'th member of the fractran series
+Generated prime 31 from the  45552'th member of the fractran series
+Generated prime 37 from the  75225'th member of the fractran series
+Generated prime 41 from the 101113'th member of the fractran series
+Generated prime 43 from the 117832'th member of the fractran series
+Generated prime 47 from the 152026'th member of the fractran series

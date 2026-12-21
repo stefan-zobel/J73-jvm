@@ -1,0 +1,14 @@
+Police:  2  Sanitation: 3  Fire:  7
+Police:  2  Sanitation: 7  Fire:  3
+Police:  2  Sanitation: 4  Fire:  6
+Police:  2  Sanitation: 6  Fire:  4
+Police:  4  Sanitation: 1  Fire:  7
+Police:  4  Sanitation: 7  Fire:  1
+Police:  4  Sanitation: 2  Fire:  6
+Police:  4  Sanitation: 6  Fire:  2
+Police:  4  Sanitation: 3  Fire:  5
+Police:  4  Sanitation: 5  Fire:  3
+Police:  6  Sanitation: 1  Fire:  5
+Police:  6  Sanitation: 5  Fire:  1
+Police:  6  Sanitation: 2  Fire:  4
+Police:  6  Sanitation: 4  Fire:  2

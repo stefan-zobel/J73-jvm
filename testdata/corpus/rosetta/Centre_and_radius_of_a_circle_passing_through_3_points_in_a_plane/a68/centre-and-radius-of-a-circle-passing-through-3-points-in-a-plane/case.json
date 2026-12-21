@@ -1,0 +1,8 @@
+{
+ "task": "Centre and radius of a circle passing through 3 points in a plane",
+ "url": "https://rosettacode.org/wiki/Centre_and_radius_of_a_circle_passing_through_3_points_in_a_plane",
+ "name": "centre-and-radius-of-a-circle-passing-through-3-points-in-a-plane",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

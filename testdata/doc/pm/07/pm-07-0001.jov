@@ -1,0 +1,5 @@
+     TABLE MATRIX(1:20);
+        BEGIN
+        ITEM XCOORD U;
+        ITEM YCOORD U;
+        END

@@ -1,0 +1,12 @@
+      BEGIN
+      IF COUNT < 20;
+         GOTO L1;
+
+        (other statements appear here)
+
+L1:   IF SPEED > SMAX;
+         GOTO L2;
+
+        (other statements appear here)
+
+L2:   END

@@ -1,0 +1,10 @@
+{
+ "task": "Angles (geometric), normalization and conversion",
+ "url": "https://rosettacode.org/wiki/Angles_(geometric),_normalization_and_conversion",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Angles_geometric_normalization_and_conversion/a68/angles-geometric-normalization-and-conversion",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces the a68j output byte for byte. The a68j run computes with single-precision IEEE floats, as the default float type of this profile (24 bits) does, so the program uses F throughout; the page shows the output of a double-precision run. J73 has no array of procedures, so a CASE statement selects the conversion (4.4); the count of whole turns is a truncating conversion to S,T 31 (7.0)"
+}

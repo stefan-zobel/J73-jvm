@@ -1,0 +1,10 @@
+{
+ "task": "Four is magic",
+ "url": "https://rosettacode.org/wiki/Four_is_magic",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Four_is_magic/clu/golden-solutions/main",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte"
+}

@@ -1,0 +1,5 @@
+First 25 Smarandache primes:
+ 2 3 5 7 23 37 53 73 223 227 233 257 277 337 353 373 523 557 577 727 733 757 773 2237 2273
+  100th Smarandache prime: 33223
+ 1000th Smarandache prime: 3273527
+Largest Smarandache prime under 10000000: 7777753 (Smarandache prime 1903)

@@ -1,0 +1,3 @@
+POWER = FACTOR;        permitted
+
+FACTOR = POWER;        not permitted

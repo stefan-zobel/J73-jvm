@@ -1,0 +1,7 @@
+TYPE BT BLOCK
+  BEGIN
+  ITEM AA U;
+  ITEM CC U;
+  END
+ITEM XX U;
+XX = AA;

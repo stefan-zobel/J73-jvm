@@ -1,0 +1,10 @@
+BLOCK GETDATA;
+      BEGIN
+      ITEM NAME C 20 = 'J. JONES';
+      TABLE REPORT (1 : 4) = V(GOOD), 'B';
+            BEGIN
+            ITEM ATTITUDE STATUS (V(POOR), V(AVE),
+              V(GOOD));
+            ITEM GRADE C 1;
+            END
+      END

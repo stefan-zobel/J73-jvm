@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM SIERPINSKI;
+BEGIN
+  SIERP(4);
+
+  "Write the Sierpinski triangle of order SIZE, from the binomial coefficients mod 2"
+  PROC SIERP (SIZE);
+    BEGIN
+    ITEM SIZE S 15;
+    ITEM CC S 15;
+    FOR I : 0 BY 1 WHILE I <= SIZE * 4 - 1;
+      BEGIN
+      CC = 1;
+      PUTX(SYSOUT, SIZE * 4 - 1 - I);
+      FOR K : 0 BY 1 WHILE K <= I;
+        BEGIN
+        IF CC MOD 2 = 0;
+          PUTA(SYSOUT, '  ', 2);
+        ELSE
+          PUTA(SYSOUT, ' *', 2);
+        CC = CC * (I - K) / (K + 1);
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

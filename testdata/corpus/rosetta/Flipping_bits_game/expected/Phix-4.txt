@@ -1,0 +1,8 @@
+Enter number of rows(1..9):1
+Enter number of columns(1..26):1
+board:  A     target:  A
+      1 0            1 1
+moves taken 0, solveable in 1, enter your move (A..A or 1..1) or ?:1
+board:  A     target:  A
+      * 1            1 1
+Well done!

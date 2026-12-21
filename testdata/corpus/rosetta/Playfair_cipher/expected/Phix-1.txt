@@ -1,0 +1,14 @@
+Playfair keyword : Playfair example
+Option: J=I or no Q (J/Q) : Q
+The table to be used is :
+
+PLAYF
+IREXM
+BCDGH
+JKNOS
+TUVWZ
+
+The plain text : Hide the gold...in the TREESTUMP!!!!
+
+Encoded text is : BM ND ZB XD KY BE JV DM UI XM MN UV IF
+Decoded text is : HI DE TH EG OL DI NT HE TR E_ ES TU MP

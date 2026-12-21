@@ -1,0 +1,5 @@
+-44 / 0: caught division by zero!
+-44 / 5 is -8
+0 / 5 is 0
+0 / 0: caught division by zero!
+-2147483648 / -1: caught division by zero!

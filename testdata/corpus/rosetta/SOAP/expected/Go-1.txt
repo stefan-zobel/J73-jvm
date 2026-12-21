@@ -1,0 +1,6 @@
+Country Code  :  IE
+Vat Number    :  6388047V
+Request Date  :  2019-02-08+01:00
+Valid         :  true
+Name          :  GOOGLE IRELAND LIMITED
+Address       :  3RD FLOOR, GORDON HOUSE, BARROW STREET, DUBLIN 4

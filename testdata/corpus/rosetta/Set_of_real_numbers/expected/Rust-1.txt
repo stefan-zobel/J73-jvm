@@ -1,0 +1,16 @@
+Set (0, 1] ∪ [0, 2)
+- contains 0
+- contains 1
+- does not contain 2
+Set [0, 2) ∩ (1, 2]
+- does not contain 0
+- does not contain 1
+- does not contain 2
+Set [0, 3) − (0, 1)
+- contains 0
+- contains 1
+- contains 2
+Set [0, 3) − [0, 1]
+- does not contain 0
+- does not contain 1
+- contains 2

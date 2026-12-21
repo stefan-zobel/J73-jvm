@@ -1,0 +1,47 @@
+Using Float64IsInt with float64:
+                      Input  IsInt  Type
+                          0  true   float64 
+                         -0  true   float64 
+                         -2  true   float64 
+         -2.000000000000001  false  float64 
+                          5  true   float64 
+          7.333333333333333  false  float64 
+          3.141592653589793  false  float64 
+     -9.223372036854776e+18  true   float64 
+     1.8446744073709552e+19  true   float64 
+                     5e-324  false  float64 
+    1.7976931348623157e+308  true   float64 
+                        NaN  false  float64 
+                       +Inf  false  float64 
+                       -Inf  false  float64 
+
+Using Complex128IsInt with complex128:
+                      Input  IsInt  Type
+                     (3+0i)  true   complex128 
+                     (0+1i)  false  complex128 
+                     (0+0i)  true   complex128 
+                   (3.4+0i)  false  complex128 
+
+Using reflection:
+                      Input  IsInt  Type
+                      hello  false  string 
+    1.7976931348623157e+308  true   float64 
+                      9e100  true   string 
+                          0  true   *big.Float 
+                    1e-3000  false  *big.Float 
+                     (4+0i)  false  string (complex strings not parsed)
+                     (4+0i)  true   complex128 
+                        167  true   int32 or rune
+                         65  true   uint8 or byte
+                       5200  true   main.intbased 
+                     (5+0i)  true   main.complexbased 
+                     (5+1i)  false  main.complexbased 
+               842350779352  true   uintptr 
+                -2147483648  true   int 
+       18446744073709551615  true   uint64 
+  9999999999999999999999999  true   *big.Int 
+                        0/1  true   *big.Rat 
+                        2/3  false  *big.Rat 
+1111111111111111111111111/1  true   *big.Rat 
+                    12345/5  true   string 
+                        <…>  true   *main.customIntegerType 

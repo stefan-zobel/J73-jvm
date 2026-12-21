@@ -1,0 +1,1 @@
+first(gammagk(1.0)) = 1.0

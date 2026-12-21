@@ -1,0 +1,3 @@
+geohash for [51.433718, -0.214126], precision 2  = gc
+geohash for [51.433718, -0.214126], precision 9  = gcpue5hp4
+geohash for [57.649110, 10.407440], precision 11 = u4pruydqqvj

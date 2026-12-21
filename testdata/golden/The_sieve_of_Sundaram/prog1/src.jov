@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUNDARAM;
+BEGIN
+  "The sieve of Sundaram: the unmarked I give the odd primes 2I + 1. The marks are two-bit
+   entries of a tight table (2.1.2.2), so the 8000000 entries fit in 500000 words."
+  CONSTANT ITEM NN S 31 = 8000000;
+  TABLE MARK (1:8000000) T 2;
+    ITEM MK U 2;
+  TABLE LIST100 (1:100) S 31;
+  ITEM COUNT S 31;
+  ITEM LASTP S 31;
+  ITEM STEP S 31;
+  ITEM II S 31;
+  ITEM KK S 31;
+  FOR I : 1 BY 1 WHILE I <= NN;
+    MK(I) = 0;
+  FOR I : 4 BY 3 WHILE I <= NN;
+    MK(I) = 1;
+  COUNT = 0;
+  LASTP = 0;
+  STEP = 5;
+  FOR II : 1 BY 1 WHILE II <= NN AND LASTP = 0;
+    IF MK(II) = 0;
+      BEGIN
+      COUNT = COUNT + 1;
+      IF COUNT <= 100;
+        LIST100(COUNT) = 2 * II + 1;
+      ELSE IF COUNT = 1000000;
+        LASTP = 2 * II + 1;
+      END
+    ELSE IF MK(II) = 1 AND II > 4;
+      BEGIN
+      FOR KK : II + STEP BY STEP WHILE KK <= NN;
+        IF MK(KK) = 0;
+          MK(KK) = 2;
+      STEP = STEP + 2;
+      END
+  PUTA(SYSOUT, 'First 100 Sundaram primes:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 100;
+    BEGIN
+    PUTI(SYSOUT, LIST100(I), 3);
+    IF I MOD 10 = 0;
+      ENDREC(SYSOUT);
+    ELSE
+      PUTX(SYSOUT, 1);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The millionth Sundaram prime is ', 32);
+  PUTI(SYSOUT, LASTP, 0);
+  ENDREC(SYSOUT);
+END
+TERM

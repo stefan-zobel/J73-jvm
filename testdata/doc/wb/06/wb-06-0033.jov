@@ -1,0 +1,6 @@
+PROC RUNTIMER(ARG1);
+      BEGIN
+      ITEM ARG1 U;
+      FOR I:0 BY 1 WHILE I < ARG1**2;
+            CORRELATE(ARG1,I);
+      END

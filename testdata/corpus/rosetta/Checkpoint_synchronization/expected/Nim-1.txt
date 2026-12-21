@@ -1,0 +1,30 @@
+Sending order to start task number 1
+Worker 1: starting task number 1
+Worker 2: starting task number 1
+Worker 3: starting task number 1
+Worker 2: task number 1 terminated after 656 ms
+Worker 1: task number 1 terminated after 665 ms
+Worker 3: task number 1 terminated after 984 ms
+Sending order to start task number 2
+Worker 2: starting task number 2
+Worker 1: starting task number 2
+Worker 3: starting task number 2
+Worker 1: task number 2 terminated after 480 ms
+Worker 3: task number 2 terminated after 583 ms
+Worker 2: task number 2 terminated after 778 ms
+Sending order to start task number 3
+Worker 1: starting task number 3
+Worker 2: starting task number 3
+Worker 3: starting task number 3
+Worker 3: task number 3 terminated after 472 ms
+Worker 1: task number 3 terminated after 545 ms
+Worker 2: task number 3 terminated after 894 ms
+Sending order to start task number 4
+Worker 3: starting task number 4
+Worker 2: starting task number 4
+Worker 1: starting task number 4
+Worker 3: task number 4 terminated after 412 ms
+Worker 1: task number 4 terminated after 436 ms
+Worker 2: task number 4 terminated after 682 ms
+Sending stop order to workers.
+All workers stopped.

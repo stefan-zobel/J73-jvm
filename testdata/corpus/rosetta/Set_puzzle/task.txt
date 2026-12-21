@@ -1,0 +1,2 @@
+Set puzzle
+https://rosettacode.org/wiki/Set_puzzle

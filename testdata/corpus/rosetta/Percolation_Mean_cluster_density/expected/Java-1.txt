@@ -1,0 +1,22 @@
+This 15 by 15 grid contains 21 clusters:
+ A . . B B B . . C . D D . E .
+ . . F . B . G . C . . . E E E
+ . F F . B . . . C C . H . E .
+ F F . B B B . I . C C . . E .
+ . . . . . . . I . . . J . . K
+ . L . . M M . I . . N . . . K
+ O . . O . M . I I . . . . K K
+ O O O O O . I I . K K . . . K
+ . O . O . P . I . K . K K K K
+ . . Q . . . I I . K K K K K K
+ Q Q Q . . I I I I . . . . . K
+ Q . Q Q . . I . . . . R R . .
+ . . Q . I I I . . . . R . R R
+ . . Q . . I I . . . . R R R .
+ S S . T . . I I I . R R R . U
+
+ p = 0.5, iterations = 5
+ n =    10, simulation K = 0.094000
+ n =   100, simulation K = 0.070420
+ n =  1000, simulation K = 0.066056
+ n = 10000, simulation K = 0.065780

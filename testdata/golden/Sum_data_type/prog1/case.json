@@ -1,0 +1,10 @@
+{
+ "task": "Sum data type",
+ "url": "https://rosettacode.org/wiki/Sum_data_type",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sum_data_type/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

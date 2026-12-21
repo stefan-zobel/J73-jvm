@@ -1,0 +1,7 @@
+UPDATE INTEREST
+
+      FOR I : 0 TO 9;
+
+            RATE (I) = FACTOR (1 + RATE (I));
+
+END

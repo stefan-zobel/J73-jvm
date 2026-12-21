@@ -1,0 +1,19 @@
+Time limit (min) or 0 for none: 0.7
+Enter players' names. Separate by commas: Ann, Betty, Sam, Ron, Kim
+Ann, your move. The current word is city.  Your worddiff? cite
+Correct.
+Betty, your move. The current word is cite.  Your worddiff? kite
+Correct.
+Sam, your move. The current word is kite.  Your worddiff? kit
+Correct.
+Ron, your move. The current word is kit.  Your worddiff? sit
+Correct.
+Kim, your move. The current word is sit.  Your worddiff? it
+Wordiff choice incorrect. Player Kim exits game.
+Ann, your move. The current word is sit.  Your worddiff? site
+Correct.
+Betty, your move. The current word is site.  Your worddiff? mite
+Sorry, time was up. Timing ranks for remaining players:
+    Ron:     4.134 seconds average
+    Ann:     6.265 seconds average
+    Sam: 6.9189997 seconds average

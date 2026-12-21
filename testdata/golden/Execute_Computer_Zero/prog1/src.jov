@@ -1,0 +1,270 @@
+START !COMPOOL ('J73IO');
+PROGRAM COMPZERO;
+BEGIN
+  "An assembler and an emulator for Computer/zero: 32 bytes of memory, an
+   instruction is 3 bits of operation and 5 bits of address. The source
+   lines of the eight programs follow each other in SOURCE; FIRSTLINE gives
+   where each program starts."
+  TABLE OPCODES (0:7) C 3 = 'NOP', 'LDA', 'STA', 'ADD', 'SUB', 'BRZ', 'JMP', 'STP';
+  TABLE SOURCE (1:116) C 40 =
+    '        LDA   x',
+    '        ADD   y       ; accumulator = x + y',
+    '        STP',
+    'x:            2',
+    'y:            2',
+    'loop:   LDA   prodt',
+    '        ADD   x',
+    '        STA   prodt',
+    '        LDA   y',
+    '        SUB   one',
+    '        STA   y',
+    '        BRZ   done',
+    '        JMP   loop',
+    'done:   LDA   prodt   ; to display it',
+    '        STP',
+    'x:            8',
+    'y:            7',
+    'prodt:        0',
+    'one:          1',
+    'loop:   LDA   n',
+    '        STA   temp',
+    '        ADD   m',
+    '        STA   n',
+    '        LDA   temp',
+    '        STA   m',
+    '        LDA   count',
+    '        SUB   one',
+    '        BRZ   done',
+    '        STA   count',
+    '        JMP   loop',
+    'done:   LDA   n       ; to display it',
+    '        STP',
+    'm:            1',
+    'n:            1',
+    'temp:         0',
+    'count:        8       ; valid range: 1-11',
+    'one:          1',
+    'start:  LDA   load',
+    '        ADD   car     ; head of list',
+    '        STA   ldcar',
+    '        ADD   one',
+    '        STA   ldcdr   ; next CONS cell',
+    'ldcar:  NOP',
+    '        STA   value',
+    'ldcdr:  NOP',
+    '        BRZ   done    ; 0 stands for NIL',
+    '        STA   car',
+    '        JMP   start',
+    'done:   LDA   value   ; CAR of last CONS',
+    '        STP',
+    'load:   LDA   0',
+    'value:        0',
+    'car:          28',
+    'one:          1',
+    '                    ; order of CONS cells',
+    '                    ; in memory',
+    '                    ; does not matter',
+    '            6',
+    '            0       ; 0 stands for NIL',
+    '            2       ; (CADR ls)',
+    '            26      ; (CDDR ls) -- etc.',
+    '            5',
+    '            20',
+    '            3',
+    '            30',
+    '            1       ; value of (CAR ls)',
+    '            22      ; points to (CDR ls)',
+    '            4',
+    '            24',
+    'p:            0       ; NOP in first round',
+    'c:            0',
+    'start:  STP           ; wait for p''s move',
+    'pmove:  NOP',
+    '        LDA   pmove',
+    '        SUB   cmove',
+    '        BRZ   same',
+    '        LDA   pmove',
+    '        STA   cmove   ; tit for tat',
+    '        BRZ   cdeft',
+    '        LDA   c       ; p defected, c did not',
+    '        ADD   three',
+    '        STA   c',
+    '        JMP   start',
+    'cdeft:  LDA   p',
+    '        ADD   three',
+    '        STA   p',
+    '        JMP   start',
+    'same:   LDA   pmove',
+    '        STA   cmove   ; tit for tat',
+    '        LDA   p',
+    '        ADD   one',
+    '        ADD   pmove',
+    '        STA   p',
+    '        LDA   c',
+    '        ADD   one',
+    '        ADD   pmove',
+    '        STA   c',
+    '        JMP   start',
+    'cmove:        0       ; co-operate initially',
+    'one:          1',
+    'three:        3',
+    'LDA  3', 'SUB  4', 'STP  0', '     0', '     255',
+    'LDA  3', 'SUB  4', 'STP  0', '     0', '     1',
+    'LDA  3', 'ADD  4', 'STP  0', '     1', '     255';
+  TABLE FIRSTLINE (1:9) S 15 = 1, 6, 20, 38, 70, 102, 107, 112, 117;
+  TABLE NAMES (1:8) C 12 = '2+2', '7*8', 'fibonacci', 'linkedList', 'prisoner', '0-255',
+    '0-1', '1+255';
+  TABLE MEMORY (0:31) S 15;
+  TABLE LABELS (0:31) C 8;
+  TABLE WORDS (0:31, 1:4) C 8;
+  TABLE NWORDS (0:31) S 15;
+  ITEM NN S 15;
+  FOR X : 1 BY 1 WHILE X <= 8;
+    BEGIN
+    ASSEMBLE(FIRSTLINE(X), FIRSTLINE(X + 1) - 1);
+    NN = 12;
+    WHILE BYTE(NAMES(X), NN - 1, 1) = ' ';
+      NN = NN - 1;
+    PUTX(SYSOUT, 12 - NN);
+    PUTA(SYSOUT, NAMES(X), NN);
+    PUTA(SYSOUT, ': ', 2);
+    PUTI(SYSOUT, RUN, 3);
+    ENDREC(SYSOUT);
+    END
+
+  "AA modulo BB > 0, from 0 to BB - 1"
+  PROC MODP (AA, BB) S 15;
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    MODP = (AA MOD BB + BB) MOD BB;
+    END
+
+  "The address of the label WW, or the number WW"
+  PROC VALUE (WW) S 15;
+    BEGIN
+    ITEM WW C 8;
+    ITEM VV S 15;
+    FOR A : 0 BY 1 WHILE A <= 31;
+      IF LABELS(A) <> ' ' AND LABELS(A) = WW;
+        BEGIN
+        VALUE = A;
+        RETURN;
+        END
+    VV = 0;
+    FOR K : 0 BY 1 WHILE K < 8 AND BYTE(WW, K, 1) <> ' ';
+      FOR D : 0 BY 1 WHILE D <= 9;
+        IF BYTE('0123456789', D, 1) = BYTE(WW, K, 1);
+          VV = VV * 10 + D;
+    VALUE = VV;
+    END
+
+  "WORDS(AA), NWORDS(AA) and LABELS(AA): the statement in line LL, without
+   its comment and its label"
+  PROC STATEMENT (LL, AA);
+    BEGIN
+    ITEM LL C 40;
+    ITEM AA S 15;
+    ITEM LEN S 15;
+    ITEM WSTART S 15;
+    ITEM WLEN S 15;
+    ITEM WORD C 8;
+    LEN = 0;
+    WHILE LEN < 40 AND BYTE(LL, LEN, 1) <> ';';
+      LEN = LEN + 1;
+    NWORDS(AA) = 0;
+    LABELS(AA) = ' ';
+    WSTART = -1;
+    FOR I : 0 BY 1 WHILE I <= LEN;
+      IF I = LEN OR BYTE(LL, I, 1) = ' ';
+        BEGIN
+        IF WSTART >= 0;
+          BEGIN
+          WLEN = I - WSTART;
+          WORD = BYTE(LL, WSTART, WLEN);
+          IF NWORDS(AA) = 0 AND LABELS(AA) = ' ' AND BYTE(WORD, WLEN - 1, 1) = ':';
+            LABELS(AA) = BYTE(WORD, 0, WLEN - 1);
+          ELSE
+            BEGIN
+            NWORDS(AA) = NWORDS(AA) + 1;
+            WORDS(AA, NWORDS(AA)) = WORD;
+            END
+          WSTART = -1;
+          END
+        END
+      ELSE IF WSTART < 0;
+        WSTART = I;
+    END
+
+  "MEMORY: the program in the lines FROM to UPTO of SOURCE"
+  PROC ASSEMBLE (FROM, UPTO);
+    BEGIN
+    ITEM FROM S 15;
+    ITEM UPTO S 15;
+    ITEM OP S 15;
+    ITEM OPERAND S 15;
+    FOR A : 0 BY 1 WHILE A <= 31;
+      BEGIN
+      MEMORY(A) = 0;
+      LABELS(A) = ' ';
+      NWORDS(A) = 0;
+      END
+    FOR L : FROM BY 1 WHILE L <= UPTO;
+      STATEMENT(SOURCE(L), L - FROM);
+    FOR A : 0 BY 1 WHILE A <= UPTO - FROM;
+      IF NWORDS(A) > 0;
+        BEGIN
+        OP = -1;
+        FOR K : 0 BY 1 WHILE K <= 7;
+          IF OPCODES(K) = WORDS(A, 1);
+            OP = K;
+        IF OP < 0;
+          MEMORY(A) = VALUE(WORDS(A, 1)) MOD 256;
+        ELSE
+          BEGIN
+          OPERAND = 0;
+          IF NWORDS(A) > 1;
+            OPERAND = VALUE(WORDS(A, 2));
+          MEMORY(A) = OP * 32 + OPERAND MOD 32;
+          END
+        END
+    END
+
+  "Runs the program in MEMORY; the result is the accumulator at STP"
+  PROC RUN S 15;
+    BEGIN
+    ITEM ACC S 15;
+    ITEM PC S 15;
+    ITEM OP S 15;
+    ITEM ADDR S 15;
+    ACC = 0;
+    PC = 0;
+    WHILE TRUE;
+      BEGIN
+      OP = MEMORY(PC) / 32;
+      ADDR = MEMORY(PC) MOD 32;
+      PC = (PC + 1) MOD 32;
+      IF OP = 1;
+        ACC = MEMORY(ADDR);
+      ELSE IF OP = 2;
+        MEMORY(ADDR) = ACC;
+      ELSE IF OP = 3;
+        ACC = MODP(ACC + MEMORY(ADDR), 256);
+      ELSE IF OP = 4;
+        ACC = MODP(ACC - MEMORY(ADDR), 256);
+      ELSE IF OP = 5;
+        BEGIN
+        IF ACC = 0;
+          PC = ADDR;
+        END
+      ELSE IF OP = 6;
+        PC = ADDR;
+      ELSE IF OP = 7;
+        BEGIN
+        RUN = ACC;
+        RETURN;
+        END
+      END
+    END
+END
+TERM

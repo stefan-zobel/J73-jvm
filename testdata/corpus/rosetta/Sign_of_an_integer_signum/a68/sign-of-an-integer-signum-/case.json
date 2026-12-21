@@ -1,0 +1,8 @@
+{
+ "task": "Sign of an integer (signum)",
+ "url": "https://rosettacode.org/wiki/Sign_of_an_integer_(signum)",
+ "name": "sign-of-an-integer-signum-",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

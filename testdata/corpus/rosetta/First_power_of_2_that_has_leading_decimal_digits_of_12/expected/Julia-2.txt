@@ -1,0 +1,6 @@
+With L = 12 and n = 1, p(L, n) = 7
+With L = 12 and n = 2, p(L, n) = 80
+With L = 123 and n = 45, p(L, n) = 12,710
+With L = 123 and n = 12345, p(L, n) = 3,510,491
+With L = 123 and n = 678910, p(L, n) = 193,060,223
+  1.462 s (752 allocations: 32.19 KiB)

@@ -1,0 +1,16 @@
+Color { r: 4, g: 43, b: 0 }
+Color { r: 12, g: 48, b: 0 }
+Color { r: 22, g: 67, b: 0 }
+Color { r: 52, g: 99, b: 3 }
+Color { r: 54, g: 129, b: 2 }
+Color { r: 63, g: 140, b: 3 }
+Color { r: 67, g: 142, b: 6 }
+Color { r: 71, g: 145, b: 11 }
+Color { r: 80, g: 145, b: 9 }
+Color { r: 100, g: 145, b: 9 }
+Color { r: 96, g: 152, b: 21 }
+Color { r: 110, g: 151, b: 54 }
+Color { r: 133, g: 182, b: 36 }
+Color { r: 167, g: 200, b: 61 }
+Color { r: 176, g: 207, b: 98 }
+Color { r: 201, g: 218, b: 184 }

@@ -1,0 +1,2 @@
+Sierpinski carpet
+https://rosettacode.org/wiki/Sierpinski_carpet

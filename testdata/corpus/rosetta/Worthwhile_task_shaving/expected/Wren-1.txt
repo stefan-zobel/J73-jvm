@@ -1,0 +1,12 @@
+                                  HOW OFTEN YOU DO THE TASK                                  
+SHAVED OFF   | 50/DAY       5/DAY        DAILY        WEEKLY       MONTHLY      YEARLY      
+---------------------------------------------------------------------------------------------
+1 SECOND     | 1 DAY        2 HOURS      30 MINUTES   4 MINUTES    1 MINUTE     5 SECONDS    
+5 SECONDS    | 5 DAYS       12 HOURS     2 HOURS      21 MINUTES   5 MINUTES    25 SECONDS   
+30 SECONDS   | 4 WEEKS      3 DAYS       15 HOURS     2 HOURS      30 MINUTES   2 MINUTES    
+1 MINUTE     | 2 MONTHS     6 DAYS       1 DAY        4 HOURS      1 HOUR       5 MINUTES    
+5 MINUTES    | 10 MONTHS    4 WEEKS      6 DAYS       21 HOURS     5 HOURS      25 MINUTES   
+30 MINUTES   |              6 MONTHS     5 WEEKS      5 DAYS       1 DAY        2 HOURS      
+1 HOUR       |                           2 MONTHS     10 DAYS      2 DAYS       5 HOURS      
+6 HOURS      |                                        2 MONTHS     2 WEEKS      1 DAY        
+1 DAY        |                                        8 MONTHS     8 WEEKS      5 DAYS       

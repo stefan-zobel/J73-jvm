@@ -1,0 +1,10 @@
+{
+ "task": "Sign of an integer (signum)",
+ "url": "https://rosettacode.org/wiki/Sign_of_an_integer_(signum)",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sign_of_an_integer_signum/a68/sign-of-an-integer-signum-",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with the intrinsic function SGN (6.3.7) instead of a procedure; reproduces its output byte for byte"
+}

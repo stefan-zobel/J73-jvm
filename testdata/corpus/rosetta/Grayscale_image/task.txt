@@ -1,0 +1,2 @@
+Grayscale image
+https://rosettacode.org/wiki/Grayscale_image

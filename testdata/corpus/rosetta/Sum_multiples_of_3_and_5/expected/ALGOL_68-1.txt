@@ -1,0 +1,2 @@
+Sum of multiples of 3 and 5 below 1000: 233168
+Sum of multiples of 3 and 5 below 1e20: 2333333333333333333316666666666666666668

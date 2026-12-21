@@ -1,0 +1,4 @@
+TYPE XX TABLE;
+      ITEM XX1 U;
+TABLE YY XX;
+      ... (* XX *) (YY) ...

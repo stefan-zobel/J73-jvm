@@ -1,0 +1,3 @@
+Count of prime pairs from 1 to 1 billion: 3,424,506
+Count of a form of prime quads from 1 to 1 million: 166
+Count of a form of prime octets from 1 to 1 million: 3

@@ -1,0 +1,10 @@
+I'm thinking of a number between 1 and 10.
+Try to guess it! 
+1
+That's not my number. 
+Try another guess!
+2
+That's not my number. 
+Try another guess!
+3
+You have won! 

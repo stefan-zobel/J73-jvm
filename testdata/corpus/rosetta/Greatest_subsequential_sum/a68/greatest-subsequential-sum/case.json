@@ -1,0 +1,8 @@
+{
+ "task": "Greatest subsequential sum",
+ "url": "https://rosettacode.org/wiki/Greatest_subsequential_sum",
+ "name": "greatest-subsequential-sum",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

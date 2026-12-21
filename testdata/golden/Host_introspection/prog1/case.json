@@ -1,0 +1,10 @@
+{
+ "task": "Host introspection",
+ "url": "https://rosettacode.org/wiki/Host_introspection",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Host_introspection/expected/ALGOL_68-3.txt",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "Prints the third ALGOL 68 output of the task page byte for byte, which shows a host with 8-bit characters and 32-bit integers, as the j73-32 profile is. The values come from BITSIZE and BYTESIZE applied to type names (6.3.8): C 1 has BITSINBYTE bits, and S without a size has INTPRECISION + 1 bits (2.1.1.1). Under the 16-bit profiles the program prints other sizes"
+}

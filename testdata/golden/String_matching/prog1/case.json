@@ -1,0 +1,10 @@
+{
+ "task": "String matching",
+ "url": "https://rosettacode.org/wiki/String_matching",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_matching/a68/string-matching",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The prefix and suffix tests compare BYTE results (6.3.4); FIND replaces string_in_string and counts positions from 1"
+}

@@ -1,0 +1,15 @@
+Is violet greater than indigo?  (Y/N) =>  y
+Is red greater than blue?  (Y/N) =>  n
+Is green greater than yellow?  (Y/N) =>  y
+Is violet greater than orange?  (Y/N) =>  y
+Is indigo greater than orange?  (Y/N) =>  y
+Is orange greater than red?  (Y/N) =>  y
+Is orange greater than yellow?  (Y/N) =>  n
+Is yellow greater than indigo?  (Y/N) =>  n
+Is indigo greater than blue?  (Y/N) =>  y
+Is yellow greater than blue?  (Y/N) =>  n
+Is indigo greater than green?  (Y/N) =>  y
+Is blue greater than green?  (Y/N) =>  y
+Is yellow greater than green?  (Y/N) =>  n
+Is indigo greater than violet?  (Y/N) =>  n
+Sorted: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]. Total requests: 14.

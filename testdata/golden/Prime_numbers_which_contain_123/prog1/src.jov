@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRIMES123;
+BEGIN
+  "The primes that contain the digits 123: those below 100000 are listed ten to a line, and
+   those below 1000000 are counted. A sieve marks the primes; the digits 123 are found by
+   looking at the number modulo 1000 after each division by ten."
+  TABLE PRIME (2:999999) B 1;
+  ITEM NUMBER S 31;
+  ITEM MULTIPLE S 31;
+  ITEM COUNT S 31 = 0;
+
+  FOR NUMBER : 2 BY 1 WHILE NUMBER <= 999999;
+    PRIME(NUMBER) = TRUE;
+  FOR NUMBER : 2 BY 1 WHILE NUMBER * NUMBER <= 999999;
+    IF PRIME(NUMBER);
+      FOR MULTIPLE : NUMBER * NUMBER BY NUMBER WHILE MULTIPLE <= 999999;
+        PRIME(MULTIPLE) = FALSE;
+  FOR NUMBER : 2 BY 1 WHILE NUMBER <= 999999;
+    IF PRIME(NUMBER) AND CONTAINS123(NUMBER);
+      BEGIN
+      COUNT = COUNT + 1;
+      IF NUMBER < 100000;
+        BEGIN
+        PUTI(SYSOUT, NUMBER, 7);
+        IF COUNT MOD 10 = 0;
+          ENDREC(SYSOUT);
+        END
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'There are ', 10);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' primes that contain ''123'' below 1,000,000.', 0);
+  ENDREC(SYSOUT);
+
+  PROC CONTAINS123(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM REST S 31;
+    CONTAINS123 = FALSE;
+    REST = VALUE;
+    WHILE REST >= 123;
+      BEGIN
+      IF REST MOD 1000 = 123;
+        CONTAINS123 = TRUE;
+      REST = REST / 10;
+      END
+  END
+END
+TERM

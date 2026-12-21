@@ -1,0 +1,11 @@
+TABLE ROSTER (1 : 5, 1 : 5) = 10 (, , 16);
+
+      BEGIN
+
+      ITEM NAME C 20;
+
+      ITEM S'S'N C 9;
+
+      ITEM AGE U 7;
+
+      END

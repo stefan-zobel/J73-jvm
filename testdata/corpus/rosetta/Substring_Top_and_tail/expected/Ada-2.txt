@@ -1,0 +1,4 @@
+Full String:   "upraisers"
+Without_First: "praisers"
+Without_Last:  "upraiser"
+Without_Both:  "praiser"

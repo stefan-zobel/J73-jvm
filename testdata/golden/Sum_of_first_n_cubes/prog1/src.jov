@@ -1,0 +1,18 @@
+START !COMPOOL ('J73IO');
+PROGRAM CUBESUMS;
+BEGIN
+  "The sums of the first n cubes for n = 1 .. 50, five to a line, each right-justified in
+   eight columns. A loop letter would take the type of its initial value 0, which is too small
+   for the cubes under a 16-bit profile (4.2), so the loop runs over the item BASE."
+  ITEM SUM S 31 = 0;
+  ITEM BASE S 31;
+
+  FOR BASE : 0 BY 1 WHILE BASE <= 49;
+    BEGIN
+    SUM = SUM + BASE ** 3;
+    PUTI(SYSOUT, SUM, 8);
+    IF BASE MOD 5 = 4;
+      ENDREC(SYSOUT);
+    END
+END
+TERM

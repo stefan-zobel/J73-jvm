@@ -1,0 +1,20 @@
+PROC VERIFY(TAB,SUB1,SUB2:SUM);
+      BEGIN
+      TABLE TAB(*);
+            ITEM TABENT F;
+      PROC SUB1;
+            BEGIN
+            END
+      PROC SUB2;
+            BEGIN
+            END
+      ITEM SUM F;
+      SUM = 0.0;
+      FOR I:LBOUND(TAB,0) BY 1 WHILE I <= UBOUND(TAB,0);
+            BEGIN
+            IF TABENT(I) <THRESHOLD;
+                  SUB1;
+            SUM = SUM + TABENT(I)**2;
+            IF SUM > MAXSUM;
+                  SUB2;
+            END

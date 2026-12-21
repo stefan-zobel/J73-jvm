@@ -1,0 +1,7 @@
+TABLE COMMUNICATIONLINK (10) W 2 = 11(1,1,21,);
+      BEGIN
+      ITEM CODE U POS(0, 0);
+      ITEM ID U 3 POS(0, 1);
+      ITEM RANGE S 11 POS(3,1);
+      ITEM RATE A 6,4 POS(3,1);
+      END

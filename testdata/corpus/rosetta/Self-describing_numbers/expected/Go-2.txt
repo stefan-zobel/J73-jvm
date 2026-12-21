@@ -1,0 +1,10 @@
+The self-describing numbers are:
+1210 (in 0.0 secs)
+2020 (in 0.0 secs)
+21200 (in 0.0 secs)
+3211000 (in 0.0 secs)
+42101000 (in 0.2 secs)
+521001000 (in 2.5 secs)
+6210001000 (in 29.9 secs)
+
+Took 43.0 secs overall

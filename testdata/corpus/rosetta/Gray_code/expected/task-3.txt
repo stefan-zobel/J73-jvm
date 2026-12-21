@@ -1,0 +1,4 @@
+b[0] = g[0]
+
+for other bits:
+b[i] = g[i] xor b[i-1]

@@ -1,0 +1,4 @@
+Situation A produces 55.6% deaths
+Situation B produces 58.2% deaths
+Situation C produces 55.7% deaths
+Situation D produces 49.7% deaths

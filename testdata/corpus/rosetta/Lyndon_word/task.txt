@@ -1,0 +1,2 @@
+Lyndon word
+https://rosettacode.org/wiki/Lyndon_word

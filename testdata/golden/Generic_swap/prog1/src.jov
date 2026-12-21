@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM GENSWAP;
+BEGIN
+  "A generic swap: each define-call SWAPPER(name, type) expands to a swap procedure for one
+   type (2.4, 2.4.1). Both parameters are output parameters bound by reference (3.3)."
+  DEFINE SWAPPER(N, T) "PROC !N(: BYREF AA, BYREF BB);
+                          BEGIN
+                          ITEM AA !T;
+                          ITEM BB !T;
+                          ITEM TMP !T;
+                          TMP = AA;
+                          AA = BB;
+                          BB = TMP;
+                          END";
+  ITEM V1 C 20 = 'Francis Gary Powers';
+  ITEM V2 C 20 = 'Vilyam Fisher';
+  ITEM I1 S 15 = 1;
+  ITEM I2 S 15 = 2;
+
+  SWAPC(: V1, V2);
+  PUTA(SYSOUT, 'v1: ', 4);
+  PUTA(SYSOUT, V1, 0);
+  PUTA(SYSOUT, ', v2: ', 6);
+  PUTA(SYSOUT, V2, 0);
+  ENDREC(SYSOUT);
+  SWAPI(: I1, I2);
+  PUTA(SYSOUT, 'i1: ', 4);
+  PUTI(SYSOUT, I1, 0);
+  PUTA(SYSOUT, ', i2: ', 6);
+  PUTI(SYSOUT, I2, 0);
+  ENDREC(SYSOUT);
+
+  SWAPPER(SWAPC, C 20)
+  SWAPPER(SWAPI, S 15)
+END
+TERM

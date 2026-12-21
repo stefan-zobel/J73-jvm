@@ -1,0 +1,4 @@
+http%3A%2F%2Ffoo%20bar%2F
+mailto%3A%22Ivan%20Aim%22%20%3Civan%2Eaim%40email%2Ecom%3E
+mailto%3A%22Irma%20User%22%20%3Cirma%2Euser%40mail%2Ecom%3E
+http%3A%2F%2Ffoo%2Ebar%2Ecom%2F%7Euser%2Dname%2F%5Fsubdir%2F%2A%7E%2Ehtml

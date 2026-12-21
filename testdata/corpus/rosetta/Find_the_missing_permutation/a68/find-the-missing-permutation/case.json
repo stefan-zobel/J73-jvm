@@ -1,0 +1,8 @@
+{
+ "task": "Find the missing permutation",
+ "url": "https://rosettacode.org/wiki/Find_the_missing_permutation",
+ "name": "find-the-missing-permutation",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

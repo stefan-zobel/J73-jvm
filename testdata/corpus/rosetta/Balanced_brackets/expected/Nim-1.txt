@@ -1,0 +1,10 @@
+'' is balanced
+'][' is not balanced
+'][[]' is not balanced
+'[][[]]' is balanced
+'[[]][][]' is balanced
+']][][[[][]' is not balanced
+'][]][][][[][' is not balanced
+'[[[[[[]]]][]]]' is balanced
+'][[][]]]][[[[][]' is not balanced
+'][][][][][[][[]]][' is not balanced

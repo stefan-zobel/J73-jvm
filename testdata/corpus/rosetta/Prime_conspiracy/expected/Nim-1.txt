@@ -1,0 +1,62 @@
+10000 first primes. Transitions prime (mod 10) → next-prime (mod 10).
+1 → 1    Count:     365     Frequency: 3.65%
+1 → 3    Count:     833     Frequency: 8.33%
+1 → 7    Count:     889     Frequency: 8.89%
+1 → 9    Count:     397     Frequency: 3.97%
+2 → 3    Count:       1     Frequency: 0.01%
+3 → 1    Count:     529     Frequency: 5.29%
+3 → 3    Count:     324     Frequency: 3.24%
+3 → 5    Count:       1     Frequency: 0.01%
+3 → 7    Count:     754     Frequency: 7.54%
+3 → 9    Count:     907     Frequency: 9.07%
+5 → 7    Count:       1     Frequency: 0.01%
+7 → 1    Count:     655     Frequency: 6.55%
+7 → 3    Count:     722     Frequency: 7.22%
+7 → 7    Count:     323     Frequency: 3.23%
+7 → 9    Count:     808     Frequency: 8.08%
+9 → 1    Count:     935     Frequency: 9.35%
+9 → 3    Count:     635     Frequency: 6.35%
+9 → 7    Count:     541     Frequency: 5.41%
+9 → 9    Count:     379     Frequency: 3.79%
+
+1000000 first primes. Transitions prime (mod 10) → next-prime (mod 10).
+1 → 1    Count:   42853     Frequency: 4.29%
+1 → 3    Count:   77475     Frequency: 7.75%
+1 → 7    Count:   79453     Frequency: 7.95%
+1 → 9    Count:   50153     Frequency: 5.02%
+2 → 3    Count:       1     Frequency: 0.00%
+3 → 1    Count:   58255     Frequency: 5.83%
+3 → 3    Count:   39668     Frequency: 3.97%
+3 → 5    Count:       1     Frequency: 0.00%
+3 → 7    Count:   72827     Frequency: 7.28%
+3 → 9    Count:   79358     Frequency: 7.94%
+5 → 7    Count:       1     Frequency: 0.00%
+7 → 1    Count:   64230     Frequency: 6.42%
+7 → 3    Count:   68595     Frequency: 6.86%
+7 → 7    Count:   39603     Frequency: 3.96%
+7 → 9    Count:   77586     Frequency: 7.76%
+9 → 1    Count:   84596     Frequency: 8.46%
+9 → 3    Count:   64371     Frequency: 6.44%
+9 → 7    Count:   58130     Frequency: 5.81%
+9 → 9    Count:   42843     Frequency: 4.28%
+
+100000000 first primes. Transitions prime (mod 10) → next-prime (mod 10).
+1 → 1    Count: 4623041     Frequency: 4.62%
+1 → 3    Count: 7429438     Frequency: 7.43%
+1 → 7    Count: 7504612     Frequency: 7.50%
+1 → 9    Count: 5442344     Frequency: 5.44%
+2 → 3    Count:       1     Frequency: 0.00%
+3 → 1    Count: 6010981     Frequency: 6.01%
+3 → 3    Count: 4442561     Frequency: 4.44%
+3 → 5    Count:       1     Frequency: 0.00%
+3 → 7    Count: 7043695     Frequency: 7.04%
+3 → 9    Count: 7502896     Frequency: 7.50%
+5 → 7    Count:       1     Frequency: 0.00%
+7 → 1    Count: 6373982     Frequency: 6.37%
+7 → 3    Count: 6755195     Frequency: 6.76%
+7 → 7    Count: 4439355     Frequency: 4.44%
+7 → 9    Count: 7431870     Frequency: 7.43%
+9 → 1    Count: 7991431     Frequency: 7.99%
+9 → 3    Count: 6372940     Frequency: 6.37%
+9 → 7    Count: 6012739     Frequency: 6.01%
+9 → 9    Count: 4622916     Frequency: 4.62%

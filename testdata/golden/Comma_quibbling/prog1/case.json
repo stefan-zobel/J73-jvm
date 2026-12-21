@@ -1,0 +1,10 @@
+{
+ "task": "Comma quibbling",
+ "url": "https://rosettacode.org/wiki/Comma_quibbling",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Comma_quibbling/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The four word lists are slices of one table"
+}

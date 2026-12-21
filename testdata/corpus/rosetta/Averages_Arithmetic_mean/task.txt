@@ -1,0 +1,2 @@
+Averages/Arithmetic mean
+https://rosettacode.org/wiki/Averages/Arithmetic_mean

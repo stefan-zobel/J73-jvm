@@ -1,0 +1,2 @@
+Seven-sided dice from five-sided dice
+https://rosettacode.org/wiki/Seven-sided_dice_from_five-sided_dice

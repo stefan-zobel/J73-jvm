@@ -1,0 +1,11 @@
+Input?  riG   rePEAT copies  put mo   rest    types   fup.    6       poweRin
+
+User words: riG   rePEAT copies  put mo   rest    types   fup.    6       poweRin    
+Full words: RIGHT REPEAT *error* PUT MOVE RESTORE *error* *error* *error* POWERINPUT 
+
+Input? 
+
+User words: 
+Full words: 
+
+Input? 

@@ -1,0 +1,12 @@
+The first 20 primes are: {2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71}
+The primes between 100 and 150 are: {101,103,107,109,113,127,131,137,139,149}
+There are 30 primes between 7700 and 8000.
+The 10th prime is : 29
+The 100th prime is : 541
+The 1,000th prime is : 7919
+The 10,000th prime is : 104729
+The 100,000th prime is : 1299709
+The 1,000,000th prime is : 15485863
+The 10,000,000th prime is : 179424673
+The 100,000,000th prime is : 2038074743
+"16.3s"

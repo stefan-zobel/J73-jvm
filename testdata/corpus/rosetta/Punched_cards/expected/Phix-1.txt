@@ -1,0 +1,31 @@
+ ________________________________________________________________________________.
+/x           xxxxxxxxx                        xxxxxx                             |
+| x                   xxxxxxxxx                    xxxxxxx                       |
+|  x                           xxxxxxxxx                  xxxxxx                 |
+|   x        x        x        x                                                 |
+|    x        x        x        x       x     x     x     x                      |
+|     x        x        x        x       x     x     x     x                     |
+|      x        x        x        x       x     x     x     x                    |
+|       x        x        x        x       x     x     x     x                   |
+|        x        x        x        x       x     x     x     x                  |
+|         x        x        x        x       x           x     x                 |
+|          x        x        x        x xxxxxxxxxxx xxxxxxxxxxxx                 |
+|           x        x        x        x                                         |
+|                                                                                |
+|________________________________________________________________________________|
+Hello World!
+ ________________________________________________________________________________.
+/x   x   xxxxx  xxxxx x                                                          |
+|xxxx      xxx  xxx   x x                                                        |
+| xxx  x  x    x   x x                                                           |
+|     x                                                                          |
+|   x                x                                                           |
+|  x   x   xx     x                                                              |
+| x                x                                                             |
+|    x    x           x x                                                        |
+|            x xx                                                                |
+|x      x           x  x                                                         |
+|    x xxx          xx xx                                                        |
+|                x                                                               |
+|                                                                                |
+|________________________________________________________________________________|

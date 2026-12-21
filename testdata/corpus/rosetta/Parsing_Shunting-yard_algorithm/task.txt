@@ -1,0 +1,2 @@
+Parsing/Shunting-yard algorithm
+https://rosettacode.org/wiki/Parsing/Shunting-yard_algorithm

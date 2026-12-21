@@ -1,0 +1,3 @@
+Maximal cliques:
+D, E, F
+A, C, B

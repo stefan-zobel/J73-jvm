@@ -1,0 +1,2 @@
+% go run tapefile.go -data "Hello World" -gzip | tar -tvzf -
+-rw-rw----  0 guest  guest      11 11 Aug 13:42 TAPE.FILE

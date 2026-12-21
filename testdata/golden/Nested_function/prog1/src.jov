@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM NESTEDFN;
+BEGIN
+  "MAKEITEM is nested in MAKELIST and uses its parameter SEP and its item COUNTER (3.1)"
+  MAKELIST('. ');
+
+  PROC MAKELIST(SEP);
+    BEGIN
+    ITEM SEP C 2;
+    ITEM COUNTER S 15;
+    COUNTER = 0;
+    MAKEITEM('first');
+    MAKEITEM('second');
+    MAKEITEM('third');
+
+    PROC MAKEITEM(NAME);
+      BEGIN
+      ITEM NAME C 10;
+      COUNTER = COUNTER + 1;
+      PUTI(SYSOUT, COUNTER, 0);
+      PUTA(SYSOUT, SEP, 2);
+      PUTA(SYSOUT, NAME, 0);
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

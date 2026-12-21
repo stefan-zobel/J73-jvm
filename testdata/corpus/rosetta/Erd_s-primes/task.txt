@@ -1,0 +1,2 @@
+Erdős-primes
+https://rosettacode.org/wiki/Erdős-primes

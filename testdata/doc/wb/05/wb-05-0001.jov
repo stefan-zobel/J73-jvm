@@ -1,0 +1,2 @@
+[CONSTANT] item name { type-description } [item-preset];
+                     { item-type-name   }

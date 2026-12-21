@@ -1,0 +1,19 @@
+public final class Ref {
+    static int argn(String[] a, int dflt) {
+        return a.length >= 1 ? Integer.parseInt(a[0]) : dflt;
+    }
+
+    public static void main(String[] args) {
+        long t0 = System.nanoTime();
+        run(args);
+        System.err.printf(java.util.Locale.ROOT, "ref.timing run %.1f ms%n", (System.nanoTime() - t0) / 1e6);
+    }
+
+    static int fib(int n) {
+        return n < 2 ? n : fib(n - 1) + fib(n - 2);
+    }
+
+    static void run(String[] a) {
+        System.out.println(fib(argn(a, 32)));
+    }
+}

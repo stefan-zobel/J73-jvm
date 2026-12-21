@@ -1,0 +1,5 @@
+Date: 29/12/2004, Rejects:  1, Accepts: 23, Line total:  56.300, Average  2.448
+Date: 30/12/2004, Rejects:  1, Accepts: 23, Line total:  65.300, Average  2.839
+Date: 31/12/2004, Rejects:  1, Accepts: 23, Line total:  47.300, Average  2.057
+Average: 10.497 (of 129403 readings)
+Maximum run of 589 consecutive false readings starting: 09/02/1993

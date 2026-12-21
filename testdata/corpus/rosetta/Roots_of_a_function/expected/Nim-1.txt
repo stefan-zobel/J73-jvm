@@ -1,0 +1,3 @@
+Root found near 0.00000
+Root found near 1.00000
+Root found near 2.00000

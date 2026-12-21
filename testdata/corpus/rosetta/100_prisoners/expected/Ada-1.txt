@@ -1,0 +1,2 @@
+Optimal Strategy = 31.80%
+Random Strategy =  0.00%

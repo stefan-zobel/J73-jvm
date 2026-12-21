@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM TAUPROG;
+BEGIN
+  FOR N : 1 BY 1 WHILE N <= 100;
+    BEGIN
+    PUTI(SYSOUT, TAU(N), 3);
+    IF N MOD 20 = 0;
+      ENDREC(SYSOUT);
+    END
+
+  "The number of divisors of NN"
+  PROC TAU (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    ITEM RR S 15;
+    ITEM TOTAL S 15;
+    ITEM PP S 15;
+    ITEM COUNT S 15;
+    RR = NN;
+    TOTAL = 1;
+    WHILE RR MOD 2 = 0;
+      BEGIN
+      TOTAL = TOTAL + 1;
+      RR = RR / 2;
+      END
+    PP = 3;
+    WHILE PP * PP <= RR;
+      BEGIN
+      COUNT = 1;
+      WHILE RR MOD PP = 0;
+        BEGIN
+        COUNT = COUNT + 1;
+        RR = RR / PP;
+        END
+      TOTAL = TOTAL * COUNT;
+      PP = PP + 2;
+      END
+    IF RR > 1;
+      TOTAL = TOTAL * 2;
+    TAU = TOTAL;
+    END
+END
+TERM

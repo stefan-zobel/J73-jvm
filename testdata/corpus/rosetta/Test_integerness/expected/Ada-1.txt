@@ -1,0 +1,12 @@
+ 1 is integer? TRUE
+ 1.00000E+00 is integer? TRUE
+ 1.50000E+00 is integer? FALSE
+ 1 is integer? TRUE
+ 1.000 is integer? TRUE
+ 1.500 is integer? FALSE
+
+(RE =>  1.00000E+00,
+ IM =>  0.00000E+00) is integer? TRUE
+
+(RE =>  1.00000E+00,
+ IM =>  1.00000E+00) is integer? FALSE

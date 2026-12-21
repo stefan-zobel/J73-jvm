@@ -1,0 +1,1 @@
+BenchmarkBruteForce         1000           2687946 ns/op          550568 B/op       7560 allocs/op

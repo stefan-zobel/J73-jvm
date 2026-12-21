@@ -1,0 +1,17 @@
+Exercise nil objects:
+panic: runtime error: index out of range
+panic: runtime error: invalid memory address or nil pointer dereference
+panic: runtime error: invalid memory address or nil pointer dereference
+i is nil interface
+panic: interface conversion: interface is nil, not interface { main.m() }
+panic: runtime error: assignment to entry in nil map
+panic: runtime error: close of nil channel
+
+Exercise objects after initialization:
+s[0] = 0
+*p = 0
+function call
+i has method m
+method call
+m[0] = 0
+channel closed

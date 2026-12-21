@@ -1,0 +1,13 @@
+1990-01-01  Reject:  2  Accept: 22  Average:  26.818
+1990-01-02  Reject:  0  Accept: 24  Average:  17.083
+1990-01-03  Reject:  0  Accept: 24  Average:  58.958
+1990-01-04  Reject:  0  Accept: 24  Average:  75.000
+1990-01-05  Reject:  0  Accept: 24  Average:  47.083
+...
+File:     readings.txt
+Total:    1358393.400
+Readings: 129403
+Average:  10.497
+
+Maximum number of consecutive bad readings is 589
+Ends on date 1993-03-05

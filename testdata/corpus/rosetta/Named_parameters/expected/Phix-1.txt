@@ -1,0 +1,3 @@
+fourdays = 4 days
+wrong = 0s
+shift = 7 hours

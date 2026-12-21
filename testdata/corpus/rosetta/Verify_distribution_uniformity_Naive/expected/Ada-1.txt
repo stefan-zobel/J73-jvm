@@ -1,0 +1,13 @@
+7
+1000
+3 
+Buckets: 7, Expected: 1000, Margin: 3
+Bucket 1: 1006 (passed)
+Bucket 2: 1030 (passed)
+Bucket 3: 997 (passed)
+Bucket 4: 985 (passed)
+Bucket 5: 976 (passed)
+Bucket 6: 1024 (passed)
+Bucket 7: 982 (passed)
+
+Test Passed? (TRUE)

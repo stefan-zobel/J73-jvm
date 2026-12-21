@@ -1,0 +1,45 @@
+   1 :                         1                              1 prime (proper rule)
+   2 :                         2                              2 prime (proper rule)
+   3 :                       2^2                              4 prime (proper rule)
+   4 :                       2*3                              6 2^k (made up rule)
+   5 :                       2^4                             16 prime (proper rule)
+   6 :                     2^2*3                             12 2^k*3 (made up rule)
+   7 :                       2^6                             64 prime (proper rule)
+   8 :                     2^3*3                             24 2^k (made up rule)
+   9 :                   2^2*3^2                             36 general (proper rule)
+  10 :                     2^4*3                             48 general (proper rule)
+  11 :                      2^10                           1024 prime (proper rule)
+  12 :                   2^2*3*5                             60 2^k*3 (made up rule)
+  13 :                      2^12                           4096 prime (proper rule)
+  14 :                     2^6*3                            192 general (proper rule)
+  15 :                   2^4*3^2                            144 general (proper rule)
+ 249 :                  2^82*3^2    43521<-- 16 digits -->22336 general (proper rule)
+ 250 :             2^4*3^4*5^4*7                        5670000 general (proper rule)
+ 499 :                     2^498   81834<-- 140 digits -->97344 prime (proper rule)
+ 500 :          2^4*3^4*5^4*7*11                       62370000 general (proper rule)
+ 749 :                 2^106*3^6    59143<-- 25 digits -->22656 general (proper rule)
+ 750 :        2^4*3^4*5^4*7^2*11                      436590000 general (proper rule)
+ 999 :          2^36*3^2*5^2*7^2                757632231014400 general (proper rule)
+1000 :       2^4*3^4*5^4*7*11*13                      810810000 general (proper rule)
+1249 :                    2^1248   48465<-- 366 digits -->22656 prime (proper rule)
+1250 :        2^4*3^4*5^4*7^4*11                    21392910000 general (proper rule)
+1440 :    2^5*3^4*5^2*7*11*13*17                     1102701600 1440 (complete fudge)
+1499 :                    2^1498   87686<-- 441 digits -->37344 prime (proper rule)
+1500 :     2^4*3^4*5^4*7^2*11*13                     5675670000 general (proper rule)
+1749 :             2^52*3^10*5^2    66483<-- 12 digits -->57600 general (proper rule)
+1750 :        2^6*3^4*5^4*7^4*11                    85571640000 general (proper rule)
+1999 :                    2^1998   28703<-- 592 digits -->57344 prime (proper rule)
+2000 :    2^4*3^4*5^4*7*11*13*17                    13783770000 general (proper rule)
+
+rules(11):
+           general (proper rule):1583
+             prime (proper rule):304
+            2^k*p (made up rule):59
+          2^k*3*p (made up rule):9
+        2^k*3^3*p (made up rule):9
+              2^k (made up rule):9
+            2^k*3 (made up rule):9
+  [2^k]*3^(>=4)*p (made up rule):8
+        2^k*3^2*p (made up rule):5
+        2^k*3^4*p (made up rule):4
+           1440 (complete fudge):1

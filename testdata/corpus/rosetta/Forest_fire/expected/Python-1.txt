@@ -1,0 +1,55 @@
+Of    225 cells,    108 are trees of which      0 are currently burning. (48.000%,  0.000%)
+Print/Quit/<int>/<return>      0: 
+Of    225 cells,    114 are trees of which      1 are currently burning. (50.667%,  0.444%)
+Print/Quit/<int>/<return>      1: p
+.TTT.T.T.TTTT.T
+T.T.T.TT..T.T..
+TT.TTTT...T.TT.
+TTT..TTTTT.T..T
+.T.TTT....TT.TT
+...T..TTT.TT.T.
+.TT.TT...TT..TT
+.TT.T.T..T.T.T.
+..TTT.TT.T..T..
+.T....T.....TTT
+T..TTT..T..T...
+TTT....TTTTTT.T
+......TBTTT...T
+..T....TTTTTTTT
+.T.T.T....TT...
+Of    225 cells,    115 are trees of which      6 are currently burning. (51.111%,  2.667%)
+Print/Quit/<int>/<return>      2: p
+.TTT.TTT.TTTT.T
+T.T.T.TT..T.T..
+TT.TTTT...T.TT.
+TTT..TTTTT.T..T
+.T.TTT....TT.TT
+...T..TTT.TT.T.
+.TT.TT...TT..TT
+.TT.T.T..T.T.T.
+..TTT.TT.T..T..
+.T....T.....TTT
+T..TTT..T..T...
+TTT....BBTTTT.T
+....T.B.BTT...T
+..T....BBTTTTTT
+.T.T.T....TT...
+Of    225 cells,    113 are trees of which      4 are currently burning. (50.222%,  1.778%)
+Print/Quit/<int>/<return>      3: p
+.TTT.TTT.TTTT.T
+T.T.T.TT..T.T..
+TT.TTTT...T.TT.
+TTT..TTTTT.T..T
+.T.TTT...TTT.TT
+...T..TTT.TTTTT
+.TT.TT...TT..TT
+.TT.T.T..T.T.T.
+..TTT.TT.T..T..
+.T.T..T.....TTT
+T..TTT..B..T...
+TTT......BTTT.T
+....T....BT...T
+..T......BTTTTT
+.T.T.T....TT...
+Of    225 cells,    110 are trees of which      4 are currently burning. (48.889%,  1.778%)
+Print/Quit/<int>/<return>      4: 

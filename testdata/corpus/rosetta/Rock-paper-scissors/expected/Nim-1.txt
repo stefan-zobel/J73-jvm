@@ -1,0 +1,39 @@
+To quit game, type 'q' when asked for your choice.
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Rock.
+It’s a tie.
+Total wins. You: 0  Me: 0
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Rock.
+It’s a tie.
+Total wins. You: 0  Me: 0
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 1
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Rock.
+It’s a tie.
+Total wins. You: 0  Me: 1
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 2
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 3
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 4
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 5
+Rock(1), paper(2), scissors(3). Your choice? 1
+I choosed Paper.
+I win.
+Total wins. You: 0  Me: 6
+Rock(1), paper(2), scissors(3). Your choice? q
+Quitting game.

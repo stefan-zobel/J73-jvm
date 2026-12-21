@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('FIFO');
+PROGRAM QUEUEUSAGE;
+BEGIN
+  "Queue usage through the operations of the compool FIFO; the queue is implemented in the
+   procedure module QUEUE.jov (1.2.2, 2.5)."
+  ITEM COLOR ELEMENT;
+
+  SHOWEMPTY;
+  PUSH('black');
+  PUTA(SYSOUT, 'push black', 0);
+  ENDREC(SYSOUT);
+  SHOWEMPTY;
+  POPPED(POP);
+  ANNOUNCE('blue');
+  ANNOUNCE('red');
+  ANNOUNCE('green');
+  WHILE NOT EMPTY;
+    POPPED(POP);
+
+  PROC SHOWEMPTY;
+  BEGIN
+    PUTA(SYSOUT, 'empty? ', 7);
+    IF EMPTY;
+      PUTA(SYSOUT, 'true', 0);
+    ELSE
+      PUTA(SYSOUT, 'false', 0);
+    ENDREC(SYSOUT);
+  END
+
+  PROC ANNOUNCE(VALUE);
+  BEGIN
+    ITEM VALUE ELEMENT;
+    PUTA(SYSOUT, 'pushing ', 8);
+    PUTA(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+    PUSH(VALUE);
+  END
+
+  PROC POPPED(VALUE);
+  BEGIN
+    ITEM VALUE ELEMENT;
+    PUTA(SYSOUT, VALUE, 0);
+    PUTA(SYSOUT, ' popped', 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

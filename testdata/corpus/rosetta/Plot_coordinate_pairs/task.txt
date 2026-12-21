@@ -1,0 +1,2 @@
+Plot coordinate pairs
+https://rosettacode.org/wiki/Plot_coordinate_pairs

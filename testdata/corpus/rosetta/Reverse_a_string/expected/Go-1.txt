@@ -1,0 +1,11 @@
+original:       [97 115 100 102] asdf
+reversed bytes: [102 100 115 97] fdsa
+original code points: [97 115 100 102] asdf
+reversed code points: [102 100 115 97] fdsa
+combining characters: [102 100 115 97] fdsa
+
+original:       [97 115 226 131 157 100 102 204 133] as⃝df̅
+reversed bytes: [133 204 102 100 157 131 226 115 97] ��fd���sa
+original code points: [97 115 8413 100 102 773] as⃝df̅
+reversed code points: [773 102 100 8413 115 97] ̅fd⃝sa
+combining characters: [102 773 100 115 8413 97] f̅ds⃝a

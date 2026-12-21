@@ -1,0 +1,53 @@
+Starting Wireworld board:
+
+          tH
+         .  ....
+          ..
+
+ Step 1:
+
+          .t
+         .  H...
+          ..
+
+ Step 2:
+
+          ..
+         .  tH..
+          .H
+
+ Step 3:
+
+          ..
+         .  .tH.
+          Ht
+
+ Step 4:
+
+          ..
+         H  ..tH
+          t.
+
+ Step 5:
+
+          H.
+         t  ...t
+          ..
+
+ Step 6:
+
+          tH
+         .  ....
+          ..
+
+ Step 7:
+
+          .t
+         .  H...
+          ..
+
+ Step 8:
+
+          ..
+         .  tH..
+          .H

@@ -1,0 +1,29 @@
+With divisors {2,3} and subtractors {1}:
+ 1 takes 0 steps
+ 2 takes 1 step, eg /2 -> 1
+ 3 takes 1 step, eg /3 -> 1
+ 4 takes 2 steps, eg /2 -> 2,/2 -> 1
+ 5 takes 3 steps, eg -1 -> 4,/2 -> 2,/2 -> 1
+ 6 takes 2 steps, eg /2 -> 3,/3 -> 1
+ 7 takes 3 steps, eg -1 -> 6,/2 -> 3,/3 -> 1
+ 8 takes 3 steps, eg /2 -> 4,/2 -> 2,/2 -> 1
+ 9 takes 2 steps, eg /3 -> 3,/3 -> 1
+10 takes 3 steps, eg -1 -> 9,/3 -> 3,/3 -> 1
+There are 16 numbers below 2000 that require 14 steps: {863,1079,1295,"...",1907,1919,1943}
+There are 5 numbers below 20000 that require 20 steps: {12959,15551,17279,18143,19439}
+There are 3 numbers below 50000 that require 22 steps: {25919,31103,38879}
+
+With divisors {2,3} and subtractors {2}:
+ 1 takes 0 steps
+ 2 takes 1 step, eg /2 -> 1
+ 3 takes 1 step, eg /3 -> 1
+ 4 takes 2 steps, eg /2 -> 2,/2 -> 1
+ 5 takes 2 steps, eg -2 -> 3,/3 -> 1
+ 6 takes 2 steps, eg /2 -> 3,/3 -> 1
+ 7 takes 3 steps, eg -2 -> 5,-2 -> 3,/3 -> 1
+ 8 takes 3 steps, eg /2 -> 4,/2 -> 2,/2 -> 1
+ 9 takes 2 steps, eg /3 -> 3,/3 -> 1
+10 takes 3 steps, eg /2 -> 5,-2 -> 3,/3 -> 1
+There is 1 number below 2000 that requires 17 steps: {1699}
+There is 1 number below 20000 that requires 24 steps: {19681}
+There is 1 number below 50000 that requires 26 steps: {45925}

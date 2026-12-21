@@ -1,0 +1,6 @@
+Calculating using n = 1..10000 and 500 iterations:
+      Number of Lychrel seeds: 5
+                Lychrel seeds: [196 879 1997 7059 9999]
+            Number of related: 244
+Number of Lychrel palindromes: 3
+          Lychrel palindromes: [4994 8778 9999]

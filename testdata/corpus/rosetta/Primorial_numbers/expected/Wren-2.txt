@@ -1,0 +1,19 @@
+The first ten primorial numbers are:
+0: 1
+1: 2
+2: 6
+3: 30
+4: 210
+5: 2310
+6: 30030
+7: 510510
+8: 9699690
+9: 223092870
+
+The following primorials have the lengths shown:
+     10:  10
+    100:  220
+   1000:  3393
+  10000:  45337
+ 100000:  563921
+1000000:  6722809

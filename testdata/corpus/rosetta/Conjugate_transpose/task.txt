@@ -1,0 +1,2 @@
+Conjugate transpose
+https://rosettacode.org/wiki/Conjugate_transpose

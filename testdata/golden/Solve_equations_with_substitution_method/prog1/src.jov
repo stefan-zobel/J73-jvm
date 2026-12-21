@@ -1,0 +1,59 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUBSTITUTION;
+BEGIN
+  "Solves two linear equations a*x + b*y = c by substitution, with floats, and prints each
+   value with at most three decimals and no trailing zeros, as the ALGOL 68 solution does."
+  ITEM XX F;
+  ITEM YY F;
+
+  SOLVE2(3.0, 1.0, -1.0, 2.0, -3.0, -19.0 : XX, YY);
+  PUTA(SYSOUT, 'x = ', 4);
+  SHOW(XX);
+  PUTA(SYSOUT, ', y = ', 6);
+  SHOW(YY);
+  ENDREC(SYSOUT);
+
+  PROC SOLVE2(A1, B1, C1, A2, B2, C2 : XV, YV);
+  BEGIN
+    ITEM A1 F;
+    ITEM B1 F;
+    ITEM C1 F;
+    ITEM A2 F;
+    ITEM B2 F;
+    ITEM C2 F;
+    ITEM XV F;
+    ITEM YV F;
+    XV = (B2 * C1 - B1 * C2) / (B2 * A1 - B1 * A2);
+    YV = (A1 * XV - C1) / (-B1);
+  END
+
+  "Rounds to thousandths and leaves out trailing zeros and a bare decimal point."
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE F;
+    ITEM MILLI S 31;
+    ITEM PART S 15;
+    ITEM DIGITS S 15;
+    IF VALUE < 0.0;
+      PUTA(SYSOUT, '-', 1);
+    MILLI = (* S,R 31 *)(ABS(VALUE) * 1000.0);
+    PUTI(SYSOUT, MILLI / 1000, 0);
+    PART = MILLI MOD 1000;
+    DIGITS = 3;
+    IF PART <> 0;
+      BEGIN
+      WHILE PART MOD 10 = 0;
+        BEGIN
+        PART = PART / 10;
+        DIGITS = DIGITS - 1;
+        END
+      PUTA(SYSOUT, '.', 1);
+      IF DIGITS >= 2 AND PART < 10 ** (DIGITS - 1);
+        PUTA(SYSOUT, '0', 1);
+      IF DIGITS = 3 AND PART < 10;
+        PUTA(SYSOUT, '0', 1);
+      PUTI(SYSOUT, PART, 0);
+      END
+  END
+END
+TERM

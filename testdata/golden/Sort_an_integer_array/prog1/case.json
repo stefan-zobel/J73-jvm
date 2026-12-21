@@ -1,0 +1,14 @@
+{
+ "task": "Sort an integer array",
+ "url": "https://rosettacode.org/wiki/Sort_an_integer_array",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sort_an_integer_array/a68/sort-an-integer-array",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "units": [
+  "SORTING.jov",
+  "SHELL.jov"
+ ],
+ "note": "J73 version of the ALGOL 68 solution (Shell sort); reproduces its output byte for byte. The procedure is declared with REF in the compool SORTING and defined with DEF in the procedure module SHELL.jov (2.5); it takes the table as a BYVAL output parameter with a * dimension, sorts the copy and returns it (3.3, 6.3.9), and its inner loop relies on the short-circuited AND (5.2). The integers are printed as ALGOL 68 prints them, signed in 11 columns"
+}

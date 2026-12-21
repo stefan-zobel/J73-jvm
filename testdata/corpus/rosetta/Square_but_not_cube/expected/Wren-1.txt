@@ -1,0 +1,5 @@
+The first 30 positive integers which are squares but not cubes are:
+[4, 9, 16, 25, 36, 49, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625, 676, 784, 841, 900, 961, 1024, 1089]
+
+The first 3 positive integers which are both squares and cubes are:
+[1, 64, 729]

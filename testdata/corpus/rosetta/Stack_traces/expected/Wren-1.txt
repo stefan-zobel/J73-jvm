@@ -1,0 +1,4 @@
+Forced error.
+[./stack_trace line 2] in new(_) block argument
+[./stack_trace line 6] in new(_) block argument
+[./stack_trace line 9] in (script)

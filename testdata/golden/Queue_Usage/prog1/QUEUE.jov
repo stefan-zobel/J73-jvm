@@ -1,0 +1,27 @@
+START !COMPOOL ('FIFO');
+  "A queue of at most CAPACITY elements in a ring of table entries. The data are declared in
+   this procedure module without DEF, so only its subroutines can reach them (2.5)."
+  CONSTANT ITEM CAPACITY S 15 = 8;
+  TABLE RING (0:7) ELEMENT;
+  ITEM HEAD S 15 = 0;
+  ITEM COUNT S 15 = 0;
+
+  DEF PROC PUSH(VALUE);
+    BEGIN
+    ITEM VALUE ELEMENT;
+    RING((HEAD + COUNT) MOD CAPACITY) = VALUE;
+    COUNT = COUNT + 1;
+    END
+
+  DEF PROC POP ELEMENT;
+    BEGIN
+    POP = RING(HEAD);
+    HEAD = (HEAD + 1) MOD CAPACITY;
+    COUNT = COUNT - 1;
+    END
+
+  DEF PROC EMPTY B 1;
+    BEGIN
+    EMPTY = COUNT = 0;
+    END
+TERM

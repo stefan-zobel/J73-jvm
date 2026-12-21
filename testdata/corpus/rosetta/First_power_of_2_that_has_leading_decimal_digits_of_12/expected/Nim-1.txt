@@ -1,0 +1,5 @@
+The 1st occurrence of 2 raised to a power whose product starts with "12" is 7
+The 2nd occurrence of 2 raised to a power whose product starts with "12" is 80
+The 45th occurrence of 2 raised to a power whose product starts with "123" is 12710
+The 12345th occurrence of 2 raised to a power whose product starts with "123" is 3510491
+The 678910th occurrence of 2 raised to a power whose product starts with "123" is 193060223

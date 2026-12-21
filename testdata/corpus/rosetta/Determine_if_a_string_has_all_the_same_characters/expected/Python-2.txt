@@ -1,0 +1,9 @@
+First, if any, points of difference:
+
+        '' -> Total length 0 - No character changes.
+     '   ' -> Total length 3 - No character changes.
+       '2' -> Total length 1 - No character changes.
+     '333' -> Total length 3 - No character changes.
+     '.55' -> '5' (0x35) at character 2 of 3.
+  'tttTTT' -> 'T' (0x54) at character 4 of 6.
+'4444 444' -> ' ' (0x20) at character 5 of 8.

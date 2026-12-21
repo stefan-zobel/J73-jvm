@@ -1,0 +1,35 @@
+Index  Degrees  Compass point
+-----  -------  -------------
+ 1       0.00   north
+ 2      16.87   north by east
+ 3      16.88   north-northeast
+ 4      33.75   northeast by north
+ 5      50.62   northeast
+ 6      50.63   northeast by east
+ 7      67.50   east-northeast
+ 8      84.37   east by north
+ 9      84.38   east
+10     101.25   east by south
+11     118.12   east-southeast
+12     118.13   southeast by east
+13     135.00   southeast
+14     151.87   southeast by south
+15     151.88   south-southeast
+16     168.75   south by east
+17     185.62   south
+18     185.63   south by west
+19     202.50   south-southwest
+20     219.37   southwest by south
+21     219.38   southwest
+22     236.25   southwest by west
+23     253.12   west-southwest
+24     253.13   west by south
+25     270.00   west
+26     286.87   west by north
+27     286.88   west-northwest
+28     303.75   northwest by west
+29     320.62   northwest
+30     320.63   northwest by north
+31     337.50   north-northwest
+32     354.37   north by west
+ 1     354.38   north

@@ -1,0 +1,11 @@
+Guess = 3875  Bulls = 1  Cows = 1
+Guess = 3867  Bulls = 0  Cows = 2
+Guess = 7461  Bulls = 0  Cows = 3
+Guess = 5794  Bulls = 1  Cows = 2
+Guess = 6895  Bulls = 2  Cows = 0
+Guess = 6945  Bulls = 3  Cows = 0
+Guess = 6475  Bulls = 2  Cows = 2
+Guess = 4657  Bulls = 0  Cows = 4
+Guess = 4675  Bulls = 1  Cows = 3
+Guess = 6745  Bulls = 4  Cows = 0
+You've just found the answer!

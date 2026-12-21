@@ -1,0 +1,8 @@
+Function foo caught exception U0
+Traceback (most recent call last)
+exceptionnested.nim(18)  exceptionnested
+exceptionnested.nim(14)  foo
+exceptionnested.nim(9)   bar
+exceptionnested.nim(5)   baz
+Error: unhandled exception: Some error [U1]
+Error: execution of an external program failed

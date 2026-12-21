@@ -1,0 +1,19 @@
+set the current node to the document root
+FOR each token in the pointer
+  decode the token
+  IF the current node is an array
+    IF the token is a string representation of an array index AND the index is in range
+      set the current node to node[index]
+    ELSE
+      error condition
+    ENDIF
+  ELSE IF the current node is an object
+    IF the current node has a property matching token
+      set the current node to node[token]
+    ELSE
+      error condition
+    ENDIF
+  ELSE
+    error condition
+  ENDIF
+ENDFOR

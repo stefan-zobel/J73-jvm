@@ -1,0 +1,4 @@
+$ wren assertion.wren
+Assertion failure
+[./assertion line 4] in new(_) block argument
+[./assertion line 12] in (script)

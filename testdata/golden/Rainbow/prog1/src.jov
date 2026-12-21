@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM RAINBOW;
+BEGIN
+  "Writes an SVG image of the word RAINBOW in the colours of the spectrum. A quote inside a
+   character literal is written twice (8.3.4)."
+  ITEM TEXT C 7 = 'RAINBOW';
+  TABLE COLOURS (1:7) C 6 = 'red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet';
+  ITEM XX S 15 = 30;
+  CONSTANT ITEM YY S 15 = 30;
+
+  PUTA(SYSOUT, '<svg xmlns=''http://www.w3.org/2000/svg'' width=''', 0);
+  PUTI(SYSOUT, 7 * 20 + 60, 0);
+  PUTA(SYSOUT, ''' height=''50'' style=''font:bold 30px monospace''>', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '  <rect width=''100%'' height=''100%'' fill=''grey''/>', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    PUTA(SYSOUT, '  <text x=''', 11);
+    PUTI(SYSOUT, XX, 0);
+    PUTA(SYSOUT, ''' y=''', 5);
+    PUTI(SYSOUT, YY, 0);
+    PUTA(SYSOUT, ''' fill=''', 8);
+    PUTA(SYSOUT, COLOURS(I), 0);
+    PUTA(SYSOUT, ''' stroke=''', 10);
+    PUTA(SYSOUT, COLOURS(I), 0);
+    PUTA(SYSOUT, '''>', 2);
+    PUTA(SYSOUT, BYTE(TEXT, I - 1, 1), 1);
+    PUTA(SYSOUT, '</text>', 7);
+    ENDREC(SYSOUT);
+    XX = XX + 20;
+    END
+  PUTA(SYSOUT, '</svg>', 6);
+  ENDREC(SYSOUT);
+END
+TERM

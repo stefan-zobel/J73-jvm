@@ -1,0 +1,5 @@
+PROC FF U;
+BEGIN
+ITEM FF U;
+FF = 1;
+END

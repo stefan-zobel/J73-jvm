@@ -1,0 +1,10 @@
+Run with maximum sum of 100 started at 1492436207694.
+Found solution x is 4 y is 13 in 7ms.
+Run with maximum sum of 100 ended in 54ms.
+Run with maximum sum of 1684 started at 1492436207748.
+Found solution x is 4 y is 13 in 9084ms.
+Run with maximum sum of 1684 ended in 8234622ms.
+Run with maximum sum of 1685 started at 1492444442371.
+Found solution x is 4 y is 13 in 8922ms.
+Found solution x is 4 y is 61 in 8939ms.
+Run with maximum sum of 1685 ended in 8013991ms.

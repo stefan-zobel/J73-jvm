@@ -1,0 +1,5 @@
+ALLOW v LOLLY => {1,1,2,0,0} => {"yellow","yellow","green","grey","grey"}
+BULLY v LOLLY => {0,0,2,2,2} => {"grey","grey","green","green","green"}
+ROBIN v ALERT => {0,0,0,1,0} => {"grey","grey","grey","yellow","grey"}
+ROBIN v SONIC => {0,2,1,2,0} => {"grey","green","yellow","green","grey"}
+ROBIN v ROBIN => {2,2,2,2,2} => {"green","green","green","green","green"}

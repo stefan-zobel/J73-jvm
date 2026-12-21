@@ -1,0 +1,2 @@
+Knapsack problem/Continuous
+https://rosettacode.org/wiki/Knapsack_problem/Continuous

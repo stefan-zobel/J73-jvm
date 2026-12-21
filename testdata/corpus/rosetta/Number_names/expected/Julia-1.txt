@@ -1,0 +1,85 @@
+Testing num2text
+
+Some easy ones to start with
+
+      -1 is minus one
+       0 is zero
+       1 is one
+       2 is two
+       3 is three
+       4 is four
+       5 is five
+       6 is six
+       7 is seven
+       8 is eight
+       9 is nine
+      10 is ten
+      11 is eleven
+      12 is twelve
+      13 is thirteen
+      14 is fourteen
+      15 is fifteen
+      16 is sixteen
+      17 is seventeen
+      18 is eighteen
+      19 is nineteen
+      20 is twenty
+      21 is twenty-one
+     100 is one hundred
+     101 is one hundred and one
+   10000 is ten thousand
+   10001 is ten thousand and one
+ 1000000 is one million
+ 1010101 is one million ten thousand one hundred and one
+
+Some larger numbers
+
+The largest signed literal integer (short-scale)
+    9223372036854775807 is
+    nine quintillion two hundred and twenty-three quadrillion three hundred
+    and seventy-two trillion thirty-six billion eight hundred and fifty-four
+    million seven hundred and seventy-five thousand eight hundred and seven
+
+The largest signed literal integer (long-scale)
+    9223372036854775807 is
+    nine trillion two hundred and twenty-three thousand three hundred and
+    seventy-two billion thirty-six thousand eight hundred and fifty-four
+    million seven hundred and seventy-five thousand eight hundred and seven
+
+The largest unsigned integer (short-scale)
+    340282366920938463463374607431768211455 is
+    three hundred and forty undecillion two hundred and eighty-two decillion
+    three hundred and sixty-six nonillion nine hundred and twenty octillion
+    nine hundred and thirty-eight septillion four hundred and sixty-three
+    sextillion four hundred and sixty-three quintillion three hundred and
+    seventy-four quadrillion six hundred and seven trillion four hundred
+    and thirty-one billion seven hundred and sixty-eight million two hundred
+    and eleven thousand four hundred and fifty-five
+
+50! (short-scale)
+    30414093201713378043612608166064768844377641568960512000000000000 is
+    thirty vigintillion four hundred and fourteen novemdecillion ninety-three
+    octodecillion two hundred and one septendecillion seven hundred and
+    thirteen sexdecillion three hundred and seventy-eight quindecillion
+    forty-three quattuordecillion six hundred and twelve tredecillion six
+    hundred and eight duodecillion one hundred and sixty-six undecillion
+    sixty-four decillion seven hundred and sixty-eight nonillion eight
+    hundred and forty-four octillion three hundred and seventy-seven septillion
+    six hundred and forty-one sextillion five hundred and sixty-eight quintillion
+    nine hundred and sixty quadrillion five hundred and twelve trillion
+
+51! (short-scale)
+    1551118753287382280224243016469303211063259720016986112000000000000 is
+    too big to say
+
+51! (long-scale)
+    1551118753287382280224243016469303211063259720016986112000000000000 is
+    one undecillion five hundred and fifty-one thousand one hundred and
+    eighteen decillion seven hundred and fifty-three thousand two hundred
+    and eighty-seven nonillion three hundred and eighty-two thousand two
+    hundred and eighty octillion two hundred and twenty-four thousand two
+    hundred and forty-three septillion sixteen thousand four hundred and
+    sixty-nine sextillion three hundred and three thousand two hundred
+    and eleven quintillion sixty-three thousand two hundred and fifty-nine
+    quadrillion seven hundred and twenty thousand and sixteen trillion
+    nine hundred and eighty-six thousand one hundred and twelve billion

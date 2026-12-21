@@ -1,0 +1,6 @@
+logical_operator            ::=   and | or  | xor
+relational_operator         ::=   =   | /=  | <   | <= | > | >=
+binary_adding_operator      ::=   +   | –   | &
+unary_adding_operator       ::=   +   | –
+multiplying_operator        ::=   *   | /   | mod | rem
+highest_precedence_operator ::=   **  | abs | not

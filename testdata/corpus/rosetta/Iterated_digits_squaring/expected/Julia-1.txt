@@ -1,0 +1,3 @@
+Itercount for 8-digit numbers (brute force):   5.017908 seconds
+Itercount for 8-digit numbers (combinations):   0.002108 seconds (48.62 k allocations: 2.968 MiB)
+Itercount for 17-digit numbers (combinations):   0.365157 seconds (6.25 M allocations: 572.122 MiB, 12.89% gc time)

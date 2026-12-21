@@ -1,0 +1,23 @@
+Julia Operators in Order of Preference
+--------------------------------------------
+Syntax              . followed by ::
+Exponentiation          ^
+Fractions           //
+Multiplication          * / % & \
+Bitshifts           << >> >>>
+Addition            + - | ⊻
+Syntax              : .. followed by |>
+Comparisons         > < >= <= == === != !== <:
+Control flow            && followed by || followed by ?
+Assignments         = += -= *= /= //= \= ^= ÷= %= |= &= ⊻= <<= >>= >>>=
+
+Operator precedence can be checked within Julia with the Base.operator_precedence function:
+
+julia> Base.operator_precedence(:>=), Base.operator_precedence(:&&), Base.operator_precedence(:(=))
+(6, 4, 1)
+
+Julia Associativity of Operators
+---------------------------------------------
+Assignment (=, etc.), conditional (a ? b : c), -> arrows, lazy OR/AND (&& ||), 
+power operators, and unary operators are right associative. All others are 
+left associative.

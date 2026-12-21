@@ -1,0 +1,3 @@
+ A symmdiff B = {Serena Jim }
+ A - B = {Serena }
+ B - A = {Jim }

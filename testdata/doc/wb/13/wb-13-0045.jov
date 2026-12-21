@@ -1,0 +1,11 @@
+      CASE GRADE
+            BEGIN
+            (DEFAULT): ;
+            (7 : 9):      ITEM SCHOOL C 5;
+                          ITEM VOLUNTEER B;
+            (5, 6):       ITEM VOLUNTEER B;
+            (10 : 12):    ITEM SCHOOL C 5;
+                          ITEM WORKING B;
+                          ITEM GRAD'EARLY B;
+            END
+      END

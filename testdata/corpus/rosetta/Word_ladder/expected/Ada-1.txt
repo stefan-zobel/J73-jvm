@@ -1,0 +1,6 @@
+boy -> bay -> may -> man
+girl -> gill -> gall -> gale -> gaze -> laze -> lazy -> lady
+jane -> cane -> cone -> conn -> cohn -> john
+child -> adult - No solution found at depth 50
+ada -> fda -> faa -> fad -> gad -> god
+rust -> bust -> best -> belt -> bell -> hell

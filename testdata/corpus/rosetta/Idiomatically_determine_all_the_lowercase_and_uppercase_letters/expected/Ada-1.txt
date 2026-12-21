@@ -1,0 +1,2 @@
+Lower: abcdefghijklmnopqrstuvwxyz
+Upper: ABCDEFGHIJKLMNOPQRSTUVWXYZ

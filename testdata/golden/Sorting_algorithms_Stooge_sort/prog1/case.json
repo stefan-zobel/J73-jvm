@@ -1,0 +1,10 @@
+{
+ "task": "Sorting algorithms/Stooge sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Stooge_sort",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sorting_algorithms_Stooge_sort/a68/sorting-algorithms-stooge-sort",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The sort is a recursive (REC) procedure on a copy made by whole-table assignment (3.1, 4.1)"
+}

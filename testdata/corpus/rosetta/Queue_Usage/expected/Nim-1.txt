@@ -1,0 +1,7 @@
+Queue size: 3
+Popping: 26
+Popping: 99
+Popping: 2
+/home/lse/Documents/nim/Rosetta/queue_usage.nim(13) queue_usage
+/home/lse/.choosenim/toolchains/nim-1.4.4/lib/pure/collections/deques.nim(113) popFirst
+Error: unhandled exception: Empty deque. [IndexDefect]

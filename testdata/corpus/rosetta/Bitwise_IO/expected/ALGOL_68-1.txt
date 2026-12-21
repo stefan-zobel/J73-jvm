@@ -1,0 +1,14 @@
+Decode uue 6bit NIBBLEs into 8bit CHARs:
+hello, world
+Hello, world!
+Goodbye, cruel world
+I'm leaving you today
+Goodbye, goodbye, goodbye 
+
+Encode 8bit CHARs into uue 6bit NIBBLEs:
+:&5L;&\L('=O<FQD"DAE;&QO+"!W;W)L9"$*1V]O9&)Y92P@8W)U96P@=V]R
+;&0*22=M(&QE879I;F<@>6]U('1O9&%Y"D=O;V1B>64L(&=O;V1B>64L(&=O
+;V1B>64@"
+
+Convert 7bit ASCII CHARS to a 1bit stream: 
+STRING & ABACUS => 101001110101001010010100100110011101000111010000001001100100000100000110000101000001100001110101011010011

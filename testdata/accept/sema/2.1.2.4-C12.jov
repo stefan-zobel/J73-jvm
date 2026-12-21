@@ -1,0 +1,5 @@
+TABLE TT(1) W 1;
+  BEGIN
+  ITEM AA U 8 POS(0,0) = 1, 2;
+  ITEM BB U 8 POS(4,0) = 3, 4;
+  END

@@ -1,0 +1,2 @@
+Decorate-sort-undecorate idiom
+https://rosettacode.org/wiki/Decorate-sort-undecorate_idiom

@@ -1,0 +1,2 @@
+Cullen and Woodall numbers
+https://rosettacode.org/wiki/Cullen_and_Woodall_numbers

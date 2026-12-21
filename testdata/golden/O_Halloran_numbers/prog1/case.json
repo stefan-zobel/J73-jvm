@@ -1,0 +1,10 @@
+{
+ "task": "O'Halloran numbers",
+ "url": "https://rosettacode.org/wiki/O'Halloran_numbers",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/O_Halloran_numbers/a68/ohalloran-numbers",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The sides are S 31 items, since the products exceed S 15 before the loops end"
+}

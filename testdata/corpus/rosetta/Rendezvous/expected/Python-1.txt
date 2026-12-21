@@ -1,0 +1,11 @@
+(main): Old Mother Goose,
+(main): Humpty Dumpty sat on a wall.
+(main): When she wanted to wander,
+(main): Humpty Dumpty had a great fall.
+(main): Would ride through the air,
+(reserve): All the king's horses and all the king's men,
+(reserve): On a very fine gander.
+(reserve): Couldn't put Humpty together again.
+(reserve): Jack's mother came in,
+(reserve): And caught the goose soon,
+         Mother Goose out of ink!

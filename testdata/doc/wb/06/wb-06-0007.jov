@@ -1,0 +1,10 @@
+Procedure Definition;          Procedure Call
+
+PROC TRIAL1;                   statement
+   BEGIN                       .
+   declarations                .
+   executable statements       .
+   END                         TRIAL1;
+                               .
+                               .
+                               .

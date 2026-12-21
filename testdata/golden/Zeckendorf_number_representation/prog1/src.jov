@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM ZECKENDORF;
+BEGIN
+  "The Zeckendorf representations of 0 to 20: from the largest Fibonacci number not above n
+   down to 1, a 1 for each one that is taken and a 0 for each one that is not."
+  TABLE FIBS (1:20) S 15;
+  ITEM COUNT S 15;
+  ITEM AA S 15;
+  ITEM BB S 15;
+  ITEM NEXTFIB S 15;
+  ITEM REST S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 20;
+    BEGIN
+    PUTI(SYSOUT, I, 2);
+    PUTA(SYSOUT, ': ', 2);
+    IF I = 0;
+      PUTA(SYSOUT, '0', 1);
+    ELSE
+      BEGIN
+      COUNT = 0;
+      AA = 1;
+      BB = 2;
+      WHILE AA <= I;
+        BEGIN
+        COUNT = COUNT + 1;
+        FIBS(COUNT) = AA;
+        NEXTFIB = AA + BB;
+        AA = BB;
+        BB = NEXTFIB;
+        END
+      REST = I;
+      FOR K : COUNT BY -1 WHILE K >= 1;
+        IF FIBS(K) <= REST;
+          BEGIN
+          REST = REST - FIBS(K);
+          PUTA(SYSOUT, '1', 1);
+          END
+        ELSE
+          PUTA(SYSOUT, '0', 1);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

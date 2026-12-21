@@ -1,0 +1,45 @@
+cDigit1 = 1,000  cDigit2 = 1,000,000
+Init takes  00:00:00.004
+1 7 10 13 19 23 28 31 32 44
+1E 1 n.th happy number                         44 00:00:00.000
+1E 2 n.th happy number                        694 00:00:00.000
+1E 3 n.th happy number                      6,899 00:00:00.000
+1E 4 n.th happy number                     67,169 00:00:00.000
+1E 5 n.th happy number                    692,961 00:00:00.000
+1E 6 n.th happy number                  7,105,849 00:00:00.000
+1E 7 n.th happy number                 71,313,350 00:00:00.000
+1E 8 n.th happy number                698,739,425 00:00:00.000
+1E 9 n.th happy number              6,788,052,776 00:00:00.000
+1E10 n.th happy number             66,305,148,869 00:00:00.000
+1E11 n.th happy number            660,861,957,662 00:00:00.001
+1E12 n.th happy number          6,745,877,698,967 00:00:00.008
+1E13 n.th happy number         70,538,879,028,725 00:00:00.059
+1E14 n.th happy number        744,083,563,164,178 00:00:00.612
+Total time counting 00:00:00.680
+
+real    0m0,685s
+
+cDigit1 = 10,000  cDigit2 = 1,000,000,000
+Init takes  00:00:02.848
+1 7 10 13 19 23 28 31 32 44
+1E 1 n.th happy number                         44 00:00:00.000
+1E 2 n.th happy number                        694 00:00:00.000
+1E 3 n.th happy number                      6,899 00:00:00.000
+1E 4 n.th happy number                     67,169 00:00:00.000
+1E 5 n.th happy number                    692,961 00:00:00.000
+1E 6 n.th happy number                  7,105,849 00:00:00.000
+1E 7 n.th happy number                 71,313,350 00:00:00.000
+1E 8 n.th happy number                698,739,425 00:00:00.001
+1E 9 n.th happy number              6,788,052,776 00:00:00.008
+1E10 n.th happy number             66,305,148,869 00:00:00.010
+1E11 n.th happy number            660,861,957,662 00:00:00.009
+1E12 n.th happy number          6,745,877,698,967 00:00:00.008
+1E13 n.th happy number         70,538,879,028,725 00:00:00.008
+1E14 n.th happy number        744,083,563,164,178 00:00:00.011
+1E15 n.th happy number      7,888,334,045,397,315 00:00:00.019
+1E16 n.th happy number     82,440,929,809,838,249 00:00:00.079
+1E17 n.th happy number    845,099,936,580,193,833 00:00:00.698
+1E18 n.th happy number  8,489,964,903,498,345,213 00:00:06.920
+Total time counting 00:00:07.771
+
+real    0m10,627s

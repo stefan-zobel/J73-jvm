@@ -1,0 +1,10 @@
+" Run-time constraint 6.3.4/C1 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT634C1;
+BEGIN
+  ITEM SS C 4 = 'ABCD';
+  ITEM TT C 4;
+  ITEM II S 15 = 3;
+  TT = BYTE(SS, II, 2);
+END
+TERM

@@ -1,0 +1,9 @@
+PROC SAMPLE'PROC ( IN : OUT );
+      BEGIN
+      ITEM IN S;
+      ITEM OUT S;
+      :
+      IN = 12; "Illegal statement"
+      OUT = 12; "Legal statement"
+      :
+      END

@@ -1,0 +1,13 @@
+You go first
+A sequence of three H or T should be entered
+Enter your sequence: TTH
+
+Computer's sequence: HTT
+
+Coins flipped: H
+Coins flipped: HH
+Coins flipped: HHH
+Coins flipped: HHHT
+Coins flipped: HHHTT
+
+Compter wins!

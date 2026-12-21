@@ -1,0 +1,55 @@
+Colors for the graph named Ex1:
+    0-1 Color: red, blue
+    0-2 Color: red, green
+    1-2 Color: blue, green
+    3: blue
+
+4 nodes, 3 edges, 3 colors.
+
+Colors for the graph named Ex2:
+    1-7 Color: blue, red
+    2-7 Color: blue, red
+    4-7 Color: blue, red
+    4-5 Color: blue, red
+    4-6 Color: blue, red
+    2-5 Color: blue, red
+    2-8 Color: blue, red
+    3-5 Color: blue, red
+    3-6 Color: blue, red
+    3-8 Color: blue, red
+    1-8 Color: blue, red
+    1-6 Color: blue, red
+
+8 nodes, 12 edges, 2 colors.
+
+Colors for the graph named Ex3:
+    2-7 Color: red, blue
+    4-7 Color: red, blue
+    6-7 Color: red, blue
+    1-4 Color: blue, red
+    4-5 Color: red, blue
+    2-3 Color: red, blue
+    2-5 Color: red, blue
+    3-6 Color: blue, red
+    3-8 Color: blue, red
+    1-8 Color: blue, red
+    5-8 Color: blue, red
+    1-6 Color: blue, red
+
+8 nodes, 12 edges, 2 colors.
+
+Colors for the graph named Ex4:
+    1-7 Color: blue, red
+    2-7 Color: blue, red
+    4-7 Color: blue, red
+    4-5 Color: blue, red
+    4-6 Color: blue, red
+    2-5 Color: blue, red
+    2-8 Color: blue, red
+    3-5 Color: blue, red
+    3-6 Color: blue, red
+    3-8 Color: blue, red
+    1-8 Color: blue, red
+    1-6 Color: blue, red
+
+8 nodes, 12 edges, 2 colors.

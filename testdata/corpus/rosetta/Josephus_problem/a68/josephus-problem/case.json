@@ -1,0 +1,8 @@
+{
+ "task": "Josephus problem",
+ "url": "https://rosettacode.org/wiki/Josephus_problem",
+ "name": "josephus-problem",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

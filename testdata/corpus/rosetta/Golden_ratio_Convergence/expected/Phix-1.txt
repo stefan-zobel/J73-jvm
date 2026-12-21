@@ -1,0 +1,2 @@
+Result: 1.61803278688525 after 14 iterations
+Error: -0.00000120186465

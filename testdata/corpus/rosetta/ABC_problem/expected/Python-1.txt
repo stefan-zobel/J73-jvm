@@ -1,0 +1,8 @@
+Can we spell       ''? False
+Can we spell       'A'? True
+Can we spell    'BARK'? True
+Can we spell    'BoOK'? False
+Can we spell   'TrEAT'? True
+Can we spell  'COmMoN'? False
+Can we spell   'SQUAD'? True
+Can we spell 'conFUsE'? True

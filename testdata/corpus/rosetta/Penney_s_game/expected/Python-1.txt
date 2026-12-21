@@ -1,0 +1,14 @@
+>>> 
+After you: What sequence of three Heads/Tails will you win with: TTH
+I win on first seeing HTT in the list of tosses
+Rolling:
+  THHTHHTT
+  I win!
+>>> ================================ RESTART ================================
+>>> 
+I choose first and will win on first seeing HHT in the list of tosses
+What sequence of three Heads/Tails will you win with: THH
+Rolling:
+  HTHTHTTTHTTTTTTHH
+  You win!
+>>> 

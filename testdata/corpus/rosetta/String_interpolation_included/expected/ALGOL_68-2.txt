@@ -1,0 +1,4 @@
+1 result is: {{Mary had a little lamb.}}
+1 result is: {{Mary had a supposedlly-little lamb.}}
+2 result is: {{Mary had a little lamb.}}
+2 result is: {{Mary had a medium-sized lamb.}}

@@ -1,0 +1,41 @@
+Searching 1 digits (started at 0s):
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Searching 2 digits (started at 0s):
+89
+Searching 3 digits (started at 0s):
+135
+175
+518
+598
+Searching 4 digits (started at 0s):
+1306
+1676
+2427
+Searching 5 digits (started at 0.0s):
+Searching 6 digits (started at 0.0s):
+Searching 7 digits (started at 0.0s):
+2646798
+Searching 8 digits (started at 0.0s):
+Searching 9 digits (started at 0.0s):
+Searching 10 digits (started at 0.0s):
+Searching 11 digits (started at 0.1s):
+Searching 12 digits (started at 0.1s):
+Searching 13 digits (started at 0.3s):
+Searching 14 digits (started at 0.8s):
+Searching 15 digits (started at 2.5s):
+Searching 16 digits (started at 6.9s):
+Searching 17 digits (started at 23.2s):
+Searching 18 digits (started at 1 minute and 8s):
+Searching 19 digits (started at 3 minutes and 35s):
+Searching 20 digits (started at 10 minutes and 8s):
+12157692622039623539
+20 disarium numbers found (2 hours and 7s)

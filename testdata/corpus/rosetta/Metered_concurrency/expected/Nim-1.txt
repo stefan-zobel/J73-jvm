@@ -1,0 +1,56 @@
+Task 0 started.
+Task 0 acquired semaphore.
+Task 1 started.
+Task 1 acquired semaphore.
+Task 2 started.
+Task 2 acquired semaphore.
+Task 4 started.
+Task 4 acquired semaphore.
+Task 5 started.
+Task 6 started.
+Task 8 started.
+Task 3 started.
+Task 9 started.
+Task 7 started.
+Task 1 released semaphore.
+Task 5 acquired semaphore.
+Task 6 acquired semaphore.
+Task 0 released semaphore.
+Task 2 released semaphore.
+Task 8 acquired semaphore.
+Task 4 released semaphore.
+Task 3 acquired semaphore.
+Task 5 released semaphore.
+Task 9 acquired semaphore.
+Task 6 released semaphore.
+Task 7 acquired semaphore.
+Task 8 released semaphore.
+Task 1 acquired semaphore.
+Task 3 released semaphore.
+Task 0 acquired semaphore.
+Task 9 released semaphore.
+Task 2 acquired semaphore.
+Task 7 released semaphore.
+Task 4 acquired semaphore.
+Task 1 released semaphore.
+Task 5 acquired semaphore.
+Task 0 released semaphore.
+Task 6 acquired semaphore.
+Task 9 terminated.
+Task 7 terminated.
+Task 1 terminated.
+Task 0 terminated.
+Task 2 released semaphore.
+Task 8 acquired semaphore.
+Task 4 released semaphore.
+Task 3 acquired semaphore.
+Task 5 released semaphore.
+Task 6 released semaphore.
+Task 2 terminated.
+Task 4 terminated.
+Task 5 terminated.
+Task 6 terminated.
+Task 8 released semaphore.
+Task 3 released semaphore.
+Task 8 terminated.
+Task 3 terminated.

@@ -1,0 +1,4 @@
+!COMPOOL compool-file / name     \ , . . . ;
+                      \ ( name ) /
+
+!COMPOOL ( compool-file-name ) ;

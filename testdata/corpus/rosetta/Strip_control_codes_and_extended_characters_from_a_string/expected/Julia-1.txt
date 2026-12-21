@@ -1,0 +1,9 @@
+Original String:
+    a
+        bℂdⅇf
+
+With C0 control characters removed:
+    abℂdⅇf
+
+With C0 and extended characters removed:
+    abdf

@@ -1,0 +1,9 @@
+./unimplemented_tasks Nim
+Unimplemented tasks for language Nim:
+  Active Directory/Connect
+  Active Directory/Search for a user
+  Function frequency
+  HTTPS/Client-authenticated
+  Hunt the Wumpus
+  Inheritance/Multiple
+  Joystick position

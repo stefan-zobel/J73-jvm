@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM ETHIOPIAN;
+BEGIN
+  PUTI(SYSOUT, EMUL(17, 34), 0);
+  ENDREC(SYSOUT);
+
+  PROC HALVE (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    HALVE = NN / 2;
+    END
+
+  PROC DOUBLE (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    DOUBLE = NN * 2;
+    END
+
+  PROC EVEN (NN) B 1;
+    BEGIN
+    ITEM NN S 31;
+    EVEN = NN MOD 2 = 0;
+    END
+
+  "Product of AA and BB by halving and doubling"
+  PROC EMUL (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM HH S 31;
+    ITEM DD S 31;
+    ITEM TOTAL S 31;
+    HH = AA;
+    DD = BB;
+    TOTAL = 0;
+    WHILE HH > 0;
+      BEGIN
+      IF NOT EVEN(HH);
+        TOTAL = TOTAL + DD;
+      HH = HALVE(HH);
+      DD = DOUBLE(DD);
+      END
+    EMUL = TOTAL;
+    END
+END
+TERM

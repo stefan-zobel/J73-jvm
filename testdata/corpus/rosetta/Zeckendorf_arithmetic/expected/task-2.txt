@@ -1,0 +1,15 @@
+  abcdef
+  100100 -
+    1000
+  ______
+  1*0100 borrow 1 from b
+   + 100 add the carry
+  ______
+  1*1001
+
+Sadly we borrowed 1 from b which didn't have it to lend. So now b borrows from a:
+
+    1001
+  + 1000 add the carry
+    ____
+   10100

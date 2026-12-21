@@ -1,0 +1,8 @@
+{
+ "task": "Address of a variable",
+ "url": "https://rosettacode.org/wiki/Address_of_a_variable",
+ "name": "address-of-a-variable-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

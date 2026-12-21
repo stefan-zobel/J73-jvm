@@ -1,0 +1,10 @@
+{
+ "task": "Unique characters",
+ "url": "https://rosettacode.org/wiki/Unique_characters",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Unique_characters/a68/unique-characters-1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the first ALGOL 68 solution; reproduces its output byte for byte. The characters are counted by code, the integer value of their representation (7.0), and printed by assignment of each code to the REP of a character (6.1)"
+}

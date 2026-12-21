@@ -1,0 +1,3 @@
+First value is 1 and last value is 3
+From beginning to end: 1 -> 4 -> 2 -> 3
+From end to beginning post deletion: 3 -> 2 -> 1

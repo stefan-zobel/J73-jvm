@@ -1,0 +1,8 @@
+{
+ "task": "Integer overflow",
+ "url": "https://rosettacode.org/wiki/Integer_overflow",
+ "name": "integer-overflow-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.29
+}

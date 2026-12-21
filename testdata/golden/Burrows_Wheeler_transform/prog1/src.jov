@@ -1,0 +1,184 @@
+START !COMPOOL ('J73IO');
+PROGRAM BWT;
+BEGIN
+  "The Burrows-Wheeler transform with the markers STX (code 2) and ETX
+   (code 3) around the text; the rotations are sorted by a bottom-up merge
+   sort, and the inverse uses the counts of the characters."
+  CONSTANT ITEM STX U 8 = 2;
+  CONSTANT ITEM ETX U 8 = 3;
+  TABLE TESTS (1:6) C 46 = 'banana', 'appellee', 'dogwood',
+    'TO BE OR NOT TO BE OR WANT TO BE OR NOT?',
+    'SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES', 'XABCX';
+  TABLE TESTLEN (1:6) S 15 = 6, 8, 7, 40, 44, 5;
+  TABLE TEXT (1:48) U 8;
+  ITEM NTEXT S 15;
+  TABLE TRANS (1:48) U 8;
+  ITEM NTRANS S 15;
+  TABLE ROT (1:48) S 15;
+  TABLE TMP (1:48) S 15;
+  TABLE START0 (0:256) S 15;
+  TABLE ORDER (1:48) S 15;
+  ITEM BAD B 1;
+  FOR X : 1 BY 1 WHILE X <= 6;
+    BEGIN
+    NTEXT = TESTLEN(X);
+    FOR I : 1 BY 1 WHILE I <= NTEXT;
+      TEXT(I) = CODE(BYTE(TESTS(X), I - 1, 1));
+    "the last test is the text STX A B C ETX"
+    IF X = 6;
+      BEGIN
+      TEXT(1) = STX;
+      TEXT(5) = ETX;
+      END
+    PUTCODES(TEXT, NTEXT);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, ' --> ', 5);
+    BAD = FALSE;
+    FOR I : 1 BY 1 WHILE I <= NTEXT;
+      IF TEXT(I) = STX OR TEXT(I) = ETX;
+        BAD = TRUE;
+    IF BAD;
+      BEGIN
+      PUTA(SYSOUT, 'ERROR: String cannot contain STX or ETX', 0);
+      NTRANS = 0;
+      END
+    ELSE
+      BEGIN
+      TRANSFORM;
+      PUTCODES(TRANS, NTRANS);
+      END
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, ' --> ', 5);
+    INVERSE;
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+
+  "The code of the character CH (its representation, 7.0)"
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  "Writes the characters with the codes CC(1:NN), STX as ^ and ETX as |"
+  PROC PUTCODES (CC, NN);
+    BEGIN
+    TABLE CC (1:48) U 8;
+    ITEM NN S 15;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      IF CC(I) = STX;
+        PUTA(SYSOUT, '^', 1);
+      ELSE IF CC(I) = ETX;
+        PUTA(SYSOUT, '|', 1);
+      ELSE
+        PUTA(SYSOUT, (* C 1 *)((* B 8 *)(CC(I))), 1);
+    END
+
+  "Whether the rotation of SS(1:NN) starting at II comes before the one at JJ"
+  PROC ROTLESS (SS, NN, II, JJ) B 1;
+    BEGIN
+    TABLE SS (1:48) U 8;
+    ITEM NN S 15;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    ITEM AA U 8;
+    ITEM BB U 8;
+    ROTLESS = FALSE;
+    FOR K : 0 BY 1 WHILE K < NN;
+      BEGIN
+      AA = SS((II - 1 + K) MOD NN + 1);
+      BB = SS((JJ - 1 + K) MOD NN + 1);
+      IF AA <> BB;
+        BEGIN
+        ROTLESS = AA < BB;
+        RETURN;
+        END
+      END
+    END
+
+  "TRANS: the last characters of the sorted rotations of STX TEXT ETX"
+  PROC TRANSFORM;
+    BEGIN
+    TABLE SS (1:48) U 8;
+    ITEM NN S 15;
+    ITEM WIDTH S 15;
+    ITEM LO S 15;
+    ITEM MID S 15;
+    ITEM HI S 15;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    NN = NTEXT + 2;
+    SS(1) = STX;
+    FOR I : 1 BY 1 WHILE I <= NTEXT;
+      SS(I + 1) = TEXT(I);
+    SS(NN) = ETX;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      ROT(I) = I;
+    WIDTH = 1;
+    WHILE WIDTH < NN;
+      BEGIN
+      LO = 1;
+      WHILE LO <= NN;
+        BEGIN
+        MID = LO + WIDTH;
+        IF MID > NN + 1;
+          MID = NN + 1;
+        HI = LO + 2 * WIDTH;
+        IF HI > NN + 1;
+          HI = NN + 1;
+        II = LO;
+        JJ = MID;
+        FOR K : LO BY 1 WHILE K <= HI - 1;
+          IF JJ >= HI OR (II < MID AND (NOT ROTLESS(SS, NN, ROT(JJ), ROT(II))));
+            BEGIN
+            TMP(K) = ROT(II);
+            II = II + 1;
+            END
+          ELSE
+            BEGIN
+            TMP(K) = ROT(JJ);
+            JJ = JJ + 1;
+            END
+        LO = HI;
+        END
+      FOR I : 1 BY 1 WHILE I <= NN;
+        ROT(I) = TMP(I);
+      WIDTH = WIDTH * 2;
+      END
+    NTRANS = NN;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      TRANS(I) = SS((ROT(I) + NN - 2) MOD NN + 1);
+    END
+
+  "Writes the text recovered from TRANS"
+  PROC INVERSE;
+    BEGIN
+    ITEM KK S 15;
+    ITEM CC S 15;
+    IF NTRANS = 0;
+      RETURN;
+    FOR I : 0 BY 1 WHILE I <= 256;
+      START0(I) = 0;
+    FOR I : 1 BY 1 WHILE I <= NTRANS;
+      START0(TRANS(I) + 1) = START0(TRANS(I) + 1) + 1;
+    FOR I : 1 BY 1 WHILE I <= 256;
+      START0(I) = START0(I) + START0(I - 1);
+    FOR I : 1 BY 1 WHILE I <= NTRANS;
+      BEGIN
+      CC = TRANS(I);
+      START0(CC) = START0(CC) + 1;
+      ORDER(START0(CC)) = I;
+      END
+    KK = 1;
+    WHILE TRUE;
+      BEGIN
+      KK = ORDER(KK);
+      CC = TRANS(ORDER(KK));
+      IF CC = ETX;
+        EXIT;
+      PUTA(SYSOUT, (* C 1 *)((* B 8 *)(CC)), 1);
+      END
+    END
+END
+TERM

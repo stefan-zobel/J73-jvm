@@ -1,0 +1,2 @@
+Pragmatic directives
+https://rosettacode.org/wiki/Pragmatic_directives

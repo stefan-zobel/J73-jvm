@@ -1,0 +1,51 @@
+% go test -v -bench=.
+=== RUN TestExpand
+--- PASS: TestExpand (0.00 seconds)
+	expand_test.go:72: as expected
+		 Expand(``):
+			``
+	expand_test.go:72: as expected
+		 Expand(`a{2,1}b{X,Y,X}c`):
+			`a2bXc`
+			`a2bYc`
+			`a2bXc`
+			`a1bXc`
+			`a1bYc`
+			`a1bXc`
+	expand_test.go:72: as expected
+		 Expand(`a\\{\\\{b,c\,d}`):
+			`a\\\\\{b`
+			`a\\c\,d`
+	expand_test.go:72: as expected
+		 Expand(`{a,b{c{,{d}}e}f`):
+			`{a,b{ce}f`
+			`{a,b{c{d}e}f`
+	expand_test.go:72: as expected
+		 Expand(`~/{Downloads,Pictures}/*.{jpg,gif,png}`):
+			`~/Downloads/*.jpg`
+			`~/Downloads/*.gif`
+			`~/Downloads/*.png`
+			`~/Pictures/*.jpg`
+			`~/Pictures/*.gif`
+			`~/Pictures/*.png`
+	expand_test.go:72: as expected
+		 Expand(`It{{em,alic}iz,erat}e{d,}, please.`):
+			`Itemized, please.`
+			`Itemize, please.`
+			`Italicized, please.`
+			`Italicize, please.`
+			`Iterated, please.`
+			`Iterate, please.`
+	expand_test.go:72: as expected
+		 Expand(`{,{,gotta have{ ,\, again\, }}more }cowbell!`):
+			`cowbell!`
+			`more cowbell!`
+			`gotta have more cowbell!`
+			`gotta have\, again\, more cowbell!`
+	expand_test.go:72: as expected
+		 Expand(`{}} some }{,{\\{ edge, edge} \,}{ cases, {here} \\\\\}`):
+			`{}} some }{,{\\ edge \,}{ cases, {here} \\\\\}`
+			`{}} some }{,{\\ edge \,}{ cases, {here} \\\\\}`
+PASS
+BenchmarkExpand	  500000	      6562 ns/op	    2467 B/op	      64 allocs/op
+ok  	rosetta_code/Brace_expansion	3.347s

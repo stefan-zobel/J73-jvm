@@ -1,0 +1,7 @@
+I choose a number between 1 and 10
+Your guess? 11
+Too big, new guess? 1
+Too small, new guess? 5 
+Too small, new guess? 6
+Too small, new guess? 7
+You guessed right!

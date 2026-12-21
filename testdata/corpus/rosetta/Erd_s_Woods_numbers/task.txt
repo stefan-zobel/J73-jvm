@@ -1,0 +1,2 @@
+Erdős–Woods numbers
+https://rosettacode.org/wiki/Erdős–Woods_numbers

@@ -1,0 +1,59 @@
+START !COMPOOL ('J73IO');
+PROGRAM RSLAYOUT;
+BEGIN
+  "The nine signals of a DB-9 RS-232 plug. The block keeps two views of one word together
+   (2.1.4): PINS gives each pin a bit of its own, pin 1 in bit 0, the leftmost bit (2.1.2.4);
+   RAWWORD sees the same nine bits as one bit string, because the overlay declaration puts the
+   two tables at the same location (2.6)."
+  BLOCK PORT;
+    BEGIN
+    TABLE PINS W 1;
+      BEGIN
+      ITEM CD B 1 POS(0, 0);      "1 carrier detect"
+      ITEM RD B 1 POS(1, 0);      "2 received data"
+      ITEM TD B 1 POS(2, 0);      "3 transmitted data"
+      ITEM DTR B 1 POS(3, 0);     "4 data terminal ready"
+      ITEM SG B 1 POS(4, 0);      "5 signal ground"
+      ITEM DSR B 1 POS(5, 0);     "6 data set ready"
+      ITEM RTS B 1 POS(6, 0);     "7 request to send"
+      ITEM CTS B 1 POS(7, 0);     "8 clear to send"
+      ITEM RI B 1 POS(8, 0);      "9 ring indicator"
+      END
+    TABLE RAWWORD W 1;
+      ITEM RAW B 9 POS(0, 0);
+    OVERLAY PINS : RAWWORD;
+    END
+
+  "Clear the whole word, filler bits included: REP(PINS) has BITSIZE(PINS) bits (7.0), and the
+   one-bit FALSE is padded with zeros on the left"
+  REP(PINS) = FALSE;
+
+  "Set the nine bits at once: pin 2 is the second bit from the left"
+  RAW = 1B'010000000';
+  SHOWRD;
+  PUTB(SYSOUT, RAW, 1, 9); ENDREC(SYSOUT);
+
+  "Set all bits, then each pin by itself"
+  RAW = 1B'111111111';
+  CD = FALSE; RD = TRUE; TD = FALSE; DTR = FALSE; SG = FALSE;
+  DSR = FALSE; RTS = FALSE; CTS = FALSE; RI = FALSE;
+  SHOWRD;
+  PUTB(SYSOUT, RAW, 1, 9); ENDREC(SYSOUT);
+
+  "The whole word in hexadecimal, and the sizes (6.3.8)"
+  PUTB(SYSOUT, REP(PINS), 4, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'PINS: ', 6); PUTI(SYSOUT, BITSIZE(PINS), 0);
+  PUTA(SYSOUT, ' bits, RAW: ', 12); PUTI(SYSOUT, BITSIZE(RAW), 0);
+  PUTA(SYSOUT, ' bits', 5); ENDREC(SYSOUT);
+
+  PROC SHOWRD;
+    BEGIN
+    PUTA(SYSOUT, 'received data: ', 15);
+    IF RD;
+      PUTA(SYSOUT, 'T', 1);
+    ELSE
+      PUTA(SYSOUT, 'F', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

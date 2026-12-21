@@ -1,0 +1,10 @@
+{
+ "task": "Loops/N plus one half",
+ "url": "https://rosettacode.org/wiki/Loops/N_plus_one_half",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Loops_N_plus_one_half/a68/loops-n-plus-one-half-3",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the third ALGOL 68 solution; reproduces its output byte for byte. The loop has no WHILE phrase, so only the GOTO to the label after it ends the loop (4.2, 4.7)"
+}

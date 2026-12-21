@@ -1,0 +1,8 @@
+Bad argument: fib(-1)
+fib -1 = -1
+fib 0 = 0
+fib 1 = 1
+fib 2 = 1
+fib 3 = 2
+calling fib_i from outside fib:
+This is not the fib you are looking for

@@ -1,0 +1,42 @@
+cleaning
+    house1
+        bedrooms
+        bathrooms
+            bathroom1
+            bathroom2
+            outside lavatory
+        attic
+        kitchen
+        living rooms
+            lounge
+            dining room
+            conservatory
+            playroom
+        basement
+        garage
+        garden
+    house2
+        upstairs
+            bedrooms
+                suite 1
+                suite 2
+                bedroom 3
+                bedroom 4
+            bathroom
+            toilet
+            attics
+        groundfloor
+            kitchen
+            living rooms
+                lounge
+                dining room
+                conservatory
+                playroom
+            wet room & toilet
+            garage
+            garden
+            hot tub suite
+        basement
+            cellars
+            wine cellar
+            cinema

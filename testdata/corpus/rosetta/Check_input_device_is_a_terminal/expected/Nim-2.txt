@@ -1,0 +1,2 @@
+Command: ./check_input_dev <somefile
+Result: stdin is not a terminal

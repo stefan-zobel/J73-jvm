@@ -1,0 +1,17 @@
+A set of 4 letters (from 'A' to 'F') has been selected as the code.
+You have 12 guesses.
+[... output of first guesses omitted ...]
+Enter guess #4: FEDE
+
+------------------
+ 1:  AABB : ----
+------------------
+ 2:  FFED : XOOO
+------------------
+ 3:  DFDF : XO--
+------------------
+ 4:  FEDE : XOOO
+
+Enter guess #5: EFFE
+
+You found the code in 5 guesses.

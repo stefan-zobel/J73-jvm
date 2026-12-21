@@ -1,0 +1,8 @@
+"" (length 0): all characters are the same
+"   " (length 3): all characters are the same
+"2" (length 1): all characters are the same
+"333" (length 3): all characters are the same
+".55" (length 3): first different character "5"(0x35) at position: 2
+"tttTTT" (length 6): first different character "T"(0x54) at position: 4
+"4444 444k" (length 9): first different character " "(0x20) at position: 5
+"4444|444k" (length 9): first different character "|"(0x7c) at position: 5

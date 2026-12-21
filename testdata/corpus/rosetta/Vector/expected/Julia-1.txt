@@ -1,0 +1,31 @@
+a + b = 2-dim spatial vector
+- Angular coef ∠: 1.4285714285714286 (θ = 55.00797980144134°)
+- Magnitude: 12.206555615733702
+- X coord: 7
+- Y coord: 10
+
+a - b = 2-dim spatial vector
+- Angular coef ∠: 1.3333333333333333 (θ = 53.13010235415598°)
+- Magnitude: 5.0
+- X coord: 3
+- Y coord: 4
+
+a * 11 = 2-dim spatial vector
+- Angular coef ∠: 1.4 (θ = 54.46232220802562°)
+- Magnitude: 94.62557793746889
+- X coord: 55
+- Y coord: 77
+
+a / 2 = 2-dim spatial vector
+- Angular coef ∠: 0.7142857142857142 (θ = 35.537677791974374°)
+- Magnitude: 0.49156144383100725
+- X coord: 0.4
+- Y coord: 0.2857142857142857
+
+-a = 2-dim spatial vector
+- Angular coef ∠: 1.4 (θ = 54.46232220802562°)
+- Magnitude: 8.602325267042627
+- X coord: -5
+- Y coord: -7
+
+norm(a) = 8.602325267042627

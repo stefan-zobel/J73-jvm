@@ -1,0 +1,5 @@
+Type of scope | block/construct introducing this kind of scope
+----------------------------------------------------------------
+Global Scope  |	module, baremodule, at interactive prompt (REPL)
+Local Scope   |  Soft Local Scope: for, while, comprehensions, try-catch-finally, let
+Local Scope   |  Hard Local Scope: functions (either syntax, anonymous & do-blocks), struct, macro

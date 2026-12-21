@@ -1,0 +1,2 @@
+The logistic curve r for the world data is 0.11230218
+R0 is then approximately equal to 3.8482793

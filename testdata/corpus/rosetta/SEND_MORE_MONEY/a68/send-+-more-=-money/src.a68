@@ -1,0 +1,46 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "SEND + MORE = MONEY", ALGOL 68 solution send-+-more-=-money.alg.
+  https://rosettacode.org/wiki/SEND_%2B_MORE_%3D_MONEY#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/send-+-more-=-money.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin { solve the SEND+MORE=MONEY puzzle - translation of the Julia sample }
+  int m = 1;
+  op C = ( int n )char: REPR ( ABS "0" + n ); { convert integer to a digit }
+  for s from 8 to 9 do
+    for e from 0 to 9 do
+      if e /= m AND e/= s then
+        for n from 0 to 9 do
+          if n /= m AND n /= s AND n /= e then
+            for d from 0 to 9 do
+              if d /= m AND d /= s AND d /= e AND d /= n then
+                for o from 0 to 9 do
+                  if o /= m AND o /= s AND o /= e AND o /= n AND o /= d then
+                    for r from 0 to 9 do
+                      if r /= m AND r /= s AND r /= e AND r /= n AND r /= d AND r /= o then
+                        for y from 0 to 9 do
+                          if y /= m AND y /= s AND y /= e AND y /= n AND y /= d AND y /= o AND y /= r then
+                            if ( 1000 * ( s + m ) ) + ( 100 * ( e + o ) ) + ( 10 * ( n + r ) ) + ( d + e )
+                             = ( 10 000 * m ) + ( 1000 * o ) + ( 100 * n ) + ( 10 * e ) + y
+                            then
+                              print( ( C s, C e, C n, C d, " + ", C m, C o, C r, C e, " = ", C m, C o, C n, C e, C y
+                                     )
+                                   )
+                            fi
+                          fi
+                        od
+                      fi
+                    od
+                  fi
+                od
+              fi
+            od
+          fi
+        od
+      fi
+    od
+  od
+end
+)

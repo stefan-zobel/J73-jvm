@@ -1,0 +1,8 @@
+{
+ "task": "Gapful numbers",
+ "url": "https://rosettacode.org/wiki/Gapful_numbers",
+ "name": "gapful-numbers",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

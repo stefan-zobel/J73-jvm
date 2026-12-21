@@ -1,0 +1,133 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIJKSTRA;
+BEGIN
+  "Dijkstra's algorithm with a binary heap of (distance, node) entries; the
+   shortest path tree is given by the predecessor of every node."
+  CONSTANT ITEM NAMES C 6 = 'abcdef';
+  CONSTANT ITEM NN S 15 = 6;
+  CONSTANT ITEM NE S 15 = 9;
+  TABLE EFROM (1:NE) S 15 = 1, 1, 1, 2, 2, 3, 3, 4, 5;
+  TABLE ETO (1:NE) S 15 = 2, 3, 6, 3, 4, 4, 6, 5, 6;
+  TABLE ECOST (1:NE) S 15 = 7, 9, 14, 10, 15, 11, 2, 6, 9;
+  TABLE DIST (1:NN) S 15;
+  TABLE PRED (1:NN) S 15;
+  TABLE DONE (1:NN) B 1;
+  TABLE HDIST (1:40) S 15;
+  TABLE HNODE (1:40) S 15;
+  ITEM HSIZE S 15;
+  ITEM ED S 15;
+  ITEM EV S 15;
+  ITEM DD S 15;
+  FOR V : 1 BY 1 WHILE V <= NN;
+    BEGIN
+    DIST(V) = -1;
+    PRED(V) = 0;
+    DONE(V) = FALSE;
+    END
+  HSIZE = 0;
+  DIST(1) = 0;
+  PUSH(0, 1);
+  WHILE HSIZE > 0;
+    BEGIN
+    POP(: ED, EV);
+    IF NOT DONE(EV);
+      BEGIN
+      DONE(EV) = TRUE;
+      FOR E : 1 BY 1 WHILE E <= NE;
+        IF EFROM(E) = EV;
+          BEGIN
+          DD = ED + ECOST(E);
+          IF DIST(ETO(E)) < 0 OR DD < DIST(ETO(E));
+            BEGIN
+            DIST(ETO(E)) = DD;
+            PRED(ETO(E)) = EV;
+            PUSH(DD, ETO(E));
+            END
+          END
+      END
+    END
+  PUTA(SYSOUT, 'Shortest path tree from a (edge and distance):', 0);
+  ENDREC(SYSOUT);
+  FOR V : 2 BY 1 WHILE V <= NN;
+    IF DIST(V) >= 0;
+      BEGIN
+      PUTX(SYSOUT, 2);
+      PUTA(SYSOUT, BYTE(NAMES, PRED(V) - 1, 1), 1);
+      PUTA(SYSOUT, ' -> ', 4);
+      PUTA(SYSOUT, BYTE(NAMES, V - 1, 1), 1);
+      PUTX(SYSOUT, 2);
+      PUTI(SYSOUT, DIST(V), 0);
+      ENDREC(SYSOUT);
+      END
+  ENDREC(SYSOUT);
+  PUTPATH(5);
+  ENDREC(SYSOUT);
+  PUTPATH(6);
+  ENDREC(SYSOUT);
+
+  PROC PUSH (DD, VV);
+    BEGIN
+    ITEM DD S 15;
+    ITEM VV S 15;
+    ITEM II S 15;
+    HSIZE = HSIZE + 1;
+    II = HSIZE;
+    WHILE II > 1 AND HDIST(II / 2) > DD;
+      BEGIN
+      HDIST(II) = HDIST(II / 2);
+      HNODE(II) = HNODE(II / 2);
+      II = II / 2;
+      END
+    HDIST(II) = DD;
+    HNODE(II) = VV;
+    END
+
+  PROC POP (: DD, VV);
+    BEGIN
+    ITEM DD S 15;
+    ITEM VV S 15;
+    ITEM LASTD S 15;
+    ITEM LASTV S 15;
+    ITEM II S 15;
+    ITEM CC S 15;
+    DD = HDIST(1);
+    VV = HNODE(1);
+    LASTD = HDIST(HSIZE);
+    LASTV = HNODE(HSIZE);
+    HSIZE = HSIZE - 1;
+    IF HSIZE = 0;
+      RETURN;
+    II = 1;
+    WHILE 2 * II <= HSIZE;
+      BEGIN
+      CC = 2 * II;
+      IF CC < HSIZE AND HDIST(CC + 1) < HDIST(CC);
+        CC = CC + 1;
+      IF HDIST(CC) >= LASTD;
+        EXIT;
+      HDIST(II) = HDIST(CC);
+      HNODE(II) = HNODE(CC);
+      II = CC;
+      END
+    HDIST(II) = LASTD;
+    HNODE(II) = LASTV;
+    END
+
+  "Writes the path from the source to VV with the distances"
+  PROC PUTPATH REC (VV);
+    BEGIN
+    ITEM VV S 15;
+    IF PRED(VV) = 0;
+      PUTA(SYSOUT, BYTE(NAMES, VV - 1, 1), 1);
+    ELSE
+      BEGIN
+      PUTPATH(PRED(VV));
+      PUTA(SYSOUT, ' -> ', 4);
+      PUTA(SYSOUT, BYTE(NAMES, VV - 1, 1), 1);
+      PUTA(SYSOUT, '(', 1);
+      PUTI(SYSOUT, DIST(VV), 0);
+      PUTA(SYSOUT, ')', 1);
+      END
+    END
+END
+TERM

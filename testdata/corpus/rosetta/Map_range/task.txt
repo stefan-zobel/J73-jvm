@@ -1,0 +1,2 @@
+Map range
+https://rosettacode.org/wiki/Map_range

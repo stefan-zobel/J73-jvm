@@ -1,0 +1,13 @@
+1 map
+1 compass
+2 glucose
+3 banana
+1 cheese
+1 suntan cream
+1 water
+1 waterproof overclothes
+1 note-case
+1 sunglasses
+1 socks
+Value 1010, weight 396 [0.00s]
+cache_entries:409, hits:1226, misses:882

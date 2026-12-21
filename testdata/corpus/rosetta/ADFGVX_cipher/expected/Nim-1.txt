@@ -1,0 +1,18 @@
+6 x 6 Polybius square:
+
+  | A D F G V X
+---------------
+A | U 1 C N H F
+D | E M 4 R S G
+F | P I 8 9 6 5
+G | X 2 Z B 7 K
+V | A 3 Y V O D
+X | 0 W Q T J L
+
+The key is PHAGOCYTE
+
+Plaintext : ATTACKAT1200AM
+
+Encrypted : XXX GXA ADD GVA AGD XAX VFGD AAA VGV
+
+Decrypted : ATTACKAT1200AM

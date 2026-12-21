@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM MINCELLS;
+BEGIN
+  "For each cell of a 10 by 10 square, the smallest number of cells to its left, right, top or
+   bottom edge, with a blank after each number."
+  CONSTANT ITEM SIZE S 15 = 10;
+
+  FOR Y : 0 BY 1 WHILE Y < SIZE;
+    BEGIN
+    FOR X : 0 BY 1 WHILE X < SIZE;
+      BEGIN
+      PUTI(SYSOUT, MIN(X, MIN(SIZE - X - 1, MIN(Y, SIZE - Y - 1))), 0);
+      PUTX(SYSOUT, 1);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  PROC MIN(AA, BB) S 15;
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    IF AA < BB;
+      MIN = AA;
+    ELSE
+      MIN = BB;
+  END
+END
+TERM

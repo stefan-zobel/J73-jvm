@@ -1,0 +1,2 @@
+Time a function
+https://rosettacode.org/wiki/Time_a_function

@@ -1,0 +1,7 @@
+TYPE BT BLOCK
+  BEGIN
+  TABLE TT(2);
+    ITEM AA U;
+  END
+ITEM XX U;
+XX = AA(1);

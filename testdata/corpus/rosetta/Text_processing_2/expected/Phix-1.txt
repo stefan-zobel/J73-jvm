@@ -1,0 +1,6 @@
+duplicate line for 1990/03/25
+duplicate line for 1991/03/31
+duplicate line for 1992/03/29
+duplicate line for 1993/03/28
+duplicate line for 1995/03/26
+Valid records 5017 of 5471 total

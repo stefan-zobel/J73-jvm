@@ -1,0 +1,139 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHUNTING;
+BEGIN
+  "The shunting-yard algorithm, with a trace of every step. The tokens of
+   the input are single characters separated by blanks."
+  CONSTANT ITEM INFIX C 29 = '3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3';
+  ITEM OUT C 40;
+  ITEM OUTLEN S 15;
+  TABLE OPS (1:20) C 1;
+  ITEM NOPS S 15;
+  ITEM TOK C 1;
+  ITEM TOP C 1;
+  ITEM ACTION C 34;
+  ITEM LINE C 100;
+  OUTLEN = 0;
+  NOPS = 0;
+  LINE = 'Token';
+  BYTE(LINE, 6, 6) = 'Action';
+  BYTE(LINE, 40, 6) = 'Output';
+  BYTE(LINE, 66, 5) = 'Stack';
+  PUTA(SYSOUT, LINE, 0);
+  ENDREC(SYSOUT);
+  FOR K : 0 BY 2 WHILE K < 29;
+    BEGIN
+    TOK = BYTE(INFIX, K, 1);
+    IF TOK = '(';
+      BEGIN
+      PUSH(TOK);
+      STEP(TOK, 'push ( on the stack');
+      END
+    ELSE IF TOK = ')';
+      BEGIN
+      WHILE OPS(NOPS) <> '(';
+        BEGIN
+        ADDOUT(OPS(NOPS));
+        NOPS = NOPS - 1;
+        STEP(TOK, 'pop the stack to the output');
+        END
+      NOPS = NOPS - 1;
+      STEP(TOK, 'pop ( and discard it');
+      END
+    ELSE IF PRECEDENCE(TOK) > 0;
+      BEGIN
+      WHILE NOPS > 0;
+        BEGIN
+        TOP = OPS(NOPS);
+        IF TOP = '(' OR PRECEDENCE(TOP) < PRECEDENCE(TOK)
+            OR (PRECEDENCE(TOP) = PRECEDENCE(TOK) AND TOK = '^');
+          EXIT;
+        ADDOUT(TOP);
+        NOPS = NOPS - 1;
+        ACTION = 'pop';
+        BYTE(ACTION, 4, 1) = TOP;
+        BYTE(ACTION, 6, 13) = 'to the output';
+        STEP(TOK, ACTION);
+        END
+      PUSH(TOK);
+      ACTION = 'push';
+      BYTE(ACTION, 5, 1) = TOK;
+      BYTE(ACTION, 7, 12) = 'on the stack';
+      STEP(TOK, ACTION);
+      END
+    ELSE
+      BEGIN
+      ADDOUT(TOK);
+      ACTION = 'add';
+      BYTE(ACTION, 4, 1) = TOK;
+      BYTE(ACTION, 6, 13) = 'to the output';
+      STEP(TOK, ACTION);
+      END
+    END
+  WHILE NOPS > 0;
+    BEGIN
+    TOP = OPS(NOPS);
+    NOPS = NOPS - 1;
+    ADDOUT(TOP);
+    ACTION = 'pop';
+    BYTE(ACTION, 4, 1) = TOP;
+    BYTE(ACTION, 6, 13) = 'to the output';
+    STEP(' ', ACTION);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'infix:   ', 9);
+  PUTA(SYSOUT, INFIX, 29);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'postfix: ', 9);
+  PUTA(SYSOUT, OUT, OUTLEN);
+  ENDREC(SYSOUT);
+
+  PROC PRECEDENCE (OP) S 15;
+    BEGIN
+    ITEM OP C 1;
+    IF OP = '^';
+      PRECEDENCE = 4;
+    ELSE IF OP = '*' OR OP = '/';
+      PRECEDENCE = 3;
+    ELSE IF OP = '+' OR OP = '-';
+      PRECEDENCE = 2;
+    ELSE
+      PRECEDENCE = 0;
+    END
+
+  PROC PUSH (CH);
+    BEGIN
+    ITEM CH C 1;
+    NOPS = NOPS + 1;
+    OPS(NOPS) = CH;
+    END
+
+  "Appends the token CH to the output, after a blank unless it is empty"
+  PROC ADDOUT (CH);
+    BEGIN
+    ITEM CH C 1;
+    IF OUTLEN > 0;
+      BEGIN
+      BYTE(OUT, OUTLEN, 1) = ' ';
+      OUTLEN = OUTLEN + 1;
+      END
+    BYTE(OUT, OUTLEN, 1) = CH;
+    OUTLEN = OUTLEN + 1;
+    END
+
+  "One line of the trace: token, action, output and stack in columns of 6,
+   34 and 26 characters, without trailing blanks"
+  PROC STEP (TK, ACT);
+    BEGIN
+    ITEM TK C 1;
+    ITEM ACT C 34;
+    LINE = TK;
+    BYTE(LINE, 6, 34) = ACT;
+    IF OUTLEN > 0;
+      BYTE(LINE, 40, OUTLEN) = OUT;
+    FOR I : 1 BY 1 WHILE I <= NOPS;
+      BYTE(LINE, 64 + 2 * I, 1) = OPS(I);
+    PUTA(SYSOUT, LINE, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

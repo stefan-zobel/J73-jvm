@@ -1,0 +1,1 @@
+Time elapsed in the custom_function() is : 39.615455ms

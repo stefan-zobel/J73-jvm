@@ -1,0 +1,10 @@
+{
+ "task": "Cumulative standard deviation",
+ "url": "https://rosettacode.org/wiki/Cumulative_standard_deviation",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Cumulative_standard_deviation/expected/ALGOL_68-1.txt",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "Prints the first ALGOL 68 output of the task page byte for byte. The deviation is a fixed point value of type A,R 10,50 (2.1.1.3): Newton's iteration for the square root uses the exact quotient of an integer and a fixed value, converted explicitly (5.1.3, 7.0), and the deviation is divided by an integer with truncation toward zero; the six decimals are produced one digit at a time with truncating integer conversions (S,T). Needs MAXFIXEDPRECISION 60, so it runs under j73-32 only"
+}

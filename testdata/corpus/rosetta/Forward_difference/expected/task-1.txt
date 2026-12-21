@@ -1,0 +1,17 @@
+tdefmodule Diff do
+	def forward(arr,i\\1) do
+		forward(arr,[],i)
+	end
+
+	def forward([_|[]],diffs,i) do
+		if i == 1 do
+			IO.inspect diffs
+		else 
+			forward(diffs,[],i-1)
+		end
+	end
+
+	def forward([val1|[val2|vals]],diffs,i) do
+		forward([val2|vals],diffs++[val2-val1],i) 
+	end
+end 

@@ -1,0 +1,4 @@
+List of instance methods available for object 'c':
+n
+m
+o

@@ -1,0 +1,5 @@
+     TABLE RACE1(100);            TABLE RACE2(100) PARALLEL;
+        BEGIN                        BEGIN
+        ITEM SPEED U;                ITEM SPEED U;
+        ITEM DISTANCE S;             ITEM DISTANCE S;
+        END                          END

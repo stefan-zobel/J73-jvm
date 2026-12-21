@@ -1,0 +1,21 @@
+Pattern: ~/{Downloads,Pictures}/*.{jpg,gif,png}
+~/Downloads/*.jpg
+~/Pictures/*.gif
+~/Downloads/*.png
+~/Pictures/*.jpg
+~/Downloads/*.gif
+~/Pictures/*.png
+
+Pattern: It{{em,alic}iz,erat}e{d,}, please.
+Itemized, please.
+Italicize, please.
+Iterated, please.
+Itemize, please.
+Italicized, please.
+Iterate, please.
+
+Pattern: {,{,gotta have{ ,\, again\, }}more }cowbell!
+cowbell!
+more cowbell!
+gotta have more cowbell!
+gotta have\, again\, more cowbell!

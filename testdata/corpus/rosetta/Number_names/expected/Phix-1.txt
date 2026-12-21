@@ -1,0 +1,35 @@
+                99 ninety-nine
+               300 three hundred
+               310 three hundred and ten
+               417 four hundred and seventeen
+              1501 one thousand, five hundred and one
+             12609 twelve thousand, six hundred and nine
+   200000000000100 two hundred trillion, and one hundred
+   999999999999999 nine hundred and ninety-nine trillion, nine hundred and ninety-nine billion, nine hundred and ninety-nine million, nine hundred and ninety-nine thousand, nine hundred and ninety-nine
+  -123456787654321 minus one hundred and twenty-three trillion, four hundred and fifty-six billion, seven hundred and eighty-seven million, six hundred and fifty-four thousand, three hundred and twenty-one
+   102003000400005 one hundred and two trillion, three billion, four hundred thousand, and five
+        1020030004 one billion, twenty million, thirty thousand, and four
+            102003 one hundred and two thousand, and three
+               102 one hundred and two
+                 1 one
+                 0 zero
+                -1 minus one
+               -99 minus ninety-nine
+             -1501 minus one thousand, five hundred and one
+              1234 one thousand, two hundred and thirty-four
+             12.34 twelve point three four
+        10000001.2 ten million, and one point two
+             0.001 zero point zero zero one
+        -2.7182818 minus two point seven one eight two eight one eight
+      201021002001 two hundred and one billion, twenty-one million, two thousand, and one
+      -20102100200 minus twenty billion, one hundred and two million, one hundred thousand, and two hundred
+        2010210020 two billion, ten million, two hundred and ten thousand, and twenty
+        -201021002 minus two hundred and one million, twenty-one thousand, and two
+          20102100 twenty million, one hundred and two thousand, and one hundred
+          -2010210 minus two million, ten thousand, two hundred and ten
+            201021 two hundred and one thousand, and twenty-one
+            -20102 minus twenty thousand, one hundred and two
+              2010 two thousand, and ten
+              -201 minus two hundred and one
+                20 twenty
+                -2 minus two

@@ -1,0 +1,12 @@
+$ ./chat_history random
+http://tclers.tk/conferences/tcl/2021-03-23.tcl
+------
+m 2021-03-23T16:44:57Z ijchain {<cousteau_> yeah I just started using the profiler package on some random code and this error surfaced}
+m 2021-03-23T19:46:16Z kbk {Even as we speak. I'm making the last of that planned series on the cardioid (proof that there is one in the Mandelbrot set).  I think the next thing will be to do a little series on various semi-random image-understanding topics.}
+------
+
+http://tclers.tk/conferences/tcl/2021-03-26.tcl
+------
+m 2021-03-26T20:06:37Z dgp {It's probably true that the processing of Unicode text only unfrequently needs random access indexing.}
+m 2021-03-26T20:09:10Z ijchain {«aku» If it is not random, but sequentially an internal cursor would be enough, mostly}
+------

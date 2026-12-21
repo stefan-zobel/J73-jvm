@@ -1,0 +1,20 @@
+length  0      input: <<<>>>
+length  0 squeeze( ): <<<>>>
+
+length 72      input: <<<"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln >>>
+length 70 squeeze(-): <<<"If I were two-faced, would I be wearing this one?" - Abraham Lincoln >>>
+
+length 72      input: <<<..1111111111111111111111111111111111111111111111111111111111111117777888>>>
+length 69 squeeze(7): <<<..1111111111111111111111111111111111111111111111111111111111111117888>>>
+
+length 72      input: <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>
+length 72 squeeze(.): <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>
+
+length 72      input: <<<                                                    --- Harry S Truman  >>>
+length 20 squeeze( ): <<< --- Harry S Truman >>>
+
+length 72      input: <<<                                                    --- Harry S Truman  >>>
+length 70 squeeze(-): <<<                                                    - Harry S Truman  >>>
+
+length 72      input: <<<                                                    --- Harry S Truman  >>>
+length 71 squeeze(r): <<<                                                    --- Hary S Truman  >>>

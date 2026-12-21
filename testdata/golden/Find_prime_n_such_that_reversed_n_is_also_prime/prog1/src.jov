@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM REVERSEPRIME;
+BEGIN
+  "The primes below 500 whose decimal reversal is prime too, from a sieve up to 999. The
+   output has a blank after each number and no record end, as in the CLU output. The sieve
+   stops at the largest P whose square does not exceed 999: the CLU program goes on to 499 but
+   strikes nothing more, and the square of a larger P would not fit S 15."
+  TABLE PRIME (0:999) B 1;
+
+  FOR I : 0 BY 1 WHILE I <= 999;
+    PRIME(I) = TRUE;
+  PRIME(0) = FALSE;
+  PRIME(1) = FALSE;
+  FOR P : 2 BY 1 WHILE P * P <= 999;
+    IF PRIME(P);
+      FOR C : P * P BY P WHILE C <= 999;
+        PRIME(C) = FALSE;
+  FOR I : 2 BY 1 WHILE I <= 500;
+    IF PRIME(I) AND PRIME(REVERSE(I));
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      PUTX(SYSOUT, 1);
+      END
+
+  PROC REVERSE(NUMBER) S 15;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM REST S 15;
+    ITEM RESULT S 15;
+    RESULT = 0;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      RESULT = 10 * RESULT + REST MOD 10;
+      REST = REST / 10;
+      END
+    REVERSE = RESULT;
+  END
+END
+TERM

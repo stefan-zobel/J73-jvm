@@ -1,0 +1,2 @@
+hailstonelength(27) = 112
+findmax((hailstonelength(i) for i = 1:100000)) = (351, 77031)

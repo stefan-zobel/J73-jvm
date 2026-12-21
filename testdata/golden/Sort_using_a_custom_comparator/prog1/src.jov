@@ -1,0 +1,139 @@
+START !COMPOOL ('J73IO');
+PROGRAM CUSTOMSORT;
+BEGIN
+  "Quicksort with the comparison as a function parameter (3.3): longer strings first, strings
+   of equal length in alphabetical order ignoring case, then by case. The formal table has a
+   * dimension, so its entries are numbered from 0 (6.1); it is an output parameter, as the
+   procedures change it (3.3)."
+  CONSTANT ITEM UPPERS C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM LOWERS C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  TABLE WORDS (1:8) C 7 = 'Here', 'are', 'some', 'sample', 'strings', 'to', 'be', 'sorted';
+
+  PUTA(SYSOUT, 'Before:', 0);
+  SHOW;
+  QUICKSORT(COMPARE : WORDS);
+  PUTA(SYSOUT, 'After :', 0);
+  SHOW;
+
+  PROC SHOW;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= 8;
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTA(SYSOUT, WORDS(I), 0);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  PROC QUICKSORT(CMP : ARR);
+    BEGIN
+    TABLE ARR (*) C 7;
+    PROC CMP(AA, BB) S 15;
+      BEGIN
+      ITEM AA C 7;
+      ITEM BB C 7;
+      END
+    IF NENT(ARR) > 1;
+      QUICK(0, NENT(ARR) - 1, CMP : ARR);
+    END
+
+  PROC QUICK REC (FIRSTX, LASTX, CMP : ARR);
+    BEGIN
+    TABLE ARR (*) C 7;
+    ITEM FIRSTX S 15;
+    ITEM LASTX S 15;
+    PROC CMP(AA, BB) S 15;
+      BEGIN
+      ITEM AA C 7;
+      ITEM BB C 7;
+      END
+    ITEM SMALLER S 15;
+    ITEM LARGER S 15;
+    ITEM PIVOT C 7;
+    SMALLER = FIRSTX + 1;
+    LARGER = LASTX;
+    PIVOT = ARR(FIRSTX);
+    WHILE SMALLER <= LARGER;
+      BEGIN
+      WHILE CMP(ARR(SMALLER), PIVOT) < 0 AND SMALLER < LASTX;
+        SMALLER = SMALLER + 1;
+      WHILE CMP(ARR(LARGER), PIVOT) > 0 AND LARGER > FIRSTX;
+        LARGER = LARGER - 1;
+      IF SMALLER < LARGER;
+        BEGIN
+        SWAP(SMALLER, LARGER : ARR);
+        SMALLER = SMALLER + 1;
+        LARGER = LARGER - 1;
+        END
+      ELSE
+        SMALLER = SMALLER + 1;
+      END
+    SWAP(FIRSTX, LARGER : ARR);
+    IF FIRSTX < LARGER - 1;
+      QUICK(FIRSTX, LARGER - 1, CMP : ARR);
+    IF LASTX > LARGER + 1;
+      QUICK(LARGER + 1, LASTX, CMP : ARR);
+    END
+
+  PROC SWAP(II, JJ : ARR);
+    BEGIN
+    TABLE ARR (*) C 7;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    ITEM TEMP C 7;
+    TEMP = ARR(II);
+    ARR(II) = ARR(JJ);
+    ARR(JJ) = TEMP;
+    END
+
+  PROC COMPARE(AA, BB) S 15;
+    BEGIN
+    ITEM AA C 7;
+    ITEM BB C 7;
+    ITEM LA C 7;
+    ITEM LB C 7;
+    IF LENGTH(AA) < LENGTH(BB);
+      COMPARE = 1;
+    ELSE IF LENGTH(AA) > LENGTH(BB);
+      COMPARE = -1;
+    ELSE
+      BEGIN
+      LA = TOLOWER(AA);
+      LB = TOLOWER(BB);
+      IF LA < LB;
+        COMPARE = -1;
+      ELSE IF LA > LB;
+        COMPARE = 1;
+      ELSE IF AA > BB;
+        COMPARE = 1;
+      ELSE IF AA < BB;
+        COMPARE = -1;
+      ELSE
+        COMPARE = 0;
+      END
+    END
+
+  "The length without trailing blanks"
+  PROC LENGTH(TXT) S 15;
+    BEGIN
+    ITEM TXT C 7;
+    ITEM NN S 15;
+    NN = 7;
+    WHILE NN > 0 AND BYTE(TXT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    LENGTH = NN;
+    END
+
+  PROC TOLOWER(TXT) C 7;
+    BEGIN
+    ITEM TXT C 7;
+    ITEM RES C 7;
+    RES = TXT;
+    FOR I : 0 BY 1 WHILE I < 7;
+      FOR J : 0 BY 1 WHILE J < 26;
+        IF BYTE(TXT, I, 1) = BYTE(UPPERS, J, 1);
+          BYTE(RES, I, 1) = BYTE(LOWERS, J, 1);
+    TOLOWER = RES;
+    END
+END
+TERM

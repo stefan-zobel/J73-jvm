@@ -1,0 +1,43 @@
+Test case '127.0.0.1'
+addr:  7f000001
+port absent
+
+Test case '127.0.0.1:80'
+addr:  7f000001
+port:  80
+
+Test case '::1'
+addr:  00000000000000000000000000000001
+port absent
+
+Test case '[::1]:80'
+addr:  00000000000000000000000000000001
+port:  80
+
+Test case '2605:2700:0:3::4713:93e3'
+addr:  260527000000000300000000471393e3
+port absent
+
+Test case '[2605:2700:0:3::4713:93e3]:80'
+addr:  260527000000000300000000471393e3
+port:  80
+
+Test case '::ffff:192.168.173.22'
+parse failed: IPv4 suffix only allowed in ::ffff: mapping
+
+Test case '[::ffff:192.168.173.22]:80'
+parse failed: IPv4 suffix only allowed in ::ffff: mapping
+
+Test case '1::'
+addr:  00010000000000000000000000000000
+port absent
+
+Test case '[1::]:80'
+addr:  00010000000000000000000000000000
+port:  80
+
+Test case '::'
+parse failed: invalid IPv6 format
+
+Test case '[::]:80'
+parse failed: invalid IPv6 format

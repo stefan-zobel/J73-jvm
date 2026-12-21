@@ -1,0 +1,4 @@
+The string "March 7 2009 7:30pm EST"
+       represents the date 2009-03-07 19:30:00 EST
+       12 hours later it's 2009-03-08 07:30:00 EST
+(the same moment in Nepal: 2009-03-08 18:15:00 NPT)

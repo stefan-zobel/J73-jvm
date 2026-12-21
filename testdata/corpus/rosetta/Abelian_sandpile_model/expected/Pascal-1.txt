@@ -1,0 +1,1 @@
+mul := val DIV 4;//not only := val -4 

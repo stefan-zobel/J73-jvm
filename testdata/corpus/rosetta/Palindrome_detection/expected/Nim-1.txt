@@ -1,0 +1,7 @@
+"rotor" is an exact palindrome.
+"été" is an exact palindrome.
+"αννα" is an exact palindrome.
+"salÃ las" is an inexact palindrome.
+"In girum imus nocte et consumimur igni" is an inexact palindrome.
+"Esope reste ici et se repose" is an inexact palindrome.
+"This is a palindrom" is not a palindrome.

@@ -1,0 +1,27 @@
+pcl@anubis ~/a68/Rosetta $ a68g --trace Recurse.a68 | head
+genie: frame stack 6144k, expression stack 2048k, heap 49152k, handles 8192k
+      BEGIN MODE DOUBLE = LONG REAL, QUAD = LONG LONG REAL;
+      -                                                    
+1     PROC recurse = VOID : recurse; recurse
+      -                                     
+genie_unit
+1     PROC recurse = VOID : recurse; recurse
+                                     -      
+genie_unit
+1     PROC recurse = VOID : recurse; recurse
+pcl@anubis ~/a68/Rosetta $ a68g --trace Recurse.a68 | tail
+1     PROC recurse = VOID : recurse; recurse
+                            -               
+genie_unit
+1     PROC recurse = VOID : recurse; recurse
+                            -               
+genie_unit
+1     PROC recurse = VOID : recurse; recurse
+                     1                      
+a68g: runtime error: 1: stack overflow (detected in particular-program).
+Genie finished in 0.19 seconds
+pcl@anubis ~/a68/Rosetta $ a68g --trace Recurse.a68 |  grep recurse | wc
+   3535   28280  159075
+pcl@anubis ~/a68/Rosetta $ prlimit --stack=67108864 a68g --trace Recurse.a68 | grep recurse | wc
+  28672  229376 1290240
+pcl@anubis ~/a68/Rosetta $ 

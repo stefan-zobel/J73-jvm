@@ -1,0 +1,7 @@
+'': [len: 0] all characters are the same
+'   ': [len: 3] all characters are the same
+'2': [len: 1] all characters are the same
+'333': [len: 3] all characters are the same
+'.55': [len: 3] not all characters are the same. starts to differ at index 1: '.' != '5' [0x35]
+'tttTTT': [len: 6] not all characters are the same. starts to differ at index 3: 't' != 'T' [0x54]
+'4444 444k': [len: 9] not all characters are the same. starts to differ at index 4: '4' != ' ' [0x20]

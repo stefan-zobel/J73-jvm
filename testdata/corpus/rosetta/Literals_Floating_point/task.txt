@@ -1,0 +1,2 @@
+Literals/Floating point
+https://rosettacode.org/wiki/Literals/Floating_point

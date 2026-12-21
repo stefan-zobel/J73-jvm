@@ -1,0 +1,2 @@
+Substring/Top and tail
+https://rosettacode.org/wiki/Substring/Top_and_tail

@@ -1,0 +1,10 @@
+>./letter_frequency
+' ': 122
+'"': 6
+'&': 3
+
+... [a lot of lines omitted]
+
+'x': 7
+'y': 5
+'z': 1

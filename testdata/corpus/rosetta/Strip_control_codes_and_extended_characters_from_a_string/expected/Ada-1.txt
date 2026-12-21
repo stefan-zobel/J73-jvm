@@ -1,0 +1,4 @@
+The full string : "a
+                    b�c��de", Length: 10
+No Control Chars: "ab�c��de", Length: 8
+Neither_Extended: "abcde", Length: 5

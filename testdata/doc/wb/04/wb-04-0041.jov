@@ -1,0 +1,23 @@
+TAPE LETTER STATUS (V(A), V(B), V(C), V(D));
+
+TABLE DIMENSIONS (7, 4, 2);
+
+      BEGIN
+
+      ITEM LENGTH F;
+
+      ITEM WIDTH F;
+
+      END
+
+TABLE VALUE (1 : 3, V(B) ; V(D));
+
+      BEGIN
+
+      ITEM COST U;
+
+      ITEM PRICE U;
+
+      ITEM SAVINGS S;
+
+      END

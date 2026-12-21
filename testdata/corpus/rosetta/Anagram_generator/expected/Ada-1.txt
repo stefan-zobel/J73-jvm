@@ -1,0 +1,27 @@
+Two-word anagrams of Purefox...
+   peru fox
+   pure fox
+Two-word anagrams of Petelomax...
+   example to
+   omelet pax
+   exempt lao
+   tempo alex
+   tempo axle
+   motel apex
+   expel atom
+   expel moat
+   exalt poem
+   latex poem
+Two-word anagrams of rosettacode...
+   doctorate se
+   ostracod tee
+   creosote tad
+   detector sao
+   rosetta code
+   rosetta coed
+   rosette coda
+   oersted coat
+   doctor tease
+   cetera stood
+   create stood
+   derate scoot

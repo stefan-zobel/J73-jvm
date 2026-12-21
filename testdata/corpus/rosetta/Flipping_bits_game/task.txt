@@ -1,0 +1,2 @@
+Flipping bits game
+https://rosettacode.org/wiki/Flipping_bits_game

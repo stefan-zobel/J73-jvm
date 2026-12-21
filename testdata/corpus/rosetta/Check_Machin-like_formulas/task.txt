@@ -1,0 +1,2 @@
+Check Machin-like formulas
+https://rosettacode.org/wiki/Check_Machin-like_formulas

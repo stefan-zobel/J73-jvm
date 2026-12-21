@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIGITSUM;
+BEGIN
+  "The sum of the digits of a number in a given base. The hexadecimal numbers are written as
+   bit literals with beads of four bits (8.3.2) and converted to integers (7.0)."
+  SHOW(DIGITS(1, 10));
+  SHOW(DIGITS(1234, 10));
+  SHOW(DIGITS((* S 15 *)(4B'FE'), 16));
+  SHOW(DIGITS((* S 15 *)(4B'F0E'), 16));
+
+  PROC DIGITS(NUMBER, BASE) S 15;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM BASE S 15;
+    ITEM REST S 15;
+    ITEM SUM S 15;
+    SUM = 0;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      SUM = SUM + REST MOD BASE;
+      REST = REST / BASE;
+      END
+    DIGITS = SUM;
+  END
+
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE S 15;
+    PUTI(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

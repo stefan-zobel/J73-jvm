@@ -1,0 +1,245 @@
+Player 1 rolled 2    Round score:   2
+Player 1 rolled 5    Round score:   7
+Player 1 holds     Current score:   7
+
+Player 2 rolled 2    Round score:   2
+Player 2 rolled 6    Round score:   8
+Player 2 rolled 4    Round score:  12
+Player 2 rolled 4    Round score:  16
+Player 2 rolled 4    Round score:  20
+Player 2 rolled 1  Current score:   0
+
+Player 3 rolled 3    Round score:   3
+Player 3 rolled 1  Current score:   0
+
+Player 4 rolled 6    Round score:   6
+Player 4 holds     Current score:   6
+
+Player 1 rolled 1  Current score:   7
+
+Player 2 rolled 6    Round score:   6
+Player 2 rolled 6    Round score:  12
+Player 2 rolled 1  Current score:   0
+
+Player 3 rolled 3    Round score:   3
+Player 3 rolled 5    Round score:   8
+Player 3 rolled 2    Round score:  10
+Player 3 rolled 4    Round score:  14
+Player 3 rolled 2    Round score:  16
+Player 3 rolled 4    Round score:  20
+Player 3 holds     Current score:  20
+
+Player 4 rolled 1  Current score:   6
+
+Player 1 rolled 4    Round score:   4
+Player 1 rolled 3    Round score:   7
+Player 1 holds     Current score:  14
+
+Player 2 rolled 3    Round score:   3
+Player 2 rolled 4    Round score:   7
+Player 2 rolled 3    Round score:  10
+Player 2 rolled 2    Round score:  12
+Player 2 rolled 6    Round score:  18
+Player 2 rolled 4    Round score:  22
+Player 2 rolled 5    Round score:  27
+Player 2 holds     Current score:  27
+
+Player 3 rolled 3    Round score:   3
+Player 3 rolled 4    Round score:   7
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 5    Round score:   5
+Player 4 rolled 5    Round score:  10
+Player 4 rolled 1  Current score:   6
+
+Player 1 rolled 2    Round score:   2
+Player 1 rolled 3    Round score:   5
+Player 1 holds     Current score:  19
+
+Player 2 rolled 2    Round score:   2
+Player 2 rolled 2    Round score:   4
+Player 2 rolled 3    Round score:   7
+Player 2 rolled 2    Round score:   9
+Player 2 rolled 5    Round score:  14
+Player 2 rolled 4    Round score:  18
+Player 2 holds     Current score:  45
+
+Player 3 rolled 3    Round score:   3
+Player 3 rolled 5    Round score:   8
+Player 3 rolled 4    Round score:  12
+Player 3 rolled 4    Round score:  16
+Player 3 rolled 3    Round score:  19
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 3    Round score:   3
+Player 4 rolled 6    Round score:   9
+Player 4 holds     Current score:  15
+
+Player 1 rolled 6    Round score:   6
+Player 1 holds     Current score:  25
+
+Player 2 rolled 6    Round score:   6
+Player 2 rolled 3    Round score:   9
+Player 2 rolled 3    Round score:  12
+Player 2 rolled 6    Round score:  18
+Player 2 holds     Current score:  63
+
+Player 3 rolled 2    Round score:   2
+Player 3 rolled 4    Round score:   6
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 4    Round score:   4
+Player 4 rolled 4    Round score:   8
+Player 4 holds     Current score:  23
+
+Player 1 rolled 4    Round score:   4
+Player 1 holds     Current score:  29
+
+Player 2 rolled 3    Round score:   3
+Player 2 rolled 6    Round score:   9
+Player 2 holds     Current score:  72
+
+Player 3 rolled 5    Round score:   5
+Player 3 rolled 5    Round score:  10
+Player 3 rolled 6    Round score:  16
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 2    Round score:   2
+Player 4 rolled 3    Round score:   5
+Player 4 rolled 2    Round score:   7
+Player 4 holds     Current score:  30
+
+Player 1 rolled 4    Round score:   4
+Player 1 holds     Current score:  33
+
+Player 2 rolled 1  Current score:  72
+
+Player 3 rolled 6    Round score:   6
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 2    Round score:   2
+Player 4 rolled 1  Current score:  30
+
+Player 1 rolled 3    Round score:   3
+Player 1 rolled 3    Round score:   6
+Player 1 rolled 5    Round score:  11
+Player 1 rolled 5    Round score:  16
+Player 1 holds     Current score:  49
+
+Player 2 rolled 2    Round score:   2
+Player 2 rolled 4    Round score:   6
+Player 2 rolled 4    Round score:  10
+Player 2 holds     Current score:  82
+
+Player 3 rolled 2    Round score:   2
+Player 3 rolled 6    Round score:   8
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 6    Round score:   6
+Player 4 holds     Current score:  36
+
+Player 1 rolled 2    Round score:   2
+Player 1 holds     Current score:  51
+
+Player 2 rolled 5    Round score:   5
+Player 2 holds     Current score:  87
+
+Player 3 rolled 1  Current score:  20
+
+Player 4 rolled 6    Round score:   6
+Player 4 rolled 3    Round score:   9
+Player 4 holds     Current score:  45
+
+Player 1 rolled 5    Round score:   5
+Player 1 holds     Current score:  56
+
+Player 2 rolled 2    Round score:   2
+Player 2 rolled 1  Current score:  87
+
+Player 3 rolled 2    Round score:   2
+Player 3 rolled 5    Round score:   7
+Player 3 rolled 5    Round score:  12
+Player 3 rolled 3    Round score:  15
+Player 3 rolled 5    Round score:  20
+Player 3 holds     Current score:  40
+
+Player 4 rolled 5    Round score:   5
+Player 4 rolled 6    Round score:  11
+Player 4 rolled 2    Round score:  13
+Player 4 rolled 4    Round score:  17
+Player 4 rolled 3    Round score:  20
+Player 4 holds     Current score:  65
+
+Player 1 rolled 6    Round score:   6
+Player 1 holds     Current score:  62
+
+Player 2 rolled 4    Round score:   4
+Player 2 holds     Current score:  91
+
+Player 3 rolled 5    Round score:   5
+Player 3 rolled 5    Round score:  10
+Player 3 rolled 4    Round score:  14
+Player 3 rolled 6    Round score:  20
+Player 3 holds     Current score:  60
+
+Player 4 rolled 4    Round score:   4
+Player 4 rolled 4    Round score:   8
+Player 4 holds     Current score:  73
+
+Player 1 rolled 3    Round score:   3
+Player 1 rolled 2    Round score:   5
+Player 1 rolled 6    Round score:  11
+Player 1 rolled 6    Round score:  17
+Player 1 holds     Current score:  79
+
+Player 2 rolled 5    Round score:   5
+Player 2 holds     Current score:  96
+
+Player 3 rolled 4    Round score:   4
+Player 3 rolled 6    Round score:  10
+Player 3 rolled 4    Round score:  14
+Player 3 rolled 2    Round score:  16
+Player 3 rolled 3    Round score:  19
+Player 3 rolled 4    Round score:  23
+Player 3 holds     Current score:  83
+
+Player 4 rolled 3    Round score:   3
+Player 4 rolled 4    Round score:   7
+Player 4 rolled 2    Round score:   9
+Player 4 holds     Current score:  82
+
+Player 1 rolled 1  Current score:  79
+
+Player 2 rolled 3    Round score:   3
+Player 2 rolled 1  Current score:  96
+
+Player 3 rolled 1  Current score:  83
+
+Player 4 rolled 6    Round score:   6
+Player 4 holds     Current score:  88
+
+Player 1 rolled 4    Round score:   4
+Player 1 rolled 3    Round score:   7
+Player 1 holds     Current score:  86
+
+Player 2 rolled 2    Round score:   2
+Player 2 rolled 1  Current score:  96
+
+Player 3 rolled 2    Round score:   2
+Player 3 rolled 2    Round score:   4
+Player 3 rolled 3    Round score:   7
+Player 3 rolled 4    Round score:  11
+Player 3 rolled 1  Current score:  83
+
+Player 4 rolled 1  Current score:  88
+
+Player 1 rolled 6    Round score:   6
+Player 1 holds     Current score:  92
+
+Player 2 rolled 4    Round score:   4
+Player 2 holds     Current score: 100
+
+Player 1 (Rand):   92
+Player 2 (Q2Win): 100
+Player 3 (AL20):   83
+Player 4 (AL20T):  88

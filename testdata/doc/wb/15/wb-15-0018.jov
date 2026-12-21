@@ -1,0 +1,38 @@
+       PROC GETCHAR (STRING, INDEX) C;
+
+              BEGIN
+
+              ITEM STRING C *;
+
+              ITEM INDEX U;
+
+              FOR INDEX : INDEX BY 1 WHILE BYTE (STRING,
+              INDEX, 1) = ' ';
+
+                     GETCHAR = BYTE (STRING, INDEX, 1);
+
+              HANDLER
+
+                     (DEFAULT): BEGIN
+
+                                CHARFLAG = FALSE;
+
+                                SIGNAL;
+
+                                END
+
+       END
+
+HANDLER
+
+       (DEFAULT):     ID = 10;
+
+       (STRINGRANGE): BEGIN
+
+                      ID = 10;
+
+                      SIGNAL BADSTRING;
+
+                      END
+
+       END

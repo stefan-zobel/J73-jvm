@@ -1,0 +1,25 @@
+START !COMPOOL ('J73IO');
+PROGRAM POINTREF;
+BEGIN
+  "Two ways to change part of a string from elsewhere. The procedure gets BYTE(HAYSTACK, 12, 6)
+   as an output parameter bound by reference (3.3, 6.1); a typed pointer to the whole string is
+   dereferenced with @ (6.3.1, 6.1)."
+  TYPE STRAWS C 30;
+  ITEM HAYSTACK STRAWS = 'straw straw needle straw straw';
+  ITEM HP P STRAWS;
+
+  OOZE(: BYTE(HAYSTACK, 12, 6));
+  PUTA(SYSOUT, HAYSTACK, 0);
+  ENDREC(SYSOUT);
+  HP = LOC(HAYSTACK);
+  BYTE(@ HP, 13, 2) = 'ee';
+  PUTA(SYSOUT, HAYSTACK, 0);
+  ENDREC(SYSOUT);
+
+  PROC OOZE(: BYREF NEEDLE);
+    BEGIN
+    ITEM NEEDLE C 6;
+    BYTE(NEEDLE, 1, 2) = 'oo';
+    END
+END
+TERM

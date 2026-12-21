@@ -1,0 +1,85 @@
+START !COMPOOL ('J73IO');
+PROGRAM MAGICSE;
+BEGIN
+  "A magic square of singly even order N by the LUX-like method of four odd
+   squares (Siamese method) and exchanges between the upper and the lower
+   half."
+  CONSTANT ITEM NN S 15 = 6;
+  TABLE FACTORS (0:3) S 15 = 0, 2, 3, 1;
+  TABLE SUB (0:NN / 2 - 1, 0:NN / 2 - 1) S 15;
+  TABLE MM (0:NN - 1, 0:NN - 1) S 15;
+  ITEM HALF S 15;
+  ITEM QUARTER S 15;
+  ITEM QQ S 15;
+  ITEM LEFT S 15;
+  ITEM RIGHT S 15;
+  ITEM TT S 15;
+  ITEM RR S 15;
+  ITEM CC S 15;
+  HALF = NN / 2;
+  QUARTER = NN * NN / 4;
+  "the odd square of order HALF"
+  FOR R : 0 BY 1 WHILE R < HALF;
+    FOR C : 0 BY 1 WHILE C < HALF;
+      SUB(R, C) = 0;
+  RR = 0;
+  CC = HALF / 2;
+  FOR V : 1 BY 1 WHILE V <= HALF * HALF;
+    BEGIN
+    SUB(RR, CC) = V;
+    IF RR = 0;
+      BEGIN
+      IF CC = HALF - 1;
+        RR = RR + 1;
+      ELSE
+        BEGIN
+        RR = HALF - 1;
+        CC = CC + 1;
+        END
+      END
+    ELSE IF CC = HALF - 1;
+      BEGIN
+      RR = RR - 1;
+      CC = 0;
+      END
+    ELSE IF SUB(RR - 1, CC + 1) = 0;
+      BEGIN
+      RR = RR - 1;
+      CC = CC + 1;
+      END
+    ELSE
+      RR = RR + 1;
+    END
+  FOR R : 0 BY 1 WHILE R < NN;
+    FOR C : 0 BY 1 WHILE C < NN;
+      BEGIN
+      QQ = (R / HALF) * 2 + C / HALF;
+      MM(R, C) = SUB(R MOD HALF, C MOD HALF) + FACTORS(QQ) * QUARTER;
+      END
+  LEFT = HALF / 2;
+  RIGHT = LEFT - 1;
+  FOR R : 0 BY 1 WHILE R < HALF;
+    FOR C : 0 BY 1 WHILE C < NN;
+      IF (C < LEFT OR C >= NN - RIGHT OR (C = LEFT AND R = LEFT))
+          AND (NOT (C = 0 AND R = LEFT));
+        BEGIN
+        TT = MM(R, C);
+        MM(R, C) = MM(R + HALF, C);
+        MM(R + HALF, C) = TT;
+        END
+  FOR R : 0 BY 1 WHILE R < NN;
+    BEGIN
+    FOR C : 0 BY 1 WHILE C < NN;
+      BEGIN
+      PUTI(SYSOUT, MM(R, C), 2);
+      PUTX(SYSOUT, 1);
+      END
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  "the last line has no record end"
+  PUTA(SYSOUT, 'Magic constant: ', 16);
+  PUTI(SYSOUT, (NN * NN + 1) * NN / 2, 0);
+  PUTX(SYSOUT, 1);
+END
+TERM

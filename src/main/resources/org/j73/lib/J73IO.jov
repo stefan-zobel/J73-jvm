@@ -1,0 +1,191 @@
+START COMPOOL J73IO;
+
+"J73IO - input/output library of J73-jvm, release 1.
+
+ Import with   !COMPOOL ('J73IO');   before the module heading.
+ The routines are external procedures provided by the run-time system;
+ their effects are described in docs/runtime-io.md."
+
+"---------------------------------------------------------------- units"
+
+TYPE IOUNIT U 6;
+
+CONSTANT ITEM SYSERR IOUNIT = 0;     "message file, preopened for output"
+CONSTANT ITEM SYSIN  IOUNIT = 5;     "standard input file, preopened"
+CONSTANT ITEM SYSOUT IOUNIT = 6;     "standard output file, preopened"
+
+"--------------------------------------------------------------- limits"
+
+CONSTANT ITEM MAXREC S 15 = 2048;    "characters in a record"
+CONSTANT ITEM MAXNAM S 15 = 80;      "characters in a file name"
+CONSTANT ITEM MAXBIT S 15 = 64;      "bits written by PUTB"
+
+"---------------------------------------------------------- file status"
+
+TYPE IOSTAT STATUS (V(NORM),         "operation completed normally"
+                    V(EOF),          "end of file"
+                    V(BUF),          "record longer than the buffer"
+                    V(DATA),         "input does not match the conversion"
+                    V(NOFILE),       "file cannot be opened"
+                    V(NOTOPEN),      "unit is not open for this operation"
+                    V(ERROR));       "any other failure"
+
+REF PROC FSTAT(UNIT) IOSTAT;
+  ITEM UNIT IOUNIT;
+
+"---------------------------------------------------------------- files"
+
+REF PROC OPENIN(UNIT, NAME);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM NAME C MAXNAM;
+  END
+
+REF PROC OPENOUT(UNIT, NAME);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM NAME C MAXNAM;
+  END
+
+REF PROC SHUTIN(UNIT);
+  ITEM UNIT IOUNIT;
+
+REF PROC SHUTOUT(UNIT);
+  ITEM UNIT IOUNIT;
+
+REF PROC REWIND(UNIT);
+  ITEM UNIT IOUNIT;
+
+"-------------------------------------------------------------- records"
+
+REF PROC INPUT(UNIT : BYRES RECORD, BYRES LENGTH);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM RECORD C MAXREC;
+  ITEM LENGTH S 15;
+  END
+
+REF PROC RECTRM(UNIT) B 1;          "last record read had a record end"
+  ITEM UNIT IOUNIT;
+
+REF PROC OUTPUT(UNIT, RECORD, LENGTH);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM RECORD C MAXREC;
+  ITEM LENGTH S 15;
+  END
+
+"--------------------------------------------------------- edited output"
+
+REF PROC PUTA(UNIT, TEXT, WIDTH);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM TEXT C MAXREC;
+  ITEM WIDTH S 15;
+  END
+
+REF PROC PUTI(UNIT, VALUE, WIDTH);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE S MAXINTSIZE;
+  ITEM WIDTH S 15;
+  END
+
+REF PROC PUTF(UNIT, VALUE, WIDTH, DIGITS);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE F MAXFLOATPRECISION;
+  ITEM WIDTH S 15;
+  ITEM DIGITS S 15;
+  END
+
+REF PROC PUTE(UNIT, VALUE, WIDTH, DIGITS);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE F MAXFLOATPRECISION;
+  ITEM WIDTH S 15;
+  ITEM DIGITS S 15;
+  END
+
+REF PROC PUTB(UNIT, VALUE, BEAD, WIDTH);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE B MAXBIT;
+  ITEM BEAD U 3;
+  ITEM WIDTH S 15;
+  END
+
+REF PROC PUTX(UNIT, COUNT);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM COUNT S 15;
+  END
+
+REF PROC PUTT(UNIT, COLUMN);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM COLUMN S 15;
+  END
+
+REF PROC ENDREC(UNIT);
+  ITEM UNIT IOUNIT;
+
+"---------------------------------------------------- free-format input"
+
+REF PROC GETI(UNIT : BYRES VALUE);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE S MAXINTSIZE;
+  END
+
+REF PROC GETF(UNIT : BYRES VALUE);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE F;
+  END
+
+REF PROC GETD(UNIT : BYRES VALUE);
+  BEGIN
+  ITEM UNIT IOUNIT;
+  ITEM VALUE F MAXFLOATPRECISION;
+  END
+
+"-------------------------------------------------- program environment"
+
+REF PROC ARGCNT S 15;
+  BEGIN
+  END
+
+REF PROC GETARG(INDEX : BYRES TEXT, BYRES LENGTH);
+  BEGIN
+  ITEM INDEX S 15;
+  ITEM TEXT C MAXREC;
+  ITEM LENGTH S 15;
+  END
+
+"------------------------------------------------- random numbers, time"
+
+REF PROC RANDOM F;                  "next number of the generator, 0 < value < 1"
+  BEGIN
+  END
+
+REF PROC RANINT(LOW, HIGH) S MAXINTSIZE;  "next number, LOW <= value <= HIGH"
+  BEGIN
+  ITEM LOW S MAXINTSIZE;
+  ITEM HIGH S MAXINTSIZE;
+  END
+
+REF PROC RANSET(VALUE);             "restart the generator"
+  ITEM VALUE S MAXINTSIZE;
+
+REF PROC ELAPSE F;                  "seconds since the program started"
+  BEGIN
+  END
+
+REF PROC GETDAT(: BYRES TEXT);      "local date, 'YYYYMMDD'"
+  ITEM TEXT C 8;
+
+REF PROC GETTIM(: BYRES TEXT);      "local time of day, 'HHMMSS'"
+  ITEM TEXT C 6;
+
+TERM

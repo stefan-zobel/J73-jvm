@@ -1,0 +1,2 @@
+Permutations
+https://rosettacode.org/wiki/Permutations

@@ -1,0 +1,5 @@
+$ echo 21 | a68g Temperature_conversion.a68
+  +21.00 K =  -252.15 C
+  +21.00 K =   +37.80 R
+  +21.00 K =  -421.87 F
+$ 

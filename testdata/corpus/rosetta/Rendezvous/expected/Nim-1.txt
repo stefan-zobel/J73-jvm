@@ -1,0 +1,11 @@
+1:Old Mother Goose,
+1:Humpty Dumpty sat on a wall.
+1:When she wanted to wander,
+1:Humpty Dumpty had a great fall.
+1:Would ride through the air,
+2:All the king's horses and all the king's men,
+2:On a very fine gander.
+2:Couldn't put Humpty together again.
+2:Jack's mother came in,
+2:And caught the goose soon,
+out of ink

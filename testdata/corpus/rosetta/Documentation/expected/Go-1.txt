@@ -1,0 +1,28 @@
+PACKAGE
+
+package example
+import "."
+
+Example serves as an example but does nothing useful.
+
+A package comment preceeds the package clause and explains the purpose
+of the package.
+
+
+VARIABLES
+
+var MEMEME int
+
+var (
+    // lookie
+    X, Y, Z int // popular names
+)
+Exported variables.
+
+
+FUNCTIONS
+
+func XP()
+ XP does nothing.
+
+Here's a block comment.

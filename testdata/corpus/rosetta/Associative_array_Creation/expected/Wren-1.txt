@@ -1,0 +1,7 @@
+orange
+{2: apple}
+
+Paris
+{Russia: Moscow, Germany: Berlin, Spain: Madrid}
+3
+null

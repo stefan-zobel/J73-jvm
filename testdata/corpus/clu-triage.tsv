@@ -1,0 +1,201 @@
+# Triage of the CLU golden programs of Rosetta Code that have no J73 golden program yet.
+# class: number | struct | text = portable with fixed-size tables and character items;
+#   wide = PCLU overflows, rc-page expectation, j73-32 only; files = needs input files or arguments;
+#   perf = 1 s or more under PCLU; multi = needs multi-precision integers written in J73;
+#   special = needs its own oracle; later = too slow or too large for the interpreter now;
+#   skip = no faithful J73 version or no reproducible expectation.
+# j73 = state of the J73 port: ported (reviewed golden case), ported-draft (golden case with status draft),
+#   later (deferred, reason in the note), empty = not yet attempted.
+# clu_lines = lines of the CLU program; pclu_s = run time of PCLU; page = CLU output vs. the task page;
+# features = CLU features used (real, rec, oneof, proctype, cluster, aryDyn = growing arrays, str, bigint).
+task	class	j73	clu_lines	pclu_s	page	features	note
+Abundant_deficient_and_perfect_number_classifications	number	ported	35	0.01	exact		
+Additive_primes	number	ported	43	0.01	exact		
+Almost_prime	number	ported	30	0.01	exact		
+Attractive_numbers	number	ported	41	0.01	exact		
+Base_16_numbers_needing_a_to_f	number	ported	20	0.01	exact		
+Comma_quibbling	number	ported	30	0.01	exact		
+Day_of_the_week	number	ported	21	0.01	exact		
+Day_of_the_week_of_Christmas_and_New_Year	number	ported	27	0.01	exact		
+Department_numbers	number	ported	20	0.01	exact		
+Digit_fifth_powers	number	ported	23	0.04	exact		
+Ethiopian_multiplication	number	ported	28	0.01	exact		
+Exponentiation_order	number	ported	7	0.01	exact		
+Find_prime_n_such_that_reversed_n_is_also_prime	number	ported	32	0.01	exact		
+Hello_world_Standard_error	number	ported	3	0.01	none		
+Hello_world_Text	number	ported	4	0.01	none		
+Least_common_multiple	number	ported	17	0.01	exact		
+Loops_For	number	ported	10	0.01	none		
+Loops_For_with_a_specified_step	number	ported	9	0.01	none		
+Loops_Foreach	number	ported	10	0.01	none		
+Loops_While	number	ported	8	0.01	none		
+Mertens_function	number	ported	42	0.02	exact		
+Multifactorial	number	ported	17	0.01	exact		
+N_th	number	ported	31	0.01	exact		
+Numbers_divisible_by_their_individual_digits_but_not_by_the_product_of_their_digits	number	ported	25	0.01	exact		
+Numbers_in_base-16_representation_that_cannot_be_written_with_decimal_digits	number	ported	13	0.01	exact		
+Numbers_whose_binary_and_ternary_digit_sums_are_prime	number	ported	30	0.01	exact		
+Odd_and_square_numbers	number	ported	10	0.01	exact		
+Perfect_totient_numbers	number	ported	38	0.72	exact		
+Pernicious_numbers	number		48	0.01	exact		
+Primality_by_Wilson_s_theorem	number	ported	20	0.01	exact		
+Shift_list_elements_to_left_by_3	number	ported	30	0.01	exact		
+Sierpinski_triangle	number	ported	27	0.01	exact		
+Smallest_square_that_begins_with_n	number	ported	24	0.01	exact		
+Special_divisors	number	ported	33	0.01	exact		
+Steady_squares	number	ported	24	0.01	exact		
+Sudan_function	number	ported	43	0.01	exact		
+Sum_and_product_of_an_array	number	ported	18	0.01	exact		
+Sum_of_divisors	number	ported	24	0.01	exact		
+Sum_of_first_n_cubes	number	ported	11	0.01	exact		
+Sum_of_square_and_cube_digits_of_an_integer_are_primes	number	ported	33	0.01	exact		
+Tau_function	number	ported	29	0.01	exact		
+Totient_function	number	ported	50	0.04	whitespace		
+Triplet_of_three_numbers	number		46	0.01	exact		
+Two_identical_strings	number	ported	24	0.01	exact		
+Van_Eck_sequence	number	ported	31	0.01	exact		
+Van_der_Corput_sequence	number	ported	38	0.01	exact		
+Abundant_odd_numbers	struct		62	0.27	whitespace		
+Anti-primes	struct	ported	36	0.07	exact		
+Append_numbers_at_same_position_in_strings	struct	ported	24	0.01	exact	aryDyn	
+Apply_a_callback_to_an_array	struct	ported	34	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Bell_numbers	struct	ported	46	0.01	exact	cluster	
+Bin_given_limits	struct		85	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Binary_search	struct	ported	47	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Catamorphism	struct	ported	35	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Combinations	struct	ported	38	0.01	exact	aryDyn	
+Common_list_elements	struct	ported	42	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Cycle_detection	struct		76	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Digital_root_Multiplicative_digital_root	struct		59	0.01	exact		
+Exactly_three_adjacent_3_in_lists	struct	ported	44	0.01	exact		
+Factors_of_an_integer	struct	ported	32	0.01	exact		
+Fibonacci_n-step_number_sequences	struct	ported	47	0.01	exact	rec,aryDyn	
+Fibonacci_word	struct		44	0.01	exact	real	float output must match CLU f_form
+Find_adjacent_primes_which_differ_by_a_square_integer	struct		61	0.04	exact	aryDyn	
+Find_first_missing_positive	struct	ported	31	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Find_prime_numbers_of_the_form_n_n_n_2	struct	ported	32	0.01	exact		
+Find_squares_n_where_n_1_is_prime	struct	ported	40	0.01	exact	aryDyn	
+First_9_prime_Fibonacci_number	struct	ported	34	0.01	exact		
+Fusc_sequence	struct	ported	49	0.12	exact	aryDyn	
+Gabow_s_algorithm	struct		226	0.01	exact	rec,cluster,aryDyn	
+Greatest_element_of_a_list	struct	ported	39	0.01	exact	real,proctype	subroutine passed as a parameter (3.3); float output must match CLU f_form
+Harshad_or_Niven_series	struct	ported	33	0.01	exact		
+Higher-order_functions	struct	ported	24	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Hofstadter_Figure-Figure_sequences	struct		63	0.01	exact	cluster	
+Hofstadter_Q_sequence	struct	ported	26	0.01	exact	aryDyn	
+Honaker_primes	struct		61	0.12	exact		
+Idoneal_numbers	struct	ported	39	0.04	exact		
+Inventory_sequence	struct	ported	45	0.01	exact	aryDyn	
+Long_year	struct	ported	24	0.01	exact	cluster	
+Magnanimous_numbers	struct		55	0.07	exact		
+Matrix_with_two_diagonals	struct	ported	34	0.01	exact	aryDyn	
+McNuggets_problem	struct	ported	32	0.01	exact		
+Minimum_number_of_cells_after_before_above_and_below_NxN_squares	struct	ported	36	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Modular_inverse	struct	ported	36	0.01	exact	rec	
+Munchausen_numbers	struct	ported	22	0.01	exact		
+Numbers_whose_count_of_divisors_is_prime	struct	ported	48	0.01	exact		
+Old_lady_swallowed_a_fly	struct	ported	41	0.01	none	cluster	
+Pascal_matrix_generation	struct	ported	55	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Permuted_multiples	struct	ported	36	0.12	exact		
+Priority_queue	struct	ported	95	0.01	exact	rec,proctype,cluster	heap in a table; subroutine passed as a parameter (3.3)
+Product_of_min_and_max_prime_factors	struct	ported	38	0.01	exact	aryDyn	
+Quaternion	struct	ported	82	0.01	exact	real,rec,cluster	blocks or tables of float items; float output must match CLU f_form
+Quickselect_algorithm	struct	ported	56	0.01	exact	proctype,cluster	subroutine passed as a parameter (3.3)
+Return_multiple_values	struct	ported	30	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Safe_primes_and_unsafe_primes	struct		79	0.27	exact	aryDyn	
+Search_a_list	struct	ported	32	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Sequence_of_non-squares	struct		27	0.37	exact	real	float output must match CLU f_form
+Smith_numbers	struct		62	0.04	exact		
+Sort_three_variables	struct	ported	49	0.01	exact	real,proctype	subroutine passed as a parameter (3.3); float output must match CLU f_form
+Sorting_algorithms_Heapsort	struct	ported	82	0.01	exact	proctype,cluster	subroutine passed as a parameter (3.3)
+Square_but_not_cube	struct	ported	27	0.01	exact		
+Stack	struct	ported	55	0.01	exact	cluster	table with a top index
+Stern-Brocot_sequence	struct	ported	51	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Strange_numbers	struct	ported	36	0.01	exact		
+Sum_digits_of_an_integer	struct	ported	25	0.01	exact		
+Sum_of_squares	struct	ported	15	0.01	exact		
+Tau_number	struct	ported	33	0.01	exact		
+The_Twelve_Days_of_Christmas	struct	ported	43	0.01	none	cluster	
+Tree_traversal	struct	ported	94	0.01	exact	rec,oneof,cluster,aryDyn	pointers into a node table
+Vector	struct	ported	90	0.01	exact	real,proctype,cluster	float items, PUTF output; subroutine passed as a parameter (3.3)
+Vector_products	struct	ported	67	0.01	exact	rec,proctype,cluster	float items; subroutine passed as a parameter (3.3)
+Water_collected_between_towers	struct	ported	51	0.01	exact	proctype	subroutine passed as a parameter (3.3)
+Zero_to_the_zero_power	struct	ported	8	0.01	exact	real	float output must match CLU f_form
+ABC_problem	text	ported	44	0.01	exact	aryDyn,str	
+CUSIP	text	ported	33	0.01	exact	str	
+Cantor_set	text	ported	33	0.01	exact	cluster,str	
+Convert_seconds_to_compound_duration	text	ported	28	0.01	exact	str	
+Count_how_many_vowels_and_consonants_occur_in_a_string	text	ported	41	0.01	exact	str	
+Damm_algorithm	text	ported	43	0.01	exact	str	
+De_Bruijn_sequences	text		103	0.67	exact	cluster,aryDyn,str	
+Determine_if_a_string_is_collapsible	text	ported	44	0.01	exact	aryDyn,str	
+Determine_sentence_type	text		53	0.01	exact	str	
+Entropy	text	ported	29	0.01	exact	real,str	float output must match CLU f_form
+Extract_file_extension	text	blocked: the third column is the output of the CLU library parser file_name, which has no J73 counterpart	44	0.01	exact	str	
+Fractran	text		124	0.01	exact	rec,cluster,aryDyn,str	
+ISBN13_check_digit	text	ported	34	0.01	exact	str	
+Jaro_similarity	text		61	0.01	exact	real,proctype,str	subroutine passed as a parameter (3.3); float output must match CLU f_form
+Jewels_and_stones	text	ported	23	0.01	exact	str	
+Levenshtein_distance	text	ported	44	0.01	exact	proctype,str	subroutine passed as a parameter (3.3)
+Longest_common_prefix	text	ported	43	0.01	exact	str	
+Luhn_test_of_credit_card_numbers	text	ported	27	0.01	exact	str	
+Middle_three_digits	text	ported	24	0.01	exact	str	
+Move-to-front_algorithm	text	ported	54	0.01	exact	aryDyn,str	
+N-grams	text		47	0.01	exact	rec,aryDyn,str	
+Pangram_checker	text	ported	32	0.01	exact	str	
+Parsing_RPN_calculator_algorithm	text		73	0.01	exact	real,oneof,aryDyn,str	float stack, PUTF output
+Partition_an_integer_x_into_n_primes	text		81	0.17	exact	rec,aryDyn,str	
+Prime_numbers_which_contain_123	text	ported	41	0.04	exact	str	
+Rep-string	text	ported	28	0.01	exact	str	
+Show_ASCII_table	text	ported	18	0.01	exact	str	
+Sort_the_letters_of_string_in_alphabetical_order	text	ported	29	0.01	exact	aryDyn,str	
+Soundex	text	ported	88	0.01	exact	rec,aryDyn,str	
+Split_a_character_string_based_on_change_of_character	text	ported	28	0.01	exact	str	
+Strip_a_set_of_characters_from_a_string	text	ported	15	0.01	exact	aryDyn,str	
+Sum_data_type	text	ported	33	0.01	exact	real,oneof,str	tagged union with OVERLAY or a specified table; float output must match CLU f_form
+Sum_of_the_digits_of_n_is_substring_of_n	text	ported	32	0.01	exact	proctype,str	subroutine passed as a parameter (3.3)
+Thue-Morse	text	ported	31	0.01	exact	aryDyn,str	
+Tokenize_a_string	text	ported	23	0.01	exact	str	
+Tokenize_a_string_with_escaping	text	ported	27	0.01	exact	aryDyn,str	
+Yin_and_yang	text		35	0.01	exact	cluster,aryDyn,str	
+Zeckendorf_number_representation	text	ported	41	0.01	exact	aryDyn,str	
+Kaprekar_numbers	wide	ported-draft	86	0.02	differs	rec,oneof,aryDyn,str	PCLU stops with an integer overflow; expectation from the CLU block of the page
+Pseudo-random_numbers_Middle-square_method	wide	ported	21	0.01	differs	cluster	PCLU stops with an integer overflow; expectation from the CLU block of the page
+Show_the_decimal_value_of_a_number_of_1s_appended_with_a_3_then_squared	wide	ported	21	0.01	differs		PCLU stops with an integer overflow; check that 63 bits suffice
+Summation_of_primes	wide	ported	36	0.07	differs		PCLU stops with an integer overflow; sum 142913828922 fits in 63 bits
+Zsigmondy_numbers	wide	later	65	0.01	differs	rec,aryDyn	PCLU stops with an integer overflow; check that 63 bits suffice; later: the divisor search up to sqrt(7 ** 18) takes some 10 ** 8 loop steps in the interpreter
+ABC_words	files		17	0.01	exact	str	word list unixdict.txt in the working directory
+Anagrams	files		83	1.77	exact	rec,cluster,aryDyn,str	word list unixdict.txt in the working directory
+Command-line_arguments	files	ported	14	0.01	differs		arguments from args.txt; page output differs
+Execute_Brain	files		152	0.01	differs	rec,cluster,aryDyn,str	program file hello.bf and standard input
+Execute_HQ9	files	ported	58	0.01	differs	cluster,aryDyn	program file prog.hq9 named by an argument
+Execute_a_Markov_algorithm	files		100	0.01	differs	rec,cluster,str	rules file rules.txt named by an argument
+Find_words_which_contain_all_the_vowels	files	ported	30	0.02	exact	str	word list unixdict.txt in the working directory
+Find_words_which_contain_the_most_consonants	files		60	0.02	exact	aryDyn,str	word list unixdict.txt in the working directory
+Find_words_which_contains_more_than_3_e_vowels	files		23	0.01	exact	str	word list unixdict.txt in the working directory
+I_before_E_except_after_C	files		73	0.02	exact	rec,cluster,str	word list unixdict.txt in the working directory
+Mayan_numerals	files		50	0.01	differs	aryDyn,bigint	command-line arguments; page output differs; check integer range
+Ordered_words	files	ported	43	0.01	exact	aryDyn,str	word list unixdict.txt in the working directory
+Read_a_file_line_by_line	files	ported	27	0.01	none		file input.txt in the working directory
+Subleq	files		90	0.01	differs	cluster	program file hello.sq named by an argument, standard input
+Amicable_pairs	perf	later	30	2.53	exact		2.53 s under PCLU; measure the interpreter; later: 2 * 10 ** 8 calls; about 190 s in the interpreter (measured: 1 s per 10 ** 6 calls)
+Disarium_numbers	perf		32	2.23	exact	aryDyn	2.23 s under PCLU; measure the interpreter
+Forbidden_numbers	perf		35	5.94	exact		5.94 s under PCLU; measure the interpreter
+Minimum_multiple_of_m_where_digital_sum_equals_m	perf		32	1.67	exact		1.67 s under PCLU; measure the interpreter
+Numbers_with_equal_rises_and_falls	perf		44	3.73	exact		3.73 s under PCLU; measure the interpreter
+Universal_Turing_machine	perf	later	257	4.68	exact	rec,proctype,cluster,aryDyn	4.68 s under PCLU; measure the interpreter; subroutine passed as a parameter (3.3); later: the five-state busy beaver takes some 4.7 * 10 ** 7 steps
+Arithmetic_derivative	multi		44	0.01	exact	bigint	the part with 10 ** m needs more than 63 bits
+Isqrt_integer_square_root_of_X	multi		68	0.02	exact	cluster,aryDyn,str,bigint	needs integers beyond 63 bits (7 ** 73); multi-precision in tables
+Smallest_power_of_6_whose_decimal_expansion_contains_n	multi		35	0.01	exact	str,bigint	needs powers of 6 beyond 63 bits; decimal digit table
+Quine	special		25	0.01	none	str	expectation is the program text itself (self-oracle)
+Aliquot_sequence_classifications	later		96	17.47	exact	cluster,str,bigint	multi-precision and 17 s under PCLU
+Arbitrary-precision_integers_included	later		25	117.48	exact	str,bigint	5 ** 4 ** 3 ** 2 has 183231 digits; 117 s under PCLU
+Chowla_numbers	later		70	59.97	exact		60 s under PCLU
+Recaman_s_sequence	later		79	36.39	exact	cluster	36 s under PCLU
+Self-describing_numbers	later		27	102.0	exact	aryDyn	102 s under PCLU
+Summarize_and_say_sequence	later		60	39.64	exact	aryDyn,str	40 s under PCLU
+Super-d_numbers	later		45	46.12	exact	bigint	multi-precision and 46 s under PCLU
+Create_a_two-dimensional_array_at_runtime	skip		30	0.01	differs		J73 table bounds are compile-time constants
+Detect_division_by_zero	skip		33	0.01	exact	rec,oneof,proctype	J73 has no exception handling; division by zero violates a constraint (abort); subroutine passed as a parameter (3.3)
+Radical_of_an_integer	skip		78	107.69	differs		8 MB of output, 107 s under PCLU, page output differs; the case is not kept in the corpus
+Sleeping_Beauty_problem	skip		51	0.04	exact	real,cluster	output depends on the random number generator of PCLU; float output must match CLU f_form

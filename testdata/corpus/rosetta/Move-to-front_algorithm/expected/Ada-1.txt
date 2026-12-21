@@ -1,0 +1,3 @@
+'broood' encodes to 1 17 15 0 0 5. This decodes to 'broood'. Correct!
+'bananaaa' encodes to 1 1 13 1 1 1 0 0. This decodes to 'bananaaa'. Correct!
+'hiphophiphop' encodes to 7 8 15 2 15 2 2 3 2 2 3 2. This decodes to 'hiphophiphop'. Correct!

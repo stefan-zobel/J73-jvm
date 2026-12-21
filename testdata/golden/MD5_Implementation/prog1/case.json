@@ -1,0 +1,11 @@
+{
+ "task": "MD5/Implementation",
+ "url": "https://rosettacode.org/wiki/MD5_Implementation",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/MD5_Implementation/clu/golden-solutions/main",
+ "lib": ["WORD32.jov", "DIGEST.jov"],
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU solution; reproduces its output byte for byte; the 32-bit words of WORD32.jov (U 32) exceed MAXINTSIZE of the 16-bit machines, so the program runs under j73-32 only"
+}

@@ -1,0 +1,4 @@
+"A" near index 1
+"Master" FOUND at index 4
+"Monk" near index 8
+"ZZZ" near index 8

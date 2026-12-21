@@ -1,0 +1,2 @@
+Sorting algorithms/Gnome sort
+https://rosettacode.org/wiki/Sorting_algorithms/Gnome_sort

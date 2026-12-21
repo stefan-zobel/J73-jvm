@@ -1,0 +1,2 @@
+Rump's Example, Short: -0.82739606
+Rump's Example, Long:  -0.827396059946821

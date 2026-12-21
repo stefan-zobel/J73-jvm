@@ -1,0 +1,3 @@
+pi estimate using sin interpolation: 3.1415926535898
+pi estimate using cos interpolation: 3.1415926535898
+pi estimate using tan interpolation: 3.1415926535898

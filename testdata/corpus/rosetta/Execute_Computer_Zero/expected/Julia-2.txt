@@ -1,0 +1,25 @@
+Program completed with accumulator value 4.
+
+Program completed with accumulator value 56.
+
+Program completed with accumulator value 55.
+
+Program completed with accumulator value 6.
+
+Program completed with accumulator value 0.
+
+Program completed with accumulator value 4.
+
+Program completed with accumulator value 56.
+
+Program completed with accumulator value 55.
+
+Program completed with accumulator value 6.
+
+Program completed with accumulator value 0.
+
+Program completed with accumulator value 1.
+
+Program completed with accumulator value 255.
+
+Program completed with accumulator value 0.

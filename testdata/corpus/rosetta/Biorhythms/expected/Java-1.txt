@@ -1,0 +1,17 @@
+Birth date 1943-03-09, Target date 1972-07-11
+Days between: 10717
+PHYSICAL day 22: -27% (down but rising, next transition 1972-07-12)
+EMOTIONAL day 21: valley
+MENTAL day 25: valley
+
+Birth date 1809-01-12, Target date 1863-11-19
+Days between: 20034
+PHYSICAL day 1: 27% (up and rising, next peak 1863-11-23)
+EMOTIONAL day 14: critical transition
+MENTAL day 3: 54% (up and rising, next peak 1863-11-24)
+
+Birth date 1809-02-12, Target date 1863-11-19
+Days between: 20003
+PHYSICAL day 16: -94% (down and falling, next valley 1863-11-20)
+EMOTIONAL day 11: 62% (up but falling, next transition 1863-11-22)
+MENTAL day 5: 81% (up and rising, next peak 1863-11-22)

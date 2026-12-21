@@ -1,0 +1,18 @@
+Examining [] which has a length of 0:
+	All characters in the string are the same.
+Examining [   ] which has a length of 3:
+	Not all characters in the string are the same.
+	' ' (0x20) is different at position 2
+Examining [2] which has a length of 1:
+	All characters in the string are the same.
+Examining [333] which has a length of 3:
+	Not all characters in the string are the same.
+	'3' (0x33) is different at position 2
+Examining [.55] which has a length of 3:
+	All characters in the string are the same.
+Examining [tttTTT] which has a length of 6:
+	Not all characters in the string are the same.
+	't' (0x74) is different at position 2
+Examining [4444 444k] which has a length of 9:
+	Not all characters in the string are the same.
+	'4' (0x34) is different at position 7

@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM GOTOOUT;
+BEGIN
+  "OUTER passes a statement name of its own to INNER and then leaves with a GOTO to the
+   statement name it received (3.3, 4.7): the invocation ends, and OUTER, which is not REC, can
+   be invoked again (3.1)"
+  ITEM NN S 15 = 0;
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    OUTER(DONE);
+    PUTA(SYSOUT, 'not reached', 0);
+    ENDREC(SYSOUT);
+  DONE:
+    NN = NN + I;
+    END
+  PUTI(SYSOUT, NN, 0);
+  ENDREC(SYSOUT);
+
+  PROC OUTER(LL);
+    BEGIN
+    LABEL LL;
+    INNER(HERE);
+  HERE:
+    GOTO LL;
+    END
+
+  PROC INNER(KK);
+    BEGIN
+    LABEL KK;
+    IF NN < 0;
+      GOTO KK;
+    END
+END
+TERM

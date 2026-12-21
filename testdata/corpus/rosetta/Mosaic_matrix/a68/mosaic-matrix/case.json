@@ -1,0 +1,8 @@
+{
+ "task": "Mosaic matrix",
+ "url": "https://rosettacode.org/wiki/Mosaic_matrix",
+ "name": "mosaic-matrix",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

@@ -1,0 +1,4 @@
+[1, 2, 3, 4, 5]
+Sum is 15
+Product is 120
+Sum of squares is 55

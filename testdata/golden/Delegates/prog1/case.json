@@ -1,0 +1,10 @@
+{
+ "task": "Delegates",
+ "url": "https://rosettacode.org/wiki/Delegates",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Delegates/a68/delegates",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The delegate is a table of a table type reached through a typed pointer, NULL for no delegate; as J73 has no subroutine variables, the implementation is passed with the call as a function parameter"
+}

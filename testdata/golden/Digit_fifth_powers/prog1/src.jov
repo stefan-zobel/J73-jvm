@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM FIFTHPOWERS;
+BEGIN
+  ITEM TOTAL S 31;
+  TOTAL = 0;
+  FOR I : 2 BY 1 WHILE I <= 6 * (* S 31 *)(9) ** 5;
+    IF SUM5(I) = I;
+      BEGIN
+      TOTAL = TOTAL + I;
+      PUTI(SYSOUT, I, 6);
+      ENDREC(SYSOUT);
+      END
+  PUTA(SYSOUT, '------ +', 0); ENDREC(SYSOUT);
+  PUTI(SYSOUT, TOTAL, 6); ENDREC(SYSOUT);
+
+  "The sum of the fifth powers of the digits of NN"
+  PROC SUM5 (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM RR S 31;
+    ITEM SUM S 31;
+    SUM = 0;
+    RR = NN;
+    WHILE RR > 0;
+      BEGIN
+      SUM = SUM + (RR MOD 10) ** 5;
+      RR = RR / 10;
+      END
+    SUM5 = SUM;
+    END
+END
+TERM

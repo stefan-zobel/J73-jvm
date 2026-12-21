@@ -1,0 +1,3 @@
+No factors of M31 found.
+M67 has factor 193707721
+M929 has factor 13007

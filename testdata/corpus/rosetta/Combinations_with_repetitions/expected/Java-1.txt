@@ -1,0 +1,8 @@
+iced iced 
+iced jam 
+iced plain 
+jam jam 
+jam plain 
+plain plain 
+----------
+The ways to choose 3 items from 10 with replacement = 220

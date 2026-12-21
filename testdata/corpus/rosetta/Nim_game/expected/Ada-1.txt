@@ -1,0 +1,18 @@
+ 12 tokens remain.
+How many tokens would you like to take? a
+Invalid input.
+How many tokens would you like to take? 1
+Human takes 1 tokens.
+Computer takes 3 tokens.
+
+ 8 tokens remain.
+How many tokens would you like to take? 2
+Human takes 2 tokens.
+Computer takes 2 tokens.
+
+ 4 tokens remain.
+How many tokens would you like to take? 3
+Human takes 3 tokens.
+Computer takes 1 tokens.
+
+Computer won!

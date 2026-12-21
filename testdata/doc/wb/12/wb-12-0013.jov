@@ -1,0 +1,21 @@
+TYPE LISTYPE TABLE;
+        BEGIN
+        ITEM VALUE U;
+        ITEM ANSWER B 4;
+        ITEM NEXTOPTR P LISTYPE;
+        END
+
+ITEM LISTPTR P LISTYPE;
+
+
+LISTPTR = NEW'LISTYPE;                                  (one link)
+
+NEXTOPTR @ LISTPTR = NEW'LISTYPE;                       (two links)
+
+NEXTOPTR @ (NEXTOPTR @ LISTPTR) = NEW'LISTYPE;          (three links)
+
+NEXTOPTR @ (NEXTOPTR @ (NEXTOPTR @ LISTPTR)) =          (four links)
+NEW'LISTYPE;
+
+NEXTOPTR @ (NEXTOPTR @ (NEXTOPTR @ (NEXTOPTR @          (last pointer
+LISTPTR))) = NULL;                                       set to NULL)

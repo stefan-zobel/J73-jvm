@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM ATTRACTIVE;
+BEGIN
+  CONSTANT ITEM MAX S 15 = 120;
+  TABLE PRIME (1:MAX) B 1;
+  ITEM COL S 15;
+  SIEVE;
+  COL = 0;
+  FOR I : 2 BY 1 WHILE I <= MAX;
+    IF PRIME(NFACTORS(I));
+      BEGIN
+      PUTI(SYSOUT, I, 4);
+      COL = COL + 1;
+      IF COL MOD 15 = 0;
+        ENDREC(SYSOUT);
+      END
+
+  "Sieve of Eratosthenes on PRIME"
+  PROC SIEVE;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= MAX;
+      PRIME(I) = TRUE;
+    PRIME(1) = FALSE;
+    FOR P : 2 BY 1 WHILE P <= MAX / 2;
+      IF PRIME(P);
+        FOR C : P * P BY P WHILE C <= MAX;
+          PRIME(C) = FALSE;
+    END
+
+  "The number of prime factors of NN, counted with multiplicity"
+  PROC NFACTORS (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    ITEM RR S 15;
+    ITEM II S 15;
+    ITEM COUNT S 15;
+    RR = NN;
+    COUNT = 0;
+    II = 2;
+    WHILE II <= RR;
+      BEGIN
+      IF PRIME(II);
+        WHILE RR MOD II = 0;
+          BEGIN
+          COUNT = COUNT + 1;
+          RR = RR / II;
+          END
+      II = II + 1;
+      END
+    NFACTORS = COUNT;
+    END
+END
+TERM

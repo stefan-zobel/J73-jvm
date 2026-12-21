@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM TAU;
+BEGIN
+  "The first 100 tau numbers, which their number of divisors divides, ten to a line. DIVISORS
+   counts the divisors of every number up to 1100 by a sieve."
+  TABLE DIVISORS (1:1100) S 15;
+  ITEM SEEN S 15 = 0;
+
+  FOR N : 1 BY 1 WHILE N <= 1100;
+    DIVISORS(N) = 1;
+  FOR I : 2 BY 1 WHILE I <= 1100;
+    FOR J : I BY I WHILE J <= 1100;
+      DIVISORS(J) = DIVISORS(J) + 1;
+  FOR N : 1 BY 1 WHILE N <= 1100 AND SEEN < 100;
+    IF N MOD DIVISORS(N) = 0;
+      BEGIN
+      SEEN = SEEN + 1;
+      PUTI(SYSOUT, N, 5);
+      IF SEEN MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+END
+TERM

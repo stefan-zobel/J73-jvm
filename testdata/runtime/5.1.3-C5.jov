@@ -1,0 +1,9 @@
+" Run-time constraint 5.1.3/C5 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT513C5;
+BEGIN
+  ITEM FA A 5,2 = 20.0;
+  ITEM ZZ S 15 = 0;
+  FA = FA / ZZ;
+END
+TERM

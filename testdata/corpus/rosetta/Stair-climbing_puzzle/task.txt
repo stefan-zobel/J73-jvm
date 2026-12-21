@@ -1,0 +1,2 @@
+Stair-climbing puzzle
+https://rosettacode.org/wiki/Stair-climbing_puzzle

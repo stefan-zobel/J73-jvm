@@ -1,0 +1,2 @@
+Pathological floating point problems
+https://rosettacode.org/wiki/Pathological_floating_point_problems

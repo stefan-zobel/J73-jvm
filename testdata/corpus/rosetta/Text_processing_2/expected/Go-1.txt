@@ -1,0 +1,9 @@
+Duplicate datestamp: 1990-03-25
+Duplicate datestamp: 1991-03-31
+Duplicate datestamp: 1992-03-29
+Duplicate datestamp: 1993-03-28
+Duplicate datestamp: 1995-03-26
+
+Data format valid.
+5017 records with good readings for all instruments.
+5013 unique dates with good readings for all instruments.

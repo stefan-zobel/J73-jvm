@@ -1,0 +1,11 @@
+ a is a Jewel? true
+ b is a Jewel? true
+ j is a Jewel? true
+ a is a Sapphire? true
+ a is a RoseQuartz? false
+ b is a Sapphire? false
+ b is a RoseQuartz? true
+ j is a Sapphire? false
+ j is a RoseQuartz? true
+ The color of j is rosepink.
+ j is the same as b? false

@@ -1,0 +1,11 @@
+Test string: broood
+ -> Encoded: [2, 18, 16, 1, 1, 6]
+ -> Decoded: broood
+Test string: bananaaa
+ -> Encoded: [2, 2, 14, 2, 2, 2, 1, 1]
+ -> Decoded: bananaaa
+Test string: hiphophiphop
+ -> Encoded: [8, 9, 16, 3, 16, 3, 3, 4, 3, 3, 4, 3]
+ -> Decoded: hiphophiphop
+Test Summary:                    | Pass  Total  Time
+Decoded string equal to original |    3      3  0.3s

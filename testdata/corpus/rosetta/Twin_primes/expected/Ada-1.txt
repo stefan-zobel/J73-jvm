@@ -1,0 +1,7 @@
+There are          2 Twin Primes under  10 CPU Time spent so far  0.000008000 seconds
+There are          8 Twin Primes under  100 CPU Time spent so far  0.000116000 seconds
+There are         35 Twin Primes under  1000 CPU Time spent so far  0.001388000 seconds
+There are        205 Twin Primes under  10000 CPU Time spent so far  0.031405000 seconds
+There are       1224 Twin Primes under  100000 CPU Time spent so far  0.459969000 seconds
+There are       8169 Twin Primes under  1000000 CPU Time spent so far  10.266692000 seconds
+There are      58980 Twin Primes under  10000000 CPU Time spent so far  254.872340000 seconds

@@ -1,0 +1,13 @@
+The first 36 strong primes are:
+11 17 29 37 41 59 67 71 79 97 101 107 127 137 149 163 179 191 197 223 227 239 251 269 277 281 307 311 331 347 367 379 397 419 431 439
+
+The count of the strong primes below 1,000,000 is 37,723.
+
+The count of the strong primes below 10,000,000 is 320,991.
+
+The first 37 weak primes are:
+3 7 13 19 23 31 43 47 61 73 83 89 103 109 113 131 139 151 167 181 193 199 229 233 241 271 283 293 313 317 337 349 353 359 383 389 401
+
+The count of the weak primes below 1,000,000 is 37,780.
+
+The count of the weak primes below 10,000,000 is 321,750.

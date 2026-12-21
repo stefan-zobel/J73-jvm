@@ -1,0 +1,26 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM UNBOUND;
+BEGIN
+  ITEM NN S 15;
+  NN = 6;
+  PUTI(SYSOUT, NN * 7, 0);
+  ENDREC(SYSOUT);
+
+  "Never called: no call binds the formal subroutines FN and PR."
+  PROC DEAD(FN, PR : RES);
+  BEGIN
+    PROC FN(ARG) S 15;
+      ITEM ARG S 15;
+    PROC PR(ARG : OUTV);
+    BEGIN
+      ITEM ARG S 15;
+      ITEM OUTV S 15;
+    END
+    ITEM RES S 15;
+    ITEM TMP S 15;
+    PR(FN(2) + 1 : TMP);
+    RES = FN(TMP) * 2;
+  END
+END
+TERM

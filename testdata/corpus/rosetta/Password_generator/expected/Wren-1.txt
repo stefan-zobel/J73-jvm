@@ -1,0 +1,25 @@
+Please enter the following and press return after each one
+  Password length (5 to 20)     : 8
+  Number to generate (1 to 99)  : 10
+  Seed value (0 to use default) : 0
+  Exclude the following visually similar characters
+    'I', 'l' and '1' y/n : n
+    'O' and '0'      y/n : n
+    '5' and 'S'      y/n : n
+    '2' and 'Z'      y/n : n
+  Write to console   y/n : y
+  Write to file      y/n : y
+
+The generated passwords are:
+   1: 53oR=Y|#
+   2: LdT,[7x=
+   3: puQwj#0N
+   4: kY0:zL~m
+   5: 01BN!fqZ
+   6: +3Si33[}
+   7: !MV:9/wC
+   8: gcAY0m#_
+   9: h45R)A|c
+  10: SGrpk:86
+
+The generated passwords have been written to the file pwds.txt

@@ -1,0 +1,6 @@
+Arrangements ignoring values: 1,292,697
+Permutations of 28 dominos: 304,888,344,611,713,860,501,504,000,000
+Permuted arrangements ignoring flipping dominos: 394,128,248,414,528,672,328,712,716,288,000,000
+Possible flip configurations: 268,435,456
+Possible permuted arrangements with flips: 105,797,996,085,635,281,181,632,579,889,767,907,328,000,000
+Took 0.1s

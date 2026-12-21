@@ -1,0 +1,7 @@
+DEFINE DEF1(A)  "ARG!A = !A";
+
+DEFINE TRIG  "COS";
+
+DEF1(TRIG)  yields ARGTRIG = TRIG
+
+                 then  ARGTRIG = COS

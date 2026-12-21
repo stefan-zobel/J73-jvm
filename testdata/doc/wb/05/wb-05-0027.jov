@@ -1,0 +1,5 @@
+ITEM GPTR P GRID;
+
+GPGR = LOC(MAP);
+
+XCOORD(3) @GPTR = 7;

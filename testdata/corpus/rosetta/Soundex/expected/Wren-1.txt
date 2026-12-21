@@ -1,0 +1,16 @@
+Ashcraft  -> A261 -> true
+Ashcroft  -> A261 -> true
+Gauss     -> G200 -> true
+Ghosh     -> G200 -> true
+Hilbert   -> H416 -> true
+Heilbronn -> H416 -> true
+Lee       -> L000 -> true
+Lloyd     -> L300 -> true
+Moses     -> M220 -> true
+Pfister   -> P236 -> true
+Robert    -> R163 -> true
+Rupert    -> R163 -> true
+Rubin     -> R150 -> true
+Tymczak   -> T522 -> true
+Soundex   -> S532 -> true
+Example   -> E251 -> true

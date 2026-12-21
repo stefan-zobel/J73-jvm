@@ -1,0 +1,9 @@
+       2 twin primes below 10
+       8 twin primes below 100
+      35 twin primes below 1000
+     205 twin primes below 10000
+    1224 twin primes below 100000
+    8169 twin primes below 1000000
+   58980 twin primes below 10000000
+  440312 twin primes below 100000000
+ 3424506 twin primes below 1000000000

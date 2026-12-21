@@ -1,0 +1,11 @@
+ 0 maps to: -1.000e+00
+ 1 maps to: -9.000e-01
+ 2 maps to: -8.000e-01
+ 3 maps to: -7.000e-01
+ 4 maps to: -6.000e-01
+ 5 maps to: -5.000e-01
+ 6 maps to: -4.000e-01
+ 7 maps to: -3.000e-01
+ 8 maps to: -2.000e-01
+ 9 maps to: -1.000e-01
+10 maps to:  0.000e+00

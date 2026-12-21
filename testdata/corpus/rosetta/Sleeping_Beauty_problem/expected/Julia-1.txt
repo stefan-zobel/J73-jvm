@@ -1,0 +1,2 @@
+Wakenings over 1000000 experiments: 1499534
+Results of experiment:  Sleeping Beauty should estimate a credence of: 0.33374768428058316

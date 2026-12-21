@@ -1,0 +1,10 @@
+{
+ "task": "Round-robin tournament schedule",
+ "url": "https://rosettacode.org/wiki/Round-robin_tournament_schedule",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Round-robin_tournament_schedule/a68/round-robin-tournament-schedule",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The tab character is the bit conversion of its ASCII code (7.0), as a character literal cannot hold it and J73IO writes ASCII"
+}

@@ -1,0 +1,7 @@
+Enter the number of lines to be input followed by those lines:
+
+2
+import "os" for Process, Platform
+import "io" for File, Stdin, Stdout
+
+not yet finished

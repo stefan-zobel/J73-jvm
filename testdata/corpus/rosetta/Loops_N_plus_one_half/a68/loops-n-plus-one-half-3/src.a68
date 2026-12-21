@@ -1,0 +1,17 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Loops/N plus one half", ALGOL 68 solution loops-n-plus-one-half-3.alg.
+  https://rosettacode.org/wiki/Loops/N_plus_one_half#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/loops-n-plus-one-half-3.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+for i do
+  print(whole(i, -2));
+  if i >= 10 then go to done fi;
+  print(", ")
+
+od;
+done:
+print(new_line)
+)

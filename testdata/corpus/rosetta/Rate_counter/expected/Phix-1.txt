@@ -1,0 +1,8 @@
+method 1: calculate reciprocal of elapsed time:
+rate = 9.17431 per second
+rate = 9.09091 per second
+rate = 9.17431 per second
+method 2: count completed tasks in one second:
+rate = 9 per second
+rate = 9 per second
+rate = 9 per second

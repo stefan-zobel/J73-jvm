@@ -1,0 +1,10 @@
+{
+ "task": "Compare length of two strings",
+ "url": "https://rosettacode.org/wiki/Compare_length_of_two_strings",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Compare_length_of_two_strings/a68/compare-length-of-two-strings",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Each string is an item of its own length, measured with BYTESIZE (6.3.8)"
+}

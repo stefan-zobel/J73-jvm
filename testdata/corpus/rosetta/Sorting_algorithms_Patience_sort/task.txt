@@ -1,0 +1,2 @@
+Sorting algorithms/Patience sort
+https://rosettacode.org/wiki/Sorting_algorithms/Patience_sort

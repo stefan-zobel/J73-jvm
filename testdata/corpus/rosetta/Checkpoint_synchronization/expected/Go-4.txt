@@ -1,0 +1,36 @@
+worker 1 contracted to assemble 2 details
+worker 1 enters shop
+worker 1 assembling
+worker 2 contracted to assemble 5 details
+worker 2 enters shop
+worker 2 assembling
+worker 1 completed detail
+worker 1 assembling
+worker 2 completed detail
+worker 2 assembling
+worker 3 contracted to assemble 1 detail
+worker 3 enters shop
+worker 1 completed detail
+worker 1 leaves shop
+worker 2 completed detail
+mechanism 1 completed
+worker 3 assembling
+worker 2 assembling
+
+...
+
+worker 5 completed detail
+worker 7 completed detail
+worker 7 leaves shop
+mechanism 4 completed
+worker 6 assembling
+worker 5 assembling
+worker 6 completed detail
+worker 6 assembling
+worker 5 completed detail
+worker 5 leaves shop
+worker 6 completed detail
+worker 6 assembling
+worker 6 completed detail
+worker 6 leaves shop
+mechanism 5 completed

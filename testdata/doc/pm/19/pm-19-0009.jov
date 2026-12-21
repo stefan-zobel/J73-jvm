@@ -1,0 +1,5 @@
+    TABLE GRID (20) T;
+       BEGIN
+       ITEM XCOORD U 5;
+       ITEM YCOORD U 5;
+       END

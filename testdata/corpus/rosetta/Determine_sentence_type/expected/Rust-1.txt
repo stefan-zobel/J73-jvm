@@ -1,0 +1,4 @@
+"hi there, how are you today?" → Question
+"I'd like to present to you the washing machine 9001." → Serious
+"You have been nominated to win one of these!" → Exclamation
+"Just make sure you don't break it" → Neutral

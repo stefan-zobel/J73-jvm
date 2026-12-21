@@ -1,0 +1,8 @@
+{
+ "task": "Sequence: smallest number greater than previous term with exactly n divisors",
+ "url": "https://rosettacode.org/wiki/Sequence:_smallest_number_greater_than_previous_term_with_exactly_n_divisors",
+ "name": "sequence-smallest-number-greater-than-previous-term-with-exactly-n-divisors",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

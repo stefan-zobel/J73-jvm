@@ -1,0 +1,4 @@
+Runtime: 0.625 seconds. Max length:23, found 1248 of such, one of which is:
+machamp petilil landorus scrafty yamask kricketune emboar registeel loudred darmanitan
+nosepass simisear relicanth heatmor rufflet trapinch haxorus seaking girafarig gabite
+exeggcute emolga audino

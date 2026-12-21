@@ -1,0 +1,10 @@
+{
+ "task": "Prime numbers of measurement",
+ "url": "https://rosettacode.org/wiki/Prime_numbers_of_measurement",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Prime_numbers_of_measurement/a68/prime-numbers-of-measurement",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The loops with WHILE phrases follow the ALGOL 68 program (4.2)"
+}

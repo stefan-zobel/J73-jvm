@@ -1,0 +1,2 @@
+Numerical integration/Tanh-Sinh Quadrature
+https://rosettacode.org/wiki/Numerical_integration/Tanh-Sinh_Quadrature

@@ -1,0 +1,6 @@
+100: 17 triples, 7 primitive.
+1000: 325 triples, 70 primitive.
+10000: 4858 triples, 703 primitive.
+100000: 64741 triples, 7026 primitive.
+1000000: 808950 triples, 70229 primitive.
+10000000: 9706567 triples, 702309 primitive.

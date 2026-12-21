@@ -1,0 +1,11 @@
+TABLE CLASS2 (1,1) PARALLEL;
+
+        BEGIN
+
+        ITEM SUB2 U 5;
+
+        ITEM LV2 U 3;
+
+        ITEM HR2 U 6;
+
+        END

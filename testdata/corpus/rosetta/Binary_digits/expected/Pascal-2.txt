@@ -1,0 +1,11 @@
+//32-Bit fpc 3.1.1 -O3 -XX -Xs  Cpu i4330 @3.5 Ghz
+   5: 101
+  50: 110010
+9000: 10001100101000
+  -1: 11111111111111111111111111111111
+ Time  0.133 secs, average stringlength 30.000
+  //64-Bit fpc 3.1.1 -O3 -XX -Xs
+...
+  -1: 1111111111111111111111111111111111111111111111111111111111111111
+ Time  0.175 secs, average stringlength 62.000
+..the obvious version takes about 1.1 secs generating the string takes most of the time..

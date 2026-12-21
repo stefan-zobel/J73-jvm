@@ -1,0 +1,8 @@
+      ITEM COUNT U;
+      FOR I : 1 TO 10;
+            FOR J : 1 TO 10;
+                  BEGIN
+                  SUM(I, J) = ADD1(I, J) + ADD2(I, J);
+                  COUNT = COUNT + 1;
+                  END
+      END

@@ -1,0 +1,2 @@
+Farey sequence
+https://rosettacode.org/wiki/Farey_sequence

@@ -1,0 +1,2 @@
+MD4
+https://rosettacode.org/wiki/MD4

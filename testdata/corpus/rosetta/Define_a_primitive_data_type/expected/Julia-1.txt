@@ -1,0 +1,7 @@
+a = 3
+b = 4
+a + b = 7
+b - a = 1
+a * LittleInt(2) = 6
+b ÷ LittleInt(2) = 2
+ERROR: LoadError: ArgumentError: LittleInt number must be in [1, 10]

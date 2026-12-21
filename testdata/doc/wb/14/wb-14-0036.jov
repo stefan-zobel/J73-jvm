@@ -1,0 +1,37 @@
+      PROC POP (STACK) U;
+            BEGIN
+            TABLE STACK LSTACK;
+            ITEM P1 P USTACK;
+            P1= HEADPTR;
+            POP = VALUE @ P1;
+            STACK.HEADPTR = LINK @ P1;
+            FREE (P1);
+            END
+      PROC INIT (STACK);
+            BEGIN
+            TABLE STACK LSTACK;
+            STACK.HEADPTR = NULL;
+            END
+      PROC ASSIGN (STACKSOURCE : STACKTARGET);
+            BEGIN
+            TABLE STACKSOURCE LSTACK;
+            TABLE STACKTARGET LSTACK;
+            ITEM P1 P USTACK;
+            ITEM P2 P USTACK;
+            P2 = STACKTARGET.HEADPTR;
+            FOR P1 : STACKSOURCE.HEADPTR THEN LINK
+              @ P1 WHILE P1 <> NULL;
+                  BEGIN
+                  IF P2 = NULL;
+                        BEGIN
+                        P2 = NEW (USTACK);
+                        LINK @ P2 = NULL;
+                        END
+                  VALUE @ P2 = VALUE @ P1;
+                  P2 = LINK @ P2;
+                  END
+            FOR P2 : LINK @ P2 THEN LINK @ P2 WHILE
+              P2 <> NULL;
+                  FREE (P2);
+            END
+      END

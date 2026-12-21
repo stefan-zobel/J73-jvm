@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM LARGESTDIVISOR;
+BEGIN
+  "The largest proper divisor of n = 1 .. 100, ten to a line: the search runs down from n / 2
+   while no divisor has been found."
+  ITEM LARGEST S 15;
+
+  FOR N : 1 BY 1 WHILE N <= 100;
+    BEGIN
+    LARGEST = 1;
+    FOR J : N / 2 BY -1 WHILE J >= 2 AND LARGEST = 1;
+      IF N MOD J = 0;
+        LARGEST = J;
+    PUTI(SYSOUT, LARGEST, 3);
+    IF N MOD 10 = 0;
+      ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,4 @@
+Make 24 with the digits: @[8, 1, 3, 1]
+8 3 * 1 + 1 -
+Result: 24.0
+Good job!

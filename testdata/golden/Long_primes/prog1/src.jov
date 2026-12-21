@@ -1,0 +1,116 @@
+START !COMPOOL ('J73IO');
+PROGRAM LONGPRIM;
+BEGIN
+  "P is a long prime if 10 has the order P - 1 modulo P, that is, if
+   10**((P-1)/Q) mod P is not 1 for any prime factor Q of P - 1."
+  CONSTANT ITEM LIMIT S 31 = 64000;
+  TABLE COMPOSITE (2:LIMIT) B 1;
+  TABLE LONGP (1:3000) S 31;
+  ITEM NLONG S 15;
+  ITEM BOUND S 31;
+  ITEM COUNT S 15;
+  FOR P : 2 BY 1 WHILE P <= LIMIT;
+    COMPOSITE(P) = FALSE;
+  FOR P : 2 BY 1 WHILE P <= LIMIT;
+    IF (NOT COMPOSITE(P)) AND P <= LIMIT / P;
+      FOR M : P * P BY P WHILE M <= LIMIT;
+        COMPOSITE(M) = TRUE;
+  NLONG = 0;
+  FOR P : 2 BY 1 WHILE P <= LIMIT;
+    IF (NOT COMPOSITE(P)) AND ISLONG(P);
+      BEGIN
+      NLONG = NLONG + 1;
+      LONGP(NLONG) = P;
+      END
+  PUTA(SYSOUT, 'The long primes up to 500 are:', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '[', 1);
+  FOR I : 1 BY 1 WHILE I <= NLONG AND LONGP(I) <= 500;
+    BEGIN
+    IF I > 1;
+      PUTA(SYSOUT, ', ', 2);
+    PUTI(SYSOUT, LONGP(I), 0);
+    END
+  PUTA(SYSOUT, ']', 1);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The number of long primes up to:', 0);
+  ENDREC(SYSOUT);
+  BOUND = 500;
+  WHILE BOUND <= LIMIT;
+    BEGIN
+    COUNT = 0;
+    FOR I : 1 BY 1 WHILE I <= NLONG;
+      IF LONGP(I) <= BOUND;
+        COUNT = COUNT + 1;
+    PUTI(SYSOUT, BOUND, 7);
+    PUTA(SYSOUT, ' is ', 4);
+    PUTI(SYSOUT, COUNT, 0);
+    ENDREC(SYSOUT);
+    BOUND = BOUND * 2;
+    END
+
+  "AA * BB mod MM for 0 <= AA, BB < MM, splitting one factor as the CLU
+   solution does"
+  PROC MULMOD (AA, BB, MM) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM MM S 31;
+    ITEM HIGH S 31;
+    HIGH = (AA * (BB / 1024)) MOD MM;
+    MULMOD = (HIGH * 1024 + AA * (BB MOD 1024)) MOD MM;
+    END
+
+  PROC POWMOD (BASE, EXPO, MM) S 31;
+    BEGIN
+    ITEM BASE S 31;
+    ITEM EXPO S 31;
+    ITEM MM S 31;
+    ITEM RR S 31;
+    ITEM BB S 31;
+    ITEM EE S 31;
+    RR = 1 MOD MM;
+    BB = BASE MOD MM;
+    EE = EXPO;
+    WHILE EE > 0;
+      BEGIN
+      IF EE MOD 2 = 1;
+        RR = MULMOD(RR, BB, MM);
+      BB = MULMOD(BB, BB, MM);
+      EE = EE / 2;
+      END
+    POWMOD = RR;
+    END
+
+  PROC ISLONG (PP) B 1;
+    BEGIN
+    ITEM PP S 31;
+    ITEM NN S 31;
+    ITEM QQ S 31;
+    ISLONG = FALSE;
+    IF PP = 2 OR PP = 5;
+      RETURN;
+    NN = PP - 1;
+    QQ = 2;
+    WHILE NN > 1;
+      BEGIN
+      IF NN MOD QQ = 0;
+        BEGIN
+        IF POWMOD(10, (PP - 1) / QQ, PP) = 1;
+          RETURN;
+        WHILE NN MOD QQ = 0;
+          NN = NN / QQ;
+        END
+      QQ = QQ + 1;
+      IF QQ * QQ > NN AND NN > 1;
+        BEGIN
+        IF POWMOD(10, (PP - 1) / NN, PP) = 1;
+          RETURN;
+        EXIT;
+        END
+      END
+    ISLONG = TRUE;
+    END
+END
+TERM

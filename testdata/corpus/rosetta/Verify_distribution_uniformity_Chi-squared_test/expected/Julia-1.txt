@@ -1,0 +1,7 @@
+Data:
+[199809, 200665, 199607, 200270, 199649]
+Hypothesis test: the original population is uniform.
+
+Data:
+[522573, 244456, 139979, 71531, 21461]
+Hypothesis test: the original population is not uniform.

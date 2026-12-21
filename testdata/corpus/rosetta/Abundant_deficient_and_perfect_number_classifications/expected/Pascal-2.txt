@@ -1,0 +1,4 @@
+Up to 20000
+Number of abundants :  4953
+Number of perfects  :     4
+Number of deficients: 15043

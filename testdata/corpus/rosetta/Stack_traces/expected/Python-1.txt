@@ -1,0 +1,11 @@
+  File "<string>", line 1, in <module>
+  File "C:\Python26\lib\idlelib\run.py", line 93, in main
+    ret = method(*args, **kwargs)
+  File "C:\Python26\lib\idlelib\run.py", line 293, in runcode
+    exec code in self.locals
+  File "C:/Documents and Settings/All Users/Documents/Paddys/traceback.py", line 6, in <module>
+    f()
+  File "C:/Documents and Settings/All Users/Documents/Paddys/traceback.py", line 3, in f
+    def f(): return g()
+  File "C:/Documents and Settings/All Users/Documents/Paddys/traceback.py", line 4, in g
+    def g(): traceback.print_stack()

@@ -1,0 +1,66 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHORTCIRC;
+BEGIN
+  "AND and OR on one-bit operands are short-circuited: the right operand is not evaluated when
+   the left one already determines the result (5.2)"
+  ITEM RES B 1;
+  RES = AA(TRUE) OR BB(FALSE);   SHOW('T ORELSE F = ', RES);
+  RES = AA(TRUE) OR BB(TRUE);    SHOW('T ORELSE T = ', RES);
+  RES = AA(FALSE) AND BB(FALSE); SHOW('F ANDTHEN F = ', RES);
+  RES = AA(FALSE) AND BB(TRUE);  SHOW('F ANDTHEN T = ', RES);
+  RES = AA(FALSE) OR BB(FALSE);  SHOW('F ORELSE F = ', RES);
+  RES = AA(FALSE) OR BB(TRUE);   SHOW('F ORELSE T = ', RES);
+  RES = AA(TRUE) AND BB(FALSE);  SHOW('T ANDTHEN F = ', RES);
+  RES = AA(TRUE) AND BB(TRUE);   SHOW('T ANDTHEN T = ', RES);
+
+  PROC AA(VAL) B 1;
+    BEGIN
+    ITEM VAL B 1;
+    PUTA(SYSOUT, 'a=', 2);
+    PUTTF(VAL);
+    PUTA(SYSOUT, ', ', 2);
+    AA = VAL;
+    END
+
+  PROC BB(VAL) B 1;
+    BEGIN
+    ITEM VAL B 1;
+    PUTA(SYSOUT, 'b=', 2);
+    PUTTF(VAL);
+    PUTA(SYSOUT, ', ', 2);
+    BB = VAL;
+    END
+
+  PROC PUTTF(VAL);
+    BEGIN
+    ITEM VAL B 1;
+    IF VAL;
+      PUTA(SYSOUT, 'T', 1);
+    ELSE
+      PUTA(SYSOUT, 'F', 1);
+    END
+
+  "The text keeps its trailing blank: PUTA writes the first LEN characters"
+  PROC SHOW(TXT, VAL);
+    BEGIN
+    ITEM TXT C 16;
+    ITEM VAL B 1;
+    PUTA(SYSOUT, TXT, LEN(TXT));
+    PUTTF(VAL);
+    ENDREC(SYSOUT);
+    END
+
+  "The length of TXT without its trailing blanks, plus one for the blank after the equals sign;
+   within the body the function name is assigned its result, a reference to it would be a
+   recursive call (3.2)"
+  PROC LEN(TXT) S 15;
+    BEGIN
+    ITEM TXT C 16;
+    ITEM NN S 15;
+    NN = 16;
+    WHILE BYTE(TXT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    LEN = NN + 1;
+    END
+END
+TERM

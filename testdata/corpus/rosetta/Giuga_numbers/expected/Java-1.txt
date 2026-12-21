@@ -1,0 +1,1 @@
+Found Giuga numbers: [30, 858, 1722, 66198]

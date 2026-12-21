@@ -1,0 +1,25 @@
+START COMPOOL TEMPLATES;
+      TYPE DIMENSIONS
+            TABLE;
+                  BEGIN
+                  ITEM HEIGHT U;
+                  ITEM WIDTH U;
+                  ITEM LENGTH U;
+                  END
+      TYPE SEASON STATUS (V(SPRING),V(SUMMER),
+      V(FALL),V(WINTER));
+TERM
+
+START !COMPOOL('TEMPLATES');
+      COMPOOL DATA;
+            TYPE COLOR STATUS (V(RED), V(BLUE), V(YELLOW));
+            TYPE SIZE TABLE;
+                  BEGIN
+                  ITEM HEIGHT U;
+                  ITEM WEIGHT U;
+                  END
+            DEF TABLE ROOM(100) DIMENSIONS;
+            DEF TABLE CODE (V(YELLOW));
+                  ITEM CODENAME C 10;
+            DEF ITEM LIGHT COLOR;
+TERM

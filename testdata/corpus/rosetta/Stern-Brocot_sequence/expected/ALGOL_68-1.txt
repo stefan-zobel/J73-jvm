@@ -1,0 +1,9 @@
+The first 15 elements of the Stern-Brocot sequence are:
+  1  1  2  1  3  2  3  1  4  3  5  2  5  3  4
+
+The first positions of 1..10 in the sequence are:
+ 1:1  2:3  3:5  4:9  5:11  6:33  7:19  8:21  9:35 10:39
+
+100 first appears at position 1179
+
+Element pairs up to 1000 are coprime

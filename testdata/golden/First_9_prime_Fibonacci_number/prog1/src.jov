@@ -1,0 +1,52 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRIMEFIB;
+BEGIN
+  "The first nine Fibonacci numbers that are prime."
+  ITEM AA S 31 = 1;
+  ITEM BB S 31 = 1;
+  ITEM NEXTFIB S 31;
+  ITEM SEEN S 15 = 0;
+
+  WHILE SEEN < 9;
+    BEGIN
+    IF PRIME(AA);
+      BEGIN
+      PUTI(SYSOUT, AA, 0);
+      ENDREC(SYSOUT);
+      SEEN = SEEN + 1;
+      END
+    NEXTFIB = AA + BB;
+    AA = BB;
+    BB = NEXTFIB;
+    END
+
+  "The short-circuited OR of 5.2 keeps the second division from being evaluated when the first
+   one finds a divisor."
+  PROC PRIME(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM DIVISOR S 31;
+    IF VALUE <= 4;
+      BEGIN
+      PRIME = VALUE = 2 OR VALUE = 3;
+      RETURN;
+      END
+    IF VALUE MOD 2 = 0 OR VALUE MOD 3 = 0;
+      BEGIN
+      PRIME = FALSE;
+      RETURN;
+      END
+    PRIME = TRUE;
+    DIVISOR = 5;
+    WHILE DIVISOR * DIVISOR <= VALUE;
+      BEGIN
+      IF VALUE MOD DIVISOR = 0 OR VALUE MOD (DIVISOR + 2) = 0;
+        BEGIN
+        PRIME = FALSE;
+        RETURN;
+        END
+      DIVISOR = DIVISOR + 6;
+      END
+  END
+END
+TERM

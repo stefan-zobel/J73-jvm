@@ -1,0 +1,6 @@
+FOR IX:0 BY 1 WHILE IX<25;
+   BEGIN
+   TEMP = DAY(IX);
+   DAY(IX) = NIGHT(IX);
+   NIGHT(IX) = TEMP;
+   END

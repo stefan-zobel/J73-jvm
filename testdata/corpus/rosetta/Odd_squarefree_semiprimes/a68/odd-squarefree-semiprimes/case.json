@@ -1,0 +1,8 @@
+{
+ "task": "Odd squarefree semiprimes",
+ "url": "https://rosettacode.org/wiki/Odd_squarefree_semiprimes",
+ "name": "odd-squarefree-semiprimes",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

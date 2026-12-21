@@ -1,0 +1,3 @@
+discordiandate(2017, 8, 15) = "Bureaucracy 8, YOLD 3183"
+discordiandate(1996, 2, 29) = "St. Tib's Day, YOLD 3162"
+discordiandate(1996, 2, 19) = "Chaos 50 (Chaoflux), YOLD 3162"

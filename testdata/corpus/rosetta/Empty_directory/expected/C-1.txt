@@ -1,0 +1,4 @@
+% mkdir stuff; ./a.out /usr/ ./stuff /etc/passwd
+/usr/: not empty
+./stuff: empty
+/etc/passwd: Not a directory

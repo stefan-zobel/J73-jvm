@@ -1,0 +1,4 @@
+# E.g. if child nodes are surrounded by brackets
+#      and separated by commas then:
+RosettaCode(rocks(code, ...), ...)
+# But only an _example_

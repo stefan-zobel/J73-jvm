@@ -1,0 +1,2 @@
+Integer zero divide
+Floating-point zero divide

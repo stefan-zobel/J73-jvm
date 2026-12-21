@@ -1,0 +1,8 @@
+{
+ "task": "Two's complement",
+ "url": "https://rosettacode.org/wiki/Two's_complement",
+ "name": "twos-complement",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.3
+}

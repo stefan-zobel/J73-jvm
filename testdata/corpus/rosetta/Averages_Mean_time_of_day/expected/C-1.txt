@@ -1,0 +1,7 @@
+Enter number of inputs : 4
+
+
+Enter the data separated by a space between each unit : 23:00:17 23:40:20 00:12:45 00:17:19
+
+
+The mean time is : 23:47:43

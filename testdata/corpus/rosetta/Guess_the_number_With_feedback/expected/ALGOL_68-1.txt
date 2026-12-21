@@ -1,0 +1,19 @@
+I'm thinking of a number between 1 and 100
+What do you think it is? f
+Please guess a number between 1 and 100
+q
+Please guess a number between 1 and 100
+50
+
+My number is higher than that
+What do you think it is? 75
+
+My number is lower than that
+What do you think it is? 67
+
+My number is higher than that
+What do you think it is? 72
+
+My number is higher than that
+What do you think it is? 73
+That's correct!

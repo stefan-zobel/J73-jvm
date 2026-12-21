@@ -1,0 +1,6 @@
+TABLE CAPTURED;
+      BEGIN
+      ITEM NAME FULL'NAME;
+      ITEM RANK C 9;
+      ITEM SERIAL'NO C 9;
+      END

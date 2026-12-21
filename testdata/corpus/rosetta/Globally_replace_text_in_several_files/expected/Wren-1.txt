@@ -1,0 +1,7 @@
+file1.txt contains: "Goodbye London!"
+
+file1.txt now contains: "Hello New York!"
+
+file2.txt contains: "Goodbye London!"
+
+file2.txt now contains: "Hello New York!"

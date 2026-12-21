@@ -1,0 +1,8 @@
+aleph   1/5.0
+beth    1/6.0
+gimel   1/7.0
+daleth  1/8.0
+he      1/9.0
+waw     1/10.0
+zayin   1/11.0
+heth    1759/27720 # adjusted so that probabilities add to 1

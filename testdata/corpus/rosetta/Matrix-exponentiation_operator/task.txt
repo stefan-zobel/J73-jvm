@@ -1,0 +1,2 @@
+Matrix-exponentiation operator
+https://rosettacode.org/wiki/Matrix-exponentiation_operator

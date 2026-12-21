@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM NAMEGAME;
+BEGIN
+  "The name game song: the first letter of the name is replaced by b, f and m, unless the name
+   starts with a vowel or with that letter"
+  CONSTANT ITEM UPPERS C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM LOWERS C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT TABLE NAMES (1:5) C 5 = 'Gary', 'Earl', 'Billy', 'Felix', 'Mary';
+  ITEM NLEN S 15;
+
+  FOR I : 1 BY 1 WHILE I <= 5;
+    BEGIN
+    NLEN = 5;
+    WHILE BYTE(NAMES(I), NLEN - 1, 1) = ' ';
+      NLEN = NLEN - 1;
+    PUTA(SYSOUT, NAMES(I), NLEN);
+    PUTA(SYSOUT, ', ', 2);
+    PUTA(SYSOUT, NAMES(I), NLEN);
+    PUTA(SYSOUT, ', bo-', 5);
+    CHANGED(NAMES(I), NLEN, 'b');
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Banana-fana fo-', 15);
+    CHANGED(NAMES(I), NLEN, 'f');
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Fee-fi-mo-', 10);
+    CHANGED(NAMES(I), NLEN, 'm');
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, NAMES(I), NLEN);
+    PUTA(SYSOUT, '!', 1);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+
+  PROC CHANGED(NAME, LEN, INITIAL);
+    BEGIN
+    ITEM NAME C 5;
+    ITEM LEN S 15;
+    ITEM INITIAL C 1;
+    ITEM FIRSTCH C 1;
+    FIRSTCH = BYTE(NAME, 0, 1);
+    FOR J : 0 BY 1 WHILE J < 26;
+      IF FIRSTCH = BYTE(UPPERS, J, 1);
+        FIRSTCH = BYTE(LOWERS, J, 1);
+    IF FIRSTCH = 'a' OR FIRSTCH = 'e' OR FIRSTCH = 'i' OR FIRSTCH = 'o' OR FIRSTCH = 'u';
+      PUTA(SYSOUT, FIRSTCH, 1);
+    ELSE IF FIRSTCH <> INITIAL;
+      PUTA(SYSOUT, INITIAL, 1);
+    PUTA(SYSOUT, BYTE(NAME, 1, LEN - 1), LEN - 1);
+    END
+END
+TERM

@@ -1,0 +1,5 @@
+PROC PP(AA);
+BEGIN
+ITEM AA U;
+AA = 1;
+END

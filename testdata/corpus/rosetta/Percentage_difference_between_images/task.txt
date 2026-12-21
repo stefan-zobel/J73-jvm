@@ -1,0 +1,2 @@
+Percentage difference between images
+https://rosettacode.org/wiki/Percentage_difference_between_images

@@ -1,0 +1,10 @@
+{
+ "task": "Stern-Brocot sequence",
+ "url": "https://rosettacode.org/wiki/Stern-Brocot_sequence",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Stern-Brocot_sequence/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The CLU exception that reports a pair with a common divisor becomes a flag that also ends the loop"
+}

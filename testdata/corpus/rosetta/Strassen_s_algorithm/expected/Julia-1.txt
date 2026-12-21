@@ -1,0 +1,8 @@
+Regular multiply: [19 43; 22 50]
+Strassen multiply: [19 43; 22 50]
+Regular multiply: [1 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 1]
+Strassen multiply: [1 0 0 0; 0 1 0 0; 0 0 1 0; 0 0 0 1]
+Regular multiply: [1 2 3 4; 5 6 7 8; 9 10 11 12; 13 14 15 16]
+Strassen multiply: [1 2 3 4; 5 6 7 8; 9 10 11 12; 13 14 15 16]
+Regular multiply: [0 1; -1 0]
+Strassen multiply: [0 1; -1 0]

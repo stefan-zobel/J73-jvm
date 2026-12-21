@@ -1,0 +1,2 @@
+Y combinator
+https://rosettacode.org/wiki/Y_combinator

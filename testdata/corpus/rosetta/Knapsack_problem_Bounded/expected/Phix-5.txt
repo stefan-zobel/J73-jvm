@@ -1,0 +1,2 @@
+Value 1010, weight 396 [18.14s]
+cache_entries:0, hits:0, misses:33615741

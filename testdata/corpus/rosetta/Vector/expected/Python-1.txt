@@ -1,0 +1,14 @@
+Pretty print:
+Vector(slope=1, length=1)
+
+Addition:
+Vector(slope=1.0, length=2.0)
+
+Subtraction:
+Vector(slope=1.0, length=1.0)
+
+Multiplication:
+Vector(slope=1, length=2)
+
+Division:
+Vector(slope=1.0, length=1.0)

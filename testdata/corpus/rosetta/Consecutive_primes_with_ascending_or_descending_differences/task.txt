@@ -1,0 +1,2 @@
+Consecutive primes with ascending or descending differences
+https://rosettacode.org/wiki/Consecutive_primes_with_ascending_or_descending_differences

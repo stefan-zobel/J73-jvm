@@ -1,0 +1,22 @@
+C:\rossetaCode>vectorDisplay.exe 1 2 3
+Vector for [1,2,3] -> e1 + 2 e2 + 3 e3
+C:\rossetaCode>vectorDisplay.exe 0 0 0
+Vector for [0,0,0] -> 0
+C:\rossetaCode>vectorDisplay.exe 0 1 2 3
+Vector for [0,1,2,3] -> e2 + 2 e3 + 3 e4
+C:\rossetaCode>vectorDisplay.exe 1 0 3 4
+Vector for [1,0,3,4] -> e1 + 3 e3 + 4 e4
+C:\rossetaCode>vectorDisplay.exe 1 2 0
+Vector for [1,2,0] -> e1 + 2 e2
+C:\rossetaCode>vectorDisplay.exe 0 0 0
+Vector for [0,0,0] -> 0
+C:\rossetaCode>vectorDisplay.exe 0
+Vector for [0] -> 0
+C:\rossetaCode>vectorDisplay.exe 1 1 1
+Vector for [1,1,1] -> e1 + e2 + e3
+C:\rossetaCode>vectorDisplay.exe -1 -1 -1
+Vector for [-1,-1,-1] -> - e1 - e2 - e3
+C:\rossetaCode>vectorDisplay.exe -1 -2 0 -3
+Vector for [-1,-2,0,-3] -> - e1 - 2 e2 - 3 e4
+C:\rossetaCode>vectorDisplay.exe -1
+Vector for [-1] -> - e1

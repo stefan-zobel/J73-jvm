@@ -1,0 +1,68 @@
+A joins the team
+A is working
+B joins the team
+B is working
+C joins the team
+C is working
+B is ready
+C is ready
+A is ready
+---Sync Point [ABC]---
+A is working
+C is working
+B is working
+C is ready
+B is ready
+A is ready
+---Sync Point [ABC]---
+A is working
+B is working
+C is working
+B is ready
+C is ready
+A is ready
+---Sync Point [ABC]---
+A leaves the team
+D joins the team
+D is working
+C is working
+B is working
+C is ready
+B is ready
+D is ready
+---Sync Point [BCD]---
+D is working
+C is working
+B is working
+C is ready
+B is ready
+D is ready
+---Sync Point [BCD]---
+D is working
+C is working
+B is working
+D is ready
+B is ready
+C is ready
+---Sync Point [BCD]---
+C leaves the team
+E joins the team
+E is working
+D is working
+B leaves the team
+F joins the team
+F is working
+D is ready
+E is ready
+F is ready
+---Sync Point [DEF]---
+D is working
+F is working
+E is working
+D is ready
+F is ready
+E is ready
+---Sync Point [DEF]---
+E ends shift
+F ends shift
+D ends shift

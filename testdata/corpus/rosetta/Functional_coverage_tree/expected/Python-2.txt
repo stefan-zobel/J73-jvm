@@ -1,0 +1,54 @@
+TOP COVERAGE = 0.409167
+
+Node('cleaning',                         wt= 1, cov=0.40917 , delta=0.5908333 , child=[
+    Node('house1',                       wt=40, cov=0.33125 , delta=0.2675000 , child=[
+        Node('bedrooms',                 wt= 1, cov=0.25    , delta=0.0375000 , child=[]),
+        Node('bathrooms',                wt= 1, cov=0.5     , delta=0.0250000 , child=[
+            Node('bathroom1',            wt= 1, cov=0.5     , delta=0.0083333 , child=[]),
+            Node('bathroom2',            wt= 1, cov=0       , delta=0.0166667 , child=[]),
+            Node('outside_lavatory',     wt= 1, cov=1       , delta=0.0000000 , child=[]),
+        ]),
+        Node('attic',                    wt= 1, cov=0.75    , delta=0.0125000 , child=[]),
+        Node('kitchen',                  wt= 1, cov=0.1     , delta=0.0450000 , child=[]),
+        Node('living_rooms',             wt= 1, cov=0.25    , delta=0.0375000 , child=[
+            Node('lounge',               wt= 1, cov=0       , delta=0.0125000 , child=[]),
+            Node('dining_room',          wt= 1, cov=0       , delta=0.0125000 , child=[]),
+            Node('conservatory',         wt= 1, cov=0       , delta=0.0125000 , child=[]),
+            Node('playroom',             wt= 1, cov=1       , delta=0.0000000 , child=[]),
+        ]),
+        Node('basement',                 wt= 1, cov=0       , delta=0.0500000 , child=[]),
+        Node('garage',                   wt= 1, cov=0       , delta=0.0500000 , child=[]),
+        Node('garden',                   wt= 1, cov=0.8     , delta=0.0100000 , child=[]),
+    ]),
+    Node('house2',                       wt=60, cov=0.46111 , delta=0.3233333 , child=[
+        Node('upstairs',                 wt= 1, cov=0.15    , delta=0.1700000 , child=[
+            Node('bedrooms',             wt= 1, cov=0       , delta=0.0500000 , child=[
+                Node('suite_1',          wt= 1, cov=0       , delta=0.0125000 , child=[]),
+                Node('suite_2',          wt= 1, cov=0       , delta=0.0125000 , child=[]),
+                Node('bedroom_3',        wt= 1, cov=0       , delta=0.0125000 , child=[]),
+                Node('bedroom_4',        wt= 1, cov=0       , delta=0.0125000 , child=[]),
+            ]),
+            Node('bathroom',             wt= 1, cov=0       , delta=0.0500000 , child=[]),
+            Node('toilet',               wt= 1, cov=0       , delta=0.0500000 , child=[]),
+            Node('attics',               wt= 1, cov=0.6     , delta=0.0200000 , child=[]),
+        ]),
+        Node('groundfloor',              wt= 1, cov=0.31667 , delta=0.1366667 , child=[
+            Node('kitchen',              wt= 1, cov=0       , delta=0.0333333 , child=[]),
+            Node('living_rooms',         wt= 1, cov=0       , delta=0.0333333 , child=[
+                Node('lounge',           wt= 1, cov=0       , delta=0.0083333 , child=[]),
+                Node('dining_room',      wt= 1, cov=0       , delta=0.0083333 , child=[]),
+                Node('conservatory',     wt= 1, cov=0       , delta=0.0083333 , child=[]),
+                Node('playroom',         wt= 1, cov=0       , delta=0.0083333 , child=[]),
+            ]),
+            Node('wet_room_&_toilet',    wt= 1, cov=0       , delta=0.0333333 , child=[]),
+            Node('garage',               wt= 1, cov=0       , delta=0.0333333 , child=[]),
+            Node('garden',               wt= 1, cov=0.9     , delta=0.0033333 , child=[]),
+            Node('hot_tub_suite',        wt= 1, cov=1       , delta=0.0000000 , child=[]),
+        ]),
+        Node('basement',                 wt= 1, cov=0.91667 , delta=0.0166667 , child=[
+            Node('cellars',              wt= 1, cov=1       , delta=0.0000000 , child=[]),
+            Node('wine_cellar',          wt= 1, cov=1       , delta=0.0000000 , child=[]),
+            Node('cinema',               wt= 1, cov=0.75    , delta=0.0166667 , child=[]),
+        ]),
+    ]),
+]),

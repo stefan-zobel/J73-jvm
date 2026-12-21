@@ -1,0 +1,10 @@
+(lol, the black king is in check, it couldn't possibly be white's turn)
+ .  .  .  .  .  B  .  . 
+ P  .  P  .  .  .  .  . 
+ .  .  k  .  R  .  .  . 
+ p  .  P  p  .  .  .  . 
+ .  .  .  .  .  .  .  Q 
+ P  .  .  .  .  .  .  . 
+ .  N  .  .  r  N  P  . 
+ .  .  .  .  .  .  B  K 
+5B2/P1P5/2k1R3/p1Pp4/7Q/P7/1N2rNP1/6BK/ w - - 0 1

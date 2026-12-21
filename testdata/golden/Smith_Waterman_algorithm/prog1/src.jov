@@ -1,0 +1,163 @@
+START !COMPOOL ('J73IO');
+PROGRAM SMITHW;
+BEGIN
+  "Local alignment by Smith-Waterman: the score matrix, the best local
+   alignment, and the path through the matrix (marked with *)."
+  SHOW('ACACACTA', 8, 'AGCACACA', 8, 2, -1, -2);
+  ENDREC(SYSOUT);
+  SHOW('TGTTACGG', 8, 'GGTTGACTA', 9, 3, -3, -2);
+
+  PROC SCORE (AA, BB, MATCH, MISMATCH) S 15;
+    BEGIN
+    ITEM AA C 1;
+    ITEM BB C 1;
+    ITEM MATCH S 15;
+    ITEM MISMATCH S 15;
+    IF AA = BB;
+      SCORE = MATCH;
+    ELSE
+      SCORE = MISMATCH;
+    END
+
+  PROC SHOW (AA, ROWS, BB, COLS, MATCH, MISMATCH, GAP);
+    BEGIN
+    ITEM AA C 12;
+    ITEM ROWS S 15;
+    ITEM BB C 12;
+    ITEM COLS S 15;
+    ITEM MATCH S 15;
+    ITEM MISMATCH S 15;
+    ITEM GAP S 15;
+    TABLE HH (0:12, 0:12) S 15;
+    TABLE PATHI (1:24) S 15;
+    TABLE PATHJ (1:24) S 15;
+    ITEM NPATH S 15;
+    ITEM TOP C 24;
+    ITEM BOTTOM C 24;
+    ITEM NALIGN S 15;
+    ITEM VV S 15;
+    ITEM BEST S 15;
+    ITEM BI S 15;
+    ITEM BJ S 15;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    ITEM MARK C 1;
+    FOR I : 0 BY 1 WHILE I <= ROWS;
+      FOR J : 0 BY 1 WHILE J <= COLS;
+        HH(I, J) = 0;
+    BEST = 0;
+    BI = 0;
+    BJ = 0;
+    FOR I : 1 BY 1 WHILE I <= ROWS;
+      FOR J : 1 BY 1 WHILE J <= COLS;
+        BEGIN
+        VV = HH(I - 1, J - 1) + SCORE(BYTE(AA, I - 1, 1), BYTE(BB, J - 1, 1), MATCH, MISMATCH);
+        IF VV < 0;
+          VV = 0;
+        IF HH(I - 1, J) + GAP > VV;
+          VV = HH(I - 1, J) + GAP;
+        IF HH(I, J - 1) + GAP > VV;
+          VV = HH(I, J - 1) + GAP;
+        HH(I, J) = VV;
+        IF VV > BEST;
+          BEGIN
+          BEST = VV;
+          BI = I;
+          BJ = J;
+          END
+        END
+    "the trace back, from the end of the alignment to its start"
+    NPATH = 0;
+    NALIGN = 0;
+    II = BI;
+    JJ = BJ;
+    WHILE II > 0 AND JJ > 0 AND HH(II, JJ) > 0;
+      BEGIN
+      NPATH = NPATH + 1;
+      PATHI(NPATH) = II;
+      PATHJ(NPATH) = JJ;
+      IF HH(II, JJ) = HH(II - 1, JJ - 1)
+          + SCORE(BYTE(AA, II - 1, 1), BYTE(BB, JJ - 1, 1), MATCH, MISMATCH);
+        BEGIN
+        BYTE(TOP, NALIGN, 1) = BYTE(AA, II - 1, 1);
+        BYTE(BOTTOM, NALIGN, 1) = BYTE(BB, JJ - 1, 1);
+        II = II - 1;
+        JJ = JJ - 1;
+        END
+      ELSE IF HH(II, JJ) = HH(II - 1, JJ) + GAP;
+        BEGIN
+        BYTE(TOP, NALIGN, 1) = BYTE(AA, II - 1, 1);
+        BYTE(BOTTOM, NALIGN, 1) = '-';
+        II = II - 1;
+        END
+      ELSE
+        BEGIN
+        BYTE(TOP, NALIGN, 1) = '-';
+        BYTE(BOTTOM, NALIGN, 1) = BYTE(BB, JJ - 1, 1);
+        JJ = JJ - 1;
+        END
+      NALIGN = NALIGN + 1;
+      END
+    PUTA(SYSOUT, 'A = ', 4);
+    PUTA(SYSOUT, AA, ROWS);
+    PUTA(SYSOUT, ', B = ', 6);
+    PUTA(SYSOUT, BB, COLS);
+    ENDREC(SYSOUT);
+    PUTX(SYSOUT, 8);
+    FOR C : 0 BY 1 WHILE C < COLS;
+      BEGIN
+      PUTX(SYSOUT, 3);
+      PUTA(SYSOUT, BYTE(BB, C, 1), 1);
+      END
+    ENDREC(SYSOUT);
+    FOR R : 0 BY 1 WHILE R <= ROWS;
+      BEGIN
+      PUTX(SYSOUT, 2);
+      IF R > 0;
+        PUTA(SYSOUT, BYTE(AA, R - 1, 1), 1);
+      ELSE
+        PUTX(SYSOUT, 1);
+      PUTX(SYSOUT, 1);
+      FOR C : 0 BY 1 WHILE C <= COLS;
+        BEGIN
+        MARK = ' ';
+        FOR K : 1 BY 1 WHILE K <= NPATH;
+          IF PATHI(K) = R AND PATHJ(K) = C;
+            MARK = '*';
+        PUTI(SYSOUT, HH(R, C), 3);
+        PUTA(SYSOUT, MARK, 1);
+        END
+      ENDREC(SYSOUT);
+      END
+    PUTA(SYSOUT, 'Highest score: ', 15);
+    PUTI(SYSOUT, BEST, 0);
+    ENDREC(SYSOUT);
+    "the alignment was collected backwards"
+    PUTA(SYSOUT, 'Alignment:     ', 15);
+    FOR K : NALIGN - 1 BY -1 WHILE K >= 0;
+      PUTA(SYSOUT, BYTE(TOP, K, 1), 1);
+    ENDREC(SYSOUT);
+    PUTX(SYSOUT, 15);
+    FOR K : NALIGN - 1 BY -1 WHILE K >= 0;
+      IF BYTE(TOP, K, 1) = BYTE(BOTTOM, K, 1);
+        PUTA(SYSOUT, '|', 1);
+      ELSE
+        PUTX(SYSOUT, 1);
+    ENDREC(SYSOUT);
+    PUTX(SYSOUT, 15);
+    FOR K : NALIGN - 1 BY -1 WHILE K >= 0;
+      PUTA(SYSOUT, BYTE(BOTTOM, K, 1), 1);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Path:', 5);
+    FOR K : NPATH BY -1 WHILE K >= 1;
+      BEGIN
+      PUTA(SYSOUT, ' (', 2);
+      PUTI(SYSOUT, PATHI(K), 0);
+      PUTA(SYSOUT, ',', 1);
+      PUTI(SYSOUT, PATHJ(K), 0);
+      PUTA(SYSOUT, ')', 1);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

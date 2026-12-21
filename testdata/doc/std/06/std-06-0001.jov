@@ -1,0 +1,1 @@
+NEXT (LOC(tt(nn)), NWDSEN(tt)) = LOC(tt(nn+1))

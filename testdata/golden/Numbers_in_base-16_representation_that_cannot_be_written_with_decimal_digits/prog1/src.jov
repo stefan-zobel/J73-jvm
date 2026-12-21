@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM HEXLETTERS;
+BEGIN
+  "The numbers below 256 whose hexadecimal digits are all letters: a high nybble of 0 or 10 to
+   15, and a low nybble of 10 to 15."
+  LOWNYBBLE(0);
+  FOR H : 10 BY 1 WHILE H <= 15;
+    LOWNYBBLE(H);
+
+  PROC LOWNYBBLE(HIGH);
+  BEGIN
+    ITEM HIGH S 15;
+    FOR L : 10 BY 1 WHILE L <= 15;
+      BEGIN
+      PUTI(SYSOUT, HIGH * 16 + L, 0);
+      ENDREC(SYSOUT);
+      END
+  END
+END
+TERM

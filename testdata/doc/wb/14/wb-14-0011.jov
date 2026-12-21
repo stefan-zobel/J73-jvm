@@ -1,0 +1,39 @@
+ZONE DATA
+      BEGIN
+      TABLE SPACE (1 : 1000);
+            ITEM WORD U;
+      TABLE FLAG (1 : 1000) T;
+            ITEM AVAIL B;
+
+      PROC ALLOC (XX) P;
+            BEGIN
+            ITEM XX U;
+            FOR I : 1 TO 1000;
+                  IF AVAIL (I);
+                        BEGIN
+                        FOR J : I TO I + XX - 1;
+                              IF NOT AVAIL (J);
+                                    GOTO NEXTWORD;
+                        ALLOC = LOC (WORD(I)));
+                        FOR J : I TO I + XX - 1;
+                              AVAIL (J) = FALSE;
+                        RETURN;
+                        NEXTWORD :
+                        END
+            ERROR (FULL);
+            END
+
+      PROC DEALLOC (PTR, XX);
+            BEGIN
+            ITEM PTR P;
+            ITEM XX U;
+            ITEM INDEX U;
+            INDEX = (U (PTR) - U (LOC (SPACE))) / LOCSINWORD;
+            FOR I : INDEX TO INDEX + XX - 1;
+                  AVAIL (I) = TRUE;
+            END
+
+      PROC INITIALIZE;
+            FOR I : 1 TO 1000;
+                  AVAIL (I) = TRUE;
+      END

@@ -1,0 +1,23 @@
+{ dg-modules "genietransput genieformats" }
+{ Rosetta Code, task "Non-decimal radices/Convert", ALGOL 68 solution non-decimal-radices-convert-1.alg.
+  https://rosettacode.org/wiki/Non-decimal_radices/Convert#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/non-decimal-radices-convert-1.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput, Genie_Formats (
+int base = 16, from_dec = 26;
+bits to_bits;
+
+Gformat hex_repr = gfmtd ("n(@1)r2d", (int gfindex) int: case gfindex in base esac, skip);
+
+File f; string str;
+
+associate(f, str);
+putf(f, (hex_repr, BIN from_dec));
+print(("Hex: ",str, new_line));
+
+reset(f);
+getf(f, (hex_repr, to_bits));
+print(("Int: ",ABS to_bits, new_line))
+)

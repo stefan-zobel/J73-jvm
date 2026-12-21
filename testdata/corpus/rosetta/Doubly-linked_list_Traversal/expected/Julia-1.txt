@@ -1,0 +1,2 @@
+From beginning to end: 1 -> 2 -> 3
+From end to beginning: 3 -> 2 -> 1

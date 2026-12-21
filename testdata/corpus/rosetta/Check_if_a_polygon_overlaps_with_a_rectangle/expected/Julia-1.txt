@@ -1,0 +1,6 @@
+poly = a polygon with vertices: [(0.0, 0.0), (0.0, 2.0), (1.0, 4.0), (2.0, 2.0), (2.0, 0.0)]
+rect1 = Rectangle with (x = 4.0, y = 0.0, w = 2.0, h = 2.0)
+rect2 = Rectangle with (x = 1.0, y = 0.0, w = 8.0, h = 2.0)
+
+poly and rect1 overlap? false
+poly and rect2 overlap? true

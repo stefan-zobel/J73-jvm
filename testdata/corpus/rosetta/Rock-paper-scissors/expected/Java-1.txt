@@ -1,0 +1,37 @@
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: rock
+Computer chose: SCISSORS
+You chose...wisely. You win!
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: rock
+Computer chose: SCISSORS
+You chose...wisely. You win!
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: rock
+Computer chose: ROCK
+Tie!
+Make your choice: rock
+Computer chose: ROCK
+Tie!
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: rock
+Computer chose: PAPER
+You chose...poorly. You lose!
+Make your choice: scissors
+Computer chose: PAPER
+You chose...wisely. You win!
+Make your choice: scissors
+Computer chose: PAPER
+You chose...wisely. You win!
+...

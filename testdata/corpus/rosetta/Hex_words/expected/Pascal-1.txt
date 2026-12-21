@@ -1,0 +1,44 @@
+Root   Base 10  Hex Word
+   1  14600926    decade
+   1     56026      dada
+   1     57007      deaf
+   1    703162     ababa
+   1     43966      abbe
+   2     65261      feed
+   2     52958      cede
+   3    712173     added
+   3     44013      abed
+   3     47838      bade
+   4    782014     beebe
+   4    912586     decca
+   5     56030      dade
+   6     48813      bead
+   6  14613198    deface
+   7     64222      fade
+   7     47806      babe
+   8  15727310    efface
+   8     57005      dead
+   8  16435934    facade
+   9     64206      face
+   9     48879      beef
+   9  11325150    accede
+   9     51966      cafe
+   9     57069      deed
+   9    896202     dacca
+Total Count:26
+
+Root   Base 10  Hex Word
+   8  16435934    facade
+   8  15727310    efface
+   6  14613198    deface
+   1  14600926    decade
+   9  11325150    accede
+   4    912586     decca
+   7     64222      fade
+   9     64206      face
+   1     57007      deaf
+   9     51966      cafe
+   6     48813      bead
+   3     47838      bade
+   3     44013      abed
+Total Count:13

@@ -1,0 +1,9 @@
+geohash for (51.433718 N, -0.214126 W) with precision  2 => gc
+geohash for (51.433718 N, -0.214126 W) with precision  9 => gcpue5hp4
+geohash for (57.64911 N, 10.40744 E) with precision 11 => u4pruydqqvj
+geohash for (57.64911 N, 10.40744 E) with precision 21 => u4pruydqqvj8pr9yc27rj
+
+gc                    => (53.437500000000000 N, -5.625000000000000 W) ± 11.250000000000000
+gcpue5hp4             => (51.433718204498291 N, -0.214126110076904 W) ± 0.000042915344238
+u4pruydqqvj           => (57.649110630154610 N, 10.407439693808556 E) ± 0.000001341104507
+u4pruydqqvj8pr9yc27rj => (57.649109999999986 N, 10.407440000000008 E) ± 0.000000000000043

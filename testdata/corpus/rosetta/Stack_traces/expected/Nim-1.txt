@@ -1,0 +1,8 @@
+Traceback (most recent call last)
+stack_traces.nim(12)     stack_traces
+stack_traces.nim(10)     f
+stack_traces.nim(3)      g
+----
+stack_traces.nim@12 in stack_traces
+stack_traces.nim@10 in f
+stack_traces.nim@6 in g

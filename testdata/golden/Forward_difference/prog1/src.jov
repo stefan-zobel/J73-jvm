@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM FORWARDDIFF;
+BEGIN
+  "The forward differences of a list down to a single value. Each step replaces the list by the
+   differences of its neighbours, in place, and the list is printed in parentheses with the
+   values in fields of seven and one decimal."
+  TABLE SS (1:10) F = 90.0, 47.0, 58.0, 29.0, 22.0, 32.0, 55.0, 5.0, 55.0, 73.0;
+  ITEM SIZE S 15 = 10;
+
+  SHOW;
+  WHILE SIZE > 1;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I < SIZE;
+      SS(I) = SS(I + 1) - SS(I);
+    SIZE = SIZE - 1;
+    SHOW;
+    END
+
+  PROC SHOW;
+  BEGIN
+    PUTA(SYSOUT, '(', 1);
+    FOR I : 1 BY 1 WHILE I <= SIZE;
+      BEGIN
+      IF I > 1;
+        PUTA(SYSOUT, ',', 1);
+      PUTF(SYSOUT, SS(I), 7, 1);
+      END
+    PUTA(SYSOUT, ');', 2);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

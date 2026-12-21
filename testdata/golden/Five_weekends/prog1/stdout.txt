@@ -1,0 +1,13 @@
+Mar 1901
+Aug 1902
+May 1903
+Jan 1904
+Jul 1904
+...
+Mar 2097
+Aug 2098
+May 2099
+Jan 2100
+Oct 2100
+Number of months with five weekends between 1900 and 2100 = 201
+Number of years between 1900 and 2100 with no five weekend months = 29

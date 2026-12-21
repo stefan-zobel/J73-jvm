@@ -1,0 +1,16 @@
+-------------  How long can you work on making a routine task more  -------------
+-------------  efficient before spending more time than you saved?  -------------
+------------------------------  (across five years)  ----------------------------
+----------+----------------------------------------------------------------------
+Shave off |  ------------------- How Often You Do The Task ----------------------
+task time |    50/day       5/day       daily      weekly     monthly      yearly
+----------+-----------+-----------+-----------+-----------+-----------+----------
+     1 sec     2 days      1 hour     20 mins      4 mins       1 min      5 secs
+    5 secs    2 weeks       1 day      1 hour     20 mins      5 mins     25 secs
+   30 secs   3 months      1 week       1 day     2 hours     30 mins      2 mins
+     1 min   6 months     2 weeks      2 days     4 hours      1 hour      5 mins
+    5 mins    2 years    3 months     2 weeks      2 days     5 hours     25 mins
+   30 mins        n/a      1 year    3 months     3 weeks      3 days     2 hours
+    1 hour        n/a     3 years    7 months     1 month      1 week     5 hours
+   6 hours        n/a         n/a     3 years    9 months    2 months      3 days
+     1 day        n/a         n/a     5 years      1 year    3 months      1 week

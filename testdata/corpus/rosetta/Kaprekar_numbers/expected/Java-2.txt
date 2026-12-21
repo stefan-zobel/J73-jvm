@@ -1,0 +1,15 @@
+1	1	1	0 + 1
+16	g	f1	f + 1
+64	3d	e2g	e + 2g
+225	d4	a52g	a5 + 2g
+288	gg	gf01	gf + 01
+1536	556	1b43b2	1b4 + 3b2
+3377	bbb	8093b2	809 + 3b2
+4912	ggg	ggf001	ggf + 001
+7425	18bd	24e166g	24e + 166g
+9280	1f1f	39b1b94	39b + 1b94
+...
+76096	f854	e1f5166g	e1f5 + 166g
+83520	gggg	gggf0001	gggf + 0001
+266224	33334	a2c52a07g	a2c5 + 2a07g
+24 Kaprekar numbers < 1000000 (base 10) in base 17

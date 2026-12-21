@@ -1,0 +1,2 @@
+21 game
+https://rosettacode.org/wiki/21_game

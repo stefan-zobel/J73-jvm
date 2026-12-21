@@ -1,0 +1,49 @@
+OVERALL COVERAGE = 0.409167
+
+NAME HIERARCHY                  | WEIGHT | COVERAGE |
+--------------------------------|--------|----------|
+Cleaning                        |    1   | 0.409167 |
+    House_1                     |   40   | 0.331250 |
+        Bedrooms                |    1   | 0.250000 |
+        Bathrooms               |    1   | 0.500000 |
+            Bathroom_1          |    1   | 0.500000 |
+            Bathroom_2          |    1   | 0.000000 |
+            Outside_lavatory    |    1   | 1.000000 |
+        Attic                   |    1   | 0.750000 |
+        Kitchen                 |    1   | 0.100000 |
+        Living_rooms            |    1   | 0.250000 |
+            lounge              |    1   | 0.000000 |
+            Dining_room         |    1   | 0.000000 |
+            Conservatory        |    1   | 0.000000 |
+            Playroom            |    1   | 1.000000 |
+        Basement                |    1   | 0.000000 |
+        Garage                  |    1   | 0.000000 |
+        Garden                  |    1   | 0.800000 |
+    House_2                     |   60   | 0.461111 |
+        Upstairs                |    1   | 0.150000 |
+            Bedrooms            |    1   | 0.000000 |
+                Suite_1         |    1   | 0.000000 |
+                Suite_2         |    1   | 0.000000 |
+                Bedroom_3       |    1   | 0.000000 |
+                Bedroom_4       |    1   | 0.000000 |
+            Bathroom            |    1   | 0.000000 |
+            Toilet              |    1   | 0.000000 |
+            Attics              |    1   | 0.600000 |
+        Ground_floor            |    1   | 0.316667 |
+            Kitchen             |    1   | 0.000000 |
+            Living_rooms        |    1   | 0.000000 |
+                lounge          |    1   | 0.000000 |
+                Dining_room     |    1   | 0.000000 |
+                Conservatory    |    1   | 0.000000 |
+                Playroom        |    1   | 0.000000 |
+            Wet_room_&_toilet   |    1   | 0.000000 |
+            Garage              |    1   | 0.000000 |
+            Garden              |    1   | 0.900000 |
+            Hot_tub_suite       |    1   | 1.000000 |
+        Basement                |    1   | 0.916667 |
+            Cellars             |    1   | 1.000000 |
+            Wine_cellar         |    1   | 1.000000 |
+            Cinema              |    1   | 0.750000 |
+
+If the coverage of the House_2 Cinema node were increased from 0.75 to 1.0
+the overall coverage would increase by 0.016667 to 0.425833

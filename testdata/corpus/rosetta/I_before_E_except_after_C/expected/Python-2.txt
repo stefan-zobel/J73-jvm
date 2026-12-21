@@ -1,0 +1,11 @@
+Checking plausibility of "I before E except after C"
+And taking account of word frequencies in British English:
+
+  Checking plausibility of: I before E when not preceded by C
+    IMPLAUSIBLE. As although we have counts of 8192 vs 4826, a ratio of  1.7 times does not make it plausible
+
+  Checking plausibility of: E before I when preceded by C
+    IMPLAUSIBLE, probably contra-indicated. As we have counts of 327 vs 994, a ratio of  0.3 times
+
+OVERALL IT IS IMPLAUSIBLE!
+(To be plausible, one count must exceed another by 2 times)

@@ -1,0 +1,29 @@
+IS    red <, ==, or > violet  answer -1, 0 or 1:-1
+
+IS  green <, ==, or >    red  answer -1, 0 or 1:1
+
+IS  green <, ==, or > violet  answer -1, 0 or 1:-1
+
+IS  green <, ==, or >    red  answer -1, 0 or 1:1
+
+IS indigo <, ==, or >  green  answer -1, 0 or 1:1
+
+IS indigo <, ==, or > violet  answer -1, 0 or 1:-1
+
+IS   blue <, ==, or > indigo  answer -1, 0 or 1:-1
+
+IS   blue <, ==, or >  green  answer -1, 0 or 1:1
+
+IS yellow <, ==, or >   blue  answer -1, 0 or 1:-1
+
+IS yellow <, ==, or >  green  answer -1, 0 or 1:-1
+
+IS yellow <, ==, or >    red  answer -1, 0 or 1:1
+
+IS orange <, ==, or >   blue  answer -1, 0 or 1:-1
+
+IS orange <, ==, or > yellow  answer -1, 0 or 1:-1
+
+IS orange <, ==, or >    red  answer -1, 0 or 1:1
+
+red orange yellow green blue indigo violet

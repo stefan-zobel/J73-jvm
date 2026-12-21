@@ -1,0 +1,22 @@
+10 faces detected on photo image 'AOBABA176.jpg':
+
+x-coord  y-coord  width  height
+-------------------------------
+ 1480     321      90     90
+  882     349     107    107
+ 1255     357      92     92
+ 1066     363      94     94
+  529     415     104    104
+  664     427      88     88
+ 1323     574      94     94
+ 1060     652      90     90
+ 1184     844      86     86
+  396    1022      91     91
+
+Median of y-coords = 421.00
+Mean   of y-coords = 532.40
+StdDev of y-coords = 227.05
+
+The 'faces' with the following y-coordinates may be false positives:
+844
+1022

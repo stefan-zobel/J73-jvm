@@ -1,0 +1,2 @@
+Tupper's self-referential formula
+https://rosettacode.org/wiki/Tupper's_self-referential_formula

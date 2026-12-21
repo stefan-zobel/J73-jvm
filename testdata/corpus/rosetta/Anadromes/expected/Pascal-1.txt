@@ -1,0 +1,21 @@
+   diorama <-> amaroid
+   nametag <-> gateman
+   reified <-> deifier
+   relevel <-> leveler
+   relived <-> deviler
+   reneged <-> degener
+   reveler <-> relever
+   reviled <-> deliver
+   reviler <-> reliver
+  rewarder <-> redrawer
+  samaroid <-> dioramas
+   setover <-> revotes
+   stellas <-> sallets
+   stinker <-> reknits
+  stressed <-> desserts
+   tap-tap <-> pat-pat
+   tressed <-> dessert
+//sort every new inserted line
+before real	0m0,422s user	0m0,391s sys	0m0,029s
+//sort after all lines are read
+after  real	0m0,241s user	0m0,221s sys	0m0,020s

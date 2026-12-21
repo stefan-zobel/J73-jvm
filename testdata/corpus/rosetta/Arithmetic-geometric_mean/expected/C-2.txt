@@ -1,0 +1,2 @@
+Enter two numbers: 1 0.707
+The arithmetic-geometric mean is 0.847155

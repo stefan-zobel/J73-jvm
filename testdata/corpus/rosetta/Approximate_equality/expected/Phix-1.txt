@@ -1,0 +1,20 @@
+           100000000000000.010 and
+           100000000000000.011 are approximately equal
+                       100.010 and
+                       100.011 are NOT approximately equal
+         1000000000.0000001001 and
+         1000000000.0000001000 are approximately equal
+                  0.0010000000 and
+                  0.0010000001 are approximately equal
+                  0.0010000000 and
+                  0.0010000001 are NOT approximately equal
+                      0.000000 and
+                      0.000000 are NOT approximately equal
+                      0.000000 and
+                      0.000000 are approximately equal
+                             2 and
+                             2 are approximately equal
+                            -2 and
+                            -2 are approximately equal
+        3.14159265358979323851 and
+        3.14159265358979324003 are approximately equal

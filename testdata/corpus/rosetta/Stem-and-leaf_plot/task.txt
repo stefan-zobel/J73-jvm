@@ -1,0 +1,2 @@
+Stem-and-leaf plot
+https://rosettacode.org/wiki/Stem-and-leaf_plot

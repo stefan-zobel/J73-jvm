@@ -1,0 +1,13 @@
+Wikipedia example: The nearest neighbor to [9, 2] is [8, 1] at distance [1.41421].
+Nodes visited: 1
+Points visited: 6, out of these: 0 unchecked.
+
+
+1000 cube points: The point [0.386894; 0.465532; 0.710547] is closest to the point [0.389152; 0.459995; 0.639123] at distance [0.0716743].
+Nodes visited: 13
+Points visited: 30, out of these: 0 unchecked.
+
+
+Extra: The point [0.373496; 0.740711; 0.417431] is closest to the point [0.377841; 0.744084; 0.420237] out of 500000 points, at distance [0.00617466].
+Nodes visited: 28
+Points visited: 40, out of these: 0 unchecked.

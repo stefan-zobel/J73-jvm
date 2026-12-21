@@ -1,0 +1,2 @@
+Original ball order: [blue,white,white,blue,red,blue,blue,white,blue,red]
+Sorted ball order:   [red,red,white,white,white,blue,blue,blue,blue,blue]

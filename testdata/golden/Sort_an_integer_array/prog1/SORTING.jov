@@ -1,0 +1,7 @@
+START COMPOOL SORTING;
+  "A sorting procedure for integer tables of any bounds; the procedure module SHELL.jov
+   defines it (2.5). The table is an output parameter bound by value (BYVAL): SHELLSORT sorts a
+   copy, which replaces the actual table on return (3.3)."
+  REF PROC SHELLSORT(: BYVAL SEQUENCE);
+    TABLE SEQUENCE (*) S 15;
+TERM

@@ -1,0 +1,13 @@
+JPD 2024/10/26 https://rosettacode.org/wiki/Password_generator#Pascal 
+
+./pwgen -n7 -w15 -r17
+
+Output:
+
+K6y,O1v_P7h$Q4o
+S8w^L1y=Q1u[K6e
+C2t/L5l{V5i_E8t
+w&U6h'M5c&Q5h|R
+^J2o!W6a_S5c(U8
+4e|I3e@Q7k:R3d]
+w}F5l,V8u(V4b*Q

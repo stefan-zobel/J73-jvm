@@ -1,0 +1,5 @@
+IF COND = V(RED);
+   IF FF = V(SET);
+      ACTION = 1;
+   ELSE
+      ACTION = 2;

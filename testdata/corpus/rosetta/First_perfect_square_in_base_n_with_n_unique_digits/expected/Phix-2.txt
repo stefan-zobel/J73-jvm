@@ -1,0 +1,7 @@
+ 20  19           49dgih5d3g -> 1024e7cdi3hb695fja8g           11310604       9s          10s
+ 21   1 6        4c9he5fe27f -> 1023457dg9hi8j6b6kceaf           601843       0s          10s
+ 22  21          4f94788gj0f -> 102369fbgdej48chi7lka5         27804949      25s          36s
+ 23  22         1011d3el56mc -> 10234acedkg9hm8fbjil756        17710217      17s          53s
+ 24  23         4lj0hdgf0hd3 -> 102345b87hfeckjnigmdla69        4266555       4s          58s
+ 25  12        1011e145fhghm -> 102345doeckj6gfb8liam7nh9      78092125     1:16         2:14
+completed in 2 minutes and 15s

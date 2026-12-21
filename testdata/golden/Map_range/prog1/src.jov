@@ -1,0 +1,24 @@
+START !COMPOOL ('J73IO');
+PROGRAM MAPRANGE;
+BEGIN
+  "Maps the numbers 0 to 10 from the range 0 .. 10 to the range -1 .. 0, with floats of the
+   default precision."
+  FOR I : 0 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTI(SYSOUT, I, 2);
+    PUTA(SYSOUT, ' maps to ', 9);
+    PUTF(SYSOUT, MAPRANGE((* F *)(I), 0.0, 10.0, -1.0, 0.0), 8, 2);
+    ENDREC(SYSOUT);
+    END
+
+  PROC MAPRANGE(SS, A1, A2, B1, B2) F;
+  BEGIN
+    ITEM SS F;
+    ITEM A1 F;
+    ITEM A2 F;
+    ITEM B1 F;
+    ITEM B2 F;
+    MAPRANGE = B1 + ((SS - A1) * (B2 - B1)) / (A2 - A1);
+  END
+END
+TERM

@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM LASTFRIDAY;
+BEGIN
+  "The last Friday of each month of 2021. Zeller's congruence gives the weekday as 0 for Saturday
+   up to 6 for Friday, which are the representations of the status type WEEKDAY (2.1.1.6); the
+   number of days of a month is a CASE on the month (4.4)."
+  TYPE WEEKDAY STATUS (V(SATURDAY), V(SUNDAY), V(MONDAY), V(TUESDAY), V(WEDNESDAY),
+                       V(THURSDAY), V(FRIDAY));
+  CONSTANT ITEM YEAR S 15 = 2021;
+  ITEM LASTDAY S 15;
+  ITEM BACK S 15;
+  ITEM WD WEEKDAY;
+
+  FOR M : 1 BY 1 WHILE M <= 12;
+    BEGIN
+    CASE M;
+      BEGIN
+      (2): IF LEAP(YEAR); LASTDAY = 29; ELSE LASTDAY = 28;
+      (4, 6, 9, 11): LASTDAY = 30;
+      (DEFAULT): LASTDAY = 31;
+      END
+    "Step back from the last day of the month to the wanted weekday"
+    BACK = 0;
+    WD = DAYOFWEEK(LASTDAY, M, YEAR);
+    WHILE WD <> V(FRIDAY);
+      BEGIN
+      BACK = BACK + 1;
+      IF WD = FIRST(WEEKDAY);
+        WD = LAST(WEEKDAY);
+      ELSE
+        WD = NEXT(WD, -1);
+      END
+    PUTI(SYSOUT, YEAR, 0);
+    PUTA(SYSOUT, '-', 1);
+    PUTI(SYSOUT, M / 10, 0);
+    PUTI(SYSOUT, M MOD 10, 0);
+    PUTA(SYSOUT, '-', 1);
+    PUTI(SYSOUT, LASTDAY - BACK, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC LEAP(YY) B 1;
+    BEGIN
+    ITEM YY S 15;
+    LEAP = YY MOD 400 = 0 OR (YY MOD 4 = 0 AND YY MOD 100 <> 0);
+    END
+
+  PROC DAYOFWEEK(DD, MO, YR) WEEKDAY;
+    BEGIN
+    ITEM DD S 15;
+    ITEM MO S 15;
+    ITEM YR S 15;
+    ITEM MM S 15;
+    ITEM YY S 15;
+    MM = MO;
+    YY = YR;
+    IF MM <= 2;
+      BEGIN
+      MM = MM + 12;
+      YY = YY - 1;
+      END
+    DAYOFWEEK = NEXT(V(SATURDAY),
+                     (DD + (MM + 1) * 26 / 10 + YY MOD 100 + YY MOD 100 / 4 + YY / 100 / 4
+                      + 5 * (YY / 100)) MOD 7);
+    END
+END
+TERM

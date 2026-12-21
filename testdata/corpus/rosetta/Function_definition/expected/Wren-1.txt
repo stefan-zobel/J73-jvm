@@ -1,0 +1,6 @@
+21
+abcabcabc
+[1, 1, 1, 1, 1]
+Bool does not implement '*(_)'.
+[./function_definition line 1] in new(_) block argument
+[./function_definition line 6] in (script)

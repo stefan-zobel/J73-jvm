@@ -1,0 +1,9 @@
+There are 24981 words in unixdict.txt which can be represented by the digit key mapping.
+They require 22906 digit combinations to represent them.
+1473 digit combinations represent Textonyms.
+The maximum number of textonyms for a particular digit key mapping is 9:
+ 269 encodes amy/any/bmw/bow/box/boy/cow/cox/coy
+ 729 encodes paw/pax/pay/paz/raw/ray/saw/sax/say
+The longest words are 22 characters long
+Encodings with this length are:
+   3532876362374256472749 encodes electroencephalography

@@ -1,0 +1,10 @@
+n = 1, nth element = 0
+n = 2, nth element = 1
+n = 3, nth element = 2
+n = 4, nth element = 3
+n = 5, nth element = 4
+n = 6, nth element = 5
+n = 7, nth element = 6
+n = 8, nth element = 7
+n = 9, nth element = 8
+n = 10, nth element = 9

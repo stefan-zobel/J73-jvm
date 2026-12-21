@@ -1,0 +1,2 @@
+Keyboard input/Obtain a Y or N response
+https://rosettacode.org/wiki/Keyboard_input/Obtain_a_Y_or_N_response

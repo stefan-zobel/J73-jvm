@@ -1,0 +1,8 @@
+     TABLE ALTERNATOR(99) V;
+        BEGIN
+        ITEM A1 U POS(0,0);
+        ITEM A2 U POS(0,1);
+        ITEM B1 U POS(0,0);
+        ITEM B2 U POS(0,1);
+        ITEM B3 U POS(0,2);
+        END

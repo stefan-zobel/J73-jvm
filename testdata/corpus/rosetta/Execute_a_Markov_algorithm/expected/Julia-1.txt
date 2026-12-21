@@ -1,0 +1,34 @@
+# Example n.1
+Original:
+I bought a B of As from T S.
+
+Transformed:
+I bought a bag of apples from my brother.
+
+# Example n.2
+Original:
+I bought a B of As from T S.
+
+Transformed:
+I bought a bag of apples from T shop.
+
+# Example n.3
+Original:
+I bought a B of As W my Bgage from T S.
+
+Transformed:
+I bought a bag of apples with my baggage from T shop.
+
+# Example n.4
+Original:
+_1111*11111_
+
+Transformed:
+11111111111111111111
+
+# Example n.5
+Original:
+000000A000000
+
+Transformed:
+00011H1111000

@@ -1,0 +1,14 @@
+SEDOL checksum digits:
+
+710889 -> 9
+B0YBKJ -> 7
+406566 -> 3
+B0YBLH -> 2
+228276 -> 5
+B0YBKL -> 9
+BOYBKL -> Unexpected vowel in SEDOL string: O
+557910 -> 7
+B0YBKR -> 5
+585284 -> 2
+B0YBKT -> 7
+B00030 -> 0

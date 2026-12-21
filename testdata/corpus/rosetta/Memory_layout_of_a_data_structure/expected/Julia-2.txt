@@ -1,0 +1,20 @@
+The port begins at defaults, which are:
+CD: false
+RD: false
+TD: false
+SG: false
+DSR: false
+RTS: false
+CTS: false
+
+CD pin of port, which is pin 1, is now false
+CTS pin of port, which is pin 8, is now true
+
+The port is now:
+CD: false
+RD: false
+TD: false
+SG: false
+DSR: false
+RTS: false
+CTS: true

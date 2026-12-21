@@ -1,0 +1,62 @@
+table empty
+Kant seated
+Marx seated
+Spinoza seated
+Aristotle seated
+Kant hungry
+Russell seated
+Marx hungry
+Russell hungry
+Kant eating
+Marx eating
+Aristotle hungry
+Spinoza hungry
+Kant thinking
+Marx thinking
+Spinoza eating
+Russell eating
+Kant hungry
+Russell thinking
+Aristotle eating
+Marx hungry
+Spinoza thinking
+Marx eating
+Russell hungry
+Marx thinking
+Aristotle thinking
+Russell eating
+Kant eating
+Russell thinking
+Aristotle hungry
+Kant thinking
+Aristotle eating
+Spinoza hungry
+Spinoza eating
+Marx hungry
+Aristotle thinking
+Russell hungry
+Aristotle hungry
+Kant hungry
+Spinoza thinking
+Kant eating
+Marx eating
+Marx thinking
+Russell eating
+Kant thinking
+Marx satisfied
+Marx left the table
+Russell thinking
+Aristotle eating
+Spinoza hungry
+Spinoza eating
+Russell satisfied
+Russell left the table
+Kant satisfied
+Kant left the table
+Spinoza thinking
+Aristotle thinking
+Aristotle satisfied
+Aristotle left the table
+Spinoza satisfied
+Spinoza left the table
+table empty

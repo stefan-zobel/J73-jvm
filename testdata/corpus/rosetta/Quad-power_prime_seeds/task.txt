@@ -1,0 +1,2 @@
+Quad-power prime seeds
+https://rosettacode.org/wiki/Quad-power_prime_seeds

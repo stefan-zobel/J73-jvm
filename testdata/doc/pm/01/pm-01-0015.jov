@@ -1,0 +1,7 @@
+     IF SPEED < LIMIT;
+        FLAG = TRUE;
+     ELSE
+        BEGIN
+        FLAG = FALSE;
+        VIOLATION = VIOLATION+1;
+        END

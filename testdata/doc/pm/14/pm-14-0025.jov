@@ -1,0 +1,7 @@
+FOR I:0 BY 1 WHILE I <= 999;
+   BEGIN
+   PROCESS(LENGTH(I));
+   IF HEIGHT(I) = 0;
+      EXIT;
+   PROCESS(HEIGHT(I)*WIDTH(I));
+   END

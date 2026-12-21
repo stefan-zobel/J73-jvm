@@ -1,0 +1,13 @@
+START !COMPOOL ('J73IO');
+PROGRAM OCTALCOUNT;
+BEGIN
+  "Counts from 1 to 17 in octal with eleven digits and leading zeros: the number as a bit string
+   (7.0), printed with PUTB in beads of three bits."
+  FOR I : 1 BY 1 WHILE I <= 17;
+    BEGIN
+    PUTA(SYSOUT, '8r', 2);
+    PUTB(SYSOUT, (* B 33 *)(I), 3, 11);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

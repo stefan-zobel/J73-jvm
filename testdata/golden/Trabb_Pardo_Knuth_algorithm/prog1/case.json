@@ -1,0 +1,10 @@
+{
+ "task": "Trabb Pardo–Knuth algorithm",
+ "url": "https://rosettacode.org/wiki/Trabb_Pardo–Knuth_algorithm",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Trabb_Pardo_Knuth_algorithm/expected/ALGOL_68-1.txt",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution. The first line of the page output is the input typed at the terminal; it is stdin.txt here, and stdout.txt holds the other lines of the page output byte for byte. The numbers are read with GETF; J73 has no square root function, so the program uses Newton's iteration on floats"
+}

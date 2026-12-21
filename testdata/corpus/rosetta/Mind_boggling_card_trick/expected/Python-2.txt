@@ -1,0 +1,4 @@
+(Discards: R B B R B B R B R R R B R R B B B B R R B R R B B R )
+
+Swapping 2
+Yeha! The mathematicians assertion is correct.

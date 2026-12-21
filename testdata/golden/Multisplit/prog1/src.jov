@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTISPLIT;
+BEGIN
+  "Split a string at any of several delimiters, tried in the order given; each token is
+   printed with its position, counted from 1, and the delimiter that ended it"
+  CONSTANT ITEM STR C 10 = 'a!===b=!=c';
+  TABLE DELIMS (1:3) C 2 = '==', '!=', '=';
+  TABLE DLENS (1:3) S 15 = 2, 2, 1;
+  ITEM CUR S 15;
+  ITEM PREV S 15;
+  ITEM FOUND B 1;
+  ITEM PENDING B 1;
+  CUR = 0;
+  PREV = 0;
+  PENDING = FALSE;
+  WHILE CUR < 10;
+    BEGIN
+    FOUND = FALSE;
+    FOR K : 1 BY 1 WHILE K <= 3 AND (NOT FOUND);
+      IF CUR + DLENS(K) <= 10 AND BYTE(STR, CUR, DLENS(K)) = DELIMS(K);
+        BEGIN
+        FOUND = TRUE;
+        TOKEN(PREV, CUR - PREV, K);
+        CUR = CUR + DLENS(K);
+        PREV = CUR;
+        PENDING = FALSE;
+        END
+    IF NOT FOUND;
+      BEGIN
+      PENDING = TRUE;
+      CUR = CUR + 1;
+      END
+    END
+  IF PENDING;
+    TOKEN(PREV, 10 - PREV, 0);
+
+  PROC TOKEN(FROM, LEN, DD);
+    BEGIN
+    ITEM FROM S 15;
+    ITEM LEN S 15;
+    ITEM DD S 15;
+    PUTA(SYSOUT, 'token: [', 8);
+    IF LEN > 0;
+      PUTA(SYSOUT, BYTE(STR, FROM, LEN), LEN);
+    PUTA(SYSOUT, '] at: ', 6);
+    PUTI(SYSOUT, FROM + 1, 0);
+    PUTA(SYSOUT, ' delimiter: (', 13);
+    IF DD > 0;
+      PUTA(SYSOUT, DELIMS(DD), DLENS(DD));
+    PUTA(SYSOUT, ')', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

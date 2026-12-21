@@ -1,0 +1,17 @@
+PROC RADICAL (AA, BB, CC) F;
+
+    BEGIN
+
+    ITEM AA F;
+
+    ITEM BB F;
+
+    ITEM CC F;
+
+    ITEM COUNT STATIC U = 0;
+
+    RADICAL = (BB ** 2 - 4. * AA * CC);
+
+    COUNT = COUNT + 1;
+
+    END

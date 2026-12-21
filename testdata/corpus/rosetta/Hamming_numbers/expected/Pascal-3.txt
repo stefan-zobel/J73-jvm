@@ -1,0 +1,45 @@
+First 20 :2 3 4 5 6 8 9 10 12 15 16 18 20 24 25 27 30 32 36 40 
+ 1691.th :2125764000   2^5  3^12  5^3
+ln   192.7618989  2^55  3^47  5^64
+Timed 1,000,000 in 00:00:00.003
+ln  1942.9063722  2^1334  3^335  5^404
+Timed 1,000,000,000 in 00:00:04.456
+Actual Index 1001046828
+ln  1942.9063727  2^761  3^572  5^489
+ 2 elemcount  1069703 out of1426063
+ 3 elemcount     1209 out of   1236
+ 5 elemcount        1 out of      2
+
+...
+change zu use 12 primes [2..37] ( 32 bit ) -> 2.2x runtime  over using 3 primes 
+Begin
+  PlInit(12)
+
+ln    40.8834947  2^14  3^0  5^6  7^4 11^2 13^1 17^0 19^1 23^0 29^0 31^1 37^0
+Actual Index  100269652
+Timed 100000000 in 00:00:02.807
+
+ 2 elemcount   14322779 out of 14953361
+ 3 elemcount    3387290 out of  3650722
+ 5 elemcount     891236 out of   891289
+ 7 elemcount     289599 out of   348159
+11 elemcount      92240 out of   135999
+13 elemcount      28272 out of    33202
+17 elemcount       9394 out of    12969
+19 elemcount       2639 out of     3165
+23 elemcount        676 out of      772
+29 elemcount        119 out of      188
+31 elemcount         15 out of       17
+37 elemcount          1 out of        2
+
+@home:
+//tested til 1E12 with 4.4 Ghz 5600G Free Pascal Compiler version 3.2.2-[2022/11/22] for x86_64
+Timed 1,000,000,000,000 in  57:53.015
+ln 19444.3672890  2^1126  3^16930  5^40  -> see Haskell-Version [https://ideone.com/RnAh5X]
+Actual Index 1000075683108
+ln 19444.3672890  2^8295  3^2426  5^6853
+ 2 elemcount  106935365 out of 156797362
+ 3 elemcount      12083 out of     12969
+ 5 elemcount          1 out of         2
+user    57m51.015s << 
+sys     0m1.616s

@@ -1,0 +1,8 @@
+{
+ "task": "Largest int from concatenated ints",
+ "url": "https://rosettacode.org/wiki/Largest_int_from_concatenated_ints",
+ "name": "largest-int-from-concatenated-ints",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

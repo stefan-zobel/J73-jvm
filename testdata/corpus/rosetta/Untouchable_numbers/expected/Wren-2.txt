@@ -1,0 +1,1 @@
+150,232 untouchable numbers were found  <= 1,000,000

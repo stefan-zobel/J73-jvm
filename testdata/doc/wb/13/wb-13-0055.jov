@@ -1,0 +1,13 @@
+TABLE LIBRARY(1 : 100);
+      BEGIN
+      ITEM AUTHOR C 20 = 20(' '),2('SMITH'), 'JONES';
+      TABLE BOOKS(1 : 3);
+            BEGIN
+            ITEM TITLE C 10 = 60(' '), 'VOL1', 'VOL2', 'VOL3',
+                          'VOL4', 'VOL5', 'VOL6', 'EARTH';
+            ITEM DATE C 8;
+            ITEM PAGES U = 60(0), 6(210), 432;
+            END
+      ITEM SHELF C 3 = 20(' '), 3('7HI');
+      ITEM USED B;
+      END

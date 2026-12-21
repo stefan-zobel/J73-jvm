@@ -1,0 +1,15 @@
+TYPE TEST TABLE T 16;
+
+        BEGIN
+
+        ITEM READY B 1;
+
+        ITEM SET B 1;
+
+        END
+
+TYPE RETEST TABLE T 16;
+
+        LIKE TEST;
+
+                ITEM GO B 1;

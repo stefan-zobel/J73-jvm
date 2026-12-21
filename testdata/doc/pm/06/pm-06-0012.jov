@@ -1,0 +1,3 @@
+     CONSTANT ITEM ID STATUS
+       (V(DESIGN),V(DEBUG),V(RUN))
+         = V(RUN);

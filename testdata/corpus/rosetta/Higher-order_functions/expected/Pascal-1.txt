@@ -1,0 +1,5 @@
+Output:
+=== MRF3 Unit Test ===
+Original: [ 15, 2.5, Apple, True, 7, banana, False ]
+Sorted: [ True, False, 2.5, 7, 15, Apple, banana ]
+Numeric sum x2: 49.00

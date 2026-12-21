@@ -1,0 +1,13 @@
+Base  2 factorions: 1 2
+Base  3 factorions: 1 2
+Base  4 factorions: 1 2 7
+Base  5 factorions: 1 2 49
+Base  6 factorions: 1 2 25 26
+Base  7 factorions: 1 2
+Base  8 factorions: 1 2
+Base  9 factorions: 1 2 41282
+Base 10 factorions: 1 2 145 40585
+Base 11 factorions: 1 2 26 48 40472
+Base 12 factorions: 1 2
+Base 13 factorions: 1 2 519326767
+Base 14 factorions: 1 2 12973363226

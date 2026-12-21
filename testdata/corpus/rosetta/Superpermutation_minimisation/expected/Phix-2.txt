@@ -1,0 +1,8 @@
+superPerm(1) len = 1 (=1)
+superPerm(2) len = 3 (=3)
+superPerm(3) len = 9 (=9)
+superPerm(4) len = 35 (>33)
+superPerm(5) len = 162 (>153)
+superPerm(6) len = 924 (>873)
+superPerm(7) len = 6250 (>5913, 2.5s)
+superPerm(8) len = 48703 (>46233, 2 minutes and 43s)

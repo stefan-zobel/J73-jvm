@@ -1,0 +1,34 @@
+ Shuffled deck is: SubString{String}["B", "B", "R", "B", "B", "R", "B", "R", "B", "R", "B", "B", "B", "R", "B", "R", "R", "B", "R", "R", 
+ "R", "R", "R", "R", "B", "R", "B", "B", "B", "R", "R", "B", "B", "R", "B", "B", "R", "R", "B", "R", "R", "R", "R", "B", "B", "R", "B", 
+ "B", "B", "B", "R", "R"]
+ Before swap:
+ Discard pile:    Any["R", "B", "B", "R", "B", "R", "R", "R", "B", "R", "B", "R", "B", "R", "R", "R", "R", "B", "R", "R", "B", "R", "R", 
+ "R", "B", "B"]
+ Red card pile:   Any["R", "B", "R", "B", "R", "B", "B", "B", "R", "R", "R", "B", "B", "B", "B", "B"]
+ Black card pile: Any["B", "B", "R", "B", "R", "B", "R", "B", "R", "B"]
+ Swapping a random number of cards: 8 will be swapped.
+ Red pile after swaps:   Any["R", "B", "B", "B", "R", "B", "B", "B", "R", "B", "R", "B", "R", "B", "R", "B"]
+ Black pile after swaps: Any["B", "B", "R", "R", "B", "B", "R", "R", "B", "B"]
+ There are 6 black cards in the black card pile:
+ there are 6 red cards in the red card pile.
+
+ There are 5 black cards in the black card pile:
+ there are 5 red cards in the red card pile.
+ There are 6 black cards in the black card pile:
+ there are 6 red cards in the red card pile.
+ There are 7 black cards in the black card pile:
+ there are 7 red cards in the red card pile.
+ There are 8 black cards in the black card pile:
+ there are 8 red cards in the red card pile.
+ There are 7 black cards in the black card pile:
+ there are 7 red cards in the red card pile.
+ There are 5 black cards in the black card pile:
+ there are 5 red cards in the red card pile.
+ There are 6 black cards in the black card pile:
+ there are 6 red cards in the red card pile.
+ There are 8 black cards in the black card pile:
+ there are 8 red cards in the red card pile.
+ There are 6 black cards in the black card pile:
+ there are 6 red cards in the red card pile.
+ There are 8 black cards in the black card pile:
+ there are 8 red cards in the red card pile.

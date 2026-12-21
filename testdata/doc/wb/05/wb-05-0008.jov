@@ -1,0 +1,11 @@
+TYPE SQUARE TABLE;
+
+       BEGIN
+
+       ITEM LENGTH U;
+
+       ITEM WIDTH U;
+
+       END
+
+ITEM SQPTR P SQUARE;

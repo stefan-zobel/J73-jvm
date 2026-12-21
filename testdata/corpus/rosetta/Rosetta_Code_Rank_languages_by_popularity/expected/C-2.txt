@@ -1,0 +1,10 @@
+1. Racket: 907 tasks
+2. Tcl: 899 tasks
+3. Python: 872 tasks
+4. J: 848 tasks
+5. Perl 6: 813 tasks
+6. Ruby: 796 tasks
+7. C: 777 tasks
+8. Java: 764 tasks
+9. Go: 759 tasks
+10. D: 749 tasks

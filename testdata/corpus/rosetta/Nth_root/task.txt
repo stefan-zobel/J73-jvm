@@ -1,0 +1,2 @@
+Nth root
+https://rosettacode.org/wiki/Nth_root

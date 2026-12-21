@@ -1,0 +1,11 @@
+time ./PythagoreanTriples
+Up to 100: 17 triples, 7 primitives.
+Up to 1000: 325 triples, 70 primitives.
+Up to 10000: 4858 triples, 703 primitives.
+Up to 100000: 64741 triples, 7026 primitives.
+Up to 1000000: 808950 triples, 70229 primitives.
+Up to 10000000: 9706567 triples, 702309 primitives.
+Up to 100000000: 113236940 triples, 7023027 primitives.
+Up to 1000000000: 1294080089 triples, 70230484 primitives.
+Up to 10000000000: 14557915466 triples, 702304875 primitives.
+109.694u 0.094s 1:50.43 99.4%   0+0k 0+0io 0pf+0w

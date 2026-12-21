@@ -1,0 +1,5 @@
+max a-z: "zeta"
+max length: "epsilon"
+max property k by a-z: {'k': 'zeta', 'v': 4}
+max property k by length: {'k': 'epsilon', 'v': 2}
+max property v: {'k': 'eta', 'v': 32}

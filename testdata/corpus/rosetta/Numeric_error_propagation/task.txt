@@ -1,0 +1,2 @@
+Numeric error propagation
+https://rosettacode.org/wiki/Numeric_error_propagation

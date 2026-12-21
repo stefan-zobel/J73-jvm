@@ -1,0 +1,5 @@
+TABLE CHECKERS (1 :32);
+      BEGIN
+      ITEM BLACK VALUE = 32(-16);
+      ITEM WHITE VALUE;
+      END

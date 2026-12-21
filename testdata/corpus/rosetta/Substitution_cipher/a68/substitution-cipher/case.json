@@ -1,0 +1,8 @@
+{
+ "task": "Substitution cipher",
+ "url": "https://rosettacode.org/wiki/Substitution_cipher",
+ "name": "substitution-cipher",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

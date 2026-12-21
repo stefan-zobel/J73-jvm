@@ -1,0 +1,2 @@
+Faces from a mesh
+https://rosettacode.org/wiki/Faces_from_a_mesh

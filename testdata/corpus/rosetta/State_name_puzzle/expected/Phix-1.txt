@@ -1,0 +1,5 @@
+{"North Dakota","South Carolina","<==>","North Carolina","South Dakota"}
+"==="
+{"Alabama","Arkansas","<==>","Abalamara","Kansas"}
+{"North Dakota","South Carolina","<==>","North Carolina","South Dakota"}
+{"Oregon","Rhode Island","<==>","Ohio","Slender Dragon"}

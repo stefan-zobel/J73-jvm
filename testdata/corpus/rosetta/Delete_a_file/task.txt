@@ -1,0 +1,2 @@
+Delete a file
+https://rosettacode.org/wiki/Delete_a_file

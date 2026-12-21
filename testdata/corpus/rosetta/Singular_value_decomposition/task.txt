@@ -1,0 +1,2 @@
+Singular value decomposition
+https://rosettacode.org/wiki/Singular_value_decomposition

@@ -1,0 +1,76 @@
+Trying:
+    is_palindrome('')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('a')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('aa')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('baa')
+Expecting:
+    False
+ok
+Trying:
+    is_palindrome('baab')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('ba_ab')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('ba_ ab')
+Expecting:
+    False
+ok
+Trying:
+    is_palindrome('ba _ ab')
+Expecting:
+    True
+ok
+Trying:
+    is_palindrome('ab'*2)
+Expecting:
+    False
+ok
+Trying:
+    x = 'ab' *2**15
+Expecting nothing
+ok
+Trying:
+    len(x)
+Expecting:
+    65536
+ok
+Trying:
+    xreversed = x[::-1]
+Expecting nothing
+ok
+Trying:
+    is_palindrome(x+xreversed)
+Expecting:
+    True
+ok
+Trying:
+    len(x+xreversed)
+Expecting:
+    131072
+ok
+2 items had no tests:
+    __main__
+    __main__._test
+1 items passed all tests:
+  14 tests in __main__.is_palindrome
+14 tests in 3 items.
+14 passed and 0 failed.
+Test passed.

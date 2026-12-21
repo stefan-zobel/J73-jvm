@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM CONCATINTS;
+BEGIN
+  "The largest number formed by concatenating the given numbers: bubble sort with the order
+   L before R when L followed by R is larger than R followed by L. Concatenation is
+   arithmetic: L times 10 to the number of digits of R, plus R."
+  TABLE SET1 (1:8) S 15 = 1, 34, 3, 98, 9, 76, 45, 4;
+  TABLE SET2 (1:4) S 15 = 54, 546, 548, 60;
+  CONCATSORT(: SET1);
+  CONCATSORT(: SET2);
+
+  PROC CONCATSORT(: AA);
+    BEGIN
+    TABLE AA (*) S 15;
+    ITEM SWAPPED B 1;
+    ITEM TT S 15;
+    SWAPPED = TRUE;
+    WHILE SWAPPED;
+      BEGIN
+      SWAPPED = FALSE;
+      FOR I : 0 BY 1 WHILE I < NENT(AA) - 1;
+        IF CONCAT(AA(I), AA(I + 1)) < CONCAT(AA(I + 1), AA(I));
+          BEGIN
+          TT = AA(I + 1);
+          AA(I + 1) = AA(I);
+          AA(I) = TT;
+          SWAPPED = TRUE;
+          END
+      END
+    FOR I : 0 BY 1 WHILE I < NENT(AA);
+      PUTI(SYSOUT, AA(I), 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC CONCAT(LL, RR) S 31;
+    BEGIN
+    ITEM LL S 15;
+    ITEM RR S 15;
+    ITEM SCALE S 31;
+    SCALE = 10;
+    WHILE SCALE <= RR;
+      SCALE = SCALE * 10;
+    CONCAT = LL * SCALE + RR;
+    END
+END
+TERM

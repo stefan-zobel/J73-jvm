@@ -1,0 +1,10 @@
+{
+ "task": "First 9 prime Fibonacci number",
+ "url": "https://rosettacode.org/wiki/First_9_prime_Fibonacci_number",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/First_9_prime_Fibonacci_number/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The iterator becomes a loop over two S 31 items; the prime test relies on the short-circuited OR (5.2)"
+}

@@ -1,0 +1,7 @@
+The following 5 datestamps were duplicated:
+1990-03-25
+1991-03-31
+1992-03-29
+1993-03-28
+1995-03-26
+5013 records were complete and ok!

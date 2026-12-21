@@ -1,0 +1,7 @@
+julia> @time mh_results(3, 1, 10^5, play_mh_literal)
+elapsed time: 0.346965522 seconds (183790752 bytes allocated, 27.56% gc time)
+(0.33216,0.66784)
+
+julia> @time mh_results(3, 1, 10^5, play_mh_clean)
+elapsed time: 0.046481738 seconds (9600160 bytes allocated)
+(0.33241,0.66759)

@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM CALLSB;
+BEGIN
+  ITEM NN S 31;
+  ITEM SS S 63 = 0;
+  ITEM PP S 63 = 1;
+  ITEM QQ S 63;
+  ITEM RR S 63;
+  NN = ARGN(10000000);
+  FOR I : 1 BY 1 WHILE I <= NN;
+    BEGIN
+    STEP(I, SS : QQ, RR);
+    SS = QQ;
+    PP = (PP + RR) MOD 1000003;
+    END
+  PUTI(SYSOUT, SS, 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, PP, 0);
+  ENDREC(SYSOUT);
+
+  PROC STEP(XX, YY : SUM, MIX);
+    BEGIN
+    ITEM XX S 31;
+    ITEM YY S 63;
+    ITEM SUM S 63;
+    ITEM MIX S 63;
+    SUM = (YY + XX) MOD 1000000007;
+    MIX = XX * 3 + 1;
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

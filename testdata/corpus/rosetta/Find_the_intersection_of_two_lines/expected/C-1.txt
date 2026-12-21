@@ -1,0 +1,2 @@
+C:\rosettaCode>lineIntersect.exe (4,0) (6,10) (0,3) (10,7)
+Point of intersection : (5.000000,5.000000)

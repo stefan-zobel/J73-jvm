@@ -1,0 +1,87 @@
+C:\My Projects\networks>a squeeze "The better the 4-wheel drive, the further you'll be from help when ya get stuck!" t
+Specified Operation : SQUEEZE
+Target Character : t
+Original «««The better the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Length : 80
+Final    «««The beter the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Length : 79
+
+C:\My Projects\networks>a squeeze "The better the 4-wheel drive, the further you'll be from help when ya get stuck!" e
+Specified Operation : SQUEEZE
+Target Character : e
+Original «««The better the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Length : 80
+Final    «««The better the 4-whel drive, the further you'll be from help when ya get stuck!»»»
+Length : 79
+
+C:\My Projects\networks>a squeeze "The better the 4-wheel drive, the further you'll be from help when ya get stuck!" l
+Specified Operation : SQUEEZE
+Target Character : l
+Original «««The better the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Length : 80
+Final    «««The better the 4-wheel drive, the further you'l be from help when ya get stuck!»»»
+Length : 79
+
+C:\My Projects\networks>a squeeze headmistressship s
+Specified Operation : SQUEEZE
+Target Character : s
+Original «««headmistressship»»»
+Length : 16
+Final    «««headmistreship»»»
+Length : 14
+
+C:\My Projects\networks>a squeeze "" ""
+Specified Operation : SQUEEZE
+Target Character :
+Original «««»»»
+Length : 0
+Final    «««»»»
+Length : 0
+
+C:\My Projects\networks>a squeeze "\"If I were two-faced, would I be wearing this one?\" --- Abraham Lincoln" -
+Specified Operation : SQUEEZE
+Target Character : -
+Original «««"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln»»»
+Length : 71
+Final    «««"If I were two-faced, would I be wearing this one?" - Abraham Lincoln»»»
+Length : 69
+
+C:\My Projects\networks>a squeeze ..1111111111111111111111111111111111111111111111111111111111111117777888 7
+Specified Operation : SQUEEZE
+Target Character : 7
+Original «««..1111111111111111111111111111111111111111111111111111111111111117777888»»»
+Length : 72
+Final    «««..1111111111111111111111111111111111111111111111111111111111111117888»»»
+Length : 69
+
+C:\My Projects\networks>a squeeze "I never give 'em hell, I just tell the truth, and they think it's hell." .
+Specified Operation : SQUEEZE
+Target Character : .
+Original «««I never give 'em hell, I just tell the truth, and they think it's hell.»»»
+Length : 71
+Final    «««I never give 'em hell, I just tell the truth, and they think it's hell.»»»
+Length : 71
+
+C:\My Projects\networks>a squeeze "                                                   ---  Harry S Truman  " " "
+Specified Operation : SQUEEZE
+Target Character :
+Original «««                                                   ---  Harry S Truman  »»»
+Length : 72
+Final    ««« --- Harry S Truman »»»
+Length : 20
+
+C:\My Projects\networks>a squeeze "                                                   ---  Harry S Truman  " -
+Specified Operation : SQUEEZE
+Target Character : -
+Original «««                                                   ---  Harry S Truman  »»»
+Length : 72
+Final    «««                                                   -  Harry S Truman  »»»
+Length : 70
+
+C:\My Projects\networks>a squeeze "                                                   ---  Harry S Truman  " r
+Specified Operation : SQUEEZE
+Target Character : r
+Original «««                                                   ---  Harry S Truman  »»»
+Length : 72
+Final    «««                                                   ---  Hary S Truman  »»»
+Length : 71

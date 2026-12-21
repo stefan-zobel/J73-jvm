@@ -1,0 +1,23 @@
+Old:  45 <<<122333444455555666666777777788888888999999999>>>
+New:   9 <<<123456789>>>
+
+Old:   0 <<<>>>
+New:   0 <<<>>>
+
+Old:  72 <<<"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln >>>
+New:  70 <<<"If I were two-faced, would I be wearing this one?" - Abraham Lincoln >>>
+
+Old:  72 <<<..1111111111111111111111111111111111111111111111111111111111111117777888>>>
+New:   4 <<<.178>>>
+
+Old:  72 <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>
+New:  69 <<<I never give 'em hel, I just tel the truth, and they think it's hel. >>>
+
+Old:  72 <<<                                                    --- Harry S Truman  >>>
+New:  17 <<< - Hary S Truman >>>
+
+Old:  80 <<<The better the 4-wheel drive, the further you'll be from help when ya get stuck!>>>
+New:  77 <<<The beter the 4-whel drive, the further you'l be from help when ya get stuck!>>>
+
+Old:  16 <<<headmistressship>>>
+New:  14 <<<headmistreship>>>

@@ -1,0 +1,1 @@
+[animal class method called][animal instance[PANTHERA TIGRIS]]

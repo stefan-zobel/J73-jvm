@@ -1,0 +1,22 @@
+Nucleotide counts for :TAAGAA
+Base counts: Other:0, A:4, C:0, G:1, T:1, total:6
+
+Nucleotide counts for :GAAGTA
+Base counts: Other:0, A:3, C:0, G:2, T:1, total:6
+
+Nucleotide counts for :TAGAAG
+Base counts: Other:0, A:3, C:0, G:2, T:1, total:6
+
+Nucleotide counts for :CATTAGGG
+Base counts: Other:0, A:2, C:1, G:3, T:2, total:8
+
+Nucleotide counts for :AAGAUGGAGCGCAUCGCAAUAAGGA
+Base counts: Other:3, A:10, C:4, G:8, T:0, total:25
+
+Nucleotide counts for :CGTAAAAAATTACAACGTCCTTTGGCTATCTCTTAAACTCCTGCTAAATG
+                       CTCGTGCTTTCCAATTATGTAAGCGTTCCGAGACGGGGTGGTCGATTCTG
+                       AGGACAAAGGTCAAGATGGAGCGCATCGAACGCAATAAGGATCATTTGAT
+                       GGGACGTTTCGTCGACAAAGTCTTGTTTCGAGAGTAACGGCTACCGTCTT
+                       CGATTCTGCTTATAACACTATGTTCTTATGAAATGGATGTTCTGAGTTGG
+                       TCAGTCCCAATGTGCGGGGTTTCTTTTAGTACGTCGGGAGTGGTATTATA
+Base counts: Other:0, A:74, C:57, G:75, T:94, total:300

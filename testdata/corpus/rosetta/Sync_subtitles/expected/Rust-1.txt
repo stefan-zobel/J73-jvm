@@ -1,0 +1,51 @@
+$ subrip-sync movie.srt 9 > movie_plus_9.srt
+$ cat movie_plus_9.srt
+1
+00:01:40,550 --> 00:01:45,347
+Four billion years ago,
+the first marine life forms.
+
+2
+00:01:45,555 --> 00:01:51,019
+First came the fish...then slowly
+other life forms evolved.
+
+3
+00:01:51,144 --> 00:01:52,979
+Therefore, our ancestors...
+
+4
+00:01:52,979 --> 00:01:54,898
+...came from fish.
+
+5
+00:01:55,232 --> 00:01:56,608
+Everyone, come and see this.
+
+6
+00:01:56,733 --> 00:01:59,361
+Cretaceous Tyrannosaurus.
+
+7
+00:01:59,736 --> 00:02:01,488
+Ferocious!
+
+8
+00:02:07,035 --> 00:02:07,869
+Red,
+
+9
+00:02:08,203 --> 00:02:09,079
+Pong!
+
+10
+00:02:11,540 --> 00:02:12,999
+Isn't this a gecko?
+
+11
+00:02:13,416 --> 00:02:16,419
+How else can I get a 15 ton T-Rex in here?
+
+12
+00:02:16,503 --> 00:02:20,048
+With our advanced technology, I shrank it down.

@@ -1,0 +1,14 @@
+1.0 meter to:
+    arshin: 1.40607
+centimeter: 100.00000
+     diuym: 39.37008
+       fut: 3.28084
+ kilometer: 0.00100
+    liniya: 393.70079
+     meter: 1.00000
+     milia: 0.00013
+      piad: 5.62430
+    sazhen: 0.46869
+    tochka: 3937.00787
+   vershok: 22.49719
+    versta: 0.00094

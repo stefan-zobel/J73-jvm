@@ -1,0 +1,69 @@
+START !COMPOOL ('J73IO');
+PROGRAM KNAPSACK;
+BEGIN
+  "The continuous knapsack: the items are sorted by price per kilogram, and the sack is filled
+   from the most valuable down while weight remains, cutting the last item. Each item is an
+   entry of a table with its name, weight and value."
+  TABLE ITEMS (1:9);
+    BEGIN
+    ITEM NAME C 7;
+    ITEM WEIGHT F;
+    ITEM VALUE F;
+    END
+  TABLE SWAPENTRY (1:1);
+    BEGIN
+    ITEM SNAME C 7;
+    ITEM SWEIGHT F;
+    ITEM SVALUE F;
+    END
+  ITEM MAXWEIGHT F = 15.0;
+  ITEM WW F;
+
+  SETITEM(1, 'beef', 3.8, 36.0);
+  SETITEM(2, 'pork', 5.4, 43.0);
+  SETITEM(3, 'ham', 3.6, 90.0);
+  SETITEM(4, 'greaves', 2.4, 45.0);
+  SETITEM(5, 'flitch', 4.0, 30.0);
+  SETITEM(6, 'brawn', 2.5, 56.0);
+  SETITEM(7, 'welt', 3.7, 67.0);
+  SETITEM(8, 'salami', 3.0, 95.0);
+  SETITEM(9, 'sausage', 5.9, 98.0);
+  FOR P : 1 BY 1 WHILE P <= 8;
+    FOR Q : P + 1 BY 1 WHILE Q <= 9;
+      IF VALUE(Q) / WEIGHT(Q) > VALUE(P) / WEIGHT(P);
+        BEGIN
+        SNAME(1) = NAME(P);
+        SWEIGHT(1) = WEIGHT(P);
+        SVALUE(1) = VALUE(P);
+        NAME(P) = NAME(Q);
+        WEIGHT(P) = WEIGHT(Q);
+        VALUE(P) = VALUE(Q);
+        NAME(Q) = SNAME(1);
+        WEIGHT(Q) = SWEIGHT(1);
+        VALUE(Q) = SVALUE(1);
+        END
+  FOR P : 1 BY 1 WHILE P <= 8 AND MAXWEIGHT > 0.0;
+    BEGIN
+    IF WEIGHT(P) > MAXWEIGHT;
+      WW = MAXWEIGHT;
+    ELSE
+      WW = WEIGHT(P);
+    PUTF(SYSOUT, WW, 6, 2);
+    PUTA(SYSOUT, ' kg ', 4);
+    PUTA(SYSOUT, NAME(P), 0);
+    ENDREC(SYSOUT);
+    MAXWEIGHT = MAXWEIGHT - WW;
+    END
+
+  PROC SETITEM(INDEX, ITEMNAME, ITEMWEIGHT, ITEMVALUE);
+  BEGIN
+    ITEM INDEX S 15;
+    ITEM ITEMNAME C 7;
+    ITEM ITEMWEIGHT F;
+    ITEM ITEMVALUE F;
+    NAME(INDEX) = ITEMNAME;
+    WEIGHT(INDEX) = ITEMWEIGHT;
+    VALUE(INDEX) = ITEMVALUE;
+  END
+END
+TERM

@@ -1,0 +1,67 @@
+4-space indented (A -> Z):
+
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+tab indented (A -> Z):
+
+alpha
+	epsilon
+	iota
+	theta
+zeta
+	beta
+	delta
+	gamma
+		kappa
+		lambda
+		mu
+
+Unknown 1 (A -> Z):
+Mixed indent characters found in line 4
+
+Unknown 2 (A -> Z):
+Inconsistent indentation width at line 3
+
+4-space indented (Z -> A):
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+
+tab indented (Z -> A):
+zeta
+	gamma
+		mu
+		lambda
+		kappa
+	delta
+	beta
+alpha
+	theta
+	iota
+	epsilon
+
+
+Unknown 1 (Z -> A):
+Mixed indent characters found in line 4
+
+Unknown 2 (Z -> A):
+Inconsistent indentation width at line 3

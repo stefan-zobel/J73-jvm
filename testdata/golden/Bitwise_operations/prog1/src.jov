@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM BITSPACK;
+BEGIN
+  "Unpacking an integer into flags and packing flags back into an integer. NUMBER and PATTERN
+   share their storage (2.6): PATTERN shows the representation of NUMBER as a bit string, whose
+   bits are numbered from the left, and setting bits of PATTERN changes NUMBER. BIT returns a
+   string of the size of its argument with the bit at the right (6.3.3), so a condition takes
+   it through a conversion to B 1 (7.0). The octal form is PATTERN in beads of three bits."
+  ITEM NUMBER S 15;
+  ITEM PATTERN B 16;
+  OVERLAY NUMBER : PATTERN;
+  TABLE FLAGS (0:7) B 1 = FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE;
+
+  NUMBER = 170;
+  SHOW;
+  FOR K : 0 BY 1 WHILE K <= 7;
+    BIT(PATTERN, 8 + K, 1) = FLAGS(K);
+  SHOW;
+
+  "The integer as ALGOL 68 prints it with format g: signed, right-justified in 11 columns."
+  PROC SHOW;
+  BEGIN
+    ITEM DIGITS S 15;
+    ITEM REST S 15;
+    DIGITS = 1;
+    REST = NUMBER / 10;
+    WHILE REST > 0;
+      BEGIN
+      DIGITS = DIGITS + 1;
+      REST = REST / 10;
+      END
+    PUTX(SYSOUT, 10 - DIGITS);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, NUMBER, 0);
+    PUTA(SYSOUT, ', 8r', 4);
+    PUTB(SYSOUT, PATTERN, 3, 4);
+    PUTA(SYSOUT, ', ', 2);
+    FOR K : 8 BY 1 WHILE K <= 15;
+      IF (* B 1 *)(BIT(PATTERN, K, 1));
+        PUTA(SYSOUT, 'T', 1);
+      ELSE
+        PUTA(SYSOUT, 'F', 1);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO');
+PROGRAM VANECK;
+BEGIN
+  "The first 1000 terms of the Van Eck sequence: each term is how far back the term before it
+   last occurred, or 0 if it did not occur before."
+  TABLE ECK (0:999) S 15;
+
+  FOR I : 0 BY 1 WHILE I <= 999;
+    ECK(I) = 0;
+  FOR I : 0 BY 1 WHILE I < 999;
+    FOR J : I - 1 BY -1 WHILE J >= 0;
+      IF ECK(I) = ECK(J);
+        BEGIN
+        ECK(I + 1) = I - J;
+        EXIT;
+        END
+  PUTA(SYSOUT, '  0 -   9: ', 11);
+  FOR I : 0 BY 1 WHILE I <= 9;
+    PUTI(SYSOUT, ECK(I), 4);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '990 - 999: ', 11);
+  FOR I : 990 BY 1 WHILE I <= 999;
+    PUTI(SYSOUT, ECK(I), 4);
+  ENDREC(SYSOUT);
+END
+TERM

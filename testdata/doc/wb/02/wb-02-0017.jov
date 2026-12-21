@@ -1,0 +1,7 @@
+(* A 10, 6 *)(COUNT)
+
+CAST (COUNT)
+
+      (where TYPE CAST A 4, -2;)
+
+(* A 7 *) (COUNT)

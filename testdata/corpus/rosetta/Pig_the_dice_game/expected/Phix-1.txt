@@ -1,0 +1,13 @@
+Pig The Dice Game
+
+Player 1, your score is 0, you rolled 2. Round score 2. Roll or Hold?R
+Player 1, your score is 0, you rolled 5. Round score 7. Roll or Hold?R
+Player 1, your score is 0, you rolled 3. Round score 10. Roll or Hold?R
+Player 1, your score is 0, you rolled 4. Round score 14. Roll or Hold?H
+Player 2, your score is 0, you rolled 5. Round score 5. Roll or Hold?R
+Player 2, your score is 0, you rolled 1.  Too bad. :(
+Player 1, your score is 14, you rolled 3. Round score 3. Roll or Hold?H
+...
+Player 2, your score is 86, you rolled 3. Round score 9. Roll or Hold?R
+Player 2, your score is 86, you rolled 6.
+Player 2 wins with a score of 101!

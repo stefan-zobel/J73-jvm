@@ -1,0 +1,71 @@
+Playing basic game: 9 cards, 4 sets.
+
+Cards:
+    one    purple  oval      solid  
+    one    purple  diamond   open   
+    two    red     squiggle  open   
+    two    green   diamond   open   
+    two    green   diamond   striped
+    two    purple  oval      open   
+    three  red     diamond   solid  
+    three  red     diamond   open   
+    three  purple  squiggle  open   
+
+Sets:
+    one    purple  diamond   open   
+    two    purple  oval      open   
+    three  purple  squiggle  open   
+
+    one    purple  diamond   open   
+    two    green   diamond   striped
+    three  red     diamond   solid  
+
+    two    red     squiggle  open   
+    two    green   diamond   open   
+    two    purple  oval      open   
+
+    one    purple  diamond   open   
+    two    green   diamond   open   
+    three  red     diamond   open   
+
+
+Playing advanced game: 12 cards, 6 sets.
+
+Cards:
+    one    green   diamond   striped
+    one    purple  diamond   striped
+    two    red     oval      open   
+    two    red     diamond   open   
+    two    green   oval      solid  
+    two    green   oval      striped
+    three  red     squiggle  striped
+    three  green   oval      solid  
+    three  green   squiggle  solid  
+    three  green   squiggle  open   
+    three  green   squiggle  striped
+    three  purple  diamond   open   
+
+Sets:
+    one    green   diamond   striped
+    two    green   oval      striped
+    three  green   squiggle  striped
+
+    one    purple  diamond   striped
+    two    green   oval      striped
+    three  red     squiggle  striped
+
+    one    green   diamond   striped
+    two    green   oval      solid  
+    three  green   squiggle  open   
+
+    one    purple  diamond   striped
+    two    red     oval      open   
+    three  green   squiggle  solid  
+
+    three  green   squiggle  solid  
+    three  green   squiggle  open   
+    three  green   squiggle  striped
+
+    three  red     squiggle  striped
+    three  green   oval      solid  
+    three  purple  diamond   open

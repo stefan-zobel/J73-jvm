@@ -1,0 +1,10 @@
+START
+      COMPOOL DATA;
+            DEF ITEM TEST F;
+            DEF TABLE SQUARE (1 : 10);
+                  BEGIN
+                  ITEM LENGTH U;
+                  ITEM WIDTH U;
+                  END
+            DEF ITEM COUNT S;
+TERM

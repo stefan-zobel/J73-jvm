@@ -1,0 +1,11 @@
+'1001110011' repeats '10011'
+'1110111011' repeats '1110'
+'0010010010' repeats '001'
+'1010101010' repeats '1010'
+'1111111111' repeats '11111'
+'0100101101' is not a rep-string
+'0100100' repeats '010'
+'101' is not a rep-string
+'11' repeats '1'
+'00' repeats '0'
+'1' is not a rep-string

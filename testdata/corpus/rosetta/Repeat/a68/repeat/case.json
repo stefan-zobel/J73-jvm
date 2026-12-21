@@ -1,0 +1,8 @@
+{
+ "task": "Repeat",
+ "url": "https://rosettacode.org/wiki/Repeat",
+ "name": "repeat",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

@@ -1,0 +1,1 @@
+gcc -Wall -Wextra -ansi -pedantic -std=c99 call_lua.c -o call_lua -llua

@@ -1,0 +1,33 @@
+START !COMPOOL ('J73IO');
+PROGRAM BABBAGE;
+BEGIN
+  "The smallest number whose square ends in 269696, searched upward from the integer square
+   root of 269696 (519). The numbers print as ALGOL 68 prints integers, signed in 11 columns."
+  CONSTANT ITEM TARGET S 31 = 269696;
+  ITEM VALUE S 31 = 519;
+
+  WHILE (VALUE * VALUE) MOD 1000000 <> TARGET;
+    VALUE = VALUE + 1;
+  SHOW(VALUE);
+  PUTA(SYSOUT, ' when squared is: ', 18);
+  SHOW(VALUE * VALUE);
+  ENDREC(SYSOUT);
+
+  PROC SHOW(NUMBER);
+  BEGIN
+    ITEM NUMBER S 31;
+    ITEM WIDTH S 15;
+    ITEM REST S 31;
+    WIDTH = 1;
+    REST = NUMBER / 10;
+    WHILE REST > 0;
+      BEGIN
+      WIDTH = WIDTH + 1;
+      REST = REST / 10;
+      END
+    PUTX(SYSOUT, 10 - WIDTH);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, NUMBER, 0);
+  END
+END
+TERM

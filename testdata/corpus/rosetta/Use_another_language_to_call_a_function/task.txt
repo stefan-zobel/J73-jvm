@@ -1,0 +1,2 @@
+Use another language to call a function
+https://rosettacode.org/wiki/Use_another_language_to_call_a_function

@@ -1,0 +1,12 @@
+Original List: '6 7 2 1 8 9 5 3 4'
+
+With: '6 7 2 1 8 9 5 3 4' doflip  6
+With: '9 8 1 2 7 6 5 3 4'  doflip 9
+With: '4 3 5 6 7 2 1 8 9' doflip  5
+With: '7 6 5 3 4 2 1 8 9'  doflip 7
+With: '1 2 4 3 5 6 7 8 9' doflip  3
+With: '4 2 1 3 5 6 7 8 9'  doflip 4
+With: '3 1 2 4 5 6 7 8 9'  doflip 3
+With: '2 1 3 4 5 6 7 8 9'  doflip 2
+
+Pancake Sorted List: '1 2 3 4 5 6 7 8 9'

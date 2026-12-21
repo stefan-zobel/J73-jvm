@@ -1,0 +1,16 @@
+File size distribution for directory: /home/xxx
+
+Size in [0B..1B[:         2782    1.28%
+Size in [1B..10B[:         145    0.07%
+Size in [10B..100B[:      2828    1.30%
+Size in [100B..1kB[:     20781    9.55%
+Size in [1kB..10kB[:     85469   39.29%
+Size in [10kB..100kB[:   86594   39.81%
+Size in [100kB..1MB[:    16629    7.64%
+Size in [1MB..10MB[:      2053    0.94%
+Size in [10MB..100MB[:     221    0.10%
+Size in [100MB..1GB[:       38    0.02%
+Size in [1GB..10GB[:         0    0.00%
+Size in [10GB..100GB[:       0    0.00%
+
+Total number of files: 217540

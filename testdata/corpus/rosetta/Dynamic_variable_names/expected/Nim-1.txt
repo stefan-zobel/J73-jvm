@@ -1,0 +1,2 @@
+Enter a var name: varZ
+Variable varZ is 5

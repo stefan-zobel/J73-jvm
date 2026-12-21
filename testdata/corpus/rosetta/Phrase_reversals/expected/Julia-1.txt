@@ -1,0 +1,8 @@
+The original phrase.
+   rosetta code phrase reversal
+Reverse the string.
+   lasrever esarhp edoc attesor
+Reverse each individual word in the string.
+   attesor edoc esarhp lasrever
+Reverse the order of each word of the phrase.
+   reversal phrase code rosetta

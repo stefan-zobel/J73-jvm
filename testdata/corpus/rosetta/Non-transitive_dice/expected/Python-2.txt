@@ -1,0 +1,50 @@
+All possible 1..4 4-sided dice
+  Created 256 dice
+  Remove duplicate with same bag of numbers on different faces
+   Return 35 filtered dice
+
+  Non_transitive length-3 combinations found: 3
+
+    [Die(name='D16', faces=(1, 1, 4, 4)),
+     Die(name='D88', faces=(2, 2, 2, 4)),
+     Die(name='D43', faces=(1, 3, 3, 3))]
+
+    [Die(name='D43', faces=(1, 3, 3, 3)),
+     Die(name='D16', faces=(1, 1, 4, 4)),
+     Die(name='D88', faces=(2, 2, 2, 4))]
+
+    [Die(name='D88', faces=(2, 2, 2, 4)),
+     Die(name='D43', faces=(1, 3, 3, 3)),
+     Die(name='D16', faces=(1, 1, 4, 4))]
+
+  More verbose comparison of last non_transitive result:
+  D88 < D43, D43 < D16, D88 > D16
+
+  ====
+
+  Non_transitive length-4 combinations found: 4
+
+    [Die(name='D16', faces=(1, 1, 4, 4)),
+     Die(name='D88', faces=(2, 2, 2, 4)),
+     Die(name='D91', faces=(2, 2, 3, 3)),
+     Die(name='D43', faces=(1, 3, 3, 3))]
+
+    [Die(name='D43', faces=(1, 3, 3, 3)),
+     Die(name='D16', faces=(1, 1, 4, 4)),
+     Die(name='D88', faces=(2, 2, 2, 4)),
+     Die(name='D91', faces=(2, 2, 3, 3))]
+
+    [Die(name='D88', faces=(2, 2, 2, 4)),
+     Die(name='D91', faces=(2, 2, 3, 3)),
+     Die(name='D43', faces=(1, 3, 3, 3)),
+     Die(name='D16', faces=(1, 1, 4, 4))]
+
+    [Die(name='D91', faces=(2, 2, 3, 3)),
+     Die(name='D43', faces=(1, 3, 3, 3)),
+     Die(name='D16', faces=(1, 1, 4, 4)),
+     Die(name='D88', faces=(2, 2, 2, 4))]
+
+  More verbose comparison of last non_transitive result:
+  D91 < D43, D43 < D16, D16 < D88, D91 > D88
+
+  ====

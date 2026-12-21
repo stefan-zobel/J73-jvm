@@ -1,0 +1,8 @@
+{
+ "task": "Multiplication tables",
+ "url": "https://rosettacode.org/wiki/Multiplication_tables",
+ "name": "multiplication-tables",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.38
+}

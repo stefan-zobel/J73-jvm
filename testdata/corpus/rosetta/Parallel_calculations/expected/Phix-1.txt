@@ -1,0 +1,5 @@
+largest is 2^64+1 with smallest factor of 274177 (1 threads, 9.5s)
+largest is 2^64+1 with smallest factor of 274177 (2 threads, 7.1s)
+largest is 2^64+1 with smallest factor of 274177 (3 threads, 5.8s)
+largest is 2^64+1 with smallest factor of 274177 (4 threads, 4.5s)
+largest is 2^64+1 with smallest factor of 274177 (5 threads, 4.5s)

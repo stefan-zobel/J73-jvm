@@ -1,0 +1,2 @@
+Latin Squares in reduced form/Randomizing using Jacobson and Matthews' technique
+https://rosettacode.org/wiki/Latin_Squares_in_reduced_form/Randomizing_using_Jacobson_and_Matthews'_technique

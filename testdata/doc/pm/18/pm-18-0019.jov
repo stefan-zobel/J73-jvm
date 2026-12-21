@@ -1,0 +1,1 @@
+TERM = (2*FACTORIAL(NEXT)-1) * LAST;

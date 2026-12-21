@@ -1,0 +1,2 @@
+Search in paragraph's text
+https://rosettacode.org/wiki/Search_in_paragraph's_text

@@ -1,0 +1,13 @@
+TABLE SURVEY (10) W 5;
+
+      BEGIN
+
+      ITEM FLAG B 3 POS (10, 0);
+
+      ITEM HISTORY B 10 POS (0, 0);
+
+      ITEM CASE1 U POS (*, 1);
+
+      ITEM CASE2 U POS (*, 2);
+
+      END

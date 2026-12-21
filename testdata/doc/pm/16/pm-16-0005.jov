@@ -1,0 +1,18 @@
+START COMPOOL SPECS;
+   DEF ITEM RATE U 10;
+   DEF ITEM FLAGS B 3;
+   DEF TABLE SUBSCRIBERS(100);
+          BEGIN
+          ITEM NAME C 5;
+          ITEM ADDRESS C 20;
+          ITEM CITY C 10;
+          ITEM STATE C 3;
+          END
+   REF PROC AVERAGE(TABSIZE,TABNAME: RESULT);
+          BEGIN
+          ITEM TABSIZE U;
+          ITEM RESULT U;
+          TABLE TABNAME(1:100);
+             ITEM ENTRY U;
+          END
+   TERM

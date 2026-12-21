@@ -1,0 +1,2 @@
+after intialization: 3 => after intialization, after times 7: 21 => after intialization, after times 7, after plus 8: 29
+after intialization, after times 7, after plus 8: 29

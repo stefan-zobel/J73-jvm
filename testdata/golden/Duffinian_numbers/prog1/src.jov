@@ -1,0 +1,92 @@
+START !COMPOOL ('J73IO');
+PROGRAM DUFFIN;
+BEGIN
+  "The divisor sums come from a sieve that adds every D to all its multiples;
+   K is Duffinian if it is composite and prime to its divisor sum."
+  CONSTANT ITEM LIMIT S 31 = 20000;
+  TABLE SIGMA (1:LIMIT) S 31;
+  TABLE DUFF (1:LIMIT) B 1;
+  ITEM COUNT S 31;
+  ITEM KK S 31;
+  FOR K : 1 BY 1 WHILE K <= LIMIT;
+    SIGMA(K) = 0;
+  FOR D : 1 BY 1 WHILE D <= LIMIT;
+    FOR M : D BY D WHILE M <= LIMIT;
+      SIGMA(M) = SIGMA(M) + D;
+  DUFF(1) = FALSE;
+  FOR K : 2 BY 1 WHILE K <= LIMIT;
+    DUFF(K) = SIGMA(K) > K + 1 AND GCD(K, SIGMA(K)) = 1;
+  PUTA(SYSOUT, 'The first 50 Duffinian numbers:', 0);
+  ENDREC(SYSOUT);
+  COUNT = 0;
+  KK = 1;
+  WHILE COUNT < 50;
+    BEGIN
+    KK = KK + 1;
+    IF DUFF(KK);
+      BEGIN
+      COUNT = COUNT + 1;
+      PUTI(SYSOUT, KK, 4);
+      IF COUNT MOD 25 = 0;
+        ENDREC(SYSOUT);
+      END
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The first 16 Duffinian triplets:', 0);
+  ENDREC(SYSOUT);
+  COUNT = 0;
+  KK = 1;
+  WHILE COUNT < 16;
+    BEGIN
+    KK = KK + 1;
+    IF DUFF(KK) AND DUFF(KK + 1) AND DUFF(KK + 2);
+      BEGIN
+      COUNT = COUNT + 1;
+      PUTX(SYSOUT, 16 - DIGITS(KK) - DIGITS(KK + 1) - DIGITS(KK + 2));
+      PUTA(SYSOUT, '(', 1);
+      PUTI(SYSOUT, KK, 0);
+      PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, KK + 1, 0);
+      PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, KK + 2, 0);
+      PUTA(SYSOUT, ')', 1);
+      IF COUNT MOD 4 = 0;
+        ENDREC(SYSOUT);
+      END
+    END
+
+  PROC GCD (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM XX S 31;
+    ITEM YY S 31;
+    ITEM TT S 31;
+    XX = AA;
+    YY = BB;
+    WHILE YY <> 0;
+      BEGIN
+      TT = XX MOD YY;
+      XX = YY;
+      YY = TT;
+      END
+    GCD = XX;
+    END
+
+  "The number of decimal digits of NN > 0"
+  PROC DIGITS (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM RR S 31;
+    ITEM CNT S 31;
+    CNT = 0;
+    RR = NN;
+    WHILE RR > 0;
+      BEGIN
+      CNT = CNT + 1;
+      RR = RR / 10;
+      END
+    DIGITS = CNT;
+    END
+END
+TERM

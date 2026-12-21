@@ -1,0 +1,5 @@
+DEF declaration
+
+DEF BEGIN
+      declaration ...
+      END

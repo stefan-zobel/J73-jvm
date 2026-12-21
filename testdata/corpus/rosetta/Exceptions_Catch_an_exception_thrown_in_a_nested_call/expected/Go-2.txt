@@ -1,0 +1,5 @@
+Recovered U0: a message
+passing on: 42
+panic: (main.U1) (0xfc140,0x2a) [recovered]
+	panic: (main.U1) (0xfc140,0x2a)
+[... go-routine and stack trace omitted ...]

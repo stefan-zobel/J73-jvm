@@ -1,0 +1,23 @@
+Engagements:
+  {"bea": "fred", "jan": "ed", "cath": "bob", "dee": "col", "eve": "hal", "ivy": "abe", "fay": "dan", "gay": "gav", "hope": "ian", "abi": "jon"}
+
+Couples:
+  bea is engaged to fred
+  jan is engaged to ed
+  cath is engaged to bob
+  dee is engaged to col
+  eve is engaged to hal
+  ivy is engaged to abe
+  fay is engaged to dan
+  gay is engaged to gav
+  hope is engaged to ian
+  abi is engaged to jon
+
+Engagement stability check PASSED
+
+
+Swapping two fiances to introduce an error
+  gay is now engaged to gav
+bea and abe like each other better than their present partners: fred and gay, respectively
+
+Engagement stability check FAILED

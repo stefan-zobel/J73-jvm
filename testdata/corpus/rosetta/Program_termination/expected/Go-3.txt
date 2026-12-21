@@ -1,0 +1,5 @@
+main program start
+at the junction
+deferred from pcj
+panic: 10
+(and the stack trace follows)

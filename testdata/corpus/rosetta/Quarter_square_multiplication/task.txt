@@ -1,0 +1,2 @@
+Quarter square multiplication
+https://rosettacode.org/wiki/Quarter_square_multiplication

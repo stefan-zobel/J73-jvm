@@ -1,0 +1,2 @@
+"ii,ij,ip,jj,jp,pp"
+220

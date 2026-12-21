@@ -1,0 +1,1 @@
+Perfect numbers between 2 and 524288: [6, 28, 496, 8128]

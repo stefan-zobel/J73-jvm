@@ -1,0 +1,8 @@
+     ITEM COUNT U 10 = 0;
+     ITEM AZIMUTH F = .01;
+     ITEM BALANCE A 12,2 = 15.25;
+     ITEM MASK B 5 = 1B'00100';
+     ITEM ID C 5 = 'AWC  ';
+     ITEM CODE STATUS (V(HAWK), V(WOLF), V(TIGER), V(SNOOPY))
+                      = V(WOLF);
+     ITEM PTR P = NULL;

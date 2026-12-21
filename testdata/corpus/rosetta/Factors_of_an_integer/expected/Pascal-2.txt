@@ -1,0 +1,19 @@
+TIO.RUN
+//out-commented GetDivisors, but still calculates sum of divisors and count of divisors
+runtime 0.555 s
+1,11,909091
+1,11,909091,10000001
+simple version
+runtime 8.167 s
+1,11,909091
+1,11,909091,10000001
+Real time: 8.868 s  CPU share: 99.57 %
+//with GetDivisors
+runtime 1.815 s
+1,11,909091
+1,11,909091,10000001
+simple version
+runtime 11.057 s
+1,11,909091
+1,11,909091,10000001
+Real time: 13.082 s  CPU share: 99.16 %

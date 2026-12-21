@@ -1,0 +1,25 @@
+TYPE LAMP STATUS (V(ON), V(OFF)):
+
+TABLE DIMENSIONS (71 :72, V(ON) : V(OFF)) = 12(o);
+
+      BEGIN
+
+      ITEM LENGTH U;
+
+      ITEM WIDTH U;
+
+      ITEM HEIGHT U;
+
+      END
+
+TABLE DIMENSIONS (71 : 72, V(ON) : V(OFF));
+
+      BEGIN
+
+      ITEM LENGTH U = 4(0);
+
+      ITEM WIDTH U = 4(0);
+
+      ITEM HEIGHT U = 4(0);
+
+      END

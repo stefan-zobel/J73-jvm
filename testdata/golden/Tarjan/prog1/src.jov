@@ -1,0 +1,129 @@
+START !COMPOOL ('J73IO');
+PROGRAM TARJAN;
+BEGIN
+  "Tarjan's algorithm for the strongly connected components. The graphs are
+   lists of edges; the successors of a node are taken in the order of the
+   edges."
+  TABLE EFROM (1:20) S 15;
+  TABLE ETO (1:20) S 15;
+  ITEM NE S 15;
+  ITEM NN S 15;
+  TABLE INDEX (0:7) S 15;
+  TABLE LOW (0:7) S 15;
+  TABLE ONSTACK (0:7) B 1;
+  TABLE STACK (1:8) S 15;
+  ITEM DEPTH S 15;
+  ITEM NEXTINDEX S 15;
+  TABLE COMP (1:8) S 15;
+  ITEM NCOMP S 15;
+  ITEM SORTED B 1;
+  ITEM TT S 15;
+  TABLE GO (1:28) S 15 = 0, 1, 1, 2, 2, 0, 3, 1, 3, 2, 3, 4, 4, 5, 4, 3, 5, 2, 5, 6, 6, 5,
+    7, 4, 7, 7, 7, 6;
+  TABLE JAVA (1:24) S 15 = 0, 1, 1, 2, 1, 7, 2, 3, 2, 6, 3, 4, 4, 2, 4, 5, 6, 3, 6, 5, 7, 0,
+    7, 6;
+  NN = 8;
+  NE = 14;
+  FOR E : 1 BY 1 WHILE E <= NE;
+    BEGIN
+    EFROM(E) = GO(2 * E - 1);
+    ETO(E) = GO(2 * E);
+    END
+  SORTED = FALSE;
+  COMPONENTS;
+  ENDREC(SYSOUT);
+  NE = 12;
+  FOR E : 1 BY 1 WHILE E <= NE;
+    BEGIN
+    EFROM(E) = JAVA(2 * E - 1);
+    ETO(E) = JAVA(2 * E);
+    END
+  PUTA(SYSOUT, 'The strongly connected components are:', 0);
+  ENDREC(SYSOUT);
+  SORTED = TRUE;
+  COMPONENTS;
+
+  PROC COMPONENTS;
+    BEGIN
+    FOR V : 0 BY 1 WHILE V < NN;
+      BEGIN
+      INDEX(V) = -1;
+      LOW(V) = 0;
+      ONSTACK(V) = FALSE;
+      END
+    DEPTH = 0;
+    NEXTINDEX = 0;
+    FOR V : 0 BY 1 WHILE V < NN;
+      IF INDEX(V) < 0;
+        CONNECT(V);
+    END
+
+  "Writes the component COMP(1:NCOMP), sorted if SORTED"
+  PROC PUTCOMP;
+    BEGIN
+    IF SORTED;
+      FOR I : 1 BY 1 WHILE I <= NCOMP;
+        FOR J : I + 1 BY 1 WHILE J <= NCOMP;
+          IF COMP(J) < COMP(I);
+            BEGIN
+            TT = COMP(I);
+            COMP(I) = COMP(J);
+            COMP(J) = TT;
+            END
+    PUTA(SYSOUT, '[', 1);
+    FOR I : 1 BY 1 WHILE I <= NCOMP;
+      BEGIN
+      IF I > 1 AND SORTED;
+        PUTA(SYSOUT, ', ', 2);
+      ELSE IF I > 1;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, COMP(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+
+  PROC CONNECT REC (VV);
+    BEGIN
+    ITEM VV S 15;
+    ITEM WW S 15;
+    INDEX(VV) = NEXTINDEX;
+    LOW(VV) = NEXTINDEX;
+    NEXTINDEX = NEXTINDEX + 1;
+    DEPTH = DEPTH + 1;
+    STACK(DEPTH) = VV;
+    ONSTACK(VV) = TRUE;
+    FOR E : 1 BY 1 WHILE E <= NE;
+      IF EFROM(E) = VV;
+        BEGIN
+        WW = ETO(E);
+        IF INDEX(WW) < 0;
+          BEGIN
+          CONNECT(WW);
+          IF LOW(WW) < LOW(VV);
+            LOW(VV) = LOW(WW);
+          END
+        ELSE IF ONSTACK(WW);
+          BEGIN
+          IF INDEX(WW) < LOW(VV);
+            LOW(VV) = INDEX(WW);
+          END
+        END
+    IF LOW(VV) = INDEX(VV);
+      BEGIN
+      NCOMP = 0;
+      WHILE TRUE;
+        BEGIN
+        WW = STACK(DEPTH);
+        DEPTH = DEPTH - 1;
+        ONSTACK(WW) = FALSE;
+        NCOMP = NCOMP + 1;
+        COMP(NCOMP) = WW;
+        IF WW = VV;
+          EXIT;
+        END
+      PUTCOMP;
+      END
+    END
+END
+TERM

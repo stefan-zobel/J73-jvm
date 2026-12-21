@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM JACOBI;
+BEGIN
+  "A table of the Jacobi symbol (a/n) for odd n"
+  PUTA(SYSOUT, 'Table of jacobi(a, n):', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'n/a   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '---------------------------------------------------------------', 0);
+  ENDREC(SYSOUT);
+  FOR N : 1 BY 2 WHILE N <= 29;
+    BEGIN
+    PUTI(SYSOUT, N, 3);
+    FOR A : 1 BY 1 WHILE A <= 15;
+      PUTI(SYSOUT, JACOBI(A, N), 4);
+    ENDREC(SYSOUT);
+    END
+
+  PROC JACOBI(AIN, NIN) S 15;
+    BEGIN
+    ITEM AIN S 15;
+    ITEM NIN S 15;
+    ITEM AA S 15;
+    ITEM NN S 15;
+    ITEM TT S 15;
+    ITEM RES S 15;
+    AA = AIN MOD NIN;
+    NN = NIN;
+    RES = 1;
+    WHILE AA <> 0;
+      BEGIN
+      WHILE AA MOD 2 = 0;
+        BEGIN
+        AA = AA / 2;
+        IF NN MOD 8 = 3 OR NN MOD 8 = 5;
+          RES = -RES;
+        END
+      TT = AA;
+      AA = NN;
+      NN = TT;
+      IF AA MOD 4 = 3 AND NN MOD 4 = 3;
+        RES = -RES;
+      AA = AA MOD NN;
+      END
+    IF NN = 1;
+      JACOBI = RES;
+    ELSE
+      JACOBI = 0;
+    END
+END
+TERM

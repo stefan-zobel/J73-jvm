@@ -1,0 +1,5 @@
+       2+2: 2
+       7*8: 56
+ fibonacci: 55
+linkedlist: 6
+  prisoner: 0

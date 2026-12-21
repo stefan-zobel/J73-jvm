@@ -1,0 +1,4 @@
+ITEM XX U;
+FOR I : 1 WHILE I < 2;
+  ;
+XX = I;

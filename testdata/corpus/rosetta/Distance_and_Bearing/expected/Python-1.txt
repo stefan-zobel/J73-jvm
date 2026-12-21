@@ -1,0 +1,21 @@
+                                   Name         Country  ICAO  Distance  Bearing
+0                     Koksijde Air Base         Belgium  EBFN      30.7      146
+1   Ostend-Bruges International Airport         Belgium  EBOS      31.3      127
+2            Kent International Airport  United Kingdom  EGMH      33.5      252
+3              Calais-Dunkerque Airport          France  LFAC      34.4      196
+4                  Westkapelle heliport         Belgium  EBKW      42.6      105
+5                        Lympne Airport  United Kingdom  EGMK      51.6      240
+6                        Ursel Air Base         Belgium  EBUL      52.8      114
+7                      Southend Airport  United Kingdom  EGMC      56.2      274
+8              Merville-Calonne Airport          France  LFQT      56.4      163
+9                      Wevelgem Airport         Belgium  EBKT      56.5      137
+10               Midden-Zeeland Airport     Netherlands  EHMZ      57.3       90
+11                         Lydd Airport  United Kingdom  EGMD      58.0      235
+12                        RAF Wattisham  United Kingdom  EGUW      59.0      309
+13                      Beccles Airport  United Kingdom  EGSM      59.3      339
+14       Lille/Marcq-en-Baroeul Airport          France  LFQO      59.7      146
+15        Lashenden (Headcorn) Airfield  United Kingdom  EGKH      62.2      250
+16      Le Touquet-Côte d'Opale Airport          France  LFAT      63.7      200
+17                    Rochester Airport  United Kingdom  EGTO      64.2      262
+18                Lille-Lesquin Airport          France  LFQQ      66.2      149
+19                    Thurrock Airfield  United Kingdom  EGMT      68.4      272

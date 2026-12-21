@@ -1,0 +1,23 @@
+# 5 methods for generic function "methods" from Base:
+ [1] methods(f)
+     @ runtime_internals.jl:1382
+ [2] methods(f, t, mod::Module)
+     @ runtime_internals.jl:1370
+ [3] methods(f, mod::Union{Nothing, AbstractSet{Module}, Module, AbstractArray{Module}})
+     @ runtime_internals.jl:1382
+ [4] methods(f, t)
+     @ runtime_internals.jl:1363
+ [5] methods(f, t, mod::Union{Nothing, AbstractSet{Module}, Tuple{Module}, AbstractArray{Module}})
+     @ runtime_internals.jl:1363
+
+# 5 methods for generic function "println" from Base:
+ [1] println(io::IO)
+     @ coreio.jl:10
+ [2] println(io::IO, xs...)
+     @ strings\io.jl:77
+ [3] println(x1, x2)
+     @ coreio.jl:6
+ [4] println(x)
+     @ coreio.jl:5
+ [5] println(xs...)
+     @ coreio.jl:9

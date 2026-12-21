@@ -1,0 +1,23 @@
+                                                               Haversine         Vincenty
+Name                                 Country         ICAO  Distance Bearing  Distance Bearing
+---------------------------------------------------------------------------------------------
+Koksijde Air Base                    Belgium         EBFN      30.7     146      30.7     146
+Ostend-Bruges International Airport  Belgium         EBOS      31.3     127      31.4     127
+Kent International Airport           United Kingdom  EGMH      33.6     252      33.6     252
+Calais-Dunkerque Airport             France          LFAC      34.4     196      34.4     196
+Westkapelle heliport                 Belgium         EBKW      42.6     105      42.7     105
+Lympne Airport                       United Kingdom  EGMK      51.6     240      51.7     240
+Ursel Air Base                       Belgium         EBUL      52.8     114      53.0     114
+Southend Airport                     United Kingdom  EGMC      56.2     274      56.4     274
+Merville-Calonne Airport             France          LFQT      56.4     163      56.4     163
+Wevelgem Airport                     Belgium         EBKT      56.5     137      56.6     137
+Midden-Zeeland Airport               Netherlands     EHMZ      57.3      90      57.4      90
+Lydd Airport                         United Kingdom  EGMD      58.0     235      58.2     235
+RAF Wattisham                        United Kingdom  EGUW      59.0     309      59.1     309
+Beccles Airport                      United Kingdom  EGSM      59.3     339      59.4     339
+Lille/Marcq-en-Baroeul Airport       France          LFQO      59.7     146      59.8     146
+Lashenden (Headcorn) Airfield        United Kingdom  EGKH      62.2     250      62.4     250
+Le Touquet-Côte d'Opale Airport      France          LFAT      63.7     200      63.8     200
+Rochester Airport                    United Kingdom  EGTO      64.2     262      64.4     262
+Lille-Lesquin Airport                France          LFQQ      66.2     149      66.3     149
+Thurrock Airfield                    United Kingdom  EGMT      68.4     272      68.6     272

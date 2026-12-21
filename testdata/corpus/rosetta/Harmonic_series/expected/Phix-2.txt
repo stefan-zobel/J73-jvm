@@ -1,0 +1,19 @@
+First twenty harmonic numbers as fractions:
+ 1.000000000000000  1.500000000000000  1.833333333333333  2.083333333333333  2.283333333333333
+ 2.450000000000000  2.592857142857143  2.717857142857143  2.828968253968254  2.928968253968254
+ 3.019877344877345  3.103210678210678  3.180133755133755  3.251562326562327  3.318228993228994
+ 3.380728993228994  3.439552522640758  3.495108078196314  3.547739657143682  3.597739657143682
+
+One Hundredth:  5.187377517639621
+
+(one based) Index of first value:
+  greater than  1:      2 (second term)
+  greater than  2:      4 (fourth term)
+  greater than  3:     11 (eleventh term)
+  greater than  4:     31 (thirty-first term)
+  greater than  5:     83 (eighty-third term)
+  greater than  6:    227 (two hundred and twenty-seventh term)
+  greater than  7:    616 (six hundred and sixteenth term)
+  greater than  8:  1,674 (one thousand, six hundred and seventy-fourth term)
+  greater than  9:  4,550 (four thousand, five hundred and fiftieth term)
+  greater than 10: 12,367 (twelve thousand, three hundred and sixty-seventh term)

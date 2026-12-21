@@ -1,0 +1,8 @@
+{
+ "task": "Filter",
+ "url": "https://rosettacode.org/wiki/Filter",
+ "name": "filter",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

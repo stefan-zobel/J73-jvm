@@ -1,0 +1,23 @@
+Values  : [2]
+Std Dev : 0.00000000
+
+Values  : [2, 4]
+Std Dev : 1.00000000
+
+Values  : [2, 4, 4]
+Std Dev : 0.94280904
+
+Values  : [2, 4, 4, 4]
+Std Dev : 0.86602540
+
+Values  : [2, 4, 4, 4, 5]
+Std Dev : 0.97979590
+
+Values  : [2, 4, 4, 4, 5, 5]
+Std Dev : 1.00000000
+
+Values  : [2, 4, 4, 4, 5, 5, 7]
+Std Dev : 1.39970842
+
+Values  : [2, 4, 4, 4, 5, 5, 7, 9]
+Std Dev : 2.00000000

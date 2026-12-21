@@ -1,0 +1,10 @@
+{
+ "task": "Largest int from concatenated ints",
+ "url": "https://rosettacode.org/wiki/Largest_int_from_concatenated_ints",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Largest_int_from_concatenated_ints/a68/largest-int-from-concatenated-ints",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The concatenation of two numbers is computed arithmetically and needs S 31"
+}

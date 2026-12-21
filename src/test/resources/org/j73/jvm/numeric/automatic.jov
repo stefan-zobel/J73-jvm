@@ -1,0 +1,127 @@
+START !COMPOOL ('J73IO');
+PROGRAM AUTOSTORE;
+BEGIN
+  "Automatic data of subroutines in storage: LOC and pointers to automatic items, overlays and
+   blocks in subroutines, a frame of storage for each invocation of a recursive subroutine, a
+   nested subroutine that uses such data of the subroutine around it, and invocations left by
+   ABORT and by a GOTO to a formal statement name."
+  TYPE CELL S 15;
+  ITEM TOTAL S 15;
+  ITEM CALLS S 15 = 0;
+
+  PUTI(SYSOUT, SUMDOWN(5), 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, VIEWS(4B'1234'), 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, RECORDS(7), 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, OUTER(3), 0);
+  ENDREC(SYSOUT);
+  "a frame left by ABORT is released: the next invocation starts with zeros again"
+  FOR TOTAL : 1 BY 1 WHILE TOTAL <= 3;
+    BEGIN
+    LEAVING(TOTAL) ABORT LEFT;
+LEFT:
+    END
+  PUTI(SYSOUT, CALLS, 0);
+  ENDREC(SYSOUT);
+  JUMPER(LANDED);
+  PUTA(SYSOUT, 'not reached', 0);
+LANDED:
+  PUTI(SYSOUT, SUMDOWN(3), 0);
+  ENDREC(SYSOUT);
+
+  "each invocation changes its own HERE through a pointer, and finds it unchanged after the
+   recursive invocation"
+  PROC SUMDOWN REC (NN) S 15;
+  BEGIN
+    ITEM NN S 15;
+    ITEM HERE CELL;
+    ITEM PH P CELL;
+    PH = LOC(HERE);
+    @ PH = NN * 10;
+    IF NN = 0;
+      SUMDOWN = 0;
+    ELSE
+      SUMDOWN = SUMDOWN(NN - 1) + @ PH + HERE;
+  END
+
+  "two views of the same word of the frame"
+  PROC VIEWS(WORD) S 15;
+  BEGIN
+    ITEM WORD B 16;
+    ITEM WHOLE B 16;
+    TABLE HALVES (1:1) W 1;
+      BEGIN
+      ITEM HI U 8 POS(0, 0);
+      ITEM LO U 8 POS(8, 0);
+      END
+    OVERLAY WHOLE : HALVES;
+    WHOLE = WORD;
+    VIEWS = HI(1) - LO(1);
+  END
+
+  "a block of the subroutine, and a pointer to its table"
+  PROC RECORDS(SEED) S 15;
+  BEGIN
+    ITEM SEED S 15;
+    BLOCK STATE;
+      BEGIN
+      ITEM COUNT S 15;
+      TABLE VALS (1:4) S 15;
+      END
+    ITEM IX S 15;
+    FOR IX : 1 BY 1 WHILE IX <= 4;
+      BEGIN
+      VALS(IX) = SEED * IX;
+      COUNT = COUNT + VALS(IX);
+      END
+    RECORDS = COUNT;
+  END
+
+  "a nested subroutine uses the overlaid automatic data of the subroutine around it"
+  PROC OUTER(KK) S 15;
+  BEGIN
+    ITEM KK S 15;
+    ITEM PAIR B 16;
+    TABLE PARTS (1:2) W 1;
+      BEGIN
+      ITEM PA U 8 POS(0, 0);
+      ITEM PB U 8 POS(8, 0);
+      END
+    OVERLAY PAIR : PARTS;
+    PAIR = 4B'0102';
+    BUMP;
+    BUMP;
+    OUTER = PA(1) * 100 + PB(1) + KK;
+
+    PROC BUMP;
+    BEGIN
+      PA(1) = PA(1) + KK;
+      PB(1) = PB(1) * 2;
+    END
+  END
+
+  PROC LEAVING(NUMBER);
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM MARK CELL;
+    ITEM PM P CELL;
+    PM = LOC(MARK);
+    IF @ PM = 0;
+      CALLS = CALLS + 1;
+    @ PM = NUMBER;
+    ABORT;
+  END
+
+  PROC JUMPER(OUTWAY);
+  BEGIN
+    LABEL OUTWAY;
+    ITEM DEPTH CELL;
+    ITEM PD P CELL;
+    PD = LOC(DEPTH);
+    @ PD = 99;
+    GOTO OUTWAY;
+  END
+END
+TERM

@@ -1,0 +1,2 @@
+Giuga numbers
+https://rosettacode.org/wiki/Giuga_numbers

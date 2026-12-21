@@ -1,0 +1,137 @@
+START !COMPOOL ('J73IO');
+PROGRAM BIFID;
+BEGIN
+  "The Bifid cipher with Polybius squares of side 5 (I and J share a cell)
+   and 6. A message is encrypted by writing the row numbers of its letters,
+   then their column numbers, and reading the sequence in pairs."
+  CONSTANT ITEM SQ1 C 36 = 'ABCDEFGHIKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM SQ2 C 36 = 'BGWKZQPNDSIOAXEFCLUMTHYVR';
+  CONSTANT ITEM SQ3 C 36 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM SENTENCE C 48 = 'The invasion will start on the first of January';
+  ITEM MESSAGE C 48;
+  ITEM MLEN S 15;
+  ITEM CH C 1;
+  SHOW(SQ1, 5, 'ATTACKATDAWN', 12);
+  ENDREC(SYSOUT);
+  SHOW(SQ2, 5, 'FLEEATONCE', 10);
+  ENDREC(SYSOUT);
+  SHOW(SQ2, 5, 'ATTACKATDAWN', 12);
+  ENDREC(SYSOUT);
+  SHOW(SQ1, 5, 'FLEEATONCE', 10);
+  ENDREC(SYSOUT);
+  "the sentence in upper case, without blanks"
+  MLEN = 0;
+  FOR I : 0 BY 1 WHILE I < 48;
+    BEGIN
+    CH = BYTE(SENTENCE, I, 1);
+    FOR K : 0 BY 1 WHILE K < 26;
+      IF BYTE(LOWER, K, 1) = CH;
+        CH = BYTE(UPPER, K, 1);
+    IF CH <> ' ';
+      BEGIN
+      BYTE(MESSAGE, MLEN, 1) = CH;
+      MLEN = MLEN + 1;
+      END
+    END
+  SHOW(SQ3, 6, MESSAGE, MLEN);
+
+  "The row and the column of the character CH in the square SQ of side NN"
+  PROC LOCATE (SQ, NN, CH : ROW, COL);
+    BEGIN
+    ITEM SQ C 36;
+    ITEM NN S 15;
+    ITEM CH C 1;
+    ITEM ROW S 15;
+    ITEM COL S 15;
+    ITEM CC C 1;
+    CC = CH;
+    IF NN = 5 AND CC = 'J';
+      CC = 'I';
+    FOR I : 0 BY 1 WHILE I < NN * NN;
+      IF BYTE(SQ, I, 1) = CC;
+        BEGIN
+        ROW = I / NN;
+        COL = I MOD NN;
+        END
+    END
+
+  PROC ENCRYPT (SQ, NN, TEXT, LEN : OUT);
+    BEGIN
+    ITEM SQ C 36;
+    ITEM NN S 15;
+    ITEM TEXT C 48;
+    ITEM LEN S 15;
+    ITEM OUT C 48;
+    TABLE COORDS (0:95) S 15;
+    ITEM RR S 15;
+    ITEM CC S 15;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      LOCATE(SQ, NN, BYTE(TEXT, I, 1) : RR, CC);
+      COORDS(I) = RR;
+      COORDS(LEN + I) = CC;
+      END
+    OUT = ' ';
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BYTE(OUT, I, 1) = BYTE(SQ, COORDS(2 * I) * NN + COORDS(2 * I + 1), 1);
+    END
+
+  PROC DECRYPT (SQ, NN, TEXT, LEN : OUT);
+    BEGIN
+    ITEM SQ C 36;
+    ITEM NN S 15;
+    ITEM TEXT C 48;
+    ITEM LEN S 15;
+    ITEM OUT C 48;
+    TABLE COORDS (0:95) S 15;
+    ITEM RR S 15;
+    ITEM CC S 15;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      LOCATE(SQ, NN, BYTE(TEXT, I, 1) : RR, CC);
+      COORDS(2 * I) = RR;
+      COORDS(2 * I + 1) = CC;
+      END
+    OUT = ' ';
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BYTE(OUT, I, 1) = BYTE(SQ, COORDS(I) * NN + COORDS(LEN + I), 1);
+    END
+
+  PROC SHOW (SQ, NN, MSG, LEN);
+    BEGIN
+    ITEM SQ C 36;
+    ITEM NN S 15;
+    ITEM MSG C 48;
+    ITEM LEN S 15;
+    ITEM ENC C 48;
+    ITEM DEC C 48;
+    PUTA(SYSOUT, 'Using Polybius square:', 0);
+    ENDREC(SYSOUT);
+    FOR R : 0 BY 1 WHILE R < NN;
+      BEGIN
+      PUTA(SYSOUT, '[', 1);
+      FOR C : 0 BY 1 WHILE C < NN;
+        BEGIN
+        IF C > 0;
+          PUTA(SYSOUT, ', ', 2);
+        PUTA(SYSOUT, BYTE(SQ, R * NN + C, 1), 1);
+        END
+      PUTA(SYSOUT, ']', 1);
+      ENDREC(SYSOUT);
+      END
+    ENCRYPT(SQ, NN, MSG, LEN : ENC);
+    DECRYPT(SQ, NN, ENC, LEN : DEC);
+    PUTA(SYSOUT, 'Message:   ', 11);
+    PUTA(SYSOUT, MSG, LEN);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Encrypted: ', 11);
+    PUTA(SYSOUT, ENC, LEN);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Decrypted: ', 11);
+    PUTA(SYSOUT, DEC, LEN);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

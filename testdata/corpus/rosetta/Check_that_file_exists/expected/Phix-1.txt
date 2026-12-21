@@ -1,0 +1,6 @@
+file input.txt exists.
+directory docs exists.
+/input.txt does not exist.
+/docs does not exist.
+file /pagefile.sys exists.
+directory /Program Files (x86) exists.

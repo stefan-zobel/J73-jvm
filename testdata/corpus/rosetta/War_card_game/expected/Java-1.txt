@@ -1,0 +1,30 @@
+5H  7D  Player B takes the cards
+QS  4C  Player A takes the cards
+KS  4H  Player A takes the cards
+7S  7C      War!
+?   ?   Cards are face down
+2D  4D  Player B takes the cards
+3H  JC  Player B takes the cards
+JD  AH  Player B takes the cards
+8C  5S  Player A takes the cards
+TH  KH  Player B takes the cards
+9C  QD  Player B takes the cards
+3C  QH  Player B takes the cards
+JH  9H  Player A takes the cards
+7H  KC  Player B takes the cards
+9D  2C  Player A takes the cards
+AS  AD      War!
+?   ?   Cards are face down
+5C  QC  Player B takes the cards
+2S  9S  Player B takes the cards
+8D  KD  Player B takes the cards
+
+    ... many lines elided
+
+7S  9D  Player B takes the cards
+9H  2S  Player A takes the cards
+8D  KS  Player B takes the cards
+AH  AC      War!
+?   ?   Cards are face down
+2S  2H      War!
+Player B has won the game

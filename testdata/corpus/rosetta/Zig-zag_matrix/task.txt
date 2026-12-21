@@ -1,0 +1,2 @@
+Zig-zag matrix
+https://rosettacode.org/wiki/Zig-zag_matrix

@@ -1,0 +1,2 @@
+Maximum: 100000
+twin prime pairs below  100000: 1224

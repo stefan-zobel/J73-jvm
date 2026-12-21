@@ -1,0 +1,5 @@
+PROC PP(AA);
+  BEGIN
+  ITEM AA U;
+  ITEM BB U;
+  END

@@ -1,0 +1,6 @@
+     BLOCK GROUP;
+        BEGIN
+        ITEM FLAG B;
+        TABLE DATA(100);
+           ITEM POINT U;
+        END

@@ -1,0 +1,7 @@
+New    State  :H
+Tape position :1757
+-----------------------
+Program has finished
+Time taken 
+40:856
+47176870 steps taken

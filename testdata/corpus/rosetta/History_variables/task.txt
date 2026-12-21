@@ -1,0 +1,2 @@
+History variables
+https://rosettacode.org/wiki/History_variables

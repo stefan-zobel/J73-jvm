@@ -1,0 +1,68 @@
+START !COMPOOL ('J73IO');
+PROGRAM LEVENSHTEIN;
+BEGIN
+  SHOW('kitten', 'sitting');
+  SHOW('rosettacode', 'raisethysword');
+
+  PROC MIN (AA, BB) S 15;
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    IF AA < BB;
+      MIN = AA;
+    ELSE
+      MIN = BB;
+    END
+
+  "The number of characters of SS without its trailing blanks"
+  PROC LENGTH (SS) S 15;
+    BEGIN
+    ITEM SS C 20;
+    ITEM NN S 15;
+    NN = 20;
+    WHILE NN > 0;
+      BEGIN
+      IF BYTE(SS, NN - 1, 1) <> ' ';
+        EXIT;
+      NN = NN - 1;
+      END
+    LENGTH = NN;
+    END
+
+  "The edit distance of SS and TT; character I of a string is BYTE(.., I - 1, 1)"
+  PROC LEVENSHTEIN (SS, TT) S 15;
+    BEGIN
+    ITEM SS C 20;
+    ITEM TT C 20;
+    ITEM MM S 15;
+    ITEM NN S 15;
+    ITEM COST S 15;
+    TABLE DD (0:20, 0:20) S 15;
+    MM = LENGTH(SS);
+    NN = LENGTH(TT);
+    FOR I : 0 BY 1 WHILE I <= MM;
+      DD(I, 0) = I;
+    FOR J : 0 BY 1 WHILE J <= NN;
+      DD(0, J) = J;
+    FOR J : 1 BY 1 WHILE J <= NN;
+      FOR I : 1 BY 1 WHILE I <= MM;
+        BEGIN
+        IF BYTE(SS, I - 1, 1) = BYTE(TT, J - 1, 1);
+          COST = 0;
+        ELSE
+          COST = 1;
+        DD(I, J) = MIN(DD(I - 1, J) + 1, MIN(DD(I, J - 1) + 1, DD(I - 1, J - 1) + COST));
+        END
+    LEVENSHTEIN = DD(MM, NN);
+    END
+
+  PROC SHOW (SS, TT);
+    BEGIN
+    ITEM SS C 20;
+    ITEM TT C 20;
+    PUTA(SYSOUT, SS, 0); PUTA(SYSOUT, ' => ', 4); PUTA(SYSOUT, TT, 0); PUTA(SYSOUT, ': ', 2);
+    PUTI(SYSOUT, LEVENSHTEIN(SS, TT), 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

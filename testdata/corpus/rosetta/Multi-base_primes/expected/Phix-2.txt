@@ -1,0 +1,3 @@
+4 character numeric strings that are prime in 19 bases (0.0s):
+5 character numeric strings that are prime in 18 bases (0.8s):
+6 character numeric strings that are prime in 18 bases (12.3s):

@@ -1,0 +1,2 @@
+Succs: 312225   Fails: 687775   Total: 1000000  Success Rate: 31.2225%.
+Succs: 0        Fails: 1000000  Total: 1000000  Success Rate: 0.0%.

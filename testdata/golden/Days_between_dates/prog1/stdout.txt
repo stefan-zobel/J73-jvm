@@ -1,0 +1,7 @@
+Days between 1902-01-01 and 1968-12-25 is 24465 days
+Days between 2019-01-01 and 2019-01-02 is     1 days
+Days between 2019-01-02 and 2019-01-01 is    -1 days
+Days between 2019-01-01 and 2019-03-01 is    59 days
+Days between 2020-01-01 and 2020-03-01 is    60 days
+Days between 1995-11-21 and 1995-11-21 is     0 days
+Days between 2090-01-01 and 2098-12-25 is  3280 days

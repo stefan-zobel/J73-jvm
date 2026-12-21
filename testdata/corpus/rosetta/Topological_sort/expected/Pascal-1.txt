@@ -1,0 +1,5 @@
+success:
+ieee, dware, gtech, std, dw01, dw02, synopsys, std_cell_lib, ramlib, dw04, dw05,
+ dw07, dw03, dw06, des_system_lib
+
+circular dependency detected

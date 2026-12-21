@@ -1,0 +1,94 @@
+START !COMPOOL ('J73IO');
+PROGRAM CHERYL;
+BEGIN
+  "The candidates are filtered by the statements of Albert and Bernard:
+   Albert's month has no unique day, Bernard's day is then unique, and
+   Albert's month is then unique."
+  TABLE MONTHS (1:10) C 6 = 'May', 'May', 'May', 'June', 'June', 'July', 'July', 'August',
+    'August', 'August';
+  TABLE DAYS (1:10) S 15 = 15, 16, 19, 17, 18, 14, 16, 14, 15, 17;
+  TABLE ALIVE (1:10) B 1;
+  TABLE KEEP (1:10) B 1;
+  CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  ITEM CH C 1;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    ALIVE(I) = TRUE;
+  REPORT;
+  "the months of the dates with a unique day are out"
+  FOR I : 1 BY 1 WHILE I <= 10;
+    KEEP(I) = TRUE;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    IF DAYCOUNT(DAYS(I)) = 1;
+      FOR J : 1 BY 1 WHILE J <= 10;
+        IF MONTHS(J) = MONTHS(I);
+          KEEP(J) = FALSE;
+  APPLY;
+  REPORT;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    KEEP(I) = ALIVE(I) AND DAYCOUNT(DAYS(I)) = 1;
+  APPLY;
+  REPORT;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    KEEP(I) = ALIVE(I) AND MONTHCOUNT(MONTHS(I)) = 1;
+  APPLY;
+  REPORT;
+  FOR I : 1 BY 1 WHILE I <= 10;
+    IF ALIVE(I);
+      BEGIN
+      PUTA(SYSOUT, 'Cheryl''s birthday is ', 21);
+      FOR K : 0 BY 1 WHILE K < 6 AND BYTE(MONTHS(I), K, 1) <> ' ';
+        BEGIN
+        CH = BYTE(MONTHS(I), K, 1);
+        FOR L : 0 BY 1 WHILE L < 26;
+          IF BYTE(LOWER, L, 1) = CH;
+            CH = BYTE(UPPER, L, 1);
+        PUTA(SYSOUT, CH, 1);
+        END
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, DAYS(I), 0);
+      ENDREC(SYSOUT);
+      END
+
+  PROC APPLY;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= 10;
+      ALIVE(I) = ALIVE(I) AND KEEP(I);
+    END
+
+  PROC REPORT;
+    BEGIN
+    ITEM NN S 15;
+    NN = 0;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      IF ALIVE(I);
+        NN = NN + 1;
+    PUTA(SYSOUT, 'There are ', 10);
+    PUTI(SYSOUT, NN, 0);
+    PUTA(SYSOUT, ' candidates remaining.', 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC DAYCOUNT (DD) S 15;
+    BEGIN
+    ITEM DD S 15;
+    ITEM NN S 15;
+    NN = 0;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      IF ALIVE(I) AND DAYS(I) = DD;
+        NN = NN + 1;
+    DAYCOUNT = NN;
+    END
+
+  PROC MONTHCOUNT (MM) S 15;
+    BEGIN
+    ITEM MM C 6;
+    ITEM NN S 15;
+    NN = 0;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      IF ALIVE(I) AND MONTHS(I) = MM;
+        NN = NN + 1;
+    MONTHCOUNT = NN;
+    END
+END
+TERM

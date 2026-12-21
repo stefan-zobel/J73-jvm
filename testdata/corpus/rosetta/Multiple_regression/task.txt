@@ -1,0 +1,2 @@
+Multiple regression
+https://rosettacode.org/wiki/Multiple_regression

@@ -1,0 +1,14 @@
+Guess the number between 0 and 100: 50
+Your guess was too low.
+Try again: 75
+Your guess was too high.
+Try again: 63
+Your guess was too high.
+Try again: 57
+Your guess was too low.
+Try again: 60
+Your guess was too high.
+Try again: 58
+Your guess was too low.
+Try again: 59
+You guessed correctly!

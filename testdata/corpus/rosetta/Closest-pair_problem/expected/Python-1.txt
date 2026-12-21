@@ -1,0 +1,51 @@
+[(5+9j), (9+3j), (2+0j), (8+4j), (7+4j), (9+10j), (1+9j), (8+2j), 10j, (9+6j)]
+  bruteForceClosestPair: (1.0, ((8+4j), (7+4j)))
+            closestPair: (1.0, ((8+4j), (7+4j)))
+
+[(10+6j), (7+0j), (9+4j), (4+8j), (7+5j), (6+4j), (1+9j), (6+4j), (1+3j), (5+0j)]
+ bruteForceClosestPair: (0.0, ((6+4j), (6+4j)))
+           closestPair: (0.0, ((6+4j), (6+4j)))
+
+[(4+10j), (8+5j), (10+3j), (9+7j), (2+5j), (6+7j), (6+2j), (9+6j), (3+8j), (5+1j)]
+ bruteForceClosestPair: (1.0, ((9+7j), (9+6j)))
+           closestPair: (1.0, ((9+7j), (9+6j)))
+
+[(10+0j), (3+10j), (10+7j), (1+8j), (5+10j), (8+8j), (4+7j), (6+2j), (6+10j), (9+3j)]
+ bruteForceClosestPair: (1.0, ((5+10j), (6+10j)))
+           closestPair: (1.0, ((5+10j), (6+10j)))
+
+[(3+7j), (5+3j), 0j, (2+9j), (2+5j), (9+6j), (5+9j), (4+3j), (3+8j), (8+7j)]
+ bruteForceClosestPair: (1.0, ((3+7j), (3+8j)))
+           closestPair: (1.0, ((4+3j), (5+3j)))
+
+[(4+3j), (10+9j), (2+7j), (7+8j), 0j, (3+10j), (10+2j), (7+10j), (7+3j), (1+4j)]
+ bruteForceClosestPair: (2.0, ((7+8j), (7+10j)))
+           closestPair: (2.0, ((7+8j), (7+10j)))
+
+[(9+2j), (9+8j), (6+4j), (7+0j), (10+2j), (10+0j), (2+7j), (10+7j), (9+2j), (1+5j)]
+ bruteForceClosestPair: (0.0, ((9+2j), (9+2j)))
+           closestPair: (0.0, ((9+2j), (9+2j)))
+
+[(3+3j), (8+2j), (4+0j), (1+1j), (9+10j), (5+0j), (2+3j), 5j, (5+0j), (7+0j)]
+ bruteForceClosestPair: (0.0, ((5+0j), (5+0j)))
+           closestPair: (0.0, ((5+0j), (5+0j)))
+
+[(1+5j), (8+3j), (8+10j), (6+8j), (10+9j), (2+0j), (2+7j), (8+7j), (8+4j), (1+2j)]
+ bruteForceClosestPair: (1.0, ((8+3j), (8+4j)))
+           closestPair: (1.0, ((8+3j), (8+4j)))
+
+[(8+4j), (8+6j), (8+0j), 0j, (10+7j), (10+6j), 6j, (1+3j), (1+8j), (6+9j)]
+ bruteForceClosestPair: (1.0, ((10+7j), (10+6j)))
+           closestPair: (1.0, ((10+7j), (10+6j)))
+
+[(6+8j), (10+1j), 3j, (7+9j), (4+10j), (4+7j), (5+7j), (6+10j), (4+7j), (2+4j)]
+ bruteForceClosestPair: (0.0, ((4+7j), (4+7j)))
+           closestPair: (0.0, ((4+7j), (4+7j)))
+
+
+Time for bruteForceClosestPair 4.57953371169
+Time for closestPair 0.122539596513
+Time for bruteForceClosestPair 5.13221177552
+Time for closestPair 0.124602707886
+Time for bruteForceClosestPair 4.83609397284
+Time for closestPair 0.119326618327

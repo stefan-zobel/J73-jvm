@@ -1,0 +1,9 @@
+Interim list: [81, 243, 14, 25, 49, 123, 69, 17]
+Interim list: [81, 243, 25, 49, 123, 69, 31]
+Interim list: [81, 243, 49, 123, 69, 56]
+Interim list: [81, 243, 123, 69, 105]
+Interim list: [243, 123, 105, 150]
+Interim list: [243, 150, 228]
+Interim list: [243, 378]
+Interim list: [621]
+(list, addleastreduce!(copy(list))) = ([6, 81, 243, 14, 25, 49, 123, 69, 11], [621])

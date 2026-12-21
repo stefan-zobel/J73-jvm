@@ -1,0 +1,2 @@
+Greedy algorithm for Egyptian fractions
+https://rosettacode.org/wiki/Greedy_algorithm_for_Egyptian_fractions

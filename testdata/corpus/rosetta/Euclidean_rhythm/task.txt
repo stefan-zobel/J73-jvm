@@ -1,0 +1,2 @@
+Euclidean rhythm
+https://rosettacode.org/wiki/Euclidean_rhythm

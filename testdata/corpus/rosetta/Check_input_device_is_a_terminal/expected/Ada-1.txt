@@ -1,0 +1,4 @@
+$ ./test_tty 
+stdin is a tty.
+$ ./test_tty < /dev/null
+stdin is not a tty.

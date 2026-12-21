@@ -1,0 +1,17 @@
+START !COMPOOL ('J73IO');
+PROGRAM CONCATENATION;
+BEGIN
+  "J73 has no concatenation operator; a string is joined to another by assigning to a
+   substring of a longer string with the BYTE pseudo-variable (6.1, 6.3.4)."
+  ITEM SS C 5 = 'hello';
+  ITEM S1 C 13;
+
+  PUTA(SYSOUT, SS, 5);
+  PUTA(SYSOUT, ' literal', 8);
+  ENDREC(SYSOUT);
+  S1 = SS;
+  BYTE(S1, 5, 8) = ' literal';
+  PUTA(SYSOUT, S1, 13);
+  ENDREC(SYSOUT);
+END
+TERM

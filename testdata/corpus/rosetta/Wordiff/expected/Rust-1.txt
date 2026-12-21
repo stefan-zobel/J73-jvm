@@ -1,0 +1,27 @@
+Please enter the player's name for player 1: Dick
+
+Please enter the player's name for player 2: Jane
+
+The first word is: win
+Dick, enter your word: wine
+You entered wine.
+Jane, enter your word: pine
+You entered pine.
+Dick, enter your word: pint
+You entered pint.
+Jane, enter your word: lint
+You entered lint.
+Dick, enter your word: line
+You entered line.
+Jane, enter your word: tine
+You entered tine.
+Dick, enter your word: tint
+You entered tint.
+Jane, enter your word: stint
+You entered stint.
+Dick, enter your word: stunt
+You entered stunt.
+Jane, enter your word: stump
+You entered stump.
+You have lost the game, Jane.
+You could have entered: ["stung", "shunt", "stunk", "stun"]

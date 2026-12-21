@@ -1,0 +1,2 @@
+Schieber-Vishkin algorithm
+https://rosettacode.org/wiki/Schieber-Vishkin_algorithm

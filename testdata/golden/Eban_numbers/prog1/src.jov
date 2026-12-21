@@ -1,0 +1,89 @@
+START !COMPOOL ('J73IO');
+PROGRAM EBAN;
+BEGIN
+  "Eban numbers have no letter e in their English name. Within each group of three digits only
+   0, 2, 4, 6 and 30 to 66 with such last digits qualify; beyond the shown intervals the count
+   is computed from the number of digits."
+  TABLE STARTS (1:7) S 31 = 2, 1000, 2, 2, 2, 2, 2;
+  TABLE ENDS (1:7) S 31 = 1000, 4000, 10000, 1000000, 10000000, 100000000, 1000000000;
+  TABLE SHOWN (1:7) B 1 = TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE;
+  ITEM COUNT S 31;
+  ITEM P10 S 15;
+  ITEM VV S 31;
+  ITEM NN S 15;
+  ITEM BB S 31;
+  ITEM MM S 31;
+  ITEM TT S 31;
+  ITEM RR S 31;
+  ITEM II S 31;
+
+  FOR K : 1 BY 1 WHILE K <= 7;
+    BEGIN
+    IF STARTS(K) = 2;
+      BEGIN
+      PUTA(SYSOUT, 'eban numbers up to and including ', 33);
+      PUTI(SYSOUT, ENDS(K), 0);
+      PUTA(SYSOUT, ':', 1);
+      END
+    ELSE
+      BEGIN
+      PUTA(SYSOUT, 'eban numbers between ', 21);
+      PUTI(SYSOUT, STARTS(K), 0);
+      PUTA(SYSOUT, ' and ', 5);
+      PUTI(SYSOUT, ENDS(K), 0);
+      PUTA(SYSOUT, ' (inclusive)', 12);
+      END
+    ENDREC(SYSOUT);
+    IF NOT SHOWN(K);
+      BEGIN
+      P10 = 0;
+      VV = ENDS(K);
+      WHILE VV > P10;
+        BEGIN
+        P10 = P10 + 1;
+        VV = VV / 10;
+        END
+      NN = P10 - P10 / 3;
+      PUTA(SYSOUT, 'count = ', 8);
+      PUTI(SYSOUT, 5 ** (NN / 2) * 4 ** ((NN + 1) / 2) - 1, 0);
+      ENDREC(SYSOUT);
+      END
+    ELSE
+      BEGIN
+      COUNT = 0;
+      FOR II : STARTS(K) BY 2 WHILE II <= ENDS(K);
+        BEGIN
+        BB = II / 1000000000;
+        RR = II MOD 1000000000;
+        MM = RR / 1000000;
+        RR = II MOD 1000000;
+        TT = RR / 1000;
+        RR = RR MOD 1000;
+        IF MM >= 30 AND MM <= 66;
+          MM = MM MOD 10;
+        IF TT >= 30 AND TT <= 66;
+          TT = TT MOD 10;
+        IF RR >= 30 AND RR <= 66;
+          RR = RR MOD 10;
+        IF EBANGROUP(BB) AND EBANGROUP(MM) AND EBANGROUP(TT) AND EBANGROUP(RR);
+          BEGIN
+          PUTI(SYSOUT, II, 0);
+          PUTX(SYSOUT, 1);
+          COUNT = COUNT + 1;
+          END
+        END
+      ENDREC(SYSOUT);
+      PUTA(SYSOUT, 'count = ', 8);
+      PUTI(SYSOUT, COUNT, 0);
+      ENDREC(SYSOUT);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  PROC EBANGROUP(GG) B 1;
+    BEGIN
+    ITEM GG S 31;
+    EBANGROUP = GG = 0 OR GG = 2 OR GG = 4 OR GG = 6;
+    END
+END
+TERM

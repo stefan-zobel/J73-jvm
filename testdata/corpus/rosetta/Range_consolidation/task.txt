@@ -1,0 +1,2 @@
+Range consolidation
+https://rosettacode.org/wiki/Range_consolidation

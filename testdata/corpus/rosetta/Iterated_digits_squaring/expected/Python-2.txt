@@ -1,0 +1,11 @@
+8 digits: 14255667 numbers produce 1 and 85744333 numbers produce 89
+Time ~= 0.023 secs
+
+11 digits: 15091199357 numbers produce 1 and 84908800643 numbers produce 89
+Time ~= 0.173 secs
+
+14 digits: 13770853279685 numbers produce 1 and 86229146720315 numbers produce 89
+Time ~= 1.023 secs
+
+17 digits: 12024696404768025 numbers produce 1 and 87975303595231975 numbers produce 89
+Time ~= 4.385 secs

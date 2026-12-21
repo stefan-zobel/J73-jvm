@@ -1,0 +1,63 @@
+START !COMPOOL ('J73IO');
+PROGRAM MOVETOFRONT;
+BEGIN
+  "Move-to-front encoding and decoding over the alphabet a to z. The symbol table is a string
+   that the procedure FRONT rearranges in place: the characters before the chosen one move one
+   place right, as the substring after the first place (6.1)."
+  TABLE WORDS (1:3) C 12 = 'broood', 'bananaaa', 'hiphophiphop';
+  TABLE SIZES (1:3) S 15 = 6, 8, 12;
+  TABLE CODES (1:12) S 15;
+  ITEM ALPHABET C 26;
+  ITEM DECODED C 12;
+
+  FOR W : 1 BY 1 WHILE W <= 3;
+    BEGIN
+    PUTA(SYSOUT, WORDS(W), SIZES(W));
+    PUTA(SYSOUT, ' -> ', 4);
+    ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
+    FOR K : 0 BY 1 WHILE K < SIZES(W);
+      BEGIN
+      CODES(K + 1) = INDEXOF(BYTE(WORDS(W), K, 1));
+      FRONT(CODES(K + 1));
+      PUTI(SYSOUT, CODES(K + 1), 0);
+      PUTX(SYSOUT, 1);
+      END
+    PUTA(SYSOUT, '-> ', 3);
+    ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
+    FOR K : 0 BY 1 WHILE K < SIZES(W);
+      BEGIN
+      BYTE(DECODED, K, 1) = BYTE(ALPHABET, CODES(K + 1), 1);
+      FRONT(CODES(K + 1));
+      END
+    PUTA(SYSOUT, DECODED, SIZES(W));
+    IF BYTE(DECODED, 0, SIZES(W)) = BYTE(WORDS(W), 0, SIZES(W));
+      PUTA(SYSOUT, ' ok', 3);
+    ELSE
+      PUTA(SYSOUT, ' fail', 5);
+    ENDREC(SYSOUT);
+    END
+
+  "The place, counted from 0, of CHAR in the symbol table."
+  PROC INDEXOF(CHAR) S 15;
+  BEGIN
+    ITEM CHAR C 1;
+    INDEXOF = -1;
+    FOR K : 25 BY -1 WHILE K >= 0;
+      IF BYTE(ALPHABET, K, 1) = CHAR;
+        INDEXOF = K;
+  END
+
+  "Moves the character at PLACE to the front of the symbol table."
+  PROC FRONT(PLACE);
+  BEGIN
+    ITEM PLACE S 15;
+    ITEM CHAR C 1;
+    IF PLACE > 0;
+      BEGIN
+      CHAR = BYTE(ALPHABET, PLACE, 1);
+      BYTE(ALPHABET, 1, PLACE) = BYTE(ALPHABET, 0, PLACE);
+      BYTE(ALPHABET, 0, 1) = CHAR;
+      END
+  END
+END
+TERM

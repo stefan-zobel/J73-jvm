@@ -1,0 +1,91 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHA1;
+BEGIN
+  "SHA-1 (FIPS 180-4) from scratch. The 32-bit words and their operations
+   come from the copy file WORD32.jov, the padding from DIGEST.jov."
+  TABLE TEXTS (1:4) C 56 = 'Rosetta Code', ' ', 'abc',
+    'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq';
+  TABLE LENS (1:4) S 15 = 12, 0, 3, 56;
+  TABLE MSG (0:1087) U 8;
+  ITEM MLEN S 15;
+  TABLE DIG (0:31) U 8;
+  TABLE HH (0:4) B 32;
+  FOR X : 1 BY 1 WHILE X <= 5;
+    BEGIN
+    IF X <= 4;
+      SETTEXT(TEXTS(X), LENS(X));
+    ELSE
+      BEGIN
+      "one thousand times the letter a"
+      FOR I : 0 BY 1 WHILE I < 1000;
+        MSG(I) = 97;
+      MLEN = 1000;
+      END
+    SHA1MSG;
+    FOR I : 0 BY 1 WHILE I <= 4;
+      PUTWORDHEX(HH(I));
+    PUTA(SYSOUT, '  "', 3);
+    IF X <= 4;
+      PUTA(SYSOUT, TEXTS(X), LENS(X));
+    ELSE
+      PUTA(SYSOUT, 'a x 1000', 8);
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+
+  "HH(0:4): the SHA-1 digest of MSG"
+  PROC SHA1MSG;
+    BEGIN
+    CONSTANT TABLE KK (0:3) B 32 = 4B'5A827999', 4B'6ED9EBA1', 4B'8F1BBCDC', 4B'CA62C1D6';
+    CONSTANT TABLE HINIT (0:4) B 32 =
+      4B'67452301', 4B'EFCDAB89', 4B'98BADCFE', 4B'10325476', 4B'C3D2E1F0';
+    TABLE WW (0:79) B 32;
+    ITEM AA B 32;
+    ITEM BB B 32;
+    ITEM CC B 32;
+    ITEM DD B 32;
+    ITEM EE B 32;
+    ITEM FF B 32;
+    ITEM TEMP B 32;
+    PADMSG(TRUE);
+    FOR I : 0 BY 1 WHILE I <= 4;
+      HH(I) = HINIT(I);
+    FOR Q : 0 BY 64 WHILE Q < MLEN;
+      BEGIN
+      FOR T : 0 BY 1 WHILE T <= 15;
+        WW(T) = WBYTES(MSG(Q + 4 * T), MSG(Q + 4 * T + 1), MSG(Q + 4 * T + 2), MSG(Q + 4 * T + 3));
+      FOR T : 16 BY 1 WHILE T <= 79;
+        WW(T) = WROTL(WW(T - 3) XOR WW(T - 8) XOR WW(T - 14) XOR WW(T - 16), 1);
+      AA = HH(0);
+      BB = HH(1);
+      CC = HH(2);
+      DD = HH(3);
+      EE = HH(4);
+      FOR T : 0 BY 1 WHILE T <= 79;
+        BEGIN
+        IF T < 20;
+          FF = (BB AND CC) OR ((NOT BB) AND DD);
+        ELSE IF T < 40;
+          FF = BB XOR CC XOR DD;
+        ELSE IF T < 60;
+          FF = (BB AND CC) OR (BB AND DD) OR (CC AND DD);
+        ELSE
+          FF = BB XOR CC XOR DD;
+        TEMP = WADD(WADD(WADD(WROTL(AA, 5), FF), WADD(EE, KK(T / 20))), WW(T));
+        EE = DD;
+        DD = CC;
+        CC = WROTL(BB, 30);
+        BB = AA;
+        AA = TEMP;
+        END
+      HH(0) = WADD(HH(0), AA);
+      HH(1) = WADD(HH(1), BB);
+      HH(2) = WADD(HH(2), CC);
+      HH(3) = WADD(HH(3), DD);
+      HH(4) = WADD(HH(4), EE);
+      END
+    END
+  !COPY 'WORD32.jov';
+  !COPY 'DIGEST.jov';
+END
+TERM

@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM SEMIPRIME;
+BEGIN
+  "The semiprimes below 100 and between 1670 and 1690: numbers with exactly one factor up to
+   their square root that is not repeated in the cofactor."
+  PUTA(SYSOUT, 'semi primes below 100:', 0);
+  ENDREC(SYSOUT);
+  PUTX(SYSOUT, 3);
+  FOR I : 1 BY 1 WHILE I <= 99;
+    IF SEMIPRIME(I);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, I, 0);
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'semi primes between 1670 and 1690: ', 35);
+  FOR I : 1670 BY 1 WHILE I <= 1690;
+    IF SEMIPRIME(I);
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      PUTX(SYSOUT, 1);
+      END
+  ENDREC(SYSOUT);
+
+  PROC SEMIPRIME(NN) B 1;
+  BEGIN
+    ITEM NN S 15;
+    ITEM FACTORS S 15;
+    FACTORS = 0;
+    FOR F : 2 BY 1 WHILE F * F <= NN AND FACTORS < 2;
+      IF NN MOD F = 0;
+        BEGIN
+        FACTORS = FACTORS + 1;
+        IF NN <> F * F AND (NN / F) MOD F = 0;
+          FACTORS = FACTORS + 1;
+        END
+    SEMIPRIME = FACTORS = 1;
+  END
+END
+TERM

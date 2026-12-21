@@ -1,0 +1,2 @@
+Specific char counts in the 3 words: [2, 1, 0]
+Nonspecific char counts in the 3 words: [5, 5, 9]

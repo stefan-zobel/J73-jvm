@@ -1,0 +1,20 @@
+Primorial : 2
+Primorial : 6
+Primorial : 30
+Primorial : 210
+Primorial : 2310
+Primorial : 30030
+Primorial : 510510
+Primorial : 9699690
+Primorial : 223092870
+Primorial : 6469693230
+Digits of primorial 10 : 10
+Digits of primorial 100 : 220
+Digits of primorial 1_000 : 3393
+Digits of primorial 10_000 : 45337
+Digits of primorial 100_000 : 563921
+Digits of primorial 1_000_000 : 6722809
+
+real	0m19.448s
+user	1m2.306s
+sys	0m0.054s

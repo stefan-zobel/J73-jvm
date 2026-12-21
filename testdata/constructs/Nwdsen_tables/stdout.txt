@@ -1,0 +1,4 @@
+serial: NWDSEN 3, entry 96 bits, table 12 words
+parallel: NWDSEN 2, table 8 words
+tight: entry 4 bits
+specified: NWDSEN 2, table 6 words, 24 bytes

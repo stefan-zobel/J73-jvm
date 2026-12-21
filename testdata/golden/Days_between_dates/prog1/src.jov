@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM DAYSBETWEEN;
+BEGIN
+  "The number of days between two dates, as the difference of their day numbers in the
+   Gregorian calendar; a day number needs more than 16 bits"
+  CONSTANT TABLE FROMDATES (1:7) C 10 = '1902-01-01', '2019-01-01', '2019-01-02', '2019-01-01',
+    '2020-01-01', '1995-11-21', '2090-01-01';
+  CONSTANT TABLE TODATES (1:7) C 10 = '1968-12-25', '2019-01-02', '2019-01-01', '2019-03-01',
+    '2020-03-01', '1995-11-21', '2098-12-25';
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    PUTA(SYSOUT, 'Days between ', 13);
+    PUTA(SYSOUT, FROMDATES(I), 10);
+    PUTA(SYSOUT, ' and ', 5);
+    PUTA(SYSOUT, TODATES(I), 10);
+    PUTA(SYSOUT, ' is ', 4);
+    PUTI(SYSOUT, DAYNUMBER(TODATES(I)) - DAYNUMBER(FROMDATES(I)), 5);
+    PUTA(SYSOUT, ' days', 5);
+    ENDREC(SYSOUT);
+    END
+
+  PROC DAYNUMBER(DATE) S 31;
+    BEGIN
+    ITEM DATE C 10;
+    ITEM YY S 31;
+    ITEM MM S 31;
+    ITEM DD S 31;
+    ITEM NN S 31;
+    ITEM WW S 31;
+    YY = NUMBER(BYTE(DATE, 0, 4));
+    MM = NUMBER(BYTE(DATE, 5, 2));
+    DD = NUMBER(BYTE(DATE, 8, 2));
+    NN = (MM + 9) - ((MM + 9) / 12) * 12;
+    WW = YY - NN / 10;
+    DAYNUMBER = 365 * WW + WW / 4 - WW / 100 + WW / 400 + (NN * 306 + 5) / 10 + (DD - 1);
+    END
+
+  "The value of the decimal digits at the start of TXT; BYTE gives a string as long as its
+   argument, padded with blanks (6.3.4)"
+  PROC NUMBER(TXT) S 31;
+    BEGIN
+    ITEM TXT C 10;
+    ITEM VV S 31;
+    ITEM CH C 1;
+    VV = 0;
+    FOR I : 0 BY 1 WHILE I < 10;
+      BEGIN
+      CH = BYTE(TXT, I, 1);
+      IF CH >= '0' AND CH <= '9';
+        VV = VV * 10 + DIGIT(CH);
+      END
+    NUMBER = VV;
+    END
+
+  PROC DIGIT(CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    ITEM VV S 15;
+    CONSTANT ITEM DIGITS C 10 = '0123456789';
+    VV = 0;
+    FOR J : 0 BY 1 WHILE J < 10;
+      IF BYTE(DIGITS, J, 1) = CH;
+        VV = J;
+    DIGIT = VV;
+    END
+END
+TERM

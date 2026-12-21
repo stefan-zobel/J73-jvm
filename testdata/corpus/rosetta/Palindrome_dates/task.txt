@@ -1,0 +1,2 @@
+Palindrome dates
+https://rosettacode.org/wiki/Palindrome_dates

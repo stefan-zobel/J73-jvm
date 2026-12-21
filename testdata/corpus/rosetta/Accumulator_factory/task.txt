@@ -1,0 +1,2 @@
+Accumulator factory
+https://rosettacode.org/wiki/Accumulator_factory

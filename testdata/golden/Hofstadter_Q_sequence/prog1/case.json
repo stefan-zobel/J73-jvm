@@ -1,0 +1,10 @@
+{
+ "task": "Hofstadter Q sequence",
+ "url": "https://rosettacode.org/wiki/Hofstadter_Q_sequence",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Hofstadter_Q_sequence/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte; the table of 100000 S 31 items exceeds MAXTABLESIZE of the 16-bit machines, so the program runs under j73-32 only"
+}

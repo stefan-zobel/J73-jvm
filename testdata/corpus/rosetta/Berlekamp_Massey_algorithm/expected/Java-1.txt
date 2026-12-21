@@ -1,0 +1,5 @@
+Berekamp-Massey coefficients: [1, 1] (lowest to highest degree)
+The connection polynomial is x + 1 having degree 1
+
+Terms indexed 35 to 40 from the Fibonacci sequence modulo 100:
+65 52 17 69 86 55 

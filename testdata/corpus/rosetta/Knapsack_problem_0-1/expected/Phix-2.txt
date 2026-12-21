@@ -1,0 +1,1 @@
+Value 1030, weight 396 [1216430 attempts, 0.84s]:

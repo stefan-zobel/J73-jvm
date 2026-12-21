@@ -1,0 +1,6 @@
+"re-rolling..."
+"re-rolling..."
+The 6 attributes generated are:
+strength 14, dexterity 15, constitution 17, intelligence 9, wisdom 13, and charisma 18.
+
+Their sum is 86 and 3 of them are >=15

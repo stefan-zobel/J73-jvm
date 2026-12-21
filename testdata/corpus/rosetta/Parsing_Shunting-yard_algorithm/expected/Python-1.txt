@@ -1,0 +1,27 @@
+For infix expression: '3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3'
+
+TOKEN         ACTION                RPN OUTPUT         OP STACK            NOTES            
+3     Add number to output   3                                                              
++     Push op token to stack 3                         +                                    
+4     Add number to output   3 4                       +                                    
+*     Push op token to stack 3 4                       + *                                  
+2     Add number to output   3 4 2                     + *                                  
+/     (Pop op)               3 4 2 *                   +        Pop ops from stack to output
+      Push op token to stack 3 4 2 *                   + /                                  
+(     Push op token to stack 3 4 2 *                   + / (                                
+1     Add number to output   3 4 2 * 1                 + / (                                
+-     Push op token to stack 3 4 2 * 1                 + / ( -                              
+5     Add number to output   3 4 2 * 1 5               + / ( -                              
+)     (Pop op)               3 4 2 * 1 5 -             + / (    Pop ops from stack to output
+      (Pop & discard "(")    3 4 2 * 1 5 -             + /                                  
+      Discard ")"            3 4 2 * 1 5 -             + /                                  
+^     Push op token to stack 3 4 2 * 1 5 -             + / ^                                
+2     Add number to output   3 4 2 * 1 5 - 2           + / ^                                
+^     Push op token to stack 3 4 2 * 1 5 - 2           + / ^ ^                              
+3     Add number to output   3 4 2 * 1 5 - 2 3         + / ^ ^                              
+      (Pop op)               3 4 2 * 1 5 - 2 3 ^       + / ^    Drain stack to output       
+      (Pop op)               3 4 2 * 1 5 - 2 3 ^ ^     + /                                  
+      (Pop op)               3 4 2 * 1 5 - 2 3 ^ ^ /   +                                    
+      (Pop op)               3 4 2 * 1 5 - 2 3 ^ ^ / +                                      
+
+ The final output RPN is: '3 4 2 * 1 5 - 2 3 ^ ^ / +'

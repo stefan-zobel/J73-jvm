@@ -1,0 +1,5 @@
+ITEM NUMBER U 32;
+
+ITEM NAME C 4;
+
+NAME + (* C 4 *)  (( * B 32 * )  (NUMBER));

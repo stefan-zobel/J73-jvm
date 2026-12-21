@@ -1,0 +1,9 @@
+The original array is       : [1, 4, 17, 8, -21, 6, -11, -2, 18, 31]
+
+Filtering to a new array    :-
+The even numbers are        : [4, 8, 6, -2, 18]
+The original array is still : [1, 4, 17, 8, -21, 6, -11, -2, 18, 31]
+
+After a destructive filter  :-
+The even numbers are        : [4, 8, 6, -2, 18]
+The original array is now   : [1, 17, -21, -11, 31]

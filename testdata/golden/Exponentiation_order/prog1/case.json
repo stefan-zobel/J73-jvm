@@ -1,0 +1,10 @@
+{
+ "task": "Exponentiation order",
+ "url": "https://rosettacode.org/wiki/Exponentiation_order",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Exponentiation_order/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; the first line differs from the CLU output: in J73 the exponentiation operator associates to the left (<integer-factor> ::= <integer-factor> ** <integer-primary>, 5.1.1), so 5**3**2 = (5**3)**2 = 15625, where CLU associates to the right; 5**(3**2) = 1953125 exceeds the integer literals of the 16-bit machines (S 15), so the program runs under j73-32 only"
+}

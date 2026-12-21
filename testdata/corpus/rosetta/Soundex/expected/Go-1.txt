@@ -1,0 +1,13 @@
+soundex Robert = R163
+soundex Rupert = R163
+soundex Rubin = R150
+soundex ashcroft = A261
+soundex ashcraft = A261
+soundex moses = M220
+soundex O'Mally = O540
+soundex d jay = D200
+soundex R2-D2 = R300
+"12p2" fail. initial character must be a letter
+"naïve" fail. non-ASCII letters unsupported
+"" fail. no letters present
+"bump   " fail. ASCII control characters disallowed

@@ -1,0 +1,8 @@
+Levenshtein minimum edit distances:
+
+('rosettacode', 'raisethysword') -> 8
+('raisethysword', 'rosettacode') -> 8
+           ('kitten', 'sitting') -> 3
+           ('sitting', 'kitten') -> 3
+          ('saturday', 'sunday') -> 3
+          ('sunday', 'saturday') -> 3

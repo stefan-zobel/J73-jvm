@@ -1,0 +1,2 @@
+% LD_LIBRARY_PATH=. ./hailtest
+Longest sequence at 77031, length 351

@@ -1,0 +1,20 @@
+M1 is not prime
+M2 is prime
+M3 is prime
+M4 is not prime
+M5 is prime
+M6 is not prime
+M7 is prime
+M8 is not prime
+M9 is not prime
+M10 is not prime
+M11 is not prime, has factor 23
+M12 is not prime
+M13 is prime
+M14 is not prime
+...
+M47 is not prime, has factor 2351
+M48 is not prime
+M49 is not prime
+M50 is not prime
+M929 is not prime, has factor 13007

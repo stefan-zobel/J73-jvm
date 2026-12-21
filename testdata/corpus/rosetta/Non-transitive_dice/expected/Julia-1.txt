@@ -1,0 +1,76 @@
+All possible 1..3 3-sided dice
+  Created 27 dice
+  Remove duplicate with same bag of numbers on different faces
+   Return 10 filtered dice
+
+  Unique sorted non_transitive length-3 combinations found: 0
+
+  ====
+
+  Unique sorted non_transitive length-4 combinations found: 0
+
+  ====
+  0.762201 seconds (1.72 M allocations: 89.509 MiB, 1.65% gc time)
+
+All possible 1..4 4-sided dice
+  Created 256 dice
+  Remove duplicate with same bag of numbers on different faces
+   Return 35 filtered dice
+
+  Unique sorted non_transitive length-3 combinations found: 1
+
+     Die("D 170", [1, 3, 3, 3]),
+     Die("D 215", [2, 2, 2, 4])]
+     Die("D 242", [1, 1, 4, 4])]
+
+  More verbose comparison of last non_transitive result:
+ D 170 > D 215, D 215 > D 242, D 170 < D 242
+
+  ====
+
+  Unique sorted non_transitive length-4 combinations found: 1
+
+     Die("D 167", [2, 2, 3, 3]),
+     Die("D 170", [1, 3, 3, 3]),
+     Die("D 215", [2, 2, 2, 4])]
+     Die("D 242", [1, 1, 4, 4])]
+
+  More verbose comparison of last non_transitive result:
+ D 167 < D 170, D 170 > D 215, D 215 > D 242, D 167 = D 242
+
+  ====
+  1.075354 seconds (8.15 M allocations: 1.075 GiB, 11.05% gc time)
+
+All possible 1..5 5-sided dice
+  Created 3125 dice
+  Remove duplicate with same bag of numbers on different faces
+   Return 126 filtered dice
+
+  Unique sorted non_transitive length-3 combinations found: 674
+  Only printing last example for brevity
+     Die("D 2938", [2, 3, 3, 4, 5]),
+     Die("D 3058", [2, 2, 3, 5, 5])]
+     Die("D 3082", [1, 2, 4, 5, 5])]
+
+  More verbose comparison of last non_transitive result:
+ D 2938 > D 3058, D 3058 > D 3082, D 2938 < D 3082
+
+  ====
+  2.422382 seconds (11.51 M allocations: 2.834 GiB, 18.87% gc time)
+
+All possible 1..6 6-sided dice
+  Created 46656 dice
+  Remove duplicate with same bag of numbers on different faces
+   Return 462 filtered dice
+
+  Unique sorted non_transitive length-3 combinations found: 40666
+  Only printing last example for brevity
+     Die("D 35727", [2, 3, 3, 4, 4, 5]),
+     Die("D 41991", [2, 3, 3, 3, 3, 6])]
+     Die("D 46484", [1, 2, 2, 6, 6, 6])]
+
+  More verbose comparison of last non_transitive result:
+ D 35727 > D 41991, D 41991 > D 46484, D 35727 < D 46484
+
+  ====
+123.182432 seconds (553.51 M allocations: 392.013 GiB, 17.02% gc time

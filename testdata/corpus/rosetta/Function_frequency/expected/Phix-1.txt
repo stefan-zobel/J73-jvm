@@ -1,0 +1,11 @@
+{1253,"length"}
+{655,"and_bits"}
+{354,"append"}
+{308,"find"}
+{163,"or_bits"}
+{158,"repeat"}
+{154,"SetField"}
+{136,"sprintf"}
+{119,"equal"}
+{105,"sequence"}
+{90,"platform"}

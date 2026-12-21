@@ -1,0 +1,13 @@
+running 5 tests
+integer: [-6, -1], [1, 8]
+disjoint: [1, 2], [3, 4]
+single: [1.1, 2.2]
+touching: [6.1, 8.3]
+overlap: [-2, -1], [1, 2], [3, 10]
+test tests::integer ... ok
+test tests::disjoint ... ok
+test tests::single ... ok
+test tests::touching ... ok
+test tests::overlap ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

@@ -1,0 +1,7 @@
+For 8 cards, there are  3 shuffles needed.
+For 24 cards, there are  11 shuffles needed.
+For 52 cards, there are  8 shuffles needed.
+For 100 cards, there are  30 shuffles needed.
+For 1020 cards, there are  1018 shuffles needed.
+For 1024 cards, there are  10 shuffles needed.
+For 10000 cards, there are  300 shuffles needed.

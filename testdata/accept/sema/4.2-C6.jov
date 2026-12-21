@@ -1,0 +1,3 @@
+TABLE TT(2) U;
+FOR I : TT;
+  ;

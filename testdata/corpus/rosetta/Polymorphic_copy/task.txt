@@ -1,0 +1,2 @@
+Polymorphic copy
+https://rosettacode.org/wiki/Polymorphic_copy

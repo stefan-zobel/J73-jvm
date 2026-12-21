@@ -1,0 +1,9 @@
+(in window 1)
+$ wren one_instance_running.wren
+4.99999995e+15
+$
+
+(in window2, started before the first instance completes)
+$ wren one_instance_running.wren
+An instance is already running.
+$

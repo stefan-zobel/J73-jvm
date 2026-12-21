@@ -1,0 +1,2 @@
+Random sentence from book
+https://rosettacode.org/wiki/Random_sentence_from_book

@@ -1,0 +1,10 @@
+julia> length(res[:,1])
+158
+
+julia> res[1:5,:]
+5x2 String Array:
+ "able"  "elba"
+ "abut"  "tuba"
+ "ac"    "ca"  
+ "ah"    "ha"  
+ "al"    "la"  

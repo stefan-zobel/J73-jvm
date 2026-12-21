@@ -1,0 +1,2 @@
+Find square difference
+https://rosettacode.org/wiki/Find_square_difference

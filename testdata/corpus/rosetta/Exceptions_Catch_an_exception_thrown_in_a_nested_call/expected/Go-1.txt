@@ -1,0 +1,33 @@
+main: start
+  foo: start
+    try: start
+      bar: start
+        baz: start
+        baz: panicking with execption U0
+            _func_001: Panic mode!
+            _func_001: handling exception
+              _func_002: U0 handled
+            _func_001: panic over
+    try: start
+      bar: start
+        baz: start
+        baz: panicking with execption U1
+            _func_001: Panic mode!
+            _func_001: can't recover this one!
+panic: (main.exception) (0x468040,0xf8400273c0) [recovered]
+        panic: (main.exception) (0x468040,0xf8400273c0)
+
+goroutine 1 [running]:
+main._func_001(0x2af727232f20, 0x2af727232100, 0x2af727232fb8, 0x2af727232e70)
+        t.go:52 +0x1d9
+----- stack segment boundary -----
+main.baz()
+        t.go:100 +0xd1
+main.bar()
+        t.go:85 +0x31
+main.try(0x40105b, 0x2af727232f68, 0x100000001, 0x478dec)
+        t.go:55 +0x4f
+main.foo()
+        t.go:79 +0x16c
+main.main()
+        t.go:61 +0x31

@@ -1,0 +1,57 @@
+Tic-tac-toe game player.
+Input the index of where you wish to place your mark at your turn.
+1 2 3
+4 5 6
+7 8 9
+
+I go at 9
+1 2 3
+4 5 6
+7 8 X
+
+Put your O in any of these positions: 12345678 7
+
+You went at 7
+1 2 3
+4 5 6
+O 8 X
+
+I go at 5
+1 2 3
+4 X 6
+O 8 X
+
+Put your O in any of these positions: 123468 1
+
+You went at 1
+O 2 3
+4 X 6
+O 8 X
+
+I go at 4
+O 2 3
+X X 6
+O 8 X
+
+Put your O in any of these positions: 2368 6
+
+You went at 6
+O 2 3
+X X O
+O 8 X
+
+I go at 3
+O 2 X
+X X O
+O 8 X
+
+Put your O in any of these positions: 28 8
+
+You went at 8
+O 2 X
+X X O
+O O X
+
+I go at 2
+
+A draw.

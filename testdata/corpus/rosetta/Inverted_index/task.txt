@@ -1,0 +1,2 @@
+Inverted index
+https://rosettacode.org/wiki/Inverted_index

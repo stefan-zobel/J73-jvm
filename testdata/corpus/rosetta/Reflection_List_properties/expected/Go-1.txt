@@ -1,0 +1,9 @@
+Type main.t has 2 fields:
+Name     Type     Exported
+X        int      true    
+next     *main.t  false   
+
+Type image.Point has 2 fields:
+Name     Type     Exported
+X        int      true    
+Y        int      true    

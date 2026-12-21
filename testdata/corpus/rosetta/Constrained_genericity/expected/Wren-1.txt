@@ -1,0 +1,7 @@
+Apple pie, yum!
+Gooseberry pie, yum!
+
+All FoodBox elements must be eatable.
+[./constrained_genericity line 9] in init new(_)
+[./constrained_genericity line 12] in 
+[./constrained_genericity line 34] in (script)

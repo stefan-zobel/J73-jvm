@@ -1,0 +1,8 @@
+C:\rosettaCode>diversityTheorem.exe 49 48,47,51
+Average Error : 3.000000000
+Crowd Error : 0.111110263
+Diversity : 2.888888597
+C:\rosettaCode>diversityTheorem.exe 49 48,47,51,42
+Average Error : 14.500000000
+Crowd Error : 4.000000000
+Diversity : 10.500000000

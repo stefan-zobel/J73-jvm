@@ -1,0 +1,8 @@
+{
+ "task": "String append",
+ "url": "https://rosettacode.org/wiki/String_append",
+ "name": "string-append",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.3
+}

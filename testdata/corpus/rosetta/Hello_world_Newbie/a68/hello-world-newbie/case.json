@@ -1,0 +1,8 @@
+{
+ "task": "Hello world/Newbie",
+ "url": "https://rosettacode.org/wiki/Hello_world/Newbie",
+ "name": "hello-world-newbie",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

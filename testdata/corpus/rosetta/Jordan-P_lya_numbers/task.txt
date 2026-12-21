@@ -1,0 +1,2 @@
+Jordan-Pólya numbers
+https://rosettacode.org/wiki/Jordan-Pólya_numbers

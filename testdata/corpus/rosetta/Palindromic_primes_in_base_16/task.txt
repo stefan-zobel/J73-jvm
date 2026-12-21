@@ -1,0 +1,2 @@
+Palindromic primes in base 16
+https://rosettacode.org/wiki/Palindromic_primes_in_base_16

@@ -1,0 +1,2 @@
+Sub-unit squares
+https://rosettacode.org/wiki/Sub-unit_squares

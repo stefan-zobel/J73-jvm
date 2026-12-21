@@ -1,0 +1,9 @@
+List: 6 81 243 14 25 49 123 69 11; two smallest: 6 @ 1 and 11 @ 9; sum = 17
+List: 81 243 14 25 49 123 69 17; two smallest: 14 @ 3 and 17 @ 8; sum = 31
+List: 81 243 25 49 123 69 31; two smallest: 25 @ 3 and 31 @ 7; sum = 56
+List: 81 243 49 123 69 56; two smallest: 49 @ 3 and 56 @ 6; sum = 105
+List: 81 243 123 69 105; two smallest: 69 @ 4 and 81 @ 1; sum = 150
+List: 243 123 105 150; two smallest: 105 @ 3 and 123 @ 2; sum = 228
+List: 243 150 228; two smallest: 150 @ 2 and 228 @ 3; sum = 378
+List: 243 378; two smallest: 243 @ 1 and 378 @ 2; sum = 621
+Last item is 621.

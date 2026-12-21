@@ -1,0 +1,8 @@
+{
+ "task": "Camel case and snake case",
+ "url": "https://rosettacode.org/wiki/Camel_case_and_snake_case",
+ "name": "camel-case-and-snake-case",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

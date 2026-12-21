@@ -1,0 +1,2 @@
+Longest deranged anagram pair: excitation intoxicate
+Processing time: 57 ms.

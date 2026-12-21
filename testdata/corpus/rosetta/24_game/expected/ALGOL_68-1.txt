@@ -1,0 +1,12 @@
+Enter an expression using these digits: 2 5 3 5 that evaluates to 24: (3+5)*(5-2)
+Yes! That expression evaluates to 24
+
+Play again [y/n]?
+Enter an expression using these digits: 8 8 6 6 that evaluates to 24: 8+6+8/6
+No - that expression evaluates to  15.3333
+
+Play again [y/n]?
+Enter an expression using these digits: 2 1 5 1 that evaluates to 24: (1+1)*(7+5)
+That expression didn't contain the puzzle digits
+
+Play again [y/n]? n

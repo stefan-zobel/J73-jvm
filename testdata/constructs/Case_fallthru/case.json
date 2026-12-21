@@ -1,0 +1,10 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "4.4"
+ ],
+ "note": "Case-index ranges, FALLTHRU chains, FALLTHRU out of the default option into the textually next alternative, and a character selector."
+}

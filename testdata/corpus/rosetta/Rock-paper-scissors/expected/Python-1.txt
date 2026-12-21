@@ -1,0 +1,14 @@
+choose your weapon: rock
+the computer played rock; it's a tie!
+
+choose your weapon: rock
+the computer played scissors; yay you win!
+
+choose your weapon: rock
+the computer played paper; the computer beat you... :(
+
+choose your weapon: rock
+the computer played paper; the computer beat you... :(
+
+choose your weapon: rock
+the computer played paper; the computer beat you... :(

@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUMPRIMES;
+BEGIN
+  "Integers of 63 bits hold the sum 142913828922"
+  TYPE INT S 63;
+  CONSTANT ITEM TOP S 31 = 2000000;
+  TABLE PRIME (2 : TOP - 1) B 1;
+  PUTI(SYSOUT, SUMPRIMESTO, 0);
+  ENDREC(SYSOUT);
+
+  "Integer square root by Newton's method"
+  PROC ISQRT (SS) INT;
+    BEGIN
+    ITEM SS INT;
+    ITEM X0 INT;
+    ITEM X1 INT;
+    X0 = SS / 2;
+    IF X0 = 0;
+      BEGIN
+      ISQRT = SS;
+      RETURN;
+      END
+    X1 = (X0 + SS / X0) / 2;
+    WHILE X1 < X0;
+      BEGIN
+      X0 = X1;
+      X1 = (X0 + SS / X0) / 2;
+      END
+    ISQRT = X0;
+    END
+
+  "Sieve of Eratosthenes on PRIME"
+  PROC SIEVE;
+    BEGIN
+    FOR I : 2 BY 1 WHILE I <= TOP - 1;
+      PRIME(I) = TRUE;
+    FOR P : 2 BY 1 WHILE P <= ISQRT(TOP);
+      FOR C : P * P BY P WHILE C <= TOP - 1;
+        PRIME(C) = FALSE;
+    END
+
+  "The sum of the primes below TOP"
+  PROC SUMPRIMESTO INT;
+    BEGIN
+    ITEM SUM INT;
+    SIEVE;
+    SUM = 0;
+    FOR I : 2 BY 1 WHILE I <= TOP - 1;
+      IF PRIME(I);
+        SUM = SUM + I;
+    SUMPRIMESTO = SUM;
+    END
+END
+TERM

@@ -1,0 +1,11 @@
+Word: "" has all unique characters.
+
+Word: "." has all unique characters.
+
+Word: "abcABC" has all unique characters.
+
+Word: "XYZ ZYX" contains a repeated character.
+Character 'Z' (hex 5A) occurs at positions 2 and 4
+
+Word: "1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ" contains a repeated character.
+Character '0' (hex 30) occurs at positions 9 and 24

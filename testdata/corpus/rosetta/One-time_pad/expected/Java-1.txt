@@ -1,0 +1,7 @@
+Input  text    = IT WAS THE BEST OF TIMES IT WAS THE WORST OF TIMES
+Encrypted text = ANFNPULTOZRSUNBACQXBMUVIGNWSRJFFNCBVCNF
+Decrypted text = ITWASTHEBESTOFTIMESITWASTHEWORSTOFTIMES
+
+Input text     = It was the best of times, it was the worst of times.
+Encrypted text = jF,2abB`:3f9}@85"Y.k[JyWRNO\(q~0Z-5_P:E_H3Q0U(2>'eWy
+Decrypted text = It was the best of times, it was the worst of times.

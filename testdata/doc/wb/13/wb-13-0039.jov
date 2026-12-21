@@ -1,0 +1,13 @@
+TABLE INFO;
+      BEGIN
+      ITEM NAME C 20;
+      ITEM AGE U 7;
+      ITEM GRAD'HS B;
+      CASE GRAD'HS
+            BEGIN
+            (TRUE)  :  ITEM GRAD'U B;
+                       ITEM MASTERS B;
+                       ITEM PHD B;
+            (FALSE) :  ITEM LAST'GRADE U, 9 : 11;
+            END
+      END

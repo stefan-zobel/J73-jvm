@@ -1,0 +1,2 @@
+Carmichael 3 strong pseudoprimes
+https://rosettacode.org/wiki/Carmichael_3_strong_pseudoprimes

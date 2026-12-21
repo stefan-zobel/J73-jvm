@@ -1,0 +1,31 @@
+There are 16386 sexy prime pairs all components of which are less than 1,000,035. The last 5 are:
+(999371,999377) 
+(999431,999437) 
+(999721,999727) 
+(999763,999769) 
+(999953,999959)
+There are 2900 sexy prime triplets all components of which are less than 1,000,035. The last 5 are:
+(997427,997433,997439) 
+(997541,997547,997553) 
+(998071,998077,998083) 
+(998617,998623,998629) 
+(998737,998743,998749) 
+There are 325 sexy prime quadruplets all components of which are less than 1,000,035. The last 5 are:
+(977351,977357,977363,977369) 
+(983771,983777,983783,983789) 
+(986131,986137,986143,986149) 
+(990371,990377,990383,990389) 
+(997091,997097,997103,997109) 
+There are 1 sexy prime quintuplets all components of which are less than 1,000,035. The last 5 are:
+(5,11,17,23,29) 
+There are 48627 unsexy primes less than 1,000,035. The last 10 are:
+999853
+999863
+999883
+999907
+999917
+999931
+999961
+999979
+999983
+1000003

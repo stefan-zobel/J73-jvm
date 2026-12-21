@@ -1,0 +1,48 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Chinese remainder theorem", ALGOL 68 solution chinese-remainder-theorem.alg.
+  https://rosettacode.org/wiki/Chinese_remainder_theorem#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/chinese-remainder-theorem.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin { Chinese remainder theorewm - translated from the C sample             }
+
+    proc mul_inv = ( int a_in, b_in )int:
+         if b_in = 1
+         then 1
+         else
+            int b0 = b_in;
+            int a := a_in, b := b_in, x0 := 0, x1 := 1;
+            while a > 1 do
+                if b = 0 then
+                    print( ( "Numbers not pairwise coprime", newline ) ); stop
+                fi;
+                int q = a OVER b;
+                int t;
+                t := b; b := a MOD b; a := t;
+                t := x0; x0 := x1 - q * x0; x1 := t
+            od;
+            if x1 < 0 then x1 + b0 else x1 fi
+         fi { mul inv } ;
+
+    proc chinese_remainder = ( []int n, a )int:
+         if LWB n /= LWB a OR UPB n /= UPB a OR ( UPB a - LWB a ) + 1 < 1
+         then print( ( "Array bounds mismatch or empty arrays", newline ) ); stop
+         else
+            int prod := 1, sum := 0;
+            for i from LWB n to UPB n do prod *:= n[ i ] od;
+            if prod = 0 then
+                print( ( "Numbers not pairwise coprime", newline ) ); stop
+            fi;
+            for i from LWB n to UPB n do
+                int p = prod OVER n[ i ];
+                sum +:= a[ i ] * mul_inv( p, n[ i ] ) * p
+            od;
+            sum MOD prod
+         fi { chinese remainder } ;
+
+    print( ( whole( chinese_remainder( ( 3, 5, 7 ), ( 2, 3, 2 ) ), 0 ), newline ) )
+
+end
+)

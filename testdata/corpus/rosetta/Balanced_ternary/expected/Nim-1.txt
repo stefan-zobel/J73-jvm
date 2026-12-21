@@ -1,0 +1,13 @@
+Balanced ternary numbers:
+a = +-0++0+
+b = -++-0--
+c = +-++-
+
+Their decimal representation:
+a =  523
+b = -436
+c =   65
+
+a × (b - c):
+– in ternary: ----0+--0++0
+– in decimal: -262023

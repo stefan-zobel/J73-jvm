@@ -1,0 +1,6 @@
+CASE  variant selector
+      BEGIN
+      [ default-variant ]
+      variant
+      ...
+      END

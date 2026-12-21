@@ -1,0 +1,11 @@
+" Run-time constraint 6.3.2/C4 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT632C4;
+BEGIN
+  TYPE CELL S 15;
+  ITEM VV CELL;
+  ITEM PP P CELL;
+  ITEM KK S 31 = 1000000000;
+  PP = NEXT(LOC(VV), KK);
+END
+TERM

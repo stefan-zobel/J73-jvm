@@ -1,0 +1,2 @@
+Dining philosophers
+https://rosettacode.org/wiki/Dining_philosophers

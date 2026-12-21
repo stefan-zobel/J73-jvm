@@ -1,0 +1,35 @@
+   1       1
+   2 prime 2
+   3 prime 3
+   4       2x2
+   5 prime 5
+   6       2x3
+   7 prime 7
+   8       2x2x2
+   9       3x3
+  10       2x5
+...
+4980       2x2x3x5x83
+4981       17x293
+4982       2x47x53
+4983       3x11x151
+4984       2x2x2x7x89
+4985       5x997
+4986       2x3x3x277
+4987 prime 4987
+4988       2x2x29x43
+4989       3x1663
+4990       2x5x499
+4991       7x23x31
+4992       2x2x2x2x2x2x2x3x13
+4993 prime 4993
+4994       2x11x227
+4995       3x3x3x5x37
+4996       2x2x1249
+4997       19x263
+4998       2x3x7x7x17
+4999 prime 4999
+5000       2x2x2x5x5x5x5
+
+Number of primes gathered up to 5000 is 669
+CacheInfo(hits=3935, misses=7930, maxsize=2000, currsize=2000)

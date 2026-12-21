@@ -1,0 +1,12 @@
+TABLE LIBRARY(1 : 100);
+
+      BEGIN
+
+      ITEM AUTHOR C 20 = 20(' '),2('SMITH'), 'JONES';
+
+      TABLE BOOKS(1 : 3);
+
+            BEGIN
+
+            ITEM TITLE C 10 = 60(' '), "VOL1', 'VOL2', "VOL3',     [sic]
+                              'VOL4', 'VOL5', 'VOL6', 'EARTH';

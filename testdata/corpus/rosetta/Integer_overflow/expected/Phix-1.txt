@@ -1,0 +1,2 @@
+C:\Program Files (x86)\Phix\test.exw:1
+type check failure, i is 2000000000.0

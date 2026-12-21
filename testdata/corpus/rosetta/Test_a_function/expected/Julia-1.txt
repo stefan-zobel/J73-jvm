@@ -1,0 +1,4 @@
+Test Summary: | Pass  Total
+palindromes   |    4      4
+Test Summary:   | Pass  Total
+non-palindromes |    3      3

@@ -1,0 +1,12 @@
+Create two variables at runtime: 
+    Variable number 1:
+        Enter name: Test
+        Enter value: 42
+
+    Variable number 2:
+        Enter name: Item
+        Enter value: 3.14
+
+Two new runtime variables appear to have been created.
+Variable Item = 3.14
+Variable Test = 42

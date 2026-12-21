@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM DOUBLEONE;
+BEGIN
+  "The numbers below 1000 with exactly two digits 1: they are marked in a table, which is then
+   printed in order, ten to a line; the last line has no record end."
+  TABLE DOUBLE1 (1:999) B 1;
+  ITEM COUNT S 15 = 0;
+
+  FOR I : 1 BY 1 WHILE I <= 999;
+    DOUBLE1(I) = FALSE;
+  FOR I : 0 BY 1 WHILE I <= 9;
+    IF I <> 1;
+      BEGIN
+      DOUBLE1(110 + I) = TRUE;
+      DOUBLE1(101 + I * 10) = TRUE;
+      DOUBLE1(I * 100 + 11) = TRUE;
+      END
+  FOR I : 1 BY 1 WHILE I <= 999;
+    IF DOUBLE1(I);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, I, 3);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+END
+TERM

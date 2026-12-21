@@ -1,0 +1,9 @@
+Largest anagram groups:
+3-digits: [149..941], size 4
+4-digits: [1237..7321], size 11
+5-digits: [13789..98731], size 39
+6-digits: [123479..974213], size 148
+7-digits: [1235789..9875321], size 731
+8-digits: [12345769..97654321], size 4333 (4s)
+9-digits: [102345697..976542103], size 26519 (49s)
+10-digits: [1123465789..9876543211], size 152526 (9:24)

@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM FLOATSB;
+BEGIN
+  ITEM NN S 31;
+  ITEM XX F 53;
+  ITEM ACC F 53 = 0.0;
+  NN = ARGN(3000000);
+  FOR I : 1 BY 1 WHILE I <= NN;
+    BEGIN
+    XX = (* F 53 *)(I) * 0.001;
+    ACC = ACC + SQRT(XX) * SIN(XX) + COS(XX) / (1.0 + XX);
+    END
+  PUTI(SYSOUT, (* S 63 *)(ACC * 1000.0), 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

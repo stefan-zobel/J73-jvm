@@ -1,0 +1,4 @@
+Terminal buffer height is 196
+Terminal buffer width is 132
+Terminal screen height is 25
+Terminal screen width is 80

@@ -1,0 +1,2 @@
+Dice game probabilities
+https://rosettacode.org/wiki/Dice_game_probabilities

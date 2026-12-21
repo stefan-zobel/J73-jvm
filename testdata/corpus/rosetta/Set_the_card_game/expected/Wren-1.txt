@@ -1,0 +1,56 @@
+Enter number of cards to deal - 3 to 81 or q to quit: 4
+
+three solid green diamonds
+one solid red diamond 
+one solid green oval 
+three striped purple squiggles
+
+Sets present: 0
+
+Enter number of cards to deal - 3 to 81 or q to quit: 8
+
+one open green squiggle 
+one open purple squiggle 
+one solid green squiggle 
+three solid purple squiggles
+three open green squiggles
+one striped red diamond 
+one striped green oval 
+one striped green squiggle 
+
+Sets present: 1
+
+one open green squiggle 
+one solid green squiggle 
+one striped green squiggle 
+
+Enter number of cards to deal - 3 to 81 or q to quit: 12
+
+three open green ovals
+three striped green diamonds
+one solid purple oval 
+one striped purple diamond 
+two open green diamonds
+three solid red diamonds
+three solid red ovals
+three solid green diamonds
+three striped red ovals
+three striped red squiggles
+two open red squiggles
+one solid green oval 
+
+Sets present: 3
+
+three striped green diamonds
+one solid purple oval 
+two open red squiggles
+
+one solid purple oval 
+two open green diamonds
+three striped red squiggles
+
+one striped purple diamond 
+two open green diamonds
+three solid red diamonds
+
+Enter number of cards to deal - 3 to 81 or q to quit: q

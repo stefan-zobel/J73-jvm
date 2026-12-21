@@ -1,0 +1,2 @@
+GUI/Maximum window dimensions
+https://rosettacode.org/wiki/GUI/Maximum_window_dimensions

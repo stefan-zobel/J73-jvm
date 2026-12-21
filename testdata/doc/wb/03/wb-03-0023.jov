@@ -1,0 +1,9 @@
+IF NAME = NUM;
+
+      COUNT = COUNT +1;
+
+ELSE
+
+      NAME = NAME +1;
+
+      COUNT = 0;

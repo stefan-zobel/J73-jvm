@@ -1,0 +1,8 @@
+{
+ "task": "Find the last Sunday of each month",
+ "url": "https://rosettacode.org/wiki/Find_the_last_Sunday_of_each_month",
+ "name": "find-the-last-sunday-of-each-month",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

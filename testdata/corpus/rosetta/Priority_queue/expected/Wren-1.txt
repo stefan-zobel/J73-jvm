@@ -1,0 +1,5 @@
+[Make tea, 5]
+[Feed cat, 4]
+[Clear drains, 3]
+[Tax return, 2]
+[Solve RC tasks, 1]

@@ -1,0 +1,4 @@
+sa not = sb
+sa > sb
+sa = sb (ignoring case)
+sa >= sb

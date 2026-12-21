@@ -1,0 +1,2 @@
+Input loop
+https://rosettacode.org/wiki/Input_loop

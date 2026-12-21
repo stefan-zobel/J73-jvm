@@ -1,0 +1,3 @@
+First occurence of 'Bush' at Some(4)
+Last occurence of 'Bush' at Some(7)
+First occurence of 'Rob' at None

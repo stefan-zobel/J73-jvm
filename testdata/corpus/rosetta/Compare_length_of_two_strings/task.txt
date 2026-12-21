@@ -1,0 +1,2 @@
+Compare length of two strings
+https://rosettacode.org/wiki/Compare_length_of_two_strings

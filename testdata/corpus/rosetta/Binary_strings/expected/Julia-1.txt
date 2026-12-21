@@ -1,0 +1,13 @@
+123  abc
+456
+789
+(a == b) is false
+123  abc
+456
+789
+string a is not empty
+123  abc d
+123  a
+456     456     456     456
+xyz     xyz     xyz     xyz
+123  abc d456   789

@@ -1,0 +1,310 @@
+# Triage of the new CLU solutions of the CLU-jvm oracle harness (testdata/golden-solutions):
+#   programs written for Rosetta Code tasks that have no CLU section on the page; the expected output
+#   is that of PCLU (32-bit build, identical to the 64-bit build for all 293), and the solutions were
+#   checked against the Rosetta Code solutions of other languages.
+# class: number | struct | text = portable with fixed-size tables and character items;
+#   bits = uses the CLU-word32/CLU-digest libraries (32-bit unsigned words, hash functions);
+#   wide = uses bigint, but the output fits in 63 bits: j73-32 only, if the intermediates fit too;
+#   files = needs input files, standard input, arguments or unixdict.txt;
+#   perf = 2 s or more under PCLU; multi = needs multi-precision integers written in J73;
+#   later = 10 s or more under PCLU; skip = no reproducible expectation.
+# j73 = state of the J73 port: ported (reviewed golden case), later (deferred: a draft golden case
+#   or not ported, with the time or the reason in the note), blocked (reason in the note),
+#   empty = not yet attempted.
+# page = textual comparison of the PCLU output with the <pre> blocks of the task page:
+#   exact | ws (equal up to white space) | contains (one contains the other) | overlap (80 % of the
+#   words of a block occur) | none (formatted differently), with the language of the best block.
+task	class	j73	clu_lines	pclu_s	page	features	note
+24_game_Solve	struct		116	0.45	none	rec,str	
+ADFGVX_cipher	skip		138	0.4	overlap:Java-1	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+ASCII_art_diagram_converter	text		151	0.43	exact:Java-1	rec,aryDyn,str	
+AVL_tree	struct		219	0.48	none	rec,oneof,cluster,str	
+Achilles_numbers	struct		146	0.4	exact:Java-1	rec,aryDyn,str	
+Aho_Corasick_algorithm	text		103	0.35	exact:Java-1	rec,cluster,aryDyn,str	
+Algebraic_data_types	struct	ported	108	0.3	exact:CLU-1	rec,oneof,proctype,cluster,str	
+Align_columns	text	ported	76	0.25	exact:Go-1	aryDyn,str	
+Almkvist-Giullera_formula_for_pi	multi		61	0.31	exact:Java-1	str,bigint	numbers of up to 70 digits
+Anagram_generator	files		112	0.5	exact:Wren-1	aryDyn,str	needs unixdict.txt
+Anagrams_Deranged_anagrams	files		97	0.36	exact:Java-1	rec,aryDyn,str	needs unixdict.txt
+Anaprimes	struct		127	0.78	overlap:Java-1	aryDyn,str	
+Arithmetic_Rational	perf		154	2.05	exact:CLU-1	rec,cluster,str	2.0 s under PCLU
+Arithmetic_evaluation	text		187	0.39	exact:Java-1	rec,oneof,cluster,str	
+Arithmetic_numbers	number	later	45	0.4	exact:Java-1	str	draft golden case: 10.8 s in the interpreter
+Autogram_checker	text		160	0.56	overlap:ALGOL_68-1	aryDyn,str	
+Balanced_ternary	multi		166	0.46	contains:Java-1	cluster,aryDyn,str,bigint	numbers of up to 106 digits
+Berlekamp_Massey_algorithm	struct		139	1.18	overlap:Python-1	aryDyn,str	
+Bernoulli_numbers	multi		69	0.32	overlap:ALGOL_68-1	rec,aryDyn,str,bigint	numbers of up to 43 digits
+Bernstein_basis_polynomials	struct		154	0.42	none	rec,cluster,aryDyn,str	
+Bifid_cipher	text	ported	85	0.31	exact:Java-1	rec,aryDyn,str	
+Bioinformatics_Global_alignment	text		124	0.38	overlap:Java-1	aryDyn,str	
+Bioinformatics_Sequence_mutation	skip		145	0.4	none	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Bitcoin_address_validation	bits	ported	484	0.01	contains:Java-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+Bitcoin_public_point_to_address	bits	ported	495	0.01	overlap:Go-1	rec,cluster,aryDyn,str,bigint	word32/digest library: 32-bit unsigned word arithmetic
+Bitwise_IO	text	ported	134	0.34	none	rec,cluster,aryDyn,str	
+Blossom_algorithm	struct		197	0.39	overlap:Go-1	rec,cluster,aryDyn,str	
+Bor_vka_algorithm	struct		114	0.31	contains:Go-1	real,rec,cluster,str	floating-point output format
+Boustrophedon_transform	later		84	10.22	exact:Python-1	aryDyn,str,bigint	10.2 s under PCLU
+Boyer-Moore_string_search	text	ported	94	0.33	exact:Java-1	aryDyn,str	
+Brace_expansion	text		81	0.28	exact:Java-1	aryDyn,str	
+Brazilian_numbers	number	ported	85	0.3	exact:Java-1	str	
+Bron_Kerbosch_algorithm	struct	ported	122	0.39	exact:Go-1	rec,aryDyn,str	
+Burrows_Wheeler_transform	text	ported	127	0.34	exact:Java-1	aryDyn,str	
+CRC-32	bits	ported	276	0.01	overlap:Go-2	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+Calendar	text	ported	105	0.55	contains:C-1	aryDyn,str	
+Calkin-Wilf_sequence	struct	ported	52	0.25	exact:Java-1	aryDyn,str	
+Chaocipher	text	ported	53	0.25	exact:Java-1	aryDyn,str	
+Check_Machin-like_formulas	multi		157	0.66	exact:Java-1	real,rec,cluster,aryDyn,str,bigint	numbers of up to 550 digits
+Chernick_s_Carmichael_numbers	multi		64	0.44	exact:Java-1	aryDyn,str,bigint	numbers of up to 71 digits
+Cheryl_s_birthday	struct	ported	77	0.28	exact:Java-1	rec,aryDyn,str	
+Christofides_algorithm	struct		260	0.54	none	rec,cluster,aryDyn,str	
+Circular_primes	later		238	107.96	contains:C-1	rec,aryDyn,str	108.0 s under PCLU
+Cistercian_numerals	text	ported	64	0.85	exact:Java-1	aryDyn,str	
+Closest-pair_problem	skip		156	1.41	none	real,rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Cocke_Younger_Kasami_CYK_Algorithm	text		119	0.97	none	rec,aryDyn,str	
+Colorful_numbers	struct		86	1	exact:Java-1	rec,aryDyn,str	
+Compiler_AST_interpreter	files		173	0.92	exact:Go-1	rec,oneof,cluster,aryDyn,str	needs stdin
+Compiler_Simple_file_inclusion_pre_processor	files		61	0.63	none	aryDyn,str	needs files
+Compiler_code_generator	files		219	1.16	exact:Python-1	rec,oneof,cluster,aryDyn,str	needs stdin
+Compiler_lexical_analyzer	files		167	1	overlap:C-1	rec,cluster,str	needs stdin
+Compiler_syntax_analyzer	files		244	0.72	exact:Python-1	rec,oneof,cluster,aryDyn,str	needs stdin
+Compiler_virtual_machine_interpreter	files		142	0.99	none	rec,aryDyn,str	needs stdin
+Composite_numbers_k_with_no_single_digit_factors_whose_factors_are_all_substrings_of_k	perf		67	5.45	exact:Java-1	aryDyn,str	5.5 s under PCLU
+Continued_fraction_Arithmetic_Construct_from_rational_number	struct		78	0.68	none	rec,str	
+Continued_fraction_Arithmetic_G_matrix_ng_continued_fraction_n	struct		110	0.44	none	rec,cluster,aryDyn,str	
+Continued_fraction_Arithmetic_G_matrix_ng_continued_fraction_n1_continued_fraction_n2	wide		271	0.47	overlap:Python-1	rec,oneof,cluster,aryDyn,str,bigint	bigint, output up to 3 digits: check that 63 bits hold the intermediates
+Convex_hull	struct		62	0.74	exact:C-1	rec,aryDyn,str	
+Cullen_and_Woodall_numbers	wide		110	3.24	exact:Wren-1	aryDyn,str,bigint	bigint, output up to 8 digits: check that 63 bits hold the intermediates
+Curzon_numbers	number	ported	51	0.72	exact:Java-1	str	
+Cut_a_rectangle	perf		75	4.96	contains:ALGOL_68-1	rec,str	5.0 s under PCLU
+Cycles_of_a_permutation	struct		238	1.42	exact:Go-1	aryDyn,str	
+Cyclops_numbers	struct		119	1.21	exact:Java-1	rec,aryDyn,str	
+Cyclotomic_polynomial	struct		118	1.34	exact:Java-1	aryDyn,str	
+Deconvolution_1D	wide		138	0.39	exact:Java-1	rec,cluster,aryDyn,str,bigint	bigint, output up to 1 digits: check that 63 bits hold the intermediates
+Deming_s_funnel	wide		82	0.84	overlap:Phix-1	real,aryDyn,str,bigint	bigint, output up to 4 digits: check that 63 bits hold the intermediates
+Determinant_and_permanent	wide		119	0.94	overlap:ALGOL_68-1	aryDyn,str,bigint	bigint, output up to 7 digits: check that 63 bits hold the intermediates
+Determine_if_two_triangles_overlap	struct		92	0.73	overlap:Java-1	real,rec,str	floating-point output format
+Dijkstra_s_algorithm	struct	ported	107	0.74	overlap:Java-1	rec,aryDyn,str	
+Display_an_outline_as_a_nested_table	files		125	0.97	exact:task-2	rec,aryDyn,str	needs stdin
+Doubly-linked_list_Definition	struct	ported	174	1.05	exact:CLU-1	rec,oneof,proctype,cluster,str	
+Duffinian_numbers	number	ported	53	0.71	exact:Java-1	str	
+EKG_sequence_convergence	struct	ported	60	0.29	exact:C-1	aryDyn,str	
+Earliest_difference_between_prime_gaps	perf		88	4.72	exact:Java-1	aryDyn,str	4.7 s under PCLU
+Eertree	text		95	0.8	overlap:C-1	rec,cluster,aryDyn,str	
+Elementary_cellular_automaton	struct		53	0.61	overlap:C-1	rec,cluster,aryDyn,str	
+Elementary_cellular_automaton_Infinite_length	struct		50	0.59	contains:Java-1	aryDyn,str	
+Elliptic_Curve_Digital_Signature_Algorithm	multi		659	0.65	none	rec,cluster,aryDyn,str,bigint	word32/digest library and numbers of up to 78 digits
+Engel_expansion	multi		73	0.86	exact:Java-1	aryDyn,str,bigint	numbers of up to 178 digits
+Erd_s-Nicolas_numbers	number	later	27	1	ws:ALGOL_68-1	str	draft golden case: 17.3 s in the interpreter
+Erd_s-Selfridge_categorization_of_primes	struct		89	0.73	exact:Wren-1	aryDyn,str	
+Erd_s_Woods_numbers	multi		139	1.2	overlap:Java-1	aryDyn,str,bigint	numbers of up to 39 digits
+Esthetic_numbers	struct		96	0.79	exact:Java-1	aryDyn,str	
+Euclid-Mullin_sequence	wide		125	1.34	exact:Julia-1	rec,cluster,aryDyn,str,bigint	bigint, output up to 14 digits: check that 63 bits hold the intermediates
+Execute_Computer_Zero	text	ported	226	0.64	exact:ALGOL_68-1	aryDyn,str	
+Execute_SNUSP	files		91	0.26	overlap:Nim-1	rec,aryDyn,str	needs stdin
+Extensible_prime_generator	struct		103	1.57	overlap:Java-1	rec,cluster,aryDyn,str	
+Faces_from_a_mesh	struct		104	0.79	exact:Java-1	rec,aryDyn,str	
+Factorial_base_numbers_indexing_permutations_of_a_collection	skip		159	0.84	none	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Factorial_primes	multi		104	1.96	contains:ALGOL_68-1	aryDyn,str,bigint	numbers of up to 37 digits
+Faulhaber_s_formula	struct		84	0.62	exact:Java-1	rec,aryDyn,str	
+Faulhaber_s_triangle	multi		130	0.35	exact:Go-1	rec,cluster,aryDyn,str,bigint	numbers of up to 53 digits
+Fermat_numbers	multi		138	0.98	overlap:Ada-1	aryDyn,str,bigint	numbers of up to 155 digits
+Fermat_pseudoprimes	number	later	50	1.37	exact:Java-1	str	not ported: about 20 million procedure calls (powmod for 20 bases up to 50000); Erd_s-Nicolas_numbers with a sieve up to 2000000 takes 17.3 s
+Find_largest_left_truncatable_prime_in_a_given_base	multi		121	9.84	none	aryDyn,str,bigint	numbers of up to 24 digits
+Find_palindromic_numbers_in_both_binary_and_ternary_bases	multi		110	3.61	exact:Java-1	rec,aryDyn,str,bigint	numbers of up to 37 digits
+First_perfect_square_in_base_n_with_n_unique_digits	wide		120	0.66	contains:Python-1	aryDyn,str,bigint	bigint, output up to 10 digits: check that 63 bits hold the intermediates
+Formal_power_series	wide		212	0.49	none	rec,oneof,cluster,aryDyn,str,bigint	bigint, output up to 8 digits: check that 63 bits hold the intermediates
+Fortunate_numbers	later		109	28.67	exact:Wren-1	aryDyn,str,bigint	28.7 s under PCLU
+Four_is_magic	text	ported	78	0.38	exact:Java-1	str	
+Four_is_the_number_of_letters_in_the	perf		169	4.4	nopage	rec,cluster,aryDyn,str	4.4 s under PCLU
+Fraction_reduction	struct		173	0.51	exact:Java-1	rec,proctype,aryDyn,str	
+French_Republican_calendar	text		127	0.42	exact:Rust-1	aryDyn,str	
+Functional_coverage_tree	files		117	0.38	none	real,rec,aryDyn,str	needs stdin
+Gauss-Jordan_matrix_inversion	wide		211	0.53	contains:Go-1	rec,cluster,aryDyn,str,bigint	bigint, output up to 6 digits: check that 63 bits hold the intermediates
+Gaussian_primes	struct		96	0.33	contains:Java-1	real,rec,aryDyn,str	floating-point output format
+Graph_colouring	struct		178	1.46	overlap:Go-1	rec,aryDyn,str	
+Greatest_prime_dividing_the_n-th_cubefree_number	number	later	67	0.77	exact:Wren-1	str	not ported: two sieves up to 12100000; Erd_s-Nicolas_numbers with a sieve up to 2000000 takes 17.3 s
+Greedy_algorithm_for_Egyptian_fractions	multi		96	0.47	none	aryDyn,str,bigint	numbers of up to 25 digits
+Hamiltonian_Cycle_via_Chv_tal_Closure	struct		148	1.09	overlap:Go-1	aryDyn,str	
+Hamming_numbers	multi		52	2.29	exact:Java-1	aryDyn,str,bigint	numbers of up to 84 digits
+Held_Karp_algorithm	struct		168	0.43	contains:Go-1	rec,cluster,aryDyn,str	
+Heronian_triangles	struct		81	0.42	exact:Java-1	rec,aryDyn,str	
+Hex_dump	text	blocked	92	0.38	contains:Ada-1	aryDyn,str	writes and reads back a binary file with the bytes 0 and 255; J73IO has no byte-level file I/O
+Holidays_related_to_Easter	struct		53	0.31	exact:Java-1	str	
+Home_primes	multi		141	0.5	exact:Python-1	aryDyn,str,bigint	numbers of up to 19 digits
+Hopcroft-Karp_Algorithm	struct		105	0.4	exact:Java-1	rec,cluster,aryDyn,str	
+Huffman_coding	text		126	0.35	overlap:Nim-1	rec,oneof,cluster,aryDyn,str	
+IBAN	wide		117	0.37	overlap:Java-1	str,bigint	bigint, output up to 4 digits: check that 63 bits hold the intermediates
+I_m_a_software_engineer_get_me_out_of_here	struct		161	0.47	exact:Java-1	rec,cluster,aryDyn,str	
+Imaginary_base_numbers	text		102	0.35	overlap:Go-1	real,rec,aryDyn,str	floating-point output format
+Intersecting_number_wheels	struct		59	0.31	ws:Python-1	rec,aryDyn,str	
+Inverted_index	files		142	0.47	none	rec,cluster,aryDyn,str	needs stdin, files
+Isograms_and_heterograms	files		74	0.38	exact:C-1	rec,aryDyn,str	needs unixdict.txt
+Iterated_digits_squaring	multi		51	0.36	overlap:C-2	str,bigint	numbers of up to 20 digits
+JSON	text		483	0.84	none	rec,oneof,cluster,aryDyn,str	
+JSON_pointer	text		200	0.53	overlap:ALGOL_68-1	rec,oneof,cluster,aryDyn,str	
+Jaro-Winkler_distance	files		103	0.6	exact:Nim-1	rec,aryDyn,str,bigint	needs unixdict.txt
+Johnson_s_algorithm	struct		86	0.42	none	rec,aryDyn,str	
+Jordan-P_lya_numbers	wide		127	0.5	exact:Java-1	aryDyn,str,bigint	bigint, output up to 16 digits: check that 63 bits hold the intermediates
+K-d_tree	struct		159	1.42	none	rec,oneof,cluster,aryDyn,str	
+Kirkpatrick_Seidel_algorithm	struct		211	0.57	none	rec,aryDyn,str	
+Knapsack_problem_0-1	struct	ported	64	0.36	overlap:Ada-1	rec,aryDyn,str	
+Knapsack_problem_Bounded	struct	ported	85	0.38	overlap:Java-1	rec,aryDyn,str	
+Knapsack_problem_Unbounded	struct		52	0.33	none	real,rec,aryDyn,str	floating-point output format
+Knight_s_tour	files		135	0.43	overlap:Ada-1	aryDyn,str	needs stdin
+Knuth_s_power_tree	multi		88	0.38	overlap:Java-1	rec,aryDyn,str,bigint	numbers of up to 92 digits
+Kosaraju	struct	ported	60	0.35	exact:Java-1	aryDyn,str	
+LZW_compression	text	ported	75	0.33	contains:Python-1	cluster,aryDyn,str	
+Lah_numbers	multi		43	0.33	exact:Java-1	aryDyn,str,bigint	numbers of up to 164 digits
+Langton_s_ant	struct	ported	54	0.3	none	aryDyn,str	
+Largest_number_divisible_by_its_digits	struct	later	66	0.39	exact:Java-2	str,bigint	bigint, output up to 7 digits: check that 63 bits hold the intermediates; needs only 31-bit integers (the remainders modulo lcm(1..15)); draft golden case: 37.1 s in the interpreter
+Last_letter-first_letter	struct		113	0.56	exact:C-1	rec,cluster,aryDyn,str	
+Latin_Squares_in_reduced_form	struct		102	0.42	exact:Java-1	aryDyn,str	
+Latin_Squares_in_reduced_form_Randomizing_using_Jacobson_and_Matthews_technique	skip		242	0.81	none	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Left_factorials	struct		65	0.94	exact:C-1	aryDyn,str	
+Legendre_prime_counting_function	struct		52	0.81	exact:ALGOL_68-1	aryDyn,str	
+List_rooted_trees	struct		57	0.34	contains:Go-1	rec,aryDyn,str	
+Long_multiplication	multi		67	0.42	overlap:Wren-1	aryDyn,str,bigint	numbers of up to 39 digits
+Long_primes	struct	ported	79	0.36	exact:Java-1	aryDyn,str	
+Lucas-Lehmer_test	multi		48	0.49	overlap:C-2	str,bigint	bigint, output up to 3 digits: check that 63 bits hold the intermediates; tests Mersenne numbers up to M127 with bigints, so it needs multi-precision integers
+Lucky_and_even_lucky_numbers	files		180	0.63	overlap:C-1	aryDyn,str	needs args
+Ludic_numbers	struct	ported	61	0.36	exact:Java-1	aryDyn,str	
+Lychrel_numbers	struct		129	1.04	overlap:Java-1	aryDyn,str	
+MD4	bits	ported	497	0.01	overlap:C-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+MD5	bits	ported	511	0.01	overlap:Nim-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+MD5_Implementation	bits	ported	527	0.01	exact:Wren-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+Magic_numbers	struct		64	0.43	exact:Java-1	aryDyn,str	
+Magic_squares_of_singly_even_order	struct	ported	84	0.39	exact:Go-1	aryDyn,str	
+Matrix_chain_multiplication	struct	ported	52	0.36	exact:Java-1	aryDyn,str	
+Mayan_calendar	text	ported	65	0.37	exact:Java-1	str	
+Metallic_ratios	multi		81	0.45	exact:Java-1	str,bigint	numbers of up to 256 digits
+Mian-Chowla_sequence	struct	ported	51	0.56	exact:Go-1	aryDyn,str	
+Miller-Rabin_primality_test	multi		127	0.36	none	rec,cluster,str,bigint	numbers of up to 39 digits
+Minimal_steps_down_to_1	struct		117	0.45	exact:Java-1	rec,aryDyn,str	
+Minimum_positive_multiple_in_base_10_using_only_0_and_1	multi		55	0.36	exact:Java-1	aryDyn,str,bigint	numbers of up to 28 digits
+Modular_arithmetic	struct	ported	103	0.37	exact:CLU-1	rec,proctype,cluster,str	
+Multi-base_primes	number	ported	75	0.45	contains:Java-1	str	
+Multiplicative_order	wide		132	1.12	contains:Go-1	rec,aryDyn,str,bigint	bigint, output up to 13 digits: check that 63 bits hold the intermediates
+N-smooth_numbers	multi		78	0.81	exact:Java-1	aryDyn,str,bigint	numbers of up to 29 digits
+Narcissistic_decimal_number	struct		66	0.35	exact:ALGOL_68-1	aryDyn,str	
+Natural_sorting	text		150	0.47	none	proctype,aryDyn,str	
+Non-transitive_dice	struct		91	0.84	contains:ALGOL_68-1	aryDyn,str	
+Nonoblock	struct		79	0.36	overlap:Rust-1	str	
+Nonogram_solver	files		196	0.61	exact:Go-1	rec,aryDyn,str	needs files
+Number_names	wide		74	0.41	exact:Java-1	aryDyn,str,bigint	bigint, output up to 0 digits: check that 63 bits hold the intermediates
+Numbers_k_such_that_the_last_letter_of_k_is_the_same_as_the_first_letter_of_k_1	perf		95	3.3	overlap:Java-1	str	3.3 s under PCLU
+Numbers_which_are_not_the_sum_of_distinct_squares	struct		53	0.29	exact:Java-1	aryDyn,str	
+Numerical_and_alphabetical_suffixes	multi		170	0.52	exact:Go-1	rec,str,bigint	numbers of up to 36 digits
+One-two_primes	multi		92	0.44	ws:ALGOL_68-1	str,bigint	numbers of up to 20 digits
+Ordered_partitions	struct		114	0.43	contains:task-1	aryDyn,str	
+Ormiston_triples	perf		97	9.36	contains:C-1	aryDyn,str	9.4 s under PCLU
+Own_digits_power_sum	struct		69	0.25	exact:Java-1	aryDyn	
+P-Adic_numbers_basic	multi		142	0.45	exact:Java-1	rec,str,bigint	numbers of up to 39 digits
+P-Adic_square_roots	multi		155	0.53	none	rec,aryDyn,str,bigint	numbers of up to 30 digits
+Palindromic_gapful_numbers	struct		66	0.37	exact:Java-1	str	
+Pancake_numbers	perf		87	2.13	none	aryDyn,str	2.1 s under PCLU
+Paraffins	multi		62	4.74	overlap:Go-1	rec,str,bigint	numbers of up to 107 digits
+Parametric_polymorphism	struct	ported	107	0.34	exact:CLU-1	rec,oneof,proctype,cluster,str	
+Parse_an_IP_Address	multi		181	0.57	overlap:Nim-1	rec,aryDyn,str,bigint	numbers of up to 38 digits
+Parsing_RPN_to_infix_conversion	text	ported	71	0.63	exact:Java-1	rec,aryDyn,str	
+Parsing_Shunting-yard_algorithm	text	ported	95	0.39	exact:CLU-1	aryDyn,str	
+Peaceful_chess_queen_armies	later		100	37.23	exact:Java-1	rec,cluster,aryDyn,str	37.2 s under PCLU
+Pell_numbers	multi		152	0.74	overlap:Go-1	aryDyn,str,bigint	numbers of up to 73 digits
+Penta-power_prime_seeds	wide		171	4.45	exact:C-1	aryDyn,str,bigint	bigint, output up to 8 digits: check that 63 bits hold the intermediates
+Pentomino_tiling	struct		239	0.62	overlap:Go-1	rec,cluster,aryDyn,str	
+Percolation_Bond_percolation	skip		124	0.75	overlap:Java-1	real,rec,cluster,str	output depends on the PCLU random$ sequence
+Percolation_Mean_cluster_density	struct		138	1.53	overlap:Go-1	rec,cluster,aryDyn,str	
+Percolation_Site_percolation	skip		109	0.51	overlap:Java-1	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Permutations_Derangements	wide	ported	72	0.41	exact:Java-1	str,bigint	bigint, output up to 18 digits: check that 63 bits hold the intermediates
+Permutations_Rank_of_a_permutation	skip		112	0.46	overlap:Java-1	rec,cluster,aryDyn,str,bigint	output depends on the PCLU random$ sequence
+Permutations_by_swapping	struct	ported	50	0.3	overlap:ALGOL_68-1	aryDyn,str	
+Pi	multi		55	0.62	none	bigint	numbers of up to 50 digits
+Pierpont_primes	multi		151	1.86	exact:Java-1	rec,aryDyn,str,bigint	numbers of up to 34 digits
+Pisano_period	number	ported	93	0.34	exact:Java-1	str	
+Playfair_cipher	files		122	0.35	overlap:Julia-1	str	needs stdin
+Polynomial_regression	wide		125	0.51	exact:CLU-1	rec,cluster,aryDyn,str,bigint	bigint, output up to 3 digits: check that 63 bits hold the intermediates
+Prime_conspiracy	number	later	69	0.4	contains:Go-1	str	not ported: a sieve of the odd numbers up to 15485863; Erd_s-Nicolas_numbers with a sieve up to 2000000 takes 17.3 s
+Prime_numbers_whose_neighboring_pairs_are_tetraprimes	struct		108	0.71	exact:Wren-1	aryDyn,str	
+Prime_triangle	perf		77	2.56	exact:Wren-1	str	2.6 s under PCLU
+Primes_-_allocate_descendants_to_their_ancestors	struct		139	0.62	overlap:Java-1	rec,aryDyn,str	
+Pseudo-random_numbers_Combined_recursive_generator_MRG32k3a	wide		56	1.66	exact:C-1	real,rec,cluster,str,bigint	bigint, output up to 10 digits: check that 63 bits hold the intermediates
+Pythagorean_triples	perf		41	4.82	contains:Go-1	str	4.8 s under PCLU
+Quad-power_prime_seeds	later		171	29.94	exact:Wren-1	aryDyn,str,bigint	29.9 s under PCLU
+Quine_McCluskey_algorithm	text		201	0.51	overlap:Go-1	aryDyn,str	
+RIPEMD-160	bits	ported	447	0.01	overlap:Go-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+RSA_code	multi		59	0.42	none	aryDyn,str,bigint	numbers of up to 43 digits
+Ramanujan_primes_twins	perf		94	5.81	overlap:Go-1	real,rec,aryDyn,str	5.8 s under PCLU
+Rare_numbers	later		226	11.76	none	real,rec,aryDyn,str	11.8 s under PCLU
+Rational_calculator	files		268	0.49	overlap:Wren-1	rec,cluster,aryDyn,str,bigint	needs stdin
+Ray-casting_algorithm	struct	ported	63	0.35	exact:Java-1	real,rec,aryDyn,str	floating-point output format
+Rhonda_numbers	struct		85	0.54	exact:Java-1	aryDyn,str	
+Rosetta_Code_Fix_code_tags	files		80	0.36	overlap:Python-1	aryDyn,str	needs stdin
+Ruth-Aaron_numbers	perf		110	5.68	exact:Phix-1	rec,aryDyn,str	5.7 s under PCLU
+S-expressions	text		177	0.49	overlap:ALGOL_68-1	real,oneof,cluster,aryDyn,str	floating-point output format
+SHA-1	bits	ported	495	0.01	overlap:Go-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+SHA-256	bits	ported	444	0.01	overlap:Go-1	rec,cluster,aryDyn,str	word32/digest library: 32-bit unsigned word arithmetic
+Same_fringe	struct		114	0.37	ws:Java-1	rec,oneof,cluster,aryDyn,str	
+Schieber-Vishkin_algorithm	skip		251	0.7	contains:Java-1	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Self_numbers	later		66	12.62	exact:Java-1	aryDyn,str	12.6 s under PCLU
+Sequence_nth_number_with_exactly_n_divisors	multi		115	0.38	exact:Java-1	aryDyn,str,bigint	numbers of up to 96 digits
+Sequence_of_primorial_primes	wide		97	1.33	contains:Python-1	str,bigint	bigint, output up to 2 digits: check that 63 bits hold the intermediates
+Set_puzzle	skip		118	0.41	none	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Set_the_card_game	skip		100	0.39	overlap:Python-1	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence
+Sisyphus_sequence	perf		142	6.92	exact:Python-1	rec,cluster,aryDyn,str	6.9 s under PCLU
+Smarandache-Wellin_primes	multi		150	0.78	none	aryDyn,str,bigint	numbers of up to 30 digits
+Smith_Waterman_algorithm	text	ported	109	0.35	exact:Python-1	aryDyn,str	
+Solve_a_Hidato_puzzle	struct		108	0.38	exact:Go-1	rec,cluster,aryDyn,str	
+Solve_a_Holy_Knight_s_tour	perf		97	2.26	exact:Go-1	aryDyn,str	2.3 s under PCLU
+Solve_a_Hopido_puzzle	struct		125	0.33	ws:Go-1	aryDyn,str	
+Solve_a_Numbrix_puzzle	struct		128	0.33	exact:Go-1	aryDyn,str	
+Solve_the_no_connection_puzzle	struct		54	0.32	none	aryDyn,str	
+Sort_an_outline_at_every_level	text		154	0.46	contains:task-2	rec,aryDyn,str	
+Sorting_algorithms_Patience_sort	struct		96	0.39	overlap:Java-1	proctype,aryDyn,str	
+Spelling_of_ordinal_numbers	text	ported	112	0.43	contains:Java-1	str	
+Sphenic_numbers	number	ported	87	0.36	exact:Java-1	str	
+Square_form_factorization	wide		160	0.53	exact:Java-1	real,rec,str,bigint	bigint, output up to 17 digits: check that 63 bits hold the intermediates
+Stable_marriage_problem	text		145	0.52	exact:Java-1	aryDyn,str	
+State_name_puzzle	text		118	0.7	exact:Wren-1	rec,aryDyn,str	
+Statistics_Normal_distribution	struct		99	0.45	exact:CLU-1	real,rec,cluster,aryDyn,str	floating-point output format
+Stirling_numbers_of_the_first_kind	multi		55	0.32	exact:Java-1	aryDyn,str,bigint	numbers of up to 158 digits
+Stirling_numbers_of_the_second_kind	multi		55	0.33	exact:Java-1	aryDyn,str,bigint	numbers of up to 115 digits
+Straddling_checkerboard	text	ported	95	0.3	contains:Go-1	rec,str	
+Strassen_s_algorithm	struct		199	0.59	exact:Java-1	rec,proctype,cluster,aryDyn,str	
+Subtractive_generator	struct		44	0.24	exact:ALGOL_68-1	rec,cluster	
+Sum_and_product_puzzle	struct		59	0.27	overlap:Go-1	rec,aryDyn,str	
+Sum_to_100	struct		126	1.08	overlap:ALGOL_68-1	rec,aryDyn,str	
+Super-Poulet_numbers	number	later	68	0.59	exact:Java-1	str	not ported: about 20 million procedure calls (powmod for the odd composites up to 1016801); Erd_s-Nicolas_numbers with a sieve up to 2000000 takes 17.3 s
+Superpermutation_minimisation	struct		77	0.3	contains:C-1	rec,str	
+Tarjan	struct	ported	98	0.74	contains:Go-1	rec,aryDyn,str	
+Taxicab_numbers	struct		95	0.47	overlap:C-1	rec,cluster,aryDyn,str	
+Teacup_rim_text	files	ported	85	0.32	exact:C-1	aryDyn,str	needs unixdict.txt
+Textonyms	files		140	0.38	contains:Go-2	rec,aryDyn,str	needs unixdict.txt
+Tonelli-Shanks_algorithm	multi		87	1.14	exact:Java-1	str,bigint	numbers of up to 51 digits
+Topological_sort	struct		152	0.77	overlap:Ada-1	rec,cluster,aryDyn,str	
+Topswops	number	ported	37	0.35	contains:Python-1	str	
+Tree_datastructures	struct		119	0.38	contains:task-1	rec,cluster,aryDyn,str	
+Truth_table	files		163	0.57	exact:Python-1	rec,cluster,aryDyn,str	needs stdin
+Tupper_s_self-referential_formula	wide		37	0.28	ws:ALGOL_68-1	aryDyn,str,bigint	bigint, output up to 0 digits: check that 63 bits hold the intermediates
+Twelve_statements	struct		69	0.31	contains:Java-1	aryDyn,str	
+UPC	files	ported	87	0.36	exact:Java-1	aryDyn,str	needs stdin
+URL_parser	text		129	0.37	none	rec,str	
+Ukkonen_s_suffix_tree_construction	files		206	1.88	none	rec,cluster,aryDyn,str	needs files
+Ulam_spiral_for_primes	struct		70	0.28	exact:Java-1	aryDyn,str	
+Universal_Lambda_Machine	text		304	0.65	exact:Java-1	rec,cluster,aryDyn,str	
+Unprimeable_numbers	number	later	74	0.61	exact:C-1	str	not ported: a sieve up to 10000000; Erd_s-Nicolas_numbers with a sieve up to 2000000 takes 17.3 s
+Untouchable_numbers	struct		77	0.36	exact:Java-1	aryDyn,str	
+Update_a_configuration_file	files		110	0.33	overlap:C-1	rec,aryDyn,str	needs files
+Vampire_number	struct		104	1.7	none	str	
+Vigen_re_cipher_Cryptanalysis	struct		130	0.32	none	aryDyn,str	
+Vogel_s_approximation_method	struct		127	0.39	contains:task-2	rec,aryDyn,str	
+Wasteful_equidigital_and_frugal_numbers	struct		97	0.64	exact:Java-1	aryDyn,str	
+Wavelet_Matrix	struct		96	0.37	exact:Go-1	rec,cluster,aryDyn	
+Weird_numbers	struct		63	0.23	exact:ALGOL_68-1	aryDyn,str	
+Wilson_primes_of_order_n	struct		66	0.69	exact:Java-1	rec,aryDyn,str	
+Wolstenholme_numbers	wide		100	0.47	exact:Nim-1	aryDyn,bigint	bigint, output up to 17 digits: check that 63 bits hold the intermediates
+Word_ladder	files		78	0.49	exact:Java-1	aryDyn,str	needs unixdict.txt
+Word_search	files		153	5.65	none	rec,cluster,aryDyn,str	needs unixdict.txt
+World_Cup_group_stage	struct	ported	55	0.28	exact:Java-1	aryDyn,str	
+Zebra_puzzle	struct		127	0.42	overlap:Nim-1	str	
+Zeckendorf_arithmetic	text		205	0.51	contains:C-1	cluster,aryDyn,str	
+Zhang-Suen_thinning_algorithm	files		95	0.35	exact:task-2	aryDyn,str	needs stdin
+Zumkeller_numbers	struct		108	0.4	exact:CLU-1	aryDyn,str	

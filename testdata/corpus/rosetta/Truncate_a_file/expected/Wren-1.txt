@@ -1,0 +1,3 @@
+Contents before truncation: abcdefghijklmnopqrstuvwxyz
+Contents after truncation : abcdefghijklm
+Contents are still        : abcdefghijklm

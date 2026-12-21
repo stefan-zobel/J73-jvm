@@ -1,0 +1,1 @@
+Dimensions of the screen are (w x h) : 1536 x 864 pixels

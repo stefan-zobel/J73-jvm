@@ -1,0 +1,25 @@
+Top 20 Programming Languages on Rosetta Code by Number of Examples, As of: 2022-09-05T14:59:56.316
+20×2 DataFrame
+ Row │ ProgrammingLanguage  ExampleCount 
+     │ String               Int64        
+─────┼───────────────────────────────────
+   1 │ Wren                         1569 
+   2 │ Phix                         1569 
+   3 │ Julia                        1537 
+   4 │ Raku                         1517 
+   5 │ Go                           1496 
+   6 │ Perl                         1460 
+   7 │ Python                       1404 
+   8 │ Nim                          1402 
+   9 │ J                            1275 
+  10 │ C                            1210 
+  11 │ Mathematica                  1178 
+  12 │ REXX                         1149 
+  13 │ Haskell                      1139 
+  14 │ Java                         1136 
+  15 │ Kotlin                       1133 
+  16 │ C++                          1120 
+  17 │ Ruby                         1103
+  18 │ Racket                       1089
+  19 │ FreeBASIC                    1069
+  20 │ Zkl                          1011

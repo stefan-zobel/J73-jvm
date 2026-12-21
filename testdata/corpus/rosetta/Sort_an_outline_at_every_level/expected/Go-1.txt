@@ -1,0 +1,113 @@
+Four space indented outline, ascending sort:
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+Four space indented outline, descending sort:
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+Tab indented outline, ascending sort:
+alpha
+	epsilon
+	iota
+	theta
+zeta
+	beta
+	delta
+	gamma
+		kappa
+		lambda
+		mu
+
+Tab indented outline, descending sort:
+zeta
+	gamma
+		mu
+		lambda
+		kappa
+	delta
+	beta
+alpha
+	theta
+	iota
+	epsilon
+
+First unspecified outline, ascending sort:
+    corrected inconsistent whitespace use at line "    \t   kappa"
+
+alpha
+    epsilon
+        iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+First unspecified outline, descending sort:
+    corrected inconsistent whitespace use at line "    \t   kappa"
+
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    epsilon
+        iota
+
+Second unspecified outline, ascending sort:
+    corrected inconsistent indent width at line "   gamma"
+    corrected inconsistent indent width at line "         kappa"
+
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+Second unspecified outline, descending sort:
+    corrected inconsistent indent width at line "   gamma"
+    corrected inconsistent indent width at line "         kappa"
+
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon

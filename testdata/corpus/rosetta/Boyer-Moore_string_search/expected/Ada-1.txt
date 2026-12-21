@@ -1,0 +1,27 @@
+Needle  : put
+Haystack: InhisbookseriesTheArtofComputerProgrammingpublishedbyAddisonWesleyDKnuthusesanimaginarycomputertheMIXanditsassociatedmachinecodeandassemblylanguagestoillustratetheconceptsandalgorithmsastheyarepresented
+Found   :                           ^^^                                                             ^^^                                                                                                             
+
+Needle  : and
+Haystack: InhisbookseriesTheArtofComputerProgrammingpublishedbyAddisonWesleyDKnuthusesanimaginarycomputertheMIXanditsassociatedmachinecodeandassemblylanguagestoillustratetheconceptsandalgorithmsastheyarepresented
+Found   :                                                                                                      ^^^                        ^^^                                        ^^^                            
+
+Needle  : alfalfa
+Haystack: Nearby farms grew a half acre of alfalfa on the dairy's behalf, with bales of all that alfalfa exchanged for milk.
+Found   :                                  ^^^^^^^                                               ^^^^^^^                    
+
+Needle  : TCTA
+Haystack: GCTAGCTCTACGAGTCTA
+Found   :       ^^^^    ^^^^
+
+Needle  : TAATAAA
+Haystack: GGCTATAATGCGTA
+Found   : <not found>
+
+Needle  : word
+Haystack: there would have been a time for such a word
+Found   :                                         ^^^^
+
+Needle  : needle
+Haystack: needle need noodle needle
+Found   : ^^^^^^             ^^^^^^

@@ -1,0 +1,2 @@
+Power set
+https://rosettacode.org/wiki/Power_set

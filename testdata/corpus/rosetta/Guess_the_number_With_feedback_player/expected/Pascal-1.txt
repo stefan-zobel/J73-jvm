@@ -1,0 +1,15 @@
+:> ./GuessTheNumberPlayerFeedback
+Choose a number between 0 and 1000.
+Press Enter and I will start to guess the number.
+My guess is:  500. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  250. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  125. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : l
+My guess is:  187. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  156. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  140. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  132. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : l
+My guess is:  136. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : l
+My guess is:  138. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : h
+My guess is:  137. How did i score? 'l' = too low, 'h' = too high, 'c' = correct : c
+So the number is:  137
+It was nice to play with you.

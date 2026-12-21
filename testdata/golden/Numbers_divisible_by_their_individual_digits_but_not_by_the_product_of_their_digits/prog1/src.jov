@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIVDIGITS;
+BEGIN
+  "The numbers up to 1000 that their digits divide but the product of their digits does not,
+   ten to a line. The last line has no record end, as in the CLU output; the unfinished record
+   is written when the program ends. The test of a zero digit comes first, and the
+   short-circuited OR keeps the division by zero from being evaluated (5.2)."
+  ITEM COLUMN S 15 = 0;
+
+  FOR N : 1 BY 1 WHILE N <= 1000;
+    IF DIVISIBLE(N);
+      BEGIN
+      PUTI(SYSOUT, N, 5);
+      COLUMN = COLUMN + 1;
+      IF COLUMN MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+
+  PROC DIVISIBLE(NUMBER) B 1;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM PRODUCT S 15;
+    ITEM REST S 15;
+    ITEM DIGIT S 15;
+    PRODUCT = 1;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      DIGIT = REST MOD 10;
+      IF DIGIT = 0 OR NUMBER MOD DIGIT <> 0;
+        BEGIN
+        DIVISIBLE = FALSE;
+        RETURN;
+        END
+      PRODUCT = PRODUCT * DIGIT;
+      REST = REST / 10;
+      END
+    DIVISIBLE = NUMBER MOD PRODUCT <> 0;
+  END
+END
+TERM

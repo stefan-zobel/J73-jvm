@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM INTERPOLATE;
+BEGIN
+  "Three ways to put a word into a sentence: write the pieces one after another; replace a
+   placeholder in a template with BYTE as a target (6.3.4); or let a define-call build the
+   statements around its actual define parameter (2.4.1)"
+  DEFINE SAY(W) "PUTA(SYSOUT, 'Mary had a ', 11); PUTA(SYSOUT, !W, 0);
+                 PUTA(SYSOUT, ' lamb.', 0); ENDREC(SYSOUT);";
+  ITEM EXTRA C 6 = 'little';
+  ITEM TEMPLATE C 30 = 'Mary had a ? lamb.';
+  ITEM SENTENCE C 30;
+  ITEM AT S 15;
+
+  PUTA(SYSOUT, 'Mary had a ', 11);
+  PUTA(SYSOUT, EXTRA, 0);
+  PUTA(SYSOUT, ' lamb.', 0);
+  ENDREC(SYSOUT);
+
+  AT = 0;
+  WHILE BYTE(TEMPLATE, AT, 1) <> '?';
+    AT = AT + 1;
+  SENTENCE = TEMPLATE;
+  BYTE(SENTENCE, AT, 6) = EXTRA;
+  BYTE(SENTENCE, AT + 6, 30 - AT - 6) = BYTE(TEMPLATE, AT + 1, 30 - AT - 1);
+  PUTA(SYSOUT, SENTENCE, 0);
+  ENDREC(SYSOUT);
+
+  SAY('little')
+END
+TERM

@@ -1,0 +1,10 @@
+{
+ "task": "Variadic function",
+ "url": "https://rosettacode.org/wiki/Variadic_function",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Variadic_function/a68/variadic-function",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution: the arguments are the entries of a tagged-union table passed to a formal table with a * dimension (NENT, 6.3.12); reproduces its output byte for byte, the * of the empty argument included"
+}

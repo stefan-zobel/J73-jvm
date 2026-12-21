@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM RMD160;
+BEGIN
+  "RIPEMD-160 comes from the copy file DIGEST.jov, written on top of the
+   32-bit words of WORD32.jov."
+  TABLE TEXTS (1:9) C 80 = 'Rosetta Code', ' ', 'a', 'abc', 'message digest',
+    'abcdefghijklmnopqrstuvwxyz',
+    'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq',
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+    '12345678901234567890123456789012345678901234567890123456789012345678901234567890';
+  TABLE LENS (1:9) S 15 = 12, 0, 1, 3, 14, 26, 56, 62, 80;
+  TABLE MSG (0:1087) U 8;
+  ITEM MLEN S 15;
+  TABLE DIG (0:31) U 8;
+  FOR X : 1 BY 1 WHILE X <= 9;
+    BEGIN
+    SETTEXT(TEXTS(X), LENS(X));
+    RMD160MSG;
+    PUTDIG(20);
+    PUTA(SYSOUT, '  "', 3);
+    PUTA(SYSOUT, TEXTS(X), LENS(X));
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+  !COPY 'WORD32.jov';
+  !COPY 'DIGEST.jov';
+END
+TERM

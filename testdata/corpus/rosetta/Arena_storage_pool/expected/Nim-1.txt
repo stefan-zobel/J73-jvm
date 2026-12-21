@@ -1,0 +1,2 @@
+Number of allocated blocks: 3
+Number of nodes in the last block: 2000

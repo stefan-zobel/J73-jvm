@@ -1,0 +1,8 @@
+MyData.a## has extension "A##"
+MyData.tar.Gz has extension "gz"
+MyData.gzip does not have an extension in the list
+MyData.7z.backup does not have an extension in the list
+MyData... does not have an extension in the list
+MyData does not have an extension in the list
+MyData_v1.0.tar.bz2 has extension "tar.bz2"
+MyData_v1.0.bz2 does not have an extension in the list

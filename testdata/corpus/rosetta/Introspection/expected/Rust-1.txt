@@ -1,0 +1,3 @@
+Rust Stable
+1.74.1
+Rust compiler version is ok.

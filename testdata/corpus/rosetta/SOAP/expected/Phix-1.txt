@@ -1,0 +1,33 @@
+TCP Connection:
+ 127.0.0.1:40056 > 127.0.0.1:443
+SSL Layer (TLSv1.2):
+ CIPHER=ECDHE-RSA-AES256-GCM-SHA384
+ CIPHER_ALGKEYSIZE=256
+ CIPHER_EXPORT=false
+ CIPHER_USEKEYSIZE=256
+ CLIENT_VERIFY=NONE
+ COMPRESS_METHOD=NULL
+ SECURE_RENEG=true
+ SESSION_RESUMED=Initial
+ TLS_SNI=ameriwether.com
+HTTP Request:
+ POST /cgi-bin/info.pl HTTP/1.1
+HTTP Headers:
+ Accept: text/plain
+ ContentLength: 411
+ ContentType: text/xml; charset=utf-8
+ Host: ameriwether.com
+ Soapaction: "https://ameriwether.com/cgi-bin/info.pl/frobnicate"
+CGI Params:
+ POSTDATA=<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+ xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+ <soap:Body>
+  <frobnicate xmlns="http://example.com/frobnicate">
+   <foo>'Ein'</foo>
+   <bar>>Zwei<</bar>
+   <baz>"Drei"</baz>
+  </frobnicate>
+ </soap:Body>
+</soap:Envelope>

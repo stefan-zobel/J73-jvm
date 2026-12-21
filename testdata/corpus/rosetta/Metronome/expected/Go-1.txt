@@ -1,0 +1,5 @@
+Delay: 833.333333ms
+
+TICK tick tick tick 
+TICK tick tick tick 
+TICK tick ^C

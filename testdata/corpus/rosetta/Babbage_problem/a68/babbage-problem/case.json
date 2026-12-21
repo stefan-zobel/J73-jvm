@@ -1,0 +1,8 @@
+{
+ "task": "Babbage problem",
+ "url": "https://rosettacode.org/wiki/Babbage_problem",
+ "name": "babbage-problem",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

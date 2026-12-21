@@ -1,0 +1,4 @@
+     ITEM DAY STATUS
+         (V(SUN), V(MON), V(TUES),
+          V(WED), V(THURS), V(FRI),
+          V(SAT));

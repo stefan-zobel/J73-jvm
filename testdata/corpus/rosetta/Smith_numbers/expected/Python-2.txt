@@ -1,0 +1,8 @@
+Count of Smith Numbers below 10k:
+376
+
+First 15 Smith Numbers:
+4 22 27 58 85 94 121 166 202 265 274 319 346 355 378
+
+Last 12 Smith Numbers below 10000:
+9778 9840 9843 9849 9861 9880 9895 9924 9942 9968 9975 9985

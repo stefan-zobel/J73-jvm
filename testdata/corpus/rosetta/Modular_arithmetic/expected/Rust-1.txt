@@ -1,0 +1,14 @@
+running 6 tests
+test tests::test_addition ... ok
+test tests::test_mismatched_modulus - should panic ... ok
+test tests::test_modular_integer_creation ... ok
+test tests::test_multiplication ... ok
+test tests::test_negative_power - should panic ... ok
+test tests::test_power ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,28 @@
+<table style='text-align: center;'>
+  <tr>
+    <td colspan="7" style="background-color: #ffffe6;">Display an outline as a nested table.</td>
+  </tr>
+  <tr>
+    <td colspan="3" style="background-color: #ffebd2;">Parse the outline to a tree,</td>
+    <td colspan="2" style="background-color: #f0fff0;">count the leaves descending from each node,</td>
+    <td colspan="2" style="background-color: #e6ffff;">and write out a table with 'colspan' values</td>
+  </tr>
+  <tr>
+    <td style="background-color: #ffebd2;">measuring the indent of each line,</td>
+    <td style="background-color: #ffebd2;">translating the indentation to a nested structure,</td>
+    <td style="background-color: #ffebd2;">and padding the tree to even depth.</td>
+    <td style="background-color: #f0fff0;">defining the width of a leaf as 1,</td>
+    <td style="background-color: #f0fff0;">and the width of a parent node as a sum.</td>
+    <td style="background-color: #e6ffff;">either as a wiki table,</td>
+    <td style="background-color: #e6ffff;">or as HTML.</td>
+  </tr>
+  <tr>
+    <td style="background-color: #F9F9F9;"></td>
+    <td style="background-color: #F9F9F9;"></td>
+    <td style="background-color: #F9F9F9;"></td>
+    <td style="background-color: #F9F9F9;"></td>
+    <td style="background-color: #f0fff0;">(The sum of the widths of its children)</td>
+    <td style="background-color: #F9F9F9;"></td>
+    <td style="background-color: #F9F9F9;"></td>
+  </tr>
+</table>

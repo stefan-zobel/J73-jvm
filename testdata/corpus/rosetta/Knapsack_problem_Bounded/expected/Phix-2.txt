@@ -1,0 +1,12 @@
+map                        1     9   150
+compass                    1    13    35
+water                      1   153   200
+glucose                    2    30   120
+banana                     3    81   180
+cheese                     1    23    30
+suntan cream               1    11    70
+waterproof overclothes     1    43    75
+note-case                  1    22    80
+sunglasses                 1     7    20
+socks                      1     4    50
+count, weight, points:    14   396  1010

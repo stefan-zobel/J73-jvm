@@ -1,0 +1,11 @@
+Rank:  1 (1,565 entries) Phix
+Rank:  2 (1,558 entries) Wren
+Rank:  3 (1,531 entries) Julia
+Rank:  4 (1,507 entries) Raku
+Rank:  5 (1,500 entries) Go
+Rank:  6 (1,466 entries) Perl
+Rank:  7 (1,409 entries) Python
+Rank:  8 (1,402 entries) Nim
+Rank:  9 (1,254 entries) J
+Rank: 10 (1,211 entries) C
+...

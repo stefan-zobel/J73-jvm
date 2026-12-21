@@ -1,0 +1,35 @@
+First 10 Wagstaff primes for the values of 'p' shown:
+ 3: 3
+ 5: 11
+ 7: 43
+11: 683
+13: 2731
+17: 43691
+19: 174763
+23: 2796203
+31: 715827883
+43: 2932031007403
+
+Took 0.055678 seconds
+
+Values of 'p' for the next 19 Wagstaff primes and
+overall time taken to reach them to higher second:
+   61 (  1 secs)
+   79 (  1 secs)
+  101 (  1 secs)
+  127 (  1 secs)
+  167 (  1 secs)
+  191 (  1 secs)
+  199 (  1 secs)
+  313 (  1 secs)
+  347 (  1 secs)
+  701 (  1 secs)
+ 1709 (  1 secs)
+ 2617 (  2 secs)
+ 3539 (  5 secs)
+ 5807 ( 25 secs)
+10501 (193 secs)
+10691 (205 secs)
+11279 (244 secs)
+12391 (341 secs)
+14479 (593 secs)

@@ -1,0 +1,5 @@
+Monty Hall problem simulation:
+3 doors, 100000 iterations.
+
+Not switching allows you to win 33337 out of 100000 times.
+Switching allows you to win 66529 out of 100000 times.

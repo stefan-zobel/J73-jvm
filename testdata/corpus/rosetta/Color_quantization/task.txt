@@ -1,0 +1,2 @@
+Color quantization
+https://rosettacode.org/wiki/Color_quantization

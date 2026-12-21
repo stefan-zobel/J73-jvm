@@ -1,0 +1,8 @@
+PROC CLEAR ( : TABNAME);
+      BEGIN
+      TABLE TABNAME (*, *);
+            ITEM NUMBER S;
+      FOR I : 0 BY 1 WHILE I <= UBOUND (TABNAME, 0);
+            FOR J : 0 BY 1 WHILE J <= UBOUND (TABNAME, 1);
+                  NUMBER (I, J) = 0;
+      END

@@ -1,0 +1,2 @@
+scs ( abcbdab , bdcaba ) -> abdcabdab
+scs ( WEASELS , WARDANCE ) -> WARDEANCSELS

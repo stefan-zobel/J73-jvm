@@ -1,0 +1,147 @@
+START !COMPOOL ('J73IO');
+PROGRAM TEACUP;
+BEGIN
+  "Words of unixdict.txt whose rotations are all words too, each set shown
+   once, from its least member. The words are sorted by a bottom-up merge
+   sort and looked up by binary search; character strings are compared in
+   the collating sequence."
+  CONSTANT ITEM DICT IOUNIT = 10;
+  CONSTANT ITEM MAXWORDS S 31 = 26000;
+  TABLE WORDS (0:MAXWORDS) C 24;
+  TABLE LENS (0:MAXWORDS) S 15;
+  TABLE TMPW (0:MAXWORDS) C 24;
+  TABLE TMPL (0:MAXWORDS) S 15;
+  ITEM NWORDS S 31;
+  ITEM LINE C MAXREC;
+  ITEM LEN S 15;
+  ITEM ROT C 24;
+  ITEM SAME B 1;
+  ITEM OK B 1;
+  OPENIN(DICT, 'unixdict.txt');
+  NWORDS = 0;
+  INPUT(DICT : LINE, LEN);
+  WHILE FSTAT(DICT) <> V(EOF);
+    BEGIN
+    WORDS(NWORDS) = LINE;
+    LENS(NWORDS) = LEN;
+    NWORDS = NWORDS + 1;
+    INPUT(DICT : LINE, LEN);
+    END
+  SHUTIN(DICT);
+  SORT;
+  FOR W : 0 BY 1 WHILE W < NWORDS;
+    IF LENS(W) >= 3;
+      BEGIN
+      SAME = TRUE;
+      FOR K : 1 BY 1 WHILE K < LENS(W);
+        IF BYTE(WORDS(W), K, 1) <> BYTE(WORDS(W), 0, 1);
+          SAME = FALSE;
+      IF NOT SAME;
+        BEGIN
+        OK = TRUE;
+        ROT = WORDS(W);
+        FOR R : 2 BY 1 WHILE R <= LENS(W) AND OK;
+          BEGIN
+          ROTATE(LENS(W));
+          IF ROT < WORDS(W) OR (NOT CONTAINS(ROT));
+            OK = FALSE;
+          END
+        IF OK;
+          BEGIN
+          ROT = WORDS(W);
+          PUTA(SYSOUT, ROT, LENS(W));
+          FOR R : 2 BY 1 WHILE R <= LENS(W);
+            BEGIN
+            ROTATE(LENS(W));
+            PUTX(SYSOUT, 1);
+            PUTA(SYSOUT, ROT, LENS(W));
+            END
+          ENDREC(SYSOUT);
+          END
+        END
+      END
+
+  "ROT, whose first NN characters are a word: rotated left by one"
+  PROC ROTATE (NN);
+    BEGIN
+    ITEM NN S 15;
+    ITEM CH C 1;
+    CH = BYTE(ROT, 0, 1);
+    FOR K : 0 BY 1 WHILE K < NN - 1;
+      BYTE(ROT, K, 1) = BYTE(ROT, K + 1, 1);
+    BYTE(ROT, NN - 1, 1) = CH;
+    END
+
+  "Whether the word WW is in the sorted WORDS"
+  PROC CONTAINS (WW) B 1;
+    BEGIN
+    ITEM WW C 24;
+    ITEM LO S 31;
+    ITEM HI S 31;
+    ITEM MID S 31;
+    CONTAINS = FALSE;
+    LO = 0;
+    HI = NWORDS - 1;
+    WHILE LO <= HI;
+      BEGIN
+      MID = (LO + HI) / 2;
+      IF WORDS(MID) = WW;
+        BEGIN
+        CONTAINS = TRUE;
+        RETURN;
+        END
+      IF WORDS(MID) < WW;
+        LO = MID + 1;
+      ELSE
+        HI = MID - 1;
+      END
+    END
+
+  "WORDS and LENS sorted by a bottom-up merge sort"
+  PROC SORT;
+    BEGIN
+    ITEM WIDTH S 31;
+    ITEM II S 31;
+    ITEM MID S 31;
+    ITEM HI S 31;
+    ITEM LL S 31;
+    ITEM RR S 31;
+    WIDTH = 1;
+    WHILE WIDTH < NWORDS;
+      BEGIN
+      II = 0;
+      WHILE II < NWORDS;
+        BEGIN
+        MID = II + WIDTH;
+        IF MID > NWORDS;
+          MID = NWORDS;
+        HI = II + 2 * WIDTH;
+        IF HI > NWORDS;
+          HI = NWORDS;
+        LL = II;
+        RR = MID;
+        FOR K : II BY 1 WHILE K < HI;
+          IF RR >= HI OR (LL < MID AND WORDS(LL) <= WORDS(RR));
+            BEGIN
+            TMPW(K) = WORDS(LL);
+            TMPL(K) = LENS(LL);
+            LL = LL + 1;
+            END
+          ELSE
+            BEGIN
+            TMPW(K) = WORDS(RR);
+            TMPL(K) = LENS(RR);
+            RR = RR + 1;
+            END
+        II = HI;
+        END
+      FOR K : 0 BY 1 WHILE K < NWORDS;
+        BEGIN
+        WORDS(K) = TMPW(K);
+        LENS(K) = TMPL(K);
+        END
+      WIDTH = 2 * WIDTH;
+      END
+    END
+END
+TERM

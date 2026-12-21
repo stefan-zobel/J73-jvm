@@ -1,0 +1,16 @@
+user@ubuntu:~$ cat fix.in
+Lorem ipsum <code foo>saepe audire</code> elaboraret ne quo, id equidem
+atomorum inciderint usu. <foo>In sit inermis deleniti percipit</foo>,
+ius ex tale civibus omittam. <barf>Vix ut doctus cetero invenire</barf>, his eu
+altera electram. Tota adhuc altera te sea, <code bar>soluta appetere ut mel</bar>.
+Quo quis graecis vivendo te, <baz>posse nullam lobortis ex usu</code>. Eam volumus perpetua
+constituto id, mea an omittam fierent vituperatoribus.
+
+user@ubuntu:~$ java FixCodeTags fix.in fix.out
+user@ubuntu:~$ cat fix.out
+Lorem ipsum <lang foo>saepe audire</lang> elaboraret ne quo, id equidem
+atomorum inciderint usu. <lang foo>In sit inermis deleniti percipit</lang>,
+ius ex tale civibus omittam. <barf>Vix ut doctus cetero invenire</barf>, his eu
+altera electram. Tota adhuc altera te sea, <lang bar>soluta appetere ut mel</lang>.
+Quo quis graecis vivendo te, <baz>posse nullam lobortis ex usu</lang>. Eam volumus perpetua
+constituto id, mea an omittam fierent vituperatoribus.

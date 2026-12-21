@@ -1,0 +1,3 @@
+input.txt file exists and has a size of 0 bytes.
+`Abdu'l-Bahá.txt file exists and has a size of 0 bytes.
+docs directory exists and contains 0 files.

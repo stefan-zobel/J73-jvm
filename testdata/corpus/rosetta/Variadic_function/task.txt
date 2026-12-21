@@ -1,0 +1,2 @@
+Variadic function
+https://rosettacode.org/wiki/Variadic_function

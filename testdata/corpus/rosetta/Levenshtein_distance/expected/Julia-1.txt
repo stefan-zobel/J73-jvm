@@ -1,0 +1,11 @@
+# levendist(kitten, sitting)
+ - Recursive:
+  78.788 μs (1103 allocations: 34.47 KiB)
+ - Iterative:
+  494.376 ns (9 allocations: 1.16 KiB)
+
+# levendist(rosettacode, raisethysword)
+ - Recursive:
+  317.817 ms (3468524 allocations: 105.85 MiB)
+ - Iterative:
+  1.168 μs (15 allocations: 2.44 KiB)

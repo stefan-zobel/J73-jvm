@@ -1,0 +1,18 @@
+6 x 6 Polybius square:
+
+  | A D F G V X
+---------------
+A | R W H N I 7 
+D | 1 J O 2 P 5 
+F | 3 A T 4 M 9 
+G | D U L K V 0 
+V | Z B E F 6 Q 
+X | G Y S 8 C X 
+
+The key is EUCHARIST
+
+Plaintext : ATTACKAT1200AM
+
+Encrypted : FDG FGG FVDV FFX FFF FFX DDD XAF DGG
+
+Decrypted : ATTACKAT1200AM

@@ -1,0 +1,2 @@
+Archimedean spiral
+https://rosettacode.org/wiki/Archimedean_spiral

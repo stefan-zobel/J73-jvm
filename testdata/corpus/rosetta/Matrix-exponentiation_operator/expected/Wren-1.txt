@@ -1,0 +1,9 @@
+Original:
+
+| 0  1|
+| 1  1|
+
+Raised to power of 10:
+
+| 34  55|
+| 55  89|

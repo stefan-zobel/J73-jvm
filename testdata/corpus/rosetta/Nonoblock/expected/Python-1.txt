@@ -1,0 +1,51 @@
+Configuration:
+    |_|_|_|_|_| # 5 cells and [2, 1] blocks
+  Possibilities:
+    |A|A|_|B|_|
+    |A|A|_|_|B|
+    |_|A|A|_|B|
+  A total of 3 Possible configurations.
+
+Configuration:
+    |_|_|_|_|_| # 5 cells and [] blocks
+  Possibilities:
+    |_|_|_|_|_|
+  A total of 1 Possible configurations.
+
+Configuration:
+    |_|_|_|_|_|_|_|_|_|_| # 10 cells and [8] blocks
+  Possibilities:
+    |A|A|A|A|A|A|A|A|_|_|
+    |_|A|A|A|A|A|A|A|A|_|
+    |_|_|A|A|A|A|A|A|A|A|
+  A total of 3 Possible configurations.
+
+Configuration:
+    |_|_|_|_|_|_|_|_|_|_|_|_|_|_|_| # 15 cells and [2, 3, 2, 3] blocks
+  Possibilities:
+    |A|A|_|B|B|B|_|C|C|_|D|D|D|_|_|
+    |A|A|_|B|B|B|_|C|C|_|_|D|D|D|_|
+    |A|A|_|B|B|B|_|C|C|_|_|_|D|D|D|
+    |A|A|_|B|B|B|_|_|C|C|_|D|D|D|_|
+    |A|A|_|B|B|B|_|_|C|C|_|_|D|D|D|
+    |A|A|_|B|B|B|_|_|_|C|C|_|D|D|D|
+    |A|A|_|_|B|B|B|_|C|C|_|D|D|D|_|
+    |A|A|_|_|B|B|B|_|C|C|_|_|D|D|D|
+    |A|A|_|_|B|B|B|_|_|C|C|_|D|D|D|
+    |A|A|_|_|_|B|B|B|_|C|C|_|D|D|D|
+    |_|A|A|_|B|B|B|_|C|C|_|D|D|D|_|
+    |_|A|A|_|B|B|B|_|C|C|_|_|D|D|D|
+    |_|A|A|_|B|B|B|_|_|C|C|_|D|D|D|
+    |_|A|A|_|_|B|B|B|_|C|C|_|D|D|D|
+    |_|_|A|A|_|B|B|B|_|C|C|_|D|D|D|
+  A total of 15 Possible configurations.
+
+Configuration:
+    |_|_|_|_|_| # 5 cells and [2, 3] blocks
+  Possibilities:
+Traceback (most recent call last):
+  File "C:/Users/Paddy/Google Drive/Code/nonoblocks.py", line 104, in <module>
+    for i, vector in enumerate(nonoblocks(blocks, cells)):
+  File "C:/Users/Paddy/Google Drive/Code/nonoblocks.py", line 60, in nonoblocks
+    'Those blocks will not fit in those cells'
+AssertionError: Those blocks will not fit in those cells

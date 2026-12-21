@@ -1,0 +1,13 @@
+CONSTANT TABLE LOOK'UP = 10.0, 100.0, 1000.0, .1;
+
+      BEGIN
+
+      ITEM NUMBER F;
+
+      ITEM SQR F;
+
+      ITEM CUBE F;
+
+      ITEM RECIP F;
+
+      END

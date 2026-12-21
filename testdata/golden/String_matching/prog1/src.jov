@@ -1,0 +1,56 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRINGMATCH;
+BEGIN
+  "Whether a string starts or ends with another, and where one string occurs in another; the
+   positions count from 1, as in the ALGOL 68 solution. The truth values print as T and F, the
+   positions as ALGOL 68 prints integers, signed in 11 columns; there is no record end."
+  ITEM HERE S 15;
+  ITEM THERE S 15;
+
+  SHOWTRUTH(BYTE('abcd', 0, 2) = 'ab');
+  SHOWTRUTH(BYTE('abcd', 2, 2) = 'zn');
+  SHOWTRUTH(FIND('bb', 'abab', 4) > 0);
+  SHOWTRUTH(FIND('ab', 'abab', 4) > 0);
+  SHOWINT(FIND('bb', 'abab', 4));
+  HERE = FIND('ab', 'abab', 4);
+  SHOWINT(HERE);
+  THERE = FIND('ab', BYTE('abab', HERE, 4 - HERE), 4 - HERE);
+  IF THERE > 0;
+    SHOWINT(HERE + THERE);
+  ELSE
+    SHOWINT(-1);
+
+  "The position, counted from 1, of the first occurrence of the two characters of PATTERN in
+   the first SIZE characters of TEXT, or -1."
+  PROC FIND(PATTERN, TEXT, SIZE) S 15;
+  BEGIN
+    ITEM PATTERN C 2;
+    ITEM TEXT C 4;
+    ITEM SIZE S 15;
+    FIND = -1;
+    FOR K : SIZE - 2 BY -1 WHILE K >= 0;
+      IF BYTE(TEXT, K, 2) = PATTERN;
+        FIND = K + 1;
+  END
+
+  PROC SHOWTRUTH(VALUE);
+  BEGIN
+    ITEM VALUE B 1;
+    IF VALUE;
+      PUTA(SYSOUT, 'T', 1);
+    ELSE
+      PUTA(SYSOUT, 'F', 1);
+  END
+
+  PROC SHOWINT(VALUE);
+  BEGIN
+    ITEM VALUE S 15;
+    PUTX(SYSOUT, 9);
+    IF VALUE < 0;
+      PUTA(SYSOUT, '-', 1);
+    ELSE
+      PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, ABS(VALUE), 0);
+  END
+END
+TERM

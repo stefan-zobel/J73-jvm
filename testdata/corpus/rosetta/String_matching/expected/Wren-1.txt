@@ -1,0 +1,3 @@
+'abracadabra' starts with 'abra' is true
+'abracadabra' contains 'ra' is true at indices [2, 9]
+'abracadabra' ends with 'cad' is false

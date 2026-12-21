@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRANGE;
+BEGIN
+  "The numbers from 100 to 500 whose adjacent digits differ by a prime. A newline follows every
+   tenth number and a blank every other one, so the output ends with a blank and no record
+   end, as in the CLU output."
+  ITEM COLUMN S 15 = 0;
+
+  FOR N : 100 BY 1 WHILE N <= 500;
+    IF STRANGE(N);
+      BEGIN
+      PUTI(SYSOUT, N, 3);
+      COLUMN = COLUMN + 1;
+      IF COLUMN = 10;
+        BEGIN
+        ENDREC(SYSOUT);
+        COLUMN = 0;
+        END
+      ELSE
+        PUTX(SYSOUT, 1);
+      END
+
+  PROC STRANGE(NUMBER) B 1;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM REST S 15;
+    ITEM PREVIOUS S 15;
+    ITEM DIGIT S 15;
+    ITEM DIFF S 15;
+    PREVIOUS = -1;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      DIGIT = REST MOD 10;
+      IF PREVIOUS <> -1;
+        BEGIN
+        DIFF = ABS(PREVIOUS - DIGIT);
+        IF DIFF <> 2 AND DIFF <> 3 AND DIFF <> 5 AND DIFF <> 7;
+          BEGIN
+          STRANGE = FALSE;
+          RETURN;
+          END
+        END
+      PREVIOUS = DIGIT;
+      REST = REST / 10;
+      END
+    STRANGE = TRUE;
+  END
+END
+TERM

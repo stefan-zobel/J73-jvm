@@ -1,0 +1,3 @@
+fact(10) = 3628800 in 10 calls
+sum 1..6 = 21
+twice(twice(3)) = 12

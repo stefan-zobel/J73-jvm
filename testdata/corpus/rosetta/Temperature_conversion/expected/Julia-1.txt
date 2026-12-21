@@ -1,0 +1,2 @@
+julia> cfr(21)
+Kelvin: 21, Celsius: -252.15, Fahrenheit: -421.87, Rankine: 37.8

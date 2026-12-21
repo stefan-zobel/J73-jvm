@@ -1,0 +1,8 @@
+{
+ "task": "O'Halloran numbers",
+ "url": "https://rosettacode.org/wiki/O'Halloran_numbers",
+ "name": "ohalloran-numbers",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

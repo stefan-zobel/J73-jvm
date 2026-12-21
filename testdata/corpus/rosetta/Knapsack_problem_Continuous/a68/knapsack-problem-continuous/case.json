@@ -1,0 +1,8 @@
+{
+ "task": "Knapsack problem/Continuous",
+ "url": "https://rosettacode.org/wiki/Knapsack_problem/Continuous",
+ "name": "knapsack-problem-continuous",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

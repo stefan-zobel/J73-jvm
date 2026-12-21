@@ -1,0 +1,9 @@
+UPDATE
+
+      protection-list
+
+      statement ...
+
+      [condition-handler]
+
+      [ label ... ] END

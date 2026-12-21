@@ -1,0 +1,6 @@
+2×3 DataFrame
+│ Row │ Date                │ Location      │ Magnitude │
+│     │ DateTime            │ String        │ Float64   │
+├─────┼─────────────────────┼───────────────┼───────────┤
+│ 1   │ 1883-08-27T00:00:00 │ Krakatoa      │ 8.8       │
+│ 2   │ 1980-05-18T00:00:00 │ MountStHelens │ 7.6       │

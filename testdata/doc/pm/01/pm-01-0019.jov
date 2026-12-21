@@ -1,0 +1,11 @@
+     PROC FIND(CODE) F;
+        BEGIN
+        ITEM CODE U;
+        FIND = -99999.;
+        FOR I:0 BY 1 WHILE I<1000;
+           IF CODE = TABCODE(I);
+              BEGIN
+              FIND = TABVALUE(I);
+              EXIT;
+              END
+     END

@@ -1,0 +1,57 @@
+START !COMPOOL ('J73IO');
+PROGRAM ARRAYCONCAT;
+BEGIN
+  "Concatenation of integer lists. J73 tables have fixed bounds, so each list is a table with
+   room for the result and a count of its entries; JOIN copies one list after another into a
+   third table. The result is then assigned as a whole table to the list it replaces (4.1): no
+   table is passed as input and output at once, since a subroutine may assume that its table
+   parameters do not overlap (3.3). The values print as ALGOL 68 prints integers, signed in 11
+   columns."
+  TABLE AA (1:8) S 15 = 1, 2, 0, 0, 0, 0, 0, 0;
+  TABLE BB (1:8) S 15 = 3, 4, 5, 0, 0, 0, 0, 0;
+  TABLE SUM (1:8) S 15;
+  ITEM ASIZE S 15 = 2;
+  ITEM BSIZE S 15 = 3;
+  ITEM SUMSIZE S 15;
+
+  JOIN(AA, ASIZE, BB, BSIZE : SUM, SUMSIZE);
+  SHOW('a + b', SUM, SUMSIZE);
+  AA = SUM;
+  ASIZE = SUMSIZE;
+  SHOW('a +:= b', AA, ASIZE);
+  JOIN(AA, ASIZE, BB, BSIZE : SUM, SUMSIZE);
+  BB = SUM;
+  BSIZE = SUMSIZE;
+  SHOW('a +=: b', BB, BSIZE);
+
+  PROC JOIN(LEFT, LSIZE, RIGHT, RSIZE : RESULT, RESULTSIZE);
+  BEGIN
+    TABLE LEFT (1:8) S 15;
+    ITEM LSIZE S 15;
+    TABLE RIGHT (1:8) S 15;
+    ITEM RSIZE S 15;
+    TABLE RESULT (1:8) S 15;
+    ITEM RESULTSIZE S 15;
+    FOR I : 1 BY 1 WHILE I <= LSIZE;
+      RESULT(I) = LEFT(I);
+    FOR I : 1 BY 1 WHILE I <= RSIZE;
+      RESULT(LSIZE + I) = RIGHT(I);
+    RESULTSIZE = LSIZE + RSIZE;
+  END
+
+  PROC SHOW(CAPTION, LIST, SIZE);
+  BEGIN
+    ITEM CAPTION C 7;
+    TABLE LIST (1:8) S 15;
+    ITEM SIZE S 15;
+    PUTA(SYSOUT, CAPTION, 0);
+    FOR I : 1 BY 1 WHILE I <= SIZE;
+      BEGIN
+      PUTX(SYSOUT, 9);
+      PUTA(SYSOUT, '+', 1);
+      PUTI(SYSOUT, LIST(I), 0);
+      END
+    ENDREC(SYSOUT);
+  END
+END
+TERM

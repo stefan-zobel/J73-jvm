@@ -1,0 +1,7 @@
+source of procedure f is:
+proc f(arg: int): int =
+  arg + 1
+
+source of procedure g is:
+proc g(arg: float): float =
+  arg * arg

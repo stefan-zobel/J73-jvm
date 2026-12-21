@@ -1,0 +1,2 @@
+Wagstaff primes
+https://rosettacode.org/wiki/Wagstaff_primes

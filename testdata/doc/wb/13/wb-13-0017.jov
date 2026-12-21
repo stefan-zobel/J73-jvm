@@ -1,0 +1,2 @@
+FOR  loop-control  :  initial-value  [BY increment]
+  [TO limit]  [WHILE condition];

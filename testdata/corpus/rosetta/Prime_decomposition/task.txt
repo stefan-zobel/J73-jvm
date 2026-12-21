@@ -1,0 +1,2 @@
+Prime decomposition
+https://rosettacode.org/wiki/Prime_decomposition

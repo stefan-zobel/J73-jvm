@@ -1,0 +1,6 @@
+TYPE CC STATUS (3 V(RED), 4 V(GREEN));
+ITEM SS CC;
+CASE SS;
+  BEGIN
+  (V(RED) : V(GREEN)): ;
+  END

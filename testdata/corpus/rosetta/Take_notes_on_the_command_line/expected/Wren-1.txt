@@ -1,0 +1,7 @@
+$ wren NOTES.wren 2021:09:29+16:50 my first note
+$ wren NOTES.wren 2021:09:29+16:51 my second note
+$ wren NOTES.wren
+2021-09-29 16:50
+	my first note
+2021-09-29 16:51
+	my second note

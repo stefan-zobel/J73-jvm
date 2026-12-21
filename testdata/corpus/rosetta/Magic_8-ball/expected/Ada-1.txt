@@ -1,0 +1,8 @@
+Welcome.
+
+WARNING!!!  Please remember that there's no need to shake your device for this program to work, and shaking your device could damage it
+
+What's your question? 
+Should I have an apple
+
+MY_SOURCES_SAY_NO

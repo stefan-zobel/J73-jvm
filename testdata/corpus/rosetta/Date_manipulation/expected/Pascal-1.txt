@@ -1,0 +1,6 @@
+2025-03-18 JPD Last Edit :  2025-03-18T21:01:41 -  [ by JPD ] - status : FINAL
+Output:
+
+Original time: March 7 2009 7:30pm EST
++12 hours:     March 8 2009 8:30am GMT-04
+Sydney time:   March 8 2009 11:30pm GMT+11

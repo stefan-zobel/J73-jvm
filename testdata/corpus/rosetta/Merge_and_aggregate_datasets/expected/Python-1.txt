@@ -1,0 +1,7 @@
+  PATIENT_ID LASTNAME LAST_VISIT      SCORE
+                             max <lambda_0> mean
+0       1001   Hopper 2020-11-19       17.4  5.8
+1       2002  Gosling 2020-10-08        6.8  6.8
+2       3003   Kemeny 2020-11-12        NaN  NaN
+3       4004    Wirth 2020-11-05       15.4  7.7
+4       5005    Kurtz        NaT        NaN  NaN

@@ -1,0 +1,150 @@
+START !COMPOOL ('J73IO');
+PROGRAM BOYERM;
+BEGIN
+  "Boyer-Moore search with the bad character rule and the strong good
+   suffix rule. Positions in the procedures are counted from 1, as in the
+   CLU solution; the indexes found are counted from 0."
+  TABLE TEXTS (1:6) C 110 =
+    'GCTAGCTCTACGAGTCTA',
+    'GGCTATAATGCGTA',
+    'there would have been a time for such a word',
+    'needle need noodle needle',
+    'DKnuthusesandshowsanimaginarycomputertheMIXanditsassociatedmachinecodeandassemblylanguagestoillustrate',
+    'Farms grew an acre of alfalfa on the dairy''s behalf, with bales of that alfalfa exchanged for milk.';
+  TABLE PATTERNS (1:7) C 8 = 'TCTA', 'TAATAAA', 'word', 'needle', 'put', 'and', 'alfalfa';
+  TABLE WHICH (1:7) S 15 = 1, 2, 3, 4, 5, 5, 6;
+  TABLE LASTPOS (0:255) S 15;
+  TABLE SHIFT (1:9) S 15;
+  TABLE BORDER (1:10) S 15;
+  TABLE FOUND (1:20) S 15;
+  ITEM NFOUND S 15;
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    PUTA(SYSOUT, 'text', 4);
+    PUTI(SYSOUT, I, 0);
+    PUTA(SYSOUT, ' = ', 3);
+    PUTA(SYSOUT, TEXTS(I), 0);
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    SEARCH(TEXTS(WHICH(I)), LENGTH(TEXTS(WHICH(I))), PATTERNS(I), LENGTH(PATTERNS(I)));
+    PUTA(SYSOUT, 'Found "', 7);
+    PUTA(SYSOUT, PATTERNS(I), 0);
+    PUTA(SYSOUT, '" in ''text', 10);
+    PUTI(SYSOUT, WHICH(I), 0);
+    PUTA(SYSOUT, ''' at indexes [', 14);
+    FOR K : 1 BY 1 WHILE K <= NFOUND;
+      BEGIN
+      IF K > 1;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, FOUND(K), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+
+  "The length of TT without its trailing blanks"
+  PROC LENGTH (TT) S 15;
+    BEGIN
+    ITEM TT C 110;
+    ITEM NN S 15;
+    NN = 110;
+    WHILE NN > 0 AND BYTE(TT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    LENGTH = NN;
+    END
+
+  "The character at position II (from 1) of TT"
+  PROC AT (TT, II) C 1;
+    BEGIN
+    ITEM TT C 110;
+    ITEM II S 15;
+    AT = BYTE(TT, II - 1, 1);
+    END
+
+  "The code of the character CH (its representation, 7.0)"
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  "LASTPOS and SHIFT for the pattern PP of length MM"
+  PROC PREPARE (PP, MM);
+    BEGIN
+    ITEM PP C 110;
+    ITEM MM S 15;
+    ITEM II S 15;
+    ITEM JJ S 15;
+    FOR K : 0 BY 1 WHILE K <= 255;
+      LASTPOS(K) = 0;
+    FOR K : 1 BY 1 WHILE K <= MM;
+      LASTPOS(CODE(AT(PP, K))) = K;
+    FOR K : 1 BY 1 WHILE K <= MM + 1;
+      SHIFT(K) = 0;
+    II = MM + 1;
+    JJ = MM + 2;
+    BORDER(II) = JJ;
+    WHILE II > 1;
+      BEGIN
+      WHILE JJ <= MM + 1 AND AT(PP, II - 1) <> AT(PP, JJ - 1);
+        BEGIN
+        IF SHIFT(JJ) = 0;
+          SHIFT(JJ) = JJ - II;
+        JJ = BORDER(JJ);
+        END
+      II = II - 1;
+      JJ = JJ - 1;
+      BORDER(II) = JJ;
+      END
+    JJ = BORDER(1);
+    FOR K : 1 BY 1 WHILE K <= MM + 1;
+      BEGIN
+      IF SHIFT(K) = 0;
+        SHIFT(K) = JJ - 1;
+      IF K = JJ;
+        JJ = BORDER(JJ);
+      END
+    END
+
+  "FOUND(1:NFOUND): the positions (from 0) of the pattern PP in TT"
+  PROC SEARCH (TT, NN, PP, MM);
+    BEGIN
+    ITEM TT C 110;
+    ITEM NN S 15;
+    ITEM PP C 110;
+    ITEM MM S 15;
+    ITEM SS S 15;
+    ITEM JJ S 15;
+    ITEM BAD S 15;
+    NFOUND = 0;
+    IF MM = 0 OR MM > NN;
+      RETURN;
+    PREPARE(PP, MM);
+    "the pattern starts after the character SS of the text"
+    SS = 0;
+    WHILE SS <= NN - MM;
+      BEGIN
+      JJ = MM;
+      WHILE JJ > 0 AND AT(PP, JJ) = AT(TT, SS + JJ);
+        JJ = JJ - 1;
+      IF JJ = 0;
+        BEGIN
+        NFOUND = NFOUND + 1;
+        FOUND(NFOUND) = SS;
+        SS = SS + SHIFT(1);
+        END
+      ELSE
+        BEGIN
+        BAD = JJ - LASTPOS(CODE(AT(TT, SS + JJ)));
+        IF BAD > SHIFT(JJ + 1);
+          SS = SS + BAD;
+        ELSE
+          SS = SS + SHIFT(JJ + 1);
+        END
+      END
+    END
+END
+TERM

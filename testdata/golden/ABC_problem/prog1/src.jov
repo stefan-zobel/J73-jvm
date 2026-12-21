@@ -1,0 +1,60 @@
+START !COMPOOL ('J73IO');
+PROGRAM ABCPROBLEM;
+BEGIN
+  TABLE COLLECTION (1:20) C 2 = 'BO', 'XK', 'DQ', 'CP', 'NA', 'GT', 'RE', 'TG', 'QD', 'FS',
+                                'JW', 'HU', 'VI', 'AN', 'OB', 'ER', 'FS', 'LY', 'PC', 'ZM';
+  TABLE WORDS (1:7) C 7 = 'A', 'BARK', 'BOOK', 'TREAT', 'COMMON', 'SQUAD', 'CONFUSE';
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    PUTA(SYSOUT, WORDS(I), 0);
+    PUTA(SYSOUT, ': ', 2);
+    IF ABC(WORDS(I));
+      PUTA(SYSOUT, 'yes', 0);
+    ELSE
+      PUTA(SYSOUT, 'no', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The upper-case letter for a lower-case letter CC; any other character is returned as it is"
+  PROC UCASE (CC) C 1;
+    BEGIN
+    ITEM CC C 1;
+    CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+    CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    UCASE = CC;
+    FOR I : 0 BY 1 WHILE I <= 25;
+      IF BYTE(LOWER, I, 1) = CC;
+        UCASE = BYTE(UPPER, I, 1);
+    END
+
+  "Whether the word SS (ended by blanks) can be spelled with the blocks"
+  PROC ABC (SS) B 1;
+    BEGIN
+    ITEM SS C 7;
+    ITEM CC C 1;
+    ITEM FOUND B 1;
+    TABLE BLOCKS (1:20) C 2;
+    FOR I : 1 BY 1 WHILE I <= 20;
+      BLOCKS(I) = COLLECTION(I);
+    ABC = TRUE;
+    FOR K : 0 BY 1 WHILE K <= 6;
+      BEGIN
+      CC = UCASE(BYTE(SS, K, 1));
+      IF CC = ' ';
+        RETURN;
+      FOUND = FALSE;
+      FOR I : 1 BY 1 WHILE I <= 20 AND (NOT FOUND);
+        IF BYTE(BLOCKS(I), 0, 1) = CC OR BYTE(BLOCKS(I), 1, 1) = CC;
+          BEGIN
+          BLOCKS(I) = '  ';
+          FOUND = TRUE;
+          END
+      IF NOT FOUND;
+        BEGIN
+        ABC = FALSE;
+        RETURN;
+        END
+      END
+    END
+END
+TERM

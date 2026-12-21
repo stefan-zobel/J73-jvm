@@ -1,0 +1,1 @@
+prompt$ dd if=sample.txt of=infile.dat cbs=80 conv=block

@@ -1,0 +1,3 @@
+IF RATE (0) < STANDARD;
+
+      CHANGERATE (STANDARD - RATE (0));

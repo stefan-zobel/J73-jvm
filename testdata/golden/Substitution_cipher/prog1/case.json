@@ -1,0 +1,10 @@
+{
+ "task": "Substitution cipher",
+ "url": "https://rosettacode.org/wiki/Substitution_cipher",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Substitution_cipher/a68/substitution-cipher",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

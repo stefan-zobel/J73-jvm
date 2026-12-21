@@ -1,0 +1,2 @@
+Emirp primes
+https://rosettacode.org/wiki/Emirp_primes

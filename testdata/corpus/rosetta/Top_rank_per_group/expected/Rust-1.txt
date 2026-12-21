@@ -1,0 +1,19 @@
+How many top salaries to list?
+3
+D050
+    Employee { id: "E21437", name: "John Rappl", department: "D050", salary: 47000 }
+    Employee { id: "E41298", name: "Nathan Adams", department: "D050", salary: 21900 }
+D101
+    Employee { id: "E00127", name: "George Woltman", department: "D101", salary: 53500 }
+    Employee { id: "E04242", name: "David McClellan", department: "D101", salary: 41500 }
+    Employee { id: "E10297", name: "Tyler Bennett", department: "D101", salary: 32000 }
+D190
+    Employee { id: "E10001", name: "Kim Arlich", department: "D190", salary: 57000 }
+    Employee { id: "E16400", name: "Kim Tie", department: "D190", salary: 57000 }
+    Employee { id: "E16398", name: "Timothy Grove", department: "D190", salary: 29900 }
+    Employee { id: "E16401", name: "Timothy Tie", department: "D190", salary: 29900 }
+    Employee { id: "E16401", name: "Timothy Kim", department: "D190", salary: 19900 }
+D202
+    Employee { id: "E01234", name: "Rich Holcomb", department: "D202", salary: 49500 }
+    Employee { id: "E39876", name: "Claire Buckman", department: "D202", salary: 27800 }
+    Employee { id: "E27002", name: "David Motsinger", department: "D202", salary: 19250 }

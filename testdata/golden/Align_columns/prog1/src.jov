@@ -1,0 +1,80 @@
+START !COMPOOL ('J73IO');
+PROGRAM ALIGN;
+BEGIN
+  "The fields of the lines, separated by dollar signs, are printed in
+   columns: left justified, centered and right justified."
+  TABLE TEXT (1:6) C 66 =
+    'Given$a$text$file$of$many$lines,$where$fields$within$a$line$',
+    'are$delineated$by$a$single$''dollar''$character,$write$a$program',
+    'that$aligns$each$column$of$fields$by$ensuring$that$words$in$each$',
+    'column$are$separated$by$at$least$one$space.',
+    'Further,$allow$for$each$word$in$a$column$to$be$either$left$',
+    'justified,$right$justified,$or$center$justified$within$its$column.';
+  TABLE WORDS (1:6, 1:13) C 12;
+  TABLE WLEN (1:6, 1:13) S 15;
+  TABLE NWORDS (1:6) S 15;
+  TABLE WIDTH (1:13) S 15;
+  ITEM NCOLS S 15;
+  ITEM LEN S 15;
+  ITEM FIELDSTART S 15;
+  ITEM LINE C 132;
+  ITEM COLPOS S 15;
+  ITEM SPARE S 15;
+  ITEM BEFORE S 15;
+  NCOLS = 0;
+  FOR L : 1 BY 1 WHILE L <= 6;
+    BEGIN
+    "the length of the line, and its fields"
+    LEN = 66;
+    WHILE LEN > 0 AND BYTE(TEXT(L), LEN - 1, 1) = ' ';
+      LEN = LEN - 1;
+    NWORDS(L) = 0;
+    FIELDSTART = 0;
+    FOR I : 0 BY 1 WHILE I <= LEN;
+      IF I = LEN OR BYTE(TEXT(L), I, 1) = '$';
+        BEGIN
+        NWORDS(L) = NWORDS(L) + 1;
+        WLEN(L, NWORDS(L)) = I - FIELDSTART;
+        WORDS(L, NWORDS(L)) = ' ';
+        IF I > FIELDSTART;
+          WORDS(L, NWORDS(L)) = BYTE(TEXT(L), FIELDSTART, I - FIELDSTART);
+        FIELDSTART = I + 1;
+        END
+    "trailing empty fields are dropped"
+    WHILE NWORDS(L) > 0 AND WLEN(L, NWORDS(L)) = 0;
+      NWORDS(L) = NWORDS(L) - 1;
+    FOR I : 1 BY 1 WHILE I <= NWORDS(L);
+      BEGIN
+      IF I > NCOLS;
+        BEGIN
+        NCOLS = I;
+        WIDTH(I) = 0;
+        END
+      IF WLEN(L, I) > WIDTH(I);
+        WIDTH(I) = WLEN(L, I);
+      END
+    END
+  FOR J : 0 BY 1 WHILE J <= 2;
+    BEGIN
+    IF J > 0;
+      ENDREC(SYSOUT);
+    FOR L : 1 BY 1 WHILE L <= 6;
+      BEGIN
+      LINE = ' ';
+      COLPOS = 0;
+      FOR I : 1 BY 1 WHILE I <= NWORDS(L);
+        BEGIN
+        SPARE = WIDTH(I) - WLEN(L, I);
+        BEFORE = SPARE * J / 2;
+        COLPOS = COLPOS + BEFORE;
+        IF WLEN(L, I) > 0;
+          BYTE(LINE, COLPOS, WLEN(L, I)) = WORDS(L, I);
+        COLPOS = COLPOS + WLEN(L, I) + SPARE - BEFORE + 1;
+        END
+      "PUTA with width 0 drops the trailing blanks"
+      PUTA(SYSOUT, LINE, 0);
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

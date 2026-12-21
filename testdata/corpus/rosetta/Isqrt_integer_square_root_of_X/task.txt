@@ -1,0 +1,2 @@
+Isqrt (integer square root) of X
+https://rosettacode.org/wiki/Isqrt_(integer_square_root)_of_X

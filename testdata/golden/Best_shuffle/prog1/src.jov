@@ -1,0 +1,42 @@
+START !COMPOOL ('J73IO');
+PROGRAM BESTSHUFFLE;
+BEGIN
+  "Shuffle a string so that as many characters as possible move: swap two positions whenever
+   neither character then stays where it was. A string is a character item and its length."
+  TEST('abracadabra', 11);
+  TEST('seesaw', 6);
+  TEST('elk', 3);
+  TEST('grrrrrr', 7);
+  TEST('up', 2);
+  TEST('a', 1);
+
+  PROC TEST(ORIG, LEN);
+    BEGIN
+    ITEM ORIG C 11;
+    ITEM LEN S 15;
+    ITEM RES C 11;
+    ITEM TMP C 1;
+    ITEM SCORE S 15;
+    RES = ORIG;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      FOR J : 0 BY 1 WHILE J < LEN;
+        IF I <> J AND BYTE(ORIG, I, 1) <> BYTE(RES, J, 1) AND BYTE(ORIG, J, 1) <> BYTE(RES, I, 1);
+          BEGIN
+          TMP = BYTE(RES, I, 1);
+          BYTE(RES, I, 1) = BYTE(RES, J, 1);
+          BYTE(RES, J, 1) = TMP;
+          END
+    SCORE = 0;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      IF BYTE(ORIG, I, 1) = BYTE(RES, I, 1);
+        SCORE = SCORE + 1;
+    PUTA(SYSOUT, ORIG, LEN);
+    PUTA(SYSOUT, ', ', 2);
+    PUTA(SYSOUT, RES, LEN);
+    PUTA(SYSOUT, ', (', 3);
+    PUTI(SYSOUT, SCORE, 0);
+    PUTA(SYSOUT, ')', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

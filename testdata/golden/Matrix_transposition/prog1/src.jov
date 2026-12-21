@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM TRANSPOSE;
+BEGIN
+  "Transposes a 5 by 4 matrix of floats into a 4 by 5 one and prints it in the layout of the
+   ALGOL 68 formats; the output has no record end."
+  TABLE MM (1:5, 1:4) F = 1.0, 1.0, 1.0, 1.0,
+                          2.0, 4.0, 8.0, 16.0,
+                          3.0, 9.0, 27.0, 81.0,
+                          4.0, 16.0, 64.0, 256.0,
+                          5.0, 25.0, 125.0, 625.0;
+  TABLE TT (1:4, 1:5) F;
+
+  FOR I : 1 BY 1 WHILE I <= 5;
+    FOR J : 1 BY 1 WHILE J <= 4;
+      TT(J, I) = MM(I, J);
+  PUTA(SYSOUT, ' Transpose:', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, ' (', 2);
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    IF I > 1;
+      PUTA(SYSOUT, '  ', 2);
+    PUTA(SYSOUT, '(', 1);
+    FOR J : 1 BY 1 WHILE J <= 5;
+      BEGIN
+      IF J > 1;
+        PUTA(SYSOUT, ',', 1);
+      PUTF(SYSOUT, TT(I, J), 6, 2);
+      END
+    PUTA(SYSOUT, ')', 1);
+    IF I < 4;
+      BEGIN
+      PUTA(SYSOUT, ',', 1);
+      ENDREC(SYSOUT);
+      END
+    END
+  PUTA(SYSOUT, ');', 2);
+END
+TERM

@@ -1,0 +1,6 @@
+The string "th" occurs as a non-overlapping substring 3 times in "the three truths"
+The string "abab" occurs as a non-overlapping substring 2 times in "ababababab"
+The string "aba" occurs as a non-overlapping substring 2 times in "ababababab"
+The string "ab" occurs as a non-overlapping substring 5 times in "ababababab"
+The string "a" occurs as a non-overlapping substring 5 times in "ababababab"
+The string "" occurs as a non-overlapping substring 0 times in "ababababab"

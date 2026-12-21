@@ -1,0 +1,7 @@
+can spell: "A" -> yes
+can spell: "BaRK" -> yes
+can spell: "BOOK" -> no
+can spell: "TREAT" -> yes
+can spell: "COMMON" -> no
+can spell: "SQUAD" -> yes
+can spell: "CONFUSE" -> yes

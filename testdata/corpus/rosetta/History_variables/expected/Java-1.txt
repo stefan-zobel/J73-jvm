@@ -1,0 +1,10 @@
+The current value of i is :7
+The history of i is :[7, 42, 3]
+Rolling back:
+returns what was the current value: 7
+after rollback: 42
+returns what was the current value: 42
+after rollback: 3
+Rolling back only works to the original value: 3
+Rolling back only works to the original value: 3
+So there is no way to 'null' the variable: 3

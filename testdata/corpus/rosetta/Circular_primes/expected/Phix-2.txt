@@ -1,0 +1,7 @@
+The following repunits are probably circular primes:
+R(5003) : false (0.6s)
+R(9887) : false (3.1s)
+R(15073) : false (8.3s)
+R(25031) : false (29.5s)
+R(35317) : false (1 minute and 4s)
+R(49081) : true (2 minutes and 19s)

@@ -1,0 +1,7 @@
+FOR I:1 BY 1 WHILE I < 100;
+   FOR J:1 BY 1 WHILE J < 100;
+      BEGIN
+      SUM = SUM + COUNT(I,J);
+      IF SUM > TMAX;
+         GOTO OVERFLOW;
+      END

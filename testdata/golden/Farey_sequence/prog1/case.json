@@ -1,0 +1,10 @@
+{
+ "task": "Farey sequence",
+ "url": "https://rosettacode.org/wiki/Farey_sequence",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Farey_sequence/a68/farey-sequence",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The lengths need S 31"
+}

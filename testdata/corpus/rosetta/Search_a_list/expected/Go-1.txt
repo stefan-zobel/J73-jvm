@@ -1,0 +1,6 @@
+Forward search: soap: smallest index = 15
+Forward search: gold: smallest index = 77
+Forward search: fire: no match
+Reverse search for multiples: soap: no multiple occurrence
+Reverse search for multiples: gold: largest index = 81
+Reverse search for multiples: fire: no multiple occurrence

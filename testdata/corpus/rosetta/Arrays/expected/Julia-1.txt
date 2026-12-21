@@ -1,0 +1,17 @@
+julia> A = Vector(undef, 3)   # create an heterogeneous 1-D array of length 3
+3-element Vector{Any}:
+ #undef
+ #undef
+ #undef
+
+julia> A[1] = 4.5 ; A[3] =  "some string" ; show(A)
+{4.5,#undef,"some string"}
+
+julia> A[1]          # access a value. Arrays are 1-indexed
+4.5
+
+julia> push!(A, :symbol) ; show(A)    # append an element
+{4.5,#undef,"some string",:symbol}
+
+julia> A[10]         # error if the index is out of range
+ERROR: BoundsError()

@@ -1,0 +1,38 @@
+# example with implied wins, parenthetical word.
+
+title = "RPS-7"
+rock = [
+    "pounds out fire",
+    "crushes scissors",
+    "crushes sponge",
+]
+fire = [
+    "melts scissors",
+    "burns paper",
+    "burns sponge",
+]
+scissors = [
+    "swish through air",
+    "cut paper",
+    "cut sponge",
+]
+sponge = [
+    "soaks paper",
+    "uses air (pockets)",
+    "absorbs water",
+]
+paper = [
+    "fans air",
+    "covers rock",
+    "floats on water",
+]
+air = [
+    "blows out fire",
+    "erodes rock",
+    "evaporates water",
+]
+water = [
+    "erodes rock",
+    "puts out fire",
+    "rusts scissors",
+]

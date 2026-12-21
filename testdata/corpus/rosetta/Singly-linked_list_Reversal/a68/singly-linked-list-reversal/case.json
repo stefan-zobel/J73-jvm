@@ -1,0 +1,8 @@
+{
+ "task": "Singly-linked list/Reversal",
+ "url": "https://rosettacode.org/wiki/Singly-linked_list/Reversal",
+ "name": "singly-linked-list-reversal",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

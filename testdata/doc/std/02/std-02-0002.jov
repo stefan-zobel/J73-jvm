@@ -1,0 +1,2 @@
+    DEFINE MAKEDEF(N, S) "DEFINE !N ""!S""";
+    MAKEDEF(NEW, HELLO);

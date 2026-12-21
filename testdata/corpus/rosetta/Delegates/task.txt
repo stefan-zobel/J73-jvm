@@ -1,0 +1,2 @@
+Delegates
+https://rosettacode.org/wiki/Delegates

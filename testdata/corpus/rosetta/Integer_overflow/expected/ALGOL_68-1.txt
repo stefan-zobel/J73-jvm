@@ -1,0 +1,4 @@
++2147483647
+3        print (1+max int)
+                 1        
+a68g: runtime error: 1: INT math error (numerical result out of range) (detected in VOID closed-clause starting at "BEGIN" in line 1).

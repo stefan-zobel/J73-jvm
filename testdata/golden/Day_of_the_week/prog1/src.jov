@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM WEEKDAY;
+BEGIN
+  FOR Y : 2008 BY 1 WHILE Y <= 2121;
+    IF DOW(25, 12, Y) = 0;
+      BEGIN
+      PUTI(SYSOUT, Y, 0);
+      ENDREC(SYSOUT);
+      END
+
+  "The day of the week of a date, 0 for Sunday"
+  PROC DOW (DAY, MONTH, YEAR) S 31;
+    BEGIN
+    ITEM DAY S 31;
+    ITEM MONTH S 31;
+    ITEM YEAR S 31;
+    ITEM YY S 31;
+    ITEM MM S 31;
+    ITEM CC S 31;
+    ITEM ZZ S 31;
+    YY = YEAR;
+    MM = MONTH;
+    IF MM < 3;
+      BEGIN
+      YY = YY - 1;
+      MM = MM + 10;
+      END
+    ELSE
+      MM = MM - 2;
+    CC = YY / 100;
+    YY = YY MOD 100;
+    ZZ = (26 * MM - 2) / 10 + DAY + YY + YY / 4 + CC / 4 - 2 * CC + 777;
+    DOW = ZZ MOD 7;
+    END
+END
+TERM

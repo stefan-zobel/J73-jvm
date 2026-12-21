@@ -1,0 +1,105 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTIBAS;
+BEGIN
+  "For strings of up to four characters (digits 0-9 and a-z), finds those
+   that are prime numbers when read in the most bases from 2 to 36. Each
+   prime below 36**4 is written in every base where it has 1 to 4 digits,
+   and its string is counted; the primes come from one sieve."
+  CONSTANT ITEM MAXLEN S 15 = 4;
+  CONSTANT ITEM LIMIT S 31 = 1679616;
+  CONSTANT ITEM DIGITCHARS C 36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+  TABLE COMPOSITE (0:LIMIT - 1) B 1;
+  TABLE COUNTS (0:LIMIT - 1) S 15;
+  TABLE DIGITVAL (1:MAXLEN) S 15;
+  ITEM LEN S 15;
+  ITEM SIZE S 31;
+  ITEM LOW S 31;
+  ITEM KEY S 31;
+  ITEM SCALE S 31;
+  ITEM NN S 31;
+  ITEM BEST S 15;
+  ITEM TOP S 15;
+  ITEM VV S 31;
+  ITEM TEXT C 4;
+  ITEM FIRSTBASE B 1;
+  FOR I : 0 BY 1 WHILE I < LIMIT;
+    COMPOSITE(I) = FALSE;
+  COMPOSITE(0) = TRUE;
+  COMPOSITE(1) = TRUE;
+  FOR I : 2 BY 1 WHILE I * I < LIMIT;
+    IF NOT COMPOSITE(I);
+      FOR J : I * I BY I WHILE J < LIMIT;
+        COMPOSITE(J) = TRUE;
+  FOR LEN : 1 BY 1 WHILE LEN <= MAXLEN;
+    BEGIN
+    "COUNTS(KEY): the number of bases in which the string with this key
+     (its digits read in base 36) is a prime"
+    SIZE = 36 ** LEN;
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      COUNTS(K) = 0;
+    FOR B : 2 BY 1 WHILE B <= 36;
+      BEGIN
+      LOW = 0;
+      IF LEN > 1;
+        LOW = B ** (LEN - 1);
+      FOR P : LOW BY 1 WHILE P <= B ** LEN - 1;
+        IF NOT COMPOSITE(P);
+          BEGIN
+          KEY = 0;
+          SCALE = 1;
+          NN = P;
+          FOR K : 1 BY 1 WHILE K <= LEN;
+            BEGIN
+            KEY = KEY + NN MOD B * SCALE;
+            SCALE = SCALE * 36;
+            NN = NN / B;
+            END
+          COUNTS(KEY) = COUNTS(KEY) + 1;
+          END
+      END
+    BEST = 0;
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      IF COUNTS(K) > BEST;
+        BEST = COUNTS(K);
+    PUTI(SYSOUT, LEN, 0);
+    PUTA(SYSOUT, '-character strings which are prime in the most bases:', 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, BEST, 0);
+    ENDREC(SYSOUT);
+    FOR K : 0 BY 1 WHILE K < SIZE;
+      IF COUNTS(K) = BEST;
+        BEGIN
+        "the string, and the bases in which it is a prime"
+        TOP = 0;
+        NN = K;
+        FOR D : 1 BY 1 WHILE D <= LEN;
+          BEGIN
+          DIGITVAL(LEN - D + 1) = NN MOD 36;
+          BYTE(TEXT, LEN - D, 1) = BYTE(DIGITCHARS, NN MOD 36, 1);
+          IF NN MOD 36 > TOP;
+            TOP = NN MOD 36;
+          NN = NN / 36;
+          END
+        PUTA(SYSOUT, TEXT, LEN);
+        PUTA(SYSOUT, ' -> [', 5);
+        FIRSTBASE = TRUE;
+        FOR B : TOP + 1 BY 1 WHILE B <= 36;
+          BEGIN
+          VV = 0;
+          FOR D : 1 BY 1 WHILE D <= LEN;
+            VV = VV * B + DIGITVAL(D);
+          IF NOT COMPOSITE(VV);
+            BEGIN
+            IF NOT FIRSTBASE;
+              PUTA(SYSOUT, ', ', 2);
+            FIRSTBASE = FALSE;
+            PUTI(SYSOUT, B, 0);
+            END
+          END
+        PUTA(SYSOUT, ']', 1);
+        ENDREC(SYSOUT);
+        END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

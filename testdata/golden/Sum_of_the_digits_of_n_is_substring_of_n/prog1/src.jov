@@ -1,0 +1,80 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIGITSUBSTRING;
+BEGIN
+  "The numbers below 1000 whose digit sum, written in decimal, occurs in the number itself.
+   MATCHRANGE takes the test as a subroutine parameter (3.0, 3.3) and prints the numbers that
+   pass, ten to a line; the last line has no record end, as in the CLU output."
+  ITEM COLUMN S 15 = 0;
+
+  MATCHRANGE(0, 999, SUMINSIDE);
+
+  PROC MATCHRANGE(LOW, HIGH, TEST);
+  BEGIN
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    PROC TEST(VALUE) B 1;
+      BEGIN
+      ITEM VALUE S 15;
+      END
+    FOR I : LOW BY 1 WHILE I <= HIGH;
+      IF TEST(I);
+        BEGIN
+        PUTI(SYSOUT, I, 4);
+        COLUMN = COLUMN + 1;
+        IF COLUMN MOD 10 = 0;
+          ENDREC(SYSOUT);
+        END
+  END
+
+  "The decimal digits of VALUE in TEXT, and their count in SIZE. The digits are counted first
+   and then written from the right; a digit is the character whose code is 48 plus its value,
+   made by assignment to its REP (6.1, 7.0)."
+  PROC DECIMAL(VALUE : TEXT, SIZE);
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM TEXT C 5;
+    ITEM SIZE S 15;
+    ITEM REST S 15;
+    ITEM DIGIT C 1;
+    TEXT = ' ';
+    SIZE = 1;
+    REST = VALUE / 10;
+    WHILE REST > 0;
+      BEGIN
+      SIZE = SIZE + 1;
+      REST = REST / 10;
+      END
+    REST = VALUE;
+    FOR K : SIZE - 1 BY -1 WHILE K >= 0;
+      BEGIN
+      REP(DIGIT) = (* B 8 *)(48 + REST MOD 10);
+      BYTE(TEXT, K, 1) = DIGIT;
+      REST = REST / 10;
+      END
+  END
+
+  PROC SUMINSIDE(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM SUM S 15;
+    ITEM REST S 15;
+    ITEM WHOLE C 5;
+    ITEM WSIZE S 15;
+    ITEM PART C 5;
+    ITEM PSIZE S 15;
+    SUM = 0;
+    REST = VALUE;
+    WHILE REST > 0;
+      BEGIN
+      SUM = SUM + REST MOD 10;
+      REST = REST / 10;
+      END
+    DECIMAL(VALUE : WHOLE, WSIZE);
+    DECIMAL(SUM : PART, PSIZE);
+    SUMINSIDE = FALSE;
+    FOR K : 0 BY 1 WHILE K <= WSIZE - PSIZE;
+      IF BYTE(WHOLE, K, PSIZE) = BYTE(PART, 0, PSIZE);
+        SUMINSIDE = TRUE;
+  END
+END
+TERM

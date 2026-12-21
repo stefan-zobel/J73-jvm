@@ -1,0 +1,22 @@
+Radical of first 50 positive integers:
+ 1  2  3  2  5  6  7  2  9 10 
+11  6 13 14 15  2 17 18 19 10
+21 22 23  6 25 26  3 14 29 30
+31  2 33 34 35 18 37 38 39 10
+41 42 43 22 15 46 47  6 49 50
+
+Radical of  99999: 33333
+Radical of 499999: 3937
+Radical of 999999: 111111
+
+Distribution of the first one million positive integers by numbers of distinct prime factors:
+1:  78735
+2: 288725
+3: 379720
+4: 208034
+5:  42492
+6:   2285
+7:      8
+
+Number of primes and powers of primes less than or equal to one million:
+78735

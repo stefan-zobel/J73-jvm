@@ -1,0 +1,38 @@
+[1] Level: 0
+Ancestors: None
+Descendants: None
+..........
+
+[10] Level: 1
+Ancestors: 7
+Descendants: 5
+21, 25, 30, 32, 36
+
+[11] Level: 0
+Ancestors: None
+Descendants: 5
+28, 40, 45, 48, 54
+
+[12] Level: 1
+Ancestors: 7
+Descendants: 7
+35, 42, 50, 60, 64, 72, 81
+
+[13] Level: 0
+Ancestors: None
+Descendants: 8
+22, 56, 63, 75, 80, 90, 96, 108
+..........
+
+[46] Level: 3
+Ancestors: 7 10 25
+Descendants: 557
+129, 205, 246, 493, 518, ..., 14171760, 15116544, 15943230, 17006112, 19131876
+..........
+
+[99] Level: 1
+Ancestors: 17
+Descendants: 38257
+194, 1869, 2225, 2670, 2848, ..., 3904305912313344, 4117822641892980, 4392344151352512, 4941387170271576, 5559060566555523
+
+Total descendants: 546986

@@ -1,0 +1,14 @@
+Base 2 : Num       10 Square              100
+Base 3 : Num       22 Square             2101
+Base 4 : Num       33 Square             3201
+Base 5 : Num      243 Square           132304
+Base 6 : Num      523 Square           452013
+Base 7 : Num     1431 Square          2450361
+Base 8 : Num     3344 Square         13675420
+Base 9 : Num    11642 Square        136802574
+Base 10 : Num    32043 Square       1026753849
+Base 11 : Num   111453 Square      1240A536789
+Base 12 : Num   3966B9 Square     124A7B538609
+Base 13 : Num  3828943 Square   10254773CA86B9
+Base 14 : Num  3A9DB7C Square   10269B8C57D3A4
+Base 15 : Num 1012B857 Square  102597BACE836D4

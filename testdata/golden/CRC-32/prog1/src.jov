@@ -1,0 +1,55 @@
+START !COMPOOL ('J73IO');
+PROGRAM CRC32;
+BEGIN
+  "The CRC-32 of ISO 3309, V.42, gzip and PNG: reflected (LSB first), with
+   the polynomial EDB88320, the initial value FFFFFFFF and the final value
+   complemented. A table of the 256 byte values is built first, then each
+   byte of the message takes one table lookup. Besides the string of the
+   task, it shows the standard check value (the CRC of '123456789') and a
+   few more strings."
+  CONSTANT ITEM POLY B 32 = 4B'EDB88320';
+  TABLE TEXTS (1:6) C 43 = 'The quick brown fox jumps over the lazy dog', '123456789', ' ',
+    'a', 'abc', 'Rosetta Code';
+  TABLE LENS (1:6) S 15 = 43, 9, 0, 1, 3, 12;
+  TABLE CRCTABLE (0:255) B 32;
+  ITEM CC B 32;
+  FOR N : 0 BY 1 WHILE N <= 255;
+    BEGIN
+    CC = (* B 32 *)(N);
+    FOR K : 1 BY 1 WHILE K <= 8;
+      "(* B 1 *) takes the rightmost bit (7.0)"
+      IF (* B 1 *)(CC);
+        CC = POLY XOR SHIFTR(CC, 1);
+      ELSE
+        CC = SHIFTR(CC, 1);
+    CRCTABLE(N) = CC;
+    END
+  FOR X : 1 BY 1 WHILE X <= 6;
+    BEGIN
+    PUTWORDHEX(CRC(TEXTS(X), LENS(X)));
+    PUTA(SYSOUT, '  "', 3);
+    PUTA(SYSOUT, TEXTS(X), LENS(X));
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+
+  "The CRC-32 of the first LEN characters of TEXT"
+  PROC CRC (TEXT, LEN) B 32;
+    BEGIN
+    ITEM TEXT C 43;
+    ITEM LEN S 15;
+    ITEM CR B 32;
+    ITEM CODE B 32;
+    CR = NOT (* B 32 *)(0);
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      "BYTE returns a string as long as TEXT with the character on the left
+       (6.3.4); (* C 1 *) cuts it to that character"
+      CODE = (* B 32 *)((* C 1 *)(BYTE(TEXT, I, 1)));
+      CR = CRCTABLE(WBYTE(CR XOR CODE, 0)) XOR SHIFTR(CR, 8);
+      END
+    CRC = NOT CR;
+    END
+  !COPY 'WORD32.jov';
+END
+TERM

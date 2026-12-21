@@ -1,0 +1,16 @@
+First thirty penta-power prime seeds:
+        1         5        69     1,665     2,129    25,739    29,631    62,321    77,685    80,535
+   82,655   126,489   207,285   211,091   234,359   256,719   366,675   407,945   414,099   628,859
+  644,399   770,531   781,109   782,781   923,405 1,121,189 1,158,975 1,483,691 1,490,475 1,512,321
+
+First penta-power prime seed greater than:
+   one million is 1,121,189 (the twenty-sixth)
+   two million is 2,066,079 (the thirty-ninth)
+ three million is 3,127,011 (the forty-seventh)
+  four million is 4,059,525 (the fifty-first)
+  five million is 5,279,175 (the fifty-ninth)
+   six million is 6,320,601 (the sixty-third)
+ seven million is 7,291,361 (the sixty-eighth)
+ eight million is 8,334,915 (the sixty-ninth)
+  nine million is 9,100,671 (the seventy-first)
+   ten million is 10,347,035 (the seventy-second)

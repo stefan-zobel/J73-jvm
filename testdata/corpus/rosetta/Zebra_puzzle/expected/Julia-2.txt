@@ -1,0 +1,8 @@
+: 5×5 DataFrame
+: │ Row │ colors   │ nations   │ pets     │ drinks      │ smokes        │
+: ├─────┼──────────┼───────────┼──────────┼─────────────┼───────────────┤
+: │ 1   │ yellow   │ norwegian │ fox      │ water       │ kools         │
+: │ 2   │ blue     │ ukrainian │ horse    │ tea         │ chesterfields │
+: │ 3   │ red      │ english   │ snails   │ milk        │ winstons      │
+: │ 4   │ ivory    │ spanish   │ dog      │ orangejuice │ luckystrikes  │
+: │ 5   │ green    │ japanese  │ zebra    │ coffee      │ parliaments   │

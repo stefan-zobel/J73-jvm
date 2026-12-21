@@ -1,0 +1,128 @@
+Programming examples at 2019-02-19T06:33:49.951:
+Total bare tags: 1044.
+Total bare <lang> for language 360 Assembly: 2
+Total bare <lang> for language 6502 Assembly: 1
+Total bare <lang> for language 6800 Assembly: 2
+Total bare <lang> for language ALGOL 60: 1
+Total bare <lang> for language ALGOL 68: 1
+Total bare <lang> for language ALGOL-M: 1
+Total bare <lang> for language APL: 1
+Total bare <lang> for language ATS: 3
+Total bare <lang> for language Aime: 1
+Total bare <lang> for language AutoIt: 1
+Total bare <lang> for language BASIC256: 2
+Total bare <lang> for language BBC BASIC: 1
+Total bare <lang> for language Batch File: 2
+Total bare <lang> for language Bracmat: 3
+Total bare <lang> for language Burlesque: 1
+Total bare <lang> for language C: 1
+Total bare <lang> for language C sharp|C#: 1
+Total bare <lang> for language COBOL: 2
+Total bare <lang> for language Caché ObjectScript: 2
+Total bare <lang> for language Ceylon: 1
+Total bare <lang> for language Chapel: 1
+Total bare <lang> for language ChucK: 11
+Total bare <lang> for language CoffeeScript: 1
+Total bare <lang> for language Cubescript: 1
+Total bare <lang> for language DCL: 3
+Total bare <lang> for language DEC BASIC-PLUS: 1
+Total bare <lang> for language Dart: 3
+Total bare <lang> for language Delphi: 1
+Total bare <lang> for language ECL: 6
+Total bare <lang> for language ERRE: 23
+Total bare <lang> for language EchoLisp: 1
+Total bare <lang> for language Erlang: 2
+Total bare <lang> for language Euler Math Toolbox: 6
+Total bare <lang> for language Euphoria: 1
+Total bare <lang> for language Excel: 2
+Total bare <lang> for language Factor: 16
+Total bare <lang> for language Forth: 16
+Total bare <lang> for language Fortran: 2
+Total bare <lang> for language FreeBASIC: 1
+Total bare <lang> for language Futhark: 1
+Total bare <lang> for language FutureBasic: 2
+Total bare <lang> for language GAP: 1
+Total bare <lang> for language GFA Basic: 10
+Total bare <lang> for language Gambas: 1
+Total bare <lang> for language Haskell: 2
+Total bare <lang> for language Icon}} and {{header|Unicon: 4
+Total bare <lang> for language Idris: 1
+Total bare <lang> for language Io: 2
+Total bare <lang> for language J: 1
+Total bare <lang> for language Java: 1
+Total bare <lang> for language JavaScript: 2
+Total bare <lang> for language Julia: 2
+Total bare <lang> for language K: 1
+Total bare <lang> for language LOLCODE: 1
+Total bare <lang> for language Latitude: 1
+Total bare <lang> for language Liberty BASIC: 1
+Total bare <lang> for language Limbo: 1
+Total bare <lang> for language Lua: 1
+Total bare <lang> for language M2000 Interpreter: 2
+Total bare <lang> for language M4: 1
+Total bare <lang> for language MUMPS: 1
+Total bare <lang> for language Maple: 6
+Total bare <lang> for language Mathematica: 14
+Total bare <lang> for language Mathematica}} / {{header|Wolfram Language: 8
+Total bare <lang> for language Mathprog: 3
+Total bare <lang> for language Maxima: 3
+Total bare <lang> for language Mercury: 20
+Total bare <lang> for language Modula-2: 1
+Total bare <lang> for language N/t/roff: 1
+Total bare <lang> for language Nim: 2
+Total bare <lang> for language Octave: 1
+Total bare <lang> for language PARI/GP: 1
+Total bare <lang> for language PHL: 1
+Total bare <lang> for language PL/I: 15
+Total bare <lang> for language Perl: 6
+Total bare <lang> for language Raku: 1
+Total bare <lang> for language PicoLisp: 4
+Total bare <lang> for language PostScript: 13
+Total bare <lang> for language ProDOS: 2
+Total bare <lang> for language QB64: 1
+Total bare <lang> for language R: 4
+Total bare <lang> for language REXX: 1
+Total bare <lang> for language Racket: 6
+Total bare <lang> for language Raven: 1
+Total bare <lang> for language Ring: 5
+Total bare <lang> for language Rust: 4
+Total bare <lang> for language SAS: 1
+Total bare <lang> for language Scala: 2
+Total bare <lang> for language Scheme: 3
+Total bare <lang> for language Scilab: 41
+Total bare <lang> for language Simula: 1
+Total bare <lang> for language Stata: 5
+Total bare <lang> for language Swift: 5
+Total bare <lang> for language TI-83 BASIC: 1
+Total bare <lang> for language TI-89 BASIC: 1
+Total bare <lang> for language Trith: 1
+Total bare <lang> for language UNIX Shell: 1
+Total bare <lang> for language Unicon: 2
+Total bare <lang> for language Ursa: 1
+Total bare <lang> for language Visual Basic .NET: 1
+Total bare <lang> for language Viua VM assembly: 1
+Total bare <lang> for language Wart: 1
+Total bare <lang> for language XSLT: 1
+Total bare <lang> for language XSLT 2.0: 2
+Total bare <lang> for language ooRexx: 2
+Total bare <lang> for language smart BASIC: 1
+Total bare <lang> for language uBasic/4tH: 72
+Total bare <lang> for language x86 Assembly: 1
+Total bare <lang> for language zkl: 2
+Total bare <lang> for language zonnon: 1
+Total bare <lang> for language ??-61/52: 62
+
+Draft programming tasks:
+Total bare tags: 30.
+Total bare <lang> for language 1C: 1
+Total bare <lang> for language AppleScript: 1
+Total bare <lang> for language CoffeeScript: 1
+Total bare <lang> for language Dart: 1
+Total bare <lang> for language Factor: 2
+Total bare <lang> for language Forth: 2
+Total bare <lang> for language Glagol: 1
+Total bare <lang> for language M2000 Interpreter: 1
+Total bare <lang> for language Mathematica: 1
+Total bare <lang> for language Racket: 1
+Total bare <lang> for language uBasic/4tH: 1
+Total bare <lang> for language ??-61/52: 2

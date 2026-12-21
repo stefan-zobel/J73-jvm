@@ -1,0 +1,17 @@
+The 16 ordered words with the longest length (6) are:
+abbott
+accent
+accept
+access
+accost
+almost
+bellow
+billow
+biopsy
+chilly
+choosy
+choppy
+effort
+floppy
+glossy
+knotty

@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM DELEGATES;
+BEGIN
+  "A delegator asks its delegate for the result of THING. A delegate is a table of type
+   DELEGATE reached through a typed pointer; NULL means there is no delegate (2.1.1.7, 6.1).
+   J73 has no subroutine variables, so the implementation of THING is passed with the call as a
+   function parameter (3.3), and the delegate records whether it has one."
+  TYPE DELEGATE TABLE;
+    ITEM HASTHING B 1;
+  TABLE DNOTHING DELEGATE;
+  TABLE DTHING DELEGATE;
+
+  HASTHING @ (LOC(DNOTHING)) = FALSE;
+  HASTHING @ (LOC(DTHING)) = TRUE;
+  PUTA(SYSOUT, 'No delegate           : ', 24);
+  PUTA(SYSOUT, INVOKE(NULL, NOTHING), 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Delegate with no thing: ', 24);
+  PUTA(SYSOUT, INVOKE(LOC(DNOTHING), NOTHING), 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Delegate with a thing : ', 24);
+  PUTA(SYSOUT, INVOKE(LOC(DTHING), IMPLEMENTATION), 0);
+  ENDREC(SYSOUT);
+
+  PROC INVOKE(DEL, THING) C 30;
+    BEGIN
+    ITEM DEL P DELEGATE;
+    PROC THING C 30; BEGIN END
+    IF DEL = NULL;
+      INVOKE = 'default implementation';
+    ELSE IF NOT HASTHING @ DEL;
+      INVOKE = 'default implementation';
+    ELSE
+      INVOKE = THING;
+    END
+
+  PROC IMPLEMENTATION C 30;
+    IMPLEMENTATION = 'delegate implementation';
+
+  PROC NOTHING C 30;
+    NOTHING = ' ';
+END
+TERM

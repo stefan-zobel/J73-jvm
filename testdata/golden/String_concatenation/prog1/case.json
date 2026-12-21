@@ -1,0 +1,10 @@
+{
+ "task": "String concatenation",
+ "url": "https://rosettacode.org/wiki/String_concatenation",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_concatenation/a68/string-concatenation",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. J73 has no concatenation operator, so the joined string is built by assignment to a substring with the BYTE pseudo-variable (6.1, 6.3.4)"
+}

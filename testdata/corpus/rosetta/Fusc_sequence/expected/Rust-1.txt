@@ -1,0 +1,10 @@
+First 61 fusc numbers:
+0 1 1 2 1 3 2 3 1 4 3 5 2 5 3 4 1 5 4 7 3 8 5 7 2 7 5 8 3 7 4 5 1 6 5 9 4 11 7 10 3 11 8 13 5 12 7 9 2 9 7 12 5 13 8 11 3 10 7 11 4 
+Fusc numbers up to 1000000000 that are longer than any previous one:
+index = 0, fusc number = 0
+index = 37, fusc number = 11
+index = 1173, fusc number = 108
+index = 35499, fusc number = 1076
+index = 699051, fusc number = 10946
+index = 19573419, fusc number = 103682
+index = 615164587, fusc number = 1010747

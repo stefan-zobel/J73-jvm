@@ -1,0 +1,3 @@
+abundant  4953
+deficient 15043
+perfect   4

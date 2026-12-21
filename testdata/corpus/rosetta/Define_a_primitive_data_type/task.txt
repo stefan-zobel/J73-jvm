@@ -1,0 +1,2 @@
+Define a primitive data type
+https://rosettacode.org/wiki/Define_a_primitive_data_type

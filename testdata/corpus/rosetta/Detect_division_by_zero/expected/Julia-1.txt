@@ -1,0 +1,5 @@
+Divding 1 by 0 yields an indefinite value (Inf).
+Divding 1//1 by 0 yields an indefinite value (1//0).
+Divding 1.0 by 0 yields an indefinite value (Inf).
+Divding 0 + 1im by 0 yields an indefinite value (NaN + Inf*im).
+Divding 0 by 0 yields an indefinite value (NaN).

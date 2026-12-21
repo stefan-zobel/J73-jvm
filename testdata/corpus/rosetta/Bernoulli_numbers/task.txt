@@ -1,0 +1,2 @@
+Bernoulli numbers
+https://rosettacode.org/wiki/Bernoulli_numbers

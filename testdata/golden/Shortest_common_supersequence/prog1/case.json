@@ -1,0 +1,10 @@
+{
+ "task": "Shortest common supersequence",
+ "url": "https://rosettacode.org/wiki/Shortest_common_supersequence",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Shortest_common_supersequence/a68/shortest-common-supersequence",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The recurrence over the suffixes, including its preference for the first candidate on a tie, fills a table from the ends of the strings instead of recursing, which gives the same string"
+}

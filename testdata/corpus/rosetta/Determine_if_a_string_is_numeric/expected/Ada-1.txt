@@ -1,0 +1,3 @@
+ 152 results in TRUE
+ -3.1415926 results in TRUE
+ Foo123 results in FALSE

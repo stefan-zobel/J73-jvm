@@ -1,0 +1,1 @@
+print Romberg(sin(x),0,1,5)

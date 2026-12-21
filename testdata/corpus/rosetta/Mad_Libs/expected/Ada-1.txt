@@ -1,0 +1,9 @@
+./madlib t.txt
+Replacement for <name>?
+Hilla, the hypohondraic,
+Replacement for <he or she>?
+She
+Replacement for <noun>?
+headache
+Hilla, the hypohondraic, went for a walk in the park. She
+found a headache. Hilla, the hypohondraic, decided to take it home.

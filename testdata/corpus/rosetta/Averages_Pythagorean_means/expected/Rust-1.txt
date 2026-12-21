@@ -1,0 +1,1 @@
+Average: 5.5, Geometric mean:4.528729, Harmonic mean: 3.4141712

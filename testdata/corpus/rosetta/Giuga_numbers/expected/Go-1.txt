@@ -1,0 +1,2 @@
+The first 5 Giuga numbers are:
+[30 858 1722 66198 2214408306]

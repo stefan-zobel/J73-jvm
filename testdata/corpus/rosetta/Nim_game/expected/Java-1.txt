@@ -1,0 +1,28 @@
+Nim game.
+
+Human takes how many tokens?  nim
+Invalid input.  Try a number between 1 and 3.
+Human takes how many tokens?  0
+Try a number between 1 and 3.
+Human takes how many tokens?  2
+You take 2 tokens.
+10 tokens remaining.
+
+Computer takes 2 tokens.
+8 tokens remaining.
+
+Human takes how many tokens?  1
+You take 1 token.
+7 tokens remaining.
+
+Computer takes 3 tokens.
+4 tokens remaining.
+
+Human takes how many tokens?  3
+You take 3 tokens.
+1 token remaining.
+
+Computer takes 1 token.
+0 tokens remaining.
+
+Computer wins!!.

@@ -1,0 +1,2 @@
+First-class functions
+https://rosettacode.org/wiki/First-class_functions

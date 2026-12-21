@@ -1,0 +1,44 @@
+Standard Ranking:
+   1 - 44 Solomon
+   2 - 42 Errol
+   2 - 42 Jason
+   4 - 41 Barry
+   4 - 41 Bernard
+   4 - 41 Garry
+   7 - 39 Stephen
+
+Modified Ranking:
+   1 - 44 Solomon
+   3 - 42 Errol
+   3 - 42 Jason
+   6 - 41 Barry
+   6 - 41 Bernard
+   6 - 41 Garry
+   7 - 39 Stephen
+
+Dense Ranking:
+   1 - 44 Solomon
+   2 - 42 Errol
+   2 - 42 Jason
+   3 - 41 Barry
+   3 - 41 Bernard
+   3 - 41 Garry
+   4 - 39 Stephen
+
+Ordinal Ranking:
+   1 - 44 Solomon
+   2 - 42 Errol
+   3 - 42 Jason
+   4 - 41 Barry
+   5 - 41 Bernard
+   6 - 41 Garry
+   7 - 39 Stephen
+
+Fractional Ranking:
+   1 - 44 Solomon
+ 2.5 - 42 Errol
+ 2.5 - 42 Jason
+   5 - 41 Barry
+   5 - 41 Bernard
+   5 - 41 Garry
+   7 - 39 Stephen

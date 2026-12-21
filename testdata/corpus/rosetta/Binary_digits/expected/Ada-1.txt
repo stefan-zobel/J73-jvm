@@ -1,0 +1,3 @@
+Output for 5 is 101
+Output for 50 is 110010
+Output for 9000 is 10001100101000

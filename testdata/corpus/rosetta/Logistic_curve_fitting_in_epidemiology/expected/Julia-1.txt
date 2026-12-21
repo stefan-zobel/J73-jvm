@@ -1,0 +1,3 @@
+The logistic curve r for the world data is: [0.11230217572265622]
+The confidence interval at 5% significance is: [(0.11199074156706985, 0.11261360987824258)]
+Since R0 ≈ exp(G * r), and G ≈ 12 days, R0 ≈ 3.8482792820761063

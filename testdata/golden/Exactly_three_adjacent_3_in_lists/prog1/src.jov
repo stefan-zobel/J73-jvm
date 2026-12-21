@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM THREETHREES;
+BEGIN
+  "Whether a list has its 3s as one run of exactly three, by the test of the CLU program."
+  TABLE LISTS (1:5, 1:9) S 15 = 9, 3, 3, 3, 2, 1, 7, 8, 5,
+                                5, 2, 9, 3, 3, 6, 8, 4, 1,
+                                1, 4, 3, 6, 7, 3, 8, 3, 2,
+                                1, 2, 3, 4, 5, 6, 7, 8, 9,
+                                4, 6, 8, 7, 2, 3, 3, 3, 1;
+
+  FOR L : 1 BY 1 WHILE L <= 5;
+    BEGIN
+    FOR K : 1 BY 1 WHILE K <= 9;
+      BEGIN
+      PUTI(SYSOUT, LISTS(L, K), 0);
+      PUTX(SYSOUT, 1);
+      END
+    IF THREE3S(L);
+      PUTA(SYSOUT, '-> true', 0);
+    ELSE
+      PUTA(SYSOUT, '-> false', 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC THREE3S(ROW) B 1;
+  BEGIN
+    ITEM ROW S 15;
+    ITEM THREES S 15;
+    THREES = 0;
+    FOR K : 1 BY 1 WHILE K <= 9;
+      IF LISTS(ROW, K) = 3;
+        BEGIN
+        IF THREES < 3;
+          THREES = THREES + 1;
+        ELSE
+          BEGIN
+          THREE3S = FALSE;
+          RETURN;
+          END
+        END
+      ELSE IF THREES <> 0 AND THREES <> 3;
+        BEGIN
+        THREE3S = FALSE;
+        RETURN;
+        END
+    THREE3S = TRUE;
+  END
+END
+TERM

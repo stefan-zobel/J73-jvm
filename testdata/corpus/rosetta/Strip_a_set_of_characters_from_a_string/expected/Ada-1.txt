@@ -1,0 +1,2 @@
+> ./strip_characters_from_string 
+Sh ws  soul strppr. Sh took my hrt!

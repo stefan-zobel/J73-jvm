@@ -1,0 +1,17 @@
+START !COMPOOL ('J73IO');
+PROGRAM DOWNWARD;
+BEGIN
+  "Counts down from 10 to 0 with a negative step (4.2), printing each number as ALGOL 68
+   prints an integer: signed and right-justified in 11 columns."
+  FOR I : 10 BY -1 WHILE I >= 0;
+    BEGIN
+    IF I >= 10;
+      PUTX(SYSOUT, 8);
+    ELSE
+      PUTX(SYSOUT, 9);
+    PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, I, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

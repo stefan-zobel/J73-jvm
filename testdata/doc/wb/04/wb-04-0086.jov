@@ -1,0 +1,6 @@
+BLOCK CLASS;
+      BEGIN
+      ITEM NUMBER VALUE;
+      TABLE NAMES (1 : 30);
+            ITEM PERSON C 20;
+      END

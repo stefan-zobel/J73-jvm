@@ -1,0 +1,31 @@
+How many integer variables do you want to create (max 5) : 3
+OK, enter the variable names and their values, below
+
+  Variable 1
+    Name  : pip
+    Value : 1
+
+  Variable 2
+    Name  : squeak
+    Value : 2
+
+  Variable 3
+    Name  : pip
+  Sorry, you've already created a variable of that name, try again
+
+  Variable 3
+    Name  : wilfred 
+    Value : 3
+
+Enter q to quit
+
+Which variable do you want to inspect : squeak
+It's value is 2
+
+Which variable do you want to inspect : auntie
+Sorry there's no variable of that name, try again
+
+Which variable do you want to inspect : wilfred
+It's value is 3
+
+Which variable do you want to inspect : q

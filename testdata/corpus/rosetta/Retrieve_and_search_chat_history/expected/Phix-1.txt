@@ -1,0 +1,41 @@
+"http://tclers.tk/conferences/tcl/2019-07-19.tcl"
+m 2019-07-19T09:56:50Z ijchain {<sebres> I thought it expects to migrate the project to github apps, is itn't?}
+m 2019-07-19T13:21:18Z ijchain {<sebres> as for git-bash / travis issue - opened now as ticket 
+                                (https://github.com/git-for-windows/git/issues/2267)}
+"http://tclers.tk/conferences/tcl/2019-07-20.tcl"
+no occurences
+"http://tclers.tk/conferences/tcl/2019-07-21.tcl"
+m 2019-07-21T18:15:16Z ijchain {<rkeene> I think this is the original basis for Nikit, not sure if it's still used: 
+                                https://github.com/stevehav/nikit}
+m 2019-07-21T19:23:51Z ijchain {<_abc_> Anyway, https://github.com/stevehav/nikit/blob/master/wiki/mkup.tcl uses 
+                                regexp type parsing, not a full character/line parser}
+m 2019-07-21T19:27:05Z jima https://github.com/tobijk/caius/blob/master/lib/markdown/markdown.tcl
+"http://tclers.tk/conferences/tcl/2019-07-22.tcl"
+m 2019-07-22T16:15:17Z ijchain {-½aku-+ Note for the githubbers - https://www.githubstatus.com/ - Incident in progress}
+m 2019-07-22T16:27:54Z ijchain {<sebres> rkeene: ... a conclusion that Buchm++ller "isn't senior enough" was surely 
+                                "great", also after (only) 1 hour of interview... the thing is: I know many devs able 
+                                to build binary tree in 15 minutes, but they all ware not senior enough to me... but 
+                                Buchm++ller?! (it is so simple - before you do an interview with someone, to take a 
+                                    look at his code on github and co).}
+m 2019-07-22T16:31:21Z ijchain {<sebres> well... my tcl-code is undiscoverable at github, because someone (;aku;) had 
+                                a decision to follow drh's advice :)}
+m 2019-07-22T17:14:46Z ijchain {<_abc_> https://github.com/wduquette/tcl-markdown/tree/master/docs/man1 this}
+m 2019-07-22T17:15:14Z ijchain {<_abc_> this seems to be the right manpage, but wrong version, 1.1 vs 1.0 
+                                https://github.com/wduquette/tcl-markdown/tree/master/docs/man1}
+"http://tclers.tk/conferences/tcl/2019-07-23.tcl"
+no occurences
+"http://tclers.tk/conferences/tcl/2019-07-24.tcl"
+m 2019-07-24T16:20:25Z ijchain {<chrstphrchvz> (Equivalent feature in GitHub: https://github.com/tcltk/tk/compare/bug-38dc27bd1d . 
+                                The changes I want to look at haven't been mirrored yet, though.)}
+"http://tclers.tk/conferences/tcl/2019-07-25.tcl"
+no occurences
+"http://tclers.tk/conferences/tcl/2019-07-26.tcl"
+m 2019-07-26T10:01:56Z ijchain {<dbohdan> There is a nice collection of basic multilingual plane spinners in 
+                                https://github.com/clj-commons/spinner/blob/master/src/spinner/core.clj}
+"http://tclers.tk/conferences/tcl/2019-07-27.tcl"
+no occurences
+"http://tclers.tk/conferences/tcl/2019-07-28.tcl"
+m 2019-07-27T23:03:59Z ijchain {-½aku-+ cmdr usages - lspace @ https://core.tcl-lang.org/akupries/lspace/doc/micro/doc/1st.intro.md, 
+                                fx @ https://core.tcl-lang.org/akupries/fx/index, stackato-cli @ https://github.com/hpcloud/stackato-cli}
+"http://tclers.tk/conferences/tcl/2019-07-29.tcl"
+no occurences

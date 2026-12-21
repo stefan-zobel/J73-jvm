@@ -1,0 +1,1 @@
+At screen point (x=120, y=100) the color RGB components are red: 1, green: 36, and blue: 86

@@ -1,0 +1,24 @@
+Enter a string or 'q' to quit: aaabbbccc
+The counts of 'a', 'b', 'c' are equal.
+
+Enter a string or 'q' to quit: AAABBbCcc
+The counts of 'a', 'b', 'c' are equal.
+
+Enter a string or 'q' to quit: abracadabra
+The counts of 'a', 'b', 'c' are not equal.
+
+Enter a string or 'q' to quit: q
+
+There are 326 words in unixdict.txt which have at least one 'a' and equal numbers of 'a', 'b' and 'c'.
+
+Words in words_alpha.txt which contain equal numbers of 'a', 'b' and 'c' and at least two of each of them (10 such words found):
+abboccato
+bambocciade
+beccabunga
+blackback
+bombacaceous
+brachiocubital
+buccolabial
+cabbalistic
+subbrachycephaly
+subcarbonaceous

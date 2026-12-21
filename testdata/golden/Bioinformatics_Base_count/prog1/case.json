@@ -1,0 +1,10 @@
+{
+ "task": "Bioinformatics/Base count",
+ "url": "https://rosettacode.org/wiki/Bioinformatics/Base_count",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Bioinformatics_Base_count/a68/bioinformatics-base-count",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

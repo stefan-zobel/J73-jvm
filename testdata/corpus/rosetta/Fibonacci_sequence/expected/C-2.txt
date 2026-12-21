@@ -1,0 +1,9 @@
+% ./a.out 0 1 2 3 4 5
+1
+1
+2
+3
+5
+8
+% ./a.out 10000000 | wc -c    # count length of output, including the newline
+1919488

@@ -1,0 +1,13 @@
+XX = 2;
+
+YY = 10;
+
+WHILE XX + YY <> 0;
+
+      BEGIN
+
+      XX = XX - 1;
+
+      SUM = SUM + YY;
+
+      END

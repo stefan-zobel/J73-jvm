@@ -1,0 +1,9 @@
+"" (length 0): all characters are the same
+"   " (length 3): all characters are the same
+"2" (length 1): all characters are the same
+"333" (length 3): all characters are the same
+".55" (length 3): first different character "5"(#35) at position 2
+"tttTTT" (length 6): first different character "T"(#54) at position 4
+"4444 444k" (length 9): first different character " "(#20) at position 5
+"🐶🐶🐺🐶" (length 4): first different character "🐺"(#1F43A) at position 3
+"🎄🎄🎄🎄" (length 4): all characters are the same

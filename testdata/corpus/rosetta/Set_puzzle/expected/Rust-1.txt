@@ -1,0 +1,37 @@
+GAME: # of cards: 9 # of sets: 4
+SELECTED CARDS:
+card: green, two, diamond, striped,
+card: green, two, oval, solid,
+card: red, one, oval, striped,
+card: red, three, oval, striped,
+card: purple, three, squiggle, striped,
+card: green, three, diamond, solid,
+card: red, three, oval, open,
+card: purple, two, squiggle, open,
+card: red, two, oval, striped,
+Sets:
+Set: green, two, diamond, striped,  | red, one, oval, striped,  | purple, three, squiggle, striped,  |
+Set: red, one, oval, striped,  | red, three, oval, striped,  | red, two, oval, striped,  |
+Set: red, one, oval, striped,  | green, three, diamond, solid,  | purple, two, squiggle, open,  |
+Set: purple, three, squiggle, striped,  | green, three, diamond, solid,  | red, three, oval, open,  |
+GAME: # of cards: 12 # of sets: 6
+SELECTED CARDS:
+card: purple, three, squiggle, solid, 
+card: purple, three, squiggle, striped,
+card: green, three, diamond, striped,
+card: purple, three, oval, solid,
+card: green, two, oval, open,
+card: green, one, diamond, solid,
+card: red, three, oval, open,
+card: green, one, squiggle, solid,
+card: red, three, oval, solid,
+card: purple, three, diamond, open,
+card: red, two, oval, open,
+card: red, three, oval, striped,
+Sets:
+Set: purple, three, squiggle, solid,  | green, three, diamond, striped,  | red, three, oval, open,  |
+Set: purple, three, squiggle, striped,  | green, three, diamond, striped,  | red, three, oval, striped,  |
+Set: purple, three, squiggle, striped,  | purple, three, oval, solid,  | purple, three, diamond, open,  |
+Set: purple, three, squiggle, striped,  | green, one, diamond, solid,  | red, two, oval, open,  |
+Set: green, three, diamond, striped,  | green, two, oval, open,  | green, one, squiggle, solid,  |
+Set: red, three, oval, open,  | red, three, oval, solid,  | red, three, oval, striped,  |

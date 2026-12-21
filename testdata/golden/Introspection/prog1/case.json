@@ -1,0 +1,10 @@
+{
+ "task": "Introspection",
+ "url": "https://rosettacode.org/wiki/Introspection",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Introspection/a68/introspection-4",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with LBOUND and UBOUND (6.3.9); the first two lines hold the values of the a68j output without the field width and plus sign of ALGOL 68 transput. The third line is extra and follows from 6.3.8 for BITSINWORD = 32 (BITSIZE, BYTESIZE and WORDSIZE of an S 15 entry and of the table), so the program runs under j73-32 only"
+}

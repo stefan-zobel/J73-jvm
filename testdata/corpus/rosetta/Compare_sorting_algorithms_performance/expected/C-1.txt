@@ -1,0 +1,1 @@
+for el in *.dat ; do fitdata <$el >${el%.dat}.fd ; done

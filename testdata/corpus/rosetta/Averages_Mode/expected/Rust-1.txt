@@ -1,0 +1,3 @@
+    
+Mode of vec1 is: [6]
+Mode of vec2 is: [1,4] // may also print [4, 1], vector has no order guarantee

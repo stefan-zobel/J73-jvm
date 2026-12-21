@@ -1,0 +1,4 @@
+Between 1 and 20000:
+  4953 abundant numbers
+  15043 deficient numbers
+  4 perfect numbers

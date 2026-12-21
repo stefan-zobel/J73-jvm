@@ -1,0 +1,37 @@
+The first 50 upside down numbers:
+   5   19   28   37   46   55   64   73   82   91
+ 159  258  357  456  555  654  753  852  951 1199
+1289 1379 1469 1559 1649 1739 1829 1919 2198 2288
+2378 2468 2558 2648 2738 2828 2918 3197 3287 3377
+3467 3557 3647 3737 3827 3917 4196 4286 4376 4466
+
+There are 1 1-digit upside down numbers (the 1st to 1st)
+There are 9 2-digit upside down numbers (the 2nd to 10th)
+There are 9 3-digit upside down numbers (the 11th to 19th)
+There are 81 4-digit upside down numbers (the 20th to 100th)
+There are 81 5-digit upside down numbers (the 101st to 181st)
+There are 729 6-digit upside down numbers (the 182nd to 910th)
+There are 729 7-digit upside down numbers (the 911th to 1639th)
+(etc...)
+
+The 1st upside down number is the 1st 1-digit number (5)
+The 2nd upside down number is the 1st 2-digit number (19)
+The 10th upside down number is the 9th 2-digit number (91)
+The 11th upside down number is the 1st 3-digit number (159)
+The 182nd upside down number is the 1st 6-digit number (111999)
+The 500th upside down number is the 319th 6-digit number (494616)
+The 910th upside down number is the 729th 6-digit number (999111)
+The 911th upside down number is the 1st 7-digit number (1115999)
+The 5000th upside down number is the 3361st 8-digit number (56546545)
+The 50000th upside down number is the 35239th 10-digit number (6441469664)
+The 500000th upside down number is the 367141st 12-digit number (729664644183)
+The 5000000th upside down number is the 3804259th 14-digit number (82485246852682)
+The 50000000th upside down number is the 39238321st 16-digit number (9285587463255281)
+The 500000000th upside down number is the 15724390th 19-digit number (1436368345672474769)
+The 5000000000th upside down number is the 641519500th 21-digit number (269222738456273888148)
+The 50000000000th upside down number is the 10773675490th 23-digit number (41835623444566678457296)
+The 500000000000th upside down number is the 146963079400th 25-digit number (5724139689945611241796835)
+The 5000000000000th upside down number is the 1822667714590th 27-digit number (751766588225456588225443953)
+The 50000000000000th upside down number is the 21404009431300th 29-digit number (94816546925914569158146549261)
+The 500000000000000th upside down number is the 36744952787041st 32-digit number (12651942383972646483172786195489)
+The 5000000000000000th upside down number is the 830704575083359th 34-digit number (1513835774459212468981566335727959)

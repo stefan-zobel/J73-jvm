@@ -1,0 +1,16 @@
+Brackets
+: TRUE
+[]: TRUE
+][: FALSE
+[]][: FALSE
+][][: FALSE
+][][: FALSE
+[[]]][: FALSE
+[][][]: TRUE
+[]]][[: FALSE
+][][][: FALSE
+]]][[[[]: FALSE
+[[[]][]]: TRUE
+[][][]][: FALSE
+[[][]]][: FALSE
+[]]]][[[: FALSE

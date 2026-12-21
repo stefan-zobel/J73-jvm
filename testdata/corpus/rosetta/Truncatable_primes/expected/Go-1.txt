@@ -1,0 +1,2 @@
+max left truncatable: 998443
+max right truncatable: 739399

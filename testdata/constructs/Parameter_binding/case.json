@@ -1,0 +1,10 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "3.3"
+ ],
+ "note": "BYVAL input and output tables, BYRES and BYREF output items; the results do not depend on aliasing, which 3.3 leaves to the implementation."
+}

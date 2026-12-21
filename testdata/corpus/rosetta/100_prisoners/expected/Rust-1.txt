@@ -1,0 +1,2 @@
+31106 / 100000 (31.11%) successes in ordered
+0 / 100000 (0.00%) successes in random

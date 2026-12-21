@@ -1,0 +1,89 @@
+Input data:
+INDEX       NAME_HIERARCHY                         WEIGHT      COVERAGE    (POTENTIAL INCREASE)
+1      cleaning                                        1       0
+2             house1                                   40      0
+3                    bedrooms                          1       0.25
+4                    bathrooms                         1       0
+5                           bathroom1                  1       0.5
+6                           bathroom2                  1       0
+7                           outside_lavatory           1       1
+8                    attic                             1       0.75
+9                    kitchen                           1       0.1
+10                   living_rooms                      1       0
+11                          lounge                     1       0
+12                          dining_room                1       0
+13                          conservatory               1       0
+14                          playroom                   1       1
+15                   basement                          1       0
+16                   garage                            1       0
+17                   garden                            1       0.8
+18            house2                                   60      0
+19                   upstairs                          1       0
+20                          bedrooms                   1       0
+21                                 suite_1             1       0
+22                                 suite_2             1       0
+23                                 bedroom_3           1       0
+24                                 bedroom_4           1       0
+25                          bathroom                   1       0
+26                          toilet                     1       0
+27                          attics                     1       0.6
+28                   groundfloor                       1       0
+29                          kitchen                    1       0
+30                          living_rooms               1       0
+31                                 lounge              1       0
+32                                 dining_room         1       0
+33                                 conservatory        1       0
+34                                 playroom            1       0
+35                          wet_room_&_toilet          1       0
+36                          garage                     1       0
+37                          garden                     1       0.9
+38                          hot_tub_suite              1       1
+39                   basement                          1       0
+40                          cellars                    1       1
+41                          wine_cellar                1       1
+42                          cinema                     1       0.75
+
+Updated data:
+INDEX       NAME_HIERARCHY                         WEIGHT      COVERAGE    (POTENTIAL INCREASE)
+1      cleaning                                        1       0.409167
+2             house1                                   40      13.25
+3                    bedrooms                          1       0.25        0.0375
+4                    bathrooms                         1       0.5
+5                           bathroom1                  1       0.5         0.008333
+6                           bathroom2                  1       0           0.016667
+7                           outside_lavatory           1       1
+8                    attic                             1       0.75        0.0125
+9                    kitchen                           1       0.1         0.045
+10                   living_rooms                      1       0.25
+11                          lounge                     1       0           0.0125
+12                          dining_room                1       0           0.0125
+13                          conservatory               1       0           0.0125
+14                          playroom                   1       1
+15                   basement                          1       0           0.05
+16                   garage                            1       0           0.05
+17                   garden                            1       0.8         0.01
+18            house2                                   60      27.666667
+19                   upstairs                          1       0.15
+20                          bedrooms                   1       0
+21                                 suite_1             1       0           0.0125
+22                                 suite_2             1       0           0.0125
+23                                 bedroom_3           1       0           0.0125
+24                                 bedroom_4           1       0           0.0125
+25                          bathroom                   1       0           0.05
+26                          toilet                     1       0           0.05
+27                          attics                     1       0.6         0.02
+28                   groundfloor                       1       0.316667
+29                          kitchen                    1       0           0.033333
+30                          living_rooms               1       0
+31                                 lounge              1       0           0.008333
+32                                 dining_room         1       0           0.008333
+33                                 conservatory        1       0           0.008333
+34                                 playroom            1       0           0.008333
+35                          wet_room_&_toilet          1       0           0.033333
+36                          garage                     1       0           0.033333
+37                          garden                     1       0.9         0.003333
+38                          hot_tub_suite              1       1
+39                   basement                          1       0.916667
+40                          cellars                    1       1
+41                          wine_cellar                1       1
+42                          cinema                     1       0.75        0.016667

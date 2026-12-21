@@ -1,0 +1,2 @@
+Narcissistic decimal number
+https://rosettacode.org/wiki/Narcissistic_decimal_number

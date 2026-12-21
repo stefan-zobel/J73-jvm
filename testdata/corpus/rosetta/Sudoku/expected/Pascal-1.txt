@@ -1,0 +1,29 @@
+Expl0
+  927465318
+  458193276
+  613728459
+  185634792
+  376912584
+  294587163
+  539276841
+  841359627
+  762841935
+// InitField  doReverse = true
+    9.850 ms Test calls :  532466
+// InitField  doReverse = false
+  2609.000 ms Test calls :135196346
+...
+Expl1
+  594126738
+  237895164
+  618473925
+  859612473
+  476539812
+  123748596
+  341287659
+  985361247
+  762954381
+// InitField  doReverse = true
+   857.600 ms Test calls :40980572
+// InitField  doReverse = false    
+    21.400 ms Test calls : 1089986

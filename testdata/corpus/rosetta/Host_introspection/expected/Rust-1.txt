@@ -1,0 +1,2 @@
+Word size: 8 bytes
+Endianness: Little

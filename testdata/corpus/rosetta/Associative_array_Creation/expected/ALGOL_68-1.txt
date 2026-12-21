@@ -1,0 +1,8 @@
+green: 16r00ff00
+color map("red") = 16rff0000
+color map("green") = 16r00ff00
+color map("blue") = 16r0000ff
+color map("my favourite color") = 16r337733
+color map("black") = 16r000000
+keys: ("red", "green", "blue", "my favourite color", "black")
+values: (16rff0000, 16r00ff00, 16r0000ff, 16r337733, 16r000000)

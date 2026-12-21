@@ -1,0 +1,10 @@
+{
+ "task": "NYSIIS",
+ "url": "https://rosettacode.org/wiki/NYSIIS",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/NYSIIS/a68/nysiis",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The code is built in a character item with its length; BYTE as a target replaces and removes characters"
+}

@@ -1,0 +1,7 @@
+$ ./vigenere VIGENERECIPHER
+Plain text:  Beware the Jabberwock, my son! The jaws that bite, the claws that catch!
+Cipher text: Wmceei klg Rpifvmeugx, qp wqv! Ioi avey xuek fkbt, alv xtgaf xyev kpagy!
+
+$ ./vigenere -d VIGENERECIPHER
+Cipher text: Wmceei klg Rpifvmeugx, qp wqv! Ioi avey xuek fkbt, alv xtgaf xyev kpagy!
+Plain text:  Beware the Jabberwock, my son! The jaws that bite, the claws that catch!

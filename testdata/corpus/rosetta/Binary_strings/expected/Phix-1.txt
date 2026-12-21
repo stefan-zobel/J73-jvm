@@ -1,0 +1,15 @@
+ok
+"xyz"
+"food"
+"feed"
+"feasted"
+"fed"
+t is not empty
+"bet"
+"abet"
+"be"
+"abbot"
+"adept"
+"abc def ghi"
+"abcdefghi"
+"abc\ndef\nghi"

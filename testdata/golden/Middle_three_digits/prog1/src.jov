@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO');
+PROGRAM MIDDLETHREE;
+BEGIN
+  TABLE TESTS (1:17) S 31 = 123, 12345, 1234567, 987654321, 10001, -10001, -123, -100, 100,
+                            -12345, 1, 2, -1, -10, 2002, -2002, 0;
+  ITEM DIGITS C 10;
+  ITEM LEN S 15;
+  FOR I : 1 BY 1 WHILE I <= 17;
+    BEGIN
+    PUTI(SYSOUT, TESTS(I), 9);
+    PUTA(SYSOUT, ': ', 2);
+    UNPARSE(ABS(TESTS(I)) : DIGITS, LEN);
+    IF LEN < 3;
+      PUTA(SYSOUT, 'Too small', 0);
+    ELSE IF LEN MOD 2 = 0;
+      PUTA(SYSOUT, 'Even length', 0);
+    ELSE
+      PUTA(SYSOUT, BYTE(DIGITS, LEN / 2 - 1, 3), 3);
+    ENDREC(SYSOUT);
+    END
+
+  "The decimal digits of the nonnegative NN, left-justified in SS, and their number"
+  PROC UNPARSE (NN : SS, LEN);
+    BEGIN
+    ITEM NN S 31;
+    ITEM SS C 10;
+    ITEM LEN S 15;
+    ITEM RR S 31;
+    CONSTANT ITEM DIGITCHARS C 10 = '0123456789';
+    "Count the digits first, then fill them in from the right"
+    LEN = 1;
+    RR = NN / 10;
+    WHILE RR > 0;
+      BEGIN
+      LEN = LEN + 1;
+      RR = RR / 10;
+      END
+    SS = ' ';
+    RR = NN;
+    FOR I : LEN - 1 BY -1 WHILE I >= 0;
+      BEGIN
+      BYTE(SS, I, 1) = BYTE(DIGITCHARS, RR MOD 10, 1);
+      RR = RR / 10;
+      END
+    END
+END
+TERM

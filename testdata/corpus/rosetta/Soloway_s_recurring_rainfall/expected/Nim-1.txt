@@ -1,0 +1,14 @@
+Enter an integer value, 99999 to terminate: 10
+  Current average is 10.0.
+Enter an integer value, 99999 to terminate: -20
+  Current average is -5.0.
+Enter an integer value, 99999 to terminate: 50
+  Current average is 13.33333333333333.
+Enter an integer value, 99999 to terminate: 3.5
+Expected an integer: got “3.5”
+Enter an integer value, 99999 to terminate: aaa
+Expected an integer: got “aaa”
+Enter an integer value, 99999 to terminate: 10
+  Current average is 12.5.
+Enter an integer value, 99999 to terminate: 99999
+End of processing.

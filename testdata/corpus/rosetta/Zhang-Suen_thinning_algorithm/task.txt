@@ -1,0 +1,2 @@
+Zhang-Suen thinning algorithm
+https://rosettacode.org/wiki/Zhang-Suen_thinning_algorithm

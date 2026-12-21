@@ -1,0 +1,28 @@
+$ ./a.out <tasks "Primordial primes" "Sunkist-Giuliani formula" "Sieve of Euripides" "Chowder numbers"
+"Primordial primes"
+	0.69: Sequence of primorial primes
+	0.67: Factorial primes
+	0.57: Primorial numbers
+	0.55: Prime words
+	0.52: Almost prime
+
+"Sunkist-Giuliani formula"
+	0.57: Almkvist-Giullera formula for pi
+	0.38: Faulhaber's formula
+	0.34: Haversine formula
+	0.33: Check Machin-like formulas
+	0.31: Resistance calculator
+
+"Sieve of Euripides"
+	0.46: Sieve of Pritchard
+	0.46: Four sides of square
+	0.41: Sieve of Eratosthenes
+	0.40: Piprimes
+	0.38: Sierpinski curve
+
+"Chowder numbers"
+	0.78: Chowla numbers
+	0.64: Powerful numbers
+	0.61: Rhonda numbers
+	0.61: Fermat numbers
+	0.60: Lah numbers

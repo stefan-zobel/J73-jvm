@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUMDATATYPE;
+BEGIN
+  "A tagged union: in this specified table the items IV, RV and CV share the words
+   after the tag (2.1.2.4), and TAG tells which of them holds the value"
+  TABLE IRCS (1:6) W 3;
+    BEGIN
+    ITEM TAG STATUS (V(IKIND), V(RKIND), V(CKIND)) POS(0, 0);
+    ITEM IV S 31 POS(0, 1);
+    ITEM RV F POS(0, 1);
+    ITEM CV C 1 POS(0, 1);
+    END
+  TAG(1) = V(IKIND); IV(1) = 20;
+  TAG(2) = V(RKIND); RV(2) = 3.14;
+  TAG(3) = V(IKIND); IV(3) = 42;
+  TAG(4) = V(CKIND); CV(4) = 'F';
+  TAG(5) = V(CKIND); CV(5) = 'U';
+  TAG(6) = V(RKIND); RV(6) = 2.72;
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    CASE TAG(I);
+      BEGIN
+      (V(IKIND)): BEGIN PUTA(SYSOUT, 'int: ', 5); PUTI(SYSOUT, IV(I), 0); END
+      (V(RKIND)): BEGIN PUTA(SYSOUT, 'real: ', 6); PUTF(SYSOUT, RV(I), 0, 2); END
+      (V(CKIND)): BEGIN PUTA(SYSOUT, 'char: ', 6); PUTA(SYSOUT, CV(I), 1); END
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

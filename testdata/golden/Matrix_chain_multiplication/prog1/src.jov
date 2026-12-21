@@ -1,0 +1,85 @@
+START !COMPOOL ('J73IO');
+PROGRAM MATCHAIN;
+BEGIN
+  "The cheapest order of a chain of matrix products by dynamic programming:
+   COST(I, J) for the matrices I to J, and SPLIT(I, J) the last product."
+  TABLE DIMS (1:13) S 31;
+  TABLE COST (1:12, 1:12) S 31;
+  TABLE SPLIT (1:12, 1:12) S 15;
+  DIMS(1) = 5; DIMS(2) = 6; DIMS(3) = 3; DIMS(4) = 1;
+  CHAIN(4);
+  DIMS(1) = 1; DIMS(2) = 5; DIMS(3) = 25; DIMS(4) = 30; DIMS(5) = 100; DIMS(6) = 70;
+  DIMS(7) = 2; DIMS(8) = 1; DIMS(9) = 100; DIMS(10) = 250; DIMS(11) = 1; DIMS(12) = 1000;
+  DIMS(13) = 2;
+  CHAIN(13);
+  DIMS(1) = 1000; DIMS(2) = 1; DIMS(3) = 500; DIMS(4) = 12; DIMS(5) = 1; DIMS(6) = 700;
+  DIMS(7) = 2500; DIMS(8) = 3; DIMS(9) = 2; DIMS(10) = 5; DIMS(11) = 14; DIMS(12) = 10;
+  CHAIN(12);
+
+  "Writes the product of the matrices II to JJ with brackets"
+  PROC BRACKETS REC (II, JJ);
+    BEGIN
+    ITEM II S 15;
+    ITEM JJ S 15;
+    IF II = JJ;
+      PUTA(SYSOUT, BYTE('ABCDEFGHIJKL', II - 1, 1), 1);
+    ELSE
+      BEGIN
+      PUTA(SYSOUT, '(', 1);
+      BRACKETS(II, SPLIT(II, JJ));
+      PUTA(SYSOUT, ' * ', 3);
+      BRACKETS(SPLIT(II, JJ) + 1, JJ);
+      PUTA(SYSOUT, ')', 1);
+      END
+    END
+
+  "The chain of the matrices with the dimensions DIMS(1:ND)"
+  PROC CHAIN (ND);
+    BEGIN
+    ITEM ND S 15;
+    ITEM NN S 15;
+    ITEM JJ S 15;
+    ITEM BEST S 31;
+    ITEM CC S 31;
+    NN = ND - 1;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      FOR J : 1 BY 1 WHILE J <= NN;
+        BEGIN
+        COST(I, J) = 0;
+        SPLIT(I, J) = 0;
+        END
+    FOR L : 2 BY 1 WHILE L <= NN;
+      FOR I : 1 BY 1 WHILE I <= NN - L + 1;
+        BEGIN
+        JJ = I + L - 1;
+        BEST = -1;
+        FOR K : I BY 1 WHILE K <= JJ - 1;
+          BEGIN
+          CC = COST(I, K) + COST(K + 1, JJ) + DIMS(I) * DIMS(K + 1) * DIMS(JJ + 1);
+          IF BEST < 0 OR CC < BEST;
+            BEGIN
+            BEST = CC;
+            SPLIT(I, JJ) = K;
+            END
+          END
+        COST(I, JJ) = BEST;
+        END
+    PUTA(SYSOUT, 'Array Dimension  = [', 20);
+    FOR I : 1 BY 1 WHILE I <= ND;
+      BEGIN
+      IF I > 1;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, DIMS(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Cost             = ', 19);
+    PUTI(SYSOUT, COST(1, NN), 0);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, 'Optimal Multiply = ', 19);
+    BRACKETS(1, NN);
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,2 @@
+Awakenings over 1000000 iterations: 1499070
+Percentage probability of heads on waking: 33.41605

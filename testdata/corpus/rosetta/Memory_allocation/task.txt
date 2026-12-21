@@ -1,0 +1,2 @@
+Memory allocation
+https://rosettacode.org/wiki/Memory_allocation

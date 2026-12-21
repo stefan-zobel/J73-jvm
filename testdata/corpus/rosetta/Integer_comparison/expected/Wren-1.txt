@@ -1,0 +1,15 @@
+Enter anything other than a number to quit at any time.
+
+  First number  : 5
+  Second number : 23
+  5 < 23
+
+  First number  : 56
+  Second number : 6
+  56 > 6
+
+  First number  : 4
+  Second number : 4
+  4 == 4
+
+  First number  : q

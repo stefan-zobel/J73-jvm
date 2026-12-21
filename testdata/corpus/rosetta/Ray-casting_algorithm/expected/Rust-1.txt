@@ -1,0 +1,4 @@
+Square : true true false false true true false
+Square with hole: false true false false true true false
+Strange polygon : true false false false true true false
+Hexagon : true true false false true true false

@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM BINARYDIGITS;
+BEGIN
+  TABLE TESTS (0:2);
+    ITEM TEST S 31 = 5, 50, 9000;
+
+  FOR I : 0 BY 1 WHILE I <= 2;
+    BEGIN
+    PUTI(SYSOUT, TEST(I), 0);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTA(SYSOUT, BINARY(TEST(I)), 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The binary digits of NUM, left-justified and padded with blanks."
+  "The digits are produced from the right, as in the CLU original,"
+  "which prepends each digit to the string built so far."
+  PROC BINARY (NUM) C 32;
+    BEGIN
+    ITEM NUM S 31;
+    ITEM NN S 31;
+    ITEM BUF C 32;
+    ITEM FIRSTPOS S 15;
+    BUF = ' ';
+    FIRSTPOS = 32;
+    NN = NUM;
+    WHILE NN > 0;
+      BEGIN
+      FIRSTPOS = FIRSTPOS - 1;
+      BYTE(BUF, FIRSTPOS, 1) = CHR(48 + NN MOD 2);
+      NN = NN / 2;
+      END
+    IF FIRSTPOS < 32;
+      BINARY = BYTE(BUF, FIRSTPOS, 32 - FIRSTPOS);
+    ELSE
+      BINARY = ' ';
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

@@ -1,0 +1,11 @@
+            ITEM DATE C 8;
+
+            ITEM PAGES U = 60(0), 6(210), 432;
+
+            END
+
+      ITEM SHELF C 3 = 20(' '), 3('7HI');
+
+      ITEM USED B;
+
+      END

@@ -1,0 +1,5 @@
+0           RESUME                   0
+
+1           LOAD_CONST               0 (3628800)
+            STORE_NAME               0 (fc)
+            RETURN_CONST             1 (None)

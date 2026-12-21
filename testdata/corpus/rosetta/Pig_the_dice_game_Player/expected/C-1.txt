@@ -1,0 +1,150 @@
+Player 1 turn
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 2 turn
+Player rolls a 3 - Round score: 3
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 3 turn
+Player rolls a 5 - Round score: 5
+Player rolls a 5 - Round score: 10
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 4 turn
+Player rolls a 6 - Round score: 6
+Player rolls a 4 - Round score: 10
+Player rolls a 6 - Round score: 16
+Player holds
+Current score: 16
+
+Player 1 turn
+Player rolls a 4 - Round score: 4
+Player rolls a 6 - Round score: 10
+Player rolls a 4 - Round score: 14
+Player holds
+Current score: 14
+
+Player 2 turn
+Player rolls a 6 - Round score: 6
+Player rolls a 6 - Round score: 12
+Player holds
+Current score: 12
+
+Player 3 turn
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 4 turn
+Player rolls a 6 - Round score: 6
+Player rolls a 4 - Round score: 10
+Player rolls a 4 - Round score: 14
+Player rolls a 5 - Round score: 19
+Player holds
+Current score: 35
+
+Player 1 turn
+Player rolls a 5 - Round score: 5
+Player holds
+Current score: 19
+
+Player 2 turn
+Player rolls a 3 - Round score: 3
+Player rolls a 3 - Round score: 6
+Player rolls a 3 - Round score: 9
+Player holds
+Current score: 21
+
+Player 3 turn
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 4 turn
+Player rolls a 5 - Round score: 5
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 1 turn
+Player rolls a 5 - Round score: 5
+Player rolls a 5 - Round score: 10
+Player holds
+Current score: 29
+
+Player 2 turn
+Player rolls a 2 - Round score: 2
+Player rolls a 6 - Round score: 8
+Player holds
+Current score: 29
+
+Player 3 turn
+Player rolls a 3 - Round score: 3
+Player rolls a 3 - Round score: 6
+Player rolls a 2 - Round score: 8
+Player rolls a 4 - Round score: 12
+Player rolls a 2 - Round score: 14
+Player rolls a 2 - Round score: 16
+Player holds
+Current score: 16
+
+Player 4 turn
+Player rolls a 2 - Round score: 2
+Player rolls a 2 - Round score: 4
+Player rolls a 5 - Round score: 9
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 1 turn
+Player rolls a 2 - Round score: 2
+Player holds
+Current score: 31
+
+Player 2 turn
+Player rolls a 2 - Round score: 2
+Player rolls a 6 - Round score: 8
+Player holds
+Current score: 37
+
+Player 3 turn
+Player rolls a 2 - Round score: 2
+Player rolls a 6 - Round score: 8
+Player rolls a 2 - Round score: 10
+Player rolls a 4 - Round score: 14
+Player rolls a 6 - Round score: 20
+Player holds
+Current score: 36
+
+Player 4 turn
+Player rolls a 3 - Round score: 3
+Player rolls a 2 - Round score: 5
+Player rolls a 4 - Round score: 9
+Player rolls a 1, they loose all their points
+Current score: 0
+
+Player 1 turn
+Player rolls a 2 - Round score: 2
+Player holds
+Current score: 33
+
+Player 2 turn
+Player rolls a 6 - Round score: 6
+Player holds
+Current score: 43
+
+Player 3 turn
+Player rolls a 5 - Round score: 5
+Player rolls a 5 - Round score: 10
+Player rolls a 3 - Round score: 13
+Player rolls a 6 - Round score: 19
+Player holds
+Current score: 55
+
+
+Player 3 has won
+
+The overall scores were:
+Player 1: 33 points
+Player 2: 43 points
+Player 3: 55 points
+Player 4: 0 points

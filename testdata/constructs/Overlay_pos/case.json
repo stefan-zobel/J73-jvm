@@ -1,0 +1,12 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "2.6",
+  "2.1.2.4",
+  "7.0"
+ ],
+ "note": "One overlay declaration with three overlay strings, one of them a parenthesized string with a spacer; the values follow from the explicit bit positions of the specified table and from BITSINWORD = 32."
+}

@@ -1,0 +1,16 @@
+Full Inverted Index
+{'a': [('T2.txt', 2)],
+ 'banana': [('T2.txt', 3)],
+ 'is': [('T0.txt', 1), ('T0.txt', 4), ('T1.txt', 1), ('T2.txt', 1)],
+ 'it': [('T0.txt', 0), ('T0.txt', 3), ('T1.txt', 2), ('T2.txt', 0)],
+ 'what': [('T0.txt', 2), ('T1.txt', 0)]}
+
+Term Search on full inverted index for: ['what', 'is', 'it']
+['T0.txt', 'T1.txt']
+
+Phrase Search for: "what is it"
+['T1.txt']
+
+Phrase Search for: "it is"
+['T0.txt', 'T0.txt', 'T2.txt']
+  The phrase is found most commonly in text: 'T0.txt'

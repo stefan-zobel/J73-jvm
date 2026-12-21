@@ -1,0 +1,22 @@
+START !COMPOOL ('J73IO');
+PROGRAM INTOVERFLOW;
+BEGIN
+  "An integer of type S 31 has 32 bits (6.3.8) and lies in the range MININT(31) through
+   MAXINT(31) (2.1.1.1). The value of an integer formula must lie in the range of its type
+   (5.1.1); this implementation stops with a run-time error when it does not."
+  ITEM BIG S 31 = MAXINT(31);
+  ITEM SMALL S 31 = MININT(31);
+  PUTA(SYSOUT, 'S 31 has ', 9);
+  PUTI(SYSOUT, BITSIZE(BIG), 0);
+  PUTA(SYSOUT, ' bits: ', 7);
+  PUTI(SYSOUT, SMALL, 0);
+  PUTA(SYSOUT, ' .. ', 4);
+  PUTI(SYSOUT, BIG, 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, BIG, 0);
+  ENDREC(SYSOUT);
+  BIG = BIG + 1;
+  PUTI(SYSOUT, BIG, 0);
+  ENDREC(SYSOUT);
+END
+TERM

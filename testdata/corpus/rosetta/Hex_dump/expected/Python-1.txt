@@ -1,0 +1,1 @@
+$ python hex_dump.py example_utf16.txt

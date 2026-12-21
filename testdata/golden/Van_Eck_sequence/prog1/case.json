@@ -1,0 +1,10 @@
+{
+ "task": "Van Eck sequence",
+ "url": "https://rosettacode.org/wiki/Van_Eck_sequence",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Van_Eck_sequence/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The inner search is left with EXIT (4.8)"
+}

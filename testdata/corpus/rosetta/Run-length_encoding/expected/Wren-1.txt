@@ -1,0 +1,14 @@
+Original text      : AA
+Encoded text       : 2A
+Decoded text       : AA
+Original = decoded : true
+
+Original text      : RROSETTAA
+Encoded text       : 2R1O1S1E2T2A
+Decoded text       : RROSETTAA
+Original = decoded : true
+
+Original text      : WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW
+Encoded text       : 12W1B12W3B24W1B14W
+Decoded text       : WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW
+Original = decoded : true

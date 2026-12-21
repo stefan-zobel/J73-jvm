@@ -1,0 +1,1 @@
+{"name": "Rocket Skates", "year": "1974", "color": "red", "price": "15.25"}

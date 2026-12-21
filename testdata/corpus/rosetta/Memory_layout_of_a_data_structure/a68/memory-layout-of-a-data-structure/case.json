@@ -1,0 +1,8 @@
+{
+ "task": "Memory layout of a data structure",
+ "url": "https://rosettacode.org/wiki/Memory_layout_of_a_data_structure",
+ "name": "memory-layout-of-a-data-structure",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.31
+}

@@ -1,0 +1,5 @@
+   TYPE LAMP STATUS (V(OFF),
+   V(WEAK), V(ON)): TABLE
+   HOUSES (V(OFF) : 7, -7, :
+   0, 3);
+      ITEM VALUE U;

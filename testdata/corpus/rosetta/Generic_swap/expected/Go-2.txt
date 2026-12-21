@@ -1,0 +1,11 @@
+a b: 3 cats
+swap args are different types: int and string 
+
+c d: 3 4
+swap args must be pointers 
+
+e f: 3 4
+e f: 4 3 
+
+g h: {3 cats} {4 dogs}
+g h: {4 dogs} {3 cats}

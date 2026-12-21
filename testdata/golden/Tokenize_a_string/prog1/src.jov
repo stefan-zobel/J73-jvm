@@ -1,0 +1,25 @@
+START !COMPOOL ('J73IO');
+PROGRAM TOKENIZE;
+BEGIN
+  ITEM STR C 23 = 'Hello,How,Are,You,Today';
+  ITEM BEG S 15;
+  BEG = 0;
+  FOR I : 0 BY 1 WHILE I <= 22;
+    IF BYTE(STR, I, 1) = ',';
+      BEGIN
+      PUTPART(BEG, I - BEG);
+      BEG = I + 1;
+      END
+  PUTPART(BEG, 23 - BEG);
+
+  "Write the LEN characters of STR from position FROMIX, followed by a period"
+  PROC PUTPART (FROMIX, LEN);
+    BEGIN
+    ITEM FROMIX S 15;
+    ITEM LEN S 15;
+    PUTA(SYSOUT, BYTE(STR, FROMIX, LEN), LEN);
+    PUTA(SYSOUT, '.', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

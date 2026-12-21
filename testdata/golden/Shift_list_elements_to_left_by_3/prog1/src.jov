@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHIFTLEFT;
+BEGIN
+  "Rotates a table left by three places: the first entry moves to the end, three times."
+  TABLE LIST (1:9) S 15 = 1, 2, 3, 4, 5, 6, 7, 8, 9;
+
+  PUTA(SYSOUT, 'Before: ', 8);
+  SHOW;
+  ROTATE(3);
+  PUTA(SYSOUT, ' After: ', 8);
+  SHOW;
+
+  PROC ROTATE(COUNT);
+  BEGIN
+    ITEM COUNT S 15;
+    ITEM HEAD S 15;
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      BEGIN
+      HEAD = LIST(1);
+      FOR K : 1 BY 1 WHILE K < 9;
+        LIST(K) = LIST(K + 1);
+      LIST(9) = HEAD;
+      END
+  END
+
+  PROC SHOW;
+  BEGIN
+    FOR K : 1 BY 1 WHILE K <= 9;
+      BEGIN
+      PUTI(SYSOUT, LIST(K), 0);
+      PUTX(SYSOUT, 1);
+      END
+    ENDREC(SYSOUT);
+  END
+END
+TERM

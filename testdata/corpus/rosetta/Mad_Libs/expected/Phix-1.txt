@@ -1,0 +1,5 @@
+Enter replacement for <name>:Pete
+Enter replacement for <he or she>:He
+Enter replacement for <noun>:Rosetta Code Task
+Pete went for a walk in the park. He
+found a Rosetta Code Task. Pete decided to take it home.

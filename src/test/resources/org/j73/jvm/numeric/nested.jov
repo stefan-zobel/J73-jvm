@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM NESTL;
+BEGIN
+  TABLE GRID (0 : 9, 0 : 9) S 31;
+  ITEM TOTAL S 31 = 0;
+  ITEM ROWS S 31 = 0;
+  ITEM LASTJ S 31 = 0;
+  ITEM FOUND S 31 = 0;
+  FOR I : 0 BY 1 WHILE I < 10;
+    FOR J : 0 BY 1 WHILE J < 10;
+      GRID(I, J) = I * 10 + J;
+  "innermost loops nested in two loops, with static items changed inside and outside"
+  FOR R : 1 BY 1 WHILE R <= 3;
+    FOR I : 0 BY 1 WHILE I < 10;
+      BEGIN
+      ROWS = ROWS + 1;
+      FOR J : 0 BY 1 WHILE J < 10;
+        BEGIN
+        IF GRID(I, J) = 57 + R;
+          EXIT;
+        TOTAL = TOTAL + GRID(I, J) * R;
+        LASTJ = J;
+        END
+      TOTAL = TOTAL + LASTJ;
+      END
+  PUTI(SYSOUT, TOTAL, 0); PUTI(SYSOUT, ROWS, 5); PUTI(SYSOUT, LASTJ, 3); ENDREC(SYSOUT);
+  "a jump out of an innermost loop to a statement of the body"
+  FOR R : 1 BY 1 WHILE R <= 2;
+    FOR I : 0 BY 1 WHILE I < 10;
+      FOR J : 0 BY 1 WHILE J < 10;
+        IF GRID(I, J) = 42;
+          BEGIN
+          FOUND = I * 100 + J;
+          GOTO DONE;
+          END
+DONE:
+  PUTI(SYSOUT, FOUND, 0); ENDREC(SYSOUT);
+  "an index error inside an innermost loop"
+  FOR R : 1 BY 1 WHILE R <= 2;
+    FOR I : 0 BY 1 WHILE I < 10;
+      FOR J : 0 BY 1 WHILE J <= 10;
+        TOTAL = TOTAL + GRID(I, J);
+  PUTI(SYSOUT, TOTAL, 0); ENDREC(SYSOUT);
+END
+TERM

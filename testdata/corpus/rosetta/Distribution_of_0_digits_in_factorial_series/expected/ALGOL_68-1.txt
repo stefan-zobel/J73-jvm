@@ -1,0 +1,9 @@
+Mean proportion of zero digits in factorials to   100 is 0.2467531862, factorial has 158 digits
+Mean proportion of zero digits in factorials to  1000 is 0.2035445511, factorial has 2568 digits
+Mean proportion of zero digits in factorials to 10000 is 0.1730038482, factorial has 35660 digits
+Mean proportion of zero digits in factorials to 20000 is 0.1666173904, factorial has 77338 digits
+Mean proportion of zero digits in factorials to 30000 is 0.1633404068, factorial has 121288 digits
+Mean proportion of zero digits in factorials to 40000 is 0.1611924584, factorial has 166714 digits
+Mean proportion of zero digits in factorials to 50000 is 0.1596200546, factorial has 213237 digits
+
+The mean proportion dips permanently below 0.16 at 47332

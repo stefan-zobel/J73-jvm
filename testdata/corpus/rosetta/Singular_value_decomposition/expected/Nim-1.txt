@@ -1,0 +1,13 @@
+U:
+Tensor[system.float] of shape "[2, 2]" on backend "Cpu"
+|-0.31622777    -0.94868330|
+|-0.94868330     0.31622777|
+
+Σ:
+Tensor[system.float] of shape "[2]" on backend "Cpu"
+    6.7082039    2.2360680
+
+V:
+Tensor[system.float] of shape "[2, 2]" on backend "Cpu"
+|-0.70710678    -0.70710678|
+|-0.70710678     0.70710678|

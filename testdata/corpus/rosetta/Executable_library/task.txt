@@ -1,0 +1,2 @@
+Executable library
+https://rosettacode.org/wiki/Executable_library

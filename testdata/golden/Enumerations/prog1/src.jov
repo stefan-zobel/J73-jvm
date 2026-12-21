@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM ENUMS;
+BEGIN
+  "A status type with specified representations: APPLE is 1, BANANA 2 and CHERRY 4, and no
+   status constant has the representation 3 (2.1.1.6)"
+  TYPE FRUIT STATUS (1 V(APPLE), V(BANANA), 4 V(CHERRY));
+  "A status type with the default representation: RED is 0, GREEN 1, BLUE 2 (2.1.1.6)"
+  TYPE COLOR STATUS (V(RED), V(GREEN), V(BLUE));
+  ITEM XX FRUIT = V(CHERRY);
+
+  "The representation of a status value as an integer: a bit conversion takes the rightmost
+   bits of the representation, an integer conversion reads them back (7.0); in the define-string
+   !Q stands for the actual define parameter (2.4)"
+  DEFINE REPVAL(Q) "(* U 8 *)((* B 8 *)(!Q))";
+
+  CASE XX;
+    BEGIN
+    (V(APPLE)): PUTA(SYSOUT, 'It is an apple #', 16);
+    (V(BANANA)): PUTA(SYSOUT, 'It is a banana #', 16);
+    (V(CHERRY)): PUTA(SYSOUT, 'It is a cherry #', 16);
+    END
+  PUTI(SYSOUT, REPVAL(XX), 0);
+  ENDREC(SYSOUT);
+
+  "The values of COLOR in order: NEXT gives the successor in a type with the default
+   representation (6.3.2). NEXT of the last value would be out of range, so the loop leaves at
+   LAST (6.3.11) before its then-phrase is evaluated (4.2, 4.8)."
+  FOR C : FIRST(COLOR) THEN NEXT(C, 1);
+    BEGIN
+    CASE C;
+      BEGIN
+      (V(RED)): PUTA(SYSOUT, 'RED', 3);
+      (V(GREEN)): PUTA(SYSOUT, 'GREEN', 5);
+      (V(BLUE)): PUTA(SYSOUT, 'BLUE', 4);
+      END
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, REPVAL(C), 0);
+    ENDREC(SYSOUT);
+    IF C = LAST(COLOR);
+      EXIT;
+    END
+END
+TERM

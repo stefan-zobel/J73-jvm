@@ -1,0 +1,21 @@
+TABLE STACK ENCAPSULATION;
+      BEGIN
+      EXPORTS POP, PUSH, INIT;
+      TABLE TSTACK (1000);
+            ITEM VALUE U;
+      ITEM TOP U;
+      PROC INIT;
+            TOP = 0;
+      PROC PUSH (VAL);
+            BEGIN
+            ITEM VAL U;
+            TOP = TOP + 1;
+            VALUE (TOP) = VAL;
+            END
+      PROC POP (: VAL);
+            BEGIN
+            ITEM VAL U;
+            VAL = VALUE (TOP);
+            TOP = TOP - 1;
+            END
+      END

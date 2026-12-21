@@ -1,0 +1,3 @@
+$ go run hailstone
+
+The Hailstone length returned most is 72, which occurs 1467 times.

@@ -1,0 +1,2 @@
+Longest deranged anagrams:
+excitation, intoxicate

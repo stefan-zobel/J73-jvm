@@ -1,0 +1,20 @@
+Exact hits:
+    True are 1 3 4 6 7 11
+
+Near Misses:
+    (wrong at 1)  True are 5 8 11
+    (wrong at 1)  True are 5 8 10 11 12
+    (wrong at 1)  True are 4 8 10 11 12
+    (wrong at 8)  True are 1 5
+    (wrong at 11) True are 1 5 8
+    (wrong at 12) True are 1 5 8 11
+    (wrong at 12) True are 1 5 8 10 11 12
+    (wrong at 8)  True are 1 5 6 9 11
+    (wrong at 8)  True are 1 4
+    (wrong at 12) True are 1 4 8 10 11 12
+    (wrong at 6)  True are 1 4 6 8 9
+    (wrong at 7)  True are 1 3 4 8 9
+    (wrong at 9)  True are 1 3 4 6 7 9
+    (wrong at 12) True are 1 2 4 7 9 12
+    (wrong at 10) True are 1 2 4 7 9 10
+    (wrong at 8)  True are 1 2 4 7 8 9

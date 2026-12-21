@@ -1,0 +1,3 @@
+TABLE TT(2) U;
+ITEM XX B 1;
+XX = TT = 1;

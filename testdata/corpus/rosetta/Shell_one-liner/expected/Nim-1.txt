@@ -1,0 +1,12 @@
+$ echo 'for i in 0..10: echo "Hello World"[0..i]' >/tmp/oneliner.nim; nim r oneliner
+H
+He
+Hel
+Hell
+Hello
+Hello 
+Hello W
+Hello Wo
+Hello Wor
+Hello Worl
+Hello World

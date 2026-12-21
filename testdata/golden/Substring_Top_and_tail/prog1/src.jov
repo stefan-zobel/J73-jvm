@@ -1,0 +1,25 @@
+START !COMPOOL ('J73IO');
+PROGRAM TOPANDTAIL;
+BEGIN
+  "Removes characters from the start and the end of a string by printing substrings."
+  ITEM STR C 9 = 'upraisers';
+
+  SHOW(0, 9);
+  SHOW(1, 8);
+  SHOW(0, 8);
+  SHOW(1, 7);
+  SHOW(2, 7);
+  SHOW(0, 7);
+  SHOW(1, 6);
+  SHOW(2, 6);
+  SHOW(2, 5);
+
+  PROC SHOW(FROM, LENGTH);
+  BEGIN
+    ITEM FROM S 15;
+    ITEM LENGTH S 15;
+    PUTA(SYSOUT, BYTE(STR, FROM, LENGTH), LENGTH);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

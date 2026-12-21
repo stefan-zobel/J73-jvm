@@ -1,0 +1,2 @@
+Verify distribution uniformity/Naive
+https://rosettacode.org/wiki/Verify_distribution_uniformity/Naive

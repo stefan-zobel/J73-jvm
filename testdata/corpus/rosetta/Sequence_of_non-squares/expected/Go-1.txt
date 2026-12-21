@@ -1,0 +1,34 @@
+  n  r(n)
+---  ---
+  1    2
+  2    3
+  3    5
+  4    6
+  5    7
+  6    8
+  7   10
+  8   11
+  9   12
+ 10   13
+ 11   14
+ 12   15
+ 13   17
+ 14   18
+ 15   19
+ 16   20
+ 17   21
+ 18   22
+ 19   23
+ 20   24
+ 21   26
+ 22   27
+
+Checking for squares for n < 1e+06
+4 didn't occur
+9 didn't occur
+16 didn't occur
+...
+996004 didn't occur
+998001 didn't occur
+1000000 didn't occur
+No squares occur for n < 1e+06

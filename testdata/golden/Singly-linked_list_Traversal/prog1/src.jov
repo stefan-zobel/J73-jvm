@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM LISTWALK;
+BEGIN
+  "The nodes are the entries of POOL, of the table type NODE. Each link is LOC of the following
+   entry, a typed pointer P NODE (6.3.1), and the items of a node are reached with @ (6.1).
+   The traversal follows the links until it reaches NULL."
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VALUE C 6;
+    ITEM LINK P NODE;
+    END
+  TABLE POOL (1:6) NODE;
+  CONSTANT TABLE WORDS (1:6) C 6 = 'Big', 'fjords', 'vex', 'quick', 'waltz', 'nymph';
+  ITEM CURSOR P NODE;
+
+  FOR J : LBOUND(WORDS, 0) BY 1 WHILE J <= UBOUND(WORDS, 0);
+    BEGIN
+    CURSOR = LOC(POOL(J));
+    VALUE @ CURSOR = WORDS(J);
+    IF J < 6;
+      LINK @ CURSOR = LOC(POOL(J + 1));
+    ELSE
+      LINK @ CURSOR = NULL;
+    END
+  CURSOR = LOC(POOL(1));
+  WHILE CURSOR <> NULL;
+    BEGIN
+    PUTA(SYSOUT, VALUE @ CURSOR, 0);
+    PUTX(SYSOUT, 1);
+    CURSOR = LINK @ CURSOR;
+    END
+  ENDREC(SYSOUT);
+END
+TERM

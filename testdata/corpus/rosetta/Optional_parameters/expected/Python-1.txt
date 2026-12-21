@@ -1,0 +1,10 @@
+>>> def foo(x, lst=[]):
+...   lst.append(x)
+...   print lst
+... 
+>>> foo(1)
+[1]
+>>> foo(2)
+[1, 2]
+>>> foo(3)
+[1, 2, 3]

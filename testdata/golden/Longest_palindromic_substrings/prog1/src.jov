@@ -1,0 +1,81 @@
+START !COMPOOL ('J73IO');
+PROGRAM LONGPAL;
+BEGIN
+  "The longest palindromic substring: grow a palindrome outwards from every centre of odd or
+   even length. AND short-circuits one-bit operands (5.2), so the growing loop never looks
+   outside the string."
+  TEST('three old rotators', 18);
+  TEST('never reverse', 13);
+  TEST('stable was I ere I saw elbatrosses', 34);
+  TEST('abracadabra', 11);
+  TEST('drome', 5);
+  TEST('x', 1);
+  TEST('the abbatial palace', 19);
+  TEST(' ', 0);
+  TEST('abcc', 4);
+  TEST('abbccc', 6);
+
+  PROC TEST(SS, LEN);
+    BEGIN
+    ITEM SS C 40;
+    ITEM LEN S 15;
+    ITEM PS S 15;
+    ITEM PL S 15;
+    ITEM PST S 15;
+    ITEM PEN S 15;
+    ITEM FOUND B 1;
+    PS = 0;
+    PL = LEN;
+    IF LEN >= 2;
+      BEGIN
+      PL = 1;
+      IF BYTE(SS, 1, 1) = BYTE(SS, 0, 1);
+        PL = 2;
+      FOR I : 1 BY 1 WHILE I <= LEN - 2;
+        BEGIN
+        PST = I;
+        PEN = I + 1;
+        FOUND = FALSE;
+        IF BYTE(SS, I - 1, 1) = BYTE(SS, I + 1, 1);
+          BEGIN
+          PST = I - 1;
+          FOUND = TRUE;
+          END
+        ELSE IF BYTE(SS, I, 1) = BYTE(SS, I + 1, 1);
+          FOUND = TRUE;
+        IF FOUND;
+          BEGIN
+          WHILE PST > 0 AND PEN < LEN - 1 AND BYTE(SS, PST - 1, 1) = BYTE(SS, PEN + 1, 1);
+            BEGIN
+            PST = PST - 1;
+            PEN = PEN + 1;
+            END
+          IF PEN + 1 - PST > PL;
+            BEGIN
+            PS = PST;
+            PL = PEN + 1 - PST;
+            END
+          END
+        END
+      END
+    PUTQUOTED(SS, 0, LEN, 38);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTQUOTED(SS, PS, PL, 36);
+    ENDREC(SYSOUT);
+    END
+
+  "The substring in quotation marks, padded with blanks to WIDTH characters"
+  PROC PUTQUOTED(SS, FROM, LEN, WIDTH);
+    BEGIN
+    ITEM SS C 40;
+    ITEM FROM S 15;
+    ITEM LEN S 15;
+    ITEM WIDTH S 15;
+    PUTA(SYSOUT, '"', 1);
+    IF LEN > 0;
+      PUTA(SYSOUT, BYTE(SS, FROM, LEN), LEN);
+    PUTA(SYSOUT, '"', 1);
+    PUTX(SYSOUT, WIDTH - LEN - 2);
+    END
+END
+TERM

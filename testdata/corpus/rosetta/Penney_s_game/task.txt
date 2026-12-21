@@ -1,0 +1,2 @@
+Penney's game
+https://rosettacode.org/wiki/Penney's_game

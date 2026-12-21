@@ -1,0 +1,41 @@
+First 30 cyclotomic polynomials:
+1:   Poly(-1 + x)
+2:   Poly(1 + x)
+3:   Poly(1 + x + x^2)
+4:   Poly(1.0 + 1.0*x^2)
+5:   Poly(1 + x + x^2 + x^3 + x^4)
+6:   Poly(1.0 - 1.0*x + 1.0*x^2)
+7:   Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6)
+8:   Poly(1.0 + 1.0*x^4)
+9:   Poly(1.0 + 1.0*x^3 + 1.0*x^6)
+10:  Poly(1.0 - 1.0*x + 1.0*x^2 - 1.0*x^3 + 1.0*x^4)
+11:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10)
+12:  Poly(1.0 - 1.0*x^2 + 1.0*x^4)
+13:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + x^12)
+14:  Poly(1.0 - 1.0*x + 1.0*x^2 - 1.0*x^3 + 1.0*x^4 - 1.0*x^5 + 1.0*x^6)
+15:  Poly(1.0 - 1.0*x + 1.0*x^3 - 1.0*x^4 + 1.0*x^5 - 1.0*x^7 + 1.0*x^8)
+16:  Poly(1.0 + 1.0*x^8)
+17:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + x^12 + x^13 + x^14 + x^15 + x^16)
+18:  Poly(1.0 - 1.0*x^3 + 1.0*x^6)
+19:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + x^12 + x^13 + x^14 + x^15 + x^16 + x^17 + x^18)
+20:  Poly(1.0 - 1.0*x^2 + 1.0*x^4 - 1.0*x^6 + 1.0*x^8)
+21:  Poly(1.0 - 1.0*x + 1.0*x^3 - 1.0*x^4 + 1.0*x^6 - 1.0*x^8 + 1.0*x^9 - 1.0*x^11 + 1.0*x^12)
+22:  Poly(1.0 - 1.0*x + 1.0*x^2 - 1.0*x^3 + 1.0*x^4 - 1.0*x^5 + 1.0*x^6 - 1.0*x^7 + 1.0*x^8 - 1.0*x^9 + 1.0*x^10)
+23:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + x^12 + x^13 + x^14 + x^15 + x^16 + x^17 + x^18 + x^19 + x^20 + x^21 + x^22)
+24:  Poly(1.0 - 1.0*x^4 + 1.0*x^8)
+25:  Poly(1.0 + 1.0*x^5 + 1.0*x^10 + 1.0*x^15 + 1.0*x^20)
+26:  Poly(1.0 - 1.0*x + 1.0*x^2 - 1.0*x^3 + 1.0*x^4 - 1.0*x^5 + 1.0*x^6 - 1.0*x^7 + 1.0*x^8 - 1.0*x^9 + 1.0*x^10 - 1.0*x^11 + 1.0*x^12)
+27:  Poly(1.0 + 1.0*x^9 + 1.0*x^18)
+28:  Poly(1.0 - 1.0*x^2 + 1.0*x^4 - 1.0*x^6 + 1.0*x^8 - 1.0*x^10 + 1.0*x^12)
+29:  Poly(1 + x + x^2 + x^3 + x^4 + x^5 + x^6 + x^7 + x^8 + x^9 + x^10 + x^11 + x^12 + x^13 + x^14 + x^15 + x^16 + x^17 + x^18 + x^19 + x^20 + x^21 + x^22 + x^23 + x^24 + x^25 + x^26 + x^27 + x^28)
+30:  Poly(1.0 + 1.0*x - 1.0*x^3 - 1.0*x^4 - 1.0*x^5 + 1.0*x^7 + 1.0*x^8)
+The cyclotomic polynomial Φ(1) has a coefficient that is -1
+The cyclotomic polynomial Φ(105) has a coefficient that is -2
+The cyclotomic polynomial Φ(385) has a coefficient that is -3
+The cyclotomic polynomial Φ(1365) has a coefficient that is -4
+The cyclotomic polynomial Φ(1785) has a coefficient that is 5
+The cyclotomic polynomial Φ(2805) has a coefficient that is -6
+The cyclotomic polynomial Φ(3135) has a coefficient that is 7
+The cyclotomic polynomial Φ(6545) has a coefficient that is -8
+The cyclotomic polynomial Φ(6545) has a coefficient that is 9
+The cyclotomic polynomial Φ(10465) has a coefficient that is 10

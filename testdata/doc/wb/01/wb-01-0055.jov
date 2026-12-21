@@ -1,0 +1,8 @@
+START
+PROGRAM name;
+      BEGIN
+      "declarations"
+      "executable statements"
+      "subroutines"
+      END
+TERM

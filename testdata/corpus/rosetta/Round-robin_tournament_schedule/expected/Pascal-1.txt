@@ -1,0 +1,23 @@
+Round robin with 12 players
+Round  1: ( 6 v  7) ( 5 v  8) ( 4 v  9) ( 3 v 10) ( 2 v 11) ( 1 v 12)
+Round  2: ( 7 v  8) ( 6 v  9) ( 5 v 10) ( 4 v 11) ( 3 v  1) ( 2 v 12)
+Round  3: ( 8 v  9) ( 7 v 10) ( 6 v 11) ( 5 v  1) ( 4 v  2) ( 3 v 12)
+Round  4: ( 9 v 10) ( 8 v 11) ( 7 v  1) ( 6 v  2) ( 5 v  3) ( 4 v 12)
+Round  5: (10 v 11) ( 9 v  1) ( 8 v  2) ( 7 v  3) ( 6 v  4) ( 5 v 12)
+Round  6: (11 v  1) (10 v  2) ( 9 v  3) ( 8 v  4) ( 7 v  5) ( 6 v 12)
+Round  7: ( 1 v  2) (11 v  3) (10 v  4) ( 9 v  5) ( 8 v  6) ( 7 v 12)
+Round  8: ( 2 v  3) ( 1 v  4) (11 v  5) (10 v  6) ( 9 v  7) ( 8 v 12)
+Round  9: ( 3 v  4) ( 2 v  5) ( 1 v  6) (11 v  7) (10 v  8) ( 9 v 12)
+Round 10: ( 4 v  5) ( 3 v  6) ( 2 v  7) ( 1 v  8) (11 v  9) (10 v 12)
+Round 11: ( 5 v  6) ( 4 v  7) ( 3 v  8) ( 2 v  9) ( 1 v 10) (11 v 12)
+
+Round robin with 9 players
+Round  1: ( 5 v  6) ( 4 v  7) ( 3 v  8) ( 2 v  9) ( 1 bye)
+Round  2: ( 6 v  7) ( 5 v  8) ( 4 v  9) ( 3 v  1) ( 2 bye)
+Round  3: ( 7 v  8) ( 6 v  9) ( 5 v  1) ( 4 v  2) ( 3 bye)
+Round  4: ( 8 v  9) ( 7 v  1) ( 6 v  2) ( 5 v  3) ( 4 bye)
+Round  5: ( 9 v  1) ( 8 v  2) ( 7 v  3) ( 6 v  4) ( 5 bye)
+Round  6: ( 1 v  2) ( 9 v  3) ( 8 v  4) ( 7 v  5) ( 6 bye)
+Round  7: ( 2 v  3) ( 1 v  4) ( 9 v  5) ( 8 v  6) ( 7 bye)
+Round  8: ( 3 v  4) ( 2 v  5) ( 1 v  6) ( 9 v  7) ( 8 bye)
+Round  9: ( 4 v  5) ( 3 v  6) ( 2 v  7) ( 1 v  8) ( 9 bye)

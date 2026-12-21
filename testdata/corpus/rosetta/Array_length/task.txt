@@ -1,0 +1,2 @@
+Array length
+https://rosettacode.org/wiki/Array_length

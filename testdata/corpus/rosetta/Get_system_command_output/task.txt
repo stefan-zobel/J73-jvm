@@ -1,0 +1,2 @@
+Get system command output
+https://rosettacode.org/wiki/Get_system_command_output

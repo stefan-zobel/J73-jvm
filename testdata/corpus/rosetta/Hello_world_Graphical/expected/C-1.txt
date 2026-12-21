@@ -1,0 +1,2 @@
+wcc386 hello.c
+wlink system os2v2_pm name hello file hello.obj

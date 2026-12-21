@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM TWOSTRINGS;
+BEGIN
+  "The numbers below 1000 whose binary form is a string written twice. The binary form is the
+   number as a bit string printed with PUTB in beads of one bit, without leading zeros (7.0)."
+  ITEM NUMBER S 15 = 0;
+  ITEM IDENT S 15;
+
+  FOR K : 1 BY 1;
+    BEGIN
+    NUMBER = NUMBER + 1;
+    IDENT = NTHIDENT(NUMBER);
+    IF IDENT >= 1000;
+      EXIT;
+    PUTI(SYSOUT, IDENT, 3);
+    PUTA(SYSOUT, ': ', 2);
+    PUTB(SYSOUT, (* B 15 *)(IDENT), 1, 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The binary digits of N followed by themselves: N shifted left by its own length, plus N."
+  PROC NTHIDENT(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM HIGH S 15;
+    ITEM LOW S 15;
+    HIGH = VALUE;
+    LOW = VALUE;
+    WHILE LOW > 0;
+      BEGIN
+      HIGH = HIGH * 2;
+      LOW = LOW / 2;
+      END
+    NTHIDENT = HIGH + VALUE;
+  END
+END
+TERM

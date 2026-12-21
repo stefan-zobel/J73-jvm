@@ -1,0 +1,2 @@
+Gaussian primes
+https://rosettacode.org/wiki/Gaussian_primes

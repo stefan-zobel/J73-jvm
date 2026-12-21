@@ -1,0 +1,3 @@
+First 15 numbers in Recaman’s sequence: 0 1 3 6 2 7 13 20 12 21 11 22 10 23 9
+First duplicate found: a(24) = 42
+All numbers from 0 to 1000 generated after 328002 terms.

@@ -1,0 +1,47 @@
+Initial Sequence
+
+   0 :GACTTTGTTCGATCCTCTCCCCCGAACGGCACCATCTCCATGCGATGCTT
+  50 :TGTTGGGAGAAGGAGGCAACGCCGCAAAGTGCAATTTTTGGCACAGGGTT
+ 100 :AACCCACAGTGCGTGCCTACTCATGTAGCGATTAATAGTCGTGTGAGGGC
+ 150 :CGCGATAAGGCTGGATGCACCAGATTCTGGACGGGCTAGCCACGTGCAGG
+
+Bases:
+
+  A  :  44
+  T  :  45
+  C  :  52
+  G  :  59
+
+Total: 200
+
+
+Mutations:
+
+    at:    181 replace  C with T
+    at:    154 replace  A with G
+    at:      5 insert   A
+    at:    166 replace  G with A
+    at:    131 replace  T with T (no change)
+    at:      9 replace  C with C (no change)
+    at:    189 insert   A
+    at:     19 insert   A
+    at:    184 replace  G with A
+    at:     50 delete   T
+
+
+Mutated Sequence
+
+   0 :GACTTTAGTCCGATCCTCTCACCCCGAACGGCACCATCTCCATGCGATGC
+  50 :TTGTTGGGAGAAGGAGGCAACGCCGCAAAGTGCAATTTTTGGCACAGGGT
+ 100 :TAACCCACAGTGCGTGCCTACTCATGTAGCGTTTAATAGTCGTGTGAGGG
+ 150 :CCGCGGTAAGGCTGGAAGCACCAGATTCTGGATAGGCTAGACCACGTGCA
+ 200 :GG
+
+Bases:
+
+  A  :  47
+  T  :  44
+  C  :  52
+  G  :  59
+
+Total: 202

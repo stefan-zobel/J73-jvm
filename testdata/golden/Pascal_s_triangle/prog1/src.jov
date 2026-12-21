@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM PASCAL;
+BEGIN
+  "The first nine rows of Pascal's triangle, centered: each row has (10 - rows) * 2 blanks
+   before it and its numbers in columns of four. A row is formed in place from the one before."
+  TABLE ROW (1:9) S 15;
+
+  ROW(1) = 1;
+  FOR I : 1 BY 1 WHILE I <= 9;
+    BEGIN
+    IF I > 1;
+      BEGIN
+      ROW(I) = 1;
+      FOR K : I - 1 BY -1 WHILE K >= 2;
+        ROW(K) = ROW(K) + ROW(K - 1);
+      END
+    PUTX(SYSOUT, (10 - I) * 2);
+    FOR K : 1 BY 1 WHILE K <= I;
+      PUTI(SYSOUT, ROW(K), 4);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

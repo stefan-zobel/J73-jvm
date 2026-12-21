@@ -1,0 +1,10 @@
+{
+ "task": "Text between",
+ "url": "https://rosettacode.org/wiki/Text_between",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Text_between/a68/text-between",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, the traced lines included. Strings are character items with lengths"
+}

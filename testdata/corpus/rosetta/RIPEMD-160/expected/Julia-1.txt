@@ -1,0 +1,27 @@
+# "" (empty string)
+ -> digest: 9c1185a5c5e9fc54612808977ee8f548b2258d31
+ -> expect: 9c1185a5c5e9fc54612808977ee8f548b2258d31
+# "a"
+ -> digest: 0bdc9d2d256b3ee9daae347be6f4dc835a467ffe
+ -> expect: 0bdc9d2d256b3ee9daae347be6f4dc835a467ffe
+# "abc"
+ -> digest: 8eb208f7e05d987a9b044a8e98c6b087f15a0bfc
+ -> expect: 8eb208f7e05d987a9b044a8e98c6b087f15a0bfc
+# "message digest"
+ -> digest: 5d0689ef49d2fae572b881b123a85ffa21595f36
+ -> expect: 5d0689ef49d2fae572b881b123a85ffa21595f36
+# "a...z"
+ -> digest: f71c27109c692c1b56bbdceb5b9d2865b3708dbc
+ -> expect: f71c27109c692c1b56bbdceb5b9d2865b3708dbc
+# "abcdbcde...nopq"
+ -> digest: 12a053384a9c0c88e405a06c27dcf49ada62eb2b
+ -> expect: 12a053384a9c0c88e405a06c27dcf49ada62eb2b
+# "A...Za...z0...9"
+ -> digest: b0e20b6e3116640286ed3a87a5713079b21f5189
+ -> expect: b0e20b6e3116640286ed3a87a5713079b21f5189
+# 8 times "1234567890"
+ -> digest: 9b752e45573d4b39f4dbd3323cab82bf63326bfb
+ -> expect: 9b752e45573d4b39f4dbd3323cab82bf63326bfb
+# 1 million times "a"
+ -> digest: 52783243c1697bdbe16d37f97f68f08325dc1528
+ -> expect: 52783243c1697bdbe16d37f97f68f08325dc1528

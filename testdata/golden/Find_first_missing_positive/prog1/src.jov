@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM MISSINGPOSITIVE;
+BEGIN
+  "The smallest positive integer missing from each list. The lists are consecutive slices of
+   NUMBERS: list T has COUNTS(T) entries starting at STARTS(T)."
+  TABLE NUMBERS (1:12) S 15 = 1, 2, 0, 3, 4, -1, 1, 7, 8, 9, 11, 12;
+  TABLE STARTS (1:3) S 15 = 1, 4, 8;
+  TABLE COUNTS (1:3) S 15 = 3, 4, 5;
+  ITEM CANDIDATE S 15;
+
+  FOR T : 1 BY 1 WHILE T <= 3;
+    BEGIN
+    FOR I : 0 BY 1 WHILE I < COUNTS(T);
+      BEGIN
+      PUTI(SYSOUT, NUMBERS(STARTS(T) + I), 0);
+      PUTX(SYSOUT, 1);
+      END
+    CANDIDATE = 1;
+    WHILE CONTAINS(CANDIDATE, STARTS(T), COUNTS(T));
+      CANDIDATE = CANDIDATE + 1;
+    PUTA(SYSOUT, '==> ', 4);
+    PUTI(SYSOUT, CANDIDATE, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC CONTAINS(NEEDLE, FROM, COUNT) B 1;
+  BEGIN
+    ITEM NEEDLE S 15;
+    ITEM FROM S 15;
+    ITEM COUNT S 15;
+    CONTAINS = FALSE;
+    FOR I : 0 BY 1 WHILE I < COUNT;
+      IF NUMBERS(FROM + I) = NEEDLE;
+        CONTAINS = TRUE;
+  END
+END
+TERM

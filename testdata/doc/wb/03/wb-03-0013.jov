@@ -1,0 +1,23 @@
+IF READY;
+
+      BEGIN
+
+      SUM = SUM/2;
+
+      READY = FALSE;
+
+      COUNT = COUNT + 1;
+
+      END
+
+ELSE
+
+      BEGIN
+
+      SUM = -SUM;
+
+      READY = TRUE;
+
+      COUNT = COUNT -1;
+
+      END

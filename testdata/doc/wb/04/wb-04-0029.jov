@@ -1,0 +1,6 @@
+   TYPE COLOR STATUS
+   (3V(RED), 6V(BLUE),
+      4V(YELLOW));
+   TABLE HUES (V(RED) :
+   V(YELLOW));
+   ITEM VALUE U;

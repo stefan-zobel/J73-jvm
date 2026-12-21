@@ -1,0 +1,9 @@
+FOR XX : 0 BY 1 WHILE XX < = 10 AND (NOT TEST'BIT);
+
+      FOR YY: 10 BY -1 WHILE YY < = 5 AND (NOT TEST'BIT);
+
+            FOR ZZ: 0 BY 4 WHILE ZZ < = 100 AND (NOT TEST'BIT)
+
+                  IF 5 = XX*3 + YY*9 + ZZ*(-4);
+
+                        TEST'BIT = TRUE;

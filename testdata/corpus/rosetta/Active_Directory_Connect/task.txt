@@ -1,0 +1,2 @@
+Active Directory/Connect
+https://rosettacode.org/wiki/Active_Directory/Connect

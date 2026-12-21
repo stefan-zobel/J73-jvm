@@ -1,0 +1,8 @@
+{
+ "task": "String matching",
+ "url": "https://rosettacode.org/wiki/String_matching",
+ "name": "string-matching",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

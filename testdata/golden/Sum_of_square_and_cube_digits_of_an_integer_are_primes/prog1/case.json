@@ -1,0 +1,10 @@
+{
+ "task": "Sum of square and cube digits of an integer are primes",
+ "url": "https://rosettacode.org/wiki/Sum_of_square_and_cube_digits_of_an_integer_are_primes",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sum_of_square_and_cube_digits_of_an_integer_are_primes/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, which has no record end. The short-circuited AND tests the cube only when the square passes (5.2)"
+}

@@ -1,0 +1,24 @@
+Observation:  49
+Predictions: [48,47,51] ->
+     mean-error : 3.0
+    crowd-error : 0.111
+      diversity : 2.889
+
+Observation:  49
+Predictions: [48,47,51,42] ->
+     mean-error : 14.5
+    crowd-error : 4.0
+      diversity : 10.5
+
+Observation:  49
+    Expected number, saw: <class 'str'> '?'
+    Expected number, saw: <class 'dict'> {}
+
+Observation:  49
+    "Expected a non-empty list, saw: <class 'list'> []"
+
+Observation:  '49'
+    "Expected number, saw: <class 'str'> '49'"
+
+Observation:  '49'
+    "Expected number, saw: <class 'str'> '49'"

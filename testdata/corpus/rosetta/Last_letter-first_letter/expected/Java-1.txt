@@ -1,0 +1,8 @@
+maximum path length        : 23
+paths of that length       : 1248
+example path of that length:
+  machamp pinsir rufflet trapinch heatmor
+  remoraid darmanitan nosepass starly yamask
+  kricketune exeggcute emboar relicanth haxorus
+  simisear registeel landorus seaking girafarig
+  gabite emolga audino

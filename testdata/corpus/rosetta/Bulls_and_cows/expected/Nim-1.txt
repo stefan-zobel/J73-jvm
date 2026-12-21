@@ -1,0 +1,18 @@
+I have chosen a number from 4 unique digits from 1 to 9 arranged in a random order.
+You need to input a 4 digit, unique digit number as a guess at what I have chosen.
+
+Next guess 1: 1234
+  2 Bulls
+  0 Cow
+
+Next guess 2: 1256
+  1 Bull
+  0 Cow
+
+Next guess 3: 2378
+  1 Bull
+  3 Cows
+
+Next guess 4: 7238
+
+Congratulations! You guessed correctly in 4 attempts.

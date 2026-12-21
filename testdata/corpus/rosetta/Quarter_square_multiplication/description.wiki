@@ -1,0 +1,68 @@
+{{task|Arithmetic operations}}
+
+'''Quarter square multiplication''' is an algorithm that reduces the multiplication of two integers to simple addition, subtraction and table lookups, using a lookup table significantly smaller than a conventional multiplication table covering the same range of operands.
+
+[[File:Quarter_square_multiplication.png|thumb|right|280px|Geometric interpretation of quarter square multiplication]]
+
+
+;Geometric interpretation
+
+As illustrated, four rectangles with sides of lengths a and b (where a ≥ b ≥ 0) can be arranged to form a large outer square with side length a + b and total area (a + b)². This arrangement leaves an empty inner square at the centre with side length a - b and area (a - b)².
+
+Subtracting the area of the inner square from that of the outer square yields the combined area of the four rectangles:
+
+:(a + b)² - (a - b)² = 4ab
+
+Dividing both sides by 4 gives the quarter square multiplication rule:
+
+:ab = (a + b)²/4 - (a - b)²/4
+
+
+;History
+
+* '''Ancient Babylon (c. 2000–1600 BCE):''' The mathematical foundations of the method date back nearly 4,000 years to Old Babylonian mathematics. Working in a base-60 (sexagesimal) positional number system, Babylonian mathematicians used precomputed tables of squares, recorded on cuneiform clay tablets, to assist with arithmetic.
+
+* '''Europe (19th century):''' While tables of squares required a final division by 4, mathematicians eliminated this step by tabulating quarter squares directly. Antoine Voisin published tables of quarter squares in 1817, and by 1888 Joseph Blater had published a table of quarter squares of integers up to 200,000.
+
+* '''8-bit microprocessors (1970s–1980s):''' The algorithm found renewed application during the early personal computing era. Many early 8-bit CPUs lacked hardware multiplication instructions, making conventional shift-and-add multiplication relatively slow for computationally intensive applications. By storing quarter-square lookup tables in memory (requiring approximately 1 KiB to multiply any two unsigned 8-bit integers), programmers could trade memory for substantially faster multiplication.
+
+* '''2019''' MIT Researchers propose an optical multiplier that leverages the quarter square rule. See further reading, below. 
+
+
+;Method
+
+Using a precomputed lookup table of quarter squares:
+
+:Q(x) = floor(x²/4)
+
+The product of two integers can be calculated as:
+
+:ab = Q(|a + b|) - Q(|a - b|)
+
+Note that taking the floor does not affect the result. The sum and difference of two integers always have the same parity. If both are even, their quarter squares are integers. If both are odd, their quarter squares have identical fractional parts of 0.25, which cancel during subtraction and can therefore be discarded.
+
+
+;Task
+
+* Generate an integer lookup table of quarter squares Q(x) sufficient to multiply any two unsigned 8-bit integers (0 to 255), producing a 16-bit result. Wider integer types may be used where appropriate.
+
+* Implement a multiplication function that computes the product of two integers using the quarter square method.
+
+* Do not use built-in multiplication, division or exponentiation operations when generating the table or implementing the multiplication function.
+
+* State whether your implementation also supports negative operands.
+
+* Demonstrate your implementation by generating ten random pairs of integers within the required range. Multiply each pair using both your quarter square multiplication function and the language's standard multiplication operation, displaying the operands and both results side by side.
+
+
+;Related tasks
+* [[Ethiopian multiplication]]
+* [[Long multiplication]]
+* [[Zeckendorf arithmetic]]
+
+
+;Further reading
+* Wikipedia: [https://en.wikipedia.org/wiki/Multiplication_algorithm#Quarter_square_multiplication Quarter square multiplication]
+* Apple Assembly Line, Volume 6, Issue 6, March 1986: [https://www.txbobsc.com/aal/1986/aal8603.html#a5 Fastest 6502 Multiplication Yet, Charles Putney]
+* OEIS A002620: [https://oeis.org/A002620 Quarter squares a(n) = floor(n²/4)]
+* Physical Review X, 9, 021032 (2019): [https://doi.org/10.1103/PhysRevX.9.021032 Large-Scale Optical Neural Networks Based on Photoelectric Multiplication], Ryan Hamerly et al.

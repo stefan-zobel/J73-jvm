@@ -1,0 +1,10 @@
+{
+ "task": "Reverse words in a string",
+ "url": "https://rosettacode.org/wiki/Reverse_words_in_a_string",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Reverse_words_in_a_string/a68/reverse-words-in-a-string",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The positions of the words are recorded in two tables and the words written in reverse order"
+}

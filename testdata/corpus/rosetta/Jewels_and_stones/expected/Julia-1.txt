@@ -1,0 +1,2 @@
+Jewels.count("aAAbbbb", "aA") = 3
+Jewels.count("ZZ", "z") = 0

@@ -1,0 +1,86 @@
+1. Create one time pad file.
+
+2. Delete one time pad file.
+
+3. List one time pad files.
+
+4. Encrypt plain text.
+
+5. Decrypt cipher text.
+
+6. Quit program.
+
+Your choice (1 to 6) : 1
+
+Note that encrypted lines always contain 48 characters.
+
+OTP file name to create (without extension) : user1
+Number of lines in OTP (max 1000) : 4
+
+'user1.1tp' has been created in the current directory.
+'user1.1tp_cpy' has been created in the current directory.
+
+The contents of these files are :
+
+# OTP file
+ JRTAGR LQKYMI NADNZW XAVCEX RYLONG UODMBF XZAAFE LWLCGT
+ BGNPAT CJYIDS UDRWOD QMJMYI SYDRWV PQEXLI AXJWSI GMUTRR
+ KIUSZH XFNRCF NKJLYU IDJXIQ GHSSAN MLSHVU AMKIFV MVXAZT
+ QSOLCZ RXYLMS QOLAMJ JJGAHS IROKWS ZARISI TIKXHC GCPPSB
+
+--<menu>--
+
+Your choice (1 to 6) : 3
+
+The OTP (and related) files in the current directory are:
+
+user1.1tp
+user1.1tp_cpy
+
+--<menu>--
+
+Your choice (1 to 6) : 4
+
+OTP file name to use (without extension) : user1
+Text to encrypt :-
+
+Beware the Jabberwock, my son! The jaws that bite, the claws that catch!
+
+'user1.1tp_enc' has been created in the current directory.
+
+The contents of the encrypted file are :
+
+# Encrypted file
+ KVPAXV EXOHMJ OEUJNY HMTUSK KFPXNC MHKMUG FSETMI NHLYYM
+ IGGRAM EQLTCZ VNUYHO CYRHKU GTRZAZ UUDTDL DEDXRL DMAVDA
+
+--<menu>--
+
+Your choice (1 to 6) : 5
+
+OTP file name to use (without extension) : user1
+
+'user1.1tp_dec' has been created in the current directory.
+
+The contents of the decrypted file are :
+
+# Decrypted file
+ BEWARE THEJAB BERWOC KMYSON THEJAW STHATB ITETHE CLAWST
+ HATCAT CHNLZH BKDCTL MMIVMM OVOIEE FEZWSD DHUBZD XAGCMJ
+
+--<menu>--
+
+Your choice (1 to 6) : 2
+
+Note that this will also delete ALL associated files.
+
+OTP file name to delete (without extension) : user1
+
+'user1.1tp' has been deleted from the current directory.
+'user1.1tp_cpy' has been deleted from the current directory.
+'user1.1tp_enc' has been deleted from the current directory.
+'user1.1tp_dec' has been deleted from the current directory.
+
+--<menu>--
+
+Your choice (1 to 6) : 6

@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM INVENTORY;
+BEGIN
+  "The inventory sequence: each term counts how often the current number has occurred so far;
+   after a 0 the count starts again at 0. The first 100 terms are printed, and the first term
+   above each multiple of 1000 up to 10000. TALLY counts the occurrences of every value."
+  TABLE TALLY (0:12000) S 31;
+  ITEM NUMBER S 31 = 0;
+  ITEM ELEMENT S 31;
+  ITEM INDEX S 31 = 0;
+  ITEM THRESHOLD S 31 = 1000;
+
+  FOR K : 0 BY 1 WHILE K <= 12000;
+    TALLY(K) = 0;
+  WHILE THRESHOLD <= 10000;
+    BEGIN
+    ELEMENT = TALLY(NUMBER);
+    IF INDEX < 100;
+      BEGIN
+      PUTI(SYSOUT, ELEMENT, 5);
+      IF INDEX MOD 10 = 9;
+        ENDREC(SYSOUT);
+      END
+    IF ELEMENT > THRESHOLD;
+      BEGIN
+      PUTA(SYSOUT, 'First > ', 8);
+      PUTI(SYSOUT, THRESHOLD, 5);
+      PUTA(SYSOUT, ': ', 2);
+      PUTI(SYSOUT, ELEMENT, 5);
+      PUTA(SYSOUT, ' at ', 4);
+      PUTI(SYSOUT, INDEX, 6);
+      ENDREC(SYSOUT);
+      THRESHOLD = THRESHOLD + 1000;
+      END
+    TALLY(ELEMENT) = TALLY(ELEMENT) + 1;
+    IF ELEMENT = 0;
+      NUMBER = 0;
+    ELSE
+      NUMBER = NUMBER + 1;
+    INDEX = INDEX + 1;
+    END
+END
+TERM

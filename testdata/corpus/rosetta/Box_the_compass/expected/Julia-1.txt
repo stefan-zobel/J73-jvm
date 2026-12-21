@@ -1,0 +1,33 @@
+ 1 North                   0.00°
+ 2 North By East          16.87°
+ 3 North-Northeast        16.88°
+ 4 Northeast By North      33.75°
+ 5 Northeast              50.62°
+ 6 Northeast By East      50.63°
+ 7 East-Northeast         67.50°
+ 8 East By North          84.37°
+ 9 East                   84.38°
+10 East By South         101.25°
+11 East-Southeast        118.12°
+12 Southeast By East     118.13°
+13 Southeast             135.00°
+14 Southeast By South     151.87°
+15 South-Southeast       151.88°
+16 South By East         168.75°
+17 South                 185.62°
+18 South By West         185.63°
+19 South-Southwest       202.50°
+20 Southwest By South     219.37°
+21 Southwest             219.38°
+22 Southwest By West     236.25°
+23 West-Southwest        253.12°
+24 West By South         253.13°
+25 West                  270.00°
+26 West By North         286.87°
+27 West-Northwest        286.88°
+28 Northwest By West     303.75°
+29 Northwest             320.62°
+30 Northwest By North     320.63°
+31 North-Northwest       337.50°
+32 North By West         354.37°
+ 1 North                 354.38°

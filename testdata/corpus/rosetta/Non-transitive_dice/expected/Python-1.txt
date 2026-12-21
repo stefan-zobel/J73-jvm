@@ -1,0 +1,15 @@
+4-sided, markings 1234, loop length 3:
+        1*3 solutions, e.g. 1144 > 1333 > 2224 > [loop]
+        time: 0.0000 seconds
+
+4-sided, markings 1234, loop length 4:
+        1*4 solutions, e.g. 1144 > 1333 > 2233 > 2224 > [loop]
+        time: 0.0100 seconds
+
+6-sided, markings 123456, loop length 3:
+        40666*3 solutions, e.g. 335666 > 555556 > 444666 > [loop]
+        time: 1.1459 seconds
+
+6-sided, markings 1234567, loop length 3:
+        423063*3 solutions, e.g. 446777 > 666667 > 555777 > [loop]
+        time: 6.9465 seconds

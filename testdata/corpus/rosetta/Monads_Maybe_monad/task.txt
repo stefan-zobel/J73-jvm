@@ -1,0 +1,2 @@
+Monads/Maybe monad
+https://rosettacode.org/wiki/Monads/Maybe_monad

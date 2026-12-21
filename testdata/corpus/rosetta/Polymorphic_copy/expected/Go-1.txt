@@ -1,0 +1,19 @@
+Initial (zero) values of interface variables:
+i1: <nil>
+i2: <nil>
+i3: <nil>
+
+Polymorphic:
+i1: 5 / I'm a t! / main.t
+i2: {6 one} / I'm an s! / main.s
+i3: {7 0x0} / I'm a t! / main.r
+
+First set now modified:
+i1: {3 dog} / I'm an s! / main.s
+i2: {1 0x0} / I'm a t! / main.r
+i3: 2 / I'm a t! / main.t
+
+Copies made before modifications:
+i1c: 5 / I'm a t! / main.t
+i2c: {6 one} / I'm an s! / main.s
+i3c: {7 0x0} / I'm a t! / main.r

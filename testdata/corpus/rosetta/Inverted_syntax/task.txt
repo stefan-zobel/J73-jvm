@@ -1,0 +1,2 @@
+Inverted syntax
+https://rosettacode.org/wiki/Inverted_syntax

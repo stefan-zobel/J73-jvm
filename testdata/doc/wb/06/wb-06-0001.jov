@@ -1,0 +1,8 @@
+START PROGRAM name
+        BEGIN
+        [ declaration ... ]
+        executable statement ...
+        [ subroutine-definition ... ]
+        END
+        [ subroutine-definition ... ]
+TERM

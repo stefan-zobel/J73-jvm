@@ -1,0 +1,6 @@
+After you: what sequence of three Heads/Tails will you win with? 
+HTH
+I win on first seeing HHT in the list of tosses
+Rolling:
+  TTHTTTTHHT
+  I win!

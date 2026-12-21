@@ -1,0 +1,13 @@
+TYPE GRID TABLE (1 : 10);        -+
+                                  |
+       BEGIN                      |
+                                  |
+       ITEM XCOORD S;             |
+                                  |
+       ITEM YCOORD S;             +--   XCOORD(3) is an illegal
+                                  |     data reference.
+       END                        |
+                                  |
+TABLE MAP (1 : 10) GRID;          |
+                                  |
+TABLE CHECKERS GRID;             -+

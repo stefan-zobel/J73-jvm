@@ -1,0 +1,3 @@
+    {"C:\\Program Files (x86)\\Phix\\builtins\\",
+     "C:\\Program Files (x86)\\Phix\\builtins\\VM\\",
+     "C:\\Program Files (x86)\\Phix\\"}

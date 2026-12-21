@@ -1,0 +1,2 @@
+DEFINE DF1(A)  "!A1 = !A;";
+DEFINE FUNCTION "SIN";

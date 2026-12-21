@@ -1,0 +1,20 @@
+START !COMPOOL ('J73IO');
+PROGRAM ODDSQUARES;
+BEGIN
+  "The odd squares between 100 and 1000. The loop has no WHILE phrase and is left with EXIT
+   (4.2, 4.8)."
+  ITEM SQUARE S 15;
+
+  FOR N : 10 BY 1;
+    BEGIN
+    SQUARE = N ** 2;
+    IF SQUARE >= 1000;
+      EXIT;
+    IF SQUARE MOD 2 = 1;
+      BEGIN
+      PUTI(SYSOUT, SQUARE, 0);
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

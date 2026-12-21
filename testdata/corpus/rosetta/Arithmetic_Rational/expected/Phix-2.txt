@@ -1,0 +1,6 @@
+perfect: 6
+perfect: 28
+perfect: 496
+perfect: 8,128
+elapsed: 7.75 seconds
+perfect: 33,550,336

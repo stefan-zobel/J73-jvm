@@ -1,0 +1,16 @@
+Contents of foobar.txt before removal:
+Line 1
+Line 2
+Line 3
+Line 4
+Line 5
+Line 6
+Line 7
+Line 8
+
+Contents of foobar.txt after removal of 3 lines starting from line 2:
+Line 1
+Line 5
+Line 6
+Line 7
+Line 8

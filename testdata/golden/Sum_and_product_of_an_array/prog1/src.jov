@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUMPRODUCT;
+BEGIN
+  "The sum and the product of the entries of a table, returned through two output parameters
+   (3.3)."
+  TABLE NUMBERS (1:10) S 31 = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+  ITEM SUM S 31;
+  ITEM PRODUCT S 31;
+
+  SUMPROD(NUMBERS : SUM, PRODUCT);
+  PUTA(SYSOUT, 'Sum = ', 6);
+  PUTI(SYSOUT, SUM, 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Product = ', 10);
+  PUTI(SYSOUT, PRODUCT, 0);
+  ENDREC(SYSOUT);
+
+  PROC SUMPROD(VALUES : TOTAL, MULTIPLE);
+  BEGIN
+    TABLE VALUES (1:10) S 31;
+    ITEM TOTAL S 31;
+    ITEM MULTIPLE S 31;
+    TOTAL = 0;
+    MULTIPLE = 1;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      BEGIN
+      TOTAL = TOTAL + VALUES(I);
+      MULTIPLE = MULTIPLE * VALUES(I);
+      END
+  END
+END
+TERM

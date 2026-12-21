@@ -1,0 +1,7 @@
+Point { x: -9.0, y: -3.0 }
+Point { x: -3.0, y: -9.0 }
+Point { x: 19.0, y: -8.0 }
+Point { x: 17.0, y: 5.0 }
+Point { x: 12.0, y: 17.0 }
+Point { x: 5.0, y: 19.0 }
+Point { x: -3.0, y: 15.0 }

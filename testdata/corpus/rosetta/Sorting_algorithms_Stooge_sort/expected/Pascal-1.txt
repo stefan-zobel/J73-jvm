@@ -1,0 +1,5 @@
+./StoogeSort
+The data before sorting:
+   6   1   2   1   5   2   1   5
+The data after sorting:
+   1   1   1   2   2   5   5   6

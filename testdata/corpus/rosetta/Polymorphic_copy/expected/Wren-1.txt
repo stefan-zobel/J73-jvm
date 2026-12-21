@@ -1,0 +1,3 @@
+Dog 'a' -> Name: Rover, Age: 3, Breed: Terrier
+Dog 'b' -> Name: Rover, Age: 3, Breed: Terrier
+Dog 'a' is not the same object as Dog 'b'

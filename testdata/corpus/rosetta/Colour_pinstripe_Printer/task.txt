@@ -1,0 +1,2 @@
+Colour pinstripe/Printer
+https://rosettacode.org/wiki/Colour_pinstripe/Printer

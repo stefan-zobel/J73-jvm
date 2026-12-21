@@ -1,0 +1,10 @@
+{
+ "task": "Knapsack problem/Continuous",
+ "url": "https://rosettacode.org/wiki/Knapsack_problem/Continuous",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Knapsack_problem_Continuous/a68/knapsack-problem-continuous",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The items are entries of a table with name, weight and value; the a68j run computes with single-precision floats, as the default float type of this profile does, which decides when the remaining weight reaches zero"
+}

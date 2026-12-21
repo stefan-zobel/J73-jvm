@@ -1,0 +1,24 @@
+ Primitive triples below 100 : 7
+ Triples below 100 : 17
+ Primitive triples below 1000 : 70
+ Triples below 1000 : 325
+ Primitive triples below 10000 : 703
+ Triples below 10000 : 4858
+ Primitive triples below 100000 : 7026
+ Triples below 100000 : 64741
+ Primitive triples below 1000000 : 70229
+ Triples below 1000000 : 808950
+ Primitive triples below 10000000 : 702309
+ Triples below 10000000 : 9706567
+ Primitive triples below 100000000 : 7023027
+ Triples below 100000000 : 113236940
+ Primitive triples below 1000000000 : 70230484
+ Triples below 1000000000 : 1294080089
+ Primitive triples below 10000000000 : 702304875
+ Triples below 10000000000 : 14557915466
+ Primitive triples below 100000000000 : 7023049293
+ Triples below 100000000000 : 161750315680
+
+real	2m22.676s
+user	3m39.239s
+sys	0m0.024s

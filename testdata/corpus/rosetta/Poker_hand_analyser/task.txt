@@ -1,0 +1,2 @@
+Poker hand analyser
+https://rosettacode.org/wiki/Poker_hand_analyser

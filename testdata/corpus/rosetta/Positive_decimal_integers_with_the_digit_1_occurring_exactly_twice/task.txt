@@ -1,0 +1,2 @@
+Positive decimal integers with the digit 1 occurring exactly twice
+https://rosettacode.org/wiki/Positive_decimal_integers_with_the_digit_1_occurring_exactly_twice

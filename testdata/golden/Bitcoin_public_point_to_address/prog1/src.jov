@@ -1,0 +1,110 @@
+START !COMPOOL ('J73IO');
+PROGRAM BTCADDR;
+BEGIN
+  "SHA-256 and RIPEMD-160 come from the copy file DIGEST.jov (on top of
+   WORD32.jov); Base58Check is written out here. The hashes are checked
+   against known test vectors first. The CLU solution converts the 25 bytes
+   to base 58 with bigints; here the bytes themselves are divided by 58
+   until they are zero, which gives the same digits."
+  CONSTANT ITEM ALPHABET C 58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  CONSTANT ITEM PX C 64 = '50863AD64A87AE8A2FE83C1AF1A8403CB53F53E486D8511DAD8A04887E5B2352';
+  CONSTANT ITEM PY C 64 = '2CD470243453A299FA9E77237716103ABC11A1DF38855ED6F2EE187E9C582BA6';
+  TABLE MSG (0:1087) U 8;
+  ITEM MLEN S 15;
+  TABLE DIG (0:31) U 8;
+  TABLE PAYLOAD (0:24) U 8;
+  TABLE DIGITS58 (0:39) U 8;
+  ITEM NDIG S 15;
+  ITEM REM S 15;
+  ITEM ZERO B 1;
+  PUTA(SYSOUT, 'SHA-256("abc")     = ', 21);
+  SETTEXT('abc', 3);
+  SHA256MSG;
+  PUTDIG(32);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'RIPEMD-160("abc")  = ', 21);
+  SETTEXT('abc', 3);
+  RMD160MSG;
+  PUTDIG(20);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'RIPEMD-160("")     = ', 21);
+  SETTEXT(' ', 0);
+  RMD160MSG;
+  PUTDIG(20);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'X = ', 4);
+  PUTA(SYSOUT, PX, 64);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Y = ', 4);
+  PUTA(SYSOUT, PY, 64);
+  ENDREC(SYSOUT);
+  "the point 04 X Y, its SHA-256, and the RIPEMD-160 of that"
+  MSG(0) = 4;
+  FOR I : 0 BY 1 WHILE I < 32;
+    BEGIN
+    MSG(1 + I) = HEXDIGIT(BYTE(PX, 2 * I, 1)) * 16 + HEXDIGIT(BYTE(PX, 2 * I + 1, 1));
+    MSG(33 + I) = HEXDIGIT(BYTE(PY, 2 * I, 1)) * 16 + HEXDIGIT(BYTE(PY, 2 * I + 1, 1));
+    END
+  MLEN = 65;
+  SHA256MSG;
+  FOR I : 0 BY 1 WHILE I < 32;
+    MSG(I) = DIG(I);
+  MLEN = 32;
+  RMD160MSG;
+  "version byte, the 20 bytes, and the first four bytes of the double SHA-256"
+  PAYLOAD(0) = 0;
+  FOR I : 0 BY 1 WHILE I < 20;
+    PAYLOAD(1 + I) = DIG(I);
+  FOR I : 0 BY 1 WHILE I < 21;
+    MSG(I) = PAYLOAD(I);
+  MLEN = 21;
+  SHA256MSG;
+  FOR I : 0 BY 1 WHILE I < 32;
+    MSG(I) = DIG(I);
+  MLEN = 32;
+  SHA256MSG;
+  FOR I : 0 BY 1 WHILE I < 4;
+    PAYLOAD(21 + I) = DIG(I);
+  "base 58: the remainders of repeated division of the bytes by 58"
+  FOR I : 0 BY 1 WHILE I < 25;
+    MSG(I) = PAYLOAD(I);
+  NDIG = 0;
+  ZERO = FALSE;
+  WHILE NOT ZERO;
+    BEGIN
+    REM = 0;
+    ZERO = TRUE;
+    FOR I : 0 BY 1 WHILE I < 25;
+      BEGIN
+      REM = REM * 256 + MSG(I);
+      MSG(I) = REM / 58;
+      REM = REM MOD 58;
+      IF MSG(I) <> 0;
+        ZERO = FALSE;
+      END
+    DIGITS58(NDIG) = REM;
+    NDIG = NDIG + 1;
+    END
+  PUTA(SYSOUT, 'Address: ', 9);
+  "a 1 for every leading zero byte"
+  FOR I : 0 BY 1 WHILE I < 25 AND PAYLOAD(I) = 0;
+    PUTA(SYSOUT, '1', 1);
+  FOR I : NDIG - 1 BY -1 WHILE I >= 0;
+    PUTA(SYSOUT, BYTE(ALPHABET, DIGITS58(I), 1), 1);
+  ENDREC(SYSOUT);
+
+  "The value of the hexadecimal digit CH"
+  PROC HEXDIGIT (CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    CONSTANT ITEM HEXCHARS C 16 = '0123456789ABCDEF';
+    HEXDIGIT = 0;
+    FOR K : 0 BY 1 WHILE K < 16;
+      IF BYTE(HEXCHARS, K, 1) = CH;
+        HEXDIGIT = K;
+    END
+  !COPY 'WORD32.jov';
+  !COPY 'DIGEST.jov';
+END
+TERM

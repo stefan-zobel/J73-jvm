@@ -1,0 +1,8 @@
+{
+ "task": "Verhoeff algorithm",
+ "url": "https://rosettacode.org/wiki/Verhoeff_algorithm",
+ "name": "verhoeff-algorithm",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.41
+}

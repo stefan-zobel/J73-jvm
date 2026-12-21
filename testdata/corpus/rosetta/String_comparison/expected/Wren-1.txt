@@ -1,0 +1,31 @@
+Comparing 'cat' and 'dog', case sensitively:
+     cat <  dog -> true
+     cat >  dog -> false
+     cat == dog -> false
+     cat != dog -> true
+     cat <= dog -> true
+     cat >= dog -> false
+
+Comparing 'Rat' and 'RAT', case sensitively:
+     Rat <  RAT -> false
+     Rat >  RAT -> true
+     Rat == RAT -> false
+     Rat != RAT -> true
+     Rat <= RAT -> false
+     Rat >= RAT -> true
+
+Comparing 'Rat' and 'RAT', case insensitively:
+     Rat <  RAT -> false
+     Rat >  RAT -> false
+     Rat == RAT -> true
+     Rat != RAT -> false
+     Rat <= RAT -> true
+     Rat >= RAT -> true
+
+Comparing '1100' and '200', case sensitively:
+     1100 <  200 -> true
+     1100 >  200 -> false
+     1100 == 200 -> false
+     1100 != 200 -> true
+     1100 <= 200 -> true
+     1100 >= 200 -> false

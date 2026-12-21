@@ -1,0 +1,3 @@
+ Job 3 acquired Semaphore ... Job 3 releasing Semaphore
+ Job 1 acquired Semaphore ... Job 1 releasing Semaphore
+ Job 2 acquired Semaphore ... Job 2 releasing Semaphore

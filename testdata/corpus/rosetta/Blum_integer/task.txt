@@ -1,0 +1,2 @@
+Blum integer
+https://rosettacode.org/wiki/Blum_integer

@@ -1,0 +1,2 @@
+Substring
+https://rosettacode.org/wiki/Substring

@@ -1,0 +1,2 @@
+Musical scale
+https://rosettacode.org/wiki/Musical_scale

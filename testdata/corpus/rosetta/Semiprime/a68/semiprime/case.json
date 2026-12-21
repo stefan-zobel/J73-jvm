@@ -1,0 +1,8 @@
+{
+ "task": "Semiprime",
+ "url": "https://rosettacode.org/wiki/Semiprime",
+ "name": "semiprime",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

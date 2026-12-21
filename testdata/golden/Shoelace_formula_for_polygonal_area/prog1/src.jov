@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHOELACE;
+BEGIN
+  "The area of a polygon by the shoelace formula; the points are rows of a two-dimensional
+   table of floats."
+  TABLE POINTS (1:5, 1:2) F = 3.0, 4.0, 5.0, 11.0, 12.0, 8.0, 9.0, 5.0, 5.0, 6.0;
+  ITEM RESULT F = 0.0;
+
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    RESULT = RESULT + POINTS(I, 1) * POINTS(I + 1, 2);
+    RESULT = RESULT - POINTS(I + 1, 1) * POINTS(I, 2);
+    END
+  RESULT = RESULT + POINTS(5, 1) * POINTS(1, 2);
+  RESULT = RESULT - POINTS(1, 1) * POINTS(5, 2);
+  PUTF(SYSOUT, ABS(RESULT) / 2.0, 6, 2);
+  ENDREC(SYSOUT);
+END
+TERM

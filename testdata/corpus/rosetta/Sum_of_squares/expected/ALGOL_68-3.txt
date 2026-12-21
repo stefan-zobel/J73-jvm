@@ -1,0 +1,6 @@
+real sum sq GEN: 133
+real sum sq real gen: 133
+real sum map real gen: 133
+SUMSQ real gen: 133
+SUMSQ GEN: 133
+sq SUMMAP GEN: 133

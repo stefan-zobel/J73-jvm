@@ -1,0 +1,2 @@
+Variable declaration reset
+https://rosettacode.org/wiki/Variable_declaration_reset

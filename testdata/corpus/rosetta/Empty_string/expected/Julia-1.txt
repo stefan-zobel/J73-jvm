@@ -1,0 +1,7 @@
+The length of blank is 0
+That blank is empty is true
+That blank is not empty is false
+
+The length of nonblank is 1
+That nonblank is empty is false
+That nonblank is not empty is true

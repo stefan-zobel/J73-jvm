@@ -1,0 +1,10 @@
+{
+ "task": "Integer overflow",
+ "url": "https://rosettacode.org/wiki/Integer_overflow",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Integer_overflow/a68/integer-overflow-1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 70,
+ "note": "J73 version of the ALGOL 68 solution. The first line is extra (BITSIZE, MININT and MAXINT for S 31: 6.3.8, 2.1.1.1); the second is the first value of the a68j output without its plus sign. ALGOL 68 then prints the wrapped value; in J73 the result of BIG + 1 must lie in the range of its type (5.1.1), and this implementation stops with a run-time error (exit status 70, message on standard error) instead"
+}

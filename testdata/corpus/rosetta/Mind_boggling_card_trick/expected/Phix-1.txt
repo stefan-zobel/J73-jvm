@@ -1,0 +1,9 @@
+Reds   : brrbrrrrbrbr
+Blacks : brrrbbbrbbbbrr
+
+Swap 5 cards:
+
+Reds   : brrrbrrrbrbr
+Blacks : brrbrbbrbbbbrr
+
+8 r in red, 8 b in black - assertion correct

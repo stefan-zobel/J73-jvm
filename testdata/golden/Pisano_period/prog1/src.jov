@@ -1,0 +1,148 @@
+START !COMPOOL ('J73IO');
+PROGRAM PISANO;
+BEGIN
+  "The period of a prime is found by running the Fibonacci sequence modulo
+   the prime until 0, 1 comes round again; prime powers and other numbers
+   follow from the two formulas of the task."
+  PUTA(SYSOUT, 'Print pisano(p^2) for every prime p lower than 15', 0);
+  ENDREC(SYSOUT);
+  FOR P : 2 BY 1 WHILE P <= 14;
+    IF ISPRIME(P);
+      BEGIN
+      PUTA(SYSOUT, 'pisano(', 7);
+      PUTI(SYSOUT, P * P, 0);
+      PUTA(SYSOUT, ') = ', 4);
+      PUTI(SYSOUT, PISANOPRIME(P, 2), 0);
+      ENDREC(SYSOUT);
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Print pisano(p) for every prime p lower than 180', 0);
+  ENDREC(SYSOUT);
+  FOR P : 2 BY 1 WHILE P <= 179;
+    IF ISPRIME(P);
+      BEGIN
+      PUTA(SYSOUT, 'pisano(', 7);
+      PUTI(SYSOUT, P, 0);
+      PUTA(SYSOUT, ') = ', 4);
+      PUTI(SYSOUT, PISANOPRIME(P, 1), 0);
+      ENDREC(SYSOUT);
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Print pisano(n) for every integer from 1 to 180', 0);
+  ENDREC(SYSOUT);
+  FOR N : 1 BY 1 WHILE N <= 180;
+    BEGIN
+    PUTI(SYSOUT, PISANO(N), 3);
+    PUTA(SYSOUT, '  ', 2);
+    IF N MOD 10 = 0;
+      ENDREC(SYSOUT);
+    END
+
+  "The period of the Fibonacci numbers modulo MM, found directly"
+  PROC PERIOD (MM) S 31;
+    BEGIN
+    ITEM MM S 31;
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM TT S 31;
+    ITEM CNT S 31;
+    PERIOD = 1;
+    IF MM = 1;
+      RETURN;
+    AA = 0;
+    BB = 1;
+    CNT = 0;
+    WHILE TRUE;
+      BEGIN
+      TT = (AA + BB) MOD MM;
+      AA = BB;
+      BB = TT;
+      CNT = CNT + 1;
+      IF AA = 0 AND BB = 1;
+        EXIT;
+      END
+    PERIOD = CNT;
+    END
+
+  PROC ISPRIME (NN) B 1;
+    BEGIN
+    ITEM NN S 31;
+    ITEM DD S 31;
+    ISPRIME = FALSE;
+    IF NN < 2;
+      RETURN;
+    DD = 2;
+    WHILE DD * DD <= NN;
+      BEGIN
+      IF NN MOD DD = 0;
+        RETURN;
+      DD = DD + 1;
+      END
+    ISPRIME = TRUE;
+    END
+
+  PROC GCD (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM XX S 31;
+    ITEM YY S 31;
+    ITEM TT S 31;
+    XX = AA;
+    YY = BB;
+    WHILE YY <> 0;
+      BEGIN
+      TT = XX MOD YY;
+      XX = YY;
+      YY = TT;
+      END
+    GCD = XX;
+    END
+
+  PROC LCM (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    LCM = AA / GCD(AA, BB) * BB;
+    END
+
+  "pisano(PP**KK) = PP**(KK-1) pisano(PP), for a prime PP and KK >= 1"
+  PROC PISANOPRIME (PP, KK) S 31;
+    BEGIN
+    ITEM PP S 31;
+    ITEM KK S 31;
+    PISANOPRIME = PP ** (KK - 1) * PERIOD(PP);
+    END
+
+  "The lcm of the periods of the prime powers in MM"
+  PROC PISANO (MM) S 31;
+    BEGIN
+    ITEM MM S 31;
+    ITEM RR S 31;
+    ITEM PP S 31;
+    ITEM KK S 31;
+    ITEM REST S 31;
+    RR = 1;
+    PP = 2;
+    REST = MM;
+    WHILE REST > 1;
+      BEGIN
+      KK = 0;
+      WHILE REST MOD PP = 0;
+        BEGIN
+        REST = REST / PP;
+        KK = KK + 1;
+        END
+      IF KK > 0;
+        RR = LCM(RR, PISANOPRIME(PP, KK));
+      PP = PP + 1;
+      IF PP * PP > REST AND REST > 1;
+        BEGIN
+        RR = LCM(RR, PISANOPRIME(REST, 1));
+        REST = 1;
+        END
+      END
+    PISANO = RR;
+    END
+END
+TERM

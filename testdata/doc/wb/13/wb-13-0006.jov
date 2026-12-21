@@ -1,0 +1,2 @@
+PROC  [ use-attribute ]  [ ( formal-list ) ]  [ type-description ] ;
+        parameter-declaration

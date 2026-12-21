@@ -1,0 +1,4 @@
+Initial string of length 88: These bit oriented I/O functions can be used to implement compressors and decompressors.
+Compressed to length 77 on line below:
+��A�y����A�6�]n��t��݆����[>��d��<~����|��]
+Decompressed string: These bit oriented I/O functions can be used to implement compressors and decompressors.

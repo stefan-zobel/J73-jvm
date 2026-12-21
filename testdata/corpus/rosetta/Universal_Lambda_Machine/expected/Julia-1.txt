@@ -1,0 +1,1 @@
+Using 000110000010 as program and 100110011 as input, output is 00110011

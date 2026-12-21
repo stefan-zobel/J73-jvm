@@ -1,0 +1,8 @@
+{
+ "task": "Abelian sandpile model",
+ "url": "https://rosettacode.org/wiki/Abelian_sandpile_model",
+ "name": "abelian-sandpile-model",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.39
+}

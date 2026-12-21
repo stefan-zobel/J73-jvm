@@ -1,0 +1,31 @@
+Universal Turing Machine
+------------------------
+Initial state
+Current State  :q0
+Input          :1
+ Tape 111BBBBBBBBBB
+New    State  :q0
+Tape position :1
+-----------------------
+Current State  :q0
+Input          :1
+ Tape 111BBBBBBBBBB
+New    State  :q0
+Tape position :2
+-----------------------
+Current State  :q0
+Input          :1
+ Tape 111BBBBBBBBBB
+New    State  :q0
+Tape position :3
+-----------------------
+Current State  :q0
+Input          :B
+ Tape 1111BBBBBBBBB
+New    State  :qf
+Tape position :3
+-----------------------
+Program has finished
+Time taken 
+00:000
+4 steps taken

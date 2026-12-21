@@ -1,0 +1,9 @@
+IF BOOKS + MAGS < 100;
+
+      IF LIBRARY = 'CENTRAL';
+
+            COUNT = COUNT +1;
+
+ELSE
+
+      BOOKS = 40;

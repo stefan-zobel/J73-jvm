@@ -1,0 +1,10 @@
+{
+ "task": "Find first missing positive",
+ "url": "https://rosettacode.org/wiki/Find_first_missing_positive",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Find_first_missing_positive/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The three lists are slices of one table"
+}

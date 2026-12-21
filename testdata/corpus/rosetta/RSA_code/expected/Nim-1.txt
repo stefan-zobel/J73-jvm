@@ -1,0 +1,68 @@
+plaintext:
+PPAP
+numerical plaintext in hex:
+50504150
+ciphertext is: 
+6c55b71c718b8921555eaa9754b7bfd7018b
+deciphered numerical plaintext in hex is:
+50504150
+deciphered plaintext is:
+PPAP
+
+
+plaintext:
+I have a pen, I have a apple
+Uh! Apple-pen!
+numerical plaintext in hex:
+49206861766520612070656E2C204920686176652061206170706C650A556821204170706C652D70656E21
+ciphertext is: 
+4614caba02ac33654130c10485dcceeec4a2443f4bffb46e389c2705d4ebd7ac7185a206ae0294575f283841baad236fa90d5c5536b
+deciphered numerical plaintext in hex is:
+49206861766520612070656e2c204920686176652061206170706c650a556821204170706c652d70656e21
+deciphered plaintext is:
+I have a pen, I have a apple
+Uh! Apple-pen!
+
+
+plaintext:
+I have a pen, I have pineapple
+Uh! Pineapple-pen!
+numerical plaintext in hex:
+49206861766520612070656E2C204920686176652070696E656170706C650A5568212050696E656170706C652D70656E21
+ciphertext is: 
+4614caba02ac33654130c10485dcceeec4a21c96dd7a5048e412a16c65e274609964ffb14231b9d6a70a59380d4bbaef3c40e88afa3d
+deciphered numerical plaintext in hex is:
+49206861766520612070656e2c204920686176652070696e656170706c650a5568212050696e656170706c652d70656e21
+deciphered plaintext is:
+I have a pen, I have pineapple
+Uh! Pineapple-pen!
+
+
+plaintext:
+Apple-pen, pineapple-pen
+Uh! Pen-pineapple-apple-pen
+Pen-pineapple-apple-pen
+Dance time!
+numerical plaintext in hex:
+4170706C652D70656E2C2070696E656170706C652D70656E0A5568212050656E2D70696E656170706C652D6170706C652D70656E0A50656E2D70696E656170706C652D6170706C652D70656E0A44616E63652074696D6521
+ciphertext is: 
+5d733e3979b0b43207dace453c3ec65baaff54571a3127be4ccd120dff94fb2e1b9258d6067cee2669e868ee4390c5e16f61016a171f6585ad4cd58ca3335bc9faa96da943bfedad0dd0ac7cbc83a256bf9f6f65d755865aed232e1e0a467512a6744f3f470ee283c8b4e2e5
+deciphered numerical plaintext in hex is:
+4170706c652d70656e2c2070696e656170706c652d70656e0a5568212050656e2d70696e656170706c652d6170706c652d70656e0a50656e2d70696e656170706c652d6170706c652d70656e0a44616e63652074696d6521
+deciphered plaintext is:
+Apple-pen, pineapple-pen
+Uh! Pen-pineapple-apple-pen
+Pen-pineapple-apple-pen
+Dance time!
+
+
+plaintext:
+(shell terminal cannot display "\a\0")
+numerical plaintext in hex:
+0700
+ciphertext is: 
+2177c0b1865ac16e47807e4f4d82e421bbdf
+deciphered numerical plaintext in hex is:
+0700
+deciphered plaintext is:
+(shell terminal cannot display "\a\0")

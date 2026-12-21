@@ -1,0 +1,2 @@
+Suffixation of decimal numbers
+https://rosettacode.org/wiki/Suffixation_of_decimal_numbers

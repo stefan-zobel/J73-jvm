@@ -1,0 +1,6 @@
+a very heavy orange book => true
+a very heavy orange => true
+a heavy orange => true
+a heavy => false
+orange => false
+very heavy orange => false

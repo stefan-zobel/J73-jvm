@@ -1,0 +1,3 @@
+name is undefined at first check
+name is undefined at third check
+Done

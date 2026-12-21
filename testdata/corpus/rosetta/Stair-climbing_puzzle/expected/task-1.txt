@@ -1,0 +1,7 @@
+func step_up()
+{
+    if not step() {
+        step_up();
+        step_up();
+    }
+}

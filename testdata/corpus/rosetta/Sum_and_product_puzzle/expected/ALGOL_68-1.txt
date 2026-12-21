@@ -1,0 +1,6 @@
+Sum and product puzzle   2352 candidates
+After statement 1         145 candidates
+After statement 2          86 candidates
+After statement 3           1 candidate
+
+solution: 4, 13

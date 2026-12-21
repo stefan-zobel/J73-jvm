@@ -1,0 +1,4 @@
+12 tokens remaining. How many tokens do you want to remove; 1, 2, or 3?:1. Computer takes 3.
+ 8 tokens remaining. How many tokens do you want to remove; 1, 2, or 3?:2. Computer takes 2.
+ 4 tokens remaining. How many tokens do you want to remove; 1, 2, or 3?:3. Computer takes 1.
+ 0 tokens remaining. Computer wins.

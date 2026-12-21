@@ -1,0 +1,10 @@
+{
+ "task": "Draw a cuboid",
+ "url": "https://rosettacode.org/wiki/Draw_a_cuboid",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Draw_a_cuboid/a68/draw-a-cuboid",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

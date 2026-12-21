@@ -1,0 +1,66 @@
+Basic game.  9 cards, 4 sets.
+Cards:
+   3 red solid oval
+   3 red open oval
+   3 purple striped oval
+   2 green striped oval
+   2 red solid oval
+   1 purple open diamond
+   2 purple solid squiggle
+   1 green striped diamond
+   3 green striped squiggle
+Sets:
+   2 purple solid squiggle
+   1 purple open diamond
+   3 purple striped oval
+
+   1 green striped diamond
+   2 purple solid squiggle
+   3 red open oval
+
+   3 green striped squiggle
+   1 purple open diamond
+   2 red solid oval
+
+   3 green striped squiggle
+   1 green striped diamond
+   2 green striped oval
+
+Advanced game.  12 cards, 6 sets.
+Cards:
+   2 green solid squiggle
+   3 red solid oval
+   3 purple open oval
+   2 purple open squiggle
+   3 red striped oval
+   1 red open oval
+   1 purple open diamond
+   1 green striped squiggle
+   3 red open oval
+   3 red striped squiggle
+   2 red striped oval
+   1 purple solid diamond
+Sets:
+   1 purple open diamond
+   2 purple open squiggle
+   3 purple open oval
+
+   1 purple open diamond
+   3 red striped oval
+   2 green solid squiggle
+
+   3 red open oval
+   3 red striped oval
+   3 red solid oval
+
+   2 red striped oval
+   1 red open oval
+   3 red solid oval
+
+   1 purple solid diamond
+   3 red solid oval
+   2 green solid squiggle
+
+   1 purple solid diamond
+   1 green striped squiggle
+   1 red open oval

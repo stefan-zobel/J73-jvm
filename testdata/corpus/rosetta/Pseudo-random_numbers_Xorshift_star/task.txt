@@ -1,0 +1,2 @@
+Pseudo-random numbers/Xorshift star
+https://rosettacode.org/wiki/Pseudo-random_numbers/Xorshift_star

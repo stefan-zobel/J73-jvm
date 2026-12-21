@@ -1,0 +1,4 @@
+"I before E when not preceded by C" is plausible (465 vs 213).
+"E before I when preceded by C" is implausible and contra-indicated (13 vs 24).
+One or both implausable.
+"I before E, except after C" is implausable.

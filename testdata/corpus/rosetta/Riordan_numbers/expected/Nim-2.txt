@@ -1,0 +1,2 @@
+The 1000th Riordan number has 472 digits.
+The 10000th Riordan number has 4765 digits.

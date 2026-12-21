@@ -1,0 +1,18 @@
+Fermat number F(0) is 3.
+Fermat number F(1) is 5.
+Fermat number F(2) is 17.
+Fermat number F(3) is 257.
+Fermat number F(4) is 65537.
+Fermat number F(5) is 4294967297.
+Fermat number F(6) is 18446744073709551617.
+Fermat number F(7) is 340282366920938463463374607431768211457.
+Fermat number F(8) is 115792089237316195423570985008687907853269984665640564039457584007913129639937.
+Fermat number F(9) is 13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084097.
+Fermat number F(0), 3, is prime.
+Fermat number F(1), 5, is prime.
+Fermat number F(2), 17, is prime.
+Fermat number F(3), 257, is prime.
+Fermat number F(4), 65537, is prime.
+Fermat number F(5), 4294967297, factors to 641^1,6700417^1.
+Fermat number F(6), 18446744073709551617, factors to 274177^1,67280421310721^1.
+...waited >5 minutes

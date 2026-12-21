@@ -1,0 +1,2 @@
+Triangular numbers
+https://rosettacode.org/wiki/Triangular_numbers

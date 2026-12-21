@@ -1,0 +1,3 @@
+TYPE TT U;
+ITEM AA U;
+AA = @(NULL);

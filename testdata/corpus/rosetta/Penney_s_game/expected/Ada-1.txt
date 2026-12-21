@@ -1,0 +1,9 @@
+Computer's sequence is HTT
+Enter your sequence as three letters, H or T: TTH
+TTTTTH
+Player wins
+
+Enter your sequence as three letters, H or T: THH
+Computer's sequence is TTH
+TTTH
+Computer wins

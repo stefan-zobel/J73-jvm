@@ -1,0 +1,8 @@
+{
+ "task": "Longest common subsequence",
+ "url": "https://rosettacode.org/wiki/Longest_common_subsequence",
+ "name": "longest-common-subsequence",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.65
+}

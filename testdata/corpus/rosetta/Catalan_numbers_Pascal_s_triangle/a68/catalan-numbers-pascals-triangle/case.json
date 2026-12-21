@@ -1,0 +1,8 @@
+{
+ "task": "Catalan numbers/Pascal's triangle",
+ "url": "https://rosettacode.org/wiki/Catalan_numbers/Pascal's_triangle",
+ "name": "catalan-numbers-pascals-triangle",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

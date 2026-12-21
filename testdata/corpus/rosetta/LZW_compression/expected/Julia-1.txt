@@ -1,0 +1,9 @@
+Original: 0123456789
+-> Compressed: [48, 49, 50, 51, 52, 53, 54, 55, 56, 57] (compr.rate: 0.0%)
+-> Decompressed: 0123456789
+Original: TOBEORNOTTOBEORTOBEORNOT
+-> Compressed: [84, 79, 66, 69, 79, 82, 78, 79, 84, 256, 258, 260, 265, 259, 261, 263] (compr.rate: 33.33%)
+-> Decompressed: TOBEORNOTTOBEORTOBEORNOT
+Original: dudidudidudida
+-> Compressed: [100, 117, 100, 105, 256, 258, 260, 259, 97] (compr.rate: 35.71%)
+-> Decompressed: dudidudidudida

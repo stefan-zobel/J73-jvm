@@ -1,0 +1,11 @@
+TYPE LIGHT STATUS (V(RED), V(YELLOW), V(GREEN);
+
+TABLE SIGNALS (V(GREEN), 1 : 5);
+
+      BEGIN
+
+      ITEM SYSTEM S;
+
+      ITEM CONTROLS S;
+
+      END

@@ -1,0 +1,2 @@
+Stirling numbers of the second kind
+https://rosettacode.org/wiki/Stirling_numbers_of_the_second_kind

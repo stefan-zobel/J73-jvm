@@ -1,0 +1,2 @@
+SHIFTL ( bit-formula , shift-count )  for left shift
+SHIFTR ( bit-formula , shift-count )  for right shift

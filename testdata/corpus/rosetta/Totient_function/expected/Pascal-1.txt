@@ -1,0 +1,33 @@
+number n Totient(n) isprime
+   1         1       FALSE
+   2         1        TRUE
+   3         2        TRUE
+   4         2       FALSE
+   5         4        TRUE
+   6         2       FALSE
+   7         6        TRUE
+   8         4       FALSE
+   9         6       FALSE
+  10         4       FALSE
+  11        10        TRUE
+  12         4       FALSE
+  13        12        TRUE
+  14         6       FALSE
+  15         8       FALSE
+  16         8       FALSE
+  17        16        TRUE
+  18         6       FALSE
+  19        18        TRUE
+  20         8       FALSE
+  21        12       FALSE
+  22        10       FALSE
+  23        22        TRUE
+  24         8       FALSE
+  25        20       FALSE
+Limit  primecount
+       100      25
+      1000     168
+     10000    1229
+    100000    9592
+
+real  3m39,745s

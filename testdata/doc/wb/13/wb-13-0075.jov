@@ -1,0 +1,3 @@
+TYPE LETTER (2V(A), 3V(B), 1V(C), 8V(D), 4V(E));
+      ANSWER = FIRST(LETTER);
+      RESULT = LAST(LETTER);

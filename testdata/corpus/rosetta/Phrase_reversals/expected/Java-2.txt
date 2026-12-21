@@ -1,0 +1,3 @@
+Reverse the string: lasrever esarhp edoc attesor
+Reverse each word : attesor edoc esarhp lasrever
+Reverse word order: reversal phrase code rosetta

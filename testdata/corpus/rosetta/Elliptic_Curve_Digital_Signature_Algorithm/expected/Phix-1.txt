@@ -1,0 +1,23 @@
+E: y^2 = x^3 + 355x + 671 (mod 1073741789)
+base point G (13693,10088)
+order(G, E) = 1073807281
+
+key generation
+private key s = 509100772
+public key W = sG (992563138,238074938)
+
+aligned hash 789ABCDE
+
+signature computation
+one-time u = 571533488
+V = uG (896670665,183547995)
+signature c,d = 896670665,728505276
+
+signature verification
+h1,h2 = 667118700,709185150
+h1G (315367421,343743703)
+h2W (1040319975,-262613483)
++ = (896670665,183547995)
+c' = 896670665
+Valid
+_____

@@ -1,0 +1,19 @@
+Number reversal game:
+    Given a jumbled list of the numbers 1 to 9, put the numbers in order.
+    Each attempt you can reverse up to n digits starting from the left.
+    The score is the count of the reversals needed to attain the ascending order.
+Attempt 1: [7, 1, 6, 2, 3, 4, 5, 8, 9] - How many numbers do you want to flip?
+7
+Attempt 2: [5, 4, 3, 2, 6, 1, 7, 8, 9] - How many numbers do you want to flip?
+5
+Attempt 3: [6, 2, 3, 4, 5, 1, 7, 8, 9] - How many numbers do you want to flip?
+6
+Attempt 4: [1, 5, 4, 3, 2, 6, 7, 8, 9] - How many numbers do you want to flip?
+2
+Attempt 5: [5, 1, 4, 3, 2, 6, 7, 8, 9] - How many numbers do you want to flip?
+5
+Attempt 6: [2, 3, 4, 1, 5, 6, 7, 8, 9] - How many numbers do you want to flip?
+3
+Attempt 7: [4, 3, 2, 1, 5, 6, 7, 8, 9] - How many numbers do you want to flip?
+4
+Congrats! It took you 7 attempts to sort the sequence.

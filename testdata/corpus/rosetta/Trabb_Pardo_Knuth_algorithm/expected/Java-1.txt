@@ -1,0 +1,22 @@
+Please enter a number: 1
+Please enter a number: 2
+Please enter a number: 3
+Please enter a number: 4
+Please enter a number: 5
+Please enter a number: 6
+Please enter a number: 7
+Please enter a number: 8
+Please enter a number: 9
+Please enter a number: 10
+Please enter a number: 11
+f( 11.00 ) = TOO LARGE
+f( 10.00 ) = TOO LARGE
+f( 9.00 ) = TOO LARGE
+f( 8.00 ) = TOO LARGE
+f( 7.00 ) = TOO LARGE
+f( 6.00 ) = TOO LARGE
+f( 5.00 ) = TOO LARGE
+f( 4.00 ) = 322.00
+f( 3.00 ) = 136.73
+f( 2.00 ) = 41.41
+f( 1.00 ) = 6.00

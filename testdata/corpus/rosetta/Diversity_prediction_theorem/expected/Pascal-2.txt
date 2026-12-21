@@ -1,0 +1,6 @@
+average-error: 3
+crowd-error:   0.111111111111113
+diversity:     2.88888888888889
+average-error: 14.5
+crowd-error:   4
+diversity:     10.5

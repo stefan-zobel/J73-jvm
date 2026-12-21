@@ -1,0 +1,22 @@
+The 500th Wolstenholme number has 434 digits.
+The 1000th Wolstenholme number has 866 digits.
+The 2500th Wolstenholme number has 2164 digits.
+The 5000th Wolstenholme number has 4340 digits.
+The 10000th Wolstenholme number has 8693 digits.
+
+Digit count of the first 15 Wolstenholme primes:
+ 1: 1
+ 2: 6
+ 3: 11
+ 4: 17
+ 5: 104
+ 6: 156
+ 7: 218
+ 8: 318
+ 9: 520
+10: 649
+11: 935
+12: 984
+13: 1202
+14: 1518
+15: 1539

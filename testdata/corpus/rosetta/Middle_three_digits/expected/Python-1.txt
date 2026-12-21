@@ -1,0 +1,19 @@
+Middle three digits, where defined:
+
+      123 -> 123
+    12345 -> 234
+  1234567 -> 345
+987654321 -> 654
+    10001 -> 000
+   -10001 -> 000
+     -123 -> 123
+     -100 -> 100
+      100 -> 100
+   -12345 -> 234
+        1 -> (Less than 3 digits)
+        2 -> (Less than 3 digits)
+       -1 -> (Less than 3 digits)
+      -10 -> (Less than 3 digits)
+     2002 -> (Even digit count)
+    -2002 -> (Even digit count)
+        0 -> (Less than 3 digits)

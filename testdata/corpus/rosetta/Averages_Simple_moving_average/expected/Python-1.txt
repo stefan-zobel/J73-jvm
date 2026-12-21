@@ -1,0 +1,47 @@
+SIMPLE MOVING AVERAGE (procedural): PERIOD = 3
+  Next number = 1 , SMA = 1 
+  Next number = 2 , SMA = 1.5 
+  Next number = 3 , SMA = 2 
+  Next number = 4 , SMA = 3 
+  Next number = 5 , SMA = 4 
+  Next number = 5 , SMA = 4.66667 
+  Next number = 4 , SMA = 4.66667 
+  Next number = 3 , SMA = 4 
+  Next number = 2 , SMA = 3 
+  Next number = 1 , SMA = 2 
+
+SIMPLE MOVING AVERAGE (procedural): PERIOD = 5
+  Next number = 1 , SMA = 1 
+  Next number = 2 , SMA = 1.5 
+  Next number = 3 , SMA = 2 
+  Next number = 4 , SMA = 2.5 
+  Next number = 5 , SMA = 3 
+  Next number = 5 , SMA = 3.8 
+  Next number = 4 , SMA = 4.2 
+  Next number = 3 , SMA = 4.2 
+  Next number = 2 , SMA = 3.8 
+  Next number = 1 , SMA = 3 
+
+SIMPLE MOVING AVERAGE (class based): PERIOD = 3
+  Next number = 1 , SMA = 1 
+  Next number = 2 , SMA = 1.5 
+  Next number = 3 , SMA = 2 
+  Next number = 4 , SMA = 3 
+  Next number = 5 , SMA = 4 
+  Next number = 5 , SMA = 4.66667 
+  Next number = 4 , SMA = 4.66667 
+  Next number = 3 , SMA = 4 
+  Next number = 2 , SMA = 3 
+  Next number = 1 , SMA = 2 
+
+SIMPLE MOVING AVERAGE (class based): PERIOD = 5
+  Next number = 1 , SMA = 1 
+  Next number = 2 , SMA = 1.5 
+  Next number = 3 , SMA = 2 
+  Next number = 4 , SMA = 2.5 
+  Next number = 5 , SMA = 3 
+  Next number = 5 , SMA = 3.8 
+  Next number = 4 , SMA = 4.2 
+  Next number = 3 , SMA = 4.2 
+  Next number = 2 , SMA = 3.8 
+  Next number = 1 , SMA = 3 

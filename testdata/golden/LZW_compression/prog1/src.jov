@@ -1,0 +1,126 @@
+START !COMPOOL ('J73IO');
+PROGRAM LZW;
+BEGIN
+  "LZW compression with a dictionary of codes: code 256 and up stands for a
+   known string followed by one character, kept as the code of the string
+   (PREFIX) and the character (SUFFIX)."
+  TABLE TESTS (1:3) C 24 = 'TOBEORNOTTOBEORTOBEORNOT', 'TOBEORNOT', 'abababababababab';
+  TABLE TESTLEN (1:3) S 15 = 24, 9, 16;
+  TABLE PREFIX (256:511) S 15;
+  TABLE SUFFIX (256:511) S 15;
+  TABLE CODES (1:64) S 15;
+  ITEM NCODES S 15;
+  FOR X : 1 BY 1 WHILE X <= 3;
+    BEGIN
+    COMPRESS(TESTS(X), TESTLEN(X));
+    PUTA(SYSOUT, '[', 1);
+    FOR I : 1 BY 1 WHILE I <= NCODES;
+      BEGIN
+      IF I > 1;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, CODES(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    DECOMPRESS;
+    ENDREC(SYSOUT);
+    END
+
+  "The code of the character CH (its representation, 7.0)"
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  "CODES(1:NCODES): the codes of the first LEN characters of TEXT"
+  PROC COMPRESS (TEXT, LEN);
+    BEGIN
+    ITEM TEXT C 24;
+    ITEM LEN S 15;
+    ITEM NEXTCODE S 15;
+    ITEM WW S 15;
+    ITEM CC S 15;
+    ITEM FOUND S 15;
+    NCODES = 0;
+    NEXTCODE = 256;
+    IF LEN = 0;
+      RETURN;
+    WW = CODE(BYTE(TEXT, 0, 1));
+    FOR K : 1 BY 1 WHILE K < LEN;
+      BEGIN
+      CC = CODE(BYTE(TEXT, K, 1));
+      FOUND = -1;
+      FOR E : 256 BY 1 WHILE E < NEXTCODE;
+        IF PREFIX(E) = WW AND SUFFIX(E) = CC;
+          BEGIN
+          FOUND = E;
+          EXIT;
+          END
+      IF FOUND >= 0;
+        WW = FOUND;
+      ELSE
+        BEGIN
+        NCODES = NCODES + 1;
+        CODES(NCODES) = WW;
+        PREFIX(NEXTCODE) = WW;
+        SUFFIX(NEXTCODE) = CC;
+        NEXTCODE = NEXTCODE + 1;
+        WW = CC;
+        END
+      END
+    NCODES = NCODES + 1;
+    CODES(NCODES) = WW;
+    END
+
+  "The first character of the string with the code CC"
+  PROC FIRSTCHAR (CC) S 15;
+    BEGIN
+    ITEM CC S 15;
+    ITEM KK S 15;
+    KK = CC;
+    WHILE KK >= 256;
+      KK = PREFIX(KK);
+    FIRSTCHAR = KK;
+    END
+
+  "Writes the string with the code CC"
+  PROC PUTSTRING REC (CC);
+    BEGIN
+    ITEM CC S 15;
+    IF CC < 256;
+      PUTA(SYSOUT, (* C 1 *)((* B 8 *)(CC)), 1);
+    ELSE
+      BEGIN
+      PUTSTRING(PREFIX(CC));
+      PUTA(SYSOUT, (* C 1 *)((* B 8 *)(SUFFIX(CC))), 1);
+      END
+    END
+
+  "Writes the text of CODES(1:NCODES), building the dictionary again"
+  PROC DECOMPRESS;
+    BEGIN
+    ITEM NEXTCODE S 15;
+    ITEM WW S 15;
+    ITEM ENTRYCODE S 15;
+    IF NCODES = 0;
+      RETURN;
+    NEXTCODE = 256;
+    WW = CODES(1);
+    PUTSTRING(WW);
+    FOR K : 2 BY 1 WHILE K <= NCODES;
+      BEGIN
+      ENTRYCODE = CODES(K);
+      "the code being defined is WW followed by the first character of WW"
+      PREFIX(NEXTCODE) = WW;
+      IF ENTRYCODE < NEXTCODE;
+        SUFFIX(NEXTCODE) = FIRSTCHAR(ENTRYCODE);
+      ELSE
+        SUFFIX(NEXTCODE) = FIRSTCHAR(WW);
+      NEXTCODE = NEXTCODE + 1;
+      PUTSTRING(ENTRYCODE);
+      WW = ENTRYCODE;
+      END
+    END
+END
+TERM

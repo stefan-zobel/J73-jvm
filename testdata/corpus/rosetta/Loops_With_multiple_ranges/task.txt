@@ -1,0 +1,2 @@
+Loops/With multiple ranges
+https://rosettacode.org/wiki/Loops/With_multiple_ranges

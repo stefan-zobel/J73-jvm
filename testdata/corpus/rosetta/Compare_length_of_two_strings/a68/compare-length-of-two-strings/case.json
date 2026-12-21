@@ -1,0 +1,8 @@
+{
+ "task": "Compare length of two strings",
+ "url": "https://rosettacode.org/wiki/Compare_length_of_two_strings",
+ "name": "compare-length-of-two-strings",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

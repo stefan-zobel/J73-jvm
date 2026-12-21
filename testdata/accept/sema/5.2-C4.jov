@@ -1,0 +1,2 @@
+ITEM B1 B 2;
+ITEM B2 B 2 = B1;

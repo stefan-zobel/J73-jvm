@@ -1,0 +1,2 @@
+Lah numbers
+https://rosettacode.org/wiki/Lah_numbers

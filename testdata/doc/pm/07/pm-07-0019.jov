@@ -1,0 +1,6 @@
+     TABLE MATRIX(4,4) = POS(0,0): 0,
+                         POS(1,1): 0,
+                         POS(2,2): 0,
+                         POS(3,3): 0,
+                         POS(4,4): 0;
+        ITEM ELEMENT F;

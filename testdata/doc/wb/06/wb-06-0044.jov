@@ -1,0 +1,2 @@
+PROC RFACT REC (ARG) U;
+        subroutine-body

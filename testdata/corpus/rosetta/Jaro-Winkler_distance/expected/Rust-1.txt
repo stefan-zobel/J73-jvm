@@ -1,0 +1,71 @@
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'accomodate' are:
+        Word   |  Distance
+   accommodate | 0.0182
+  accommodated | 0.0333
+  accommodates | 0.0333
+ accommodating | 0.0815
+ accommodation | 0.0815
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'definately' are:
+        Word   |  Distance
+    definitely | 0.0400
+     defiantly | 0.0422
+        define | 0.0800
+      definite | 0.0850
+     definable | 0.0872
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'goverment' are:
+        Word   |  Distance
+    government | 0.0533
+        govern | 0.0667
+   governments | 0.0697
+      movement | 0.0810
+  governmental | 0.0833
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'occured' are:
+        Word   |  Distance
+      occurred | 0.0250
+         occur | 0.0571
+      occupied | 0.0786
+        occurs | 0.0905
+      accursed | 0.0917
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'publically' are:
+        Word   |  Distance
+      publicly | 0.0400
+        public | 0.0800
+     publicity | 0.1044
+   publication | 0.1327
+    biblically | 0.1400
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'recieve' are:
+        Word   |  Distance
+       receive | 0.0333
+      received | 0.0625
+      receiver | 0.0625
+      receives | 0.0625
+       relieve | 0.0667
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'seperate' are:
+        Word   |  Distance
+     desperate | 0.0708
+      separate | 0.0917
+     temperate | 0.1042
+     separated | 0.1144
+     separates | 0.1144
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'untill' are:
+        Word   |  Distance
+         until | 0.0333
+         untie | 0.1067
+      untimely | 0.1083
+          till | 0.1111
+      Antilles | 0.1264
+
+Close dictionary words (distance < 0.15 using Jaro-Winkler distance) to 'wich' are:
+        Word   |  Distance
+         witch | 0.0533
+         which | 0.0600
+        switch | 0.1111
+        twitch | 0.1111
+       witches | 0.1143

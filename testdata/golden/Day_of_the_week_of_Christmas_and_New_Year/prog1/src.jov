@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM CHRISTMAS;
+BEGIN
+  "The day of the week of a date by Zeller's congruence, which counts January and February as
+   months 13 and 14 of the year before."
+  TABLE DAYNAMES (0:6) C 9 = 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday',
+                             'Thursday', 'Friday';
+  TABLE MONTHNAMES (1:12) C 9 = 'January', 'February', 'March', 'April', 'May', 'June', 'July',
+                                'August', 'September', 'October', 'November', 'December';
+
+  SHOW(25, 12, 2021);
+  SHOW(1, 1, 2022);
+
+  PROC WEEKDAY(DAY, MONTH, YEAR) S 15;
+  BEGIN
+    ITEM DAY S 15;
+    ITEM MONTH S 15;
+    ITEM YEAR S 15;
+    ITEM MM S 15;
+    ITEM YY S 15;
+    ITEM CENTURY S 15;
+    ITEM INCENTURY S 15;
+    MM = MONTH;
+    YY = YEAR;
+    IF MM <= 2;
+      BEGIN
+      MM = MM + 12;
+      YY = YY - 1;
+      END
+    CENTURY = YY / 100;
+    INCENTURY = YY MOD 100;
+    WEEKDAY = (DAY + ((MM + 1) * 26) / 10 + INCENTURY + INCENTURY / 4 + CENTURY / 4
+               + 5 * CENTURY) MOD 7;
+  END
+
+  PROC SHOW(DAY, MONTH, YEAR);
+  BEGIN
+    ITEM DAY S 15;
+    ITEM MONTH S 15;
+    ITEM YEAR S 15;
+    PUTI(SYSOUT, DAY, 0);
+    PUTX(SYSOUT, 1);
+    PUTA(SYSOUT, MONTHNAMES(MONTH), 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, YEAR, 0);
+    PUTA(SYSOUT, ' is a ', 6);
+    PUTA(SYSOUT, DAYNAMES(WEEKDAY(DAY, MONTH, YEAR)), 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

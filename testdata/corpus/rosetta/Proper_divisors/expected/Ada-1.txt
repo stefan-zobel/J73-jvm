@@ -1,0 +1,12 @@
+ 1 has 0 proper divisors:
+ 2 has 1 proper divisors: 1
+ 3 has 1 proper divisors: 1
+ 4 has 2 proper divisors: 1 2
+ 5 has 1 proper divisors: 1
+ 6 has 3 proper divisors: 1 2 3
+ 7 has 1 proper divisors: 1
+ 8 has 3 proper divisors: 1 2 4
+ 9 has 2 proper divisors: 1 3
+ 10 has 3 proper divisors: 1 2 5
+
+ 15120 has the maximum number of 79 proper divisors.

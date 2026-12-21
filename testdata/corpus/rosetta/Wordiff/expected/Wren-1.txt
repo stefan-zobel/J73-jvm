@@ -1,0 +1,18 @@
+Player 1, please enter your name : Paddy
+Player 2, please enter your name : Maggie
+
+The first word is pan
+
+Paddy, enter your word : pen
+Maggie, enter your word : pin
+Paddy, enter your word : pint
+Maggie, enter your word : pant
+Paddy, enter your word : pane
+Maggie, enter your word : pang
+Paddy, enter your word : bang
+Maggie, enter your word : rang
+Paddy, enter your word : sang
+Maggie, enter your word : sing
+Paddy, enter your word : ling
+Not in dictionary.
+So, sorry Paddy, you've lost!

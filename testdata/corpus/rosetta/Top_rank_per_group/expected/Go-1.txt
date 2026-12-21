@@ -1,0 +1,17 @@
+Top 3 salaries per department
+D050
+    E21437       John Rappl   47000
+    E41298     Nathan Adams   21900
+D101
+    E00127   George Woltman   53500
+    E04242  David McClellan   41500
+    E10297    Tyler Bennett   32000
+D190
+    E10001       Kim Arlich   57000
+    E16398    Timothy Grove   29900
+    E16399            Tie A   29900
+    E16400            Tie B   29900
+D202
+    E01234     Rich Holcomb   49500
+    E39876   Claire Buckman   27800
+    E27002  David Motsinger   19250

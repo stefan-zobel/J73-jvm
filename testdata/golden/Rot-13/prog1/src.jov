@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM ROTTHIRTEEN;
+BEGIN
+  ITEM LINE C 2048;
+  ITEM LEN S 15;
+
+  "Encode standard input record by record."
+  INPUT(SYSIN : LINE, LEN);
+  WHILE FSTAT(SYSIN) = V(NORM);
+    BEGIN
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BYTE(LINE, I, 1) = ROT13(BYTE(LINE, I, 1));
+    OUTPUT(SYSOUT, LINE, LEN);
+    INPUT(SYSIN : LINE, LEN);
+    END
+
+  PROC ROT13 (CH) C 1;
+    BEGIN
+    ITEM CH C 1;
+    ITEM BASE S 15;
+    ITEM LETTER B 1;
+    LETTER = FALSE;
+    IF CH >= 'A' AND CH <= 'Z';
+      BEGIN
+      BASE = CODE('A');
+      LETTER = TRUE;
+      END
+    ELSE IF CH >= 'a' AND CH <= 'z';
+      BEGIN
+      BASE = CODE('a');
+      LETTER = TRUE;
+      END
+    IF NOT LETTER;
+      BEGIN
+      ROT13 = CH;
+      RETURN;
+      END
+    ROT13 = CHR((CODE(CH) - BASE + 13) MOD 26 + BASE);
+    END
+
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

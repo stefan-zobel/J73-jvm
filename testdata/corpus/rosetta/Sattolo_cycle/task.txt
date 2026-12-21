@@ -1,0 +1,2 @@
+Sattolo cycle
+https://rosettacode.org/wiki/Sattolo_cycle

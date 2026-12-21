@@ -1,0 +1,26 @@
+START PROGRAM REENT;
+      BEGIN
+      ITEM SA S 12;
+      ITEM SB S 8;
+      ITEM GLOB S 12;
+
+      SA = 0;   SB = 12;   GLOB = 0;
+
+      SA = REENA (SB:GLOB);
+      SA = REENA(SB:GLOB); "CALL TWICE TO TEST STATIC ALLOCATION"
+      IF SA = 144 AND GLOB = 24;
+            "RE-ENTRANT FUNCTION WITH STATIC ALLOCATION
+            AND IMPLICITY RETURN IS CORRECT"
+            SB=12;
+
+      PROC REENA RENT (INA : OUTB) S 8;
+            BEGIN
+            ITEM INA S 8;
+            ITEM OUTB S 7;
+            ITEM GLOBC STATIC S 8 = 0;
+            GLOBC = INA + GLOBC;
+            OUTB = GLOBC;
+            REENA = INA * INA;
+            END
+      END
+TERM

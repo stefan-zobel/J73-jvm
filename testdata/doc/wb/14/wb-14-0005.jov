@@ -1,0 +1,21 @@
+ZONE SMALLZONE;
+
+      BEGIN
+
+      TABLE WORDS (1 : 100);
+
+            ITEM DATA U;
+
+      TABLE FLAGS (1 : 100) T;
+
+            ITEM AVAIL B;
+
+      PROC ALLOC ( ) P;
+
+            ...
+
+      PROC DEALLOC ( , );
+
+            ...
+
+      END

@@ -1,0 +1,4 @@
+test.exw line 8: type check failure, food is {"struct","clay2",8,1}
+foodbox2 contains 2 items
+mmm... banana
+slurp... milkshake

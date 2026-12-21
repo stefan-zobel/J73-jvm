@@ -1,0 +1,9 @@
+1.  MIN = TOTAL;
+
+2.  MIN, MAX = TOTAL;
+
+3.  TOTAL = PLUS;
+
+4.  PLUS = MAX;
+
+5.  PLUS, MAX, MIN = TOTAL;

@@ -1,0 +1,17 @@
+rocky planets   : [ Mercury Mars Earth Venus ]
+inner planets   : [ Mercury Mars Earth Venus ]
+gas giants      : [ Jupiter Saturn ]
+ice giants      : [ Neptune Uranus ]
+moonless planets: [ Mercury Venus ]
+
+"Saturn" is in gas giants
+"Venus" is not in gas giants
+gas giants UNION ice giants                : [ Neptune Jupiter Saturn Uranus ]
+moonless planets INTERSECTION rocky planets: [ Mercury Venus ]
+rocky planets \ moonless planets           : [ Mars Earth ]
+moonless planets <= rocky planets          : yes
+moonless planets = rocky planets           : no
+inner planets = rocky planets              : yes
+moonless planets < rocky planets           : yes
+all planets                   : [ Neptune Jupiter Mercury Mars Earth Venus Saturn Uranus ]
+... after restoration of Pluto: [ Neptune Jupiter Mercury Mars Earth Venus Pluto Saturn Uranus ]

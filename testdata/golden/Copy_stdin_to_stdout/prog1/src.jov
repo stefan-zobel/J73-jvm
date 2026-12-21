@@ -1,0 +1,19 @@
+START !COMPOOL ('J73IO');
+PROGRAM COPYSTDIN;
+BEGIN
+  ITEM LINE C 2048;
+  ITEM LEN S 15;
+
+  "Copy standard input record by record. A last line without a line
+   feed is written without a record end, so the copy is exact."
+  INPUT(SYSIN : LINE, LEN);
+  WHILE FSTAT(SYSIN) = V(NORM);
+    BEGIN
+    IF RECTRM(SYSIN);
+      OUTPUT(SYSOUT, LINE, LEN);
+    ELSE
+      PUTA(SYSOUT, LINE, LEN);
+    INPUT(SYSIN : LINE, LEN);
+    END
+END
+TERM

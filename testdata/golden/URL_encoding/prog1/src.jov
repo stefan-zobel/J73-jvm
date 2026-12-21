@@ -1,0 +1,24 @@
+START !COMPOOL ('J73IO');
+PROGRAM URLENCODE;
+BEGIN
+  "Percent-encoding: letters and digits stay, every other character becomes % and the two
+   hexadecimal digits of its code. The code of a character is its representation, taken with
+   a bit conversion (7.0); J73IO uses the character set ASCII."
+  CONSTANT ITEM URL C 15 = 'http://foo bar/';
+  ITEM CH C 1;
+  ITEM CODE U 8;
+  FOR I : 0 BY 1 WHILE I < 15;
+    BEGIN
+    CH = BYTE(URL, I, 1);
+    IF (CH >= '0' AND CH <= '9') OR (CH >= 'A' AND CH <= 'Z') OR (CH >= 'a' AND CH <= 'z');
+      PUTA(SYSOUT, CH, 1);
+    ELSE
+      BEGIN
+      CODE = (* U 8 *)((* B 8 *)(CH));
+      PUTA(SYSOUT, '%', 1);
+      PUTB(SYSOUT, (* B 8 *)(CODE), 4, 2);
+      END
+    END
+  ENDREC(SYSOUT);
+END
+TERM

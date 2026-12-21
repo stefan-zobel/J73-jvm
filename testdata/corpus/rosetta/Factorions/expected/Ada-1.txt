@@ -1,0 +1,22 @@
+Search Base  9
+ 1
+ 2
+ 41282
+Done Base  9
+Search Base  10
+ 1
+ 2
+ 145
+ 40585
+Done Base  10
+Search Base  11
+ 1
+ 2
+ 26
+ 48
+ 40472
+Done Base  11
+Search Base  12
+ 1
+ 2
+Done Base  12

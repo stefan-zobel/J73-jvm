@@ -1,0 +1,1 @@
+g = b xor (b logically right shifted 1 time)

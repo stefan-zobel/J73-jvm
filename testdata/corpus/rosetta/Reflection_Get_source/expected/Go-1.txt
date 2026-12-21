@@ -1,0 +1,3 @@
+Name of function : main.someFunc
+Name of file     : reflection_get_source.go
+Line number      : 10

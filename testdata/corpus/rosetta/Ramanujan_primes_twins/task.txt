@@ -1,0 +1,2 @@
+Ramanujan primes/twins
+https://rosettacode.org/wiki/Ramanujan_primes/twins

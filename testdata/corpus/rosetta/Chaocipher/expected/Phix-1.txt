@@ -1,0 +1,5 @@
+The original plaintext is : WELLDONEISBETTERTHANWELLSAID
+
+The ciphertext is : OAHQHCNYNXTSZJRRHJBYHQKSOUJY
+
+The recovered plaintext is : WELLDONEISBETTERTHANWELLSAID

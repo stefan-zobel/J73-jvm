@@ -1,0 +1,8 @@
+{
+ "task": "Harmonic series",
+ "url": "https://rosettacode.org/wiki/Harmonic_series",
+ "name": "harmonic-series",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

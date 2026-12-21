@@ -1,0 +1,1 @@
+{"a","Rosetta","Code","site","programming","is","chrestomathy"}

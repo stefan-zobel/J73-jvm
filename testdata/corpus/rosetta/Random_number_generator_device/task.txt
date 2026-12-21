@@ -1,0 +1,2 @@
+Random number generator (device)
+https://rosettacode.org/wiki/Random_number_generator_(device)

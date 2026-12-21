@@ -1,0 +1,42 @@
+Matrix:
+|3.000 + 0.000i 2.000 + 1.000i|
+|2.000 - 1.000i 1.000 + 0.000i|
+
+Conjugate transpose:
+|3.000 + 0.000i 2.000 + 1.000i|
+|2.000 - 1.000i 1.000 + 0.000i|
+
+Hermitian : true
+Normal    : true
+Unitary   : false
+
+Matrix:
+|1.000 + 0.000i 1.000 + 0.000i 0.000 + 0.000i|
+|0.000 + 0.000i 1.000 + 0.000i 1.000 + 0.000i|
+|1.000 + 0.000i 0.000 + 0.000i 1.000 + 0.000i|
+
+Conjugate transpose:
+|1.000 + 0.000i 0.000 + 0.000i 1.000 + 0.000i|
+|1.000 + 0.000i 1.000 + 0.000i 0.000 + 0.000i|
+|0.000 + 0.000i 1.000 + 0.000i 1.000 + 0.000i|
+
+Hermitian : false
+Normal    : true
+Unitary   : false
+
+Matrix:
+|0.707 + 0.000i 0.707 + 0.000i 0.000 + 0.000i|
+|0.000 - 0.707i 0.000 + 0.707i 0.000 + 0.000i|
+|0.000 + 0.000i 0.000 + 0.000i 0.000 + 1.000i|
+
+Conjugate transpose:
+|0.707 + 0.000i 0.000 + 0.707i 0.000 + 0.000i|
+|0.707 + 0.000i 0.000 - 0.707i 0.000 + 0.000i|
+|0.000 + 0.000i 0.000 + 0.000i 0.000 - 1.000i|
+
+Hermitian : false
+Normal    : true
+Unitary   : false
+
+For the final example if we use a tolerance of 1e-14:
+Unitary   : true

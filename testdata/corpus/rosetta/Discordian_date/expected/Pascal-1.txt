@@ -1,0 +1,9 @@
+ ./ddate
+Today is: Setting Orange the 1st day of the season of The Aftermath YOLD 3183
+./ddate 12
+Celebrate for today, Prickle-Prickle the 5th day of The Aftermath is the holy day of Zaraday YOLD 3183
+./ddate 13 5
+Today is: Pungenday the 60th day of the season of Confusion YOLD 3183
+./ddate 29 2 2020
+Celebrate St. Tibs Day Chaos YOLD 3186
+ 

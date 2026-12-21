@@ -1,0 +1,6 @@
+1990-3-25: record at 85 duplicates record at 84
+1991-3-31: record at 456 duplicates record at 455
+1992-3-29: record at 820 duplicates record at 819
+1993-3-28: record at 1184 duplicates record at 1183
+1995-3-26: record at 1911 duplicates record at 1910
+Valid records 5017 of 5471 total

@@ -1,0 +1,2 @@
+Substitution cipher
+https://rosettacode.org/wiki/Substitution_cipher

@@ -1,0 +1,8 @@
+{
+ "task": "Bacon cipher",
+ "url": "https://rosettacode.org/wiki/Bacon_cipher",
+ "name": "bacon-cipher",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

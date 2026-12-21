@@ -1,0 +1,2 @@
+Gosper's hack
+https://rosettacode.org/wiki/Gosper's_hack

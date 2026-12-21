@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM SIEVEB;
+BEGIN
+  CONSTANT ITEM MAXN S 31 = 4000000;
+  TABLE FLAGS (0 : MAXN) B 1;
+  ITEM NN S 31;
+  ITEM COUNT S 31;
+  NN = ARGN(MAXN);
+  FOR R : 1 BY 1 WHILE R <= 3;
+    BEGIN
+    FOR I : 2 BY 1 WHILE I <= NN;
+      FLAGS(I) = TRUE;
+    COUNT = 0;
+    FOR I : 2 BY 1 WHILE I <= NN;
+      IF FLAGS(I);
+        BEGIN
+        COUNT = COUNT + 1;
+        FOR K : I + I BY I WHILE K <= NN;
+          FLAGS(K) = FALSE;
+        END
+    END
+  PUTI(SYSOUT, COUNT, 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

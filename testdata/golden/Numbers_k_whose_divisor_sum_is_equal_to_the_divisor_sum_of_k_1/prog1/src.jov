@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM EQUALDIVSUMS;
+BEGIN
+  "The k below 1000000 whose divisor sum equals that of k + 1, ten to a line; the last line has
+   no record end. The divisor sums come from a sieve over a table of a million entries."
+  CONSTANT ITEM LIMIT S 31 = 1000000;
+  TABLE DS (1:1000000) S 31;
+  ITEM KK S 31;
+  ITEM JJ S 31;
+  ITEM COUNT S 31 = 0;
+
+  DS(1) = 0;
+  FOR KK : 2 BY 1 WHILE KK <= LIMIT;
+    DS(KK) = KK + 1;
+  FOR KK : 2 BY 1 WHILE KK <= LIMIT;
+    FOR JJ : KK + KK BY KK WHILE JJ <= LIMIT;
+      DS(JJ) = DS(JJ) + KK;
+  FOR KK : 1 BY 1 WHILE KK < LIMIT;
+    IF DS(KK) = DS(KK + 1);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, KK, 6);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+END
+TERM

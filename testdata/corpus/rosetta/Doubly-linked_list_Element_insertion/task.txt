@@ -1,0 +1,2 @@
+Doubly-linked list/Element insertion
+https://rosettacode.org/wiki/Doubly-linked_list/Element_insertion

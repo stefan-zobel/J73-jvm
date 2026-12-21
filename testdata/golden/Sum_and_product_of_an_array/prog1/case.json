@@ -1,0 +1,10 @@
+{
+ "task": "Sum and product of an array",
+ "url": "https://rosettacode.org/wiki/Sum_and_product_of_an_array",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sum_and_product_of_an_array/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The two results are output parameters (3.3)"
+}

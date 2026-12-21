@@ -1,0 +1,10 @@
+len                     3
+fmt.Println             3
+f.Offset                2
+make                    2
+fmt.Printf              1
+ioutil.ReadFile         1
+a.Pos                   1
+string                  1
+token.NewFileSet        1
+append                  1

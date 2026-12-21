@@ -1,0 +1,97 @@
+START !COMPOOL ('J73IO');
+PROGRAM RICECODE;
+BEGIN
+  "Rice coding with K = 2: a number N is written as N / 2**K ones, a zero, and N MOD 2**K in K
+   binary digits. The extended code maps N to 2N for N >= 0 and to -2N-1 for N < 0."
+  CONSTANT ITEM KK S 15 = 2;
+  ITEM CODE C 16;
+  ITEM CLEN S 15;
+
+  PUTA(SYSOUT, 'Base Rice Coding:', 0);
+  ENDREC(SYSOUT);
+  FOR N : 0 BY 1 WHILE N <= 10;
+    BEGIN
+    ENCODE(N);
+    SHOW(N, DECODE);
+    END
+  PUTA(SYSOUT, 'Extended Rice Coding:', 0);
+  ENDREC(SYSOUT);
+  FOR N : -10 BY 1 WHILE N <= 10;
+    BEGIN
+    IF N < 0;
+      ENCODE(-2 * N - 1);
+    ELSE
+      ENCODE(2 * N);
+    SHOW(N, DECODEX);
+    END
+
+  "The code of NN in CODE, CLEN characters long"
+  PROC ENCODE(NN);
+    BEGIN
+    ITEM NN S 15;
+    ITEM QQ S 15;
+    ITEM RR S 15;
+    QQ = NN / 2 ** KK;
+    RR = NN MOD 2 ** KK;
+    CODE = ' ';
+    CLEN = 0;
+    FOR I : 1 BY 1 WHILE I <= QQ;
+      BEGIN
+      BYTE(CODE, CLEN, 1) = '1';
+      CLEN = CLEN + 1;
+      END
+    BYTE(CODE, CLEN, 1) = '0';
+    CLEN = CLEN + 1;
+    FOR I : KK - 1 BY -1 WHILE I >= 0;
+      BEGIN
+      IF RR / 2 ** I MOD 2 = 1;
+        BYTE(CODE, CLEN, 1) = '1';
+      ELSE
+        BYTE(CODE, CLEN, 1) = '0';
+      CLEN = CLEN + 1;
+      END
+    END
+
+  "The ones before the first zero count 2**K each, the digits from that zero on are binary"
+  PROC DECODE S 15;
+    BEGIN
+    ITEM ZPOS S 15;
+    ITEM RR S 15;
+    ZPOS = 0;
+    WHILE ZPOS < CLEN AND BYTE(CODE, ZPOS, 1) <> '0';
+      ZPOS = ZPOS + 1;
+    IF ZPOS = CLEN;
+      ZPOS = 0;
+    RR = 0;
+    FOR Z : ZPOS BY 1 WHILE Z < CLEN;
+      BEGIN
+      RR = RR * 2;
+      IF BYTE(CODE, Z, 1) = '1';
+        RR = RR + 1;
+      END
+    DECODE = ZPOS * 2 ** KK + RR;
+    END
+
+  PROC DECODEX S 15;
+    BEGIN
+    ITEM II S 15;
+    II = DECODE;
+    IF II MOD 2 = 1;
+      DECODEX = -((II + 1) / 2);
+    ELSE
+      DECODEX = II / 2;
+    END
+
+  PROC SHOW(NN, DD);
+    BEGIN
+    ITEM NN S 15;
+    ITEM DD S 15;
+    PUTI(SYSOUT, NN, 3);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTA(SYSOUT, CODE, 10);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTI(SYSOUT, DD, 3);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

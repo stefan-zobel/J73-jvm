@@ -1,0 +1,12 @@
+stack_trace_test.c:19: BEGIN outer[0x80487b4], stack(depth:1, size:60)
+stack_trace_test.c:14:   BEGIN middle[0x8048749], stack(depth:2, size:108)
+stack_trace_test.c:8:     BEGIN inner[0x80486d8], stack(depth:3, size:156)
+stack_trace_test.c:8:       *** Now dump the stack ***
+stack_trace_test.c:8:   inner[0x80486d8]        --- stack(depth:4, size:156) ---
+stack_trace_test.c:14:  middle[0x8048749]       --- stack(depth:3, size:108) ---
+stack_trace_test.c:19:  outer[0x80487b4]        --- stack(depth:2, size:60) ---
+stack_trace_test.c:24:  main[0x804882a] --- stack(depth:1, size:0) ---
+stack_trace_test.c:8:       --- (depth 4) ---
+stack_trace_test.c:8:     END inner[0x80486d8], stack(depth:3, size:156)
+stack_trace_test.c:14:   END middle[0x8048749], stack(depth:2, size:108)
+stack_trace_test.c:19: END outer[0x80487b4], stack(depth:1, size:60)

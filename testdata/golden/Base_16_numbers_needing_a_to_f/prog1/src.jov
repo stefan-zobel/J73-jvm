@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM BASE16;
+BEGIN
+  ITEM COUNT S 15 = 0;
+  FOR N : 1 BY 1 WHILE N <= 500;
+    IF NONDEC(N);
+      BEGIN
+      PUTI(SYSOUT, N, 4);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 20 = 0;
+        ENDREC(SYSOUT);
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Found ', 6); PUTI(SYSOUT, COUNT, 0); PUTA(SYSOUT, ' numbers.', 9);
+  ENDREC(SYSOUT);
+
+  "Whether the hexadecimal form of XX contains one of the digits A to F"
+  PROC NONDEC (XX) B 1;
+    BEGIN
+    ITEM XX S 15;
+    ITEM RR S 15;
+    RR = XX;
+    NONDEC = FALSE;
+    WHILE RR > 9;
+      BEGIN
+      IF RR MOD 16 >= 10;
+        BEGIN
+        NONDEC = TRUE;
+        RETURN;
+        END
+      RR = RR / 16;
+      END
+    END
+END
+TERM

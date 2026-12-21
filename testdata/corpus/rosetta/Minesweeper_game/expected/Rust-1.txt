@@ -1,0 +1,39 @@
+M I N E S W E E P E R
+
+Commands: 
+line col            - reveal line,col 
+m line col          - mark   line,col 
+q                   - quit
+n                   - new game
+n width height perc - new game size and mine percentage
+
+┌──────┐
+│......│
+│......│
+│......│
+│......│
+└──────┘
+> 5 3
+┌──────┐
+│.1    │
+│.211  │
+│...1  │
+│...1  │
+└──────┘
+> 1 4
+┌──────┐
+│.1    │
+│1211  │
+│ 1.1  │
+│ 1.1  │
+└──────┘
+> 3 4
+You won!
+┌──────┐
+│.1    │
+│1211  │
+│ 1.1  │
+│ 111  │
+└──────┘
+> q
+Goodbye

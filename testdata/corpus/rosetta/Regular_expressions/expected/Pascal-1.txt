@@ -1,0 +1,3 @@
+>RegularExpr
+I think that I am Nigel contains I am
+I think that you are Nigel contains you are

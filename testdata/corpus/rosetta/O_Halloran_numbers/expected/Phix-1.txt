@@ -1,0 +1,2 @@
+Even surface areas < 1000 NOT achievable by any regular integer-valued cuboid:
+8 12 20 36 44 60 84 116 140 156 204 260 380 420 660 924

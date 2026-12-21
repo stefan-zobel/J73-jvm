@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM COMMONDIR;
+BEGIN
+  "The longest common prefix of the paths, cut back to the last directory separator"
+  CONSTANT TABLE PATHS (1:3) C 40 =
+    '/home/user1/tmp/coverage/test',
+    '/home/user1/tmp/covert/operator',
+    '/home/user1/tmp/coven/members';
+  ITEM PREFIX S 15;
+  ITEM SAME B 1;
+
+  "The length of the common prefix: the first position where a path differs from the first"
+  PREFIX = 0;
+  SAME = TRUE;
+  WHILE SAME AND PREFIX < LENGTH(PATHS(1));
+    BEGIN
+    FOR K : 2 BY 1 WHILE K <= 3;
+      IF BYTE(PATHS(K), PREFIX, 1) <> BYTE(PATHS(1), PREFIX, 1);
+        SAME = FALSE;
+    IF SAME;
+      PREFIX = PREFIX + 1;
+    END
+  "The directory name: everything before the last separator in the prefix"
+  WHILE PREFIX > 0 AND BYTE(PATHS(1), PREFIX, 1) <> '/';
+    PREFIX = PREFIX - 1;
+  PUTA(SYSOUT, PATHS(1), PREFIX);
+  ENDREC(SYSOUT);
+
+  PROC LENGTH(TXT) S 15;
+    BEGIN
+    ITEM TXT C 40;
+    ITEM NN S 15;
+    NN = 40;
+    WHILE NN > 0 AND BYTE(TXT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    LENGTH = NN;
+    END
+END
+TERM

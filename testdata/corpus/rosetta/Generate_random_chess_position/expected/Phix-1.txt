@@ -1,0 +1,33 @@
+28 pieces
+nR..rprR
+kp....Rp
+BQ..B.B.
+b..B...b
+.Kq.B.b.
+....r.n.
+ppN..r..
+.P......
+pawn on rank 1/8 - reshuffle
+
+28 pieces
+pnp...K.
+.q.....k
+b.P....p
+P..P..bp
+pPN.P.P.
+.BP..rRN
+QR....bN
+....n...
+kings adjacent - reshuffle
+
+10 pieces
+......K.
+b......q
+...nn...
+.....k..
+........
+..Q..n..
+..b..r..
+........
+
+6K1/b6q/3nn3/5k2/8/2Q2n2/2b2r2/8 w - - 0 1

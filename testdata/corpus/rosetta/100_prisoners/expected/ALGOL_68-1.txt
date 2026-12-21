@@ -1,0 +1,2 @@
+100 prisoners: success rate via  random choice:   0.00%
+               success rate via optimal choice:  30.92%

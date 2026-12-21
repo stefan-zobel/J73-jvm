@@ -1,0 +1,3 @@
+{"canon","nokia"}
+{"nikkon","nokia"}
+{"nikkon","LG20"}

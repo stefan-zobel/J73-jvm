@@ -1,0 +1,7 @@
+Test of non-overlapping substring counts.
+the three truths (th) => 3
+ababababab (abab) => 2
+
+Test of overlapping substring counts.
+the three truths (th) => 3
+ababababab (abab) => 4

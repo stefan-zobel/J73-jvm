@@ -1,0 +1,8 @@
+{
+ "task": "URL encoding",
+ "url": "https://rosettacode.org/wiki/URL_encoding",
+ "name": "url-encoding",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

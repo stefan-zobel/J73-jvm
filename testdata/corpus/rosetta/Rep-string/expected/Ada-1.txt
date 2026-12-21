@@ -1,0 +1,22 @@
+> ./rep_string 1001110011
+Longest rep-string for "1001110011": "10011"
+> ./rep_string 1110111011
+Longest rep-string for "1110111011": "1110"
+> ./rep_string 0010010010
+Longest rep-string for "0010010010": "001"
+> ./rep_string 1010101010
+Longest rep-string for "1010101010": "1010"
+> ./rep_string 1111111111
+Longest rep-string for "1111111111": "11111"
+> ./rep_string 0100101101
+No rep-string for "0100101101"
+> ./rep_string 0100100
+Longest rep-string for "0100100": "010"
+> ./rep_string 101
+No rep-string for "101"
+> ./rep_string 11
+Longest rep-string for "11": "1"
+> ./rep_string 00
+Longest rep-string for "00": "0"
+> ./rep_string 1
+No rep-string for "1"

@@ -1,0 +1,3 @@
+SUM = SUM/2;
+
+ANSWER = SUM;

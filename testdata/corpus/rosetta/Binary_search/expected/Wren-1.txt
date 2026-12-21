@@ -1,0 +1,9 @@
+array = [10, 22, 45, 67, 89, 97]
+
+Using the recursive algorithm:
+  67 was found at index 3 of the array.
+  93 was not found in the array.
+
+Using the iterative algorithm:
+  22 was found at index 1 of the array.
+  70 was not found in the array.

@@ -1,0 +1,10 @@
+(ditto)
+M19937 (24, 0.9s)
+M21701 (25, 1.1s)
+M23209 (26, 1.5s)
+M44497 (27, 6.5s)
+M86243 (28, 32.0s)
+M110503 (29, 48.6s)
+M132049 (30, 1 minute and 16s)
+M756839 (32, 48 minutes and 6s)
+completed in 54 minutes and 4s

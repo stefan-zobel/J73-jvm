@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM FILTER;
+BEGIN
+  "SELECT copies the entries of FROMT for which the function WHERE is true. The formal tables
+   have * dimensions and take the size of the actual table (2.1.2.1, 6.3.12); the function is a
+   parameter (3.3)."
+  CONSTANT TABLE NUMBERS (1:10) S 15 = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+  CONSTANT TABLE SQUARES (1:10) S 15 = 1, 4, 9, 16, 25, 36, 49, 64, 81, 100;
+  TABLE PICKED (1:10) S 15;
+  ITEM COUNT S 15;
+
+  SELECT(NUMBERS, ISEVEN : PICKED, COUNT);
+  SHOW;
+  SELECT(SQUARES, ISEVEN : PICKED, COUNT);
+  SHOW;
+
+  PROC SELECT(FROMT, WHERE : RESULT, NRES);
+    BEGIN
+    TABLE FROMT (*) S 15;
+    PROC WHERE(VAL) B 1;
+      ITEM VAL S 15;
+    TABLE RESULT (*) S 15;
+    ITEM NRES S 15;
+    NRES = 0;
+    FOR I : 0 BY 1 WHILE I < NENT(FROMT);
+      IF WHERE(FROMT(I));
+        BEGIN
+        RESULT(NRES) = FROMT(I);
+        NRES = NRES + 1;
+        END
+    END
+
+  PROC ISEVEN(VAL) B 1;
+    BEGIN
+    ITEM VAL S 15;
+    ISEVEN = VAL MOD 2 = 0;
+    END
+
+  PROC SHOW;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      BEGIN
+      IF I > 1;
+        PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, PICKED(I), 0);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

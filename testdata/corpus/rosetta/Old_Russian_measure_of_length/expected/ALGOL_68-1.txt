@@ -1,0 +1,29 @@
+Enter the unit to convert - value followed by unit name (or 0 to quit): 1 meter
+    1.000000 meter is:
+        1.406074 arshin
+      100.000000 centimeter
+       39.370079 diuym
+        3.280840 fut
+        0.001000 kilometer
+      393.700787 liniya
+        0.000134 milia
+        5.624297 piad
+        0.468691 sazhen
+     3937.007874 tochka
+       22.497188 vershok
+        0.000937 versta
+Enter the unit to convert - value followed by unit name (or 0 to quit): 3 arshin
+    3.000000 arshin is:
+      213.360000 centimeter
+       84.000000 diuym
+        7.000000 fut
+        0.002134 kilometer
+      840.000000 liniya
+        2.133600 meter
+        0.000286 milia
+       12.000000 piad
+        1.000000 sazhen
+     8400.000000 tochka
+       48.000000 vershok
+        0.002000 versta
+Enter the unit to convert - value followed by unit name (or 0 to quit): 0

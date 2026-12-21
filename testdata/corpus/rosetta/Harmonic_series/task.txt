@@ -1,0 +1,2 @@
+Harmonic series
+https://rosettacode.org/wiki/Harmonic_series

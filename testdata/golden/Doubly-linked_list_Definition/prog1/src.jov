@@ -1,0 +1,165 @@
+START !COMPOOL ('J73IO');
+PROGRAM DLIST;
+BEGIN
+  "A doubly linked list of strings. The nodes live in a table; PRED and SUCC
+   point to entries of it, and NULL ends the list in both directions."
+  TYPE DNODE TABLE;
+    BEGIN
+    ITEM VALUE C 12;
+    ITEM PRED P DNODE;
+    ITEM SUCC P DNODE;
+    END
+  TABLE NODES (1:20) DNODE;
+  ITEM USED S 15 = 0;
+  ITEM HEAD P DNODE;
+  ITEM TAIL P DNODE;
+  ITEM COUNT S 15;
+  ITEM CUR P DNODE;
+  ITEM FOUND B 1;
+  HEAD = NULL;
+  TAIL = NULL;
+  COUNT = 0;
+  ADDFIRST('Add First');
+  ADDLAST('Add Last 1');
+  ADDLAST('Add Last 2');
+  ADDLAST('Add Last 1');
+  TRAVERSE;
+  FOUND = REMOVEFIRST('Add Last 1');
+  TRAVERSE;
+  INSERTAFTER(0, 'Add Middle');
+  ADDFIRST('Add First 2');
+  TRAVERSE;
+  PUTA(SYSOUT, 'Backwards:', 0);
+  ENDREC(SYSOUT);
+  CUR = TAIL;
+  WHILE CUR <> NULL;
+    BEGIN
+    PUTA(SYSOUT, '''', 1);
+    PUTA(SYSOUT, VALUE @ CUR, 0);
+    PUTA(SYSOUT, '''', 1);
+    ENDREC(SYSOUT);
+    CUR = PRED @ CUR;
+    END
+  PUTA(SYSOUT, 'Size: ', 6);
+  PUTI(SYSOUT, COUNT, 0);
+  ENDREC(SYSOUT);
+
+  "A new node; items of a table declared with a table type are reached only
+   through pointers (2.1.2)"
+  PROC CREATE (VV) P DNODE;
+    BEGIN
+    ITEM VV C 12;
+    ITEM PP P DNODE;
+    USED = USED + 1;
+    PP = LOC(NODES(USED));
+    VALUE @ PP = VV;
+    PRED @ PP = NULL;
+    SUCC @ PP = NULL;
+    CREATE = PP;
+    END
+
+  PROC ADDFIRST (VV);
+    BEGIN
+    ITEM VV C 12;
+    ITEM NN P DNODE;
+    NN = CREATE(VV);
+    SUCC @ NN = HEAD;
+    IF HEAD = NULL;
+      TAIL = NN;
+    ELSE
+      PRED @ HEAD = NN;
+    HEAD = NN;
+    COUNT = COUNT + 1;
+    END
+
+  PROC ADDLAST (VV);
+    BEGIN
+    ITEM VV C 12;
+    ITEM NN P DNODE;
+    NN = CREATE(VV);
+    PRED @ NN = TAIL;
+    IF TAIL = NULL;
+      HEAD = NN;
+    ELSE
+      SUCC @ TAIL = NN;
+    TAIL = NN;
+    COUNT = COUNT + 1;
+    END
+
+  "Inserts VV after the node with index II (from 0)"
+  PROC INSERTAFTER (II, VV);
+    BEGIN
+    ITEM II S 15;
+    ITEM VV C 12;
+    ITEM CURRENT P DNODE;
+    ITEM AFTER P DNODE;
+    ITEM NN P DNODE;
+    IF II < 0 OR II >= COUNT;
+      ABORT;
+    CURRENT = HEAD;
+    FOR K : 1 BY 1 WHILE K <= II;
+      CURRENT = SUCC @ CURRENT;
+    AFTER = SUCC @ CURRENT;
+    IF AFTER = NULL;
+      ADDLAST(VV);
+    ELSE
+      BEGIN
+      NN = CREATE(VV);
+      PRED @ NN = CURRENT;
+      SUCC @ NN = AFTER;
+      SUCC @ CURRENT = NN;
+      PRED @ AFTER = NN;
+      COUNT = COUNT + 1;
+      END
+    END
+
+  "Removes the first node with the value VV; FALSE if there is none"
+  PROC REMOVEFIRST (VV) B 1;
+    BEGIN
+    ITEM VV C 12;
+    ITEM NN P DNODE;
+    REMOVEFIRST = FALSE;
+    NN = HEAD;
+    WHILE NN <> NULL;
+      BEGIN
+      IF VALUE @ NN = VV;
+        BEGIN
+        IF PRED @ NN = NULL;
+          HEAD = SUCC @ NN;
+        ELSE
+          SUCC @ (PRED @ NN) = SUCC @ NN;
+        IF SUCC @ NN = NULL;
+          TAIL = PRED @ NN;
+        ELSE
+          PRED @ (SUCC @ NN) = PRED @ NN;
+        COUNT = COUNT - 1;
+        REMOVEFIRST = TRUE;
+        RETURN;
+        END
+      NN = SUCC @ NN;
+      END
+    END
+
+  PROC TRAVERSE;
+    BEGIN
+    ITEM NN P DNODE;
+    ITEM II S 15;
+    PUTA(SYSOUT, 'Traverse List:', 0);
+    ENDREC(SYSOUT);
+    II = 0;
+    NN = HEAD;
+    WHILE NN <> NULL;
+      BEGIN
+      PUTA(SYSOUT, 'Element number ', 15);
+      PUTI(SYSOUT, II, 0);
+      PUTA(SYSOUT, ' - Element value = ''', 20);
+      PUTA(SYSOUT, VALUE @ NN, 0);
+      PUTA(SYSOUT, '''', 1);
+      ENDREC(SYSOUT);
+      II = II + 1;
+      NN = SUCC @ NN;
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

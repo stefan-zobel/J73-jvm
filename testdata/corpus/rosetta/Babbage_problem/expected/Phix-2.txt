@@ -1,0 +1,6 @@
+1-digit candidates: 4,6
+2-digit candidates: 14,36,64,86
+3-digit candidates: 236,264,736,764
+4-digit candidates: 0264,2236,2764,4736,5264,7236,7764,9736
+5-digit candidates: 00264,24736,25264,49736,50264,74736,75264,99736
+Solution: 25264 (193 calcs)

@@ -1,0 +1,2 @@
+Ranking methods
+https://rosettacode.org/wiki/Ranking_methods

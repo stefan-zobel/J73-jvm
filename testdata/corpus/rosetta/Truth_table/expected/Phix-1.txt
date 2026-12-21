@@ -1,0 +1,11 @@
+young ugly poor  young and not (ugly or poor)
+0     0    0     0
+0     0    1     0
+0     1    0     0
+0     1    1     0
+1     0    0     1
+1     0    1     0
+1     1    0     0
+1     1    1     0
+
+input expression:

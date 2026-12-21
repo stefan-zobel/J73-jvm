@@ -1,0 +1,52 @@
+START !COMPOOL ('J73IO');
+PROGRAM LISTINSERT;
+BEGIN
+  "The nodes of the list are the entries of POOL, of the table type NODE; LOC of an entry is a
+   typed pointer P NODE (6.3.1), and the items of a node are reached with @ (6.1). The list is
+   built by stepping a pointer from entry to entry: NEXT adds the words of one entry, NWDSEN,
+   to the pointer (6.3.2, 6.3.10)."
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VALUE C 6;
+    ITEM LINK P NODE;
+    END
+  TABLE POOL (1:7) NODE;
+  CONSTANT TABLE WORDS (1:6) C 6 = 'Big', 'fjords', 'vex', 'quick', 'waltz', 'nymph';
+  ITEM HEAD P NODE;
+  ITEM PP P NODE;
+  ITEM VERY P NODE;
+
+  HEAD = LOC(POOL(1));
+  PP = HEAD;
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    VALUE @ PP = WORDS(I);
+    IF I < 6;
+      LINK @ PP = NEXT(PP, NWDSEN(POOL));
+    ELSE
+      LINK @ PP = NULL;
+    PP = LINK @ PP;
+    END
+  VERY = LOC(POOL(7));
+  VALUE @ VERY = 'VERY';
+  LINK @ VERY = NULL;
+  INSERT(LINK @ (LINK @ HEAD), VERY);
+  PP = HEAD;
+  WHILE PP <> NULL;
+    BEGIN
+    PUTA(SYSOUT, VALUE @ PP, 0);
+    PUTX(SYSOUT, 1);
+    PP = LINK @ PP;
+    END
+  ENDREC(SYSOUT);
+
+  "Insert NEWNODE after the node at AFTER"
+  PROC INSERT(AFTER, NEWNODE);
+    BEGIN
+    ITEM AFTER P NODE;
+    ITEM NEWNODE P NODE;
+    LINK @ NEWNODE = LINK @ AFTER;
+    LINK @ AFTER = NEWNODE;
+    END
+END
+TERM

@@ -1,0 +1,11 @@
+Wikipedia example data:
+Point:            [9, 2]
+Nearest neighbor: [8, 1]
+Distance:         1.41421356237
+Nodes visited:    3
+
+k-d tree with 400000 random 3D points (generation time: 14.8755565302s):
+Point:            [0.066694022911324868, 0.13692213852082813, 0.94939167224227283]
+Nearest neighbor: [0.067027753280507252, 0.14407354836507069, 0.94543775920177597]
+Distance:         0.00817847583914
+Nodes visited:    33

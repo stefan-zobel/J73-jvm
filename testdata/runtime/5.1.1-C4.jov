@@ -1,0 +1,9 @@
+" Run-time constraint 5.1.1/C4 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT511C4;
+BEGIN
+  ITEM AA S 15 = 7;
+  ITEM ZZ S 15 = 0;
+  AA = AA MOD ZZ;
+END
+TERM

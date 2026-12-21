@@ -1,0 +1,19 @@
+Julia Programs> julia test.jl
+Insert the variable name, choose "x" to complete: varr
+Inside quote:
+varr = 42
+Outside quote:
+varr = 42
+If I had named the variable x:
+ERROR: LoadError: UndefVarError: `x` not defined in `Main`
+...
+
+Julia Programs> julia test.jl
+Insert the variable name, choose "x" to complete: x
+Inside quote:
+x = 42
+Outside quote:
+x = 42
+If I had named the variable x:
+x = 42
+Julia Programs>

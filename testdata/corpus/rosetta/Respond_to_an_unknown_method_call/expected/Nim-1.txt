@@ -1,0 +1,4 @@
+tried to call method 'bar'
+tried to call method 'baz' with args: "hi", 5
+called qux
+tried to call method 'qux' with args: "nope"

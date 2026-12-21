@@ -1,0 +1,2 @@
+Solve a Holy Knight's tour
+https://rosettacode.org/wiki/Solve_a_Holy_Knight's_tour

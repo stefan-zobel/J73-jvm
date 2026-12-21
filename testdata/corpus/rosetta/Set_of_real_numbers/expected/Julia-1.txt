@@ -1,0 +1,22 @@
+Testing with x = 0.
+Results:
+    (0, 1] ∪ [0, 2): true
+    [0, 2) ∩ (1, 2]: false
+    [0, 3) − (0, 1): true
+    [0, 3) − [0, 1]: false
+
+Testing with x = 1.
+Results:
+    (0, 1] ∪ [0, 2): true
+    [0, 2) ∩ (1, 2]: false
+    [0, 3) − (0, 1): true
+    [0, 3) − [0, 1]: false
+
+Testing with x = 2.
+Results:
+    (0, 1] ∪ [0, 2): false
+    [0, 2) ∩ (1, 2]: false
+    [0, 3) − (0, 1): true
+    [0, 3) − [0, 1]: true
+
+The set sempty is empty.

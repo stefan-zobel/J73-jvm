@@ -1,0 +1,10 @@
+{
+ "task": "Sierpinski carpet",
+ "url": "https://rosettacode.org/wiki/Sierpinski_carpet",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sierpinski_carpet/a68/sierpinski-carpet",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, the trailing blanks included"
+}

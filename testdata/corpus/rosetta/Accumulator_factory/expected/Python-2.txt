@@ -1,0 +1,2 @@
+<generator object accumulator at 0x106555e60>
+8.3

@@ -1,0 +1,16 @@
+length  0  input: <<<>>>
+length  0 output: <<<>>>
+
+length 72  input: <<<"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln >>>
+length 70 output: <<<"If I were two-faced, would I be wearing this one?" - Abraham Lincoln >>>
+
+length 72  input: <<<..1111111111111111111111111111111111111111111111111111111111111117777888>>>
+length  4 output: <<<.178>>>
+
+length 72  input: <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>
+length 69 output: <<<I never give 'em hel, I just tel the truth, and they think it's hel. >>>
+
+length 72  input: <<<                                                    --- Harry S Truman  >>>
+length 17 output: <<< - Hary S Truman >>>
+
+As predicate: false true true true true

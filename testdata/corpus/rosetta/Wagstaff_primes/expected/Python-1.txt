@@ -1,0 +1,25 @@
+  1:     3 =>  3
+  2:     5 =>  11
+  3:     7 =>  43
+  4:    11 =>  683
+  5:    13 =>  2,731
+  6:    17 =>  43,691
+  7:    19 =>  174,763
+  8:    23 =>  2,796,203
+  9:    31 =>  715,827,883
+ 10:    43 =>  2,932,031,007,403
+ 11:    61 =>  [18 digit number]
+ 12:    79 =>  [24 digit number]
+ 13:   101 =>  [30 digit number]
+ 14:   127 =>  [38 digit number]
+ 15:   167 =>  [50 digit number]
+ 16:   191 =>  [58 digit number]
+ 17:   199 =>  [60 digit number]
+ 18:   313 =>  [94 digit number]
+ 19:   347 =>  [104 digit number]
+ 20:   701 =>  [211 digit number]
+ 21:  1709 =>  [514 digit number]
+ 22:  2617 =>  [788 digit number]
+ 23:  3539 =>  [1065 digit number]
+ 24:  5807 =>  [1748 digit number]
+ 

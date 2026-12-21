@@ -1,0 +1,24 @@
+Inserting patterns:
+  - "a"
+  - "bb"
+  - "aa"
+  - "abaa"
+  - "abaaa"
+Total nodes after insert: 8
+Pattern IDs assigned: [1, 2, 3, 4, 5]
+
+Building failure links...
+Build complete.
+
+Querying text: "abaaabaa"
+Query complete.
+
+Calculating final answers...
+Calculation complete.
+
+Results:
+Pattern "a" (ID 1): 6
+Pattern "bb" (ID 2): 0
+Pattern "aa" (ID 3): 3
+Pattern "abaa" (ID 4): 2
+Pattern "abaaa" (ID 5): 1

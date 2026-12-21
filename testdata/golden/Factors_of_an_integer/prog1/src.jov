@@ -1,0 +1,57 @@
+START !COMPOOL ('J73IO');
+PROGRAM FACTORS;
+BEGIN
+  TABLE NUMS (1:6) S 15 = 3135, 45, 64, 53, 45, 81;
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    PUTA(SYSOUT, 'Factors of ', 11); PUTI(SYSOUT, NUMS(I), 0); PUTA(SYSOUT, ':', 1);
+    PUTFACTORS(NUMS(I));
+    ENDREC(SYSOUT);
+    END
+
+  "Integer square root by Newton's method"
+  PROC ISQRT (SS) S 15;
+    BEGIN
+    ITEM SS S 15;
+    ITEM X0 S 15;
+    ITEM X1 S 15;
+    ITEM TT S 15;
+    X0 = SS / 2;
+    IF X0 = 0;
+      BEGIN
+      ISQRT = SS;
+      RETURN;
+      END
+    X1 = (X0 + SS / X0) / 2;
+    WHILE X1 < X0;
+      BEGIN
+      TT = (X1 + SS / X1) / 2;
+      X0 = X1;
+      X1 = TT;
+      END
+    ISQRT = X0;
+    END
+
+  PROC PUTONE (FF);
+    BEGIN
+    ITEM FF S 15;
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, FF, 0);
+    END
+
+  "Write the factors of NN: 1, then each pair I, NN / I with I up to the square root, then NN"
+  PROC PUTFACTORS (NN);
+    BEGIN
+    ITEM NN S 15;
+    PUTONE(1);
+    FOR I : 2 BY 1 WHILE I <= ISQRT(NN);
+      IF NN MOD I = 0;
+        BEGIN
+        PUTONE(I);
+        IF I * I <> NN;
+          PUTONE(NN / I);
+        END
+    PUTONE(NN);
+    END
+END
+TERM

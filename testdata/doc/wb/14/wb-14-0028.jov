@@ -1,0 +1,15 @@
+TYPE MONEY A 12,2;
+TABLE ACCOUNT ENCAPSULATION;
+      BEGIN
+      EXPORTS TRANSACT;
+      ITEM SSNO C 12;
+      ITEM BALANCE MONEY;
+      PROC TRANSACT (INCR);
+            BEGIN
+            ITEM INCR MONEY;
+            IF BALANCE + INCR < 0.0;
+                  REPORT ('OVERDRAWN');
+            ELSE
+                  BALANCE = BALANCE + INCR;
+            END
+      END

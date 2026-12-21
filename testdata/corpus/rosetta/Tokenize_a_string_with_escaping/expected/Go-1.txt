@@ -1,0 +1,2 @@
+Input:   "one^|uno||three^^^^|four^^^|^cuatro|"
+Tokens: ["one|uno" "" "three^^" "four^|cuatro" ""]

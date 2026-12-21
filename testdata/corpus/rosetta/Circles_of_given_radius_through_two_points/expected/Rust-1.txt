@@ -1,0 +1,15 @@
+Points: ((0.1234, 0.9876), (0.8765, 0.2345)), Radius: 2.0000
+Two circles are possible.
+Circle C1 with center (1.8631, 1.9742), r 2.0000 and Circle C2 with center (-0.8632, -0.7521), r 2.0000
+
+Points: ((0.0000, 2.0000), (0.0000, 0.0000)), Radius: 1.0000
+Given points are opposite ends of a diameter of the circle with center (0.0000,1.0000) and r 1.0000
+
+Points: ((0.1234, 0.9876), (0.1234, 0.9876)), Radius: 2.0000
+Infinitely many circles can be drawn through (0.1234, 0.9876)
+
+Points: ((0.1234, 0.9876), (0.8765, 0.2345)), Radius: 0.5000
+Given points are farther away from each other than a diameter of a circle with r 0.5000
+
+Points: ((0.1234, 0.9876), (0.1234, 0.9876)), Radius: 0.0000
+No circles can be drawn through (0.1234, 0.9876)

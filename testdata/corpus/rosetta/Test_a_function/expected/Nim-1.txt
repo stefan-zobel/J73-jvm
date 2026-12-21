@@ -1,0 +1,9 @@
+[OK] empty string
+
+[OK] string of length 1
+
+[OK] string of length 2
+
+[OK] string of length 3
+
+[OK] no palindrome

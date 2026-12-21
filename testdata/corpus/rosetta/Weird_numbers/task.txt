@@ -1,0 +1,2 @@
+Weird numbers
+https://rosettacode.org/wiki/Weird_numbers

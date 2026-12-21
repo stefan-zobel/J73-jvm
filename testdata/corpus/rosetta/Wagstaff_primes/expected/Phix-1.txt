@@ -1,0 +1,38 @@
+First 10 Wagstaff primes for the values of 'p' shown:
+ 3: 3
+ 5: 11
+ 7: 43
+11: 683
+13: 2,731
+17: 43,691
+19: 174,763
+23: 2,796,203
+31: 715,827,883
+43: 2,932,031,007,403
+
+Took 0s
+
+Wagstaff primes that we can find in 6 seconds:
+   61 (18 digits)
+   79 (24 digits)
+  101 (30 digits)
+  127 (38 digits)
+  167 (50 digits)
+  191 (58 digits)
+  199 (60 digits)
+  313 (94 digits)
+  347 (104 digits)
+  701 (211 digits)
+ 1709 (514 digits, 0.5s)
+ 2617 (788 digits, 2.0s)
+ 3539 (1,065 digits, 5.8s)
+13 extra Wagstaff primes found.
+
+Somewhat cheating, if it takes this long just to verify...:
+ 5807, the 762nd prime: 1,748 digits, 7.4s
+10501, the 1,285th prime: 3,161 digits, 13.5s
+10691, the 1,304th prime: 3,218 digits, 19.9s
+11279, the 1,364th prime: 3,395 digits, 27.2s
+12391, the 1,479th prime: 3,730 digits, 36.5s
+14479, the 1,697th prime: 4,359 digits, 49.2s
+42737, the 4,469th prime: 12,865 digits, 3 minutes and 39s

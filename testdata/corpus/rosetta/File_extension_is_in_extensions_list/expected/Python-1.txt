@@ -1,0 +1,10 @@
+Check for a specific set of file extensions:
+
+         MyData.a## -> .a##
+      MyData.tar.Gz -> .gz
+        MyData.gzip -> n/a
+   MyData.7z.backup -> n/a
+          MyData... -> n/a
+             MyData -> n/a
+MyData_v1.0.tar.bz2 -> .tar.bz2
+    MyData_v1.0.bz2 -> n/a

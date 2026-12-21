@@ -1,0 +1,8 @@
+{
+ "task": "Continued fraction convergents",
+ "url": "https://rosettacode.org/wiki/Continued_fraction_convergents",
+ "name": "continued-fraction-convergents",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

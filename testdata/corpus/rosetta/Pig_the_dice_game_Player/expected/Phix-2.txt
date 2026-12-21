@@ -1,0 +1,4 @@
+strategy 1: 3053 wins
+strategy 2: 2293 wins
+strategy 3: 3170 wins
+strategy 4: 3457 wins

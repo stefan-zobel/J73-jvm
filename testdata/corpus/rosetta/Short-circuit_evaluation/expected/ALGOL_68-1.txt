@@ -1,0 +1,8 @@
+a=T, T ORELSE F = T
+a=T, T ORELSE T = T
+a=F, F ANDTHEN F = F
+a=F, F ANDTHEN T = F
+a=F, b=F, F ORELSE F = F
+a=F, b=T, F ORELSE T = T
+a=T, b=F, T ANDTHEN F = F
+a=T, b=T, T ANDTHEN T = T

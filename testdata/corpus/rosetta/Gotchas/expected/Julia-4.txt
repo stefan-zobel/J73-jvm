@@ -1,0 +1,8 @@
+struct S
+    x::Int
+    a::Vector{Int}
+end
+
+s = S(5, [3, 6])
+s.x = 2 # ERROR
+s.a[1] = 2 # Not an error!

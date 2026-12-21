@@ -1,0 +1,9 @@
+>./dutch_national_flag 5
+Original Order: RED, RED, BLUE, RED, BLUE
+After Sorting:  RED, RED, RED, BLUE, BLUE
+>./dutch_national_flag 5
+Original Order: BLUE, RED, RED, WHITE, RED
+After Sorting:  RED, RED, RED, WHITE, BLUE
+>./dutch_national_flag 7
+Original Order: WHITE, WHITE, BLUE, WHITE, BLUE, BLUE, WHITE
+After Sorting:  WHITE, WHITE, WHITE, WHITE, BLUE, BLUE, BLUE

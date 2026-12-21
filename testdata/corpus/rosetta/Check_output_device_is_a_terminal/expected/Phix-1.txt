@@ -1,0 +1,11 @@
+C:\Program Files (x86)\Phix>p test
+stdin:true, stdout:true, stderr:true
+
+C:\Program Files (x86)\Phix>p test > test.txt; type test.txt
+stdin:true, stdout:false, stderr:true
+
+C:\Program Files (x86)\Phix>p test 2> test.txt
+stdin:true, stdout:true, stderr:false
+
+C:\Program Files (x86)\Phix>type test.txt | p test
+stdin:false, stdout:true, stderr:true

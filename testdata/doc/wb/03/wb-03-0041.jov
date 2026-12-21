@@ -1,0 +1,3 @@
+FOR ALPHA  :  1  BY  1  WHILE  ALPHA  <  =  10;
+
+      SUM = SUM + 1;

@@ -1,0 +1,10 @@
+{
+ "task": "Longest common substring",
+ "url": "https://rosettacode.org/wiki/Longest_common_substring",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Longest_common_substring/a68/longest-common-substring",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

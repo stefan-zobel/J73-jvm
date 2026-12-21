@@ -1,0 +1,2 @@
+Can't contact line printer on /dev/lp0
+Trying to use lpr(1)

@@ -1,0 +1,42 @@
+julia> q = Queue()
+Queue{Any}(Any[])
+
+julia> isempty(q)
+true
+
+julia> push!(q, 1)
+Queue{Any}(Any[1])
+
+julia> isempty(q)
+false
+
+julia> push!(q, "two")
+Queue{Any}(Any["two",1])
+
+julia> push!(q, 3.0)
+Queue{Any}(Any[3.0,"two",1])
+
+julia> push!(q, false)
+Queue{Any}(Any[false,3.0,"two",1])
+
+julia> pop!(q)
+1
+
+julia> pop!(q)
+"two"
+
+julia> pop!(q)
+3.0
+
+julia> pop!(q)
+false
+
+julia> pop!(q)
+ERROR: queue must be non-empty
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:33
+ [2] pop!(q::Queue{Any})
+   @ Main /tmp/cmdline_1648668849_nacnudus/lines.jl:3
+ [3] top-level scope
+   @ REPL[11]:1

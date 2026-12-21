@@ -1,0 +1,91 @@
+START !COMPOOL ('J73IO');
+PROGRAM ROMANDECODE;
+BEGIN
+  TABLE TESTS (0:4);
+    ITEM TEST C 10 = 'MCMXC', 'mdclxvi', 'MmViI', 'mmXXi', 'INVALID';
+  ITEM VALUE S 31;
+
+  FOR I : 0 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTA(SYSOUT, TEST(I), 0);
+    PUTA(SYSOUT, ': ', 2);
+    "An invalid digit executes an ABORT statement, which continues"
+    "at the statement named in the abort phrase."
+    DECODE(TEST(I), STRLEN(TEST(I)) : VALUE) ABORT INVALID;
+    PUTI(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+    GOTO NEXTTEST;
+  INVALID:
+    PUTA(SYSOUT, 'not a valid Roman numeral!', 0);
+    ENDREC(SYSOUT);
+  NEXTTEST:
+    END
+
+  "The number of characters of TEXT without its trailing blanks."
+  PROC STRLEN (TEXT) S 15;
+    BEGIN
+    ITEM TEXT C 10;
+    ITEM SIZE S 15;
+    SIZE = 10;
+    WHILE SIZE > 0 AND BYTE(TEXT, SIZE - 1, 1) = ' ';
+      SIZE = SIZE - 1;
+    STRLEN = SIZE;
+    END
+
+  "The value of a Roman digit; aborts if CH is not one."
+  PROC DIGITVALUE (CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    ITEM LOWER C 1;
+    LOWER = CH;
+    IF LOWER < 'a';
+      LOWER = CHR(CODE(LOWER) + 32);
+    IF LOWER = 'm';
+      DIGITVALUE = 1000;
+    ELSE IF LOWER = 'd';
+      DIGITVALUE = 500;
+    ELSE IF LOWER = 'c';
+      DIGITVALUE = 100;
+    ELSE IF LOWER = 'l';
+      DIGITVALUE = 50;
+    ELSE IF LOWER = 'x';
+      DIGITVALUE = 10;
+    ELSE IF LOWER = 'v';
+      DIGITVALUE = 5;
+    ELSE IF LOWER = 'i';
+      DIGITVALUE = 1;
+    ELSE
+      ABORT;
+    END
+
+  "Decode the Roman numeral in the first LEN characters of TEXT."
+  PROC DECODE (TEXT, LEN : ACC);
+    BEGIN
+    ITEM TEXT C 10;
+    ITEM LEN S 15;
+    ITEM ACC S 31;
+    ITEM DIGIT S 15;
+    ACC = 0;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      DIGIT = DIGITVALUE(BYTE(TEXT, I, 1));
+      IF I < LEN - 1 AND DIGIT < DIGITVALUE(BYTE(TEXT, I + 1, 1));
+        ACC = ACC - DIGIT;
+      ELSE
+        ACC = ACC + DIGIT;
+      END
+    END
+
+  PROC CODE (CH) U 8;
+    BEGIN
+    ITEM CH C 1;
+    CODE = (* U 8 *)((* B 8 *)(CH));
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

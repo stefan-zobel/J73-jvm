@@ -1,0 +1,10 @@
+{
+ "task": "Best shuffle",
+ "url": "https://rosettacode.org/wiki/Best_shuffle",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Best_shuffle/a68/best-shuffle",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. A string is a character item with its length"
+}

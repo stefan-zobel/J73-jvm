@@ -1,0 +1,9 @@
+CASE  case-selector ;
+
+      BEGIN
+
+      [default option]
+
+      case option ...
+
+      END

@@ -1,0 +1,12 @@
+PROC RANGE (VELOCITY,L1, L2) S;
+      BEGIN
+      ITEM VELOCITY S;
+      LABEL L1, L2;
+      RANGE = 0;
+      CASE VELOCITY;
+            BEGIN
+            (DEFAULT) : GOTO L1;
+            (0 : 100) : RANGE = VELOCITY;
+            (101 : 199) : GOTO L2;
+            END
+      END

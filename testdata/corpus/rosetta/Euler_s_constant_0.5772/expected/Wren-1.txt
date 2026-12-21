@@ -1,0 +1,25 @@
+From the definition, err. 3e-10
+Hn    6.56992969117651
+gamma 0.57721566457657
+k = 400
+
+Sweeney, 1963, err. idem
+gamma 0.57721566456363
+k = 68
+
+Bailey, 1988
+gamma 0.57721566490154
+k = 89
+
+Brent-McMillan, 1980
+gamma 0.57721566490153
+k = 40
+
+How Euler did it in 1735
+Hn    2.92896825396825
+  -ln 0.62638316097421
+err  -0.04916749607268
+gamma 0.57721566490153
+k = 17
+
+C = 0.57721566490153286...

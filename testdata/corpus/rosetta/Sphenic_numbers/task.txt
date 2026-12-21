@@ -1,0 +1,2 @@
+Sphenic numbers
+https://rosettacode.org/wiki/Sphenic_numbers

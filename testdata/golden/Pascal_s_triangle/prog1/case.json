@@ -1,0 +1,10 @@
+{
+ "task": "Pascal's triangle",
+ "url": "https://rosettacode.org/wiki/Pascal's_triangle",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Pascal_s_triangle/a68/pascals-triangle",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The row is formed in place from the one before instead of by adding shifted rows"
+}

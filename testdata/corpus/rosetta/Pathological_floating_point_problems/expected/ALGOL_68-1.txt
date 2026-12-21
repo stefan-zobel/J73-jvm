@@ -1,0 +1,26 @@
+Approximate sizes of real numbers available: REAL: 15, LONG REAL: 32, default for LONG LONG REAL: 63
+
+  32 digit REAL numbers
+n =  +3    18.5000000000000000
+n =  +4     9.3783783783783784
+n =  +5     7.8011527377521614
+n =  +6     7.1544144809752494
+n =  +7     6.8067847369236330
+n =  +8     6.5926327687044384
+n = +20     6.0435521101893742
+n = +30     6.1745514430406025
+n = +40    99.9999999680318224
+n = +50   100.0000000000000000
+n = 100   100.0000000000000000
+  63 digit REAL numbers
+n = 100   100.0000000000000000
+
+standard precision REAL numbers...
+           initial chaotic balance:     1.7182818284590400
+           25 year chaotic balance: -2242373258.5701500000
+double precision LONG REAL numbers...
+           initial chaotic balance:     1.7182818284590452
+           25 year chaotic balance:     0.0399387268284925
+        63 digit LONG LONG REAL numbers...
+           initial chaotic balance:     1.7182818284590452
+           25 year chaotic balance:     0.0399387296732302

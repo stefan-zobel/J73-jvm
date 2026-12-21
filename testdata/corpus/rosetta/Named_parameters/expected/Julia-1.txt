@@ -1,0 +1,9 @@
+julia> surround("♡", border = :round)
+╭─╮
+│♡│
+╰─╯
+
+julia> surround("Julia", padding = 1, border = :double)
+╔═══════╗
+║ Julia ║
+╚═══════╝

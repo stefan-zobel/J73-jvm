@@ -1,0 +1,31 @@
+ 1: 1.0
+ 2: 1.5
+ 3: 1.833333333333333
+ 4: 2.083333333333333
+ 5: 2.283333333333333
+ 6: 2.45
+ 7: 2.592857142857143
+ 8: 2.717857142857143
+ 9: 2.828968253968254
+10: 2.928968253968254
+11: 3.019877344877345
+12: 3.103210678210678
+13: 3.180133755133755
+14: 3.251562326562327
+15: 3.318228993228994
+16: 3.380728993228994
+17: 3.439552522640758
+18: 3.495108078196314
+19: 3.547739657143682
+20: 3.597739657143682
+
+Index of the first term greater than  1: 2
+Index of the first term greater than  2: 4
+Index of the first term greater than  3: 11
+Index of the first term greater than  4: 31
+Index of the first term greater than  5: 83
+Index of the first term greater than  6: 227
+Index of the first term greater than  7: 616
+Index of the first term greater than  8: 1674
+Index of the first term greater than  9: 4550
+Index of the first term greater than 10: 12367

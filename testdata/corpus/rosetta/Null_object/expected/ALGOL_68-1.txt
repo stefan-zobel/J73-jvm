@@ -1,0 +1,6 @@
+no result :=: NIL
+result :/=: NIL
+no result IS NIL
+result ISNT NIL
+The address of var ISNT NIL
+The address of var IS REF STRING(NIL)

@@ -1,0 +1,14 @@
+{} -> {Dict{String, Any}("abc" => ["is", "a"], "wiki" => Dict("links" => ["https://rosettacode.org/wiki/Rosetta_Code", "https://discord.com/channels/1011262808001880065"]), " " => "Code", "i~j" => "site", "def" => Dict("" 
+=> "programming"), "" => "Rosetta", "g/h" => "chrestomathy")}
+{/} -> {Rosetta}
+{/ } -> {Code}
+{/abc} -> {["is", "a"]}
+{/def/} -> {programming}
+{/g~1h} -> {chrestomathy}
+{/i~0j} -> {site}
+{/wiki/links/0} -> {https://rosettacode.org/wiki/Rosetta_Code}
+{/wiki/links/1} -> {https://discord.com/channels/1011262808001880065}
+Error: /wiki/links/2 does not exist: BoundsError(["https://rosettacode.org/wiki/Rosetta_Code", "https://discord.com/channels/1011262808001880065"], (3,))
+Error: /wiki/name does not exist: KeyError("name")
+Error: /no/such/thing does not exist: KeyError("no")
+Error: bad/pointer does not exist: ErrorException("Non-empty JSON pointers must begin with /")

@@ -1,0 +1,41 @@
+5 x 5 board, number of queens 4
+W ◦ W ◦ •
+◦ • ◦ • B
+W ◦ W ◦ •
+◦ • ◦ • B
+• B • B •
+
+5 x 5 board, 5 queens has no solution
+
+6 x 6 board, number of queens 5
+W W W ◦ • ◦
+◦ • ◦ • B B
+• ◦ W ◦ • ◦
+W • ◦ • ◦ •
+• ◦ • B • ◦
+◦ • ◦ B B •
+
+6 x 6 board, 6 queens has no solution
+
+7 x 7 board, number of queens 7
+W W W ◦ • ◦ •
+◦ W W • ◦ • ◦
+• ◦ • ◦ • B B
+◦ • ◦ • ◦ • B
+W W • ◦ • ◦ •
+◦ • ◦ B B • ◦
+• ◦ • ◦ B B •
+
+7 x 7 board, 8 queens has no solution
+
+8 x 8 board, number of queens 9
+W W W ◦ • ◦ • ◦
+W W W W ◦ • ◦ •
+• ◦ • ◦ • B B B
+◦ • ◦ • ◦ • B B
+• ◦ • ◦ • ◦ • B
+W W ◦ • ◦ • ◦ •
+• ◦ • ◦ B ◦ • ◦
+◦ • ◦ • B B ◦ •
+
+8 x 8 board, 10 queens has no solution

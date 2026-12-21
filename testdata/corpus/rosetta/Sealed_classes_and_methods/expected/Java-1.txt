@@ -1,0 +1,6 @@
+Donald is watching the movie
+Donald is eating popcorn
+Lisa is watching the movie
+Lisa is eating too much popcorn
+Fred, you are too young to watch the movie.
+Fred is eating too much popcorn

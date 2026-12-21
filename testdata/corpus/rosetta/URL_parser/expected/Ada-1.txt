@@ -1,0 +1,96 @@
+Parsing foo://example.com:8042/over/there?name=ferret#nose
+  Scheme:    foo
+  Domain:    example.com
+  Port:      8042
+  Path:      /over/
+  File:      there
+  Query:     name=ferret
+  Fragment:  #nose
+  Parameters:
+    name    'ferret'
+
+Parsing urn:example:animal:ferret:nose
+  Scheme:    urn
+  File:      example:animal:ferret:nose
+
+Parsing jdbc:mysql://test_user:ouupppssss@localhost:3306/sakila?profileSQL=true
+  Scheme:    jdbc
+  Path:      mysql://test_user:ouupppssss@localhost:3306/
+  File:      sakila
+  Query:     profileSQL=true
+  Parameters:
+    profileSQL    'true'
+
+Parsing ftp://ftp.is.co.za/rfc/rfc1808.txt
+  Scheme:    ftp
+  Domain:    ftp.is.co.za
+  Port:      21
+  Path:      /rfc/
+  File:      rfc1808.txt
+
+Parsing http://www.ietf.org/rfc/rfc2396.txt#header1
+  Scheme:    http
+  Domain:    www.ietf.org
+  Port:      80
+  Path:      /rfc/
+  File:      rfc2396.txt
+  Fragment:  #header1
+
+Parsing ldap://[2001:db8::7]/c=GB?objectClass=one&objectClass=two
+  Scheme:    ldap
+  Domain:    2001:db8::7
+  Path:      /
+  File:      c=GB
+  Query:     objectClass=one&objectClass=two
+  Parameters:
+    objectClass    'one'
+    objectClass    'two'
+
+Parsing mailto:John.Doe@example.com
+  Scheme:    mailto
+  File:      John.Doe@example.com
+
+Parsing news:comp.infosystems.www.servers.unix
+  Scheme:    news
+  File:      comp.infosystems.www.servers.unix
+
+Parsing tel:+1-816-555-1212
+  Scheme:    tel
+  File:       1-816-555-1212
+
+Parsing telnet://192.0.2.16:80/
+  Scheme:    telnet
+  Domain:    192.0.2.16
+  Port:      80
+  Path:      /
+
+Parsing urn:oasis:names:specification:docbook:dtd:xml:4.1.2
+  Scheme:    urn
+  File:      oasis:names:specification:docbook:dtd:xml:4.1.2
+
+Parsing ssh://alice@example.com
+  Scheme:    ssh
+  Domain:    alice@example.com
+  Path:      /
+
+Parsing https://bob:pass@example.com/place
+  Scheme:    https
+  Domain:    example.com
+  Port:      443
+  Path:      /
+  File:      place
+  User:      bob
+  Password:  pass
+
+Parsing http://example.com/?a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64
+  Scheme:    http
+  Domain:    example.com
+  Port:      80
+  Path:      /
+  Query:     a=1&b=2%202&c=3&c=4&d=encoded
+  Parameters:
+    a    '1'
+    b    '2 2'
+    c    '3'
+    c    '4'
+    d    'encoded'

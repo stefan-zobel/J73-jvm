@@ -1,0 +1,2 @@
+Found 158 semordnilap words:
+[('damon', 'nomad'), ('lager', 'regal'), ('leper', 'repel'), ('lever', 'revel'), ('kramer', 'remark')]

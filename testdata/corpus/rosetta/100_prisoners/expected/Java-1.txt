@@ -1,0 +1,3 @@
+# of executions: 100000
+Optimal play success rate: 31.343000%
+Random play success rate: 0.000000%

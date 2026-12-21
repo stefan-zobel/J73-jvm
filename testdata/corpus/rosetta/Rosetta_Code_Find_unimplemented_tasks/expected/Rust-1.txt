@@ -1,0 +1,345 @@
+  2973 Active Directory/Search for a user
+  2135 Add a variable to a class instance at runtime
+ 22638 Bioinformatics/Sequence mutation
+ 23073 Biorhythms
+  3219 Bitmap/Bézier curves/Cubic
+  3213 Bitmap/Bézier curves/Quadratic
+  3226 Bitmap/Histogram
+  3218 Bitmap/Midpoint circle algorithm
+  3217 Bitmap/PPM conversion through a pipe
+  3225 Bitmap/Read a PPM file
+  3246 Bitmap/Read an image through a pipe
+ 10244 Break OO privacy
+  7508 Bulls and cows/Player
+  9832 Calendar - for "REAL" programmers
+ 11471 Canny edge detector
+  5279 Catmull–Clark subdivision surface
+ 12552 Check Machin-like formulas
+ 22349 Chernick's Carmichael numbers
+ 22212 Chowla numbers
+ 23287 Cistercian numerals
+  4268 Color of a screen pixel
+ 10293 Color quantization
+  9749 Colour pinstripe/Display
+  9748 Colour pinstripe/Printer
+ 13300 Combinations and permutations
+ 17481 Commatizing numbers
+  2438 Compare sorting algorithms' performance
+ 21167 Compiler/AST interpreter
+ 21169 Compiler/code generator
+ 21046 Compiler/lexical analyzer
+ 21137 Compiler/syntax analyzer
+ 21170 Compiler/virtual machine interpreter
+ 22714 Cyclotomic polynomial
+ 22500 De Bruijn sequences
+  9404 Death Star
+  6107 Deconvolution/1D
+  6110 Deconvolution/2D+
+ 14060 Deming's Funnel
+ 21228 Determine if two triangles overlap
+ 17509 Digital root/Multiplicative digital root
+  9965 Dinesman's multiple-dwelling problem
+ 22595 Display an outline as a nested table
+  2102 Distributed programming
+ 21206 Diversity prediction theorem
+  3273 Doubly-linked list/Definition
+  4888 Doubly-linked list/Traversal
+  8974 Draw a cuboid
+ 19095 Draw a rotating cube
+  4297 Dynamic variable names
+ 21942 EKG sequence convergence
+ 22189 Eban numbers
+ 21218 Eertree
+ 17421 Elementary cellular automaton/Infinite length
+ 22032 Elliptic Curve Digital Signature Algorithm
+ 12635 Elliptic curve arithmetic
+  9371 Executable library
+  2843 Execute SNUSP
+ 23157 Exponentiation with infix operators in (or operating on) the base
+ 22649 Faces from a mesh
+ 22098 Factorial base numbers indexing permutations of a collection
+ 22459 Factorions
+ 19860 Faulhaber's formula
+ 21408 Faulhaber's triangle
+ 21786 Feigenbaum constant calculation
+ 12308 Find largest left truncatable prime in a given base
+ 17454 Find palindromic numbers in both binary and ternary bases
+  9996 First class environments
+ 22334 First perfect square in base n with n unique digits
+ 22699 First power of 2 that has leading decimal digits of 12
+  1788 Flow-control structures
+  2783 Formal power series
+  2420 Forward difference
+ 22506 Fraction reduction
+ 17107 Fractran
+ 21109 French Republican calendar
+ 10768 Function frequency
+ 10110 Function prototype
+ 19505 Functional coverage tree
+  8058 GUI component interaction
+  8059 GUI enabling/disabling of controls
+  8843 GUI/Maximum window dimensions
+  9552 Galton box animation
+  3996 Gamma function
+ 22619 Gapful numbers
+ 21753 Gauss-Jordan matrix inversion
+  4996 Go Fish
+ 22793 Graph colouring
+  3224 Grayscale image
+  9751 Greyscale bars/Display
+  4291 HTTPS/Client-authenticated
+ 10707 Hofstadter Figure-Figure sequences
+  6245 Hofstadter-Conway $10,000 sequence
+  7622 Holidays related to Easter
+  9782 Honeycombs
+  7588 Horizontal sundial calculations
+  5346 Hough transform
+ 22492 Humble numbers
+ 17428 Idiomatically determine all the characters that can be used for symbols
+  3228 Image convolution
+  8370 Image noise
+ 21308 Imaginary base numbers
+ 17613 Index finite lists of positive integers
+ 22565 Intersecting number wheels
+  1998 Introspection
+  9828 Inverted syntax
+ 23001 Isqrt (integer square root) of X
+  9763 Joystick position
+  9722 Jump anywhere
+  9891 Kaprekar numbers
+  8432 Keyboard input/Flush the keyboard buffer
+  8434 Keyboard input/Keypress check
+  4263 Keyboard macros
+  6046 Knapsack problem/Bounded
+  3196 Knapsack problem/Unbounded
+ 19210 Knuth's power tree
+ 21302 Kosaraju
+ 22467 Lah numbers
+ 21584 Largest number divisible by its digits
+ 22424 Latin Squares in reduced form
+ 22003 Law of cosines - triples
+ 19103 List rooted trees
+  2228 Literals/String
+ 22821 Long literals, with continuations
+  3851 Long multiplication
+ 21733 Loops/Increment loop index within loop body
+ 21990 Loops/With multiple ranges
+ 21994 Loops/Wrong ranges
+ 17325 Lucky and even lucky numbers
+ 22107 Matrix digital rain
+  3230 Median filter
+  1991 Memory layout of a data structure
+ 23353 Merge and aggregate datasets
+ 22710 Mertens function
+ 22608 Metallic ratios
+ 10462 Metronome
+ 22215 Mian-Chowla sequence
+ 22664 Minimal steps down to 1
+ 23296 Minkowski question-mark function
+ 23539 Modified random distribution
+ 12952 Modular arithmetic
+ 20014 Monads/List monad
+ 20016 Monads/Maybe monad
+ 20022 Monads/Writer monad
+ 18481 Multi-dimensional array
+ 12576 Multifactorial
+  4456 Multiple regression
+  2400 Multiplicative order
+  9299 Multisplit
+ 13149 Musical scale
+  4451 Named parameters
+  9454 Natural sorting
+ 12953 Nautical bell
+ 21855 Nested templated data
+  2778 Non-continuous subsequences
+ 23075 Non-transitive dice
+ 16746 Nonogram solver
+ 10185 Numeric error propagation
+ 22048 Numerical and alphabetical suffixes
+  9805 Numerical integration/Gauss-Legendre Quadrature
+ 10147 OLE automation
+ 10773 Odd word problem
+ 18243 One-time pad
+ 11982 OpenWebNet password
+ 12237 Operator precedence
+ 17599 Order disjoint list items
+  9223 Ordered partitions
+ 23454 P-Adic numbers, basic
+ 23470 P-Adic square roots
+ 21652 P-value correction
+ 23570 Padovan n-step number sequences
+ 23149 Pancake numbers
+ 10974 Paraffins
+  4878 Parametrized SQL statement
+ 10993 Parsing/RPN to infix conversion
+  9391 Partial function application
+ 19012 Pascal matrix generation
+  2770 Pascal's triangle/Puzzle
+ 20044 Pathological floating point problems
+ 22237 Peaceful chess queen armies
+ 22161 Pell's equation
+ 19037 Pentagram
+ 15821 Percolation/Bond percolation
+ 15850 Percolation/Mean cluster density
+ 15846 Percolation/Mean run density
+ 15836 Percolation/Site percolation
+ 22093 Perfect totient numbers
+ 12099 Permutations by swapping
+  9631 Permutations/Derangements
+ 12454 Permutations/Rank of a permutation
+ 22476 Pierpont primes
+ 12298 Pig the dice game/Player
+  9745 Pinstripe/Display
+  9746 Pinstripe/Printer
+  4366 Play recorded sounds
+ 13455 Playfair cipher
+  2435 Plot coordinate pairs
+  1784 Pointers and references
+  3094 Polymorphic copy
+  1968 Polymorphism
+  4397 Polynomial long division
+  2436 Polynomial regression
+ 20435 Polyspiral
+ 10639 Pragmatic directives
+ 22678 Primality by Wilson's theorem
+ 18777 Primes - allocate descendants to their ancestors
+  7941 Problem of Apollonius
+ 23045 Pseudo-random numbers/Combined recursive generator MRG32k3a
+ 23039 Pseudo-random numbers/PCG32
+ 23038 Pseudo-random numbers/Xorshift star
+ 10734 Pythagoras tree
+  9939 QR decomposition
+ 22293 Ramanujan's constant
+ 22365 Random Latin squares
+ 23477 Random sentence from book
+ 17751 Ranking methods
+  5179 Rate counter
+ 21939 Recaman's sequence
+  9054 Record sound
+ 21019 Reflection/Get source
+ 21022 Reflection/List methods
+ 21023 Reflection/List properties
+  3559 Rendezvous
+ 10354 Resistor mesh
+  4317 Respond to an unknown method call
+ 21365 Retrieve and search chat history
+  3149 Roots of a quadratic function
+  3357 Rosetta Code/Find unimplemented tasks
+ 21688 Rosetta Code/Rank languages by number of users
+  3315 Rosetta Code/Rank languages by popularity
+  3557 Runtime evaluation
+  3556 Runtime evaluation/In an environment
+  1678 SOAP
+  1912 SQL-based authentication
+  4723 Safe addition
+ 22006 Safe primes and unsafe primes
+ 19083 Sailors, coconuts and a monkey problem
+ 12228 Same fringe
+  4362 Scope modifiers
+ 12940 Scope/Function names and labels
+ 23112 Self numbers
+ 10406 Send an unknown method call
+  4467 Send email
+ 19255 Sequence of primorial primes
+ 22268 Sequence: nth number with exactly n divisors
+ 22259 Sequence: smallest number greater than previous term with exactly n divisors
+ 11690 Set consolidation
+ 10590 Set of real numbers
+ 12906 Set puzzle
+  4679 Seven-sided dice from five-sided dice
+ 21557 Shoelace formula for polygonal area
+ 12961 Shortest common supersequence
+ 10750 Simple database
+  2501 Singleton
+  9801 Sokoban
+ 17663 Solve a Holy Knight's tour
+ 17657 Solve a Hopido puzzle
+ 17656 Solve a Numbrix puzzle
+ 18017 Solve the no connection puzzle
+ 23050 Sort an outline at every level
+  8099 Sorting algorithms/Bead sort
+ 15995 Sorting algorithms/Patience sort
+  2853 Sorting algorithms/Permutation sort
+  9526 Sorting algorithms/Strand sort
+  4966 Soundex
+  2227 Special characters
+  9850 Special variables
+  9468 Speech synthesis
+ 23564 Square Form Factorization
+  7892 Stable marriage problem
+  4197 Stack traces
+  4924 Stair-climbing puzzle
+ 10077 Start from a main routine
+ 10410 State name puzzle
+ 10159 Statistics/Normal distribution
+  5219 Stem-and-leaf plot
+ 18358 Stern-Brocot sequence
+ 22465 Stirling numbers of the first kind
+ 22466 Stirling numbers of the second kind
+  9882 Straddling checkerboard
+ 20956 Stream merge
+  8644 Strip block comments
+  9875 Strip control codes and extended characters from a string
+ 22088 Strong and weak primes
+ 19060 Subleq
+ 19649 Substitution cipher
+ 10198 Subtractive generator
+ 22295 Successive prime differences
+ 22055 Suffixation of decimal numbers
+ 19053 Sum and product puzzle
+ 21263 Sum to 100
+ 10366 Summarize and say sequence
+ 21914 Sunflower fractal
+ 19672 Superellipse
+ 18234 Superpermutation minimisation
+  1676 Table creation/Postal addresses
+ 23375 Tau function
+ 10052 Terminal control/Cursor movement
+  8413 Terminal control/Cursor positioning
+  8423 Terminal control/Dimensions
+  8596 Terminal control/Display an extended character
+  8595 Terminal control/Hiding the cursor
+  8597 Terminal control/Inverse video
+  8418 Terminal control/Positional read
+  9380 Terminal control/Preserve screen
+ 10505 Terminal control/Unicode output
+ 17719 Test integerness
+  3104 Text processing/1
+  3111 Text processing/2
+ 21761 The Name Game
+ 20692 Tonelli-Shanks algorithm
+ 12844 Topic variable
+ 12627 Topswops
+ 12310 Total circles area
+ 22586 Tree datastructures
+ 23450 Tree from nesting levels
+ 12318 Twelve statements
+ 22636 UPC
+ 23467 Untouchable numbers
+  9733 Update a configuration file
+  4482 User input/Graphical
+  9349 Van der Corput sequence
+  1986 Variable size/Set
+  8488 Variable-length quantity
+  4470 Variables
+  2868 Variadic function
+  4688 Verify distribution uniformity/Chi-squared test
+  4680 Verify distribution uniformity/Naive
+  9889 Video display modes
+ 16103 Vogel's approximation method
+ 22228 Weird numbers
+  3109 Window creation/X11
+  4266 Window management
+ 20673 Word search
+ 22991 Word wheel
+ 17721 World Cup group stage
+  2433 Write float arrays to a text file
+  1760 XML/DOM serialization
+  1643 XML/XPath
+  3998 Xiaolin Wu's line algorithm
+  4124 Yahoo! search interface
+  9410 Yin and yang
+ 10989 Zebra puzzle
+ 12489 Zeckendorf arithmetic
+ 12371 Zeckendorf number representation
+ 16497 Zhang-Suen thinning algorithm

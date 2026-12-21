@@ -1,0 +1,10 @@
+{
+ "task": "Rainbow",
+ "url": "https://rosettacode.org/wiki/Rainbow",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Rainbow/a68/rainbow",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. A quote inside a character literal is written twice (8.3.4)"
+}

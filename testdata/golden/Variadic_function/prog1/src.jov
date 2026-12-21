@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM VARIADIC;
+BEGIN
+  "J73 has no variable argument lists: the arguments are the entries of a table, and the formal
+   table has a * dimension, so it takes any number of entries (2.1.2.1, 6.3.12). An entry is a
+   tagged union: the items after the tag share their words (2.1.2.4)."
+  TABLE ARGS (1:6) W 5;
+    BEGIN
+    ITEM TAG STATUS (V(TEXT), V(NUM), V(NEWLINE), V(EMPTY)) POS(0, 0);
+    ITEM SV C 8 POS(0, 1);
+    ITEM IV S 15 POS(0, 1);
+    END
+  TAG(1) = V(TEXT); SV(1) = 'Mary';
+  TAG(2) = V(TEXT); SV(2) = 'had';
+  TAG(3) = V(NUM); IV(3) = 1;
+  TAG(4) = V(TEXT); SV(4) = 'little';
+  TAG(5) = V(EMPTY);
+  TAG(6) = V(NEWLINE);
+  PRINTSTRINT(ARGS);
+
+  PROC PRINTSTRINT(ARGV);
+    BEGIN
+    TABLE ARGV (*) W 5;
+      BEGIN
+      ITEM TAG STATUS (V(TEXT), V(NUM), V(NEWLINE), V(EMPTY)) POS(0, 0);
+      ITEM SV C 8 POS(0, 1);
+      ITEM IV S 15 POS(0, 1);
+      END
+    FOR I : 0 BY 1 WHILE I < NENT(ARGV);
+      BEGIN
+      CASE TAG(I);
+        BEGIN
+        (V(TEXT)): PUTA(SYSOUT, SV(I), 0);
+        (V(NUM)): PUTI(SYSOUT, IV(I), 0);
+        (V(NEWLINE)): ENDREC(SYSOUT);
+        (V(EMPTY)): PUTA(SYSOUT, '*', 1);
+        END
+      IF I < NENT(ARGV) - 1;
+        PUTX(SYSOUT, 1);
+      END
+    END
+END
+TERM

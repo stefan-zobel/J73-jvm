@@ -1,0 +1,10 @@
+{
+ "task": "Frobenius numbers",
+ "url": "https://rosettacode.org/wiki/Frobenius_numbers",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Frobenius_numbers/a68/frobenius-numbers",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The sieve table is reused for the list of primes, as in the ALGOL 68 program"
+}

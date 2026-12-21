@@ -1,0 +1,6 @@
+$cargo run 5598
+solutions for 5, 5, 9, 8
+(((5 x 5) - 9) + 8)
+(((5 x 5) + 8) - 9)
+(((8 - 5) x 5) + 9)
+3 solutions found

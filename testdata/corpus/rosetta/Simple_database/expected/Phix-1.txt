@@ -1,0 +1,24 @@
+C:\Program Files (x86)\Phix>p demo\rosetta\simple_db
+p demo\rosetta\Simple_db                    -- interactive mode, commands as below
+p demo\rosetta\Simple_db add name [cat]     -- add entry
+p demo\rosetta\Simple_db last [cat]         -- show last entry [in specified category]
+p demo\rosetta\Simple_db sort               -- show full list sorted by date
+>sort
+fred,none,2016/07/25 12:30pm
+cliff,none,2016/07/25 12:31pm
+barney,none,2016/07/25 12:32pm
+one,two,2016/07/25 12:33pm
+>add three four
+>sort
+fred,none,2016/07/25 12:30pm
+cliff,none,2016/07/25 12:31pm
+barney,none,2016/07/25 12:32pm
+one,two,2016/07/25 12:33pm
+three,four,2016/07/25 12:39pm
+>last
+three,four,2016/07/25 12:39pm
+>last one
+<no entries for that category>
+>last two
+one,two,2016/07/25 12:33pm
+>

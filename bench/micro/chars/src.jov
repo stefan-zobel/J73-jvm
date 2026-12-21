@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM CHARSB;
+BEGIN
+  ITEM NN S 31;
+  ITEM TEXT C 10;
+  ITEM VV S 31;
+  ITEM LEN S 31;
+  ITEM PALS S 31 = 0;
+  ITEM OK B 1;
+  NN = ARGN(2000000);
+  FOR I : 1 BY 1 WHILE I <= NN;
+    BEGIN
+    VV = I;
+    LEN = 0;
+    WHILE VV > 0;
+      BEGIN
+      BYTE(TEXT, LEN, 1) = (* C 1 *)((* B 8 *)(48 + VV MOD 10));
+      VV = VV / 10;
+      LEN = LEN + 1;
+      END
+    OK = TRUE;
+    FOR K : 0 BY 1 WHILE K < LEN / 2 AND OK;
+      IF (* C 1 *)(BYTE(TEXT, K, 1)) <> (* C 1 *)(BYTE(TEXT, LEN - 1 - K, 1));
+        OK = FALSE;
+    IF OK;
+      PALS = PALS + 1;
+    END
+  PUTI(SYSOUT, PALS, 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

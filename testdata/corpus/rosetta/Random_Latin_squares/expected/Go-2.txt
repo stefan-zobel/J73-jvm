@@ -1,0 +1,31 @@
+Two randomly generated latin squares of order 5 are:
+
+2 1 3 4 0 
+4 3 0 1 2 
+1 0 2 3 4 
+0 4 1 2 3 
+3 2 4 0 1 
+
+1 2 3 4 0 
+0 3 4 2 1 
+2 4 0 1 3 
+4 0 1 3 2 
+3 1 2 0 4 
+
+Out of 1,000,000 randomly generated latin squares of order 4, 
+of which there are 576 instances ( => expected 1736 per instance),
+the following squares occurred the number of times shown:
+
+[0 1 2 3 1 0 3 2 2 3 0 1 3 2 1 0] : 1737
+[0 1 2 3 1 0 3 2 2 3 1 0 3 2 0 1] : 1736
+[0 1 2 3 1 2 3 0 2 3 0 1 3 0 1 2] : 1726
+[0 1 2 3 1 3 0 2 2 0 3 1 3 2 1 0] : 1799
+
+A randomly generated latin square of order 6 is:
+
+3 5 1 0 4 2 
+2 0 5 4 1 3 
+0 4 2 5 3 1 
+1 3 4 2 0 5 
+5 1 0 3 2 4 
+4 2 3 1 5 0 

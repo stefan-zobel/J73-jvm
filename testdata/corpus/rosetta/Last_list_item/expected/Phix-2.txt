@@ -1,0 +1,9 @@
+List: {6,81,243,14,25,49,123,69,11}, two smallest: 6 + 11 = 17
+List: {81,243,14,25,49,123,69,17}, two smallest: 14 + 17 = 31
+List: {81,243,25,49,123,69,31}, two smallest: 25 + 31 = 56
+List: {81,243,49,123,69,56}, two smallest: 49 + 56 = 105
+List: {81,243,123,69,105}, two smallest: 69 + 81 = 150
+List: {243,123,105,150}, two smallest: 105 + 123 = 228
+List: {243,150,228}, two smallest: 150 + 228 = 378
+List: {243,378}, two smallest: 243 + 378 = 621
+Last item is 621

@@ -1,0 +1,9 @@
+There are 2 pairs of twin primes under 10.
+There are 8 pairs of twin primes under 100.
+There are 35 pairs of twin primes under 1_000.
+There are 205 pairs of twin primes under 10_000.
+There are 1_224 pairs of twin primes under 100_000.
+There are 8_169 pairs of twin primes under 1_000_000.
+There are 58_980 pairs of twin primes under 10_000_000.
+There are 440_312 pairs of twin primes under 100_000_000.
+There are 3_424_506 pairs of twin primes under 1_000_000_000.

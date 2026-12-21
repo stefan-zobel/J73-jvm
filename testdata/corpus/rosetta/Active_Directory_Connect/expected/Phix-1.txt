@@ -1,0 +1,1 @@
+ldap.somewhere.com: 81 [LDAP_SERVER_DOWN]

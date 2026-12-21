@@ -1,0 +1,16 @@
+A simple string.
+A simple string including tabulation special character \t:  .
+First part of a multiple string,
+followed by second part
+and third part.
+
+A raw string containing a \.
+A string with interpolation of a constant.
+A string with interpolation of expression “2 * x + 3”: 9.
+Displaying “x” with an embedded format: 00003.
+[1, 2, 3]
+[1, 2, 3]
+[1, 2, 3]
+@[1, 2, 3]
+('a', 1, true)
+(x: 1, y: 2)

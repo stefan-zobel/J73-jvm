@@ -1,0 +1,25 @@
+The solution is:
+       A   B   C   D   E
+    W   0   0  50   0   0
+    X  10  20  20   0  10
+    Y  20   0   0  30   0
+    Z   0   0   0   0  50
+The total cost is: 3100
+Testing the Vogel's approximation method with additional data:
+The solution is:
+      D1  D2  D3  D4  D5
+   S1   1  60  68   0 332
+   S2 277   0   0   0   0
+   S3   0   0   0 116 240
+   S4   0   0   0   0 488
+   S5   0   0 393   0   0
+The total cost is: 68804
+Testing the Vogel's approximation method with shuffled additional data:
+The solution is:
+      D5  D4  D1  D3  D2
+   S3 240 116   0   0   0
+   S1 332   0   1  68  60
+   S4 488   0   0   0   0
+   S5   0   0   0 393   0
+   S2   0   0 277   0   0
+The total cost is: 68804

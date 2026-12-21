@@ -1,0 +1,17 @@
+START !COMPOOL ('J73IO');
+PROGRAM SIGNUM;
+BEGIN
+  "SGN gives -1, 0 or +1 for a negative, zero or positive argument (6.3.7)"
+  FOR X : 0 BY 1 WHILE X <= 3;
+    BEGIN
+    PUTI(SYSOUT, -X, 2);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTI(SYSOUT, SGN(-X), 2);
+    PUTA(SYSOUT, '; ', 2);
+    PUTI(SYSOUT, X, 2);
+    PUTA(SYSOUT, ' -> ', 4);
+    PUTI(SYSOUT, SGN(X), 2);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

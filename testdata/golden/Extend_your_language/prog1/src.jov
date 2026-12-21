@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM EXTEND;
+BEGIN
+  "An IF2 statement with four branches, built from a CASE statement by defines (2.4): IF2
+   selects by the two conditions, the branch names expand to case-index groups (4.4)"
+  DEFINE IF2(A, B) "CASE BOTHCODE(!A, !B);";
+  DEFINE BOTH "(1):";
+  DEFINE FIRSTONLY "(2):";
+  DEFINE SECONDONLY "(3):";
+  DEFINE NEITHER "(4):";
+  ITEM AA B 1 = TRUE;
+  ITEM BB B 1 = FALSE;
+
+  IF2(AA, BB)
+    BEGIN
+    BOTH PUTA(SYSOUT, 'both:    a and b are TRUE', 0);
+    FIRSTONLY PUTA(SYSOUT, 'first:   only a is TRUE', 0);
+    SECONDONLY PUTA(SYSOUT, 'second:  only b is TRUE', 0);
+    NEITHER PUTA(SYSOUT, 'neither: a and b are FALSE', 0);
+    END
+  ENDREC(SYSOUT);
+
+  PROC BOTHCODE(XX, YY) S 15;
+    BEGIN
+    ITEM XX B 1;
+    ITEM YY B 1;
+    IF XX AND YY;
+      BOTHCODE = 1;
+    ELSE IF XX;
+      BOTHCODE = 2;
+    ELSE IF YY;
+      BOTHCODE = 3;
+    ELSE
+      BOTHCODE = 4;
+    END
+END
+TERM

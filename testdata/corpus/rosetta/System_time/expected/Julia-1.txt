@@ -1,0 +1,2 @@
+The system time is (in ISO 8601 format):
+    2015-04-08 14:19:38 CDT

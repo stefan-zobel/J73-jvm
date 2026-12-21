@@ -1,0 +1,6 @@
+Comparing:
+ - /home/user1/tmp/coverage/test
+ - /home/user1/tmp/covert/operator
+ - /home/user1/tmp/coven/members
+for their common directory path yields:
+/home/user1/tmp

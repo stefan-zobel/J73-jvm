@@ -1,0 +1,8 @@
+{
+ "task": "Shoelace formula for polygonal area",
+ "url": "https://rosettacode.org/wiki/Shoelace_formula_for_polygonal_area",
+ "name": "shoelace-formula-for-polygonal-area",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

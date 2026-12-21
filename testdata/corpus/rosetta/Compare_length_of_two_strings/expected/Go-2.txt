@@ -1,0 +1,9 @@
+5: quick
+5: brown
+5: jumps
+4: over
+4: lazy
+3: The
+3: fox
+3: the
+3: dog

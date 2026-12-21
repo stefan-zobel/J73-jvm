@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM RMS;
+BEGIN
+  "The root mean square of the numbers 1 to 10. The square root is Newton's iteration on
+   floats, since J73 has no square root function."
+  TABLE NUMBERS (1:10) F = 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0;
+
+  PUTF(SYSOUT, ROOTMEANSQUARE(NUMBERS), 8, 5);
+  ENDREC(SYSOUT);
+
+  PROC ROOTMEANSQUARE(VALUES) F;
+  BEGIN
+    TABLE VALUES (1:10) F;
+    ITEM SUM F;
+    SUM = 0.0;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      SUM = SUM + VALUES(I) * VALUES(I);
+    ROOTMEANSQUARE = ROOT(SUM / 10.0);
+  END
+
+  "Newton's iteration from (VALUE + 1) / 2, which is not below the root."
+  PROC ROOT(VALUE) F;
+  BEGIN
+    ITEM VALUE F;
+    ITEM GUESS F;
+    GUESS = (VALUE + 1.0) / 2.0;
+    FOR K : 1 BY 1 WHILE K <= 30;
+      GUESS = (GUESS + VALUE / GUESS) / 2.0;
+    ROOT = GUESS;
+  END
+END
+TERM

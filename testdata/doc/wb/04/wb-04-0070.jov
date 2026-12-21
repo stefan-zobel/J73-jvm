@@ -1,0 +1,33 @@
+   BLOCK DATAGROUP;
+
+         BEGIN
+
+         ITEM COUNT U;
+
+         BLOCK INFO;
+
+               BEGIN
+
+               TABLE LIBRARY (1 : 10);
+
+                     BEGIN
+
+                     ITEM BOOK C 20;
+
+                     ITEM AUTHOR C 20;
+
+                     ITEM PRESENT B 1;
+
+                     END
+
+               ITEM EMPLOYEES U 20;
+
+               ITEM COST A 10, 7;
+
+               END
+
+         TABLE FACILITY (3, 4, 3);
+
+               ITEM PRICE S;
+
+         END

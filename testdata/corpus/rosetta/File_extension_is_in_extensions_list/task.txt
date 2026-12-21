@@ -1,0 +1,2 @@
+File extension is in extensions list
+https://rosettacode.org/wiki/File_extension_is_in_extensions_list

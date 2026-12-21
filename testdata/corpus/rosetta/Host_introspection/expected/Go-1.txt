@@ -1,0 +1,8 @@
+go1.3.1 freebsd amd64
+little endian
+         strconv.IntSize = 64
+32 << uint(^uint(0)>>63) = 64
+  sizeof(int)     in bits: 64
+  sizeof(uintptr) in bits: 64
+  compiled with word size: 64
+open /proc/cpuinfo: no such file or directory

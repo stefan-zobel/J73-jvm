@@ -1,0 +1,17 @@
+middle_three_digits(123) returned: Success, 123
+middle_three_digits(12345) returned: Success, 234
+middle_three_digits(1234567) returned: Success, 345
+middle_three_digits(987654321) returned: Success, 654
+middle_three_digits(10001) returned: Success, 000
+middle_three_digits(-10001) returned: Success, 000
+middle_three_digits(-123) returned: Success, 123
+middle_three_digits(-100) returned: Success, 100
+middle_three_digits(100) returned: Success, 100
+middle_three_digits(-12345) returned: Success, 234
+middle_three_digits(1) returned: Failure, Too short
+middle_three_digits(2) returned: Failure, Too short
+middle_three_digits(-1) returned: Failure, Too short
+middle_three_digits(-10) returned: Failure, Too short
+middle_three_digits(2002) returned: Failure, Even number of digits
+middle_three_digits(-2002) returned: Failure, Even number of digits
+middle_three_digits(0) returned: Failure, Too short

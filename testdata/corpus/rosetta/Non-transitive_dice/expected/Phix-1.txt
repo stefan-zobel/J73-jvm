@@ -1,0 +1,67 @@
+There are 35 possible 1..4 4-sided dice
+
+  Non_transitive length-3 combinations found: 3
+
+    D16:{1,1,4,4}
+    D88:{2,2,2,4}
+    D43:{1,3,3,3}
+    (2 rotations omitted)
+
+  More verbose comparison of last result:
+   D16 < D88, D88 < D43, D16 > D43
+
+  ====
+
+
+  Non_transitive length-4 combinations found: 4
+
+    D16:{1,1,4,4}
+    D88:{2,2,2,4}
+    D91:{2,2,3,3}
+    D43:{1,3,3,3}
+    (3 rotations omitted)
+
+  More verbose comparison of last result:
+   D16 < D88, D88 < D91, D91 < D43, D16 > D43
+
+  ====
+
+There are 924 possible 0..6 6-sided dice
+
+Efron's dice
+
+    D1601:{0,0,4,4,4,4}
+    D19837:{1,1,1,5,5,5}
+    D39249:{2,2,2,2,6,6}
+    D58825:{3,3,3,3,3,3}
+    (3 rotations omitted)
+
+   D1601 < D19837, D19837 < D39249, D39249 < D58825, D1601 > D58825
+
+  ====
+
+There are 3003 possible 1..9 6-sided dice
+
+From wp
+
+    D4121:{1,1,6,6,8,8}
+    D68121:{2,2,4,4,9,9}
+    D134521:{3,3,5,5,7,7}
+    (2 rotations omitted)
+
+   D4121 < D68121, D68121 < D134521, D4121 > D134521
+
+  ====
+
+Miwin's dice
+
+    D9945:{1,2,5,6,7,9}
+    D74825:{2,3,4,6,7,8}
+    D15705:{1,3,4,5,8,9}
+    (2 rotations omitted)
+
+   D9945 < D74825, D74825 < D15705, D9945 > D15705
+
+  ====
+
+0.2s

@@ -1,0 +1,9 @@
+exp(bar.float) = 1.0
+exp(bar.float) = 2.718281828459045
+exp(bar.float) = 7.38905609893065
+sum(collect(for i in 1..foo+1: i*i)) = 1
+sum(collect(for i in 1..foo+1: i*i)) = 5
+sum(collect(for i in 1..foo+1: i*i)) = 14
+["hello","dynamic","world"][baz] = hello
+["hello","dynamic","world"][baz] = dynamic
+["hello","dynamic","world"][baz] = world

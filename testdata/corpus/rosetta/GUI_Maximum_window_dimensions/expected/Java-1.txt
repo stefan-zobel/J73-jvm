@@ -1,0 +1,3 @@
+Physical screen size: java.awt.Dimension[width=1920,height=1080]
+Insets: java.awt.Insets[top=0,left=0,bottom=30,right=0]
+Max available: java.awt.Dimension[width=1920,height=1050]

@@ -1,0 +1,2 @@
+Abstract type
+https://rosettacode.org/wiki/Abstract_type

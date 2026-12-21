@@ -1,0 +1,12 @@
+julia> schwartzian(arr, f) = map(t -> t[1], sort!(map(v -> (v, f(v)), arr), by = t -> t[2]))
+schwartzian (generic function with 1 method)
+
+julia> schwartzian(["Rosetta", "Code", "is", "a", "programming", "chrestomathy", "site"], length)
+7-element Vector{String}:
+ "a"
+ "is"
+ "Code"
+ "site"
+ "Rosetta"
+ "programming"
+ "chrestomathy"

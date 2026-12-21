@@ -1,0 +1,4 @@
+kitten -> sitting: Levenshtein Distance: 3
+rosettacode -> raisethysword: Levenshtein Distance: 8
+qwerty -> qweryt: Levenshtein Distance: 2
+Action! -> Algol 68: Levenshtein Distance: 7

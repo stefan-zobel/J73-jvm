@@ -1,0 +1,10 @@
+PROC SOME'MESSAGE (DATE, DISTRIBUTION, TOPIC : MEMO);
+      BEGIN
+      ITEM DATE C 8;
+      ITEM DISTRIBUTION U;
+      ITEM TOPIC C 15;
+      ITEM MEMO C *;
+      .
+      .  executable statements
+      .
+      END

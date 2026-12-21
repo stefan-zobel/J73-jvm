@@ -1,0 +1,1 @@
+The number that has the largest minimum prime factor is 98421229882942378967, with a smallest factor of 736717

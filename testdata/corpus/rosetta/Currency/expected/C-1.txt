@@ -1,0 +1,3 @@
+Floating point number or Float for short, is an arbitrary precision mantissa with a limited precision exponent. The C data type for such objects is mpf_t. For example:
+
+mpf_t fp;

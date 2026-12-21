@@ -1,0 +1,134 @@
+//TIO.RUN Real time: 0.353 s User time: 0.317 s CPU share: 98.70 %
+//@home 0.07use
+First twenty-five integers that are equal to the digital sum of that integer raised to some power: 
+ max pot diff:    0      7^    4
+ max pot diff:    0      8^    3
+ max pot diff:    0      9^    2
+ max pot diff:    0     17^    3
+ max pot diff:    4     18^    3   6   7
+ max pot diff:    0     20^   13
+ max pot diff:    0     22^    4
+ max pot diff:    0     25^    4
+ max pot diff:    0     26^    3
+ max pot diff:    4     27^    3   7
+ max pot diff:    1     28^    4   5
+ max pot diff:    0     31^    7
+ max pot diff:    0     34^    7
+ max pot diff:    0     35^    5
+ max pot diff:    1     36^    4   5
+ max pot diff:    0     40^   13
+ max pot diff:    0     43^    7
+ max pot diff:    0     45^    6
+ max pot diff:    3     46^    5   8
+ max pot diff:    0     53^    7
+ max pot diff:    3     54^    6   8   9
+ max pot diff:    0     58^    7
+ max pot diff:    0     63^    8
+ max pot diff:    0     64^    6
+ max pot diff:    0     68^    7
+ max pot diff:    0     71^    9
+ 
+First 100 that satisfy that condition in three or more ways:
+ max pot diff:    4     18^    3   6   7
+ max pot diff:    3     54^    6   8   9
+ max pot diff:    9     90^   19  20  21  22  28
+ max pot diff:    4    107^   11  13  15
+ max pot diff:    4    181^   16  18  19  20
+ max pot diff:    6    360^   45  46  49  51
+ max pot diff:   11    370^   48  54  57  59
+ max pot diff:    4    388^   32  35  36
+ max pot diff:    6    523^   39  42  44  45
+ max pot diff:   10    603^   44  47  54
+ max pot diff:   10    667^   48  54  58
+ max pot diff:    7    793^   57  60  64
+ max pot diff:    9   1062^   72  77  81
+ max pot diff:    8   1134^   78  80  82  86
+ max pot diff:   10   1359^   92  98 102
+ max pot diff:   10   1827^  121 126 131
+ max pot diff:    9   1828^  123 127 132
+ max pot diff:    7   2116^  140 143 147
+ max pot diff:   16   2330^  213 215 229
+ max pot diff:   13   2430^  217 222 223 229 230
+ max pot diff:   13   2557^  161 166 174
+ max pot diff:   18   2610^  228 244 246
+ max pot diff:    6   2656^  170 172 176
+ max pot diff:   21   2700^  406 414 420 427
+ max pot diff:   13   2871^  177 189 190
+ max pot diff:    4   2934^  191 193 195
+ max pot diff:   12   3077^  187 193 199
+ max pot diff:   21   3222^  189 202 210
+ max pot diff:    6   3231^  203 207 209
+ max pot diff:   12   3448^  215 221 227
+ max pot diff:   12   3555^  213 224 225
+ max pot diff:    9   3727^  227 232 236
+...
+cnnt -> 100
+ max pot diff:   17   3879^  233 238 250
+ max pot diff:    8   4483^  266 273 274
+ max pot diff:    3   5230^  420 422 423
+ max pot diff:   28   5500^  693 711 714 717 721
+ max pot diff:   13   5580^  446 448 459
+ max pot diff:    6   6867^  395 400 401
+ max pot diff:   13   7020^  534 537 547
+ max pot diff:   12   7021^  401 404 413
+ max pot diff:   17   7065^  398 406 415
+ max pot diff:    4   7147^  408 409 412
+ max pot diff:    4   7840^  593 596 597
+ max pot diff:   13   8047^  452 455 465
+ max pot diff:   37   8100^  935 947 964 972
+ max pot diff:   24   8163^  452 470 476
+ max pot diff:   98   9000^ 2041 2086 2117 2139
+ max pot diff:   11   9234^  513 520 524
+ max pot diff:   14   9262^  514 515 528
+ max pot diff:   15   9540^  712 721 727
+ max pot diff:    9  10026^  556 560 565
+ max pot diff:   12  10055^  553 559 565
+ max pot diff:    8  10377^  564 567 572
+ max pot diff:   25  10989^  587 596 612
+ max pot diff:   10  11151^  612 619 622
+ max pot diff:   17  11710^  839 841 856
+ max pot diff:    7  12258^  665 669 672
+ max pot diff:    9  12514^  670 676 679
+ max pot diff:   10  12727^  693 698 703
+ max pot diff:   22  12871^  684 691 706
+ max pot diff:   30  13069^  687 704 717
+ max pot diff:    5  13159^  712 715 717
+ max pot diff:   19  13257^  698 710 717
+ max pot diff:   11  13267^  710 712 721
+ max pot diff:   13  13294^  710 720 723
+ max pot diff:   18  13580^  949 965 967
+ max pot diff:   33  14490^ 1001 1011 1034
+ max pot diff:   18  14536^  772 778 779 790
+ max pot diff:   16  15418^  800 815 816
+ max pot diff:   11  15697^  828 831 839
+ max pot diff:   16  15714^  837 845 853
+ max pot diff:   63  16000^ 2908 2926 2971
+ max pot diff:   24  16515^  859 882 883
+ max pot diff:   20  17182^  893 900 913
+ max pot diff:   20  17370^ 1187 1190 1207
+ max pot diff:   32  17407^  894 905 914 926
+ max pot diff:    8  17703^  922 928 930
+ max pot diff:   22  17775^  914 922 936
+ max pot diff:    2  17830^ 1224 1225 1226
+ max pot diff:   54  18000^ 3169 3209 3217 3223
+ max pot diff:   28  18055^  922 944 950
+ max pot diff:   22  18243^  937 948 959
+ max pot diff:   18  18613^  966 982 984
+ max pot diff:    8  19729^ 1013 1018 1021
+ max pot diff:   26  19872^ 1023 1036 1049
+ max pot diff:   17  19899^ 1009 1022 1026
+ max pot diff:    6  19972^ 1032 1035 1038
+ max pot diff:   18  20231^ 1033 1045 1051
+ max pot diff:    8  20700^ 1989 19921 997
+ max pot diff:   25  20880^ 1380 1392 1405
+ max pot diff:   46  20980^ 1376 1396 1422
+ max pot diff:   25  21060^ 1393 1400 1418
+ max pot diff:    8  21509^ 1097 1103 1105
+ max pot diff:   20  22698^ 1154 1168 1174
+ max pot diff:   24  22861^ 1157 1164 1181
+ max pot diff:    9  23562^ 1199 1202 1204 1208
+ max pot diff:   25  23590^ 1541 1549 1566
+ max pot diff:    4  24029^ 1219 1221 1223
+ max pot diff:   30  24211^ 1206 1218 1236
+ max pot diff:   31  25389^ 1264 1275 1295
+14.27use @home

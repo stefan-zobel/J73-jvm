@@ -1,0 +1,8 @@
+julia> arithmetic()
+4
+5
+a + b = 9
+a - b = -1
+a * b = 20
+a div b = 0
+a rem b = 4

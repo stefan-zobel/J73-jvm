@@ -1,0 +1,2 @@
+Numbers k whose divisor sum is equal to the divisor sum of k + 1
+https://rosettacode.org/wiki/Numbers_k_whose_divisor_sum_is_equal_to_the_divisor_sum_of_k_%2B_1

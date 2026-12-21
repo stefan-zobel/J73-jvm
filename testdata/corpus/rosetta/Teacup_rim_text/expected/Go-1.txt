@@ -1,0 +1,13 @@
+Using mit_10000.txt:
+
+[aim ima mai]
+[arc rca car]
+[asp spa pas]
+[ate tea eat]
+[ips psi sip]
+
+Using unixdict.txt:
+
+[apt pta tap]
+[arc rca car]
+[ate tea eat]

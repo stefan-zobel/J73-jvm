@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM CUSIPCHECK;
+BEGIN
+  TABLE CUSIPS (1:6) C 9 = '037833100', '17275R102', '38259P508', '594918104', '68389X106', '68389X105';
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    PUTA(SYSOUT, CUSIPS(I), 0);
+    PUTA(SYSOUT, ': ', 2);
+    IF VALID(CUSIPS(I));
+      PUTA(SYSOUT, 'valid', 0);
+    ELSE
+      PUTA(SYSOUT, 'invalid', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "The value of the CUSIP character CC, or -1"
+  PROC VALUE (CC) S 15;
+    BEGIN
+    ITEM CC C 1;
+    CONSTANT ITEM CHARS C 39 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*@#';
+    VALUE = -1;
+    FOR I : 0 BY 1 WHILE I <= 38;
+      IF BYTE(CHARS, I, 1) = CC;
+        VALUE = I;
+    END
+
+  PROC VALID (SS) B 1;
+    BEGIN
+    ITEM SS C 9;
+    ITEM SUM S 15;
+    ITEM VV S 15;
+    VALID = FALSE;
+    SUM = 0;
+    FOR I : 1 BY 1 WHILE I <= 8;
+      BEGIN
+      VV = VALUE(BYTE(SS, I - 1, 1));
+      IF VV < 0;
+        RETURN;
+      IF I MOD 2 = 0;
+        VV = VV * 2;
+      SUM = SUM + VV / 10 + VV MOD 10;
+      END
+    VALID = (10 - SUM MOD 10) MOD 10 = VALUE(BYTE(SS, 8, 1));
+    END
+END
+TERM

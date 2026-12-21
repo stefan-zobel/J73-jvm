@@ -1,0 +1,10 @@
+{
+ "task": "Generic swap",
+ "url": "https://rosettacode.org/wiki/Generic_swap",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Generic_swap/a68/generic-swap",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution: J73 has no generic procedures, so a define with parameters expands to one swap procedure per type (2.4); both parameters are BYREF output parameters. The first line is the a68j output byte for byte; the second line is extra and swaps two integers with the second expansion"
+}

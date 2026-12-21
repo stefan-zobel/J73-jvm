@@ -1,0 +1,2 @@
+Percolation/Mean run density
+https://rosettacode.org/wiki/Percolation/Mean_run_density

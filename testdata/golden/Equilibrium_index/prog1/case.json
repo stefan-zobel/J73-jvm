@@ -1,0 +1,10 @@
+{
+ "task": "Equilibrium index",
+ "url": "https://rosettacode.org/wiki/Equilibrium_index",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Equilibrium_index/a68/equilibrium-index",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The table has the bounds 0 to 6 of the ALGOL 68 row, and the generator with a yield procedure becomes a loop that prints each index"
+}

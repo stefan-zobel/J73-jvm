@@ -1,0 +1,17 @@
+DEFINE APPROXIMATION "3.5 * VELOCITY + EPSILON";
+
+DEFINE DIRECTIVE "!!COPY 'STATUSDECLS'";
+
+DEFINE LOOP
+
+       "FOR I : 1 BY 1 WHILE I <= 5;
+
+              BEGIN ""FOR LOOP""
+
+              SUM = SUM + VALUE(I);
+
+              IF SUM = 0;
+
+                     EXIT;
+
+              END ""FOR LOOP""";

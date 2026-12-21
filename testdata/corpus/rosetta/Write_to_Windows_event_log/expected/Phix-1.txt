@@ -1,0 +1,1 @@
+SUCCESS: An event of type 'INFORMATION' was created in the 'Application' log with 'EventCreate' as the source.

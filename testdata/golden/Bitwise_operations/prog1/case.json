@@ -1,0 +1,10 @@
+{
+ "task": "Bitwise operations",
+ "url": "https://rosettacode.org/wiki/Bitwise_operations",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Bitwise_operations/a68/bitwise-operations-2",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the second ALGOL 68 solution; reproduces its output byte for byte. Instead of BIN and ABS, an S 15 item and a B 16 item share one word through OVERLAY (2.6); the flags are bits of the overlaid string, set with the BIT pseudo-variable and read through a conversion to B 1 (6.3.3, 7.0), and the octal form is printed with PUTB. What the bit string shows depends on the representation of the integer, which fills the 16-bit word under this profile"
+}

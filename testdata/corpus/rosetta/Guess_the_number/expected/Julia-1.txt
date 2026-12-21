@@ -1,0 +1,11 @@
+Guess my number! 1
+Nope, try again... 2
+Nope, try again... 3
+Nope, try again... 4
+Nope, try again... 5
+Nope, try again... 6
+Nope, try again... 7
+Nope, try again... 8
+Nope, try again... 9
+Nope, try again... 10
+Well guessed!

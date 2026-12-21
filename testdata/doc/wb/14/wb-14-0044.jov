@@ -1,0 +1,9 @@
+   PROC DEALLOC (PTR, ENTSIZE);
+      BEGIN
+      ITEM PTR P;
+      ITEM ENTSIZE U;
+      INDEX = 1 + ((* U *)(PTR) = (LOC(SPACE)))
+        / LOCSINWORD;
+      FOR I : INDEX TO INDEX + ENTSIZE - 1;
+         AVAILABLE (I) = TRUE;
+      END

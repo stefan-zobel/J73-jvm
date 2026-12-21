@@ -1,0 +1,23 @@
+a
+b
+true and true == true
+a
+true or true == true
+
+a
+b
+true and false == false
+a
+true or false == true
+
+a
+false and true == false
+a
+b
+false or true == true
+
+a
+false and false == false
+a
+b
+false or false == false

@@ -1,0 +1,9 @@
+$ ./tests/RC_xml xml_data.xml
+April
+Bob
+Chad
+Dave
+Émily
+
+$ ./tests/RC_xml somefile.xml 
+File "somefile.xml" not found

@@ -1,0 +1,3 @@
+This is a multiline string.
+It includes all of this text,
+but on separate lines in the code.

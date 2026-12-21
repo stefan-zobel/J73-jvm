@@ -1,0 +1,15 @@
+Original:
+color      yellow
+name       Rocket Skates
+price      12.75
+
+Update:
+color      red
+price      15.25
+year       1974
+
+Result of merge:
+color      red
+name       Rocket Skates
+price      15.25
+year       1974

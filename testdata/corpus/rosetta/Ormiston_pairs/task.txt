@@ -1,0 +1,2 @@
+Ormiston pairs
+https://rosettacode.org/wiki/Ormiston_pairs

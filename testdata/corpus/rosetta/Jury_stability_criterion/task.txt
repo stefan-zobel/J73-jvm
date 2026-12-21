@@ -1,0 +1,2 @@
+Jury stability criterion
+https://rosettacode.org/wiki/Jury_stability_criterion

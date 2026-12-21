@@ -1,0 +1,10 @@
+<tmp>=condition1*2+condition2
+if <tmp>=0b11 then
+    <block1>
+elsif <tmp>=0b10 then
+    <block2>
+elsif <tmp>=0b01 then
+    <block3>
+else
+    <block4>
+end if

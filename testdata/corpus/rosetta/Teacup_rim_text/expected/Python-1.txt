@@ -1,0 +1,3 @@
+('apt', 'pta', 'tap')
+('arc', 'car', 'rca')
+('ate', 'eat', 'tea')

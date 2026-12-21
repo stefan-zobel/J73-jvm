@@ -1,0 +1,2 @@
+{foo: 1, bar: [10, apples]}
+{"ocean":"water","blue":[1,2]}

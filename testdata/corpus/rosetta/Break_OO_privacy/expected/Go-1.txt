@@ -1,0 +1,10 @@
+obj: {12 42}
+ v: <main.foobar Value> = {12 42}
+    Idx Name       Type CanSet
+     0: Exported   int  true
+     1: unexported int  false
+  vp has type reflect.Value  = <*int Value>
+  up has type unsafe.Pointer = 0xc208000208
+   p has type *int           = 0xc208000208 pointing at 42
+obj: {16 44}
+bufio.ReadByte returned error: unsafely injected error value into bufio inner workings

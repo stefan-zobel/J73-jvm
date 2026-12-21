@@ -1,0 +1,2 @@
+C:\rosettaCode>shoelace.exe polyData.txt
+The polygon area is 30.000000 square units.

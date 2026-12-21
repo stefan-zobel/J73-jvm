@@ -1,0 +1,2 @@
+$ julia --color=no terminal_control_color.jl
+This terminal appears not to support color.

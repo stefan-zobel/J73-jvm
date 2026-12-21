@@ -1,0 +1,24 @@
+START !COMPOOL ('J73IO');
+PROGRAM LONGYEAR;
+BEGIN
+  "The years from 2000 to 2100 with 53 ISO weeks: those that begin or end on a Thursday."
+  FOR I : 2000 BY 1 WHILE I <= 2100;
+    IF LONG(I);
+      BEGIN
+      PUTI(SYSOUT, I, 0);
+      ENDREC(SYSOUT);
+      END
+
+  PROC PP(YEAR) S 15;
+  BEGIN
+    ITEM YEAR S 15;
+    PP = (YEAR + YEAR / 4 - YEAR / 100 + YEAR / 400) MOD 7;
+  END
+
+  PROC LONG(YEAR) B 1;
+  BEGIN
+    ITEM YEAR S 15;
+    LONG = PP(YEAR) = 4 OR PP(YEAR - 1) = 3;
+  END
+END
+TERM

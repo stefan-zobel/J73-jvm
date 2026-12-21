@@ -1,0 +1,4 @@
+Data set: [199809, 200665, 199607, 200270, 199649]
+dof: 4 distance: 4.1463 probability: 0.3866 uniform? Yes
+Data set: [522573, 244456, 139979, 71531, 21461]
+dof: 4 distance: 790063.2759 probability: -0.0000 uniform? No

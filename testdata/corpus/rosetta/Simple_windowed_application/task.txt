@@ -1,0 +1,2 @@
+Simple windowed application
+https://rosettacode.org/wiki/Simple_windowed_application

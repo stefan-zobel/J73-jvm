@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM COMPARELENGTH;
+BEGIN
+  "Prints the longer string first. A J73 string has the length of its type, so each string is
+   an item of its own length and BYTESIZE gives that length (6.3.8)."
+  ITEM SHORTER C 5 = 'short';
+  ITEM NOTSHORTER C 6 = 'longer';
+
+  IF BYTESIZE(SHORTER) > BYTESIZE(NOTSHORTER);
+    SHOW(SHORTER, BYTESIZE(SHORTER));
+  SHOW(NOTSHORTER, BYTESIZE(NOTSHORTER));
+  IF BYTESIZE(SHORTER) <= BYTESIZE(NOTSHORTER);
+    SHOW(SHORTER, BYTESIZE(SHORTER));
+
+  PROC SHOW(TEXT, LENGTH);
+  BEGIN
+    ITEM TEXT C 6;
+    ITEM LENGTH S 15;
+    PUTA(SYSOUT, '"', 1);
+    PUTA(SYSOUT, TEXT, LENGTH);
+    PUTA(SYSOUT, '" has length: ', 14);
+    PUTI(SYSOUT, LENGTH, 0);
+    PUTA(SYSOUT, ' bytes.', 7);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

@@ -1,0 +1,10 @@
+: true
+A: true
+BarK: true
+BOOK: false
+TrEaT: true
+COMMON: false
+SQUAD: true
+CONFUSE: true
+AuTO: true
+abba: true

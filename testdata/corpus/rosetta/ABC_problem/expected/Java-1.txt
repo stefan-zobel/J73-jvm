@@ -1,0 +1,8 @@
+"": true
+A: true
+BARK: true
+book: false
+treat: true
+COMMON: false
+SQuAd: true
+CONFUSE: true

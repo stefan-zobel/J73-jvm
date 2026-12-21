@@ -1,0 +1,8 @@
+Roman numerals decoded:
+
+MDCLXVI -> 1666
+  MCMXC -> 1990
+ MMVIII -> 2008
+  MMXVI -> 2016
+MMXVIII -> 2018
+MMZZIII -> (Contains unknown character)

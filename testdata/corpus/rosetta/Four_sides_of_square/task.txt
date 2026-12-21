@@ -1,0 +1,2 @@
+Four sides of square
+https://rosettacode.org/wiki/Four_sides_of_square

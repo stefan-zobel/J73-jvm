@@ -1,0 +1,6 @@
+[AA, AA, AA, AA]
+true
+false
+[AA, ACB, BB, CC]
+false
+true

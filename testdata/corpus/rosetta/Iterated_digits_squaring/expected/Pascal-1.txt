@@ -1,0 +1,5 @@
+1E8 -> runtime 0..4 ms // not really measureable 
+1E12-> runtime 0.22 secs
+1E14 -> runtime 2,7 secs
+1E16 -> runtime 31,0 secs
+1E18 -> runtime  354 secs // 2GByte

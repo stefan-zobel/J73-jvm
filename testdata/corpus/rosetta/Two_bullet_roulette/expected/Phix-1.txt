@@ -1,0 +1,5 @@
+Load/Spin/Fire method percentage fatalities:
+LSLSFSF: 55.40 (expected 55.56%)
+LSLSFF: 58.33 (expected 58.33%)
+LLSFSF: 55.54 (expected 55.56%)
+LLSFF: 50.03 (expected 50.00%)

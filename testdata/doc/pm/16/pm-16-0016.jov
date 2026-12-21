@@ -1,0 +1,12 @@
+START !COMPOOL (TYPEDEFS);
+   DEF PROC GETVALUE(ARGTAB);
+      BEGIN
+      TABLE ARGTAB DBASE;
+       ...
+      END
+   DEF PROC ERROR(ERRNO);
+      BEGIN
+      ITEM ERRNO U;
+      ...
+      END
+TERM

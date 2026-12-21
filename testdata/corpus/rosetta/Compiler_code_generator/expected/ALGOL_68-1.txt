@@ -1,0 +1,38 @@
+.assembly extern mscorlib { auto }
+.assembly RccSample {}
+.module RccSample.exe
+.namespace Rcc.Sample
+{
+    .class public auto ansi Program extends [mscorlib]System.Object
+    {
+        .method public static void Main() cil managed
+        {
+           .entrypoint
+           .locals init (int32 l_count
+                        )
+            ldc.i4     1
+            stloc      l_count
+lbl_1:
+            ldloc      l_count
+            ldc.i4     10
+            clt      
+            brfalse    lbl_2
+            call       class [mscorlib]System.IO.TextWriter [mscorlib]System.Console::get_Out()
+            ldstr      "count is: "
+            callvirt   instance void [mscorlib]System.IO.TextWriter::Write(string)
+            call       class [mscorlib]System.IO.TextWriter [mscorlib]System.Console::get_Out()
+            ldloc      l_count
+            callvirt   instance void [mscorlib]System.IO.TextWriter::Write(int32)
+            call       class [mscorlib]System.IO.TextWriter [mscorlib]System.Console::get_Out()
+            ldstr      "\n"
+            callvirt   instance void [mscorlib]System.IO.TextWriter::Write(string)
+            ldloc      l_count
+            ldc.i4     1
+            add      
+            stloc      l_count
+            br         lbl_1
+lbl_2:
+            ret
+        } // Main method
+    } // Program class
+} // Rcc.Sample namespace

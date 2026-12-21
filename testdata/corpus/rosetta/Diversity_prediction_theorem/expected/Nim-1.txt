@@ -1,0 +1,11 @@
+True value:           49.0
+Estimates:            48.0, 47.0, 51.0
+Average error:        3.0
+Crowd error:          0.1111111111111127
+Prediction diversity: 2.888888888888889
+
+True value:           49.0
+Estimates:            48.0, 47.0, 51.0, 42.0
+Average error:        14.5
+Crowd error:          4.0
+Prediction diversity: 10.5

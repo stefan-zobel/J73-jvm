@@ -1,0 +1,23 @@
+LeftRect  = 0.245025
+MidRect   = 0.249988
+RightRect = 0.255025
+Trapezium = 0.250025
+Simpson   = 0.25    
+
+LeftRect  = 4.654991
+MidRect   = 4.604763
+RightRect = 4.556981
+Trapezium = 4.605986
+Simpson   = 4.60517 
+
+LeftRect  = 12499997.5     
+MidRect   = 12500000       
+RightRect = 12500002.5     
+Trapezium = 12500000       
+Simpson   = 12500000       
+
+LeftRect  = 17999997       
+MidRect   = 18000000       
+RightRect = 18000003       
+Trapezium = 18000000       
+Simpson   = 18000000      

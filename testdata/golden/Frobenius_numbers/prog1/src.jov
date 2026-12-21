@@ -1,0 +1,36 @@
+START !COMPOOL ('J73IO');
+PROGRAM FROBENIUS;
+BEGIN
+  "The Frobenius numbers p(n) * p(n + 1) - p(n) - p(n + 1) below 10000, from a sieve whose
+   table is then reused for the list of primes, as in the ALGOL 68 solution. The output has no
+   record end."
+  TABLE PP (1:10000) S 15;
+  ITEM COUNT S 15 = 0;
+  ITEM FROB S 15;
+
+  PP(1) = 0;
+  PP(2) = 1;
+  FOR I : 3 BY 2 WHILE I <= 10000;
+    PP(I) = 1;
+  FOR I : 4 BY 2 WHILE I <= 10000;
+    PP(I) = 0;
+  FOR I : 3 BY 2 WHILE I * I <= 10000;
+    IF PP(I) = 1;
+      FOR S : I * I BY I + I WHILE S <= 10000;
+        PP(S) = 0;
+  FOR I : 1 BY 1 WHILE I <= 10000;
+    IF PP(I) = 1;
+      BEGIN
+      COUNT = COUNT + 1;
+      PP(COUNT) = I;
+      END
+  FOR I : 1 BY 1 WHILE I < COUNT;
+    BEGIN
+    FROB = PP(I) * PP(I + 1) - PP(I) - PP(I + 1);
+    IF FROB >= 10000;
+      EXIT;
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, FROB, 0);
+    END
+END
+TERM

@@ -1,0 +1,14 @@
+ 1: length         1, entropy 0.000000 1
+ 2: length         1, entropy 0.000000 0
+ 3: length         2, entropy 1.000000 01
+ 4: length         3, entropy 0.918296 010
+ 5: length         5, entropy 0.970951 01001
+ 6: length         8, entropy 0.954434 01001010
+ 7: length        13, entropy 0.961237 0100101001001
+ 8: length        21, entropy 0.958712 010010100100101001010
+ 9: length        34, entropy 0.959687 0100101001001010010100100101001001
+10: length        55, entropy 0.959316 ...
+<shortened>
+35: length   9227465, entropy 0.959419 ...
+36: length  14930352, entropy 0.959419 ...
+37: length  24157817, entropy 0.959419 ...

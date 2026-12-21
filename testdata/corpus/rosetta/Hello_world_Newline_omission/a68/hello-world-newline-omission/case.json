@@ -1,0 +1,8 @@
+{
+ "task": "Hello world/Newline omission",
+ "url": "https://rosettacode.org/wiki/Hello_world/Newline_omission",
+ "name": "hello-world-newline-omission",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.29
+}

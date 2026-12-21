@@ -1,0 +1,2 @@
+Catalan numbers/Pascal's triangle
+https://rosettacode.org/wiki/Catalan_numbers/Pascal's_triangle

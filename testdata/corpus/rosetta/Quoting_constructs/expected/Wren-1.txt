@@ -1,0 +1,9 @@
+Hello world!
+Hello tabbed    world!
+Hello interpolated world!
+Hello 'printf' style world!
+Hello    more complicated interpolated w%o%r%l%d%!
+Hello    more complicated 'printf' style w%o%r%l%d%!
+Hello, raw string literal which interpets a control code such as "\n" and an 
+interpolation such as %(h) as verbatim text.
+Single (") or dual ("") double-quotes can be included without problem. 

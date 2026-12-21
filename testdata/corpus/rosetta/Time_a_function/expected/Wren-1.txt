@@ -1,0 +1,5 @@
+Running 'a function' over 100 iteration(s):
+-------------------------------------------
+Best  191.172 ms
+Mean  201.942 ms
+Worst 208.049 ms

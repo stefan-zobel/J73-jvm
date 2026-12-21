@@ -1,0 +1,40 @@
+square:
+{5 5} true
+{5 8} true
+{-10 5} false
+{0 5} false
+{10 5} true
+{8 5} true
+{10 10} false
+{1 2} true
+{2 1} true
+square hole:
+{5 5} false
+{5 8} true
+{-10 5} false
+{0 5} false
+{10 5} true
+{8 5} true
+{10 10} false
+{1 2} true
+{2 1} true
+strange:
+{5 5} true
+{5 8} false
+{-10 5} false
+{0 5} false
+{10 5} true
+{8 5} true
+{10 10} false
+{1 2} true
+{2 1} false
+exagon:
+{5 5} true
+{5 8} true
+{-10 5} false
+{0 5} false
+{10 5} true
+{8 5} true
+{10 10} false
+{1 2} false
+{2 1} false

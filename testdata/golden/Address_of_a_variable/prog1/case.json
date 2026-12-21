@@ -1,0 +1,10 @@
+{
+ "task": "Address of a variable",
+ "url": "https://rosettacode.org/wiki/Address_of_a_variable",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Address_of_a_variable/a68/address-of-a-variable-1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution: LOC of a table item of the item type CELL gives a P CELL pointer (6.3.1), changed through @ (6.1). The line holds the values of the a68j output without the field width and plus sign of ALGOL 68 transput, and ends with a record end where the ALGOL 68 program writes none"
+}

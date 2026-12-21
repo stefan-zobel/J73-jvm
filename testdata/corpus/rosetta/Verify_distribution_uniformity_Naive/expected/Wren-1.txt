@@ -1,0 +1,23 @@
+Repetitions = 1000000, Expected = 200000
+Tolerance = 0.5%, Max Error = 1000
+
+Integer   Occurrences   Error  Acceptable
+  1        199599        401     Yes
+  2        199676        324     Yes
+  3        200561        561     Yes
+  4        200647        647     Yes
+  5        199517        483     Yes
+
+Acceptable overall: Yes
+
+Repetitions = 100000, Expected = 20000
+Tolerance = 0.5%, Max Error = 100
+
+Integer   Occurrences   Error  Acceptable
+  1        19780        220     No
+  2        20005          5     Yes
+  3        20206        206     No
+  4        19920         80     Yes
+  5        20089         89     Yes
+
+Acceptable overall: No

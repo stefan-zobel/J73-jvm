@@ -1,0 +1,19 @@
+primorial(0) = 1
+primorial(1) = 2
+primorial(2) = 6
+primorial(3) = 30
+primorial(4) = 210
+primorial(5) = 2310
+primorial(6) = 30030
+primorial(7) = 510510
+primorial(8) = 9699690
+primorial(9) = 223092870
+
+primorial(10) has length 10
+primorial(100) has length 220
+primorial(1000) has length 3393
+primorial(10000) has length 45337
+primorial(100000) has length 563921
+primorial(1000000) has length 6722809
+
+Took 2.11913871s

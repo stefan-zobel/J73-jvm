@@ -1,0 +1,4 @@
+pi@raspberrypi:~/doodles $ cc hashtest.c 
+hashtest.c:298:1: warning: return type defaults to ‘int’ [-Wimplicit-int]
+ main (int argc, char *argv[])
+ ^~~~

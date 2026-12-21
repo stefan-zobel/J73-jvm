@@ -1,0 +1,5 @@
+~/src/rosetta/biorhythms $ ./biorhythms 1943-03-09 1972-07-11
+Age in days:  10717
+Physical cycle: -27.0%
+Emotional cycle: -100.0%
+Mental cycle: -99.9%

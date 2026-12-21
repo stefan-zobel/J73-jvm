@@ -1,0 +1,2 @@
+Munching squares
+https://rosettacode.org/wiki/Munching_squares

@@ -1,0 +1,5 @@
+BEGIN
+    PR precision 200 PR
+    INT x := 1;
+    PR read "in1.incl.a68" PR
+END

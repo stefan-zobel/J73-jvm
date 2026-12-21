@@ -1,0 +1,2 @@
+Golden ratio/Convergence
+https://rosettacode.org/wiki/Golden_ratio/Convergence

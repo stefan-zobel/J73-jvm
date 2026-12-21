@@ -1,0 +1,2 @@
+Execute SNUSP
+https://rosettacode.org/wiki/Execute_SNUSP

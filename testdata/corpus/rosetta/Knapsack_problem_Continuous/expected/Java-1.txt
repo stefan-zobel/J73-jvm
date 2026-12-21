@@ -1,0 +1,10 @@
+Maximal weight           = 15 kg
+Total weight of solution = 15 kg
+Total value (profit)     = 349,378
+
+You can carry the following materials in the knapsack:
+3 kg       salami          (value = 95)    
+3,6 kg     ham             (value = 90)    
+2,5 kg     brawn           (value = 56)    
+2,4 kg     greaves         (value = 45)    
+3,5 kg     welt            (value = 63,378)

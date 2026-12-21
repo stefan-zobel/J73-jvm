@@ -1,0 +1,2 @@
+Parallel brute force
+https://rosettacode.org/wiki/Parallel_brute_force

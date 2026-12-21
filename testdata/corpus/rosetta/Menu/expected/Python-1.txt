@@ -1,0 +1,24 @@
+   0) fee fie
+   1) huff and puff
+   2) mirror mirror
+   3) tick tock
+Which is from the three pigs:  -1
+   0) fee fie
+   1) huff and puff
+   2) mirror mirror
+   3) tick tock
+Which is from the three pigs:      0
+You chose: fee fie
+>>> ================================ RESTART ================================
+>>> 
+   0) fee fie
+   1) huff and puff
+   2) mirror mirror
+   3) tick tock
+Which is from the three pigs: 4
+   0) fee fie
+   1) huff and puff
+   2) mirror mirror
+   3) tick tock
+Which is from the three pigs: 3
+You chose: tick tock

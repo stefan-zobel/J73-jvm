@@ -1,0 +1,21 @@
+CONSTANT ITEM MONTH STATUS (V(JA), V(FE), V(MR), V(AP),
+V(MY), V(JN), V(JY), V(AG), V(SP), V(OC), V(NV), V(DC)) =
+V(FE);
+
+CASE MONTH;
+      BEGIN
+      (V(JA) : V(MR)):    BEGIN
+                          PROFITS = SALES * PRICE;
+                          MAKE'REPORT = TRUE;
+                          END FALLTHRU
+
+      (V(AP) : (V(JN)):   PAYROLL = FALSE;
+
+      (V(JY) : V(SP)):    BEGIN
+                          PROFITS = SALES * NEW'PRICE;
+                          MAKE'REPORT = TRUE;
+                          END FALLTHRU
+
+      (V(OC) : V(DC));    PAYROLL = TRUE:
+
+      END

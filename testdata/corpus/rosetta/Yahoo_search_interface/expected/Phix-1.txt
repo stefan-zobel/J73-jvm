@@ -1,0 +1,6 @@
+constant glyphs = {{"\xC2\xB7 ","*"},                -- bullet point
+                   {"&#39;",`'`},		     -- single quote
+                   {"&quot;",`"`},		     -- double quote
+                   {"&amp;","&"},                    -- ampersand
+                   {"\xE2\x94\xAC\xC2\xAB","[R]"},   -- registered
+                   {"\xC2\xAE","[R]"}},              -- registered

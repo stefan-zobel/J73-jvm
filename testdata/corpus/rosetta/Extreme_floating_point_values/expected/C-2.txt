@@ -1,0 +1,13 @@
+positive infinity: 1.#INF00
+negative infinity: -1.#INF00
+negative zero: -0.000000
+not a number: -1.#IND00
++inf + 2.0 = 1.#INF00
++inf - 10.1 = 1.#INF00
++inf + -inf = -1.#IND00
+0.0 * +inf = -1.#IND00
+1.0/-0.0 = -1.#INF00
+NaN + 1.0 = -1.#IND00
+NaN + NaN = -1.#IND00
+NaN == NaN = false
+0.0 == -0.0 = true

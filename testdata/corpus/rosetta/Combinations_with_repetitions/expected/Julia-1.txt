@@ -1,0 +1,9 @@
+List: String["iced", "jam", "plain"]
+Combinations:
+String["iced", "iced"]
+String["iced", "jam"]
+String["iced", "plain"]
+String["jam", "jam"]
+String["jam", "plain"]
+String["plain", "plain"]
+length(with_replacement_combinations(1:10, 3)) = 220

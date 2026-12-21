@@ -1,0 +1,7 @@
+C:\Program Files (x86)\Phix\test.exw:1
+attempt to divide by 0
+
+Global & Local Variables
+
+--> see C:\Program Files (x86)\Phix\ex.err
+Press Enter...

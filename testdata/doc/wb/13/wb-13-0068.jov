@@ -1,0 +1,8 @@
+PROC FIGURE (ADDTAB1, ADDTAB2 : SUMTAB, COUNT);
+      BEGIN
+      TABLE ADDTAB1 (1 : 10);
+            ITEM ADD1 U;
+      TABLE ADDTAB2 (1 : 10);
+            ITEM ADD2 U;
+      TABLE SUMTAB (1 : 10);
+            ITEM SUM U;

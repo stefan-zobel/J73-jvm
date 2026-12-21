@@ -1,0 +1,7 @@
+Found a solution:
+Nation:      British     Swedish      Danish   Norvegian      German
+Number:        Three        Five         Two         One        Four
+ Color:          Red       White        Blue      Yellow       Green
+ Drink:         Milk        Beer         Tea       Water      Coffee
+ Smoke:     PallMall  BlueMaster       Blend     Dunhill      Prince
+   Pet:         Bird         Dog       Horse         Cat       Zebra

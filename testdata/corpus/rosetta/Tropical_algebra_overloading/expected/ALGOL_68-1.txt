@@ -1,0 +1,7 @@
+2 (X) -2          = 0                   is TRUE
+-0.001 (+) -Inf   = -0.001              is TRUE
+0 (X) -Inf        = -Inf                is TRUE
+1.5 (+) -1        = 1.5                 is TRUE
+-0.5 (X) 0        = -0.5                is TRUE
+5 ^ 7:   35.0
+5 (X) ( 8 (+) 7 ) = 5 (X) 8 (+) 5 (X) 7 is TRUE

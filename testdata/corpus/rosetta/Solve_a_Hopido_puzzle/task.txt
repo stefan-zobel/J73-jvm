@@ -1,0 +1,2 @@
+Solve a Hopido puzzle
+https://rosettacode.org/wiki/Solve_a_Hopido_puzzle

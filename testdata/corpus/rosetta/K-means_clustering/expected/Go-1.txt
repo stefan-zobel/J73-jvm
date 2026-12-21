@@ -1,0 +1,17 @@
+Data set origins:
+    x      y
+256.8  188.6
+ 91.7   51.2
+201.8  100.2
+161.6  102.8
+ 78.9  152.9
+ 97.8   17.4
+
+Cluster centroids, mean distance from centroid, number of points:
+    x      y  distance  points
+152.4  102.1      30.9    5654
+104.8    8.7      31.4    4947
+211.3   99.4      32.0    4961
+ 78.3   57.7      29.4    4817
+257.7  191.4      36.5    4915
+ 76.9  156.5      35.0    4706

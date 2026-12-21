@@ -1,0 +1,8 @@
+{
+ "task": "Array concatenation",
+ "url": "https://rosettacode.org/wiki/Array_concatenation",
+ "name": "array-concatenation",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

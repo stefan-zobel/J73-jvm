@@ -1,0 +1,32 @@
+--- Testing Case: Stable: s^3 + 6s^2 + 11s + 6 ---
+
+For coefficient vector: [1, 6, 11, 6]
+Routh-Hurwitz Table:
+ 1 | 11
+ 6 |  6
+10
+ 6
+
+System is STABLE.
+
+Roots of the polynomial:
+  -3.0000
+  -2.0000
+  -1.0000
+--------------------------------------------------
+--- Testing Case: Unstable: s^3 - 6s^2 + 11s - 6 ---
+
+For coefficient vector: [1, -6, 11, -6]
+Routh-Hurwitz Table:
+ 1 | 11
+-6 | -6
+10
+-6
+
+System is UNSTABLE with 3 pole(s) in the RHP.
+
+Roots of the polynomial:
+  3.0000
+  2.0000
+  1.0000
+--------------------------------------------------

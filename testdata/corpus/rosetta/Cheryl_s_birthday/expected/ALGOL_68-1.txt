@@ -1,0 +1,9 @@
+Cheryl tells Albert the month and Bernard the day
+Albert doesn't know the date and knows Bernard doesn't either
+  Eliminating June, 18th is unique
+  Eliminating May, 19th is unique
+Bernard now knows the date
+  Eliminating 14th, it is non-unique
+Albert now knows the date
+  Eliminating August, it has multiple days
+Cheryl's birthday:  July 16th

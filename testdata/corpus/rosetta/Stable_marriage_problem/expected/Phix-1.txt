@@ -1,0 +1,37 @@
+Engagements:
+abi accepted abe
+cath accepted bob
+hope accepted col
+ivy accepted dan
+jan accepted ed
+bea accepted fred
+gay accepted gav
+eve accepted hal
+hope dumped col and accepted ian
+abi dumped abe and accepted jon
+dee accepted col
+ivy dumped dan and accepted abe
+fay accepted dan
+
+Couples:
+abi is engaged to jon
+bea is engaged to fred
+cath is engaged to bob
+dee is engaged to col
+eve is engaged to hal
+fay is engaged to dan
+gay is engaged to gav
+hope is engaged to ian
+ivy is engaged to abe
+jan is engaged to ed
+
+These couples are stable.
+
+What if cath and ivy swap?
+
+These couples are not stable.
+bob is engaged to ivy but would prefer abi and abi is engaged to jon but would prefer bob
+bob is engaged to ivy but would prefer bea and bea is engaged to fred but would prefer bob
+bob is engaged to ivy but would prefer cath and cath is engaged to abe but would prefer bob
+bob is engaged to ivy but would prefer fay and fay is engaged to dan but would prefer bob
+bob is engaged to ivy but would prefer hope and hope is engaged to ian but would prefer bob

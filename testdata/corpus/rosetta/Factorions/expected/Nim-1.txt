@@ -1,0 +1,8 @@
+Factorions for base 9:
+1 2 41282
+Factorions for base 10:
+1 2 145 40585
+Factorions for base 11:
+1 2 26 48 40472
+Factorions for base 12:
+1 2

@@ -1,0 +1,2 @@
+Deconvolution/1D
+https://rosettacode.org/wiki/Deconvolution/1D

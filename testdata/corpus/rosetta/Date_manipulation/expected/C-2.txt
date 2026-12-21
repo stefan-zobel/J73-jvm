@@ -1,0 +1,24 @@
+$ ./tests/addhour 12
+january 12 2023 15:21pm EST
+january 13 2023 3:21am EST
+$ ./tests/addhour 12:15
+january 12 2023 15:22pm EST
+january 13 2023 3:37am EST
+$ ./tests/addhour -04:45
+january 12 2023 15:22pm EST
+january 12 2023 10:37am EST
+$ ./tests/addhour 72
+january 12 2023 15:22pm EST
+january 15 2023 15:22pm EST
+$ ./tests/addhour -48,3
+january 12 2023 15:22pm EST
+january 10 2023 15:19pm EST
+$ ./tests/addhour 0,-15
+january 12 2023 15:22pm EST
+january 12 2023 15:7pm EST
+$ ./tests/addhour -15,27
+january 12 2023 15:27pm EST
+january 12 2023 0:0am EST
+$ ./tests/addhour -15,28
+january 12 2023 15:27pm EST
+january 11 2023 23:59pm EST

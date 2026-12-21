@@ -1,0 +1,8 @@
+No choices, result = ""
+
+1.  fee fie
+2.  huff and puff
+3.  mirror mirror
+4.  tick tock
+Enter number: 2
+You picked "huff and puff"

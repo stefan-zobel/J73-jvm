@@ -1,0 +1,27 @@
+ANGLE_60 triangles
+ 1 1 1
+ 2 2 2
+ 3 3 3
+ 4 4 4
+ 5 5 5
+ 6 6 6
+ 7 7 7
+ 8 3 7
+ 8 5 7
+ 8 8 8
+ 9 9 9
+ 10 10 10
+ 11 11 11
+ 12 12 12
+ 13 13 13
+There are  15 ANGLE_60 triangles
+ANGLE_90 triangles
+ 4 3 5
+ 8 6 10
+ 12 5 13
+There are  3 ANGLE_90 triangles
+ANGLE_120 triangles
+ 5 3 7
+ 8 7 13
+There are  2 ANGLE_120 triangles
+There are  18394 ANGLE_60 triangles between 1 and  10000.

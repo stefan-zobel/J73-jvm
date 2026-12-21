@@ -1,0 +1,10 @@
+{
+ "task": "Fusc sequence",
+ "url": "https://rosettacode.org/wiki/Fusc_sequence",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Fusc_sequence/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte; the table of 700001 S 31 items exceeds MAXTABLESIZE of the 16-bit machines, so the program runs under j73-32 only"
+}

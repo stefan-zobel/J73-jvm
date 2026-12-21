@@ -1,0 +1,9 @@
+Before ranking  : [0, 1, 2, 3, 10, 100, 987654321]
+Rank = 828335141480036653618783
+After unranking : [0, 1, 2, 3, 10, 100, 987654321]
+
+Alternative approach (not suitable for large numbers)...
+
+Before ranking  : [0, 1, 2, 3, 10, 100]
+Rank = 4364126777249122850009283661412696064
+After unranking : [0, 1, 2, 3, 10, 100]

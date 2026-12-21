@@ -1,0 +1,2 @@
+XML/Output
+https://rosettacode.org/wiki/XML/Output

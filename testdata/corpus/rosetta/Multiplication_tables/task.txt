@@ -1,0 +1,2 @@
+Multiplication tables
+https://rosettacode.org/wiki/Multiplication_tables

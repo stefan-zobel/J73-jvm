@@ -1,0 +1,102 @@
+Given the text:
+
+zeta
+    beta
+    gamma
+        lambda
+        kappa
+        mu
+    delta
+alpha
+    theta
+    iota
+    epsilon
+
+Sorted outline is:
+
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+Reverse sorted is:
+
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+Using the text:
+
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+Sorted outline is:
+
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+Reverse sorted is:
+
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+Sorting only third level:
+
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+alpha
+    epsilon
+    iota
+    theta
+
+Trying to parse a bad outline:
+Error: bad indent UInt8[0x09], expected UInt8[0x20, 0x20, 0x20, 0x20]
+Trying to parse another bad outline:
+Error: bad indent UInt8[0x20, 0x20, 0x20], expected UInt8[0x20, 0x20, 0x20, 0x20]

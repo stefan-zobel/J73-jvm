@@ -1,0 +1,31 @@
+START !COMPOOL ('J73IO');
+PROGRAM GRAYCODE;
+BEGIN
+  "Five-bit Gray codes: encode with one XOR and one shift, decode by folding in the shifted
+   code until no bit is left (5.2, 6.3.5)"
+  ITEM BB B 5;
+  ITEM GG B 5;
+  ITEM DEC B 5;
+  ITEM MASK B 5;
+  FOR I : 0 BY 1 WHILE I <= 31;
+    BEGIN
+    BB = (* B 5 *)(I);
+    GG = BB XOR SHIFTR(BB, 1);
+    DEC = GG;
+    MASK = SHIFTR(GG, 1);
+    WHILE MASK <> 1B'0';
+      BEGIN
+      DEC = DEC XOR MASK;
+      MASK = SHIFTR(MASK, 1);
+      END
+    PUTI(SYSOUT, I, 2);
+    PUTA(SYSOUT, ': ', 2);
+    PUTB(SYSOUT, BB, 1, 5);
+    PUTA(SYSOUT, ' >= ', 4);
+    PUTB(SYSOUT, GG, 1, 5);
+    PUTA(SYSOUT, ' >= ', 4);
+    PUTB(SYSOUT, DEC, 1, 5);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

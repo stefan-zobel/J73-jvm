@@ -1,0 +1,28 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Mosaic matrix", ALGOL 68 solution mosaic-matrix.alg.
+  https://rosettacode.org/wiki/Mosaic_matrix#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/mosaic-matrix.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+begin { draw a "mosaic matrix" - one with a 1 in the top-left and then  }
+      { alternating with another character vertically and horizontally  }
+
+    { draws a mosaic matrix with height and width = n using "1" and "." }
+    proc draw_mosaic = ( int n )void:
+         for i to n do
+             bool one := ODD i;
+             to n do
+                 print( ( " ", if one then "1" else "." fi ) );
+                 one := NOT one
+             od;
+            print( ( newline ) )
+         od { draw mosaic } ;
+
+    { test the draw mosaic procedure }
+    draw_mosaic( 10 );
+    print( ( newline ) );
+    draw_mosaic( 11 )
+end
+)

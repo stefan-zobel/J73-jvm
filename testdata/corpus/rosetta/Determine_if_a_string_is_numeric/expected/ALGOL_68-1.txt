@@ -1,0 +1,3 @@
+152 results in T
+-3.1415926 results in T
+Foo123 results in F

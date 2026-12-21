@@ -1,0 +1,11 @@
+ITEM SORT PROC(: LIST);
+
+      TABLE LIST(*);
+
+            ITEM VALUE U;
+
+      ...
+
+SORT = FASTSORT;
+
+SORT (: DATA);

@@ -1,0 +1,11 @@
+TABLE DETAIL'ID     [sic]
+
+      BEGIN
+
+      ITEM NAME C 20 = 'J SMITH';
+
+      ITEM SOC'SEC'NO C 9;
+
+      ITEM AGE U 7;
+
+      TABLE EDUCATION;

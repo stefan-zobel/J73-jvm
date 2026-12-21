@@ -1,0 +1,9 @@
+The coordinates of the mouse relative to the canvas are:
+[134, 197]
+[229, 29]
+[250, 62]
+[266, 286]
+[101, 319]
+[45, 314]
+[6, 173]
+[269, 0]

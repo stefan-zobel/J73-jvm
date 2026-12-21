@@ -1,0 +1,18 @@
+hello world
+string length c:         +3
+"ab" is NOT lexicographically less than "CD"
+"ab" is NOT lexicographically less than or equal to "CD"
+"ab" is NOT lexicographically equal to "CD"
+"ab" is lexicographically not equal to "CD"
+"ab" is lexicographically greater than or equal to "CD"
+"ab" is lexicographically greater than "CD"
+g is empty
+g is empty
+The result of prepends and appends: 456789ABCDEFG
+Substring 2:3 of 456789ABCDEFG is 56
+After replace string: hello planet
+After replace 7th character: hello Planet
+After replace 7:10th characters: hello PlANet
+Insert string before 7th character: hello INSERTED PlANet
+a+b+c is hello world
+7th byte in CPU word is: w

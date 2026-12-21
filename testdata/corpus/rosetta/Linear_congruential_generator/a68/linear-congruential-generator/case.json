@@ -1,0 +1,8 @@
+{
+ "task": "Linear congruential generator",
+ "url": "https://rosettacode.org/wiki/Linear_congruential_generator",
+ "name": "linear-congruential-generator",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

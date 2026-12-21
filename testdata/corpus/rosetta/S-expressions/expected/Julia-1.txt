@@ -1,0 +1,10 @@
+The input string is:
+    ((data "quoted data" 123 4.5)
+     (data (!@# (4.5) "(more" "data)")))
+
+The processed native structure is:
+Array{Any,1}[Any[:data, "quoted data", 123, 4.5], Any[:data, Any["!@#", [4.5], "(more", "data)"]]]
+
+The reconstructed string is:
+    ((data "quoted data" 123 4.5)
+     (data(!@# (4.5) "(more" "data)")))

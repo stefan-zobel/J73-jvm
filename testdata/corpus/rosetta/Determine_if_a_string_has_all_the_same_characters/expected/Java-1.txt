@@ -1,0 +1,18 @@
+'' 0
+  All characters are the same
+'   ' 3
+  All characters are the same
+'2' 1
+  All characters are the same
+'333' 3
+  All characters are the same
+'.55' 3
+  Char '5' (0x35) @ index 1
+'tttTTT' 6
+  Char 'T' (0x54) @ index 3
+'5' 1
+  All characters are the same
+'4444 444k' 9
+  Char ' ' (0x20) @ index 4
+  Char '4' (0x34) @ index 5
+  Char 'k' (0x6b) @ index 8

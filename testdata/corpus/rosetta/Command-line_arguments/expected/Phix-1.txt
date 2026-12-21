@@ -1,0 +1,25 @@
+C:\Program Files (x86)\Phix>p testcl -c "alpha beta" -h "gamma"
+{"C:\\Program Files (x86)\\Phix\\p.exe","C:\\Program Files (x86)\\Phix\\testcl.exw","-c","alpha beta","-h","gamma"}
+Interpreted (using C:\Program Files (x86)\Phix\p.exe) source name: C:\Program Files (x86)\Phix\testcl.exw
+Command line arguments:
+#3 : -c
+#4 : alpha beta
+#5 : -h
+#6 : gamma
+C:\Program Files (x86)\Phix>p -c testcl -c "alpha beta" -h "gamma"
+{"C:\\Program Files (x86)\\Phix\\testcl.exe","C:\\Program Files (x86)\\Phix\\testcl.exe","-c","alpha beta","-h","gamma"}
+Compiled executable name: C:\Program Files (x86)\Phix\testcl.exe
+Command line arguments:
+#3 : -c
+#4 : alpha beta
+#5 : -h
+#6 : gamma
+C:\Program Files (x86)\Phix>testcl -c "alpha beta" -h "gamma"
+{"C:\\Program Files (x86)\\Phix\\testcl.exe","C:\\Program Files (x86)\\Phix\\testcl.exe","-c","alpha beta","-h","gamma"}
+Compiled executable name: C:\Program Files (x86)\Phix\testcl.exe
+Command line arguments:
+#3 : -c
+#4 : alpha beta
+#5 : -h
+#6 : gamma
+C:\Program Files (x86)\Phix>

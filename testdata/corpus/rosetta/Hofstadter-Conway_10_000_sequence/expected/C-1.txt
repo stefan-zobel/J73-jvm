@@ -1,0 +1,7 @@
+Maximum between 2^1 and 2^2 was 0.666667
+Maximum between 2^2 and 2^3 was 0.666667
+Maximum between 2^3 and 2^4 was 0.636364
+Maximum between 2^4 and 2^5 was 0.608696
+....
+Maximum between 2^18 and 2^19 was 0.534645
+Maximum between 2^19 and 2^20 was 0.533779

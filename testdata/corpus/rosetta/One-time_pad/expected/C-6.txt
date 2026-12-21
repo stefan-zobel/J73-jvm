@@ -1,0 +1,1 @@
+1tp bob --decrypt XQNRNCXTQPANSEPW

@@ -1,0 +1,59 @@
+IP address    : 127.0.0.1
+Address       : 7F000001
+Address Space : IPv4
+Port          : not specified
+
+IP address    : 127.0.0.1:80
+Address       : 7F000001
+Address Space : IPv4
+Port          : 80
+
+IP address    : ::1
+Address       : 1
+Address Space : IPv6
+Port          : not specified
+
+IP address    : [::1]:80
+Address       : 1
+Address Space : IPv6
+Port          : 80
+
+IP address    : 2605:2700:0:3::4713:93e3
+Address       : 260527000000000300000000471393E3
+Address Space : IPv6
+Port          : not specified
+
+IP address    : [2605:2700:0:3::4713:93e3]:80
+Address       : 260527000000000300000000471393E3
+Address Space : IPv6
+Port          : 80
+
+IP address    : ::ffff:192.168.173.22
+Address       : FFFFC0A8AD16
+Address Space : IPv6
+Port          : not specified
+
+IP address    : [::ffff:192.168.173.22]:80
+Address       : FFFFC0A8AD16
+Address Space : IPv6
+Port          : 80
+
+IP address    : 1::
+Address       : 10000000000000000000000000000
+Address Space : IPv6
+Port          : not specified
+
+IP address    : ::
+Address       : 0
+Address Space : IPv6
+Port          : not specified
+
+IP address    : 256.0.0.0
+Address       : 0
+Address Space : Invalid
+Port          : 0
+
+IP address    : ::ffff:127.0.0.0.1
+Address       : 0
+Address Space : Invalid
+Port          : 0

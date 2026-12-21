@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO');
+PROGRAM HOFSTADTERQ;
+BEGIN
+  CONSTANT ITEM MAX S 31 = 100000;
+  TABLE QQ (1:MAX) S 31;
+  ITEM FLIPS S 31 = 0;
+  QQ(1) = 1;
+  QQ(2) = 1;
+  FOR I : 3 BY 1 WHILE I <= MAX;
+    QQ(I) = QQ(I - QQ(I - 1)) + QQ(I - QQ(I - 2));
+  PUTA(SYSOUT, 'First 10 terms:', 15);
+  FOR I : 1 BY 1 WHILE I <= 10;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, QQ(I), 0);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '1000th term: ', 13); PUTI(SYSOUT, QQ(1000), 0);
+  ENDREC(SYSOUT);
+  FOR I : 2 BY 1 WHILE I <= MAX;
+    IF QQ(I - 1) > QQ(I);
+      FLIPS = FLIPS + 1;
+  PUTA(SYSOUT, 'flips: ', 7); PUTI(SYSOUT, FLIPS, 0);
+  ENDREC(SYSOUT);
+END
+TERM

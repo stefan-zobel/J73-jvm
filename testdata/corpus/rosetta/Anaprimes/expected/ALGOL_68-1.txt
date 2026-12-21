@@ -1,0 +1,6 @@
+Anaprime groups in 10..99: 4; all have maximum length(2), first: 13, 31
+Anaprime groups in 100..999: 42; 3 have maximum length(4), first: 149, ... 941
+Anaprime groups in 1000..9999: 261; 2 have maximum length(11), first: 1237, ... 7321
+Anaprime groups in 10000..99999: 1006; 1 has maximum length(39), first: 13789, ... 98731
+Anaprime groups in 100000..999999: 2868; 1 has maximum length(148), first: 123479, ... 974213
+Anaprime groups in 1000000..9999999: 6973; 1 has maximum length(731), first: 1235789, ... 9875321

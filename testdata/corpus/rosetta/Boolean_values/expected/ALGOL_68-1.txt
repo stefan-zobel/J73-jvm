@@ -1,0 +1,21 @@
+FALSE: F or F
+  void:  => F
+   ref:  => F
+   int:          +0 => F
+  real: +0.00000000000000e  +0 => F
+ compl: +0.00000000000000e  +0+0.00000000000000e  +0 => F
+  bits: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF => F or F or F or F
+ bytes: "" => F or F or F
+  char: "" => F or F
+string: "" => F or F
+
+TRUE: T or T
+  void:  => T
+   ref:  => T
+   int:          +1 => T
+  real: +1.00000000000000e  +0 => T
+ compl: +1.00000000000000e  +0+0.00000000000000e  +0 => T
+  bits: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFT => T or T or T or T
+ bytes: "????????????????????????????????" => T or T or T
+  char: "?" => T or T
+string: "?" => T or T

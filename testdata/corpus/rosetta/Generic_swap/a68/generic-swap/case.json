@@ -1,0 +1,8 @@
+{
+ "task": "Generic swap",
+ "url": "https://rosettacode.org/wiki/Generic_swap",
+ "name": "generic-swap",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

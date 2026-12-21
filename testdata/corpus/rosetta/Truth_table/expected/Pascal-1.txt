@@ -1,0 +1,49 @@
+Accepts single-character variables (except for 'T' and 'F',
+which specify explicit true or false values), postfix, with
+&|!^ for and, or, not, xor, respectively; optionally
+seperated by space. Just enter nothing to quit.
+
+Boolean expression: A B ^
+
+A  B  AB^
+=========
+F  F  F
+F  T  T
+T  F  T
+T  T  F
+
+Boolean expression: A B C ^ |
+
+A  B  C  ABC^|
+==============
+F  F  F  F
+F  F  T  T
+F  T  F  T
+F  T  T  F
+T  F  F  T
+T  F  T  T
+T  T  F  T
+T  T  T  T
+
+Boolean expression: A B C D ^ ^ ^
+
+A  B  C  D  ABCD^^^
+===================
+F  F  F  F  F
+F  F  F  T  T
+F  F  T  F  T
+F  F  T  T  F
+F  T  F  F  T
+F  T  F  T  F
+F  T  T  F  F
+F  T  T  T  T
+T  F  F  F  T
+T  F  F  T  F
+T  F  T  F  F
+T  F  T  T  T
+T  T  F  F  F
+T  T  F  T  T
+T  T  T  F  T
+T  T  T  T  F
+
+Boolean expression:

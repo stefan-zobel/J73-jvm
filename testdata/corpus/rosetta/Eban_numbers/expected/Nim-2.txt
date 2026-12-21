@@ -1,0 +1,26 @@
+Eban to 1000: 2, 4, 6, 30, 32, 34, 36, 40, 42, 44, 46, 50, 52, 54, 56, 60, 62, 64, 66 (19 items)
+Eban 1000..4000: 2000, 2002, 2004, 2006, 2030, 2032, 2034, 2036, 2040, 2042, 2044, 2046, 2050, 2052, 2054, 2056, 2060, 2062, 2064, 2066, 4000 (21 items)
+ebanCount(10^0): 0
+ebanCount(10^1): 3
+ebanCount(10^2): 19
+ebanCount(10^3): 19
+ebanCount(10^4): 79
+ebanCount(10^5): 399
+ebanCount(10^6): 399
+ebanCount(10^7): 1599
+ebanCount(10^8): 7999
+ebanCount(10^9): 7999
+ebanCount(10^10): 31999
+ebanCount(10^11): 159999
+ebanCount(10^12): 159999
+ebanCount(10^13): 639999
+ebanCount(10^14): 3199999
+ebanCount(10^15): 3199999
+ebanCount(10^16): 12799999
+ebanCount(10^17): 63999999
+ebanCount(10^18): 63999999
+ebanCount(10^19): 255999999
+ebanCount(10^20): 1279999999
+ebanCount(10^21): 1279999999
+
+Time: 189 microseconds and 491 nanoseconds

@@ -1,0 +1,9 @@
+$ ./mkpw count 8 length 22 safe
+">M<P]GMHf77cbT%b8.eX]
+W3Q&k~L*R,z)39(a{AvGon
+3Xvh=:P9BGGU$=YPD{dFW@
+^X)]vV4fFtCXksgv+,usHx
+$89*bxyb?@aQEQ8~~vaq9o
+FW{F*-]tDJH~]/7CLtRe-k
+6%K6(8&fyX=,&TBFvW%kz3
++@pyJ'3YQ'%~9?Tm/BHk?A

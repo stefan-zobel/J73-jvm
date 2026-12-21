@@ -1,0 +1,3 @@
+The biggest descendant number : 3^33 = 5.559.060.566.555.523 (parent 99)
+
+Total Descendants 546.986

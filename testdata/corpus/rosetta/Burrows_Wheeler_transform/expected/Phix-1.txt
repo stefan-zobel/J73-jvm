@@ -1,0 +1,8 @@
+original: banana --> annb$aa
+ inverse: banana
+original: dogwood --> do$oodwg
+ inverse: dogwood
+original: TO BE OR NOT TO BE OR WANT TO BE OR NOT? --> OOORREEETTR?TW   BBB  ATTT   NNOOONOO$
+ inverse: TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+original: SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES --> STEXYDST.E.IXXIIXXSSMPPS.B..EE.$.USFXDIIOIIIT
+ inverse: SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES

@@ -1,0 +1,10 @@
+{
+ "task": "Sequence of primes by trial division",
+ "url": "https://rosettacode.org/wiki/Sequence_of_primes_by_trial_division",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sequence_of_primes_by_trial_division/a68/sequence-of-primes-by-trial-division",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The test I * I <= P replaces the comparison with the integer part of the square root"
+}

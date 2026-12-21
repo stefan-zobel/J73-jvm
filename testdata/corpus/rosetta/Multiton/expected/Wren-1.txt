@@ -1,0 +1,6 @@
+zero
+one
+two
+Invalid MultitonType member.
+[./multiton line 13] in getInstance(_)
+[./multiton line 33] in (script)

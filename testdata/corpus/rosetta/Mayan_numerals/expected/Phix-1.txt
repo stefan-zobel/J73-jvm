@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>Mayan numerals</title>
+  <style>
+    table {border-collapse: separate; text-align: center; border-spacing: 3px 0px;}
+    td { border: solid black 2px;background-color: #fffff0;border-bottom: double 6px;border-radius: 1em;
+         -moz-border-radius: 1em;-webkit-border-radius: 1em;vertical-align: bottom;width: 3.25em; }
+  </style>
+ </head>
+ <body>
+  <h2>Mayan numerals</h2>
+  <table>
+   <caption>4005</caption>
+   <tr>
+    <td><br><br>───<br>───</td>
+    <td><br><br><br>Θ</td>
+    <td><br><br><br>───</td>
+   </tr>
+  </table>
+  <table>
+   <caption>8017</caption>
+   <tr>
+    <td><br><br><br>●</td>
+    <td><br><br><br>Θ</td>
+    <td><br><br><br>Θ</td>
+    <td>●●<br>───<br>───<br>───</td>
+   </tr>
+  </table>
+  <table>
+   <caption>326205</caption>
+   <tr>
+    <td><br><br><br>●●</td>
+    <td><br><br><br>Θ</td>
+    <td><br>───<br>───<br>───</td>
+    <td><br><br>───<br>───</td>
+    <td><br><br><br>───</td>
+   </tr>
+  </table>
+  <table>
+   <caption>886205</caption>
+   <tr>
+    <td><br><br><br>───</td>
+    <td><br><br>───<br>───</td>
+    <td><br>───<br>───<br>───</td>
+    <td><br><br>───<br>───</td>
+    <td><br><br><br>───</td>
+   </tr>
+  </table>
+  <table>
+   <caption>26960840421</caption>
+   <tr>
+    <td><br><br><br>●</td>
+    <td><br><br><br>●</td>
+    <td><br><br><br>●</td>
+    <td><br><br><br>───</td>
+    <td><br><br><br>───</td>
+    <td><br><br><br>───</td>
+    <td><br><br><br>●</td>
+    <td><br><br><br>●</td>
+    <td><br><br><br>●</td>
+   </tr>
+  </table>
+  <table>
+   <caption>126524984376952</caption>
+   <tr>
+    <td><br>●●<br>───<br>───</td>
+    <td><br><br>●●<br>───</td>
+    <td><br><br><br>●●</td>
+    <td><br><br>●●<br>───</td>
+    <td><br>●●<br>───<br>───</td>
+    <td>●●<br>───<br>───<br>───</td>
+    <td><br>●●<br>───<br>───</td>
+    <td><br><br>●●<br>───</td>
+    <td><br><br><br>●●</td>
+    <td><br><br>●●<br>───</td>
+    <td><br>●●<br>───<br>───</td>
+   </tr>
+  </table>
+ </body>
+</html>

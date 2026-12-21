@@ -1,0 +1,13 @@
+                                   How Often You Do the Task
+
+  Shaved-off |         50/Day          5/Day          Daily         Weekly        Monthly         Yearly 
+--------------------------------------------------------------------------------------------------------
+    1 Second |          1 Day        2 Hours     30 Minutes      4 Minutes       1 Minute      5 Seconds
+   5 Seconds |         5 Days       12 Hours        2 Hours     21 Minutes      5 Minutes     25 Seconds
+  30 Seconds |        4 Weeks         3 Days       15 Hours        2 Hours     30 Minutes      2 Minutes
+    1 Minute |       2 Months         6 Days          1 Day        4 Hours         1 Hour      5 Minutes
+   5 Minutes |      10 Months        4 Weeks         6 Days       21 Hours        5 Hours     25 Minutes
+  30 Minutes |            n/a       6 Months        5 Weeks         5 Days          1 Day        2 Hours
+      1 Hour |            n/a            n/a       2 Months        10 Days         2 Days        5 Hours
+     6 Hours |            n/a            n/a            n/a       2 Months        2 Weeks          1 Day
+       1 Day |            n/a            n/a            n/a       8 Months        8 Weeks         5 Days

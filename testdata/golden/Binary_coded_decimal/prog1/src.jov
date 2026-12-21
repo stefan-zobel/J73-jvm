@@ -1,0 +1,195 @@
+START !COMPOOL ('J73IO');
+PROGRAM BCDARITH;
+BEGIN
+  "Packed BCD arithmetic with two digits per value: a value is the signed integer whose
+   magnitude holds the two decimal digits in its rightmost two groups of four bits, together
+   with a carry flag that tells whether the value overflowed."
+  CONSTANT ITEM X99 S 15 = 9 * 16 + 9;     "the largest two-digit BCD value"
+  ITEM BCD99 S 15;
+  ITEM BCD1 S 15;
+  ITEM VV S 15;
+  ITEM CC B 1;
+  ITEM CARRY B 1;
+  ITEM NEEDC B 1;
+
+  "Two numbers of twelve digits, as six BCD values each, the most significant first"
+  CONSTANT TABLE DINIT (1:6) S 15 = 1, 23, 45, 67, 89, 1;
+  CONSTANT TABLE AINIT (1:6) S 15 = 1, 11, 11, 11, 11, 11;
+  TABLE D12 (1:6);
+    BEGIN
+    ITEM DV S 15;
+    ITEM DC B 1;
+    END
+  TABLE A12 (1:6);
+    BEGIN
+    ITEM AV S 15;
+    ITEM AC B 1;
+    END
+
+  TOBCD(99 : BCD99, CC);
+  TOBCD(1 : BCD1, CC);
+
+  TOBCD(19 : VV, CC); ADD(VV, BCD1 : VV, CC); PUTBCD(VV); ENDREC(SYSOUT);
+  TOBCD(30 : VV, CC); SUB(VV, BCD1 : VV, CC); PUTBCD(VV); ENDREC(SYSOUT);
+  TOBCD(99 : VV, CC); ADD(VV, BCD1 : VV, CC);
+  IF CC;
+    PUTA(SYSOUT, '1', 1);
+  PUTBCD(VV); ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+
+  FOR I : 1 BY 1 WHILE I <= 6;
+    BEGIN
+    TOBCD(DINIT(I) : DV(I), DC(I));
+    TOBCD(AINIT(I) : AV(I), AC(I));
+    END
+
+  "Add A12 to D12 ten times, then subtract it ten times, digit pair by digit pair from the right"
+  FOR K : 1 BY 1 WHILE K <= 10;
+    BEGIN
+    PUTROWS(' + ');
+    CARRY = FALSE;
+    FOR P : 6 BY -1 WHILE P >= 1;
+      BEGIN
+      ADD(DV(P), AV(P) : DV(P), DC(P));
+      NEEDC = DC(P);
+      IF CARRY;
+        ADD(DV(P), BCD1 : DV(P), DC(P));
+      CARRY = NEEDC OR DC(P);
+      END
+    PUTD12;
+    ENDREC(SYSOUT);
+    END
+  FOR K : 1 BY 1 WHILE K <= 10;
+    BEGIN
+    PUTROWS(' - ');
+    CARRY = FALSE;
+    FOR P : 6 BY -1 WHILE P >= 1;
+      BEGIN
+      SUB(DV(P), AV(P) : DV(P), DC(P));
+      NEEDC = DC(P);
+      IF CARRY;
+        SUB(DV(P), BCD1 : DV(P), DC(P));
+      CARRY = NEEDC OR DC(P);
+      END
+    PUTD12;
+    ENDREC(SYSOUT);
+    END
+
+  "A BCD value from AA, which is in BCD form already; a value that overflowed keeps its last
+   two digits and sets the carry"
+  PROC ASBCD(AA : RV, RC);
+    BEGIN
+    ITEM AA S 15;
+    ITEM RV S 15;
+    ITEM RC B 1;
+    ITEM MM S 15;
+    MM = ABS(AA);
+    RC = MM > X99;
+    IF RC;
+      MM = ((MM / 16) MOD 10) * 16 + MM MOD 16;
+    RV = MM * SGN(AA);
+    END
+
+  "The BCD value of the binary integer AA"
+  PROC TOBCD(AA : RV, RC);
+    BEGIN
+    ITEM AA S 15;
+    ITEM RV S 15;
+    ITEM RC B 1;
+    ITEM MM S 15;
+    MM = ABS(AA);
+    RV = SGN(AA) * (((MM / 10) MOD 10) * 16 + MM MOD 10);
+    RC = MM > X99;
+    END
+
+  "The sum of two BCD values of either sign; a negative sum is replaced by its tens complement
+   and sets the carry"
+  PROC ADD REC (XV, YV : RV, RC);
+    BEGIN
+    ITEM XV S 15;
+    ITEM YV S 15;
+    ITEM RV S 15;
+    ITEM RC B 1;
+    ITEM XM S 15;
+    ITEM YM S 15;
+    ITEM XP B 1;
+    ITEM YP B 1;
+    ITEM SUM S 15;
+    ITEM TV S 15;
+    ITEM TC B 1;
+    XM = ABS(XV);
+    YM = ABS(YV);
+    XP = XV >= 0;
+    YP = YV >= 0;
+    IF XP = YP;
+      BEGIN
+      SUM = XM + YM;
+      IF XM MOD 16 + YM MOD 16 > 9;
+        SUM = SUM + 6;
+      IF NOT XP;
+        SUM = -SUM;
+      END
+    ELSE IF XM >= YM;
+      BEGIN
+      SUM = XM - YM;
+      IF XM MOD 16 < YM MOD 16;
+        SUM = SUM - 6;
+      IF NOT XP;
+        SUM = -SUM;
+      END
+    ELSE
+      BEGIN
+      SUM = YM - XM;
+      IF YM MOD 16 < XM MOD 16;
+        SUM = SUM - 6;
+      SUM = -SUM;
+      END
+    IF SUM >= 0;
+      ASBCD(SUM : RV, RC);
+    ELSE
+      BEGIN
+      ASBCD(SUM : TV, TC);
+      ADD(BCD99, TV : TV, TC);
+      ADD(TV, BCD1 : RV, RC);
+      RC = TRUE;
+      END
+    END
+
+  PROC SUB(XV, YV : RV, RC);
+    BEGIN
+    ITEM XV S 15;
+    ITEM YV S 15;
+    ITEM RV S 15;
+    ITEM RC B 1;
+    ADD(XV, -YV : RV, RC);
+    END
+
+  "Two digits: the groups of four bits of the magnitude, selected with BIT (6.3.3)"
+  PROC PUTBCD(BV);
+    BEGIN
+    ITEM BV S 15;
+    ITEM NIB B 8;
+    IF BV < 0;
+      PUTA(SYSOUT, '-', 1);
+    NIB = (* B 8 *)(ABS(BV));
+    PUTI(SYSOUT, (* U 8 *)(BIT(NIB, 0, 4)), 0);
+    PUTI(SYSOUT, (* U 8 *)(BIT(NIB, 4, 4)), 0);
+    END
+
+  PROC PUTD12;
+    BEGIN
+    FOR J : 1 BY 1 WHILE J <= 6;
+      PUTBCD(DV(J));
+    END
+
+  PROC PUTROWS(OPR);
+    BEGIN
+    ITEM OPR C 3;
+    PUTD12;
+    PUTA(SYSOUT, OPR, 3);
+    FOR J : 1 BY 1 WHILE J <= 6;
+      PUTBCD(AV(J));
+    PUTA(SYSOUT, ' = ', 3);
+    END
+END
+TERM

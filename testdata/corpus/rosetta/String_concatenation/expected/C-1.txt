@@ -1,0 +1,2 @@
+$ ./tests/concat
+-------------MENSAJE TIRADO AL MAR adentro de una botella-------------

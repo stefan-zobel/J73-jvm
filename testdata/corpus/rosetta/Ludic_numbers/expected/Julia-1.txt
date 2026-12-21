@@ -1,0 +1,24 @@
+Generate and show here the first 25 ludic numbers.
+    1, 2, 3, 5, 7, 11, 13, 17, 23, 25, 29, 37, 41, 43, 47, 53, 61, 67, 71, 77, 
+    83, 89, 91, 97, 107
+
+How many ludic numbers are there less than or equal to 1000?
+    142
+
+Show the 2000..2005'th ludic numbers.
+    Ludic(2000) = 21475
+    Ludic(2001) = 21481
+    Ludic(2002) = 21487
+    Ludic(2003) = 21493
+    Ludic(2004) = 21503
+    Ludic(2005) = 21511
+
+Show all triplets of ludic numbers < 250
+    1, 3, 7
+    5, 7, 11
+    11, 13, 17
+    23, 25, 29
+    41, 43, 47
+    173, 175, 179
+    221, 223, 227
+    233, 235, 239

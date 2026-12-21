@@ -1,0 +1,12 @@
+Please enter a multi-line story template terminated by a blank line:
+
+<name> went for a walk in the park. <he or she>
+found a <noun>. <name> decided to take it home.
+
+Please enter your replacements for the following 'blanks' in the story:
+  name : Archimedes
+  he or she : He
+  noun : bath-tub
+
+Archimedes went for a walk in the park. He
+found a bath-tub. Archimedes decided to take it home.

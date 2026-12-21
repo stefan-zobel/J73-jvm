@@ -1,0 +1,74 @@
+Minesweeper game.
+
+    There is an n by m grid that has a random number of between 20% to 60%
+    of randomly hidden mines that need to be found. 
+
+    Positions in the grid are modified by entering their coordinates
+    where the first coordinate is horizontal in the grid and the second
+    vertical. The top left of the grid is position 1,1; the bottom right is
+    at n,m.
+
+    * The total number of mines to be found is shown at the beginning of the
+    game.
+    * Each mine occupies a single grid point, and its position is initially
+    unknown to the player
+    * The grid is shown as a rectangle of characters between moves.
+    * You are initially shown all grids as obscured, by a single dot '.'
+    * You may mark what you think is the position of a mine which will show
+    as a '?'
+    * You can mark what you think is free space by entering its coordinates.
+    :*  If the point is free space then it is cleared, as are any adjacent
+    points that are also free space- this is repeated recursively for
+    subsequent adjacent free points unless that point is marked as a mine
+    or is a mine.
+    ::*   Points marked as a mine show as a '?'.
+    ::*   Other free points show as an integer count of the number of adjacent
+    true mines in its immediate neighbourhood, or as a single space ' ' if the
+    free point is not adjacent to any true mines.
+    * Of course you loose if you try to clear space that starts on a mine.
+    * You win when you have correctly identified all mines.
+
+
+    When prompted you may:
+        Toggle where you think a mine is at position x, y:
+          m <x> <y>
+        Clear the grid starting at position x, y (and print the result):
+          c <x> <y>
+        Print the grid so far:
+          p
+        Resign
+          r
+    Resigning will first show the grid with an 'N' for unfound true mines, a
+    'Y' for found true mines and a '?' for where you marked clear space as a
+    mine 
+      
+
+
+There are 13 true mines of fixed position in the grid
+
+......
+......
+......
+......
+m x y/c x y/p/r: c 3 2
+.2....
+345...
+..5...
+.4....
+m x y/c x y/p/r: m 1 1
+m x y/c x y/p/r: m 1 4
+m x y/c x y/p/r: p
+?2....
+345...
+..5...
+?4....
+m x y/c x y/p/r: r
+
+Resigning!
+
+Y2NN.N
+345N.N
+NN5NN.
+Y4NN..
+
+You got 2 and missed 0 of the 13 mines

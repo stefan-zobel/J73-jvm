@@ -1,0 +1,9 @@
+ the same.
+compiler flags -march=native -O2
+Real time: 23.893 s User time: 23.475 s Sys. time: 0.203 s CPU share: 99.10 %
+//Sys. time: up to 8s for version before???
+//with lmt 2,000,000 the results on TIO.RUN are more stable.
+version before
+User time: 0.304 s CPU share: 98.93 %
+slight improvement version
+User time: 0.139 s CPU share: 98.80 %

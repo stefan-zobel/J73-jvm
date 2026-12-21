@@ -1,0 +1,5 @@
+The list contains 9 numbers
+Variable i is incorrectly defined with value: 0
+java.awt.Point[x=1,y=2]
+java.awt.Point[x=4,y=5]
+java.awt.Point[x=7,y=8]

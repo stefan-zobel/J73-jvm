@@ -1,0 +1,56 @@
+# Naive method
+    
+  Up to a perimeter of 250 there are 56 triples, of which 18 are primitive
+  Up to a perimeter of 500 there are 137 triples, of which 35 are primitive
+  Up to a perimeter of 750 there are 227 triples, of which 52 are primitive
+  Up to a perimeter of 1000 there are 325 triples, of which 70 are primitive
+  Up to a perimeter of 1250 there are 425 triples, of which 88 are primitive
+  Up to a perimeter of 1500 there are 527 triples, of which 104 are primitive
+  Up to a perimeter of 1750 there are 637 triples, of which 123 are primitive
+  Up to a perimeter of 2000 there are 744 triples, of which 140 are primitive
+  Up to a perimeter of 2250 there are 858 triples, of which 156 are primitive
+  Up to a perimeter of 2500 there are 969 triples, of which 175 are primitive
+
+# Parent/child relationship method:
+# http://en.wikipedia.org/wiki/Formulas_for_generating_Pythagorean_triples#XI.
+    
+  Up to a perimeter of 500 there are 137 triples, of which 35 are primitive
+  Up to a perimeter of 1000 there are 325 triples, of which 70 are primitive
+  Up to a perimeter of 1500 there are 527 triples, of which 104 are primitive
+  Up to a perimeter of 2000 there are 744 triples, of which 140 are primitive
+  Up to a perimeter of 2500 there are 969 triples, of which 175 are primitive
+  Up to a perimeter of 3000 there are 1204 triples, of which 211 are primitive
+  Up to a perimeter of 3500 there are 1443 triples, of which 245 are primitive
+  Up to a perimeter of 4000 there are 1687 triples, of which 280 are primitive
+  Up to a perimeter of 4500 there are 1931 triples, of which 314 are primitive
+  Up to a perimeter of 5000 there are 2184 triples, of which 349 are primitive
+  Up to a perimeter of 5500 there are 2442 triples, of which 385 are primitive
+  Up to a perimeter of 6000 there are 2701 triples, of which 422 are primitive
+  Up to a perimeter of 6500 there are 2963 triples, of which 457 are primitive
+  Up to a perimeter of 7000 there are 3224 triples, of which 492 are primitive
+  Up to a perimeter of 7500 there are 3491 triples, of which 527 are primitive
+  Up to a perimeter of 8000 there are 3763 triples, of which 560 are primitive
+  Up to a perimeter of 8500 there are 4029 triples, of which 597 are primitive
+  Up to a perimeter of 9000 there are 4304 triples, of which 631 are primitive
+  Up to a perimeter of 9500 there are 4577 triples, of which 667 are primitive
+  Up to a perimeter of 10000 there are 4858 triples, of which 703 are primitive
+  Up to a perimeter of 10500 there are 5138 triples, of which 736 are primitive
+  Up to a perimeter of 11000 there are 5414 triples, of which 770 are primitive
+  Up to a perimeter of 11500 there are 5699 triples, of which 804 are primitive
+  Up to a perimeter of 12000 there are 5980 triples, of which 839 are primitive
+  Up to a perimeter of 12500 there are 6263 triples, of which 877 are primitive
+  Up to a perimeter of 13000 there are 6559 triples, of which 913 are primitive
+  Up to a perimeter of 13500 there are 6843 triples, of which 949 are primitive
+  Up to a perimeter of 14000 there are 7129 triples, of which 983 are primitive
+  Up to a perimeter of 14500 there are 7420 triples, of which 1019 are primitive
+  Up to a perimeter of 15000 there are 7714 triples, of which 1055 are primitive
+  Up to a perimeter of 15500 there are 8004 triples, of which 1089 are primitive
+  Up to a perimeter of 16000 there are 8304 triples, of which 1127 are primitive
+  Up to a perimeter of 16500 there are 8595 triples, of which 1159 are primitive
+  Up to a perimeter of 17000 there are 8884 triples, of which 1192 are primitive
+  Up to a perimeter of 17500 there are 9189 triples, of which 1228 are primitive
+  Up to a perimeter of 18000 there are 9484 triples, of which 1264 are primitive
+  Up to a perimeter of 18500 there are 9791 triples, of which 1301 are primitive
+  Up to a perimeter of 19000 there are 10088 triples, of which 1336 are primitive
+  Up to a perimeter of 19500 there are 10388 triples, of which 1373 are primitive
+  Up to a perimeter of 20000 there are 10689 triples, of which 1408 are primitive

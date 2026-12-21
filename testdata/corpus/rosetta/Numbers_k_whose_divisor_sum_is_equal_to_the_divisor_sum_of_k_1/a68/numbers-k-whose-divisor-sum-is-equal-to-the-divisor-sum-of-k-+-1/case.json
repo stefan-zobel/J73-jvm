@@ -1,0 +1,8 @@
+{
+ "task": "Numbers k whose divisor sum is equal to the divisor sum of k + 1",
+ "url": "https://rosettacode.org/wiki/Numbers_k_whose_divisor_sum_is_equal_to_the_divisor_sum_of_k_%2B_1",
+ "name": "numbers-k-whose-divisor-sum-is-equal-to-the-divisor-sum-of-k-+-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

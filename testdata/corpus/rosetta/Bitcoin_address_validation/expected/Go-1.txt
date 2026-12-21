@@ -1,0 +1,20 @@
+> valid ; echo $status
+Usage: valid <base58 address>
+1
+> valid 1 1 ; echo $status
+Usage: valid <base58 address>
+1
+> valid 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i ; echo $status
+0
+> valid 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62j ; echo $status
+Invalid
+1
+> valid 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62! ; echo $status
+bad char
+1
+> valid 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62iz ; echo $status
+not version 0
+1
+> valid 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62izz ; echo $status
+too long
+1

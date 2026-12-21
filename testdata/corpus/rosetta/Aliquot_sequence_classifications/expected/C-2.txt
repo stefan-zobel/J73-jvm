@@ -1,0 +1,28 @@
+C:\rosettaCode>bruteAliquot.exe 10
+
+Integer : 10, Type : Terminating, Series : 10, 8, 7, 1, 0
+C:\rosettaCode>bruteAliquot.exe aliquotData.txt
+
+Integer : 1, Type : Terminating, Series : 1, 0
+Integer : 2, Type : Terminating, Series : 2, 1, 0
+Integer : 3, Type : Terminating, Series : 3, 1, 0
+Integer : 4, Type : Terminating, Series : 4, 3, 1, 0
+Integer : 5, Type : Terminating, Series : 5, 1, 0
+Integer : 6, Type : Perfect, Series : 6, 6
+Integer : 7, Type : Terminating, Series : 7, 1, 0
+Integer : 8, Type : Terminating, Series : 8, 7, 1, 0
+Integer : 9, Type : Terminating, Series : 9, 4, 3, 1, 0
+Integer : 10, Type : Terminating, Series : 10, 8, 7, 1, 0
+Integer : 11, Type : Terminating, Series : 11, 1, 0
+Integer : 12, Type : Terminating, Series : 12, 16, 15, 9, 4, 3, 1, 0
+Integer : 28, Type : Perfect, Series : 28, 28
+Integer : 496, Type : Perfect, Series : 496, 496
+Integer : 220, Type : Amicable, Series : 220, 284, 220
+Integer : 1184, Type : Amicable, Series : 1184, 1210, 1184
+Integer : 12496, Type : Sociable, Series : 12496, 14288, 15472, 14536, 14264, 12496
+Integer : 1264460, Type : Sociable, Series : 1264460, 1547860, 1727636, 1305184, 1264460
+Integer : 790, Type : Aspiring, Series : 790, 650, 652, 496, 496
+Integer : 909, Type : Aspiring, Series : 909, 417, 143, 25, 6, 6
+Integer : 562, Type : Cyclic, Series : 562, 284, 220, 284
+Integer : 1064, Type : Cyclic, Series : 1064, 1336, 1184, 1210, 1184
+Integer : 1488, Type : Non-Terminating, Series : 1488, 2480, 3472, 4464, 8432, 9424, 10416, 21328, 22320, 55056, 95728, 96720, 236592, 459792, 881392, 882384, 68719476751

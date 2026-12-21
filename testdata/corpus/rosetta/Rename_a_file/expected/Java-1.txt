@@ -1,0 +1,4 @@
+File 'input.txt' successfully renamed to 'output.txt'
+File 'docs' successfully renamed to 'mydocs'
+File 'C:\input.txt' successfully renamed to 'C:\output.txt'
+File 'C:\docs' successfully renamed to 'C:\mydocs'

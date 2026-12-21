@@ -1,0 +1,9 @@
+mysql://test_user:ouupppssss@localhost:3306/sakila?profileSQL=true
+scheme:        mysql
+userinfo:      test_user:ouupppssss
+host:          localhost
+port:          3306
+authority:     test_user:ouupppssss@localhost:3306
+path:          /sakila
+query:         profileSQL=true
+fragment:      

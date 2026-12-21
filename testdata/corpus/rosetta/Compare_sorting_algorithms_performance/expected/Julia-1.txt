@@ -1,0 +1,12 @@
+Average sort times for 40000 ones:
+        insertion sort: 0.00036058316000000005
+        merge sort:     0.00040099004999999996
+        quick sort      0.0003586394400000001
+Average sort times for 40000 presorted:
+        insertion sort: 0.0003141142199999999
+        merge sort:     0.0007967360000000003
+        quick sort      0.0005601127399999998
+Average sort times for 40000 randomized:
+        insertion sort: 0.2190664327599999
+        merge sort:     0.0028818907399999986
+        quick sort      0.0023325933899999997

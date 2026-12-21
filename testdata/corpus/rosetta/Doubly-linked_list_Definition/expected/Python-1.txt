@@ -1,0 +1,7 @@
+$ python deque_example.py 
+deque(['a', 'b', 'c'])
+deque(['Z', 'a', 'b', 'c'])
+c
+b
+a
+Z

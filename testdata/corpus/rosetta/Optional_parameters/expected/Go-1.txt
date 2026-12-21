@@ -1,0 +1,27 @@
+-- song
+["pail" "food"]
+["pillbox" "nurse maids"]
+["suitcase" "airedales"]
+["bathtub" "chocolate"]
+["schooner" "ice cream sodas"]
+
+-- sorted on first column
+["bathtub" "chocolate"]
+["pail" "food"]
+["pillbox" "nurse maids"]
+["schooner" "ice cream sodas"]
+["suitcase" "airedales"]
+
+-- reverse sorted on first column
+["suitcase" "airedales"]
+["schooner" "ice cream sodas"]
+["pillbox" "nurse maids"]
+["pail" "food"]
+["bathtub" "chocolate"]
+
+-- sorted by descending string length on second column
+["schooner" "ice cream sodas"]
+["pillbox" "nurse maids"]
+["suitcase" "airedales"]
+["bathtub" "chocolate"]
+["pail" "food"]

@@ -1,0 +1,6 @@
+sum([1, 2, 3, 4, 5] .^ 2) = 55
+sum([x ^ 2 for x = [1, 2, 3, 4, 5]]) = 55
+mapreduce((x->begin
+           x ^ 2
+        end), +, collect(1:5)) = 55
+sum([x ^ 2 for x = []], init = 0) = 0

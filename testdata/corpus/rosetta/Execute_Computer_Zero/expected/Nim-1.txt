@@ -1,0 +1,11 @@
+Result for 2+2: 4
+Result for 7*8: 56
+Result for Fibonacci: 55
+Result for List: 6
+
+Result for Prisoner:
+Round 1  Action: defect     Player: 0  Computer: 3
+Round 2  Action: cooperate  Player: 3  Computer: 3
+Round 3  Action: defect     Player: 3  Computer: 6
+Round 4  Action: cooperate  Player: 6  Computer: 6
+Round 5  Action: defect     Player: 6  Computer: 9

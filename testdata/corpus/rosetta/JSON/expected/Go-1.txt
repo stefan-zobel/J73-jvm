@@ -1,0 +1,2 @@
+map[bar:[10 apples] foo:1]
+{"blue":[1,2],"ocean":"water"}

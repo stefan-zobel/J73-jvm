@@ -1,0 +1,158 @@
+START !COMPOOL ('J73IO');
+PROGRAM BACON;
+BEGIN
+  "Bacon's cipher with distinct codes for I and J and for U and V: the code of a letter is its
+   position in the alphabet as five binary digits, A for 0 and B for 1; any other character is
+   coded BBBAA (28). The code is hidden in the case of the letters of a template text."
+  TYPE KIND STATUS (V(UPPER), V(LOWER), V(OTHER));
+  CONSTANT ITEM UPPERS C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM LOWERS C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT ITEM PLAIN C 43 = 'the quick brown fox jumps over the lazy dog';
+  "The lines of the template; each is followed by the record end mark #"
+  CONSTANT TABLE TLINES (1:7) C 80 =
+    'bacon''s cipher is a method of steganography created by francis bacon.',
+    'this task is to implement a program for encryption and decryption of ',
+    'plaintext using the simple alphabet of the baconian cipher or some ',
+    'other kind of representation of this alphabet (make anything signify anything). ',
+    'the baconian alphabet may optionally be extended to encode all lower ',
+    'case characters individually and/or adding a few punctuation characters ',
+    'such as the space.';
+  CONSTANT TABLE LENS (1:7) S 15 = 69, 69, 67, 80, 69, 72, 18;
+  ITEM TEMPLATE C 460;
+  ITEM TLEN S 15;
+  ITEM ENC C 600;
+  ITEM ELEN S 15;
+  ITEM DEC C 50;
+  ITEM DLEN S 15;
+  ITEM STPOS S 15;
+  ITEM CODE B 5;
+  ITEM CH C 1;
+  ITEM KD KIND;
+  ITEM IDX S 15;
+  ITEM CODED S 15;
+  ITEM LETTERS S 15;
+  ITEM BITV S 15;
+
+  "The template as one string; BYTE as a target replaces part of a string (6.3.4)"
+  TLEN = 0;
+  FOR I : 1 BY 1 WHILE I <= 7;
+    BEGIN
+    BYTE(TEMPLATE, TLEN, LENS(I)) = TLINES(I);
+    TLEN = TLEN + LENS(I);
+    BYTE(TEMPLATE, TLEN, 1) = '#';
+    TLEN = TLEN + 1;
+    END
+
+  "Encode: the case of each template letter carries one binary digit; other template
+   characters are copied as they are"
+  STPOS = 0;
+  ELEN = 0;
+  FOR P : 0 BY 1 WHILE P < 43;
+    BEGIN
+    CLASSIFY(BYTE(PLAIN, P, 1) : KD, IDX);
+    IF KD = V(OTHER);
+      CODE = 1B'11100';
+    ELSE
+      CODE = (* B 5 *)(IDX);
+    FOR K : 0 BY 1 WHILE K < 5;
+      BEGIN
+      CLASSIFY(BYTE(TEMPLATE, STPOS, 1) : KD, IDX);
+      WHILE KD = V(OTHER);
+        BEGIN
+        BYTE(ENC, ELEN, 1) = BYTE(TEMPLATE, STPOS, 1);
+        ELEN = ELEN + 1;
+        STPOS = (STPOS + 1) MOD TLEN;
+        CLASSIFY(BYTE(TEMPLATE, STPOS, 1) : KD, IDX);
+        END
+      IF BIT(CODE, K, 1) = 1B'1';
+        BYTE(ENC, ELEN, 1) = BYTE(UPPERS, IDX, 1);
+      ELSE
+        BYTE(ENC, ELEN, 1) = BYTE(LOWERS, IDX, 1);
+      ELEN = ELEN + 1;
+      STPOS = (STPOS + 1) MOD TLEN;
+      END
+    END
+
+  "Decode: every five letters give one character; an upper case letter adds the digit 1,
+   then falls through to the lower case alternative, which shifts the code (4.4)"
+  DEC = ' ';
+  DLEN = 0;
+  CODED = 0;
+  LETTERS = 0;
+  FOR P : 0 BY 1 WHILE P < ELEN;
+    BEGIN
+    CLASSIFY(BYTE(ENC, P, 1) : KD, IDX);
+    BITV = 0;
+    CASE KD;
+      BEGIN
+      (V(UPPER)): BITV = 1;
+        FALLTHRU
+      (V(LOWER)):
+        BEGIN
+        CODED = CODED * 2 + BITV;
+        LETTERS = LETTERS + 1;
+        END
+      (DEFAULT): ;
+      END
+    IF LETTERS = 5;
+      BEGIN
+      IF CODED > 25;
+        BYTE(DEC, DLEN, 1) = ' ';
+      ELSE
+        BYTE(DEC, DLEN, 1) = BYTE(LOWERS, CODED, 1);
+      DLEN = DLEN + 1;
+      LETTERS = 0;
+      CODED = 0;
+      END
+    END
+
+  PUTA(SYSOUT, 'encoded...', 0);
+  ENDREC(SYSOUT);
+  FOR P : 0 BY 1 WHILE P < ELEN;
+    BEGIN
+    CH = BYTE(ENC, P, 1);
+    IF CH = '#';
+      ENDREC(SYSOUT);
+    ELSE
+      PUTA(SYSOUT, CH, 1);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '-----------------------------------------------------', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'decoded...', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, DEC, DLEN);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '-----------------------------------------------------', 0);
+  ENDREC(SYSOUT);
+  IF DEC <> PLAIN;
+    PUTA(SYSOUT, 'UNSUCESSFUL', 0);
+  ELSE
+    PUTA(SYSOUT, 'sucessful', 0);
+  PUTA(SYSOUT, ' decode', 0);
+  ENDREC(SYSOUT);
+
+  "The kind of a character and, for a letter, its position in the alphabet"
+  PROC CLASSIFY(CC : CK, CI);
+    BEGIN
+    ITEM CC C 1;
+    ITEM CK KIND;
+    ITEM CI S 15;
+    CK = V(OTHER);
+    CI = 0;
+    FOR J : 0 BY 1 WHILE J < 26;
+      BEGIN
+      IF BYTE(UPPERS, J, 1) = CC;
+        BEGIN
+        CK = V(UPPER);
+        CI = J;
+        END
+      IF BYTE(LOWERS, J, 1) = CC;
+        BEGIN
+        CK = V(LOWER);
+        CI = J;
+        END
+      END
+    END
+END
+TERM

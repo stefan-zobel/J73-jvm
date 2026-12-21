@@ -1,0 +1,7 @@
+<log file URL>
+------
+<matching line 1>
+<matching line 2>
+...
+<matching line N>
+------

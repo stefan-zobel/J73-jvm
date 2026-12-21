@@ -1,0 +1,2 @@
+Dirac delta function
+https://rosettacode.org/wiki/Dirac_delta_function

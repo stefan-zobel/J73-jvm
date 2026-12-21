@@ -1,0 +1,2 @@
+Circumcentre = (18.978516, 16.265411)
+Circumradius = 14.70862

@@ -1,0 +1,2 @@
+Forward difference
+https://rosettacode.org/wiki/Forward_difference

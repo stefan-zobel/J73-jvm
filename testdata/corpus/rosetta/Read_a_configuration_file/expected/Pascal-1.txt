@@ -1,0 +1,6 @@
+FULLNAME = Foo Barber
+FAVOURITEFRUIT = banana
+NEEDSPEELING = True
+SEEDSREMOVED = False
+OTHERFAMILY(1) = Rhu Barber
+OTHERFAMILY(2) = Harry Barber

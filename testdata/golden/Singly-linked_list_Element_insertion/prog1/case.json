@@ -1,0 +1,10 @@
+{
+ "task": "Singly-linked list/Element insertion",
+ "url": "https://rosettacode.org/wiki/Singly-linked_list/Element_insertion",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Singly-linked_list_Element_insertion/a68/singly-linked-list-element-insertion",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The nodes are entries of a table of the table type NODE, linked by typed pointers; the list is built with NEXT(pointer, NWDSEN(POOL)), which by the note of 6.3.2 is the LOC of the following entry of a table that is neither tight nor parallel"
+}

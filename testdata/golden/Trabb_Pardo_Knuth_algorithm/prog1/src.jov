@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM TPK;
+BEGIN
+  "The Trabb Pardo-Knuth algorithm: read eleven numbers, then evaluate f in reverse order and
+   report the values above 400. J73 has no square root function, so ROOT is Newton's iteration
+   on floats."
+  TABLE NUMBERS (0:10) F;
+  ITEM RESULT F;
+
+  FOR I : 0 BY 1 WHILE I <= 10;
+    GETF(SYSIN : NUMBERS(I));
+  FOR I : 10 BY -1 WHILE I >= 0;
+    BEGIN
+    RESULT = FN(NUMBERS(I));
+    IF RESULT > 400.0;
+      PUTA(SYSOUT, 'TOO LARGE', 0);
+    ELSE
+      PUTF(SYSOUT, RESULT, 9, 4);
+    ENDREC(SYSOUT);
+    END
+
+  PROC FN(TT) F;
+  BEGIN
+    ITEM TT F;
+    FN = ROOT(ABS(TT)) + 5.0 * TT * TT * TT;
+  END
+
+  "Newton's iteration from (VALUE + 1) / 2, which is not below the root."
+  PROC ROOT(VALUE) F;
+  BEGIN
+    ITEM VALUE F;
+    ITEM GUESS F;
+    IF VALUE = 0.0;
+      BEGIN
+      ROOT = 0.0;
+      RETURN;
+      END
+    GUESS = (VALUE + 1.0) / 2.0;
+    FOR K : 1 BY 1 WHILE K <= 30;
+      GUESS = (GUESS + VALUE / GUESS) / 2.0;
+    ROOT = GUESS;
+  END
+END
+TERM

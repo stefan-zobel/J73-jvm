@@ -1,0 +1,14 @@
+Find last Fridays in what year? 2020
+Month  Last Fri
+    1      31
+    2      28
+    3      27
+    4      24
+    5      29
+    6      26
+    7      31
+    8      28
+    9      25
+   10      30
+   11      27
+   12      25

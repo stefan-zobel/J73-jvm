@@ -1,0 +1,23 @@
+The first 50 forbidden numbers are:
+  7  15  23  28  31  39  47  55  60  63
+ 71  79  87  92  95 103 111 112 119 124
+127 135 143 151 156 159 167 175 183 188
+191 199 207 215 220 223 231 239 240 247
+252 255 263 271 279 284 287 295 303 311
+
+Forbidden numbers up to 500: 82
+Forbidden numbers up to 5,000: 831
+Forbidden numbers up to 50,000: 8,330
+Forbidden numbers up to 500,000: 83,331
+Forbidden numbers up to 5,000,000: 833,329
+Forbidden numbers up to 50,000,000: 8,333,330
+Forbidden numbers up to 500,000,000: 83,333,328
+Forbidden numbers up to 5,000,000,000: 833,333,330
+Forbidden numbers up to 50,000,000,000: 8,333,333,327
+Forbidden numbers up to 500,000,000,000: 83,333,333,328
+Forbidden numbers up to 5,000,000,000,000: 833,333,333,327
+Forbidden numbers up to 50,000,000,000,000: 8,333,333,333,327
+Forbidden numbers up to 500,000,000,000,000: 83,333,333,333,326
+Forbidden numbers up to 5,000,000,000,000,000: 833,333,333,333,327
+Forbidden numbers up to 50,000,000,000,000,000: 8,333,333,333,333,325
+Forbidden numbers up to 500,000,000,000,000,000: 83,333,333,333,333,323

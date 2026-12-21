@@ -1,0 +1,23 @@
+There are 517 primitive Heronian trangles with sides <= 200.
+
+The first 10 such triangles in sorted order are:
+   Sides       Area   Perimeter  Max Side
+ 3 x  4 x  5      6       12        5
+ 5 x  5 x  6     12       16        6
+ 5 x  5 x  8     12       18        8
+ 4 x 13 x 15     24       32       15
+ 5 x 12 x 13     30       30       13
+ 9 x 10 x 17     36       36       17
+ 3 x 25 x 26     36       54       26
+ 7 x 15 x 20     42       42       20
+10 x 13 x 13     60       36       13
+ 8 x 15 x 17     60       40       17
+
+The triangles in the previously sorted order with an area of 210 are:
+   Sides        Area   Perimeter  Max Side
+17 x  25 x  28   210        70        28
+20 x  21 x  29   210        70        29
+12 x  35 x  37   210        84        37
+17 x  28 x  39   210        84        39
+ 7 x  65 x  68   210       140        68
+ 3 x 148 x 149   210       300       149

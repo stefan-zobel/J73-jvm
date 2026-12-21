@@ -1,0 +1,10 @@
+{
+ "task": "Execute HQ9+",
+ "url": "https://rosettacode.org/wiki/Execute_HQ9%2B",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Execute_HQ9/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

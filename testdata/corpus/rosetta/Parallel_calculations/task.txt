@@ -1,0 +1,2 @@
+Parallel calculations
+https://rosettacode.org/wiki/Parallel_calculations

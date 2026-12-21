@@ -1,0 +1,4 @@
+fsf1 of s1 is [0, 2, 4, 6]
+fsf2 of s1 is [0, 1, 4, 9]
+fsf1 of s2 is [4, 8, 12, 16]
+fsf2 of s2 is [4, 16, 36, 64]

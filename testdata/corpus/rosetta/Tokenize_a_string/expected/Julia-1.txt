@@ -1,0 +1,3 @@
+The string "Hello,How,Are,You,Today"
+Splits into SubString{ASCIIString}["Hello","How","Are","You","Today"]
+Reconstitutes to "Hello.How.Are.You.Today"

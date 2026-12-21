@@ -1,0 +1,8 @@
+{
+ "task": "Matrix transposition",
+ "url": "https://rosettacode.org/wiki/Matrix_transposition",
+ "name": "matrix-transposition",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.36
+}

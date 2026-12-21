@@ -1,0 +1,2 @@
+Goldbach's comet
+https://rosettacode.org/wiki/Goldbach's_comet

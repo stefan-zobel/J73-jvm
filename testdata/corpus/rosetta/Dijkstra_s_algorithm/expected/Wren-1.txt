@@ -1,0 +1,3 @@
+Directed   : a -> c(9) -> d(20) -> e(26)
+
+Undirected : a -> c(9) -> f(11) -> e(20)

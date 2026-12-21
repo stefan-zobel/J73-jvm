@@ -1,0 +1,1 @@
+fermat_pseudoprimes.exe 50000

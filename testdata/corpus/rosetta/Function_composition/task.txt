@@ -1,0 +1,2 @@
+Function composition
+https://rosettacode.org/wiki/Function_composition

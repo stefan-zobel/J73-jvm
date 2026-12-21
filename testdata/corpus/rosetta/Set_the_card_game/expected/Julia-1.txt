@@ -1,0 +1,34 @@
+Enter number of cards to deal (3 to 81, or just a space to exit) => 4
+
+The deal is:
+[(one striped red squiggle), (one striped purple diamond), (three solid purple diamonds), (three open red ovals)]
+
+There are 0 sets.
+
+
+Enter number of cards to deal (3 to 81, or just a space to exit) => 12
+
+The deal is:
+[(one striped green squiggle), (one solid green oval), (one open green oval), (one striped red diamond), (one open purple oval), (two open purple squiggles), (one solid red diamond), (three open purple diamonds), (three open green diamonds), (three striped red ovals), (three open green ovals), (two open red ovals)]
+
+There are 3 sets.
+[(one striped green squiggle), (one open purple oval), (one solid red diamond)]
+[(one open purple oval), (two open purple squiggles), (three open purple diamonds)]
+[(one open purple oval), (three open green ovals), (two open red ovals)]
+
+
+Enter number of cards to deal (3 to 81, or just a space to exit) => 16
+
+The deal is:
+[(three open purple squiggles), (one open red diamond), (three striped purple diamonds), (three solid red diamonds), (one solid purple diamond), (one solid green oval), (three solid red ovals), (three solid purple ovals), (one solid green diamond), (two solid green diamonds), (two open purple squiggles), (one open purple squiggle), (three striped purple squiggles), (two solid green squiggles), (three solid red squiggles), (one open purple diamond)]
+
+There are 6 sets.
+[(three open purple squiggles), (three striped purple diamonds), (three solid purple ovals)]
+[(three open purple squiggles), (two open purple squiggles), (one open purple squiggle)]
+[(one open red diamond), (three striped purple diamonds), (two solid green diamonds)]
+[(three solid red diamonds), (one solid purple diamond), (two solid green diamonds)]
+[(three solid red diamonds), (three solid red ovals), (three solid red squiggles)]
+[(one solid purple diamond), (three solid red ovals), (two solid green squiggles)]
+
+
+Enter number of cards to deal (3 to 81, or just a space to exit) =>

@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('VECTORS');
+PROGRAM VECTOR;
+BEGIN
+  "Vector arithmetic with the table type PAIR and the operations of the compool VECTORS, which
+   the procedure module VECOPS.jov implements."
+  TABLE AA PAIR = 5.0, 7.0;
+  TABLE BB PAIR = 2.0, 3.0;
+  TABLE RESULT PAIR;
+
+  SHOW('     a = ', AA);
+  SHOW('     b = ', BB);
+  VADD(AA, BB : RESULT);
+  SHOW(' a + b = ', RESULT);
+  VSUB(AA, BB : RESULT);
+  SHOW(' a - b = ', RESULT);
+  VMUL(AA, 11.0 : RESULT);
+  SHOW('a * 11 = ', RESULT);
+  VDIV(AA, 2.0 : RESULT);
+  SHOW(' a / 2 = ', RESULT);
+
+  PROC SHOW(CAPTION, VALUE);
+  BEGIN
+    ITEM CAPTION C 9;
+    TABLE VALUE PAIR;
+    PUTA(SYSOUT, CAPTION, 9);
+    PUTA(SYSOUT, '(', 1);
+    PUTF(SYSOUT, VALUE(0), 0, 4);
+    PUTA(SYSOUT, ', ', 2);
+    PUTF(SYSOUT, VALUE(1), 0, 4);
+    PUTA(SYSOUT, ')', 1);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

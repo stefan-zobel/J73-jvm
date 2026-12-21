@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO');
+PROGRAM CLASSIFY;
+BEGIN
+  CONSTANT ITEM MAX S 31 = 20000;
+  "DIVS(I) is the sum of the proper divisors of I"
+  TABLE DIVS (1:MAX) S 31;
+  ITEM DEFIC S 31 = 0;
+  ITEM PERF S 31 = 0;
+  ITEM ABUND S 31 = 0;
+  FOR I : 1 BY 1 WHILE I <= MAX;
+    DIVS(I) = 0;
+  FOR I : 1 BY 1 WHILE I <= MAX / 2;
+    FOR J : I * 2 BY I WHILE J <= MAX;
+      DIVS(J) = DIVS(J) + I;
+  FOR I : 1 BY 1 WHILE I <= MAX;
+    IF DIVS(I) < I;
+      DEFIC = DEFIC + 1;
+    ELSE IF DIVS(I) = I;
+      PERF = PERF + 1;
+    ELSE
+      ABUND = ABUND + 1;
+  PUTA(SYSOUT, 'Deficient: ', 11); PUTI(SYSOUT, DEFIC, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Perfect:   ', 11); PUTI(SYSOUT, PERF, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Abundant:  ', 11); PUTI(SYSOUT, ABUND, 0); ENDREC(SYSOUT);
+END
+TERM

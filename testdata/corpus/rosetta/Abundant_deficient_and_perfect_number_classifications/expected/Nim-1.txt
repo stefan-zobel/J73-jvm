@@ -1,0 +1,5 @@
+The classification of the numbers between 1 and 20,000 is as follows :
+
+  Deficient = 15043
+  Perfect   = 4
+  Abundant  = 4953

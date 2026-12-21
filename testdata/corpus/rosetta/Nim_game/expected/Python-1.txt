@@ -1,0 +1,24 @@
+Py Nim
+
+How many tokens would you like to take? 2
+You take 2 tokens.
+10 tokens remaining.
+
+Computer takes 2 tokens.
+8 tokens remaining.
+
+How many tokens would you like to take? 1
+You take 1 tokens.
+7 tokens remaining.
+
+Computer takes 3 tokens.
+4 tokens remaining.
+
+How many tokens would you like to take? 3
+You take 3 tokens.
+1 tokens remaining.
+
+Computer takes 1 tokens.
+0 tokens remaining.
+
+Computer wins!

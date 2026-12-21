@@ -1,0 +1,8 @@
+{
+ "task": "Repeat a string",
+ "url": "https://rosettacode.org/wiki/Repeat_a_string",
+ "name": "repeat-a-string",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.3
+}

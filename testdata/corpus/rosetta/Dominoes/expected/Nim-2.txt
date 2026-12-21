@@ -1,0 +1,7 @@
+Arrangements ignoring values: 1_292_697
+Permutations of 28 dominos: 304_888_344_611_713_860_501_504_000_000
+Permuted arrangements ignoring flipping dominos: 394_128_248_414_528_672_328_712_716_288_000_000
+Possible flip configurations: 268_435_456
+Possible permuted arrangements with flips: 105_797_996_085_635_281_181_632_579_889_767_907_328_000_000
+
+Took 107 µs.

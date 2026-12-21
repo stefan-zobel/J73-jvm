@@ -1,0 +1,3 @@
+For 27 number of elements is 112 
+  hailstone starting with 27, 82, 41, 124,  ending with 8, 4, 2, 1,  
+Longest sequence is 351 element long for seed 77031

@@ -1,0 +1,3 @@
+./ArrayLength.pas 
+Length of Fruits by function : 2
+Length of Fruits by bounds : 2

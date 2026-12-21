@@ -1,0 +1,37 @@
+With: Divisors: [2, 3], Subtractors: [1] =>
+  Minimum number of steps to diminish the following numbers down to 1 is:
+     1: 0 steps:  
+     2: 1 step : /2 -> 1
+     3: 1 step : /3 -> 1
+     4: 2 steps: /2 -> 2, /2 -> 1
+     5: 3 steps: -1 -> 4, /2 -> 2, /2 -> 1
+     6: 2 steps: /2 -> 3, /3 -> 1
+     7: 3 steps: -1 -> 6, /2 -> 3, /3 -> 1
+     8: 3 steps: /2 -> 4, /2 -> 2, /2 -> 1
+     9: 2 steps: /3 -> 3, /3 -> 1
+    10: 3 steps: -1 -> 9, /3 -> 3, /3 -> 1
+  There are 16 numbers in the range 1-2000 that have maximum 'minimal steps' of 14:
+   [863, 1079, 1295, 1439, 1511, 1583, 1607, 1619, 1691, 1727, 1823, 1871, 1895, 1907, 1919, 1943]
+  There are 5 numbers in the range 1-20000 that have maximum 'minimal steps' of 20:
+   [12959, 15551, 17279, 18143, 19439]
+  There are 3 numbers in the range 1-50000 that have maximum 'minimal steps' of 22:
+   [25919, 31103, 38879]
+
+With: Divisors: [2, 3], Subtractors: [2] =>
+  Minimum number of steps to diminish the following numbers down to 1 is:
+     1: 0 steps:  
+     2: 1 step : /2 -> 1
+     3: 1 step : /3 -> 1
+     4: 2 steps: /2 -> 2, /2 -> 1
+     5: 2 steps: -2 -> 3, /3 -> 1
+     6: 2 steps: /2 -> 3, /3 -> 1
+     7: 3 steps: -2 -> 5, -2 -> 3, /3 -> 1
+     8: 3 steps: /2 -> 4, /2 -> 2, /2 -> 1
+     9: 2 steps: /3 -> 3, /3 -> 1
+    10: 3 steps: /2 -> 5, -2 -> 3, /3 -> 1
+  There is 1 number  in the range 1-2000 that has maximum 'minimal steps' of 17:
+   [1699]
+  There is 1 number  in the range 1-20000 that has maximum 'minimal steps' of 24:
+   [19681]
+  There is 1 number  in the range 1-50000 that has maximum 'minimal steps' of 26:
+   [45925]

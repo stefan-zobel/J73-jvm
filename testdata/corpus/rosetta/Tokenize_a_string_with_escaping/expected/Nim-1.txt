@@ -1,0 +1,5 @@
+0:one|uno
+1:
+2:three^^
+3:four^|cuatro
+4:

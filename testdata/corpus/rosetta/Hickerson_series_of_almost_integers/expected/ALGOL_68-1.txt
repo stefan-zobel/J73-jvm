@@ -1,0 +1,18 @@
+   1                                  +1.0407     a near integer
+   2                                  +3.0028     a near integer
+   3                                 +12.9963     a near integer
+   4                                 +74.9987     a near integer
+   5                                +541.0015     a near integer
+   6                               +4683.0012     a near integer
+   7                              +47292.9987     a near integer
+   8                             +545834.9979     a near integer
+   9                            +7087261.0016     a near integer
+  10                          +102247563.0053     a near integer
+  11                         +1622632572.9976     a near integer
+  12                        +28091567594.9816     a near integer
+  13                       +526858348381.0012     a near integer
+  14                     +10641342970443.0845     a near integer
+  15                    +230283190977853.0374     a near integer
+  16                   +5315654681981354.5131 NOT a near integer
+  17                 +130370767029135900.4580 NOT a near integer
+  18                +3385534663256845326.3903 NOT a near integer

@@ -1,0 +1,2 @@
+Klarner-Rado sequence
+https://rosettacode.org/wiki/Klarner-Rado_sequence

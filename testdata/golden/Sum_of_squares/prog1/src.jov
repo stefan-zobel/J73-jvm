@@ -1,0 +1,31 @@
+START !COMPOOL ('J73IO');
+PROGRAM SUMSQUARES;
+BEGIN
+  "The sum of the squares of a list of numbers, for an empty list, the numbers 1 to 5 and the
+   single number 42. A J73 table has at least one entry, so the empty list is a count of zero."
+  TABLE ONETOFIVE (1:5) S 15 = 1, 2, 3, 4, 5;
+  TABLE ANSWER (1:5) S 15 = 42, 0, 0, 0, 0;
+
+  SHOW(SUMSQUARES(ONETOFIVE, 0));
+  SHOW(SUMSQUARES(ONETOFIVE, 5));
+  SHOW(SUMSQUARES(ANSWER, 1));
+
+  PROC SUMSQUARES(NUMBERS, COUNT) S 15;
+  BEGIN
+    TABLE NUMBERS (1:5) S 15;
+    ITEM COUNT S 15;
+    ITEM SUM S 15;
+    SUM = 0;
+    FOR I : 1 BY 1 WHILE I <= COUNT;
+      SUM = SUM + NUMBERS(I) ** 2;
+    SUMSQUARES = SUM;
+  END
+
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE S 15;
+    PUTI(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

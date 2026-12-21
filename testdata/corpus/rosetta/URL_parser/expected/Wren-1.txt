@@ -1,0 +1,73 @@
+URL      = foo://example.com:8042/over/there?name=ferret#nose
+Scheme   = foo
+Domain   = example.com
+Port     = :8042
+Path     = /over/there
+Query    = name=ferret
+Fragment = nose
+
+URL      = urn:example:animal:ferret:nose
+Scheme   = urn
+Path     = example:animal:ferret:nose
+
+URL      = jdbc:mysql://test_user:ouupppssss@localhost:3306/sakila?profileSQL=true
+Scheme   = jdbc
+Path     = mysql://test_user:ouupppssss@localhost:3306/sakila
+Query    = profileSQL=true
+
+URL      = ftp://ftp.is.co.za/rfc/rfc1808.txt
+Scheme   = ftp
+Domain   = ftp.is.co.za
+Path     = /rfc/rfc1808.txt
+
+URL      = http://www.ietf.org/rfc/rfc2396.txt#header1
+Scheme   = http
+Domain   = www.ietf.org
+Path     = /rfc/rfc2396.txt
+Fragment = header1
+
+URL      = ldap://[2001:db8::7]/c=GB?objectClass=one&objectClass=two
+Scheme   = ldap
+Domain   = [2001:db8::7]
+Path     = /c=GB
+Query    = objectClass=one&objectClass=two
+
+URL      = mailto:John.Doe@example.com
+Scheme   = mailto
+Path     = John.Doe@example.com
+
+URL      = news:comp.infosystems.www.servers.unix
+Scheme   = news
+Path     = comp.infosystems.www.servers.unix
+
+URL      = tel:+1-816-555-1212
+Scheme   = tel
+Path     = +1-816-555-1212
+
+URL      = telnet://192.0.2.16:80/
+Scheme   = telnet
+Domain   = 192.0.2.16
+Port     = :80
+Path     = /
+
+URL      = urn:oasis:names:specification:docbook:dtd:xml:4.1.2
+Scheme   = urn
+Path     = oasis:names:specification:docbook:dtd:xml:4.1.2
+
+URL      = ssh://alice@example.com
+Scheme   = ssh
+Username = alice
+Domain   = example.com
+
+URL      = https://bob:pass@example.com/place
+Scheme   = https
+Username = bob
+Password = pass
+Domain   = example.com
+Path     = /place
+
+URL      = http://example.com/?a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64
+Scheme   = http
+Domain   = example.com
+Path     = /
+Query    = a=1&b=2+2&c=3&c=4&d=%65%6e%63%6F%64%65%64

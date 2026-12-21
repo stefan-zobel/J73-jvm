@@ -1,0 +1,14 @@
+rad = 0.7853981633974483
+deg = 45.0
+sin(rad) = 0.7071067811865475
+sin(deg2rad(deg)) = 0.7071067811865475
+cos(rad) = 0.7071067811865476
+cos(deg2rad(deg)) = 0.7071067811865476
+tan(rad) = 0.9999999999999999
+tan(deg2rad(deg)) = 0.9999999999999999
+asin(sin(rad)) = 0.7853981633974482
+asin(sin(rad)) |> rad2deg = 44.99999999999999
+acos(cos(rad)) = 0.7853981633974483
+acos(cos(rad)) |> rad2deg = 45.0
+atan(tan(rad)) = 0.7853981633974483
+atan(tan(rad)) |> rad2deg = 45.0

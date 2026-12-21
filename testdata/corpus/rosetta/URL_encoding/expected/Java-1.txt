@@ -1,0 +1,1 @@
+http%3a%2f%2ffoo+bar%2f

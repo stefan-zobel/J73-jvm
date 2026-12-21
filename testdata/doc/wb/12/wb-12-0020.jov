@@ -1,0 +1,21 @@
+START
+!COMPOOL ('REFS');
+!COMPOOL ('TYPES');
+ITEM HEAPTR P LISTYPE;
+TABLE HEAPTAB HEAP'LISTYPE;
+DEF PROC MAKE'HEAP'LISTYPE;
+        BEGIN
+        ITEM TEMPTR P LISTYPE;
+        ITEM UPPER U;
+        ITEM LOWER U;
+        UPPER = UBOUND (HEAPTAB, 0);
+        LOWER = LBOUND (HEAPTAB, 0);
+        HEAPTR = LOC (HEAPTAB (UPPER));
+        NEXTOPTR @ HEAPTR = NULL;
+        FOR I : UPPER BY -1 WHILE I <= LOWER:
+                BEGIN
+                TEMPTR = LOC (HEAPTAB)(I-1));
+                NEXTOPTR @ TEMPTR = HEAPTR;
+                HEAPTR = TEMPTR;
+                END
+        END

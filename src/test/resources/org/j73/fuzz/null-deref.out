@@ -1,0 +1,1 @@
+run-time error at null-deref.jov:18:15: a NULL pointer cannot be dereferenced (6.1) [constraint 6.1/C18]

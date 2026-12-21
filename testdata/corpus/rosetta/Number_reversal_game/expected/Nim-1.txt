@@ -1,0 +1,12 @@
+#1: List: '6 5 8 7 2 1 9 3 4' Flip how many?: 5
+#2: List: '2 7 8 5 6 1 9 3 4' Flip how many?: 6
+#3: List: '1 6 5 8 7 2 9 3 4' Flip how many?: 9
+#4: List: '4 3 9 2 7 8 5 6 1' Flip how many?: 4
+#5: List: '2 9 3 4 7 8 5 6 1' Flip how many?: 8
+#6: List: '6 5 8 7 4 3 9 2 1' Flip how many?: 6
+#7: List: '3 4 7 8 5 6 9 2 1' Flip how many?: 7
+#8: List: '9 6 5 8 7 4 3 2 1' Flip how many?: 3
+#9: List: '5 6 9 8 7 4 3 2 1' Flip how many?: 5
+#10: List: '7 8 9 6 5 4 3 2 1' Flip how many?: 3
+#11: List: '9 8 7 6 5 4 3 2 1' Flip how many?: 9
+You took 11 attempts to put the digits in order!

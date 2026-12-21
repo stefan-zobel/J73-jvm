@@ -1,0 +1,17 @@
+Please enter the player's name: Alice
+Please enter the player's name: Bob
+The first word is: tnt
+Alice enter your word: 
+tent
+Bob enter your word: 
+teat
+Alice enter your word: 
+team
+Bob enter your word: 
+steam
+Alice enter your word: 
+steamy
+Bob enter your word: 
+steams
+You have lost the game, Bob
+You could have entered: [seamy, steady]

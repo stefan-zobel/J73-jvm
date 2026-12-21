@@ -1,0 +1,6 @@
+Magic 8 Ball! Ask question and hit ENTER key for the answer!
+Will I find my mobile again :-(
+
+Very doubtful.
+
+Hit ESCape to leave 

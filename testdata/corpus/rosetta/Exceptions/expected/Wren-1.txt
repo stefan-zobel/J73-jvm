@@ -1,0 +1,5 @@
+6 / 2 = 3
+Caught Division by zero error.
+10 / 5 = 2
+Caught Invalid argument(s).
+Caught Num does not implement 'badMethod()'.

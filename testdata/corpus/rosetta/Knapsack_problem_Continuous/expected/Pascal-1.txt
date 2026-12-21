@@ -1,0 +1,5 @@
+salami  3.0 kg
+ham     3.6 kg
+brawn   2.5 kg
+greaves 2.4 kg
+welt    3.5 kg

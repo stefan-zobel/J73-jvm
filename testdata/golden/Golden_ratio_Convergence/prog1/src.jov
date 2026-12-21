@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM GOLDENRATIO;
+BEGIN
+  "Iterates phi = 1 + 1 / phi until two values differ by at most 1E-5, and compares the result
+   with (1 + SQRT(5)) / 2; the square root is Newton's iteration, since J73 has no square root
+   function."
+  ITEM COUNT S 15 = 0;
+  ITEM PHI0 F = 1.0;
+  ITEM PHI1 F;
+  ITEM DIFF F = 1.0E20;
+
+  WHILE 1.0E-5 < DIFF;
+    BEGIN
+    PHI1 = 1.0 + 1.0 / PHI0;
+    DIFF = ABS(PHI1 - PHI0);
+    PHI0 = PHI1;
+    COUNT = COUNT + 1;
+    END
+  PUTA(SYSOUT, 'Result:', 7);
+  PUTF(SYSOUT, PHI0, 9, 6);
+  PUTA(SYSOUT, ' after ', 7);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' iterations', 11);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The error is approximately ', 27);
+  PUTF(SYSOUT, PHI0 - 0.5 * (1.0 + ROOT(5.0)), 9, 6);
+  ENDREC(SYSOUT);
+
+  PROC ROOT(VALUE) F;
+  BEGIN
+    ITEM VALUE F;
+    ITEM GUESS F;
+    GUESS = (VALUE + 1.0) / 2.0;
+    FOR K : 1 BY 1 WHILE K <= 30;
+      GUESS = (GUESS + VALUE / GUESS) / 2.0;
+    ROOT = GUESS;
+  END
+END
+TERM

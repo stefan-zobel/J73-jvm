@@ -1,0 +1,10 @@
+MaxPrime         29      10 digits
+MaxPrime        541     220 digits
+MaxPrime       7919    3393 digits
+MaxPrime     104729   45337 digits
+MaxPrime    1299709  563921 digits
+MaxPrime   15485863 6722809 digits
+    111.290 s
+using i4330 3.5 Ghz Win7 32-bit fpc 2.6.4 a little outdated
+uups:  174.468 s Linux  32-bit fpc 3.0.1 
+real  2m54.470s  user  1m59.133s sys 0m55.188s! 

@@ -1,0 +1,4 @@
+Church 3 + Church 4 = 7
+Church 3 * Church 4 = 12
+Church 4 ^ Church 3 = 64
+Church 3 ^ Church 4 = 81

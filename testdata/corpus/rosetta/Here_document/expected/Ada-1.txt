@@ -1,0 +1,4 @@
+This is a vector of strings with the following properties:
+  - indention is preserved, and
+  - a quotation mark '"' must be "escaped" by a double-quote '""'.
+Have fun!

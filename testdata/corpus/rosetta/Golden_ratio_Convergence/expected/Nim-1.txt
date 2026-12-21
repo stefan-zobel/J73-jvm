@@ -1,0 +1,3 @@
+Final value of φ: 1.618032786885246
+Number of iterations: 14
+Approximative error: -0.0000012018646491

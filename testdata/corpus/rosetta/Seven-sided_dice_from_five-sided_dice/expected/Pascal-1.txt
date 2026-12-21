@@ -1,0 +1,11 @@
+Number of throws =  100000000
+Calls to Dice5   =  121846341
+   Number of 1's =   14282807
+   Number of 2's =   14282277
+   Number of 3's =   14288393
+   Number of 4's =   14285486
+   Number of 5's =   14289379
+   Number of 6's =   14291053
+   Number of 7's =   14280605
+X^2 = 6.687 on 6 degrees of freedom
+Satisfactory at 5% level

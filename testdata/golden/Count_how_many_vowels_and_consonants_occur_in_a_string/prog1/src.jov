@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM VOWELS;
+BEGIN
+  "Counts the vowels and the consonants of a string; a lower-case letter is changed to upper
+   case through its code, 32 below its own (7.0)."
+  CONSTANT ITEM SIZE S 15 = 43;
+  ITEM TEXT C 43 = 'If not now, then when? If not us, then who?';
+  ITEM VOWELCOUNT S 15 = 0;
+  ITEM CONSONANTCOUNT S 15 = 0;
+  ITEM CHARACTER C 1;
+
+  FOR K : 0 BY 1 WHILE K < SIZE;
+    BEGIN
+    CHARACTER = UCASE(BYTE(TEXT, K, 1));
+    IF CHARACTER = 'A' OR CHARACTER = 'E' OR CHARACTER = 'I' OR CHARACTER = 'O'
+       OR CHARACTER = 'U';
+      VOWELCOUNT = VOWELCOUNT + 1;
+    ELSE IF CHARACTER >= 'A' AND CHARACTER <= 'Z';
+      CONSONANTCOUNT = CONSONANTCOUNT + 1;
+    END
+  PUTA(SYSOUT, '"', 1);
+  PUTA(SYSOUT, TEXT, SIZE);
+  PUTA(SYSOUT, '": ', 3);
+  PUTI(SYSOUT, VOWELCOUNT, 0);
+  PUTA(SYSOUT, ' vowels, ', 9);
+  PUTI(SYSOUT, CONSONANTCOUNT, 0);
+  PUTA(SYSOUT, ' consonants.', 12);
+  ENDREC(SYSOUT);
+
+  PROC UCASE(CHAR) C 1;
+  BEGIN
+    ITEM CHAR C 1;
+    ITEM CODE S 15;
+    ITEM RESULT C 1;
+    RESULT = CHAR;
+    IF CHAR >= 'a' AND CHAR <= 'z';
+      BEGIN
+      CODE = (* S 15 *)((* B 8 *)(CHAR)) - 32;
+      REP(RESULT) = (* B 8 *)(CODE);
+      END
+    UCASE = RESULT;
+  END
+END
+TERM

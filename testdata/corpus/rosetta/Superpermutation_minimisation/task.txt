@@ -1,0 +1,2 @@
+Superpermutation minimisation
+https://rosettacode.org/wiki/Superpermutation_minimisation

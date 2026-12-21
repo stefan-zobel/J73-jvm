@@ -1,0 +1,2 @@
+Deceptive numbers
+https://rosettacode.org/wiki/Deceptive_numbers

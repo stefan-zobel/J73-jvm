@@ -1,0 +1,8 @@
+Test for validity as a CUSIP string:
+
+'037833100' -> True
+'17275R102' -> True
+'38259P508' -> True
+'594918104' -> True
+'68389X106' -> False
+'68389X105' -> True

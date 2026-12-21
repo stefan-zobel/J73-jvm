@@ -1,0 +1,2 @@
+Variadic fixed-point combinator
+https://rosettacode.org/wiki/Variadic_fixed-point_combinator

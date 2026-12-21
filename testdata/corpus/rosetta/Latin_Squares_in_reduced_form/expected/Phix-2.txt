@@ -1,0 +1,2 @@
+Order 7: Size 16942080 x 7! x 6! => Total 61479419904000
+"2 minutes and 23s"

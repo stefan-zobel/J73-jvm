@@ -1,0 +1,24 @@
+Object: Int64
+Description:
+Int64 <: Signed
+
+Object: 1
+Description:
+Int64 1
+
+Object: 1:10
+Description:
+UnitRange{Int64}
+  start: Int64 1
+  stop: Int64 10
+
+Object: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Description:
+Array{Int64}((10,)) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+Object: 2017-10-04T18:03:33.691
+Description:
+DateTime
+  instant: Base.Dates.UTInstant{Base.Dates.Millisecond}
+    periods: Base.Dates.Millisecond
+      value: Int64 63642823413691

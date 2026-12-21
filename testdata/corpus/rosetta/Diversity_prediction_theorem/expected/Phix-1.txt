@@ -1,0 +1,6 @@
+  average_error : 3
+    crowd_error : 0.111111
+      diversity : 2.88889
+  average_error : 14.5
+    crowd_error : 4
+      diversity : 10.5

@@ -1,0 +1,16 @@
+ITEM AA F;
+ITEM COUNT U;
+ITEM SPEED F;
+TABLE LIST (1 : 20);
+      ITEM NUMBER U;
+PROC CALCULATE (ARGIN : ARGOUT);
+      BEGIN
+      ITEM ARGIN U;
+      ITEM ARGOUT F;
+      ...
+      END
+PROC COMPUTE (VARIN) F;
+      BEGIN
+      ITEM VARIN U;
+      ...
+      END

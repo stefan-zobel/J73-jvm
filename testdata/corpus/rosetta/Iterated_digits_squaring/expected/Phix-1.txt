@@ -1,0 +1,18 @@
+There are 7 numbers from 1 to 10^1 ending with 89
+There are 80 numbers from 1 to 10^2 ending with 89
+There are 857 numbers from 1 to 10^3 ending with 89
+There are 8558 numbers from 1 to 10^4 ending with 89
+There are 85623 numbers from 1 to 10^5 ending with 89
+There are 856929 numbers from 1 to 10^6 ending with 89
+There are 8581146 numbers from 1 to 10^7 ending with 89
+There are 85744333 numbers from 1 to 10^8 ending with 89
+There are 854325192 numbers from 1 to 10^9 ending with 89
+There are 8507390852 numbers from 1 to 10^10 ending with 89
+There are 84908800643 numbers from 1 to 10^11 ending with 89
+There are 850878696414 numbers from 1 to 10^12 ending with 89
+There are 8556721999130 numbers from 1 to 10^13 ending with 89
+There are 86229146720315 numbers from 1 to 10^14 ending with 89
+There are 869339034137667 numbers from 1 to 10^15 ending with 89
+There are 8754780882739336 numbers from 1 to 10^16 ending with 89
+counter overflow for 10^17
+0.031

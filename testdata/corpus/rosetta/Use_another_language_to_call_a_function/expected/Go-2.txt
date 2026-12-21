@@ -1,0 +1,2 @@
+$ go build -buildmode=c-shared query.go
+$ gcc main.c -L. -lquery -o main

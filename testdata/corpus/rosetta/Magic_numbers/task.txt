@@ -1,0 +1,2 @@
+Magic numbers
+https://rosettacode.org/wiki/Magic_numbers

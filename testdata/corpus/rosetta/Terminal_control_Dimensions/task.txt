@@ -1,0 +1,2 @@
+Terminal control/Dimensions
+https://rosettacode.org/wiki/Terminal_control/Dimensions

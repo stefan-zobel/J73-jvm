@@ -1,0 +1,8 @@
+{
+ "task": "Find the intersection of two lines",
+ "url": "https://rosettacode.org/wiki/Find_the_intersection_of_two_lines",
+ "name": "find-the-intersection-of-two-lines",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

@@ -1,0 +1,3 @@
+4 Bush
+[...]/search_a_list.nim(8) search_a_list
+Error: unhandled exception: Washington not in haystack [ValueError]

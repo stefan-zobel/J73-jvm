@@ -1,0 +1,25 @@
+{ dg-modules "genietransput genieformats" }
+{ Rosetta Code, task "Substring", ALGOL 68 solution substring.alg.
+  https://rosettacode.org/wiki/Substring#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/substring.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput, Genie_Formats (
+main: (
+  string s = "abcdefgh";
+  int n = 2, m = 3;
+  char char_ = "d";
+  string chars = "cd";
+
+  printf((gfmt ("gl"), s[n:n+m-1]));
+  printf((gfmt ("gl"), s[n:]));
+  printf((gfmt ("gl"), s[:UPB s-1]));
+
+  int pos;
+  char_in_string("d", pos, s);
+  printf((gfmt ("gl"), s[pos:pos+m-1]));
+  string_in_string("de", pos, s);
+  printf((gfmt ("gl"), s[pos:pos+m-1]))
+)
+)

@@ -1,0 +1,11 @@
+DEFINE DEFA(A,B,C) "'A:!A, B:!B, C:!C'";
+
+DEFINE DEFB(A) "SINTMDA=!A;";
+
+DEFINE DEFC(B) "(3 + (!B))";
+
+DEFINE DEFD "4";
+
+DEFINE DEFE(A) "'!A'";
+
+DEFINE DEFF(A,B) "'ABC !A DEF !B'";

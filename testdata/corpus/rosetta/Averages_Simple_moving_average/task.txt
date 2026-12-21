@@ -1,0 +1,2 @@
+Averages/Simple moving average
+https://rosettacode.org/wiki/Averages/Simple_moving_average

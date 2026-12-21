@@ -1,0 +1,3 @@
+Change <lang %s> to <syntaxhighlight lang=%s>
+Change </lang> to </syntaxhighlight>
+Change <lang> to <syntaxhighlight lang=text>

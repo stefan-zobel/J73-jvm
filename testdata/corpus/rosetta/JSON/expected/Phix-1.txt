@@ -1,0 +1,21 @@
+roundtrip (10 examples):
+{"this":"that","age":{"this":"that","age":29}}
+{"this":"that","age":{"this":"that","age":29}}
+1
+1
+"hello"
+"hello"
+null
+null
+[12]
+[12]
+[null,12]
+[null,12]
+[]
+[]
+{"this":"that","age":29}
+{"this":"that","age":29}
+{}
+{}
+[null,[null,12]]
+[null,[null,12]]

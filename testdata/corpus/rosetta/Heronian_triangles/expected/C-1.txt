@@ -1,0 +1,24 @@
+C:\rosettaCode>heronian.exe 200 10 -1
+Triangles found : 517
+Printing first 10 triangles.
+Dimensions      Perimeter       Area
+5 x 4 x 3       12              6
+6 x 5 x 5       16              12
+8 x 5 x 5       18              12
+15 x 13 x 4     32              24
+13 x 12 x 5     30              30
+17 x 10 x 9     36              36
+26 x 25 x 3     54              36
+20 x 15 x 7     42              42
+13 x 13 x 10    36              60
+17 x 15 x 8     40              60
+C:\rosettaCode>heronian.exe 200 10 210
+Triangles found : 517
+Printing triangles with area 210 square units.
+Dimensions      Perimeter       Area
+28 x 25 x 17    70              210
+29 x 21 x 20    70              210
+37 x 35 x 12    84              210
+39 x 28 x 17    84              210
+68 x 65 x 7     140             210
+149 x 148 x 3   300             210

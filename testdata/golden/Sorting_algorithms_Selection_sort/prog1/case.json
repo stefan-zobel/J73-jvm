@@ -1,0 +1,10 @@
+{
+ "task": "Sorting algorithms/Selection sort",
+ "url": "https://rosettacode.org/wiki/Sorting_algorithms/Selection_sort",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sorting_algorithms_Selection_sort/a68/sorting-algorithms-selection-sort",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end after the second line. The ALGOL 68 program sorts references to the characters; here the sort moves the characters' positions, and the string itself stays unchanged"
+}

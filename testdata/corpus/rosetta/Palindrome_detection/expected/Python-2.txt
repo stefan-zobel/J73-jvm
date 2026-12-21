@@ -1,0 +1,9 @@
+   Twiddle Indexing v. Negative Indexing
+
+     0  1  2  3  4   <-- index
+   [ a, b, c, d, e ] 
+    ~4 ~3 ~2 ~1 ~0   <-- twiddle index
+
+     0  1  2  3  4   <-- index
+   [ a, b, c, d, e ] 
+    -5 -4 -3 -2 -1   <-- negative index

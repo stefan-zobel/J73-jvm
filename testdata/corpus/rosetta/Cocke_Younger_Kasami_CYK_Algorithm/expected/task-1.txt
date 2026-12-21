@@ -1,0 +1,21 @@
+Let w be the string of length n, indexed from 1 to n.
+Let T be an (n × n) table, initialized empty (sets of non-terminals).
+
+// Base case: length 1
+for i = 1 to n:
+    for each production A → w_i:
+        add A to T[i,i]
+
+// Longer lengths
+for l = 2 to n:                  // substring length
+    for i = 1 to n - l + 1:       // start position
+        j = i + l - 1             // end position
+        for k = i to j-1:         // split point
+            for each production A → B C:
+                if B in T[i,k] and C in T[k+1,j]:
+                    add A to T[i,j]
+
+if S in T[1,n]:
+    accept
+else:
+    reject

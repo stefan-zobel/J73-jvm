@@ -1,0 +1,5 @@
+Nth roots at various precisions:
+
+  5th root of 34 at precision 10 -> 2.024397458
+ 10th root of 42 at precision 20 -> 1.4531984602822678165
+square root of 5 at precision 30 -> 2.23606797749978969640917366873

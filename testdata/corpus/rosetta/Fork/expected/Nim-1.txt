@@ -1,0 +1,2 @@
+This is the parent process and its child has id 8506.
+This is the child process.

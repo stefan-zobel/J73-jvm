@@ -1,0 +1,8 @@
+{
+ "task": "NYSIIS",
+ "url": "https://rosettacode.org/wiki/NYSIIS",
+ "name": "nysiis",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.43
+}

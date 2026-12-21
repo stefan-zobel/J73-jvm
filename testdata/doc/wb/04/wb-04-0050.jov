@@ -1,0 +1,14 @@
+CONSTANT TABLE LOOKUP (1 : 10);
+
+      BEGIN
+
+      ITEM NUMBER F = 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0,
+        8.0, 9.0, 10.0;
+
+      ITEM SQR F = 1.0, 4.0,, 16.0, POS(8) : 64.0;
+
+      ITEM CUBE F = 1.0, 8.0,, 64.0, POS(8) : 512.0;
+
+      ITEM RECIP F = 1.0, .5,, .25, POS(8) : .125;
+
+      END

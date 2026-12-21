@@ -1,0 +1,7 @@
+Function 'f1' with no arguments called.
+Function 'f2' with 2 arguments called and passed 2 & 3.
+[50, 42]
+Static method 'm' called.
+40
+-42
+50

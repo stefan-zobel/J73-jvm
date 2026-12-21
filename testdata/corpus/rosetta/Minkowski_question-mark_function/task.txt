@@ -1,0 +1,2 @@
+Minkowski question-mark function
+https://rosettacode.org/wiki/Minkowski_question-mark_function

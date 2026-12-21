@@ -1,0 +1,2 @@
+Gray code
+https://rosettacode.org/wiki/Gray_code

@@ -1,0 +1,9 @@
+Sum of reciprocal factors of 6 = 1 exactly, about 1.0000000000000000000000000001 perfect!
+Sum of reciprocal factors of 28 = 1 exactly, about 1.0000000000000000000000000001 perfect!
+Sum of reciprocal factors of 120 = 2 exactly, about 2.0000000000000000000000000002
+Sum of reciprocal factors of 496 = 1 exactly, about 1.0000000000000000000000000001 perfect!
+Sum of reciprocal factors of 672 = 2 exactly, about 2.0000000000000000000000000001
+Sum of reciprocal factors of 8128 = 1 exactly, about 1.0000000000000000000000000001 perfect!
+Sum of reciprocal factors of 30240 = 3 exactly, about 3.0000000000000000000000000002
+Sum of reciprocal factors of 32760 = 3 exactly, about 3.0000000000000000000000000003
+Sum of reciprocal factors of 523776 = 2 exactly, about 2.0000000000000000000000000005

@@ -1,0 +1,71 @@
+START !COMPOOL ('J73IO');
+PROGRAM CALKINW;
+BEGIN
+  "The terms of the Calkin-Wilf sequence by Newman's formula, and the
+   position of a fraction from its continued fraction: the terms, from the
+   last, give runs of 1 and 0 bits of the position."
+  ITEM PP S 31;
+  ITEM QQ S 31;
+  ITEM TT S 31;
+  PUTA(SYSOUT, 'First 20 terms of the Calkin-Wilf sequence are:', 0);
+  ENDREC(SYSOUT);
+  PP = 1;
+  QQ = 1;
+  FOR N : 1 BY 1 WHILE N <= 20;
+    BEGIN
+    PUTI(SYSOUT, N, 2);
+    PUTA(SYSOUT, ': ', 2);
+    PUTI(SYSOUT, PP, 0);
+    PUTA(SYSOUT, '/', 1);
+    PUTI(SYSOUT, QQ, 0);
+    ENDREC(SYSOUT);
+    TT = 2 * (PP / QQ) * QQ + QQ - PP;
+    PP = QQ;
+    QQ = TT;
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, ' 83116/51639 is the ', 20);
+  PUTI(SYSOUT, POSITION(83116, 51639), 0);
+  PUTA(SYSOUT, 'th term of the sequence.', 0);
+  ENDREC(SYSOUT);
+
+  PROC POSITION (PNUM, QNUM) S 31;
+    BEGIN
+    ITEM PNUM S 31;
+    ITEM QNUM S 31;
+    TABLE TERMS (1:40) S 31;
+    ITEM NTERMS S 15;
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM TT S 31;
+    ITEM NN S 31;
+    ITEM BITV S 15;
+    NTERMS = 0;
+    AA = PNUM;
+    BB = QNUM;
+    WHILE BB <> 0;
+      BEGIN
+      NTERMS = NTERMS + 1;
+      TERMS(NTERMS) = AA / BB;
+      TT = AA MOD BB;
+      AA = BB;
+      BB = TT;
+      END
+    IF NTERMS MOD 2 = 0;
+      BEGIN
+      TERMS(NTERMS) = TERMS(NTERMS) - 1;
+      NTERMS = NTERMS + 1;
+      TERMS(NTERMS) = 1;
+      END
+    NN = 0;
+    BITV = 1;
+    FOR I : NTERMS BY -1 WHILE I >= 1;
+      BEGIN
+      FOR K : 1 BY 1 WHILE K <= TERMS(I);
+        NN = 2 * NN + BITV;
+      BITV = 1 - BITV;
+      END
+    POSITION = NN;
+    END
+END
+TERM

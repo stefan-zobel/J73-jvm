@@ -1,0 +1,8 @@
+PROC RFACT REC (ARG) U;
+      BEGIN
+      ITEM ARG U;
+      IF ARG <= 1;
+            RFACT = 1;
+      ELSE
+            RFACT = RFACT(ARG-1) * ARG;
+      END

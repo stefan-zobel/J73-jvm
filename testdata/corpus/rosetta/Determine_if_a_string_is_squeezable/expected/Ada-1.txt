@@ -1,0 +1,21 @@
+Character to be squeezed: ' '
+Input  = <<<>>>, length = 0
+Output = <<<>>>, length = 0
+Character to be squeezed: '-'
+Input  = <<<"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln >>>, length = 72
+Output = <<<"If I were two-faced, would I be wearing this one?" - Abraham Lincoln >>>, length = 70
+Character to be squeezed: '7'
+Input  = <<<..1111111111111111111111111111111111111111111111111111111111111117777888>>>, length = 72
+Output = <<<..1111111111111111111111111111111111111111111111111111111111111117888>>>, length = 69
+Character to be squeezed: '.'
+Input  = <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>, length = 72
+Output = <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>, length = 72
+Character to be squeezed: ' '
+Input  = <<<                                                    --- Harry S Truman  >>>, length = 72
+Output = <<< --- Harry S Truman >>>, length = 20
+Character to be squeezed: '-'
+Input  = <<<                                                    --- Harry S Truman  >>>, length = 72
+Output = <<<                                                    - Harry S Truman  >>>, length = 70
+Character to be squeezed: 'r'
+Input  = <<<                                                    --- Harry S Truman  >>>, length = 72
+Output = <<<                                                    --- Hary S Truman  >>>, length = 71

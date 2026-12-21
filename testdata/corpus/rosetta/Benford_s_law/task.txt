@@ -1,0 +1,2 @@
+Benford's law
+https://rosettacode.org/wiki/Benford's_law

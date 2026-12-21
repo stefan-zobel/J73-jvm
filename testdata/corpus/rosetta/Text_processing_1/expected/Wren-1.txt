@@ -1,0 +1,19 @@
+Line:  1990-01-01  Reject:  2  Accept: 22  Line_tot:  590.000  Line_avg:  26.818
+Line:  1990-01-02  Reject:  0  Accept: 24  Line_tot:  410.000  Line_avg:  17.083
+Line:  1990-01-03  Reject:  0  Accept: 24  Line_tot: 1415.000  Line_avg:  58.958
+Line:  1990-01-04  Reject:  0  Accept: 24  Line_tot: 1800.000  Line_avg:  75.000
+Line:  1990-01-05  Reject:  0  Accept: 24  Line_tot: 1130.000  Line_avg:  47.083
+...
+Line:  2004-12-27  Reject:  1  Accept: 23  Line_tot:   57.100  Line_avg:   2.483
+Line:  2004-12-28  Reject:  1  Accept: 23  Line_tot:   77.800  Line_avg:   3.383
+Line:  2004-12-29  Reject:  1  Accept: 23  Line_tot:   56.300  Line_avg:   2.448
+Line:  2004-12-30  Reject:  1  Accept: 23  Line_tot:   65.300  Line_avg:   2.839
+Line:  2004-12-31  Reject:  1  Accept: 23  Line_tot:   47.300  Line_avg:   2.057
+
+File     = readings.txt
+Total    = 1358393.400
+Readings = 129403
+Average  = 10.497
+
+Maximum run of 589 consecutive false readings
+ends at line starting with date: 1993-03-05

@@ -1,0 +1,8 @@
+"I am a string" ends with string
+"I am a string" does not start with You
+"ab**ef*"
+"ab(C)(D)ef(G)(H)"
+"ab(CD)ef(GH)"
+"I am a replacement"
+"I am another string"
+"I am another replacement"

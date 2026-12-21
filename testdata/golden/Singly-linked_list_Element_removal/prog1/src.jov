@@ -1,0 +1,60 @@
+START !COMPOOL ('J73IO');
+PROGRAM LISTREMOVE;
+BEGIN
+  "Removal of nodes from a list whose nodes are the entries of POOL (table type NODE) and whose
+   links are typed pointers (6.3.1, 6.1). REMOVE unlinks ELEMENT and returns the head of the
+   resulting list. The search relies on the short-circuited AND of one-bit operands: at the end
+   of the list the dereference on the right is not evaluated (5.2)."
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VALUE C 6;
+    ITEM LINK P NODE;
+    END
+  TABLE POOL (1:6) NODE;
+  CONSTANT TABLE WORDS (1:6) C 6 = 'Big', 'fjords', 'vex', 'quick', 'waltz', 'nymph';
+  ITEM HEAD P NODE;
+  ITEM CURSOR P NODE;
+
+  FOR J : LBOUND(WORDS, 0) BY 1 WHILE J <= UBOUND(WORDS, 0);
+    BEGIN
+    CURSOR = LOC(POOL(J));
+    VALUE @ CURSOR = WORDS(J);
+    IF J < 6;
+      LINK @ CURSOR = LOC(POOL(J + 1));
+    ELSE
+      LINK @ CURSOR = NULL;
+    END
+  HEAD = LOC(POOL(1));
+  HEAD = REMOVE(REMOVE(HEAD, LINK @ (LINK @ HEAD)), HEAD);
+  "vex is no longer in the list, so this search runs to the end and changes nothing"
+  HEAD = REMOVE(HEAD, LOC(POOL(3)));
+  CURSOR = HEAD;
+  WHILE CURSOR <> NULL;
+    BEGIN
+    PUTA(SYSOUT, VALUE @ CURSOR, 0);
+    PUTX(SYSOUT, 1);
+    CURSOR = LINK @ CURSOR;
+    END
+  ENDREC(SYSOUT);
+
+  PROC REMOVE(LIST, ELEMENT) P NODE;
+  BEGIN
+    ITEM LIST P NODE;
+    ITEM ELEMENT P NODE;
+    ITEM PLACE P NODE;
+    REMOVE = LIST;
+    IF ELEMENT = NULL;
+      RETURN;
+    IF LIST = ELEMENT;
+      BEGIN
+      REMOVE = LINK @ LIST;
+      RETURN;
+      END
+    PLACE = LIST;
+    WHILE PLACE <> NULL AND LINK @ PLACE <> ELEMENT;
+      PLACE = LINK @ PLACE;
+    IF PLACE <> NULL;
+      LINK @ PLACE = LINK @ (LINK @ PLACE);
+  END
+END
+TERM

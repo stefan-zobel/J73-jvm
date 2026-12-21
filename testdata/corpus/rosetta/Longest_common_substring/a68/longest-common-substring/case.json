@@ -1,0 +1,8 @@
+{
+ "task": "Longest common substring",
+ "url": "https://rosettacode.org/wiki/Longest_common_substring",
+ "name": "longest-common-substring",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

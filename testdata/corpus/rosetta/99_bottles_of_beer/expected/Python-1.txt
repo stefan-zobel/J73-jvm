@@ -1,0 +1,21 @@
+>>> print(beer_song(
+    liquid = 'milk',
+    location = 'in the fridge',
+    container = 'jug',
+    distribution = 'Take one out, pass it around',
+    initial_count = 2,
+))
+2 jugs of milk in the fridge
+2 jugs of milk
+Take one out, pass it around
+1 jug of milk in the fridge
+
+1 jug of milk in the fridge
+1 jug of milk
+Take one out, pass it around
+No more jugs of milk in the fridge
+
+No more jugs of milk in the fridge
+No more jugs of milk
+Better go to the store to buy some more!
+2 jugs of milk in the fridge

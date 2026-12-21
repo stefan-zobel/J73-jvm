@@ -1,0 +1,2 @@
+Prime reciprocal sum
+https://rosettacode.org/wiki/Prime_reciprocal_sum

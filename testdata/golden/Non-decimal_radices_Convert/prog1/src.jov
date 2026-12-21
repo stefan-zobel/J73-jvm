@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM RADIXCONVERT;
+BEGIN
+  "Converts 26 to a string of two hexadecimal digits and the string back to a number. A digit
+   is found by its place in DIGITS."
+  ITEM DIGITS C 16 = '0123456789abcdef';
+  ITEM HEX C 2;
+  ITEM VALUE S 15;
+
+  HEX = TOSTRING(26, 16);
+  PUTA(SYSOUT, 'Hex: ', 5);
+  PUTA(SYSOUT, HEX, 2);
+  ENDREC(SYSOUT);
+  VALUE = 0;
+  FOR K : 0 BY 1 WHILE K < 2;
+    FOR D : 0 BY 1 WHILE D < 16;
+      IF BYTE(HEX, K, 1) = BYTE(DIGITS, D, 1);
+        VALUE = VALUE * 16 + D;
+  PUTA(SYSOUT, 'Int: ', 5);
+  PUTX(SYSOUT, 8);
+  PUTA(SYSOUT, '+', 1);
+  PUTI(SYSOUT, VALUE, 0);
+  ENDREC(SYSOUT);
+
+  PROC TOSTRING(NUMBER, BASE) C 2;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM BASE S 15;
+    ITEM TEXT C 2;
+    BYTE(TEXT, 0, 1) = BYTE(DIGITS, NUMBER / BASE MOD BASE, 1);
+    BYTE(TEXT, 1, 1) = BYTE(DIGITS, NUMBER MOD BASE, 1);
+    TOSTRING = TEXT;
+  END
+END
+TERM

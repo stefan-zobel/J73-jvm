@@ -1,0 +1,93 @@
+START !COMPOOL ('J73IO');
+PROGRAM SORTTHREE;
+BEGIN
+  "Sorting three variables in place: the variables are output parameters bound by reference
+   (3.3), so the procedure changes the variables of the caller. The define SORTER expands to
+   one procedure per type (2.4.1). The last step copies the CLU program exactly, including its
+   assignment of Z to Y, which shows in the output for the strings."
+  DEFINE SORTER(N, T) "PROC !N(: BYREF XX, BYREF YY, BYREF ZZ);
+                         BEGIN
+                         ITEM XX !T;
+                         ITEM YY !T;
+                         ITEM ZZ !T;
+                         ITEM TMP !T;
+                         IF YY < XX;
+                           BEGIN
+                           TMP = XX;
+                           XX = YY;
+                           YY = TMP;
+                           END
+                         IF ZZ < YY;
+                           BEGIN
+                           TMP = YY;
+                           YY = ZZ;
+                           ZZ = TMP;
+                           END
+                         IF YY < XX;
+                           BEGIN
+                           XX = YY;
+                           YY = ZZ;
+                           END
+                         END";
+  ITEM I1 S 31 = 77444;
+  ITEM I2 S 31 = -12;
+  ITEM I3 S 31 = 0;
+  ITEM R1 F = 11.3;
+  ITEM R2 F = -9.7;
+  ITEM R3 F = 11.17;
+  ITEM S1 C 30 = 'lions, tigers and';
+  ITEM S2 C 30 = 'bears, oh my!';
+  ITEM S3 C 30 = '(from the "Wizard of Oz")';
+
+  SHOWI;
+  SORTI(: I1, I2, I3);
+  SHOWI;
+  ENDREC(SYSOUT);
+  SHOWF;
+  SORTF(: R1, R2, R3);
+  SHOWF;
+  ENDREC(SYSOUT);
+  SHOWC;
+  SORTC(: S1, S2, S3);
+  SHOWC;
+  ENDREC(SYSOUT);
+
+  SORTER(SORTI, S 31)
+  SORTER(SORTF, F)
+  SORTER(SORTC, C 30)
+
+  PROC SHOWI;
+  BEGIN
+    PUTA(SYSOUT, 'x=', 2);
+    PUTI(SYSOUT, I1, 0);
+    PUTA(SYSOUT, ' y=', 3);
+    PUTI(SYSOUT, I2, 0);
+    PUTA(SYSOUT, ' z=', 3);
+    PUTI(SYSOUT, I3, 0);
+    ENDREC(SYSOUT);
+  END
+
+  PROC SHOWF;
+  BEGIN
+    PUTA(SYSOUT, 'x=', 2);
+    PUTF(SYSOUT, R1, 0, 2);
+    PUTA(SYSOUT, ' y=', 3);
+    PUTF(SYSOUT, R2, 0, 2);
+    PUTA(SYSOUT, ' z=', 3);
+    PUTF(SYSOUT, R3, 0, 2);
+    ENDREC(SYSOUT);
+  END
+
+  PROC SHOWC;
+  BEGIN
+    PUTA(SYSOUT, 'x=''', 3);
+    PUTA(SYSOUT, S1, 0);
+    PUTA(SYSOUT, ''' y=''', 5);
+    PUTA(SYSOUT, S2, 0);
+    PUTA(SYSOUT, ''' z=''', 5);
+    PUTA(SYSOUT, S3, 0);
+    PUTA(SYSOUT, '''', 1);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

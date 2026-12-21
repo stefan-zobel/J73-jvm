@@ -1,0 +1,12 @@
+/tmp/tmphe0qlu created as a temporary file.
+"Rosetta Code, Secure temporary file, implemented with Julia." written to /tmp/tmphe0qlu
+/home/mike/rosetta/julia/tmpVNGK8D created as a "temporary" file.
+"Rosetta Code, Secure temporary file, implemented with Julia." written to /home/joeb/rosetta/julia/tmpVNGK8D
+$ cat /tmp/tmphe0qlu
+Rosetta Code, Secure temporary file, implemented with Julia.
+$ ls -l /tmp/tmphe0qlu
+-rw------- 1 joeb joeb 61 Apr 13 13:18 /tmp/tmphe0qlu
+$ cat tmpVNGK8D
+Rosetta Code, Secure temporary file, implemented with Julia.
+$ ls -l tmpVNGK8D
+-rw------- 1 joeb jeob 61 Apr 13 13:18 tmpVNGK8D

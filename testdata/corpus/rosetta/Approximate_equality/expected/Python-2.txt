@@ -1,0 +1,8 @@
+100000000000000.02 is approximately equal to  100000000000000.02
+100.01 is NOT approximately equal to  100.011
+1000000000.0000002 is approximately equal to  1000000000.0000001
+0.001 is NOT approximately equal to  0.0010000001
+1.01e-22 is NOT approximately equal to  0.0
+2.0 is approximately equal to  2.0
+-2.0 is approximately equal to  -2.0
+3.141592653589793 is approximately equal to  3.141592653589793

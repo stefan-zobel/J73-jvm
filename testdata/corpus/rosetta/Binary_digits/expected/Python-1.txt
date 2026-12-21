@@ -1,0 +1,9 @@
+Mapping showBinary over integer list:
+101
+110010
+10001100101000
+
+Using showBinary as a display function:
+   5 -> 101
+  50 -> 110010
+9000 -> 10001100101000

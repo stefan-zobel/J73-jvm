@@ -1,0 +1,4 @@
+    # Using the same starting symbol table
+    for each index of the input sequence:
+        output the symbol at that index of the symbol table
+        move that symbol to the front of the symbol table

@@ -1,0 +1,27 @@
+Dealt 9 cards:
+   green    three squiggle    solid
+   green    three squiggle     open
+  purple      two squiggle    solid
+   green      one  diamond    solid
+     red    three     oval    solid
+   green      two     oval    solid
+     red      two     oval     open
+  purple      one  diamond  striped
+     red      two     oval    solid
+
+Found 4 sets:
+   green    three squiggle    solid
+   green      one  diamond    solid
+   green      two     oval    solid
+
+   green    three squiggle    solid
+     red      two     oval     open
+  purple      one  diamond  striped
+
+   green    three squiggle     open
+  purple      one  diamond  striped
+     red      two     oval    solid
+
+  purple      two squiggle    solid
+   green      one  diamond    solid
+     red    three     oval    solid

@@ -1,0 +1,38 @@
+START !COMPOOL ('J73IO');
+PROGRAM ENTROPY;
+BEGIN
+  TYPE REAL F MAXFLOATPRECISION;
+  PUTF(SYSOUT, SHANNON('1223334444', 10), 0, 6);
+  ENDREC(SYSOUT);
+
+  "The Shannon entropy of the first LEN characters of SS, in bits"
+  PROC SHANNON (SS, LEN) REAL;
+    BEGIN
+    ITEM SS C 10;
+    ITEM LEN S 15;
+    ITEM HH REAL;
+    ITEM FF REAL;
+    ITEM COUNT S 15;
+    ITEM SEEN B 1;
+    HH = 0.0;
+    "Each distinct character is counted at its first occurrence"
+    FOR I : 0 BY 1 WHILE I <= LEN - 1;
+      BEGIN
+      SEEN = FALSE;
+      FOR J : 0 BY 1 WHILE J <= I - 1;
+        IF BYTE(SS, J, 1) = BYTE(SS, I, 1);
+          SEEN = TRUE;
+      IF NOT SEEN;
+        BEGIN
+        COUNT = 0;
+        FOR J : I BY 1 WHILE J <= LEN - 1;
+          IF BYTE(SS, J, 1) = BYTE(SS, I, 1);
+            COUNT = COUNT + 1;
+        FF = (* REAL *)(COUNT) / (* REAL *)(LEN);
+        HH = HH - FF * LN(FF) / LN((* REAL *)(2.0));
+        END
+      END
+    SHANNON = HH;
+    END
+END
+TERM

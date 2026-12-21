@@ -1,0 +1,71 @@
+DEALT 9 CARDS:
+
+red     oval      one    open   
+red     oval      two    open   
+green   oval      three  striped
+green   squiggle  one    open   
+green   squiggle  two    solid  
+green   diamond   one    open   
+purple  oval      one    solid  
+purple  diamond   three  open   
+purple  diamond   three  striped
+
+CONTAINING 4 SETS:
+
+red     oval      one    open   
+green   squiggle  two    solid  
+purple  diamond   three  striped
+
+red     oval      two    open   
+green   squiggle  one    open   
+purple  diamond   three  open   
+
+red     oval      two    open   
+green   oval      three  striped
+purple  oval      one    solid  
+
+green   oval      three  striped
+green   squiggle  two    solid  
+green   diamond   one    open   
+
+
+DEALT 12 CARDS:
+
+red     oval      one    solid  
+red     squiggle  two    solid  
+red     squiggle  three  open   
+red     diamond   two    solid  
+red     diamond   two    striped
+green   oval      two    solid  
+green   squiggle  two    striped
+green   diamond   two    open   
+green   diamond   two    striped
+purple  oval      two    striped
+purple  diamond   one    solid  
+purple  diamond   two    striped
+
+CONTAINING 6 SETS:
+
+red     diamond   two    solid  
+green   diamond   two    open   
+purple  diamond   two    striped
+
+red     diamond   two    striped
+green   diamond   two    striped
+purple  diamond   two    striped
+
+green   oval      two    solid  
+green   squiggle  two    striped
+green   diamond   two    open   
+
+red     diamond   two    striped
+green   squiggle  two    striped
+purple  oval      two    striped
+
+red     oval      one    solid  
+red     squiggle  three  open   
+red     diamond   two    striped
+
+red     squiggle  two    solid  
+green   diamond   two    open   
+purple  oval      two    striped

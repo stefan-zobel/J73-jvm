@@ -1,0 +1,61 @@
+Input: "(1+3)*7"
+    4: * 2 3
+    2:     + 0 1
+    0:         '1'
+    1:         '3'
+    3:     '7'
+Value: 28
+
+Input: "2 * 3 + 4 * 5"
+    6: + 2 5
+    2:     * 0 1
+    0:         '2'
+    1:         '3'
+    5:     * 3 4
+    3:         '4'
+    4:         '5'
+Value: 26
+
+Input: "2 + 3 * 4 + 5"
+    6: + 4 5
+    4:     + 0 3
+    0:         '2'
+    3:         * 1 2
+    1:             '3'
+    2:             '4'
+    5:     '5'
+Value: 19
+
+Input: "( 3 + 4"
+               ^ ERROR: close paren missing
+
+Input: "1 + (2 + 3 + ) + 7"
+                     ^ ERROR: operand expected
+
+Input: "2 + 3 )"
+              ^ ERROR: incomplete parse
+
+Input: "2 + (3 * 4 7 + 5"
+                   ^ ERROR: close paren missing
+
+Input: "42 5"
+           ^ ERROR: incomplete parse
+
+Input: "42 ++ 3"
+            ^ ERROR: operand expected
+
+Input: "20 / (30 / 40)"
+    4: / 0 3
+    0:     '20'
+    3:     / 1 2
+    1:         '30'
+    2:         '40'
+ERROR: 20/0 divide-by-zero attempted
+
+Input: "500 / 4 / 5"
+    4: / 2 3
+    2:     / 0 1
+    0:         '500'
+    1:         '4'
+    3:     '5'
+Value: 25

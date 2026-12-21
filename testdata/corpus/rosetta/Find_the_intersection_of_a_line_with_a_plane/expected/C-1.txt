@@ -1,0 +1,2 @@
+C:\rosettaCode>linePlane.exe (0,-1,-1) (0,0,10) (0,0,1) (0,0,5)
+Intersection point is (0.000000,-5.000000,5.000000)

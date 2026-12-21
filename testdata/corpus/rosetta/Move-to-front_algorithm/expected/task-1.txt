@@ -1,0 +1,3 @@
+    for each symbol of the input sequence:
+        output the index of the symbol in the symbol table
+        move that symbol to the front of the symbol table

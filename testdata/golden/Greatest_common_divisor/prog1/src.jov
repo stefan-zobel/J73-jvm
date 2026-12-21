@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM GCD;
+BEGIN
+  "The greatest common divisor by Euclid's algorithm, recursively (REC, 3.1)"
+  FOR A : 33 BY -33 WHILE A >= -33;
+    FOR B : 77 BY -77 WHILE B >= -77;
+      SHOW(A, B);
+  SHOW(49865, 69811);
+
+  PROC SHOW(AA, BB);
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    PUTA(SYSOUT, 'The gcd of ', 11);
+    PUTI(SYSOUT, AA, 6);
+    PUTA(SYSOUT, ' and ', 5);
+    PUTI(SYSOUT, BB, 6);
+    PUTA(SYSOUT, ' is ', 4);
+    PUTI(SYSOUT, GCD(AA, BB), 6);
+    ENDREC(SYSOUT);
+    END
+
+  PROC GCD REC (MM, NN) S 31;
+    BEGIN
+    ITEM MM S 31;
+    ITEM NN S 31;
+    ITEM AA S 31;
+    ITEM BB S 31;
+    AA = ABS(MM);
+    BB = ABS(NN);
+    IF AA = 0;
+      GCD = BB;
+    ELSE IF BB = 0;
+      GCD = AA;
+    ELSE IF AA > BB;
+      GCD = GCD(BB, AA MOD BB);
+    ELSE
+      GCD = GCD(AA, BB MOD AA);
+    END
+END
+TERM

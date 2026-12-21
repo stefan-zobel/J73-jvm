@@ -1,0 +1,4 @@
+[A, B] [D, C] 
+[D, A, B] 
+[D, A, B, C] 
+[F, G, H, I, K] [D, A, B, C]

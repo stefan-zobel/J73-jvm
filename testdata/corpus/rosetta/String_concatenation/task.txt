@@ -1,0 +1,2 @@
+String concatenation
+https://rosettacode.org/wiki/String_concatenation

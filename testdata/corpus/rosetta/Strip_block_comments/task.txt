@@ -1,0 +1,2 @@
+Strip block comments
+https://rosettacode.org/wiki/Strip_block_comments

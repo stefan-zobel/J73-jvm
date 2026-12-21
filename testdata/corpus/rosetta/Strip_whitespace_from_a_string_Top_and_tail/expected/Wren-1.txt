@@ -1,0 +1,4 @@
+'String with leading whitespace removed'
+'String with trailing whitespace removed'
+'String with both leading and trailing whitespace removed'
+'String with leading whitespace, form feed and vertical tab characters removed'

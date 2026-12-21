@@ -1,0 +1,101 @@
+START !COMPOOL ('J73IO');
+PROGRAM HQ9PLUS;
+BEGIN
+  CONSTANT ITEM PROGFILE IOUNIT = 10;
+  "The program text: its records, each with its length and whether a record end followed"
+  TABLE PROG (1:100);
+    BEGIN
+    ITEM LINE C 80;
+    ITEM LINELEN S 15;
+    ITEM HASEND B 1;
+    END
+  ITEM NLINES S 15 = 0;
+  ITEM ACC S 15 = 0;
+  ITEM NAME C MAXREC;
+  ITEM LEN S 15;
+  ITEM CC C 1;
+  GETARG(1 : NAME, LEN);
+  LOAD((* C MAXNAM *)(NAME));
+  FOR L : 1 BY 1 WHILE L <= NLINES;
+    FOR I : 0 BY 1 WHILE I <= LINELEN(L) - 1;
+      BEGIN
+      CC = BYTE(LINE(L), I, 1);
+      IF CC = 'h' OR CC = 'H';
+        HELLO;
+      ELSE IF CC = 'q' OR CC = 'Q';
+        QUINE;
+      ELSE IF CC = '9';
+        BEER;
+      ELSE IF CC = '+';
+        ACC = ACC + 1;
+      END
+
+  PROC LOAD (FNAME);
+    BEGIN
+    ITEM FNAME C MAXNAM;
+    ITEM RECD C MAXREC;
+    ITEM RLEN S 15;
+    OPENIN(PROGFILE, FNAME);
+    INPUT(PROGFILE : RECD, RLEN);
+    WHILE FSTAT(PROGFILE) <> V(EOF);
+      BEGIN
+      NLINES = NLINES + 1;
+      LINE(NLINES) = RECD;
+      LINELEN(NLINES) = RLEN;
+      HASEND(NLINES) = RECTRM(PROGFILE);
+      INPUT(PROGFILE : RECD, RLEN);
+      END
+    SHUTIN(PROGFILE);
+    END
+
+  PROC HELLO;
+    BEGIN
+    PUTA(SYSOUT, 'Hello, world!', 0);
+    ENDREC(SYSOUT);
+    END
+
+  "Write the program text as it was read"
+  PROC QUINE;
+    BEGIN
+    FOR L : 1 BY 1 WHILE L <= NLINES;
+      BEGIN
+      IF LINELEN(L) > 0;
+        PUTA(SYSOUT, LINE(L), LINELEN(L));
+      IF HASEND(L);
+        ENDREC(SYSOUT);
+      END
+    END
+
+  "Write N bottles, with one blank after it"
+  PROC BOTTLES (NN);
+    BEGIN
+    ITEM NN S 15;
+    IF NN = 0;
+      PUTA(SYSOUT, 'No more bottles ', 16);
+    ELSE IF NN = 1;
+      PUTA(SYSOUT, '1 bottle ', 9);
+    ELSE
+      BEGIN
+      PUTI(SYSOUT, NN, 0);
+      PUTA(SYSOUT, ' bottles ', 9);
+      END
+    END
+
+  PROC BEER;
+    BEGIN
+    FOR I : 99 BY -1 WHILE I >= 1;
+      BEGIN
+      BOTTLES(I); PUTA(SYSOUT, 'of beer on the wall,', 0); ENDREC(SYSOUT);
+      BOTTLES(I); PUTA(SYSOUT, 'of beer,', 0); ENDREC(SYSOUT);
+      PUTA(SYSOUT, 'Take ', 5);
+      IF I = 1;
+        PUTA(SYSOUT, 'it', 2);
+      ELSE
+        PUTA(SYSOUT, 'one', 3);
+      PUTA(SYSOUT, ' down and pass it around,', 0); ENDREC(SYSOUT);
+      BOTTLES(I - 1); PUTA(SYSOUT, 'of beer on the wall!', 0); ENDREC(SYSOUT);
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

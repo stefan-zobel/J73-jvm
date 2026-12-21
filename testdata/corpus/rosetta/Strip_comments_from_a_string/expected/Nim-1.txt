@@ -1,0 +1,4 @@
+Original: “apples, pears # and bananas”
+Stripped: “apples, pears”
+Original: “apples, pears ; and bananas”
+Stripped: “apples, pears”

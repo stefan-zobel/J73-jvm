@@ -1,0 +1,2 @@
+ITEM CC C 4;
+BYTE(CC, 3, 2) = 'AB';

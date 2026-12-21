@@ -1,0 +1,11 @@
+a=T, T OREL F = T
+a=T, T OREL T = T
+a=F, F ANDTH F = F
+a=F, F ANDTH T = F
+a=F, b=F, F OREL F = F
+a=F, b=T, F OREL T = T
+a=T, b=F, T ANDTH F = F
+a=T, b=T, T ANDTH T = T
+a=T, b=T, T XOR T = F
+a=F, b=F, F EQV F = T
+a=T, b=F, T EQV F = F

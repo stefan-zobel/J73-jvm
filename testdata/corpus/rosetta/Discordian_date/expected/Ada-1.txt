@@ -1,0 +1,8 @@
+$ ./discordian 21001231 20120228 20120229 20120301 20100722 20120902 20121231
+Setting Orange, day 73 of The Aftermath in the YOLD 3266
+Prickle-Prickle, day 59 of Chaos in the YOLD 3178
+St. Tib's Day in the YOLD 3178
+Setting Orange, day 60 of Chaos in the YOLD 3178
+Pungenday, day 57 of Confusion in the YOLD 3176
+Setting Orange, day 26 of Bureaucracy in the YOLD 3178
+Setting Orange, day 73 of The Aftermath in the YOLD 3178

@@ -1,0 +1,2 @@
+Apply a digital filter (direct form II transposed)
+https://rosettacode.org/wiki/Apply_a_digital_filter_(direct_form_II_transposed)

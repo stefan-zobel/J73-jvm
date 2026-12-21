@@ -1,0 +1,15 @@
+ inf: inf
+ ninf: -inf
+ nan: nan
+*nzero: 0.000000
+ inf+2: inf
+ inf+ninf: -nan
+ 0*inf: -nan
+ nan+1: nan
+ nan+nan: nan
+ inf>1e300: 1
+ ninf<1e300: 1
+*nan=nan: 1
+ nan=42: 0
+*nan<0: 1
+ nan>0: 0

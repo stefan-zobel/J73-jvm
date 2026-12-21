@@ -1,0 +1,5 @@
+   PROC ASSIGN (SOURCE : TARGET);
+      subroutine-definition
+   PROC COMPARE (LEFT, RIGHT) B;
+      subroutine-definition
+   END

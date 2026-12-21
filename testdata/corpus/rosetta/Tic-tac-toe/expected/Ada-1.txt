@@ -1,0 +1,107 @@
+> ./tic_tac_toe 
+Shall x be run by the computer? (y=yes)
+y
+Yes!
+Shall o be run by the computer? (y=yes)
+n
+No!
+123
+456
+789
+
+1x3
+456
+789
+
+Choose your move, o
+5
+1x3
+4o6
+789
+
+1x3
+xo6
+789
+
+Choose your move, o
+6
+1x3
+xoo
+789
+
+1xx
+xoo
+789
+
+Choose your move, o
+1
+oxx
+xoo
+789
+
+oxx
+xoo
+78x
+
+Choose your move, o
+7
+oxx
+xoo
+o8x
+
+This is the end!
+oxx
+xoo
+oxx
+
+Draw
+
+> ./tic_tac_toe 
+Shall x be run by the computer? (y=yes)
+n
+No!
+Shall o be run by the computer? (y=yes)
+y
+Yes!
+123
+456
+789
+
+Choose your move, x
+6
+123
+45x
+789
+
+123
+45x
+o89
+
+Choose your move, x
+4
+123
+x5x
+o89
+
+123
+x5x
+o8o
+
+Choose your move, x
+8
+123
+x5x
+oxo
+
+o23
+x5x
+oxo
+
+Choose your move, x
+5
+This is the end!
+o23
+xxx
+oxo
+
+The winner is: x

@@ -1,0 +1,2 @@
+"Um9zZXR0YSBDb2RlIEJhc2U2NCBkZWNvZGUgZGF0YSB0YXNr"
+"Rosetta Code Base64 decode data task"

@@ -1,0 +1,4 @@
+$ go build main.go main2.go
+$ ./main
+Hello from main.go
+Hello from main2.go

@@ -1,0 +1,15 @@
+The 6 x 6 Polybius square:
+
+  | A D F G V X
+---------------
+A | L W Y 9 D 4
+D | 3 K F I E A
+F | 2 U 1 R N J
+G | 0 V B T X G
+V | Z 5 M C 6 7
+X | O P S Q H 8
+
+The key is              : CENTRIFUGAL
+the plain message is    : ATTACKAT1200AM
+the encrypted message is: AFA CDXGA EGGDX FDX GFF IDD LGA NGGVF RVG TDX UGG
+the decrypted message is: ATTACKAT1200AM

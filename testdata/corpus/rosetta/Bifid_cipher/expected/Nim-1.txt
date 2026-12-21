@@ -1,0 +1,66 @@
+Using Polybius square:
+  1 2 3 4 5
+1 A B C D E
+2 F G H I K
+3 L M N O P
+4 Q R S T U
+5 V W X Y Z
+
+Message:   ATTACKATDAWN
+Encrypted: DQBDAXDQPDQH
+Decrypted: ATTACKATDAWN
+
+─────────────────────────
+Using Polybius square:
+  1 2 3 4 5
+1 B G W K Z
+2 Q P N D S
+3 I O A X E
+4 F C L U M
+5 T H Y V R
+
+Message:   FLEEATONCE
+Encrypted: UAEOLWRINS
+Decrypted: FLEEATONCE
+
+─────────────────────────
+Using Polybius square:
+  1 2 3 4 5
+1 B G W K Z
+2 Q P N D S
+3 I O A X E
+4 F C L U M
+5 T H Y V R
+
+Message:   ATTACKATDAWN
+Encrypted: EYFENGIWDILA
+Decrypted: ATTACKATDAWN
+
+─────────────────────────
+Using Polybius square:
+  1 2 3 4 5
+1 A B C D E
+2 F G H I K
+3 L M N O P
+4 Q R S T U
+5 V W X Y Z
+
+Message:   THEINVASIONWILLSTARTONTHEFIRSTOFJANUARY
+Encrypted: RBPDHPHOQTNRBITMFODYPSAOSIAOBTOPDHTDCVI
+Decrypted: THEINVASIONWILLSTARTONTHEFIRSTOFIANUARY
+
+─────────────────────────
+Using Polybius square:
+  1 2 3 4 5 6
+1 A B C D E F
+2 G H I J K L
+3 M N O P Q R
+4 S T U V W X
+5 Y Z 0 1 2 3
+6 4 5 6 7 8 9
+
+Message:   THEINVASIONWILLSTARTONTHEFIRSTOFJANUARY
+Encrypted: TBPDIPHJSPOTAIVMGPCZKNSCN09BFIHK64I7BM4
+Decrypted: THEINVASIONWILLSTARTONTHEFIRSTOFJANUARY
+
+─────────────────────────

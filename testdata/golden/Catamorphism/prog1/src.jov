@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM CATAMORPHISM;
+BEGIN
+  TYPE NUMBERS TABLE (1:10) S 31;
+  TABLE NUMS NUMBERS = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+  PUTA(SYSOUT, 'The sum of [1..10] is: ', 23);
+  PUTI(SYSOUT, REDUCE(ADD, 0, NUMS), 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The product of [1..10] is: ', 27);
+  PUTI(SYSOUT, REDUCE(MUL, 1, NUMS), 0);
+  ENDREC(SYSOUT);
+
+  "Fold the elements of SEQ with FN, starting from ID"
+  PROC REDUCE (FN, ID, SEQ) S 31;
+    BEGIN
+    PROC FN (AA, BB) S 31;
+      BEGIN
+      ITEM AA S 31;
+      ITEM BB S 31;
+      END
+    ITEM ID S 31;
+    TABLE SEQ NUMBERS;
+    ITEM ACC S 31;
+    ACC = ID;
+    FOR I : LBOUND(SEQ, 0) BY 1 WHILE I <= UBOUND(SEQ, 0);
+      ACC = FN(ACC, SEQ(I));
+    REDUCE = ACC;
+    END
+
+  PROC ADD (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ADD = AA + BB;
+    END
+
+  PROC MUL (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    MUL = AA * BB;
+    END
+END
+TERM

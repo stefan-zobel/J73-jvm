@@ -1,0 +1,4 @@
+:> ./Knapsack
+Maximum value achievable is 54500
+This is achieved by carrying 0 panacea, 15 ichor and 11 gold items
+The weight of this carry is 25.000 and the volume used is 0.2470

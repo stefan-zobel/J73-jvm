@@ -1,0 +1,3 @@
+10    PROC (REAL)REAL s = sin();
+                             1  
+a68g: warning: 1: generic-argument is an extension (detected in particular-program).

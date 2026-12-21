@@ -1,0 +1,64 @@
+START !COMPOOL ('J73IO');
+PROGRAM LOOKANDSAY;
+BEGIN
+  CONSTANT ITEM LINES S 15 = 15;
+  ITEM CUR C 200;
+  ITEM CURLEN S 15;
+  ITEM NXT C 200;
+  ITEM NXTLEN S 15;
+
+  CUR = '1';
+  CURLEN = 1;
+  FOR I : 1 BY 1 WHILE I <= LINES;
+    BEGIN
+    PUTA(SYSOUT, CUR, CURLEN);
+    ENDREC(SYSOUT);
+    LOOKSAY(CUR, CURLEN : NXT, NXTLEN);
+    CUR = NXT;
+    CURLEN = NXTLEN;
+    END
+
+  "Describe the first LEN characters of TEXT: each run of equal"
+  "digits becomes its length followed by the digit."
+  PROC LOOKSAY (TEXT, LEN : RSLT, RLEN);
+    BEGIN
+    ITEM TEXT C 200;
+    ITEM LEN S 15;
+    ITEM RSLT C 200;
+    ITEM RLEN S 15;
+    ITEM COUNT S 15;
+    ITEM PREV C 1;
+    ITEM CH C 1;
+    RSLT = ' ';
+    RLEN = 0;
+    COUNT = 0;
+    PREV = CHR(0);
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      CH = BYTE(TEXT, I, 1);
+      IF CH <> PREV;
+        BEGIN
+        IF COUNT <> 0;
+          BEGIN
+          BYTE(RSLT, RLEN, 1) = CHR(COUNT + 48);
+          BYTE(RSLT, RLEN + 1, 1) = PREV;
+          RLEN = RLEN + 2;
+          END
+        PREV = CH;
+        COUNT = 1;
+        END
+      ELSE
+        COUNT = COUNT + 1;
+      END
+    BYTE(RSLT, RLEN, 1) = CHR(COUNT + 48);
+    BYTE(RSLT, RLEN + 1, 1) = PREV;
+    RLEN = RLEN + 2;
+    END
+
+  PROC CHR (NN) C 1;
+    BEGIN
+    ITEM NN U 8;
+    CHR = (* C 1 *)((* B 8 *)(NN));
+    END
+END
+TERM

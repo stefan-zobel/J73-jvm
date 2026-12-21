@@ -1,0 +1,8 @@
+{
+ "task": "Solve equations with substitution method",
+ "url": "https://rosettacode.org/wiki/Solve_equations_with_substitution_method",
+ "name": "solve-equations-with-substitution-method",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

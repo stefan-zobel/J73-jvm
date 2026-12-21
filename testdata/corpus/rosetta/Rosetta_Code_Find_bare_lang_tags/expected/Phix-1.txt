@@ -1,0 +1,9 @@
+1174 tasks found
+505 tasks with bare lang tags
+Hello_world/Newbie 13 (Clojure[3],COBOL[3],Haskell[4],JavaScript[3])
+Variables 10 (Cache ObjectScript[4],ChucK[3],Forth,ooRexx,uBasic/4tH)
+Knight's_tour 9 (CoffeeScript,Mathprog[4],XSLT[4])
+Comments 8 (EasyLang,FreeBASIC,Gri,PostScript,Scilab,Simula[2],smart BASIC)
+100_doors 8 (4DOS Batch,Cache ObjectScript[2],EasyLang,PostScript,Scilab,uBasic/4tH,Ursa)
+...
+Total: 1094

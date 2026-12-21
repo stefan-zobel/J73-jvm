@@ -1,0 +1,8 @@
+{
+ "task": "Rainbow",
+ "url": "https://rosettacode.org/wiki/Rainbow",
+ "name": "rainbow",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

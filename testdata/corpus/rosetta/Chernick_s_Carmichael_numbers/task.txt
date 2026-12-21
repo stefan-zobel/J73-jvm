@@ -1,0 +1,2 @@
+Chernick's Carmichael numbers
+https://rosettacode.org/wiki/Chernick's_Carmichael_numbers

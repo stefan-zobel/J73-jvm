@@ -1,0 +1,24 @@
+julia> S1 = Set(1:4) ; S2 = Set(3:6) ; println(S1,"\n",S2)
+Set{Int64}({4,2,3,1})
+Set{Int64}({5,4,6,3})
+
+julia> 5 in S1 , 5 in S2
+(false,true)
+
+julia> intersect(S1,S2)
+Set{Int64}({4,3})
+
+julia> union(S1,S2)
+Set{Int64}({5,4,6,2,3,1})
+
+julia> setdiff(S1,S2)
+Set{Int64}({2,1})
+
+julia> issubset(S1,S2)
+false
+
+julia> isequal(S1,S2)
+false
+
+julia> symdiff(S1,S2)
+Set{Int64}({5,6,2,1})

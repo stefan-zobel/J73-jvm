@@ -1,0 +1,23 @@
+Bulls and Cows, Your turn!
+
+Think of a sequence of 4 different digits.
+I will try to guess it. For each correctly placed
+digit I score 1 Bull. For each digit that is on
+the wrong place I score 1 Cow. After each guess
+you tell me my score.
+
+Let's start.
+
+How is the score for: 8 1 7 5
+Bulls:2
+Cows:0
+How is the score for: 4 1 6 5
+Bulls:1
+Cows:0
+How is the score for: 3 9 7 5
+Bulls:1
+Cows:2
+How is the score for: 9 1 7 3
+Bulls:0
+Cows:2
+The sequence you thought has to be: 8 3 9 5

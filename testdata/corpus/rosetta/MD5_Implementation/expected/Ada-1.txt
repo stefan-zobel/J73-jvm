@@ -1,0 +1,21 @@
+MD5 (""):
+0xd41d8cd98f00b204e9800998ecf8427e
+0xd41d8cd98f00b204e9800998ecf8427e (correct value)
+MD5 ("a"):
+0x0cc175b9c0f1b6a831c399e269772661
+0x0cc175b9c0f1b6a831c399e269772661 (correct value)
+MD5 ("abc"):
+0x900150983cd24fb0d6963f7d28e17f72
+0x900150983cd24fb0d6963f7d28e17f72 (correct value)
+MD5 ("message digest"):
+0xf96b697d7cb7938d525a2f31aaf161d0
+0xf96b697d7cb7938d525a2f31aaf161d0 (correct value)
+MD5 ("abcdefghijklmnopqrstuvwxyz"):
+0xc3fcd3d76192e4007dfb496cca67e13b
+0xc3fcd3d76192e4007dfb496cca67e13b (correct value)
+MD5 ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"):
+0xd174ab98d277d9f5a5611c2c9f419d9f
+0xd174ab98d277d9f5a5611c2c9f419d9f (correct value)
+MD5 ("12345678901234567890123456789012345678901234567890123456789012345678901234567890"):
+0x57edf4a22be3c955ac49da2e2107b67a
+0x57edf4a22be3c955ac49da2e2107b67a (correct value)

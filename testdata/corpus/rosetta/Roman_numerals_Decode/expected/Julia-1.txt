@@ -1,0 +1,15 @@
+              I → 1
+            III → 3
+             IX → 11
+            IVI → 7
+            IIM → 1002
+         CMMDXL → 2660
+            icv → 106
+         cDxLiV → 666
+          MCMLD → 2650
+        ccccccd → 1100
+         iiiiiv → 10
+           MMXV → 2015
+      MCMLXXXIV → 2186
+          ivxmm → 2016
+           SPQR → not valid

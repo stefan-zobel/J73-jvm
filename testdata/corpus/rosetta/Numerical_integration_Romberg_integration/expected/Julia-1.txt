@@ -1,0 +1,33 @@
+Test 1: func = x constant, lower = 0, upper = 1, steps = 5, precision = 1.0e-8
+Expected: 0.5, Result: 0.5, Error: 0.0
+Test 1 passed. Steps taken: 2
+
+Test 2: func = x squared, lower = 0, upper = 1, steps = 5, precision = 1.0e-8
+Expected: 0.3333333333333333, Result: 0.3333333333333333, Error: 0.0
+Test 2 passed. Steps taken: 3
+
+Test 3: func = x cubed, lower = 0, upper = 1, steps = 5, precision = 1.0e-8
+Expected: 0.25, Result: 0.25, Error: 0.0
+Test 3 passed. Steps taken: 3
+
+Test 4: func = exp x, lower = -3, upper = 3, steps = 5, precision = 1.0e-8
+Expected: 20.035749854819805, Result: 20.035749863311572, Error: 8.491767289342533e-9
+Test 4 passed. Steps taken: 5
+
+Test 5: func = sin x, lower = 0, upper = 1.5707963267948966, steps = 5, precision = 1.0e-8
+Expected: 1, Result: 0.9999999999980169, Error: 1.9830803665854546e-12
+Test 5 passed. Steps taken: 5
+
+Test 6: func = cos x, lower = 0, upper = π, steps = 5, precision = 1.0e-8
+Expected: 0, Result: 1.2824471291478598e-16, Error: 1.2824471291478598e-16
+Test 6 passed. Steps taken: 2
+
+Test 7: func = 1 / x, lower = 1, upper = 100, steps = 15, precision = 1.0e-8
+Expected: 4.605170185988092, Result: 4.605170185988223, Error: 1.3145040611561853e-13
+Test 7 passed. Steps taken: 13
+
+Test 8: func = 4 / (x^2 + 1), lower = 0, upper = 1, steps = 5, precision = 1.0e-8
+Expected: π, Result: 3.141592653638244, Error: 4.845102097306153e-11
+Test 8 passed. Steps taken: 5
+
+All tests completed.

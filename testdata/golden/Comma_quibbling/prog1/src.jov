@@ -1,0 +1,25 @@
+START !COMPOOL ('J73IO');
+PROGRAM QUIBBLE;
+BEGIN
+  "Joins words with commas and a final 'and', in braces. The four test lists are consecutive
+   slices of WORDS: list T has COUNTS(T) words starting at entry STARTS(T)."
+  TABLE WORDS (1:7) C 3 = 'ABC', 'ABC', 'DEF', 'ABC', 'DEF', 'G', 'H';
+  TABLE STARTS (1:4) S 15 = 1, 1, 2, 4;
+  TABLE COUNTS (1:4) S 15 = 0, 1, 2, 4;
+
+  FOR T : 1 BY 1 WHILE T <= 4;
+    BEGIN
+    PUTA(SYSOUT, '{', 1);
+    FOR I : 1 BY 1 WHILE I <= COUNTS(T);
+      BEGIN
+      PUTA(SYSOUT, WORDS(STARTS(T) + I - 1), 0);
+      IF I < COUNTS(T) - 1;
+        PUTA(SYSOUT, ', ', 2);
+      ELSE IF I = COUNTS(T) - 1;
+        PUTA(SYSOUT, ' and ', 5);
+      END
+    PUTA(SYSOUT, '}', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

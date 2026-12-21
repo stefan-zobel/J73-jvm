@@ -1,0 +1,3 @@
+justtwos(a) = [['h', 'u'], ['x'], Char[]]
+countthosewith(a) = [2, 1, 0]
+countthosewithout(a) = [5, 5, 9]

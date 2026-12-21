@@ -1,0 +1,7 @@
+outer (dir)
+  inner (dir)
+    innermost (dir)
+      file
+      another
+file
+some

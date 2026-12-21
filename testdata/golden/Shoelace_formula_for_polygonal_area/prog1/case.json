@@ -1,0 +1,10 @@
+{
+ "task": "Shoelace formula for polygonal area",
+ "url": "https://rosettacode.org/wiki/Shoelace_formula_for_polygonal_area",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Shoelace_formula_for_polygonal_area/a68/shoelace-formula-for-polygonal-area",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The points are rows of a two-dimensional table of floats, 1750A floats under this profile"
+}

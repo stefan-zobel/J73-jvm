@@ -1,0 +1,44 @@
+$ wren-cli inverted_index.wren inv1.txt inv2.txt inv3.txt inv1.txt
+'inv1.txt' has been indexed
+'inv2.txt' has been indexed
+'inv3.txt' has been indexed
+'inv1.txt' already indexed
+
+Enter word(s) to be searched for in these files or 'q' to quit
+  ? : cat
+
+'cat' not found
+
+  ? : is
+
+'is' found in the following locations:
+    inv1.txt, word number 2
+    inv1.txt, word number 5
+    inv2.txt, word number 2
+    inv3.txt, word number 2
+
+  ? : banana
+
+'banana' found in the following locations:
+    inv3.txt, word number 4
+
+  ? : it
+
+'it' found in the following locations:
+    inv1.txt, word number 1
+    inv1.txt, word number 4
+    inv2.txt, word number 3
+    inv3.txt, word number 1
+
+  ? : what
+
+'what' found in the following locations:
+    inv1.txt, word number 3
+    inv2.txt, word number 1
+
+  ? : a
+
+'a' found in the following locations:
+    inv3.txt, word number 3
+
+  ? : q

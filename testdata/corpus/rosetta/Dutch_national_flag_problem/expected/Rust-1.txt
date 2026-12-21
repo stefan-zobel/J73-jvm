@@ -1,0 +1,2 @@
+Before: [White, Blue, Red, Red, Red, White, Red, Blue, White]
+After:  [Red, Red, Red, Red, White, White, White, Blue, Blue]

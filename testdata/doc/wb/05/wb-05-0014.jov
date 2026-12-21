@@ -1,0 +1,13 @@
+TYPE DIMENSIONS TABLE (1 : 15);
+
+       BEGIN
+
+       ITEM LENGTH F;
+
+       ITEM WIDTH F;
+
+       ITEM HEIGHT F;
+
+       END
+
+ITEM DIMPTR P DIMENSIONS;

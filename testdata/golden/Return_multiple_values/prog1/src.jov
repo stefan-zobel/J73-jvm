@@ -1,0 +1,21 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTIRETURN;
+BEGIN
+  ITEM SUM S 15;
+  ITEM DIFF S 15;
+  ADDSUB(33, 12 : SUM, DIFF);
+  PUTA(SYSOUT, '33 + 12 = ', 10); PUTI(SYSOUT, SUM, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, '33 - 12 = ', 10); PUTI(SYSOUT, DIFF, 0); ENDREC(SYSOUT);
+
+  "Sum and difference of AA and BB, returned in output parameters"
+  PROC ADDSUB (AA, BB : SS, DD);
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM SS S 15;
+    ITEM DD S 15;
+    SS = AA + BB;
+    DD = AA - BB;
+    END
+END
+TERM

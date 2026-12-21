@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM SPECIALDIV;
+BEGIN
+  "The numbers below 200 such that for every divisor d up to n / 2 the reversal of d divides the
+   reversal of n, ten to a line; the last line has no record end, as in the CLU output."
+  ITEM COUNT S 15 = 0;
+
+  FOR N : 1 BY 1 WHILE N <= 199;
+    IF SPECIAL(N);
+      BEGIN
+      PUTI(SYSOUT, N, 4);
+      COUNT = COUNT + 1;
+      IF COUNT = 10;
+        BEGIN
+        ENDREC(SYSOUT);
+        COUNT = 0;
+        END
+      END
+
+  PROC REVERSE(NUMBER) S 15;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM REST S 15;
+    ITEM RESULT S 15;
+    RESULT = 0;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      RESULT = RESULT * 10 + REST MOD 10;
+      REST = REST / 10;
+      END
+    REVERSE = RESULT;
+  END
+
+  PROC SPECIAL(NUMBER) B 1;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM REVERSED S 15;
+    REVERSED = REVERSE(NUMBER);
+    FOR D : 1 BY 1 WHILE D <= NUMBER / 2;
+      IF NUMBER MOD D = 0 AND REVERSED MOD REVERSE(D) <> 0;
+        BEGIN
+        SPECIAL = FALSE;
+        RETURN;
+        END
+    SPECIAL = TRUE;
+  END
+END
+TERM

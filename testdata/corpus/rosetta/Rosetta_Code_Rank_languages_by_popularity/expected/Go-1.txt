@@ -1,0 +1,11 @@
+  1. 832 - Tcl
+  2. 783 - Racket
+  3. 774 - Python
+  4. 733 - Perl 6
+  5. 729 - J
+…
+506.   1 - Supernova
+506.   1 - TestML
+506.   1 - Vox
+506.   1 - XPath 2.0
+506.   1 - Xanadu

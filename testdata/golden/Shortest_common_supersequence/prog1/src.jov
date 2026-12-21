@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM SCS;
+BEGIN
+  "The shortest common supersequence by the recurrence of the ALGOL 68 solution over the
+   suffixes of the two strings, including its preference for the first candidate on a tie.
+   Instead of recursing, the program fills a table for all pairs of suffixes from the ends of
+   the strings, which gives the same string."
+  ITEM XS C 7 = 'abcbdab';
+  ITEM YS C 6 = 'bdcaba';
+  TABLE RESULTS (0:7, 0:6) C 13;
+  TABLE SIZES (0:7, 0:6) S 15;
+
+  FOR I : 7 BY -1 WHILE I >= 0;
+    FOR J : 6 BY -1 WHILE J >= 0;
+      IF I = 7;
+        BEGIN
+        RESULTS(I, J) = ' ';
+        IF J < 6;
+          RESULTS(I, J) = BYTE(YS, J, 6 - J);
+        SIZES(I, J) = 6 - J;
+        END
+      ELSE IF J = 6;
+        BEGIN
+        RESULTS(I, J) = BYTE(XS, I, 7 - I);
+        SIZES(I, J) = 7 - I;
+        END
+      ELSE IF BYTE(XS, I, 1) = BYTE(YS, J, 1);
+        JOIN(I, J, BYTE(XS, I, 1), I + 1, J + 1);
+      ELSE IF SIZES(I, J + 1) <= SIZES(I + 1, J);
+        JOIN(I, J, BYTE(YS, J, 1), I, J + 1);
+      ELSE
+        JOIN(I, J, BYTE(XS, I, 1), I + 1, J);
+  PUTA(SYSOUT, RESULTS(0, 0), SIZES(0, 0));
+  ENDREC(SYSOUT);
+
+  "The entry for (ROW, COL) becomes FRONT followed by the entry for (FROMROW, FROMCOL)."
+  PROC JOIN(ROW, COL, FRONT, FROMROW, FROMCOL);
+  BEGIN
+    ITEM ROW S 15;
+    ITEM COL S 15;
+    ITEM FRONT C 1;
+    ITEM FROMROW S 15;
+    ITEM FROMCOL S 15;
+    RESULTS(ROW, COL) = FRONT;
+    BYTE(RESULTS(ROW, COL), 1, 12) = RESULTS(FROMROW, FROMCOL);
+    SIZES(ROW, COL) = SIZES(FROMROW, FROMCOL) + 1;
+  END
+END
+TERM

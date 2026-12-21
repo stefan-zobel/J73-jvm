@@ -1,0 +1,13 @@
+File size distribution for '.':
+               0 bytes: 0
+           1,000 bytes: 3
+          10,000 bytes: 111
+         100,000 bytes: 2,457
+       1,000,000 bytes: 2,645
+      10,000,000 bytes: 2,483
+     100,000,000 bytes: 172
+   1,000,000,000 bytes: 3
+  10,000,000,000 bytes: 0
+> 10,000,000,000 bytes: 0
+Number of files: 7,874
+Total file size: 11,963,566,673

@@ -1,0 +1,13 @@
+Enter Playfair keyword : Playfair example
+Ignore Q when buiding table  y/n : y
+The table to be used is :
+P L A Y F
+I R E X M
+B C D G H
+J K N O S
+T U V W Z
+
+Enter plain text : Sphinx of black quartz judge my vow
+
+Encoded text is : JF BM OE SY CP LD UL LE UT KT GH XI AW WY
+Decoded text is : SP HI NX OF BL AC KU AR TZ JU DG EM YV OW

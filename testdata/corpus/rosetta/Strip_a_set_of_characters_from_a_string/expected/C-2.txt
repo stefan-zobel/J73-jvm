@@ -1,0 +1,2 @@
+Original = [.$%#	Este@@@ mensaje será purgado!$$$]
+Char deleted = [ESTE MENSAJE SERÁ PURGADO!]

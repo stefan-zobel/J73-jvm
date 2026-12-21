@@ -1,0 +1,7 @@
+(* B 12 *) (FLAGS)
+
+B (FLAGS)
+
+SHORTSTRING (FLAGS)
+
+      (where TYPE SHORTSTRING B 7;)

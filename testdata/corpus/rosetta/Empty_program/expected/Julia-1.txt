@@ -1,0 +1,4 @@
+$ wc empty_program.jl
+0 0 0 empty_program.jl
+$ julia empty_program.jl
+$

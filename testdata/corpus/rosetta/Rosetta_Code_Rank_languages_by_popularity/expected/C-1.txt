@@ -1,0 +1,11 @@
+ 563 Tcl
+ 529 PicoLisp
+ 522 Python
+ 504 C
+ 500 J
+ 442 Go
+ 440 Ruby
+ 435 Ada
+ 430 PureBasic
+ 427 Perl
+...

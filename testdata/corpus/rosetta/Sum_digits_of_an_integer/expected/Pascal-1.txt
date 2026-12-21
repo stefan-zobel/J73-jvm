@@ -1,0 +1,5 @@
+   1 sums to 1
+1234 sums to 10
+ $FE sums to 29
+$FOE sums to 29
+18446744073709551615 sums to 87

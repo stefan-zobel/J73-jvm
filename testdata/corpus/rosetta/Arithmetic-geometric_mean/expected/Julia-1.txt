@@ -1,0 +1,6 @@
+# Using literal-precision float numbers:
+agm(x, y) = 0.8472130847939792
+# Using half-precision float numbers:
+agm(x, y) = 0.84721315f0
+# Using 256-bit float numbers:
+agm(x, y) = 8.472130847939790866064991234821916364814459103269421850605793726597340048341323e-01

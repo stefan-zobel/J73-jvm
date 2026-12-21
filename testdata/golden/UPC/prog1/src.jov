@@ -1,0 +1,107 @@
+START !COMPOOL ('J73IO');
+PROGRAM UPC;
+BEGIN
+  "Decodes UPC-A bar codes read from standard input, '#' for a dark module:
+   start guard, six left digits, middle guard, six right digits (inverted),
+   end guard; a code that does not decode is tried upside down."
+  TABLE CODES (0:9) C 7 = '0001101', '0011001', '0010011', '0111101', '0100011', '0110001',
+    '0101111', '0111011', '0110111', '0001011';
+  TABLE DS (1:12) S 15;
+  ITEM LINE C MAXREC;
+  ITEM LEN S 15;
+  ITEM CODE C 95;
+  ITEM REVERSED C 95;
+  ITEM FIRSTDARK S 15;
+  ITEM UPSIDE B 1;
+  ITEM SUM S 15;
+  INPUT(SYSIN : LINE, LEN);
+  WHILE FSTAT(SYSIN) <> V(EOF);
+    BEGIN
+    FIRSTDARK = -1;
+    FOR I : 0 BY 1 WHILE I < LEN AND FIRSTDARK < 0;
+      IF BYTE(LINE, I, 1) = '#';
+        FIRSTDARK = I;
+    IF FIRSTDARK >= 0;
+      BEGIN
+      "the 95 modules from the first dark one, padded with blanks"
+      CODE = ' ';
+      FOR I : 0 BY 1 WHILE I < 95 AND FIRSTDARK + I < LEN;
+        BYTE(CODE, I, 1) = BYTE(LINE, FIRSTDARK + I, 1);
+      UPSIDE = FALSE;
+      IF NOT DECODE(CODE);
+        BEGIN
+        FOR I : 0 BY 1 WHILE I < 95;
+          BYTE(REVERSED, I, 1) = BYTE(CODE, 94 - I, 1);
+        UPSIDE = TRUE;
+        IF NOT DECODE(REVERSED);
+          BEGIN
+          PUTA(SYSOUT, 'Invalid digit(s)', 0);
+          ENDREC(SYSOUT);
+          UPSIDE = FALSE;
+          GOTO NEXTLINE;
+          END
+        END
+      SUM = 0;
+      FOR I : 1 BY 1 WHILE I <= 12;
+        IF I MOD 2 = 1;
+          SUM = SUM + 3 * DS(I);
+        ELSE
+          SUM = SUM + DS(I);
+      IF SUM MOD 10 <> 0;
+        PUTA(SYSOUT, 'Invalid checksum', 0);
+      ELSE
+        BEGIN
+        PUTA(SYSOUT, '[', 1);
+        FOR I : 1 BY 1 WHILE I <= 12;
+          BEGIN
+          IF I > 1;
+            PUTA(SYSOUT, ', ', 2);
+          PUTI(SYSOUT, DS(I), 0);
+          END
+        PUTA(SYSOUT, ']', 1);
+        IF UPSIDE;
+          PUTA(SYSOUT, ' Upside down', 12);
+        END
+      ENDREC(SYSOUT);
+      END
+NEXTLINE:
+    INPUT(SYSIN : LINE, LEN);
+    END
+
+  "The digit coded by the 7 modules of SS from START0, or -1"
+  PROC DIGIT (SS, START0, INVERT) S 15;
+    BEGIN
+    ITEM SS C 95;
+    ITEM START0 S 15;
+    ITEM INVERT B 1;
+    ITEM BITS C 7;
+    FOR I : 0 BY 1 WHILE I < 7;
+      IF (BYTE(SS, START0 + I, 1) = '#') <> INVERT;
+        BYTE(BITS, I, 1) = '1';
+      ELSE
+        BYTE(BITS, I, 1) = '0';
+    DIGIT = -1;
+    FOR D : 0 BY 1 WHILE D <= 9;
+      IF CODES(D) = BITS;
+        DIGIT = D;
+    END
+
+  "DS: the twelve digits of the code SS; FALSE if it is invalid"
+  PROC DECODE (SS) B 1;
+    BEGIN
+    ITEM SS C 95;
+    DECODE = FALSE;
+    IF BYTE(SS, 0, 3) <> '# #' OR BYTE(SS, 45, 5) <> ' # # ' OR BYTE(SS, 92, 3) <> '# #';
+      RETURN;
+    FOR K : 0 BY 1 WHILE K <= 5;
+      BEGIN
+      DS(K + 1) = DIGIT(SS, 3 + 7 * K, FALSE);
+      DS(K + 7) = DIGIT(SS, 50 + 7 * K, TRUE);
+      END
+    FOR I : 1 BY 1 WHILE I <= 12;
+      IF DS(I) < 0;
+        RETURN;
+    DECODE = TRUE;
+    END
+END
+TERM

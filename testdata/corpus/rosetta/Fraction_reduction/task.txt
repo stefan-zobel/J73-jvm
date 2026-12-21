@@ -1,0 +1,2 @@
+Fraction reduction
+https://rosettacode.org/wiki/Fraction_reduction

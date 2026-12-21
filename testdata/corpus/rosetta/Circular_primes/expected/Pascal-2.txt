@@ -1,0 +1,35 @@
+ search for circular Primes
+ digits  found  rotated numbers     to test  time in ms
+      2      9                6          10       0
+      3     13               37          27       0
+      4     15              162          45       0
+      5     17              661          98       0
+      6     19             3193         355       1
+      7     19            11876         581       1
+      8     19            47326        1184       2
+      9     19           190382        2782       7
+     10     19           768472        7345      19
+     11     19          3105356       19745      61
+     12     19         17777471      190241     556
+     13     19         55892268      292898    1021
+     14     19        209484950      602732    2665
+     15     19        827730689     1526767    8448
+     16     19       3314319494     4355726   29536
+
+Found these 19 circular primes:
+2,3,5,7,11,13,17,37,79,113,197,199,337,1193,3779,11939,19937,193939,199933
+Found prime RepUnit(19)
+Found prime RepUnit(23)
+Found prime RepUnit(317)
+Found prime RepUnit(1031)
+
+real  0m29,907s
+takes a long time alone
+ Found prime RepUnit(5003)FALSE
+ Found prime RepUnit(9887)FALSE
+ Found prime RepUnit(15073)FALSE
+ Found prime RepUnit(15073)FALSE
+ Found prime RepUnit(25031)FALSE
+ Found prime RepUnit(35317)FALSE
+ Found prime RepUnit(49081)TRUE
+real  8m9,733s

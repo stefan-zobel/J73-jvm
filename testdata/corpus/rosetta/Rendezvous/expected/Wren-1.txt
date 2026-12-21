@@ -1,0 +1,11 @@
+Main   : Humpty Dumpty sat on a wall.
+Main   : Old Mother Goose
+Main   : Humpty Dumpty had a great fall.
+Main   : When she wanted to wander,
+Main   : All the king's horses and all the king's men
+Reserve: Would ride through the air
+Reserve: Couldn't put Humpty together again.
+Reserve: On a very fine gander.
+Reserve: Jack's mother came in,
+Reserve: And caught the goose soon,
+ERROR  : Reserve printer ran out of ink in Mother Goose task.

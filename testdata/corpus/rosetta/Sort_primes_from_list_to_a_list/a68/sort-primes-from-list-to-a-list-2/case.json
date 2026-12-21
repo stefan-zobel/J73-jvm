@@ -1,0 +1,8 @@
+{
+ "task": "Sort primes from list to a list",
+ "url": "https://rosettacode.org/wiki/Sort_primes_from_list_to_a_list",
+ "name": "sort-primes-from-list-to-a-list-2",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

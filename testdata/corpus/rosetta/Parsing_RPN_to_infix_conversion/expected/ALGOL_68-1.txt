@@ -1,0 +1,51 @@
+ parsing expression from: 3 4 2 * 1 5 - 2 3 ^ ^ / +
+ parsing + right operand from: 3 4 2 * 1 5 - 2 3 ^ ^ /
+ parsing / right operand from: 3 4 2 * 1 5 - 2 3 ^ ^
+ parsing ^ right operand from: 3 4 2 * 1 5 - 2 3 ^
+ parsing ^ right operand from: 3 4 2 * 1 5 - 2 3
+ ^ right operand: 3
+ parsing ^ left operand from: 3 4 2 * 1 5 - 2
+ ^ left operand: 2
+ ^ right operand: 2 ^ 3
+ parsing ^ left operand from: 3 4 2 * 1 5 -
+ parsing - right operand from: 3 4 2 * 1 5
+ - right operand: 5
+ parsing - left operand from: 3 4 2 * 1
+ - left operand: 1
+ ^ left operand: 1 - 5
+ / right operand: ( 1 - 5 ) ^ 2 ^ 3
+ parsing / left operand from: 3 4 2 *
+ parsing * right operand from: 3 4 2
+ * right operand: 2
+ parsing * left operand from: 3 4
+ * left operand: 4
+ / left operand: 4 * 2
+ + right operand: 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+ parsing + left operand from: 3
+ + left operand: 3
+ expression: 3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+ 3 4 2 * 1 5 - 2 3 ^ ^ / +:  3 + 4 * 2 / ( 1 - 5 ) ^ 2 ^ 3
+
+ parsing expression from: 1 2 + 3 4 + ^ 5 6 + ^
+ parsing ^ right operand from: 1 2 + 3 4 + ^ 5 6 +
+ parsing + right operand from: 1 2 + 3 4 + ^ 5 6
+ + right operand: 6
+ parsing + left operand from: 1 2 + 3 4 + ^ 5
+ + left operand: 5
+ ^ right operand: 5 + 6
+ parsing ^ left operand from: 1 2 + 3 4 + ^
+ parsing ^ right operand from: 1 2 + 3 4 +
+ parsing + right operand from: 1 2 + 3 4
+ + right operand: 4
+ parsing + left operand from: 1 2 + 3
+ + left operand: 3
+ ^ right operand: 3 + 4
+ parsing ^ left operand from: 1 2 +
+ parsing + right operand from: 1 2
+ + right operand: 2
+ parsing + left operand from: 1
+ + left operand: 1
+ ^ left operand: 1 + 2
+ ^ left operand: ( 1 + 2 ) ^ ( 3 + 4 )
+ expression: ( ( 1 + 2 ) ^ ( 3 + 4 ) ) ^ ( 5 + 6 )
+ 1 2 + 3 4 + ^ 5 6 + ^:  ( ( 1 + 2 ) ^ ( 3 + 4 ) ) ^ ( 5 + 6 )

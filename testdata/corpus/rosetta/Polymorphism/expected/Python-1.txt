@@ -1,0 +1,32 @@
+>>> from polymorphism import Point, Circle
+>>> p1 = Point()
+>>> Point()
+<Point 0x5b1b0 x: 0.000000 y: 0.000000>
+>>> Point(3, 4)
+<Point 0x5b0f0 x: 3.000000 y: 4.000000>
+>>> Point(y=4)
+<Point 0x5b0b0 x: 0.000000 y: 4.000000>
+>>> Point(x=3)
+<Point 0x5b1b0 x: 3.000000 y: 0.000000>
+>>> Circle()
+<Circle 0x5b330 x: 0.000000 y: 0.000000 radius: 1.000000>
+>>> Circle(Point(3,4))
+<Circle 0x5b3b0 x: 3.000000 y: 4.000000 radius: 1.000000>
+>>> Circle(Point(3,4), 7)
+<Circle 0x5b3d0 x: 3.000000 y: 4.000000 radius: 7.000000>
+>>> Circle(radius=10)
+<Circle 0x5b0f0 x: 0.000000 y: 0.000000 radius: 10.000000>
+>>> Circle(center=Point(127,0))
+<Circle 0x5b0b0 x: 127.000000 y: 0.000000 radius: 1.000000>
+>>> p = Point(1.25, 3.87)
+>>> p
+<Point 0x5b3d0 x: 1.250000 y: 3.870000>
+>>> p.x = 10.81
+>>> p
+<Point 0x5b3d0 x: 10.810000 y: 3.870000>
+>>> c = Circle(p, 21.4)
+>>> c
+<Circle 0x5b0b0 x: 10.810000 y: 3.870000 radius: 21.400000>
+>>> c.center.x = 1.0
+>>> c
+<Circle 0x5b0b0 x: 1.000000 y: 3.870000 radius: 21.400000>

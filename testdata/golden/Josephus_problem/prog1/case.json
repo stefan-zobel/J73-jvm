@@ -1,0 +1,10 @@
+{
+ "task": "Josephus problem",
+ "url": "https://rosettacode.org/wiki/Josephus_problem",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Josephus_problem/a68/josephus-problem",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

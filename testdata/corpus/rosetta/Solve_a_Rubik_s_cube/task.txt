@@ -1,0 +1,2 @@
+Solve a Rubik's cube
+https://rosettacode.org/wiki/Solve_a_Rubik's_cube

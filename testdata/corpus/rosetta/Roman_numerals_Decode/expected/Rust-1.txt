@@ -1,0 +1,5 @@
+MMXIV           = 2014
+MCMXCIX         = 1999
+XXV             = 25
+MDCLXVI         = 1666
+MMMDCCCLXXXVIII = 3888

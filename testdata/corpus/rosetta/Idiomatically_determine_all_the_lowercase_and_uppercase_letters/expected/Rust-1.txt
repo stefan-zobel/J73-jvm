@@ -1,0 +1,2 @@
+Lowercase letters: abcdefghijklmnopqrstuvwxyz
+Uppercase letters: ABCDEFGHIJKLMNOPQRSTUVWXYZ

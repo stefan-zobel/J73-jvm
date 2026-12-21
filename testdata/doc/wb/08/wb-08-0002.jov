@@ -1,0 +1,50 @@
+START !COMPOOL ( 'DATA' );
+    PROGRAM MAIN;
+        BEGIN
+        FOR I:0 BY 1 WHILE I < UBOUND(PRIVILEGE,0);
+            IF FIND(I,PRIVILEGE) = FIND(I**2,ASSIGNMENT);
+                STOP 21;
+        STOP 22;
+        END
+TERM
+    START
+    !COMPOOL 'DATA';
+    DEF PROC FIND(CODE,TAB);
+        BEGIN
+        ITEM CODE U;
+        TABLE TAB(*);
+            BEGIN
+            ITEM TABCODE U;
+            ITEM TABVALUE F;
+            END
+        FIND = -99999.;
+        FOR I:0 BY 1 WHILE I<UBOUND(TAB,0);
+            IF CODE = TABCODE(I);
+                BEGIN
+                FIND = TABVALUE(I);
+                EXIT;
+                END
+        END
+TERM
+START COMPOOL DATA;
+    DEF TABLE PRIVILEGE (100);
+        BEGIN ITEM NUMBER U;
+        ITEM NUMBER U;
+        ITEM RATING F;
+        END
+    DEF TABLE ASSIGNMENT(999);
+        BEGIN
+        ITEM KEY U;
+        ITEM COORDINATE F;
+        END
+    DEF ITEM LIMIT U;
+    REF PROC FIND(CODE,TAB) F;
+        BEGIN
+        ITEM CODE U;
+        TABLE TAB(*);
+            BEGIN
+            ITEM TABCODE U;
+            ITEM TABVALUE F;
+            END
+        END
+TERM

@@ -1,0 +1,35 @@
+1. 1683 - Phix
+2. 1676 - Wren
+3. 1653 - Julia
+4. 1623 - Raku
+5. 1577 - Nim
+6. 1553 - Go
+7. 1548 - Perl
+8. 1532 - Python
+9. 1416 - J
+10. 1349 - Java
+11. 1333 - FreeBASIC
+12. 1300 - C
+13. 1282 - C++
+14. 1239 - Ruby
+15. 1209 - Mathematica
+16. 1175 - Haskell
+17. 1156 - REXX
+18. 1152 - Kotlin
+19. 1149 - Jq
+20. 1102 - Racket
+21. 1055 - Sidef
+22. 1021 - ALGOL 68
+23. 1017 - 11l
+24. 1012 - Zkl
+25. 1004 - Factor
+26. 993 - D
+27. 989 - C sharp
+28. 987 - Tcl
+29. 973 - Scala
+30. 959 - Ada
+31. 954 - Rust
+32. 949 - Delphi
+33. 947 - Lua
+34. 868 - F Sharp
+35. 867 - XPL0

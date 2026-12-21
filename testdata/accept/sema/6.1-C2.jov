@@ -1,0 +1,4 @@
+TABLE TT(5);
+  ITEM AA U;
+ITEM XX U;
+XX = AA(1, 2);

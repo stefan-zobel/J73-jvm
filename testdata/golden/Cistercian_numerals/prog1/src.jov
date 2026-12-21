@@ -1,0 +1,84 @@
+START !COMPOOL ('J73IO');
+PROGRAM CISTERC;
+BEGIN
+  "Cistercian numerals on a canvas of 15 by 15 characters: a stem in column
+   5, the units at the top right, the tens at the top left (mirrored), the
+   hundreds at the bottom right and the thousands at the bottom left."
+  TABLE NUMBERS (1:8) S 15 = 0, 1, 20, 300, 4000, 5555, 6789, 9999;
+  TABLE CANVAS (0:14) C 15;
+  ITEM NN S 15;
+  FOR X : 1 BY 1 WHILE X <= 8;
+    BEGIN
+    FOR R : 0 BY 1 WHILE R <= 14;
+      BEGIN
+      CANVAS(R) = ' ';
+      BYTE(CANVAS(R), 5, 1) = 'x';
+      END
+    NN = NUMBERS(X);
+    FOR P : 1 BY 1 WHILE P <= 4;
+      BEGIN
+      DRAWDIGIT(P, NN MOD 10);
+      NN = NN / 10;
+      END
+    PUTI(SYSOUT, NUMBERS(X), 0);
+    PUTA(SYSOUT, ':', 1);
+    ENDREC(SYSOUT);
+    FOR R : 0 BY 1 WHILE R <= 14;
+      BEGIN
+      PUTA(SYSOUT, CANVAS(R), 15);
+      ENDREC(SYSOUT);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  PROC MARK (PLACE, ROW, COL);
+    BEGIN
+    ITEM PLACE S 15;
+    ITEM ROW S 15;
+    ITEM COL S 15;
+    ITEM RR S 15;
+    ITEM CC S 15;
+    RR = ROW;
+    CC = COL;
+    IF PLACE = 2 OR PLACE = 4;
+      CC = 10 - CC;
+    IF PLACE = 3 OR PLACE = 4;
+      RR = 14 - RR;
+    BYTE(CANVAS(RR), CC, 1) = 'x';
+    END
+
+  PROC STROKE (PLACE, SS);
+    BEGIN
+    ITEM PLACE S 15;
+    ITEM SS S 15;
+    FOR I : 0 BY 1 WHILE I <= 4;
+      IF SS = 1;
+        MARK(PLACE, 0, 6 + I);
+      ELSE IF SS = 2;
+        MARK(PLACE, 4, 6 + I);
+      ELSE IF SS = 3;
+        MARK(PLACE, I, 6 + I);
+      ELSE IF SS = 4;
+        MARK(PLACE, 4 - I, 6 + I);
+      ELSE IF SS = 6;
+        MARK(PLACE, I, 10);
+    END
+
+  PROC DRAWDIGIT (PLACE, DD);
+    BEGIN
+    ITEM PLACE S 15;
+    ITEM DD S 15;
+    "the strokes of the digits 1 to 9; 0 has none"
+    IF DD = 1 OR DD = 5 OR DD = 7 OR DD = 9;
+      STROKE(PLACE, 1);
+    IF DD = 2 OR DD = 8 OR DD = 9;
+      STROKE(PLACE, 2);
+    IF DD = 3;
+      STROKE(PLACE, 3);
+    IF DD = 4 OR DD = 5;
+      STROKE(PLACE, 4);
+    IF DD >= 6;
+      STROKE(PLACE, 6);
+    END
+END
+TERM

@@ -1,0 +1,45 @@
+(('A', 'B', 'C', 'D', 'E'),
+ ('F', 'G', 'H', 'I', 'K'),
+ ('L', 'M', 'N', 'O', 'P'),
+ ('Q', 'R', 'S', 'T', 'U'),
+ ('V', 'W', 'X', 'Y', 'Z'))
+Message  : ATTACKATDAWN
+Encrypted: DQBDAXDQPDQH
+Decrypted: ATTACKATDAWN
+
+(('B', 'G', 'W', 'K', 'Z'),
+ ('Q', 'P', 'N', 'D', 'S'),
+ ('I', 'O', 'A', 'X', 'E'),
+ ('F', 'C', 'L', 'U', 'M'),
+ ('T', 'H', 'Y', 'V', 'R'))
+Message  : FLEEATONCE
+Encrypted: UAEOLWRINS
+Decrypted: FLEEATONCE
+
+(('A', 'B', 'C', 'D', 'E'),
+ ('F', 'G', 'H', 'I', 'K'),
+ ('L', 'M', 'N', 'O', 'P'),
+ ('Q', 'R', 'S', 'T', 'U'),
+ ('V', 'W', 'X', 'Y', 'Z'))
+Message  : FLEEATONCE
+Encrypted: HADNAAZDSP
+Decrypted: FLEEATONCE
+
+(('P', 'L', 'A', 'Y', 'F'),
+ ('I', 'R', 'E', 'X', 'M'),
+ ('B', 'C', 'D', 'G', 'H'),
+ ('K', 'N', 'O', 'Q', 'S'),
+ ('T', 'U', 'V', 'W', 'Z'))
+Message  : THE INVASION WILL START ON THE FIRST OF IANUARY
+Encrypted: VRSYXSIYTMQVIRSKISLPVLDTCKRTCAIVTMATCEX
+Decrypted: THEINVASIONWILLSTARTONTHEFIRSTOFIANUARY
+
+(('A', 'B', 'C', 'D', 'E', 'F'),
+ ('G', 'H', 'I', 'J', 'K', 'L'),
+ ('M', 'N', 'O', 'P', 'Q', 'R'),
+ ('S', 'T', 'U', 'V', 'W', 'X'),
+ ('Y', 'Z', '0', '1', '2', '3'),
+ ('4', '5', '6', '7', '8', '9'))
+Message  : THE INVASION WILL START ON THE FIRST OF JANUARY
+Encrypted: TBPDIPHJSPOTAIVMGPCZKNSCN09BFIHK64I7BM4
+Decrypted: THEINVASIONWILLSTARTONTHEFIRSTOFJANUARY

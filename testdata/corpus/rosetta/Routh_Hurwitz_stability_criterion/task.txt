@@ -1,0 +1,2 @@
+Routh–Hurwitz stability criterion
+https://rosettacode.org/wiki/Routh–Hurwitz_stability_criterion

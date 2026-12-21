@@ -1,0 +1,2 @@
+List a is : 1,2,3,4,5,
+List a destroyed, List b is : 1,2,3,4,5,

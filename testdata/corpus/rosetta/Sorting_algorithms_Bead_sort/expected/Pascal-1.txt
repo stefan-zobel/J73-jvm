@@ -1,0 +1,8 @@
+How many numbers do you want to sort?
+10
+Write the numbers:
+23 13 99 45 26 7 63 214 87 45
+Before sort:
+23 13 99 45 26 7 63 214 87 45 
+After sort:
+7 13 23 26 45 45 63 87 99 214

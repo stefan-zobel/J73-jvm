@@ -1,0 +1,5 @@
+Fifo size: 3
+Popping: 26
+Popping: 99
+Popping: 2
+Exception catched: popping from empty queue.

@@ -1,0 +1,2 @@
+diracdelta(0) = Inf
+diracdelta(1) = 0

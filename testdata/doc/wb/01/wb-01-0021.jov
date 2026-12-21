@@ -1,0 +1,7 @@
+DISTANCE = 2.5;
+
+CASH = 40;
+
+DENSITY = ORIG'VAL;
+
+SCAN = 3.2E-7;

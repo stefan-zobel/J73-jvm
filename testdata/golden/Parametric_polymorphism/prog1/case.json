@@ -1,0 +1,10 @@
+{
+ "task": "Parametric polymorphism",
+ "url": "https://rosettacode.org/wiki/Parametric_polymorphism",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Parametric_polymorphism/clu/golden-solutions/main",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. J73 has no generic subroutines: the defines INSERTER and MAPPER take the node component, the element type and the mapped function as parameters and expand to one recursive (REC) function per element type or pair of types (2.4.1, 3.1). The tree nodes are entries of a table of the table type NODE, linked by typed pointers (6.3.1, 6.1); insertion changes the links in place instead of building new nodes, which leaves the printed elements unchanged"
+}

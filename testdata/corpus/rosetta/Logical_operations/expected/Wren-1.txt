@@ -1,0 +1,23 @@
+a      = true
+b      = true
+!a     = false
+a && b = true
+a || b = true
+
+a      = true
+b      = false
+!a     = false
+a && b = false
+a || b = true
+
+a      = false
+b      = true
+!a     = true
+a && b = false
+a || b = true
+
+a      = false
+b      = false
+!a     = true
+a && b = false
+a || b = false

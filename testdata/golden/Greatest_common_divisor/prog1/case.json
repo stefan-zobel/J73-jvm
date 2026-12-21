@@ -1,0 +1,10 @@
+{
+ "task": "Greatest common divisor",
+ "url": "https://rosettacode.org/wiki/Greatest_common_divisor",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Greatest_common_divisor/a68/greatest-common-divisor",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with a REC function; reproduces its output byte for byte"
+}

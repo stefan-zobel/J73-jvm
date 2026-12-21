@@ -1,0 +1,10 @@
+--Penney's game--
+You choose first!
+Please, enter sequence of 3 coins: H (heads) or T (tails):
+hht
+Your sequence: HHT
+My sequence: THH
+Tossing coins...
+TTTTHTTHTHTHTTTHH
+I win!
+ Play again? 'Y' to play, 'Q' to exit.

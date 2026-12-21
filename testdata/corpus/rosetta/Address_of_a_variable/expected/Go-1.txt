@@ -1,0 +1,7 @@
+Address: 0x3826c020 0x3826c020
+Address: 0x3826c020 0x3826c020
+Pointer stored in   int64: 0x000000003826c020
+Pointer stored in   int32: 0x3826c020
+Pointer stored in uintptr: 0x3826c020
+value as float: 3.14
+value as int32: 0x51eb851f

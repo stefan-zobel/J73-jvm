@@ -1,0 +1,10 @@
+{
+ "task": "Singly-linked list/Element removal",
+ "url": "https://rosettacode.org/wiki/Singly-linked_list/Element_removal",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Singly-linked_list_Element_removal/a68/singly-linked-list-element-removal",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. REMOVE returns the new head as a typed pointer (6.3.1, 6.1); its search loop relies on the short-circuited AND of one-bit operands (5.2), and an extra call with a node that is no longer in the list makes the search run to NULL without changing the output"
+}

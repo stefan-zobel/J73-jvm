@@ -1,0 +1,8 @@
+{
+ "task": "Empty string",
+ "url": "https://rosettacode.org/wiki/Empty_string",
+ "name": "empty-string",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

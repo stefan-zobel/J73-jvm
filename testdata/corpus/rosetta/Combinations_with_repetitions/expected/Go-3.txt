@@ -1,0 +1,7 @@
+map[plain:1 jam:1]
+map[plain:2]
+map[iced:1 jam:1]
+map[jam:2]
+map[iced:1 plain:1]
+map[iced:2]
+220

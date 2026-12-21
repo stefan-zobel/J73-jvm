@@ -1,0 +1,8 @@
+% ./diversity_prediction 49 48 47 51
+average-error :  3.00000
+crowd-error   :  0.11111
+diversity     :  2.88889
+% ./diversity_prediction 49 48 47 51 42
+average-error : 14.50000
+crowd-error   :  4.00000
+diversity     : 10.50000

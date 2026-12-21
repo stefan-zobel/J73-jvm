@@ -1,0 +1,10 @@
+{
+ "task": "Zeckendorf number representation",
+ "url": "https://rosettacode.org/wiki/Zeckendorf_number_representation",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Zeckendorf_number_representation/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

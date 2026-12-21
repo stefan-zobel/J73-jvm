@@ -1,0 +1,47 @@
+Native data structure:
+[[data, "quoted data", 123, 4.5], [data, [!@#, [4.5], "(more", "data)"]]]
+
+Native data structure (pretty print):
+[
+  [
+    data
+    "quoted data"
+    123
+    4.5
+  ]
+  [
+    data
+    [
+      !@#
+      [
+        4.5
+      ]
+      "(more"
+      "data)"
+    ]
+  ]
+]
+
+Recovered S-Expression:
+((data "quoted data" 123 4.5) (data (!@# (4.5) "(more" "data)")))
+
+Recovered S-Expression (pretty print):
+(
+  (
+    data
+    "quoted data"
+    123
+    4.5
+  )
+  (
+    data
+    (
+      !@#
+      (
+        4.5
+      )
+      "(more"
+      "data)"
+    )
+  )
+)

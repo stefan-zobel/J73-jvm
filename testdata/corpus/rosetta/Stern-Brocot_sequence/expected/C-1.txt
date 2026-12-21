@@ -1,0 +1,13 @@
+1 1 2 1 3 2 3 1 4 3 5 2 5 3 4 are the first fifteen.
+  1 at Stern #1.
+  2 at Stern #3.
+  3 at Stern #5.
+  4 at Stern #9.
+  5 at Stern #11.
+  6 at Stern #33.
+  7 at Stern #19.
+  8 at Stern #21.
+  9 at Stern #35.
+ 10 at Stern #39.
+100 at Stern #1179.
+All GCDs are 1.

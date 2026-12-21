@@ -1,0 +1,13 @@
+Benford's Law
+Frequency of first digit
+in 1000 Fibonacci numbers
+digit observed  expected
+  1    30.10%    30.10%
+  2    17.70%    17.61%
+  3    12.50%    12.49%
+  4     9.60%     9.69%
+  5     8.00%     7.92%
+  6     6.70%     6.69%
+  7     5.60%     5.80%
+  8     5.30%     5.12%
+  9     4.50%     4.58%

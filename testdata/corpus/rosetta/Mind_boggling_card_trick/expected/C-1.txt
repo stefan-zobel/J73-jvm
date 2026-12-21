@@ -1,0 +1,21 @@
+Simulation 1
+Discarded: 10D 9S 7S KD 4S JS 6H 2D 2S 7H JH 5S AD AC 7D 5C 7C KH QD 4D 5H 2C 2H QS AH 3H
+The number of black cards in the 'black' pile equals the number of red cards in the 'red' pile.
+
+Simulation 2
+Discarded: AC 10D QC 4H 2D AD 8D 10C 9D 2C QS 3S JC KS 6S AS 2S 6C 6D 6H 3D 8C 2H QH 7D 5D
+The number of black cards in the 'black' pile equals the number of red cards in the 'red' pile.
+
+Simulation 3
+Discarded: 5D 2C JC 5C 5H 10D KD 4H KC 4S 8C 9S 6H 4D 2H 9H QS 10C 2S 3C AC 7H QD 7D JD 6S
+The number of black cards in the 'black' pile equals the number of red cards in the 'red' pile.
+
+Simulation 4
+Discarded: 6S 4C KS AD 4S QS 9C 7D JD AC KH 10S KD QD 3S 5C QH 9D 2H 5S QC KC 7C 3D 9S AH
+The number of black cards in the 'black' pile equals the number of red cards in the 'red' pile.
+
+Simulation 5
+Discarded: AD KH AC 8C 3C 5S KD QS 4C 2H 10C 2C JC 8D 6D JS 7C 4H 6H 6C 3S QC 6S KS 8H 7H
+The number of black cards in the 'black' pile equals the number of red cards in the 'red' pile.
+
+Result: 5 successes out of 5 simulations

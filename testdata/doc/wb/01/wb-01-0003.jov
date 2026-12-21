@@ -1,0 +1,61 @@
+START "PROGRAM MODULE"
+PROGRAM PERFECT'NUMBER ;
+
+"THIS PROGRAM FINDS ALL PERFECT NUMBERS IN THE RANGE 2..1000"
+"A PERFECT NUMBER IS A NUMBER THAT IS EQUAL TO THE SUM OF
+      ALL ITS FACTORS EXCEPT ITSELF"
+
+      BEGIN "PERFECT NUMBER"
+
+      "DECLARATIONS"
+
+      TABLE FACTAB (1 : 500) ;
+            ITEM FACTOR B ;
+      TABLE PERFECTAB (1 : 1000) ;
+            ITEM PERFECT B ;
+      ITEM SUM U ;
+
+      "EXECUTION - FOR EACH INTEGER IN THE RANGE 2..1000 CALL A SUBROUTINE
+            TO FIND THE FACTORS, SUM THE FACTORS, TEST, IF PERFECT FLAG TRUE"
+
+      FOR I : 2 BY 1 WHILE I <= 1000 ;
+            BEGIN "FOR LOOP"
+            FINDFACTOR (I : FACTAB) ;       "SUBROUTINE CALL"
+            SUM = 0 ;
+            FOR J : 1 BY 1 WHILE J < I ;    "SUM THE FACTORS"
+                  IF FACTOR (J) ;
+                        SUM = SUM + J;
+            IF SUM = I ;                    "TEST IF PERFECT"
+                  PERFECT (I) = TRUE ;      "FLAG IF PERFECT"
+            END "FOR LOOP"
+
+      PROC FINDFACTOR (NUMBER : FACTORTAB) :
+
+      "THIS PROCEDURE TAKES ANY NUMBER AS INPUT. BUT WILL ONLY EXECUTE
+            CORRECTLY FOR NUMBERS IN THE RANGE 1..1000 - THE PROCEDURE
+            OUTPUTS A TABLE OF FACTORS IN THE RANGE 1..NUMBER/2"
+
+            BEGIN "PROC FINDFACTOR"
+
+            "DECLARATION OF FORMAL PARAMETERS"
+
+            ITEM NUMBER U ;
+            TABLE FACTORTAB (1 : 500);
+                  ITEM FACTORBIT B;
+
+            "EXECUTION - INITIALIZE ALL FACTORS FALSE, FOR EACH INTEGER IN THE
+                  RANGE 1..SQUARE ROOT OF INTEGER, TEST IF IT IS A FACTOR, IF IT
+                  IS, FLAG THE BIT TRUE AND FLAG ITS CO-FACTOR TRUE;
+
+            FOR I : 1 BY 1 WHILE I <= 500 ;  "INITIALIZE"
+                  FACTORBIT (I) = FALSE ;
+
+            FOR I : 1 BY 1 WHILE I <= (* U *) (NUMBER ** .5);
+                  IF NUMBER MOD I = 0;      "TEST IF REMAINDER = 0, THEN A FACTOR"
+                        BEGIN "SET FACTOR BITS"
+                        FACTORBIT (I) = TRUE ;
+                        FACTORBIT (NUMER / I) = TRUE;
+                        END "SET FACTOR BITS"
+            END "PROC FINDFACTOR"
+      END "PERFECT'NUMBER"
+TERM

@@ -1,0 +1,12 @@
+Palindromes:
+  'isPal' function:
+    ✓ should return 'true' for 'rotor' is palindrome
+    ✓ should return 'false' for 'rosetta' is palindrome
+    ✓ should return 'true' for 'step on no pets' is palindrome
+    ✓ should return 'true' for 'été' is palindrome
+    ✓ should return 'false' for 'wren' is palindrome
+    ✓ should return 'true' for '🦊😀🦊' is palindrome
+
+
+==== Tests Summary ====
+  6 tests, 6 passed, 0 failed, 0 errors, 0 skipped (1 ms)

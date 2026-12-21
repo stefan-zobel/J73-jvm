@@ -1,0 +1,2 @@
+Nim game
+https://rosettacode.org/wiki/Nim_game

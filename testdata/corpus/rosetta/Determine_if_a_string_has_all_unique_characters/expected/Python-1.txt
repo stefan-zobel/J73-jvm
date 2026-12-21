@@ -1,0 +1,32 @@
+scanning 'coccyx' with 6 characters: 
+  duplicate character 'c' (0x63) at indexes 0 and 2
+
+scanning '' with 0 characters: 
+  no duplicate characters
+
+scanning '.' with 1 characters: 
+  no duplicate characters
+
+scanning 'abcABC' with 6 characters: 
+  no duplicate characters
+
+scanning 'XYZ ZYX' with 7 characters: 
+  duplicate character 'X' (0x58) at indexes 0 and 6
+
+scanning '1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ' with 36 characters: 
+  duplicate character '0' (0x30) at indexes 9 and 24
+
+scanning '01234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ0X' with 39 characters: 
+  duplicate character '0' (0x30) at indexes 0 and 10
+
+scanning 'hétérogénéité' with 13 characters: 
+  duplicate character 'é' (0xe9) at indexes 1 and 3
+
+scanning '🎆🎃🎇🎈' with 4 characters: 
+  no duplicate characters
+
+scanning '😍😀🙌💃😍🙌' with 6 characters: 
+  duplicate character '😍' (0x1f60d) at indexes 0 and 4
+
+scanning '🐠🐟🐡🦈🐬🐳🐋🐡' with 8 characters: 
+  duplicate character '🐡' (0x1f421) at indexes 2 and 7

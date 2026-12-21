@@ -1,0 +1,39 @@
+PAGE 1 =>
+
+Title  : Rosetta Code
+Url    : https://rosettacode.org/wiki/Rosetta_Code
+Content: Rosetta Code Rosetta Code is a programming chrestomathy site. Rosetta Code currently has 976 tasks, 231 draft tasks, and is aware of 756 languages, though we do not (and cannot) have solutions to every task in every language. 1 Places to start 
+
+Title  : Rosetta Code - Wikipedia
+Url    : https://en.wikipedia.org/wiki/Rosetta_Code
+Content: Rosetta Code is a wiki -based programming chrestomathy website with implementations of common algorithms and solutions to various programming problems in many different programming languages. 1 Website 1.1 Data and structure 1.2 Languages 
+
+Title  : Best of Rosettacode
+Url    : https://examples.p6c.dev/categories/best-of-rosettacode.html
+Content: 99 Problems Rosettacode Cookbook Euler Games Interpreters Modules Other Grammars Perlmonks Rosalind Shootout ... 
+
+Title  : Rosetta Code Blog
+Url    : https://blog.rosettacode.org/
+Content: (If you point 'rosettacode.com' to RosettaCode.org's IP address, you should still be able to see it) Second, I don't care if you want to use the name 'rosettacode' or 'rosetta code' in similar pursuits. I love that people have been calling task pages that have cropped up on various forums around the web as "rosetta code problems." That speaks ... 
+
+PAGE 2 =>
+
+Title  : Rosetta Code | R-bloggers
+Url    : https://www.r-bloggers.com/rosetta-code/
+Content: Rosetta Code is a programming chrestomathy site. The idea is to present solutions to the same task in as many different languages as possible, to demonstrate how languages are similar and different, and to aid a person with a grounding in one approach to a problem in learning another. 
+
+Title  : Best of Rosettacode
+Url    : https://examples.p6c.dev/categories/best-of-rosettacode.html
+Content: 99 Problems Rosettacode Cookbook Euler Games Interpreters Modules Other Grammars Perlmonks Rosalind Shootout ... 
+
+Title  : Rosetta Code Blog
+Url    : https://blog.rosettacode.org/
+Content: (If you point 'rosettacode.com' to RosettaCode.org's IP address, you should still be able to see it) Second, I don't care if you want to use the name 'rosettacode' or 'rosetta code' in similar pursuits. I love that people have been calling task pages that have cropped up on various forums around the web as "rosetta code problems." That speaks ... 
+
+Title  : What exactly is the purpose of Rosetta Code? - Quora
+Url    : https://www.quora.com/What-exactly-is-the-purpose-of-Rosetta-Code
+Content: The name is a play on the Rosetta Stone. The Rosetta Stone featured a decree by King Ptolomy written in three scripts - Egyption hieroglyphs, Demotic, and Ancient Greek. 
+
+Title  : One R Tip A Day: Rosetta Code
+Url    : https://onertipaday.blogspot.com/2009/07/rosetta-code.html
+Content: Today I'd like to suggest the interesting Rosetta Code site: Rosetta Code is a programming chrestomathy site. The idea is to present solutions to the same task in as many different languages as possible, to demonstrate how languages are similar and different, and to aid a person with a grounding in one approach to a problem in learning another. 

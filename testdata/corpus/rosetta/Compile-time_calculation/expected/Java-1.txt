@@ -1,0 +1,17 @@
+The Java compiler is able to calculate expressions that contain constant variables
+and certain operators during code compilation.
+ 
+As defined in the Java language specification,
+the following operators and expressions may be used for constant expressions:
+
+Unary operators: +, -, ~, !
+Multiplicative operators: *, /, %
+Additive operators: +, –
+Shift operators: <<, >>,  >>>
+Relational operators: <, <=, >, >=
+Equality operators: ==, !=
+Bitwise and logical operators: &, ^, |
+Conditional-and and the conditional-or operator: &&, ||
+Ternary conditional operator: ?:
+Parenthesized expressions whose contained expression is a constant expression
+Simple names that refer to constant variables

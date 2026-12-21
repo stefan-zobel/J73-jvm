@@ -1,0 +1,2 @@
+For 5 sailors the initial nut count is 3121
+For 6 sailors the initial nut count is 233275

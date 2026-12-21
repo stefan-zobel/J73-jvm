@@ -1,0 +1,2 @@
+Nested function
+https://rosettacode.org/wiki/Nested_function

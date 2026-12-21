@@ -1,0 +1,10 @@
+{
+ "task": "Remove vowels from a string",
+ "url": "https://rosettacode.org/wiki/Remove_vowels_from_a_string",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Remove_vowels_from_a_string/a68/remove-vowels-from-a-string",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The empty string is a length of 0, as J73 has no empty character literal (8.3.4)"
+}

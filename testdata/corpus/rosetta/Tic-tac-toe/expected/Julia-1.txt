@@ -1,0 +1,121 @@
+----------------------------------------
+Let's play TicTacToe
+Cast: X => RandomBot, O => NegamaxBot
+----------------------------------------
+   ╷   ╷
+¹  │²  │³ 
+───┼───┼───
+⁴  │⁵  │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+RandomBot as X plays move: 3
+   ╷   ╷
+¹  │²  │³X
+───┼───┼───
+⁴  │⁵  │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+NegamaxBot as O plays move: 5
+   ╷   ╷
+¹  │²  │³X
+───┼───┼───
+⁴  │⁵O │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+RandomBot as X plays move: 4
+   ╷   ╷
+¹  │²  │³X
+───┼───┼───
+⁴X │⁵O │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+NegamaxBot as O plays move: 2
+   ╷   ╷
+¹  │²O │³X
+───┼───┼───
+⁴X │⁵O │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+RandomBot as X plays move: 1
+   ╷   ╷
+¹X │²O │³X
+───┼───┼───
+⁴X │⁵O │⁶ 
+───┼───┼───
+⁷  │⁸  │⁹ 
+   ╵   ╵
+NegamaxBot as O plays move: 8
+   ╷   ╷
+¹X │²O │³X
+───┼───┼───
+⁴X │⁵O │⁶ 
+───┼───┼───
+⁷  │⁸O │⁹ 
+   ╵   ╵
+NegamaxBot as O wins!
+
+----------------------------------------
+Let's play TicTacToe
+Cast: X => RandomBot, O => Alice
+----------------------------------------
+   ╷   ╷
+¹· │²· │³·
+───┼───┼───
+⁴· │⁵· │⁶·
+───┼───┼───
+⁷· │⁸· │⁹·
+   ╵   ╵
+RandomBot as X plays move: 8
+   ╷   ╷
+¹- │²· │³-
+───┼───┼───
+⁴- │⁵· │⁶-
+───┼───┼───
+⁷· │⁸X │⁹·
+   ╵   ╵
+Alice as O, enter your move: 5
+   ╷   ╷
+¹· │²- │³·
+───┼───┼───
+⁴· │⁵O │⁶·
+───┼───┼───
+⁷· │⁸X │⁹·
+   ╵   ╵
+RandomBot as X plays move: 6
+   ╷   ╷
+¹- │²- │³·
+───┼───┼───
+⁴- │⁵O │⁶X
+───┼───┼───
+⁷· │⁸X │⁹·
+   ╵   ╵
+Alice as O, enter your move: 9
+   ╷   ╷
+¹· │²- │³-
+───┼───┼───
+⁴- │⁵O │⁶X
+───┼───┼───
+⁷- │⁸X │⁹O
+   ╵   ╵
+RandomBot as X plays move: 4
+   ╷   ╷
+¹+ │²· │³+
+───┼───┼───
+⁴X │⁵O │⁶X
+───┼───┼───
+⁷+ │⁸X │⁹O
+   ╵   ╵
+Alice as O, enter your move: 1
+   ╷   ╷
+¹O │²  │³ 
+───┼───┼───
+⁴X │⁵O │⁶X
+───┼───┼───
+⁷  │⁸X │⁹O
+   ╵   ╵
+Congratulations, Alice! You win!

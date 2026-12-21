@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM TOPSWOPS;
+BEGIN
+  "The search works backwards from the final position: AA(I) is the card at
+   position I (from 0), or -1 while the card there is still open, and bit I
+   of USED is set once card I has been placed. BEST(M) is the largest number
+   of swaps found for M cards; the searches for fewer cards bound the search
+   for more."
+  TABLE BEST (0:15) S 15;
+  TABLE START0 (0:15) S 15;
+  ITEM USED0 B 16;
+  FOR I : 0 BY 1 WHILE I <= 15;
+    BEST(I) = 0;
+  FOR N : 1 BY 1 WHILE N <= 10;
+    BEGIN
+    FOR I : 0 BY 1 WHILE I <= 15;
+      START0(I) = -1;
+    START0(0) = 0;
+    USED0 = FALSE;
+    BIT(USED0, 0, 1) = TRUE;
+    TRYSWAPS(START0, USED0, N - 1, 0, N);
+    PUTI(SYSOUT, N, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, BEST(N), 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC TRYSWAPS REC (AA, USED, S0, DD, NN);
+    BEGIN
+    TABLE AA (0:15) S 15;
+    ITEM USED B 16;
+    ITEM S0 S 15;
+    ITEM DD S 15;
+    ITEM NN S 15;
+    TABLE BB (0:15) S 15;
+    ITEM SS S 15;
+    ITEM UU B 16;
+    IF DD > BEST(NN);
+      BEST(NN) = DD;
+    SS = S0;
+    WHILE TRUE;
+      BEGIN
+      IF SS = 0;
+        RETURN;
+      IF AA(SS) = -1 AND (NOT (* B 1 *)(BIT(USED, SS, 1)));
+        EXIT;
+      IF AA(SS) = SS AND DD + BEST(SS) >= BEST(NN);
+        EXIT;
+      IF DD + BEST(SS) <= BEST(NN);
+        RETURN;
+      SS = SS - 1;
+      END
+    FOR I : 0 BY 1 WHILE I <= 15;
+      BB(I) = AA(I);
+    FOR I : 1 BY 1 WHILE I <= SS;
+      IF BB(I) = I OR (BB(I) = -1 AND (NOT (* B 1 *)(BIT(USED, I, 1))));
+        BEGIN
+        BB(0) = I;
+        FOR J : 1 BY 1 WHILE J <= I;
+          BB(J) = AA(I - J);
+        UU = USED;
+        BIT(UU, I, 1) = TRUE;
+        TRYSWAPS(BB, UU, SS, DD + 1, NN);
+        END
+    END
+END
+TERM

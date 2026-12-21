@@ -1,0 +1,112 @@
+Player 1 - Enter your name : Boris
+Player 2 - Enter your name : Keir
+
+BORIS
+  Your total score is currently 0
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 3
+  Roll or Hold r/h : r
+    You have thrown a 1
+    Sorry, your score for this round is now 0
+  Your total score remains at 0
+
+KEIR
+  Your total score is currently 0
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 2
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 6
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 10
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 16
+  Roll or Hold r/h : r
+    You have thrown a 1
+    Sorry, your score for this round is now 0
+  Your total score remains at 0
+
+BORIS
+  Your total score is currently 0
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 4
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 8
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 14
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 16
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 19
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 22
+  Roll or Hold r/h : h
+  Your total score is now 22
+
+.....
+
+BORIS
+  Your total score is currently 63
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 2
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 5
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 10
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 12
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 15
+  Roll or Hold r/h : r
+    You have thrown a 3
+    Your score for the round is now 18
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 22
+  Roll or Hold r/h : h
+  Your total score is now 85
+
+KEIR
+  Your total score is currently 73
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 4
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 9
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 11
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 13
+  Roll or Hold r/h : r
+    You have thrown a 6
+    Your score for the round is now 19
+  Roll or Hold r/h : r
+    You have thrown a 4
+    Your score for the round is now 23
+  Roll or Hold r/h : r
+    You have thrown a 2
+    Your score for the round is now 25
+  Roll or Hold r/h : r
+    You have thrown a 5
+    Your score for the round is now 30
+  Roll or Hold r/h : h
+  Your total score is now 103
+  So, KEIR, YOU'VE WON!

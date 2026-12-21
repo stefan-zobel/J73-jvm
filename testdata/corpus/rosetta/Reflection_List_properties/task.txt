@@ -1,0 +1,2 @@
+Reflection/List properties
+https://rosettacode.org/wiki/Reflection/List_properties

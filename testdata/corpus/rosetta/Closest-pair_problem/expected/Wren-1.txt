@@ -1,0 +1,5 @@
+Closest pair (brute force) is [8, 4] and [7, 4], distance 1
+Closest pair (optimized)   is [7, 4] and [8, 4], distance 1
+
+Closest pair (brute force) is [0.891663, 0.888594] and [0.925092, 0.81822], distance 0.077910191355175
+Closest pair (optimized)   is [0.891663, 0.888594] and [0.925092, 0.81822], distance 0.077910191355175

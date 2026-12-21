@@ -1,0 +1,19 @@
+source text:
+déjà vu
+� !~���
+as⃝df̅ 
+
+as bytes, stripped of control codes:
+déjà vu !~��as⃝df̅ 
+
+as bytes, stripped of control codes and extended characters:
+dj vu !~asdf 
+
+as UTF-8, stripped of control codes:
+déjà vu !~��as⃝df̅ 
+
+as UTF-8, stripped of control codes and extended characters:
+dj vu !~asdf
+
+as decomposed and stripped Unicode:
+deja vu !~asdf

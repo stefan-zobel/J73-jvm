@@ -1,0 +1,27 @@
+START PROGRAM MAIN
+   BEGIN
+   !SKIP Y;
+   ITEM RESULT U;
+   ITEM COUNT U;
+   !BEGIN X;
+   REF PROC RND U;
+     BEGIN
+     END
+   RESULT = RND;
+   !END;
+   !BEGIN Y
+   REF PROC RANDOM U;
+     BEGIN
+     END
+   RESULT = RANDOM;
+   !END
+   COUNT = 0;
+   CASE RESULT;
+      BEGIN
+      ( DEFAULT ): ;
+      (1:100):   COUNT = COUNT + 1;
+      (101:500): COUNT = COUNT + 2;
+      (501:900): COUNT = COUNT + 3;
+      END
+   END
+TERM

@@ -1,0 +1,1 @@
+Ok(File { fd: 3, path: "/tmp/#37224506 (deleted)", read: true, write: true })

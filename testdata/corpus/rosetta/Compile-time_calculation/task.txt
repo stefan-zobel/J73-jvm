@@ -1,0 +1,2 @@
+Compile-time calculation
+https://rosettacode.org/wiki/Compile-time_calculation

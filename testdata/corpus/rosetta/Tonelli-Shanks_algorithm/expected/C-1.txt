@@ -1,0 +1,23 @@
+n = 10
+p = 13
+root1 = 7
+root2 = 6
+
+n = 56
+p = 101
+root1 = 37
+root2 = 64
+
+n = 1030
+p = 10009
+root1 = 1632
+root2 = 8377
+
+n = 1032
+p = 10009
+No solution exists
+
+n = 44402
+p = 100049
+root1 = 30468
+root2 = 69581

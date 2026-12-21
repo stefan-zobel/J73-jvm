@@ -1,0 +1,7 @@
+(* C 20 *) (NAME)
+
+C (NAME)
+
+LONGNAME (NAME)
+
+        (where TYPE LONGNAME C 30;)

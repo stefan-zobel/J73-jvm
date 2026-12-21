@@ -1,0 +1,14 @@
+python3 total_circle_area.py 
+Originally 25 circles
+Bounding box: (-2.598415801, 2.8356525417, -2.2017717074, 3.1743670698999997)
+  down to 14  due to some being wholly covered by others
+Points:   100000, Area estimate: 21.57125892144117
+Points:   200000, Area estimate: 21.565708203389384
+Points:   300000, Area estimate: 21.56668201357391
+Points:   400000, Area estimate: 21.566949811374652
+Points:   500000, Area estimate: 21.567694776165812
+Points:   600000, Area estimate: 21.566097727463195
+Points:   700000, Area estimate: 21.565374325611838
+Points:   800000, Area estimate: 21.565963828562822
+Points:   900000, Area estimate: 21.56596788610526
+The value has settled to 21.5660

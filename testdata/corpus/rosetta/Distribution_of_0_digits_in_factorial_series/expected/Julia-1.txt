@@ -1,0 +1,6 @@
+Mean proportion of zero digits in factorials to 100 is 0.24675318616743216
+Mean proportion of zero digits in factorials to 1000 is 0.20354455110316458
+Mean proportion of zero digits in factorials to 10000 is 0.17300384824186707
+  3.030182 seconds (297.84 k allocations: 1.669 GiB, 0.83% gc time, 0.28% compilation time)
+The mean proportion dips permanently below 0.16 at 47332.
+179.157788 seconds (3.65 M allocations: 59.696 GiB, 1.11% gc time)

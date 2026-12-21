@@ -1,0 +1,10 @@
+I          = 1
+III        = 3
+IV         = 4
+VIII       = 8
+XLIX       = 49
+CCII       = 202
+CDXXXIII   = 433
+MCMXC      = 1990
+MMVIII     = 2008
+MDCLXVI    = 1666

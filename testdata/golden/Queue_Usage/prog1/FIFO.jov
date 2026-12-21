@@ -1,0 +1,16 @@
+START COMPOOL FIFO;
+  "The interface of the queue: its element type and its operations. The queue itself is data of
+   the procedure module QUEUE.jov and is not visible to the modules that use the compool."
+  TYPE ELEMENT C 8;
+
+  REF PROC PUSH(VALUE);
+    ITEM VALUE ELEMENT;
+
+  REF PROC POP ELEMENT;
+    BEGIN
+    END
+
+  REF PROC EMPTY B 1;
+    BEGIN
+    END
+TERM

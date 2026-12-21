@@ -1,0 +1,2 @@
+Gauss-Jordan matrix inversion
+https://rosettacode.org/wiki/Gauss-Jordan_matrix_inversion

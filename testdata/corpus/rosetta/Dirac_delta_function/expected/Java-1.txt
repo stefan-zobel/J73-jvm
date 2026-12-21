@@ -1,0 +1,2 @@
+diracDelta(4.2) = 0.0
+diracDelta(0.0) = Infinity

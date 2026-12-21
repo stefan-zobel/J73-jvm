@@ -1,0 +1,30 @@
+Bulls and Cows
+==============
+Secret number is [0, 5, 3, 6]
+Guess #1 is [8, 3, 9, 7] from 5040
+0  1
+Guess #2 is [2, 1, 8, 5] from 3044
+0  1
+Guess #3 is [2, 8, 0, 9] from 1780
+0  1
+Guess #4 is [7, 5, 3, 4] from 1059
+2  0
+Guess #5 is [8, 9, 0, 3] from 540
+0  2
+Guess #6 is [2, 0, 7, 1] from 307
+0  1
+Guess #7 is [6, 3, 9, 7] from 176
+0  2
+Guess #8 is [5, 9, 0, 4] from 98
+0  2
+Guess #9 is [0, 6, 3, 5] from 57
+2  2
+Guess #10 is [7, 5, 6, 0] from 28
+1  2
+Guess #11 is [5, 3, 6, 0] from 14
+0  4
+Guess #12 is [8, 4, 3, 1] from 7
+1  0
+Guess #13 is [0, 5, 3, 6] from 3
+4  0
+The answer is [0, 5, 3, 6]

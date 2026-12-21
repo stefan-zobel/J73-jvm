@@ -1,0 +1,3 @@
+A is waiting for X
+Signal X
+A received X

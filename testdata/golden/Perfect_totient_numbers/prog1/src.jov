@@ -1,0 +1,61 @@
+START !COMPOOL ('J73IO');
+PROGRAM PERFECTTOTIENT;
+BEGIN
+  "The first 20 perfect totient numbers: the sum of the iterated totients down to 1 equals the
+   number. The totient comes from the prime factors, n times (1 - 1/p) for each prime p that
+   divides n, which gives the same values as the CLU program's count of coprime numbers with
+   far less work. The output has a blank after each number and no record end."
+  ITEM SEEN S 15 = 0;
+  ITEM NUMBER S 15 = 3;
+
+  WHILE SEEN < 20;
+    BEGIN
+    IF PERFECT(NUMBER);
+      BEGIN
+      PUTI(SYSOUT, NUMBER, 0);
+      PUTX(SYSOUT, 1);
+      SEEN = SEEN + 1;
+      END
+    NUMBER = NUMBER + 2;
+    END
+
+  PROC TOTIENT(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM REST S 15;
+    ITEM RESULT S 15;
+    ITEM PRIME S 15;
+    RESULT = VALUE;
+    REST = VALUE;
+    PRIME = 2;
+    WHILE PRIME * PRIME <= REST;
+      BEGIN
+      IF REST MOD PRIME = 0;
+        BEGIN
+        RESULT = RESULT / PRIME * (PRIME - 1);
+        WHILE REST MOD PRIME = 0;
+          REST = REST / PRIME;
+        END
+      PRIME = PRIME + 1;
+      END
+    IF REST > 1;
+      RESULT = RESULT / REST * (REST - 1);
+    TOTIENT = RESULT;
+  END
+
+  PROC PERFECT(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM CHAIN S 15;
+    ITEM SUM S 15;
+    SUM = 0;
+    CHAIN = VALUE;
+    WHILE CHAIN <> 1;
+      BEGIN
+      CHAIN = TOTIENT(CHAIN);
+      SUM = SUM + CHAIN;
+      END
+    PERFECT = SUM = VALUE;
+  END
+END
+TERM

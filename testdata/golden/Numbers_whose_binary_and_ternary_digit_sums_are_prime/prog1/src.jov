@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIGITSUMPRIME;
+BEGIN
+  "The numbers below 200 whose digit sums in base 2 and in base 3 are both prime, twenty to a
+   line; the last line has no record end, as in the CLU output. The short-circuited AND tests
+   the second sum only when the first is prime (5.2)."
+  ITEM COUNT S 15 = 0;
+
+  FOR I : 2 BY 1 WHILE I <= 199;
+    IF PRIME(DIGITSUM(I, 2)) AND PRIME(DIGITSUM(I, 3));
+      BEGIN
+      PUTI(SYSOUT, I, 4);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 20 = 0;
+        ENDREC(SYSOUT);
+      END
+
+  PROC PRIME(NUMBER) B 1;
+  BEGIN
+    ITEM NUMBER S 15;
+    PRIME = NUMBER >= 2;
+    FOR K : 2 BY 1 WHILE K < NUMBER;
+      IF NUMBER MOD K = 0;
+        PRIME = FALSE;
+  END
+
+  PROC DIGITSUM(NUMBER, BASE) S 15;
+  BEGIN
+    ITEM NUMBER S 15;
+    ITEM BASE S 15;
+    ITEM REST S 15;
+    ITEM SUM S 15;
+    SUM = 0;
+    REST = NUMBER;
+    WHILE REST > 0;
+      BEGIN
+      SUM = SUM + REST MOD BASE;
+      REST = REST / BASE;
+      END
+    DIGITSUM = SUM;
+  END
+END
+TERM

@@ -1,0 +1,4 @@
+printf "a\nbb\nccc\nddd\nee\nf\nggg\n" | a68g Longest_String.a68
+ccc
+ddd
+ggg

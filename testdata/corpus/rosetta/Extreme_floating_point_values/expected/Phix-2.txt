@@ -1,0 +1,15 @@
+ inf: Infinity
+ ninf: -Infinity
+ nan: NaN
+*nzero: 0.000000
+ inf+2: Infinity
+ inf+ninf: NaN
+ 0*inf: NaN
+ nan+1: NaN
+ nan+nan: NaN
+ inf>1e300: 1
+ ninf<1e300: 1
+*nan=nan: 0
+ nan=42: 0
+*nan<0: 0
+ nan>0: 1

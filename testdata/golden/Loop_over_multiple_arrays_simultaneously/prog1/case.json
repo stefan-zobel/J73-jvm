@@ -1,0 +1,10 @@
+{
+ "task": "Loop over multiple arrays simultaneously",
+ "url": "https://rosettacode.org/wiki/Loop_over_multiple_arrays_simultaneously",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Loop_over_multiple_arrays_simultaneously/a68/loop-over-multiple-arrays-simultaneously",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution: the three arrays are the items of a PARALLEL table (2.1.2.2); reproduces its output byte for byte"
+}

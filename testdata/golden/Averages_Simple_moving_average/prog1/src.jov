@@ -1,0 +1,62 @@
+START !COMPOOL ('J73IO');
+PROGRAM MOVINGAVERAGE;
+BEGIN
+  "Simple moving averages of periods 3 and 5. Each average has a state entry in MOVERS and a row
+   of WINDOWS. The average is a fixed point value: the integer total converted to MEAN and
+   divided by an integer, which keeps the scale of the numerator and truncates toward zero
+   (5.1.3); 26 fraction bits leave the sixth decimal intact."
+  TYPE MEAN A 5, 26;
+  CONSTANT TABLE INPUTS (1:10) S 15 = 1, 2, 3, 4, 5, 5, 4, 3, 2, 1;
+  TABLE MOVERS (1:2);
+    BEGIN
+    ITEM PERIOD S 15;
+    ITEM FILLED S 15;
+    ITEM SLOT S 15;
+    ITEM TOTAL S 15;
+    END
+  TABLE WINDOWS (1:2, 0:4) S 15;
+  ITEM VALUE S 15;
+
+  PERIOD(1) = 3;
+  PERIOD(2) = 5;
+  FOR W : 1 BY 1 WHILE W <= 2;
+    BEGIN
+    FILLED(W) = 0;
+    SLOT(W) = 0;
+    TOTAL(W) = 0;
+    END
+  FOR J : LBOUND(INPUTS, 0) BY 1 WHILE J <= UBOUND(INPUTS, 0);
+    BEGIN
+    VALUE = INPUTS(J);
+    PUTA(SYSOUT, 'next number ', 12);
+    PUTF(SYSOUT, (* F *)(VALUE), 0, 6);
+    PUTA(SYSOUT, ', SMA_3 = ', 10);
+    SHOW(PUSH(1, VALUE));
+    PUTA(SYSOUT, ', SMA_5 = ', 10);
+    SHOW(PUSH(2, VALUE));
+    ENDREC(SYSOUT);
+    END
+
+  "Adds SAMPLE to the moving average WHICH and returns the new average."
+  PROC PUSH(WHICH, SAMPLE) MEAN;
+  BEGIN
+    ITEM WHICH S 15;
+    ITEM SAMPLE S 15;
+    IF FILLED(WHICH) = PERIOD(WHICH);
+      TOTAL(WHICH) = TOTAL(WHICH) - WINDOWS(WHICH, SLOT(WHICH));
+    ELSE
+      FILLED(WHICH) = FILLED(WHICH) + 1;
+    WINDOWS(WHICH, SLOT(WHICH)) = SAMPLE;
+    TOTAL(WHICH) = TOTAL(WHICH) + SAMPLE;
+    SLOT(WHICH) = (SLOT(WHICH) + 1) MOD PERIOD(WHICH);
+    PUSH = MEAN(TOTAL(WHICH)) / FILLED(WHICH);
+  END
+
+  "A fixed value of at most 31 bits is exact in a float of MAXFLOATPRECISION bits."
+  PROC SHOW(AVERAGE);
+  BEGIN
+    ITEM AVERAGE MEAN;
+    PUTF(SYSOUT, (* F MAXFLOATPRECISION *)(AVERAGE), 0, 6);
+  END
+END
+TERM

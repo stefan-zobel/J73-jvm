@@ -1,0 +1,8 @@
+{
+ "task": "Pascal's triangle",
+ "url": "https://rosettacode.org/wiki/Pascal's_triangle",
+ "name": "pascals-triangle",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

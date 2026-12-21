@@ -1,0 +1,3 @@
+Failed to fetch UNSO time:
+get(http://sycho.usno.navy.mil/timer.pl)
+   => getaddrinfo callback: unknown node or service (EAI_NONAME)

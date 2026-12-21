@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM COPRIMES;
+BEGIN
+  "The pairs of a two-dimensional table whose greatest common divisor is 1."
+  TABLE PQ (1:5, 1:2) S 15 = 21, 15, 17, 23, 36, 12, 18, 29, 60, 15;
+
+  FOR I : 1 BY 1 WHILE I <= 5;
+    IF GCD(PQ(I, 1), PQ(I, 2)) = 1;
+      BEGIN
+      PUTI(SYSOUT, PQ(I, 1), 0);
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, PQ(I, 2), 0);
+      ENDREC(SYSOUT);
+      END
+
+  PROC GCD(MM, NN) S 15;
+  BEGIN
+    ITEM MM S 15;
+    ITEM NN S 15;
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM NEWA S 15;
+    AA = ABS(MM);
+    BB = ABS(NN);
+    WHILE BB <> 0;
+      BEGIN
+      NEWA = BB;
+      BB = AA MOD BB;
+      AA = NEWA;
+      END
+    GCD = AA;
+  END
+END
+TERM

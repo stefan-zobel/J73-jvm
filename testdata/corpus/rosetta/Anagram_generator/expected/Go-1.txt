@@ -1,0 +1,27 @@
+Two word anagrams of Rosetta code:
+ tease doctor
+ scoot derate
+ stood cetera
+ stood create
+ coda rosette
+ coat oersted
+ code rosetta
+ coed rosetta
+ tad creosote
+ sao detector
+ tee ostracod
+ se doctorate
+
+Two word anagrams of Joe B'iden:
+ jibe done
+ jibe node
+ jed niobe
+
+Two word anagrams of Clint Eastw3ood:
+ atwood stencil
+ edison walcott
+ clint eastwood
+ eliot downcast
+ clio downstate
+ coil downstate
+ loci downstate

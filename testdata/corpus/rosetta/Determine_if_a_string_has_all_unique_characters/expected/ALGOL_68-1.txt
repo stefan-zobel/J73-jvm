@@ -1,0 +1,5 @@
+<<<>>> (length 0):  all characters are unique
+<<<.>>> (length 1):  all characters are unique
+<<<abcABC>>> (length 6):  all characters are unique
+<<<XYZ ZYX>>> (length 7):  first duplicate character: "X" (0x58) at: 1 and 7
+<<<1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ>>> (length 36):  first duplicate character: "0" (0x30) at: 10 and 25

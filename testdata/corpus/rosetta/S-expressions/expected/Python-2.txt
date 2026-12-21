@@ -1,0 +1,31 @@
+{'name': 'List'}
+|
+├─ {'name': 'List'}
+│  |
+│  ├─ {'name': 'data'}
+│  |
+│  ├─ "quoted data"
+│  |
+│  ├─ 123
+│  |
+│  └─ 4.5
+|
+└─ {'name': 'List'}
+   |
+   ├─ {'name': 'data'}
+   |
+   └─ {'name': 'List'}
+      |
+      ├─ {'name': '!@#'}
+      |
+      ├─ {'name': 'List'}
+      │  |
+      │  └─ 4.5
+      |
+      ├─ "(more"
+      |
+      └─ "data)"
+
+Reserialized from parse:
+
+((data "quoted data" 123 4.5) (data (!@# (4.5) "(more" "data)")))

@@ -1,0 +1,67 @@
+START !COMPOOL ('J73IO');
+PROGRAM TOTIENTS;
+BEGIN
+  "The horizontal tab, character code 9 (the character set is ASCII, see the profile)"
+  CONSTANT ITEM TAB C 1 = (* C 1 *)(4B'09');
+  ITEM COUNT S 31 = 0;
+  ITEM TOT S 31;
+  PUTA(SYSOUT, ' N  Totient  Prime', 0);
+  ENDREC(SYSOUT);
+  FOR N : 1 BY 1 WHILE N <= 25;
+    BEGIN
+    TOT = TOTIENT(N);
+    PUTI(SYSOUT, N, 2);
+    PUTI(SYSOUT, TOT, 9);
+    IF N - 1 = TOT;
+      BEGIN
+      PUTA(SYSOUT, '    Yes', 7);
+      COUNT = COUNT + 1;
+      END
+    ELSE
+      PUTA(SYSOUT, '     No', 7);
+    ENDREC(SYSOUT);
+    END
+  PUTA(SYSOUT, 'Number of primes up to 25:', 26); PUTA(SYSOUT, TAB, 1);
+  PUTI(SYSOUT, COUNT, 0);
+  ENDREC(SYSOUT);
+  FOR N : 26 BY 1 WHILE N <= 100000;
+    BEGIN
+    IF TOTIENT(N) = N - 1;
+      COUNT = COUNT + 1;
+    IF N = 100 OR N = 1000 OR N MOD 10000 = 0;
+      BEGIN
+      PUTA(SYSOUT, 'Number of primes up to ', 23); PUTI(SYSOUT, N, 0);
+      PUTA(SYSOUT, ':', 1); PUTA(SYSOUT, TAB, 1);
+      PUTI(SYSOUT, COUNT, 0);
+      ENDREC(SYSOUT);
+      END
+    END
+
+  "Euler's totient function"
+  PROC TOTIENT (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM RR S 31;
+    ITEM TT S 31;
+    ITEM II S 31;
+    RR = NN;
+    TT = NN;
+    II = 2;
+    WHILE II * II <= RR;
+      BEGIN
+      IF RR MOD II = 0;
+        BEGIN
+        WHILE RR MOD II = 0;
+          RR = RR / II;
+        TT = TT - TT / II;
+        END
+      IF II = 2;
+        II = 1;
+      II = II + 2;
+      END
+    IF RR > 1;
+      TT = TT - TT / RR;
+    TOTIENT = TT;
+    END
+END
+TERM

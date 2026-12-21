@@ -1,0 +1,3 @@
+> ./hailstone_test 
+Most frequent length: 72; 1467 sequences of that length.
+The first such sequence: Hailstone( 444 ).

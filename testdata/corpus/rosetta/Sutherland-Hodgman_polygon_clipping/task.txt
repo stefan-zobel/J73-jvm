@@ -1,0 +1,2 @@
+Sutherland-Hodgman polygon clipping
+https://rosettacode.org/wiki/Sutherland-Hodgman_polygon_clipping

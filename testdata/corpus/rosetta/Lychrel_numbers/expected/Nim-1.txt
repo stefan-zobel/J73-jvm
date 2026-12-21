@@ -1,0 +1,4 @@
+Found 5 candidate seed Lychrel numbers between 1 and 10000.
+These candidate seed Lychrel numbers are: 196 879 1997 7059 9999
+Found 244 candidate related Lychrel numbers between 1 and 10000.
+Palindromic candidate Lychrel numbers between 1 and 10000 are: @[4994, 8778, 9999]

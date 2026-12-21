@@ -1,0 +1,13 @@
+Original array: [21 4 -9 62 -7 107 -62 4 0 -170]
+Cocktail sort : [-170 -62 -9 -7 0 4 4 21 62 107]
+C/Shaker sort : [-170 -62 -9 -7 0 4 4 21 62 107]
+
+Relative speed of the two sorts
+  N    x faster (CSS v CS)
+-----  -------------------
+  1k      1.439
+  2k      1.480
+  4k      1.415
+  8k      1.330
+ 10k      1.326
+ 20k      1.302

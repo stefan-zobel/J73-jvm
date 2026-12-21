@@ -1,0 +1,23 @@
+Enter the expression to parse (or nothing to quit):
+Jim & (Spock xor Bones) | Scotty
+
+Jim  Spock  Bones  Scotty  ((Jim ∧ (Spock ⩛ Bones)) ∨ Scotty)
+-------------------------------------------------------------
+1    1      1      1       1
+1    1      1      0       0
+1    1      0      1       1
+1    1      0      0       1
+1    0      1      1       1
+1    0      1      0       1
+1    0      0      1       1
+1    0      0      0       0
+0    1      1      1       1
+0    1      1      0       0
+0    1      0      1       1
+0    1      0      0       0
+0    0      1      1       1
+0    0      1      0       0
+0    0      0      1       1
+0    0      0      0       0
+
+Enter the expression to parse (or nothing to quit):

@@ -1,0 +1,16 @@
+TYPE ACCOUNT ENCAPSULATION;
+      BEGIN
+      EXPORTS TRANSACT;
+      ITEM SSNO C 12;
+      ITEM BALANCE MONEY:
+      PROC TRANSACT (ACNT, INCR);
+            BEGIN
+            TABLE ACNT ACCOUNT;
+            ITEM INCR MONEY;
+            IF ACNT.BALANCE + INCR < 0.0;
+                  REPORT ('OVERDRAWN');
+            ELSE
+                  ACNT.BALANCE = ACNT.BALANCE +
+                  INCR;
+            END
+      END

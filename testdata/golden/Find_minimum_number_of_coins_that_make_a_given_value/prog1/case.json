@@ -1,0 +1,10 @@
+{
+ "task": "Find minimum number of coins that make a given value",
+ "url": "https://rosettacode.org/wiki/Find_minimum_number_of_coins_that_make_a_given_value",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Find_minimum_number_of_coins_that_make_a_given_value/a68/find-minimum-number-of-coins-that-make-a-given-value",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The loop's WHILE phrase ends it when nothing remains (4.2)"
+}

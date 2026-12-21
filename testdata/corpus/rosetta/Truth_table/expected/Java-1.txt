@@ -1,0 +1,29 @@
+C:\rosettacode> java TruthTable a b c ^^ ^|
+a b c  a b c ^ |
+F F F  F
+F F T  T
+F T F  T
+F T T  F
+T F F  T
+T F T  T
+T T F  T
+T T T  T
+
+C:\rosettacode> java TruthTable Jim Spock Bones ^^ ^& Scotty ^|
+Jim Spock Bones Scotty  Jim Spock Bones ^ & Scotty |
+F   F     F     F       F
+F   F     F     T       T
+F   F     T     F       F
+F   F     T     T       T
+F   T     F     F       F
+F   T     F     T       T
+F   T     T     F       F
+F   T     T     T       T
+T   F     F     F       F
+T   F     F     T       T
+T   F     T     F       T
+T   F     T     T       T
+T   T     F     F       T
+T   T     F     T       T
+T   T     T     F       F
+T   T     T     T       T

@@ -1,0 +1,2 @@
+Globally replace text in several files
+https://rosettacode.org/wiki/Globally_replace_text_in_several_files

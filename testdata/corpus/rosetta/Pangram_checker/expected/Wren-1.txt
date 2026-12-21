@@ -1,0 +1,7 @@
+Are the following pangrams?
+  The quick brown fox jumps over the lazy dog. -> true
+  New job: fix Mr. Gluck's hazy TV, PDQ! -> true
+  Peter Piper picked a peck of pickled peppers. -> false
+  Sphinx of black quartz, judge my vow. -> true
+  Foxy diva Jennifer Lopez wasn’t baking my quiche. -> true
+  Grumpy wizards make a toxic stew for the jovial queen. -> false

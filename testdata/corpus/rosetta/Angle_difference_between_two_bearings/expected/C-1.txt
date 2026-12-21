@@ -1,0 +1,2 @@
+C:\rosettaCode>bearingDiff.exe 29.4803 -88.6381
+Difference between b2(-88.6381) and b1(29.4803) is -118.118400

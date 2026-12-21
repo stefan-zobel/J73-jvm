@@ -1,0 +1,6 @@
+Enter any string:abc
+"abc"
+Enter the number 75000:123
+A number from 75000 to 75000 is expected here - try again
+Enter the number 75000:75000
+75000

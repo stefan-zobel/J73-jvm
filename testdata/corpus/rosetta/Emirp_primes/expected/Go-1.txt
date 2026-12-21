@@ -1,0 +1,20 @@
+$ ./emirp -h
+Usage of ./emirp:
+  -end=18446744073709551615: stop at x<=end
+  -n=18446744073709551615: number of emirps to print
+  -oneline=false: output on a single line
+  -primes=false: generate primes rather than emirps
+  -skip=0: number of emirps to skip
+  -start=0: start at x>=start
+
+$ ./emirp -oneline -n 20 -primes # not asked for, just demonstrating SequenceGen interface
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 
+
+$ ./emirp -oneline -n 20
+13 17 31 37 71 73 79 97 107 113 149 157 167 179 199 311 337 347 359 389 
+
+$ ./emirp -oneline -start 7800 -end 8000
+7817 7841 7867 7879 7901 7927 7949 7951 7963 
+
+$ ./emirp -skip 9999 -n 1
+948349

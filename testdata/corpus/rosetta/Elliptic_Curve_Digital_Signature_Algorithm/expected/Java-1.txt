@@ -1,0 +1,24 @@
+Elliptic curve: y^2 = x^3 + 355x + 671 (mod 1073741789)
+base point G (13693, 10088)
+order(G, E) = 1073807281
+
+key generation
+private key s = 631324603
+public key W = sG (789657939, 162653307)
+
+aligned hash 789abcde
+Signature computation
+one-time u = 978377271
+V = uG (40748926, -184905705)
+signature c, d = 40748926, 938914492
+
+signature verification
+h1, h2 = 903203729, 29256237
+h1G (286322818, -482840260)
+h2W (31139810, 45550525)
++ = (40748926, -184905705)
+c' = 40748926
+Valid
+-----------------
+
+// continues ...

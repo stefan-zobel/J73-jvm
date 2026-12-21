@@ -1,0 +1,10 @@
+statement
+.
+.
+.
+SAMPLE'PROC (IN'ARG : OUT'ARG);
+XX = ZZ + 4 * OUT'ARG;
+statement
+.
+.
+.

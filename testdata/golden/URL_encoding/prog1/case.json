@@ -1,0 +1,10 @@
+{
+ "task": "URL encoding",
+ "url": "https://rosettacode.org/wiki/URL_encoding",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/URL_encoding/a68/url-encoding",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The code of a character is taken from its representation with a bit conversion (7.0), which gives the ASCII code because J73IO uses the character set ASCII"
+}

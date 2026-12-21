@@ -1,0 +1,2 @@
+Inconsummate numbers in base 10
+https://rosettacode.org/wiki/Inconsummate_numbers_in_base_10

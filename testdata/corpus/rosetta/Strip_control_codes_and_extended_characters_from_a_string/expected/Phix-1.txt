@@ -1,0 +1,3 @@
+The full string: "  abc+®def�", Length:11
+No Control Chars: " abc+®def", Length:9
+" and no Extended: " abcdef", Length:7

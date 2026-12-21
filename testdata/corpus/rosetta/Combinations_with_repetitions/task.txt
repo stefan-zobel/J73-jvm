@@ -1,0 +1,2 @@
+Combinations with repetitions
+https://rosettacode.org/wiki/Combinations_with_repetitions

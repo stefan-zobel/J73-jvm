@@ -1,0 +1,2 @@
+Median filter
+https://rosettacode.org/wiki/Median_filter

@@ -1,0 +1,9 @@
+A \ B:
+  Serena
+
+B \ A:
+  Jim
+
+A ^ B:
+  Serena
+  Jim

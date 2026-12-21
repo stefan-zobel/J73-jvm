@@ -1,0 +1,8 @@
+{
+ "task": "Sort using a custom comparator",
+ "url": "https://rosettacode.org/wiki/Sort_using_a_custom_comparator",
+ "name": "sort-using-a-custom-comparator",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.39
+}

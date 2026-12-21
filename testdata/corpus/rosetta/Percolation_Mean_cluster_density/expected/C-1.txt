@@ -1,0 +1,25 @@
+width=15, p=0.5, 23 clusters:
+ A . . . B . C C C C . D . E .
+ A . . B B . . . . . . . . . .
+ A . . . . . F . . G . H . . I
+ . . J J J . . K K . L . M . I
+ . J J . . . K K K K . M M . .
+ . . . . K K . K . K . M . N .
+ O O . K K K . K . . . . N N N
+ . O O . K K K K K . P . N . .
+ Q . . K K . . . K . P . . . .
+ . R . K K . . K K . P . . S .
+ . . K K . . . . K . P . . . K
+ K K K K K . . K K . . T . . K
+ K . K . . . U . K . . T . . .
+ K . K K K K . K K K . T . . .
+ . . K . K . V . K K . . . W .
+
+p=0.5, iter=5:
+    4  0.125000
+   16  0.083594
+   64  0.064453
+  256  0.066864
+ 1024  0.065922
+ 4096  0.065836
+16384  0.065774

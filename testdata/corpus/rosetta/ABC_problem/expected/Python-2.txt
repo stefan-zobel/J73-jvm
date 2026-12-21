@@ -1,0 +1,8 @@
+'' -> []
+'A' -> ['NA']
+'bark' -> ['BO', 'NA', 'RE', 'XK']
+'book' -> None
+'treat' -> ['GT', 'RE', 'ER', 'NA', 'TG']
+'common' -> None
+'SQUAD' -> ['FS', 'DQ', 'HU', 'NA', 'QD']
+'conFUsEd' -> ['CP', 'BO', 'NA', 'FS', 'HU', 'FS', 'RE', 'DQ']

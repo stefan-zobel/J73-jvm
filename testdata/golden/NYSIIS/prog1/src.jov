@@ -1,0 +1,147 @@
+START !COMPOOL ('J73IO');
+PROGRAM NYSIISCODE;
+BEGIN
+  "The New York State Identification and Intelligence System phonetic code. The name is kept
+   in a character item CN with its length RLEN; BYTE as a target replaces characters (6.3.4)."
+  CONSTANT ITEM UPPERS C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  CONSTANT ITEM LOWERS C 26 = 'abcdefghijklmnopqrstuvwxyz';
+  CONSTANT TABLE NAMES (1:34) C 12 =
+    'Bishop', 'Carlson', 'Carr', 'Chapman', 'Franklin', 'Greene', 'Harper', 'Jacobs',
+    'Larson', 'Lawrence', 'Lawson', 'Louis, XVI', 'Lynch', 'Mackenzie', 'Matthews',
+    'McCormack', 'McDaniel', 'McDonald', 'Mclaughlin', 'Morrison', 'O''Banion', 'O''Brien',
+    'Richards', 'Silva', 'Watkins', 'Wheeler', 'Willis', 'brown, sr', 'browne, III',
+    'browne, IV', 'hayes', 'knight', 'mitchell', 'o''daniel';
+  ITEM CN C 20;
+  ITEM RLEN S 15;
+  ITEM NLEN S 15;
+
+  FOR T : 1 BY 1 WHILE T <= 34;
+    BEGIN
+    NLEN = 12;
+    WHILE BYTE(NAMES(T), NLEN - 1, 1) = ' ';
+      NLEN = NLEN - 1;
+    PUTX(SYSOUT, 12 - NLEN);
+    PUTA(SYSOUT, NAMES(T), NLEN);
+    PUTA(SYSOUT, ' -> ', 4);
+    NYSIIS(NAMES(T));
+    PUTA(SYSOUT, CN, RLEN);
+    ENDREC(SYSOUT);
+    END
+
+  PROC NYSIIS(NAME);
+    BEGIN
+    ITEM NAME C 12;
+    ITEM CH C 1;
+    ITEM PC C 1;
+    ITEM CC C 1;
+    ITEM NC C 1;
+    ITEM RP S 15;
+    "Only the letters, in upper case"
+    CN = ' ';
+    RLEN = 0;
+    FOR I : 0 BY 1 WHILE I < 12;
+      BEGIN
+      CH = BYTE(NAME, I, 1);
+      FOR J : 0 BY 1 WHILE J < 26;
+        IF CH = BYTE(UPPERS, J, 1) OR CH = BYTE(LOWERS, J, 1);
+          BEGIN
+          BYTE(CN, RLEN, 1) = BYTE(UPPERS, J, 1);
+          RLEN = RLEN + 1;
+          END
+      END
+    "The first letters"
+    IF STARTS('MAC'); BYTE(CN, 0, 3) = 'MCC';
+    ELSE IF STARTS('KN'); BYTE(CN, 0, 2) = 'NN';
+    ELSE IF STARTS('K'); BYTE(CN, 0, 1) = 'C';
+    ELSE IF STARTS('PH'); BYTE(CN, 0, 2) = 'FF';
+    ELSE IF STARTS('PF'); BYTE(CN, 0, 2) = 'FF';
+    ELSE IF STARTS('SCH'); BYTE(CN, 0, 3) = 'SSS';
+    "The last letters; the length stays, the blank is removed below"
+    IF ENDS2('EE') OR ENDS2('IE');
+      BYTE(CN, RLEN - 2, 2) = 'Y ';
+    ELSE IF ENDS2('DT') OR ENDS2('RT') OR ENDS2('RD') OR ENDS2('NT') OR ENDS2('ND');
+      BYTE(CN, RLEN - 2, 2) = 'D ';
+    "The letters after the first"
+    RP = 1;
+    WHILE RP < RLEN AND BYTE(CN, RP, 1) <> ' ';
+      BEGIN
+      PC = BYTE(CN, RP - 1, 1);
+      CC = BYTE(CN, RP, 1);
+      IF RP < RLEN - 1;
+        NC = BYTE(CN, RP + 1, 1);
+      ELSE
+        NC = '.';
+      IF CC = 'E';
+        BEGIN
+        IF NC = 'V';
+          BYTE(CN, RP, 2) = 'AF';
+        ELSE
+          BYTE(CN, RP, 1) = 'A';
+        END
+      ELSE IF VOWEL(CC); BYTE(CN, RP, 1) = 'A';
+      ELSE IF CC = 'Q'; BYTE(CN, RP, 1) = 'G';
+      ELSE IF CC = 'Z'; BYTE(CN, RP, 1) = 'S';
+      ELSE IF CC = 'M'; BYTE(CN, RP, 1) = 'N';
+      ELSE IF RP < RLEN - 2 AND BYTE(CN, RP, 3) = 'SCH'; BYTE(CN, RP, 3) = 'SSS';
+      ELSE IF CC = 'P' AND NC = 'H'; BYTE(CN, RP, 2) = 'FF';
+      ELSE IF CC = 'K';
+        BEGIN
+        IF NC = 'N';
+          BYTE(CN, RP, 1) = 'N';
+        ELSE
+          BYTE(CN, RP, 1) = 'C';
+        END
+      ELSE IF CC = 'H' AND ((NOT VOWEL(PC)) OR (NOT VOWEL(NC))); BYTE(CN, RP, 1) = PC;
+      ELSE IF CC = 'W' AND VOWEL(PC); BYTE(CN, RP, 1) = PC;
+      IF BYTE(CN, RP, 1) = PC;
+        REMOVE(RP);
+      ELSE
+        RP = RP + 1;
+      END
+    "The end of the code"
+    IF BYTE(CN, RLEN - 1, 1) = ' ';
+      REMOVE(RLEN - 1);
+    IF RLEN >= 1 AND BYTE(CN, RLEN - 1, 1) = 'S';
+      REMOVE(RLEN - 1);
+    IF RLEN >= 2 AND BYTE(CN, RLEN - 2, 2) = 'AY';
+      BEGIN
+      REMOVE(RLEN - 1);
+      BYTE(CN, RLEN - 1, 1) = 'Y';
+      END
+    IF RLEN >= 1 AND BYTE(CN, RLEN - 1, 1) = 'A';
+      REMOVE(RLEN - 1);
+    END
+
+  PROC STARTS(PREFIX) B 1;
+    BEGIN
+    ITEM PREFIX C 3;
+    ITEM PLEN S 15;
+    PLEN = 3;
+    WHILE BYTE(PREFIX, PLEN - 1, 1) = ' ';
+      PLEN = PLEN - 1;
+    STARTS = PLEN <= RLEN AND BYTE(CN, 0, PLEN) = PREFIX;
+    END
+
+  PROC ENDS2(SUFFIX) B 1;
+    BEGIN
+    ITEM SUFFIX C 2;
+    ENDS2 = RLEN >= 2 AND BYTE(CN, RLEN - 2, 2) = SUFFIX;
+    END
+
+  PROC VOWEL(CH) B 1;
+    BEGIN
+    ITEM CH C 1;
+    VOWEL = CH = 'A' OR CH = 'E' OR CH = 'I' OR CH = 'O' OR CH = 'U';
+    END
+
+  "Remove the character at position AT"
+  PROC REMOVE(AT);
+    BEGIN
+    ITEM AT S 15;
+    IF AT < RLEN - 1;
+      BYTE(CN, AT, RLEN - AT - 1) = BYTE(CN, AT + 1, RLEN - AT - 1);
+    BYTE(CN, RLEN - 1, 1) = ' ';
+    RLEN = RLEN - 1;
+    END
+END
+TERM

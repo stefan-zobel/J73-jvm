@@ -1,0 +1,48 @@
+START !COMPOOL ('J73IO');
+PROGRAM REVWORDS;
+BEGIN
+  "Reverse the order of the words of each line: record where each word starts and ends, then
+   write the words from the last to the first, separated by one blank"
+  CONSTANT TABLE LINES (1:10) C 36 =
+    '--------- Ice and Fire ------------ ',
+    ' ',
+    'fire, in end will world the say Some',
+    'ice. in say Some',
+    'desire of tasted I''ve what From',
+    'fire. favor who those with hold I',
+    ' ',
+    '... elided paragraph last ...',
+    ' ',
+    'Frost Robert -----------------------';
+  TABLE STARTS (1:18) S 15;
+  TABLE ENDS (1:18) S 15;
+  ITEM NWORDS S 15;
+  ITEM CUR S 15;
+
+  FOR L : 1 BY 1 WHILE L <= 10;
+    BEGIN
+    NWORDS = 0;
+    CUR = 0;
+    WHILE CUR < 36;
+      BEGIN
+      WHILE CUR < 36 AND BYTE(LINES(L), CUR, 1) = ' ';
+        CUR = CUR + 1;
+      IF CUR < 36;
+        BEGIN
+        NWORDS = NWORDS + 1;
+        STARTS(NWORDS) = CUR;
+        WHILE CUR < 36 AND BYTE(LINES(L), CUR, 1) <> ' ';
+          CUR = CUR + 1;
+        ENDS(NWORDS) = CUR;
+        END
+      END
+    FOR W : NWORDS BY -1 WHILE W >= 1;
+      BEGIN
+      PUTA(SYSOUT, BYTE(LINES(L), STARTS(W), ENDS(W) - STARTS(W)), ENDS(W) - STARTS(W));
+      IF W > 1;
+        PUTX(SYSOUT, 1);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

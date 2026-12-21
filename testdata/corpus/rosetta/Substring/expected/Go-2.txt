@@ -1,0 +1,7 @@
+Index:  01234567
+String: αβγδεζηθ
+Start 2, length 3:    γδε
+Start 2, to end:      γδεζηθ
+All but last:         αβγδεζη
+Start 'δ', length 3:  δεζ
+Start "δε", length 3: δεζ

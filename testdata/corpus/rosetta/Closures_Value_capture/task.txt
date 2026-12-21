@@ -1,0 +1,2 @@
+Closures/Value capture
+https://rosettacode.org/wiki/Closures/Value_capture

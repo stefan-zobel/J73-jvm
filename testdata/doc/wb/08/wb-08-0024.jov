@@ -1,0 +1,10 @@
+START !COMPOOL('TYPEDESCR');
+      COMPOOL DECLS;
+            DEF TABLE ID(1 : 5, 2 : 6);
+                  BEGIN
+                  ITEM NAME LONGSTR;
+                  ITEM BRIBE VALUE;
+                  ITEM GRADE LETTER
+                  END
+            TYPE MAXVAL U 15;
+TERM

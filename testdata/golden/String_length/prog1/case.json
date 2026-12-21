@@ -1,0 +1,10 @@
+{
+ "task": "String length",
+ "url": "https://rosettacode.org/wiki/String_length",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_length/a68/string-length-2",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the second ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The length of the string is its BYTESIZE (6.3.8); the string with bounds -1 to 2 becomes a table of characters with those bounds, measured with LBOUND and UBOUND (6.3.9)"
+}

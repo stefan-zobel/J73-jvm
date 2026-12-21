@@ -1,0 +1,2 @@
+Diversity prediction theorem
+https://rosettacode.org/wiki/Diversity_prediction_theorem

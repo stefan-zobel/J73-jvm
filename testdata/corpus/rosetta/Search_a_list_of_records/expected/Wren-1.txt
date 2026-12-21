@@ -1,0 +1,3 @@
+Index of the first city whose name is 'Dar Es Salaam' is 6.
+First city whose population is less than 5 million is Khartoum-Omdurman.
+The population of the first city whose name begins with 'A' is 4.58.

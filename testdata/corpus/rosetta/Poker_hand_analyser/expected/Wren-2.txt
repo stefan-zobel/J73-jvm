@@ -1,0 +1,15 @@
+🃏 🃂 🂢 🂮 🃍: three-of-a-kind
+🃏 🂵 🃇 🂨 🃉: straight
+🃏 🃂 🂣 🂤 🂥: straight
+🃏 🂳 🃂 🂣 🃃: four-of-a-kind
+🃏 🂷 🃂 🂣 🃃: three-of-a-kind
+🃏 🂷 🃇 🂧 🃗: five-of-a-kind
+🃏 🂻 🂽 🂾 🂱: straight-flush
+🃏 🃔 🃞 🃅 🂪: one-pair
+🃏 🃞 🃗 🃖 🃔: flush
+🃏 🃂 🃟 🂤 🂥: straight
+🃏 🃍 🃟 🂡 🂪: straight
+🃏 🃍 🃟 🃁 🃊: straight-flush
+🃏 🃂 🂢 🃟 🃍: four-of-a-kind
+🃏 🃂 🂢 🃍 🃍: invalid
+🃂 🃞 🃍 🃁 🃊: high-card

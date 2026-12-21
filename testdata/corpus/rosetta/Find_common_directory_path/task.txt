@@ -1,0 +1,2 @@
+Find common directory path
+https://rosettacode.org/wiki/Find_common_directory_path

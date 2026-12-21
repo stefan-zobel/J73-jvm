@@ -1,0 +1,2 @@
+Pascal's triangle/Puzzle
+https://rosettacode.org/wiki/Pascal's_triangle/Puzzle

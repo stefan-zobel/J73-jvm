@@ -1,0 +1,17 @@
+Original:
+UK London
+US New York
+US Birmingham
+UK Birmingham
+
+When sorted by city:
+US Birmingham
+UK Birmingham
+UK London
+US New York
+
+When sorted by county:
+UK London
+UK Birmingham
+US New York
+US Birmingham

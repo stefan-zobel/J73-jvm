@@ -1,0 +1,22 @@
+7108899
+B0YBKJ7
+4065663
+B0YBLH2
+2282765
+B0YBKL9
+5579107
+B0YBKR5
+5852842
+B0YBKT7
+B000300
+:: No data
+:B: Invalid length
+:B0003: Invalid length
+:B000300: Invalid length
+:A00030: Invalid character
+:E00030: Invalid character
+:I00030: Invalid character
+:O00030: Invalid character
+:U00030: Invalid character
+:β00030: Invalid length
+:β0003: Invalid character

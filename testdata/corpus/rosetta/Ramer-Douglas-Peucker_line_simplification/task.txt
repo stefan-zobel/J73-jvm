@@ -1,0 +1,2 @@
+Ramer-Douglas-Peucker line simplification
+https://rosettacode.org/wiki/Ramer-Douglas-Peucker_line_simplification

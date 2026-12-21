@@ -1,0 +1,2 @@
+Largest proper divisor of n
+https://rosettacode.org/wiki/Largest_proper_divisor_of_n

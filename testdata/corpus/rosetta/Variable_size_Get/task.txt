@@ -1,0 +1,2 @@
+Variable size/Get
+https://rosettacode.org/wiki/Variable_size/Get

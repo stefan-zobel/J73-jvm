@@ -1,0 +1,8 @@
+TYPE TEST TABLE W 2;
+      BEGIN
+      ITEM READ B 1 POS (3, 0);
+      ITEM SET B 1 POS (0, 1);
+      END
+TYPE RETEST TABLE
+      LIKE TEST W 2;
+            ITEM GO B 1 POS (10, 1);

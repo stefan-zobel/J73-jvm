@@ -1,0 +1,3 @@
+Delegates.operation(a) = "default implementation"
+Delegates.operation(b) = "default implementation"
+Delegates.operation(c) = "delegate implementation"

@@ -1,0 +1,4 @@
+>: ./RandomNumberDevice
+The random byte is: 9
+>: ./RandomNumberDevice
+The random byte is: 237

@@ -1,0 +1,2 @@
+Loop over multiple arrays simultaneously
+https://rosettacode.org/wiki/Loop_over_multiple_arrays_simultaneously

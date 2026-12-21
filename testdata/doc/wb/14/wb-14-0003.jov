@@ -1,0 +1,17 @@
+ZONE BIGZONE;
+
+      BEGIN
+
+      TABLE SPACE (1 : 1000);
+
+      ITEM ONESPACE U;
+
+      PROC ALLOC (  ) P;
+
+            ...
+
+      PROC DEALLOC ( , ):
+
+            ...
+
+      END

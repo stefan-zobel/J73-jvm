@@ -1,0 +1,8 @@
+{
+ "task": "Twin primes whose sum is square number",
+ "url": "https://rosettacode.org/wiki/Twin_primes_whose_sum_is_square_number",
+ "name": "twin-primes-whose-sum-is-square-number-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

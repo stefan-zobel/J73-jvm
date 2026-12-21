@@ -1,0 +1,36 @@
+[…]
+4471000
+4472000
+4473000
+runtime: goroutine stack exceeds 1000000000-byte limit
+fatal error: stack overflow
+
+runtime stack:
+runtime.throw(0x5413ae)
+	/usr/local/go/src/pkg/runtime/panic.c:520 +0x69
+runtime.newstack()
+	/usr/local/go/src/pkg/runtime/stack.c:770 +0x486
+runtime.morestack()
+	/usr/local/go/src/pkg/runtime/asm_amd64.s:228 +0x61
+
+goroutine 16 [stack growth]:
+main.r(0x444442)
+	[…]/rosetta/stack_size/stack.go:9 fp=0xc2680380c8 sp=0xc2680380c0
+main.r(0x444441)
+	[…]/rosetta/stack_size/stack.go:13 +0xc5 fp=0xc268038140 sp=0xc2680380c8
+main.r(0x444440)
+[…]
+...additional frames elided...
+created by _rt0_go
+	/usr/local/go/src/pkg/runtime/asm_amd64.s:97 +0x120
+
+goroutine 19 [finalizer wait]:
+runtime.park(0x412a20, 0x542ce8, 0x5420a9)
+	/usr/local/go/src/pkg/runtime/proc.c:1369 +0x89
+runtime.parkunlock(0x542ce8, 0x5420a9)
+	/usr/local/go/src/pkg/runtime/proc.c:1385 +0x3b
+runfinq()
+	/usr/local/go/src/pkg/runtime/mgc0.c:2644 +0xcf
+runtime.goexit()
+	/usr/local/go/src/pkg/runtime/proc.c:1445
+exit status 2

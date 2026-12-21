@@ -1,0 +1,25 @@
+- Task 2 acquired semaphore.
+- Task 3 acquired semaphore.
+- Task 4 acquired semaphore.
+- Task 5 acquired semaphore.
+Semaphore count now 0
++ Task 4 released semaphore.
+- Task 6 acquired semaphore.
++ Task 3 released semaphore.
+- Task 7 acquired semaphore.
++ Task 2 released semaphore.
+- Task 8 acquired semaphore.
++ Task 5 released semaphore.
+- Task 9 acquired semaphore.
+Semaphore count now 0
++ Task 9 released semaphore.
+- Task 10 acquired semaphore.
++ Task 8 released semaphore.
+- Task 11 acquired semaphore.
++ Task 7 released semaphore.
++ Task 6 released semaphore.
+Semaphore count now 2
++ Task 11 released semaphore.
++ Task 10 released semaphore.
+Semaphore count now 4
+"done"

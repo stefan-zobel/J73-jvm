@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRINGLENGTH;
+BEGIN
+  "The length of a string from BYTESIZE (6.3.8), and a table of characters with the bounds -1
+   to 2 measured with LBOUND and UBOUND (6.3.9). The integers after the colons are printed as
+   ALGOL 68 prints them, signed in 11 columns; the last line has no record end."
+  ITEM STR C 12 = 'hello, world';
+  TABLE SS (-1:2) C 1 = 'a', 'b', 'c', 'd';
+
+  PUTA(SYSOUT, 'Length of "', 11);
+  PUTA(SYSOUT, STR, 12);
+  PUTA(SYSOUT, '" is +', 6);
+  PUTI(SYSOUT, BYTESIZE(STR), 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'STRINGS can start at -1, in which case LWB must be used:', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 's:', 2);
+  FOR K : LBOUND(SS, 0) BY 1 WHILE K <= UBOUND(SS, 0);
+    PUTA(SYSOUT, SS(K), 1);
+  PUTA(SYSOUT, ', LWB:', 6);
+  SHOW(LBOUND(SS, 0));
+  PUTA(SYSOUT, ', UPB:', 6);
+  SHOW(UBOUND(SS, 0));
+  PUTA(SYSOUT, ', LEN:', 6);
+  SHOW(UBOUND(SS, 0) - LBOUND(SS, 0) + 1);
+
+  "A small integer, signed and right-justified in 11 columns."
+  PROC SHOW(VALUE);
+  BEGIN
+    ITEM VALUE S 15;
+    PUTX(SYSOUT, 9);
+    IF VALUE < 0;
+      PUTA(SYSOUT, '-', 1);
+    ELSE
+      PUTA(SYSOUT, '+', 1);
+    PUTI(SYSOUT, ABS(VALUE), 0);
+  END
+END
+TERM

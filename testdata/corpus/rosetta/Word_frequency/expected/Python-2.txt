@@ -1,0 +1,12 @@
+How many?: 10
+      WORD  COUNT
+       the  41036
+        of  19946
+       and  14940
+         a  14586
+        to  13939
+        in  11204
+        he   9645
+       was   8619
+      that   7922
+        it   6659

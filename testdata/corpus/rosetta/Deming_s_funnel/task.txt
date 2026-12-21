@@ -1,0 +1,2 @@
+Deming's funnel
+https://rosettacode.org/wiki/Deming's_funnel

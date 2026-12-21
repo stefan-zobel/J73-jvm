@@ -1,0 +1,10 @@
+{
+ "task": "Perfect totient numbers",
+ "url": "https://rosettacode.org/wiki/Perfect_totient_numbers",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Perfect_totient_numbers/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, which has no record end. The totient is computed from the prime factors, which gives the values of the CLU program's count of coprime numbers with far less work"
+}

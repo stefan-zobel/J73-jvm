@@ -1,0 +1,26 @@
+Space separated list of contestants: Paddy Maggie
+
+Paddy: Input a wordiff from 'sett': sets
+
+Maggie: Input a wordiff from 'sets': bets
+
+Paddy: Input a wordiff from 'bets': buts
+
+Maggie: Input a wordiff from 'buts': bits
+
+Paddy: Input a wordiff from 'bits': bit
+
+Maggie: Input a wordiff from 'bit': bite
+
+Paddy: Input a wordiff from 'bite': biter
+
+Maggie: Input a wordiff from 'biter': bitter
+
+Paddy: Input a wordiff from 'bitter': sitter
+
+Maggie: Input a wordiff from 'sitter': titter
+
+Paddy: Input a wordiff from 'titter': tutter
+That word is not in my dictionary
+YOU HAVE LOST Paddy!
+Could have used: titfer, witter, tittery, totter, titler, kitter, twitter, tilter, gitter, jitter ...

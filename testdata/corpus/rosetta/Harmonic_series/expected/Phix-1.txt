@@ -1,0 +1,20 @@
+First twenty harmonic numbers as rationals:
+                 1                3/2               11/6              25/12             137/60
+             49/20            363/140            761/280          7129/2520          7381/2520
+       83711/27720        86021/27720     1145993/360360     1171733/360360     1195757/360360
+    2436559/720720  42142223/12252240   14274301/4084080 275295799/77597520  55835135/15519504
+
+One Hundredth:
+14466636279520351160221518043104131447711/2788815009188499086581352357412492142272
+
+(one based) Index of first value:
+  greater than  1:      2 (second term)
+  greater than  2:      4 (fourth term)
+  greater than  3:     11 (eleventh term)
+  greater than  4:     31 (thirty-first term)
+  greater than  5:     83 (eighty-third term)
+  greater than  6:    227 (two hundred and twenty-seventh term)
+  greater than  7:    616 (six hundred and sixteenth term)
+  greater than  8:  1,674 (one thousand, six hundred and seventy-fourth term)
+  greater than  9:  4,550 (four thousand, five hundred and fiftieth term)
+  greater than 10: 12,367 (twelve thousand, three hundred and sixty-seventh term)

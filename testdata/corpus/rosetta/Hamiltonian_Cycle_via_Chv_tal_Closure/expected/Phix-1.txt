@@ -1,0 +1,17 @@
+Original graph degrees:
+ deg(1) = 3
+ deg(2) = 3
+ deg(3) = 4
+ deg(4) = 4
+ deg(5) = 4
+
+After Chvátal closure:
+  1: 2 3 4 5
+  2: 1 3 4 5
+  3: 1 2 4 5
+  4: 1 2 3 5
+  5: 1 2 3 4
+
+Closure is complete => graph is Hamiltonian (by Bondy-Chvátal).
+Found Hamiltonian cycle in original graph:
+1 -> 3 -> 2 -> 4 -> 5 -> 1

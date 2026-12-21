@@ -1,0 +1,2 @@
+Remove lines from a file
+https://rosettacode.org/wiki/Remove_lines_from_a_file

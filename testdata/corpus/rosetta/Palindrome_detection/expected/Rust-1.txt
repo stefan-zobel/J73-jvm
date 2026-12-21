@@ -1,0 +1,9 @@
+'': true
+'a': true
+'ada': true
+'adad': false
+'ingirumimusnocteetconsumimurigni': true
+'人人為我,我為人人': true
+'Я иду с мечем, судия': false
+'아들딸들아': true
+'The quick brown fox': false

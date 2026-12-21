@@ -1,0 +1,16 @@
+Enter rows and columns :3 3
+Randomly Generated Complex Matrix A is :
+        3.000000 + 6.000000i    7.000000 + 5.000000i    3.000000 + 5.000000i
+        6.000000 + 2.000000i    9.000000 + 1.000000i    2.000000 + 7.000000i
+        0.000000 + 9.000000i    3.000000 + 6.000000i    0.000000 + 6.000000i
+
+Transpose of Complex Matrix A is :
+        2.000000 + 6.000000i    1.000000 + 8.000000i    7.000000 + 9.000000i
+        2.000000 + 0.000000i    2.000000 + 3.000000i    7.000000 + 5.000000i
+        9.000000 + 2.000000i    2.000000 + 8.000000i    9.000000 + 7.000000i
+
+Complex Matrix A is not hermitian
+
+Complex Matrix A is not unitary
+
+Complex Matrix A is not normal

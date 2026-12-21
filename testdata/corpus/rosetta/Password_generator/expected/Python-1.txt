@@ -1,0 +1,10 @@
+>>> password_generator(14, 4)
+i&H.j9F$)'V}!o
+w&.U6vaf/HD;sA
+i8Hfyq@&M?g:L6
+j#%JxdbG9@fvX*
+>>> password_generator(8, 4, readable=False)
+A#f5c;(E
+z@C9iIa1
+R{s320IH
+$4FLjCL0

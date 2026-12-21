@@ -1,0 +1,8 @@
+Exited when: i=13, j=53
+Medal awarded: Gold
+Final state: State Two
+
+             4              3 1.33333333333333
+             7              4 1.75000000000000
+            11              7 1.57142857142857
+etc...

@@ -1,0 +1,42 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRIMEDIVCOUNT;
+BEGIN
+  "The numbers up to 100000 whose number of divisors is an odd prime, ten to a line, and their
+   count. The divisor counts come from a sieve over a table of 100000 entries, which exceeds
+   MAXTABLESIZE under the 16-bit profiles (2.1.2.1)."
+  TABLE DIVS (1:100000) S 15;
+  TABLE PRIME (1:200) B 1;
+  ITEM NN S 31;
+  ITEM MM S 31;
+  ITEM BIGGEST S 15 = 0;
+  ITEM COUNT S 15 = 0;
+
+  FOR NN : 1 BY 1 WHILE NN <= 100000;
+    DIVS(NN) = 1;
+  FOR NN : 2 BY 1 WHILE NN <= 100000;
+    FOR MM : NN BY NN WHILE MM <= 100000;
+      DIVS(MM) = DIVS(MM) + 1;
+  FOR NN : 1 BY 1 WHILE NN <= 100000;
+    IF DIVS(NN) > BIGGEST;
+      BIGGEST = DIVS(NN);
+  FOR P : 1 BY 1 WHILE P <= BIGGEST;
+    PRIME(P) = TRUE;
+  PRIME(1) = FALSE;
+  FOR P : 2 BY 1 WHILE P * P <= BIGGEST;
+    FOR C : P * P BY P WHILE C <= BIGGEST;
+      PRIME(C) = FALSE;
+  FOR NN : 1 BY 1 WHILE NN <= 100000;
+    IF DIVS(NN) <> 2 AND PRIME(DIVS(NN));
+      BEGIN
+      PUTI(SYSOUT, NN, 8);
+      COUNT = COUNT + 1;
+      IF COUNT MOD 10 = 0;
+        ENDREC(SYSOUT);
+      END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Found ', 6);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' numbers.', 9);
+  ENDREC(SYSOUT);
+END
+TERM

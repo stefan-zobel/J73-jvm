@@ -1,0 +1,9 @@
+    ITEM   PORTION VALUE
+    salami   3.00  95.00
+       ham   3.60  90.00
+     brawn   2.50  56.00
+   greaves   2.40  45.00
+      welt   3.50  63.38
+
+TOTAL WEIGHT: 15.00
+TOTAL VALUE: 349.38

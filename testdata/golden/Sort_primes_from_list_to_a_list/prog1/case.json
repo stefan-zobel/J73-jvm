@@ -1,0 +1,10 @@
+{
+ "task": "Sort primes from list to a list",
+ "url": "https://rosettacode.org/wiki/Sort_primes_from_list_to_a_list",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sort_primes_from_list_to_a_list/a68/sort-primes-from-list-to-a-list-2",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the second ALGOL 68 solution; reproduces its output byte for byte. The insertion loop relies on the short-circuited AND (5.2)"
+}

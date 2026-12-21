@@ -1,0 +1,12 @@
+i = 2
+i = 3
+i = 4
+i = 5
+j = 1
+j = 2
+j = 3
+starting
+yielding
+resuming
+aborting
+[./Jump_anywhere line 17] in new(_) block argument

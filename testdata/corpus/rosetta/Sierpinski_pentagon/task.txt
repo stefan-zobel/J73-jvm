@@ -1,0 +1,2 @@
+Sierpinski pentagon
+https://rosettacode.org/wiki/Sierpinski_pentagon

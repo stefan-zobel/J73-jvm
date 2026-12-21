@@ -1,0 +1,14 @@
+" Run-time constraint 3.1/C4 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT31C4;
+BEGIN
+  ITEM NN S 15 = 2;
+  COUNT;
+  PROC COUNT RENT;
+    BEGIN
+    NN = NN - 1;
+    IF NN > 0;
+      COUNT;
+    END
+END
+TERM

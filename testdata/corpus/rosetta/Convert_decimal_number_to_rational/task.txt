@@ -1,0 +1,2 @@
+Convert decimal number to rational
+https://rosettacode.org/wiki/Convert_decimal_number_to_rational

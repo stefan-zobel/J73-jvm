@@ -1,0 +1,52 @@
+START !COMPOOL ('J73IO');
+PROGRAM TEMPERATURES;
+BEGIN
+  TYPE DOUBLE F MAXFLOATPRECISION;
+  ITEM KK DOUBLE;
+
+  PUTA(SYSOUT, 'Enter temperature in Kelvin: ', 29);
+  GETF(SYSIN : KK);
+
+  SHOW('K', KELVIN, KK);
+  SHOW('C', CELSIUS, KK);
+  SHOW('F', FAHRENHEIT, KK);
+  SHOW('R', RANKINE, KK);
+
+  "Print the letter of a scale and the temperature KK converted to it."
+  PROC SHOW (LETTER, CONV, KK);
+    BEGIN
+    ITEM LETTER C 1;
+    PROC CONV (TT) DOUBLE;
+      ITEM TT DOUBLE;
+    ITEM KK DOUBLE;
+    PUTA(SYSOUT, LETTER, 1);
+    PUTA(SYSOUT, '  ', 2);
+    PUTF(SYSOUT, CONV(KK), 0, 2);
+    ENDREC(SYSOUT);
+    END
+
+  PROC KELVIN (TT) DOUBLE;
+    BEGIN
+    ITEM TT DOUBLE;
+    KELVIN = TT;
+    END
+
+  PROC CELSIUS (TT) DOUBLE;
+    BEGIN
+    ITEM TT DOUBLE;
+    CELSIUS = TT - 273.15;
+    END
+
+  PROC RANKINE (TT) DOUBLE;
+    BEGIN
+    ITEM TT DOUBLE;
+    RANKINE = TT * 9.0 / 5.0;
+    END
+
+  PROC FAHRENHEIT (TT) DOUBLE;
+    BEGIN
+    ITEM TT DOUBLE;
+    FAHRENHEIT = RANKINE(TT) - 459.67;
+    END
+END
+TERM

@@ -1,0 +1,8 @@
+The defining circles are:
+ - centered at (0.0000, 0.0000) with radius 1.0000
+ - centered at (4.0000, 0.0000) with radius 1.0000
+ - centered at (2.0000, 4.0000) with radius 2.0000
+The internal circle is:
+    centered at (2.0000, 0.8333) with radius 1.1667
+The external circle is:
+    centered at (2.0000, 2.1000) with radius 3.9000

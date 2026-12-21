@@ -1,0 +1,7 @@
+julia> A = [("UK", "London"), ("US", "New York"), ("US", "Birmingham"), ("UK", "Birmingham")];
+julia> sort(A, by=x -> x[2])
+4-element Array{(ASCIIString,ASCIIString),1}:
+ ("US","Birmingham")
+ ("UK","Birmingham")
+ ("UK","London")    
+ ("US","New York") 

@@ -1,0 +1,21 @@
+paddy@paddy-ThinkPad-T61:~$ seq 1 10 > testfile.txt
+paddy@paddy-ThinkPad-T61:~$ ./remove_lines.py testfile.txt 2 4
+paddy@paddy-ThinkPad-T61:~$ cat testfile.txt
+1
+6
+7
+8
+9
+10
+paddy@paddy-ThinkPad-T61:~$ cat testfile.txt.orig
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+paddy@paddy-ThinkPad-T61:~$ 

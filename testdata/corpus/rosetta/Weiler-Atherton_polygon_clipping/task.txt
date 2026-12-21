@@ -1,0 +1,2 @@
+Weiler-Atherton polygon clipping
+https://rosettacode.org/wiki/Weiler-Atherton_polygon_clipping

@@ -1,0 +1,13 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "4.2",
+  "6.3.2",
+  "6.3.11",
+  "6.1"
+ ],
+ "note": "Loops with then-phrases: doubling an integer, NEXT of a status value with an EXIT before the value would leave the type, and a pointer chain; a loop letter is dereferenced as @ (Q), because @ needs a pointer item name or a parenthesized formula (6.1)."
+}

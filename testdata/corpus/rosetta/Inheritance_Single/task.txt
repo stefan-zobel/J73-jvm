@@ -1,0 +1,2 @@
+Inheritance/Single
+https://rosettacode.org/wiki/Inheritance/Single

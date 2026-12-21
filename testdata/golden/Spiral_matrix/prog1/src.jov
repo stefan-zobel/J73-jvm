@@ -1,0 +1,48 @@
+START !COMPOOL ('J73IO');
+PROGRAM SPIRAL;
+BEGIN
+  "Fill a 5 by 5 matrix along a spiral: move on while the next cell is inside and empty, turn
+   right otherwise. AND short-circuits one-bit operands (5.2), so no cell outside is read."
+  CONSTANT ITEM NN S 15 = 5;
+  TABLE GRID (0:4, 0:4) S 15;
+  ITEM DX S 15;
+  ITEM DY S 15;
+  ITEM XX S 15;
+  ITEM YY S 15;
+  ITEM NX S 15;
+  ITEM NY S 15;
+  ITEM SWAP S 15;
+  FOR I : 0 BY 1 WHILE I < NN;
+    FOR J : 0 BY 1 WHILE J < NN;
+      GRID(I, J) = 0;
+  DX = 1;
+  DY = 0;
+  XX = 0;
+  YY = 0;
+  FOR I : 1 BY 1 WHILE I <= NN * NN;
+    BEGIN
+    GRID(XX, YY) = I;
+    NX = XX + DX;
+    NY = YY + DY;
+    IF 0 <= NX AND NX < NN AND 0 <= NY AND NY < NN AND GRID(NX, NY) = 0;
+      BEGIN
+      XX = NX;
+      YY = NY;
+      END
+    ELSE
+      BEGIN
+      SWAP = DX;
+      DX = -DY;
+      DY = SWAP;
+      XX = XX + DX;
+      YY = YY + DY;
+      END
+    END
+  FOR Y : 0 BY 1 WHILE Y < NN;
+    BEGIN
+    FOR X : 0 BY 1 WHILE X < NN;
+      PUTI(SYSOUT, GRID(X, Y), 3);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

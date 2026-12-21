@@ -1,0 +1,17 @@
+$ ./simple_database add item1
+$ ./simple_database add item2
+$ ./simple_database add item3 cat3
+$ ./simple_database add item4 cat3
+$ ./simple_database add item5 cat3
+$ ./simple_database latest
+(name: "item5", date: "2021-04-09 00:31:34", category: "cat3")
+$ ./simple_database latest none
+(name: "item2", date: "2021-04-09 00:31:08", category: "none")
+$ ./simple_database latest cat4
+There are no items for category 'cat4'
+$ ./simple_database all
+(name: "item1", date: "2021-04-09 00:31:03", category: "none")
+(name: "item2", date: "2021-04-09 00:31:08", category: "none")
+(name: "item3", date: "2021-04-09 00:31:19", category: "cat3")
+(name: "item4", date: "2021-04-09 00:31:25", category: "cat3")
+(name: "item5", date: "2021-04-09 00:31:34", category: "cat3")

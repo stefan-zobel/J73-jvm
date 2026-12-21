@@ -1,0 +1,2 @@
+Law of cosines - triples
+https://rosettacode.org/wiki/Law_of_cosines_-_triples

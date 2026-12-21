@@ -1,0 +1,11 @@
+Enter name or press Enter to quit:fred
+No such name, enter a value:35
+Enter name or press Enter to quit:fred
+Already exists, new value[35]:
+Enter name or press Enter to quit:james
+No such name, enter a value:1
+Enter name or press Enter to quit:fred
+Already exists, new value[35]:
+Enter name or press Enter to quit:james
+Already exists, new value[1]:
+Enter name or press Enter to quit:

@@ -1,0 +1,11 @@
+10000 rolls, p1 = 9d4, p2 = 6d6
+p1 wins 57.56% of the time
+
+10000 rolls, p1 = 5d10, p2 = 6d7
+p1 wins 64.28% of the time
+
+1000000 rolls, p1 = 9d4, p2 = 6d6
+p1 wins 57.3563% of the time
+
+1000000 rolls, p1 = 5d10, p2 = 6d7
+p1 wins 64.279% of the time

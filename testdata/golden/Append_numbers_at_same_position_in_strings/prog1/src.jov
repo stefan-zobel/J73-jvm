@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM APPENDNUMBERS;
+BEGIN
+  "Joins the numbers at the same position of three lists by writing their decimal digits one
+   after the other. Instead of joining strings, each number shifts the result left by its own
+   number of decimal digits. The output has a blank after each number and no record end."
+  TABLE LISTS (1:3, 1:9) S 31 = 1, 2, 3, 4, 5, 6, 7, 8, 9,
+                                10, 11, 12, 13, 14, 15, 16, 17, 18,
+                                19, 20, 21, 22, 23, 24, 25, 26, 27;
+  ITEM JOINED S 31;
+  ITEM SCALE S 31;
+
+  FOR I : 1 BY 1 WHILE I <= 9;
+    BEGIN
+    JOINED = 0;
+    FOR J : 1 BY 1 WHILE J <= 3;
+      BEGIN
+      SCALE = 10;
+      WHILE SCALE <= LISTS(J, I);
+        SCALE = SCALE * 10;
+      JOINED = JOINED * SCALE + LISTS(J, I);
+      END
+    PUTI(SYSOUT, JOINED, 0);
+    PUTX(SYSOUT, 1);
+    END
+END
+TERM

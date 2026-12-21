@@ -1,0 +1,47 @@
+Please enter the number of colors to be used in the game (2 - 20):
+20
+Playing with colors ABCDEFGHIJKLMNOPQRST.
+
+Are duplicated colors allowed in the code? (Y/N):
+n
+Duplicated colors not allowed.
+
+Please enter the length of the code (4 - 10):
+10
+Code of length 10.
+
+Please enter the number of guesses allowed (7 - 20):
+20
+20 guesses allowed.
+
+Your guess (1/20)?:
+abcdefghi
+------------------------------
+  1 : ABCDEFGHI  : OOOOOO---
+------------------------------
+<...>
+Your guess (20/20)?:
+ipgecnmhdk
+------------------------------
+  1 : ABCDEFGHI  : OOOOOO---
+  2 : ABCDE      : OOO--
+  3 : ABC        : O--
+  4 : DEBF       : OO--
+  5 : DEAG       : OOO-
+  6 : DEAH       : OOO-
+  7 : DEAGH      : OOOO-
+  8 : DEGHI      : XOOOO
+  9 : JKLMN      : OOO--
+ 10 : JKL        : O--
+ 11 : K          : O
+ 12 : DEGHIK     : XOOOOO
+ 13 : MN         : OO
+ 14 : OPQ        : X--
+ 15 : QRS        : ---
+ 16 : PT         : O-
+ 17 : PEGHIKCMND : XOOOOOOOOO
+ 18 : HKMNICDPEG : OOOOOOOOOO
+ 19 : EGNHKMPDCI : OOOOOOOOOO
+ 20 : IPGECNMHDK : XXXXXXXXOO
+------------------------------
+You lost. Code: IPGECHMNDK

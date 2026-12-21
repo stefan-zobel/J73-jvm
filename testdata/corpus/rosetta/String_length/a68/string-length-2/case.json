@@ -1,0 +1,8 @@
+{
+ "task": "String length",
+ "url": "https://rosettacode.org/wiki/String_length",
+ "name": "string-length-2",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

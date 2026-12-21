@@ -1,0 +1,89 @@
+START !COMPOOL ('J73IO');
+PROGRAM LUDIC;
+BEGIN
+  "The ludic numbers by their sieve: the first number left is ludic, and
+   every number at a multiple of its value after it is removed."
+  CONSTANT ITEM LIMIT S 15 = 22000;
+  TABLE AA (1:LIMIT) S 15;
+  TABLE LUDICS (1:3000) S 15;
+  TABLE ISLUDIC (1:260) B 1;
+  ITEM NLUDIC S 15;
+  ITEM HEAD S 15;
+  ITEM NN S 15;
+  ITEM LL S 15;
+  ITEM KK S 15;
+  ITEM COUNT S 15;
+  ITEM FIRSTTRIPLET B 1;
+  AA(1) = 0;
+  FOR I : 2 BY 1 WHILE I <= LIMIT;
+    AA(I - 1) = I;
+  NN = LIMIT - 1;
+  NLUDIC = 1;
+  LUDICS(1) = 1;
+  HEAD = 1;
+  WHILE HEAD <= NN;
+    BEGIN
+    LL = AA(HEAD);
+    NLUDIC = NLUDIC + 1;
+    LUDICS(NLUDIC) = LL;
+    KK = HEAD;
+    FOR I : HEAD + 1 BY 1 WHILE I <= NN;
+      IF (I - HEAD) MOD LL <> 0;
+        BEGIN
+        AA(KK) = AA(I);
+        KK = KK + 1;
+        END
+    NN = KK - 1;
+    END
+  PUTA(SYSOUT, 'First 25 Ludics: ', 17);
+  SHOW(1, 25);
+  ENDREC(SYSOUT);
+  COUNT = 0;
+  FOR I : 1 BY 1 WHILE I <= NLUDIC;
+    IF LUDICS(I) <= 1000;
+      COUNT = COUNT + 1;
+  PUTA(SYSOUT, 'Ludics up to 1000: ', 19);
+  PUTI(SYSOUT, COUNT, 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, '2000th - 2005th Ludics: ', 24);
+  SHOW(2000, 2005);
+  ENDREC(SYSOUT);
+  FOR X : 1 BY 1 WHILE X <= 260;
+    ISLUDIC(X) = FALSE;
+  FOR I : 1 BY 1 WHILE I <= NLUDIC;
+    IF LUDICS(I) <= 260;
+      ISLUDIC(LUDICS(I)) = TRUE;
+  PUTA(SYSOUT, 'Triplets up to 250: [', 21);
+  FIRSTTRIPLET = TRUE;
+  FOR X : 1 BY 1 WHILE X <= 249;
+    IF ISLUDIC(X) AND ISLUDIC(X + 2) AND ISLUDIC(X + 6) AND X + 6 < 250;
+      BEGIN
+      IF NOT FIRSTTRIPLET;
+        PUTA(SYSOUT, ', ', 2);
+      FIRSTTRIPLET = FALSE;
+      PUTA(SYSOUT, '[', 1);
+      PUTI(SYSOUT, X, 0);
+      PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, X + 2, 0);
+      PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, X + 6, 0);
+      PUTA(SYSOUT, ']', 1);
+      END
+  PUTA(SYSOUT, ']', 1);
+  ENDREC(SYSOUT);
+
+  PROC SHOW (FROM, UPTO);
+    BEGIN
+    ITEM FROM S 15;
+    ITEM UPTO S 15;
+    PUTA(SYSOUT, '[', 1);
+    FOR I : FROM BY 1 WHILE I <= UPTO;
+      BEGIN
+      IF I > FROM;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, LUDICS(I), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    END
+END
+TERM

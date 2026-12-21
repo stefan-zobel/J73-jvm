@@ -1,0 +1,60 @@
+21 is a two player game. The game is played by choosing a number (1, 2, 3) to
+be added to the running total. The game is won by the player whose chosen number
+causes the running total to reach exactly 21. The running total starts at zero.
+
+You can quit the game at any time by typing 'q'.
+Who will play first (you, me)? x
+Please, answer one of: q, you, me.
+Who will play first ('you', 'me')? you
+I choose 1.
+Running total is now 1.
+Your choice (1, 2, 3)? 4
+Please answer one of: q, 1, 2, 3.
+Your choice (1, 2, 3)? 3
+Running total is now 4.
+I choose 1.
+Running total is now 5.
+Your choice (1, 2, 3)? 3
+Running total is now 8.
+I choose 1.
+Running total is now 9.
+Your choice (1, 2, 3)? 3
+Running total is now 12.
+I choose 1.
+Running total is now 13.
+Your choice (1, 2, 3)? 3
+Running total is now 16.
+I choose 1.
+Running total is now 17.
+Your choice (1, 2, 3)? 3
+Running total is now 20.
+I choose 1.
+Running total is now 21.
+Sorry, I win.
+Do you want to play another game (y, n) y
+Who will play first (you, me)? me
+Your choice (1, 2, 3)? 1
+Running total is now 1.
+I choose 2.
+Running total is now 3.
+Your choice (1, 2, 3)? 2
+Running total is now 5.
+I choose 2.
+Running total is now 7.
+Your choice (1, 2, 3)? 2
+Running total is now 9.
+I choose 1.
+Running total is now 10.
+Your choice (1, 2, 3)? 3
+Running total is now 13.
+I choose 3.
+Running total is now 16.
+Your choice (1, 2, 3)? 1
+Running total is now 17.
+I choose 2.
+Running total is now 19.
+Your choice (1, 2)? 2
+Running total is now 21.
+Congratulations, you win.
+Do you want to play another game (y, n) n
+Quitting game.

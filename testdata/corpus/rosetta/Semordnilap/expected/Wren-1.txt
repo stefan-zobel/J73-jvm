@@ -1,0 +1,15 @@
+There are 158 unique semordnilap pairs in the dictionary.
+
+In sorted order, the first five are:
+  able, elba
+  abut, tuba
+  ac, ca
+  ah, ha
+  al, la
+
+and the last five are:
+  saw, was
+  suez, zeus
+  tort, trot
+  tv, vt
+  way, yaw

@@ -1,0 +1,8 @@
+" Run-time constraint 4.9/C1 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT49C1;
+BEGIN
+  ITEM CODE S 15 = 300;
+  STOP CODE;
+END
+TERM

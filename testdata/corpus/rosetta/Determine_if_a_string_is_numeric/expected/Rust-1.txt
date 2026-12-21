@@ -1,0 +1,14 @@
+'142857' can be parsed as i32
+'142857' can be parsed as i64
+'142857' can be parsed as i128
+'142857' can be parsed as f64
+
+'3.14' _cannot_ be parsed as i32
+'3.14' _cannot_ be parsed as i64
+'3.14' _cannot_ be parsed as i128
+'3.14' can be parsed as f64
+
+'not of this earth!' _cannot_ be parsed as i32
+'not of this earth!' _cannot_ be parsed as i64
+'not of this earth!' _cannot_ be parsed as i128
+'not of this earth!' _cannot_ be parsed as f64

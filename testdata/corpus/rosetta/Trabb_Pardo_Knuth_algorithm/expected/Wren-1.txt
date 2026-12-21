@@ -1,0 +1,25 @@
+Please enter 11 numbers:
+  Number 1  : 10
+  Number 2  : -1
+  Number 3  : 1
+  Number 4  : 2
+  Number 5  : 3
+  Number 6  : 4
+  Number 7  : 4.3
+  Number 8  : 4.305
+  Number 9  : 4.303
+  Number 10 : 4.302
+  Number 11 : 4.301
+
+Results:
+  f( 4.301) = 399.886
+  f( 4.302) = overflow
+  f( 4.303) = overflow
+  f( 4.305) = overflow
+  f( 4.300) = 399.609
+  f( 4.000) = 322.000
+  f( 3.000) = 136.732
+  f( 2.000) =  41.414
+  f( 1.000) =   6.000
+  f(-1.000) =  -4.000
+  f(10.000) = overflow

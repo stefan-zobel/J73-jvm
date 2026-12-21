@@ -1,0 +1,5 @@
+Enter the dimensions of the array:
+  First dimension  : 3
+  Second dimension : 4
+
+a[2][3] = 42

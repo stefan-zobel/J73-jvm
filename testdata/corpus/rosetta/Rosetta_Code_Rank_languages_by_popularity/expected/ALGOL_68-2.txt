@@ -1,0 +1,12 @@
+572 languages
+
+rank:   1               (883 entries)  Tcl
+rank:   2               (875 entries)  Racket
+rank:   3               (837 entries)  Python
+rank:   4               (800 entries)  J
+rank:   5               (772 entries)  Ruby
+rank:   6               (763 entries)  Perl 6
+rank:   7               (756 entries)  C
+rank:   8               (742 entries)  Go
+rank:   9               (737 entries)  D
+rank:  10               (707 entries)  Perl

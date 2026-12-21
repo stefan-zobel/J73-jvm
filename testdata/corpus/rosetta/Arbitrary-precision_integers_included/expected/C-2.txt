@@ -1,0 +1,7 @@
+$ make LDLIBS=-lcrypto 5432 
+cc -O2 -pipe    -o 5432 5432.c -lcrypto
+$ time ./5432 
+ First 20 digits: 62060698786608744707
+  Last 20 digits: 92256259918212890625
+Number of digits: 183231
+    0m1.30s real     0m1.30s user     0m0.00s system

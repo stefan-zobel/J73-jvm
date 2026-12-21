@@ -1,0 +1,8 @@
+--- (depth 7) ---
+./pst(print_stack_trace+0x1f)[0x8048683]
+./pst(inner+0xb)[0x80486cd]
+./pst(middle+0x15)[0x80486e4]
+./pst(outer+0x23)[0x8048709]
+./pst(main+0x2d)[0x8048738]
+/lib/i686/libc.so.6(__libc_start_main+0xe5)[0xb7e045c5]
+./pst[0x80485d1]

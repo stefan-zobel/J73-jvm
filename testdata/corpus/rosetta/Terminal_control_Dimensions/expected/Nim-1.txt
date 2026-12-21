@@ -1,0 +1,2 @@
+Terminal width: 80
+Terminal height: 24

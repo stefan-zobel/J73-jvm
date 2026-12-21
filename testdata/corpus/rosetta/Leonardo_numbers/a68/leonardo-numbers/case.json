@@ -1,0 +1,8 @@
+{
+ "task": "Leonardo numbers",
+ "url": "https://rosettacode.org/wiki/Leonardo_numbers",
+ "name": "leonardo-numbers",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

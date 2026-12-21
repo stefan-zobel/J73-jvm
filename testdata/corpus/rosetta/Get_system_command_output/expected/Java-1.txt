@@ -1,0 +1,17 @@
+Output of the command: cmd /c dir 
+
+ Het volume in station C heeft geen naam.
+ Het volumenummer is 10CE-30C3
+
+ Map van C:\projects\SystemCommand
+
+30-06-2014  00:48    <DIR>          .
+30-06-2014  00:48    <DIR>          ..
+30-06-2014  00:48    <DIR>          build
+30-06-2014  00:46             3.624 build.xml
+30-06-2014  00:48    <DIR>          dist
+30-06-2014  00:46                85 manifest.mf
+30-06-2014  00:46    <DIR>          nbproject
+30-06-2014  00:46    <DIR>          src
+               2 bestand(en)            3.709 bytes
+               6 map(pen)  756.833.009.664 bytes beschikbaar

@@ -1,0 +1,1 @@
+dirac_delta(0):inf, dirac_delta(1):0

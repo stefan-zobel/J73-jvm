@@ -1,0 +1,23 @@
+Found 20 clusters in this 15×15 grid
+
+1) A       B   C C   D D D      
+2)       E   F         D   D    
+3)   G       F     D D D D D D  
+4) G G   H   F   I   D D   D   J
+5)   G G   K   L       D       J
+6) G G G G       M       N N    
+7) G G   G G G G   O O O   N    
+8)         G   G     O     N N N
+9) P P P       G G G       N   N
+0) P   P P P   G     Q Q Q     N
+1) P             Q Q Q Q   N   N
+2) P                     N N N N
+3) P P P     R       S       N  
+4) P       R R R   S S     N N  
+5)     R R R       S   T     N  
+
+nrep =  5 p = 0.50 dim = 16 × 16       sim = 0.07500
+nrep =  5 p = 0.50 dim = 64 × 64       sim = 0.07178
+nrep =  5 p = 0.50 dim = 256 × 256     sim = 0.06690
+nrep =  5 p = 0.50 dim = 1024 × 1024   sim = 0.06609
+nrep =  5 p = 0.50 dim = 4096 × 4096   sim = 0.06588

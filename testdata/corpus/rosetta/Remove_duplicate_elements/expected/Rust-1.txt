@@ -1,0 +1,4 @@
+Before removal of duplicates : [0, 0, 1, 1, 2, 3, 2]
+After removal of duplicates : [0, 1, 2, 3]
+Before removal of duplicates : ["ab", "cde", "ab", "xyz", "d", "d", "ab"]
+After removal of duplicates : ["xyz", "d", "ab", "cde"]

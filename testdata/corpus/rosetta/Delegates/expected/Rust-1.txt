@@ -1,0 +1,2 @@
+Default implmementation
+Delegate implementation

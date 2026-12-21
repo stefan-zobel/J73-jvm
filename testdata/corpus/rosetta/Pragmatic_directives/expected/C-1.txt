@@ -1,0 +1,7 @@
+C:\rosettaCode>gcc pragmatic.c
+pragmatic.c:22:2: warning: #warning "Don't you have anything better to do ?"
+pragmatic.c:28:2: warning: #warning "You couldn't afford a 64 bit ?"
+
+C:\rosettaCode>a
+Hi There.
+This is a 32 bit Windows system.

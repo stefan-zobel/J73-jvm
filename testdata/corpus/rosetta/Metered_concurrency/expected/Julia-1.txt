@@ -1,0 +1,10 @@
+Sleeping and running 4 tasks.
+Task 4 waiting for semaphore
+Task 4 has acquired semaphore
+Task 1 waiting for semaphore
+Task 1 has acquired semaphore
+Task 2 waiting for semaphore
+Task 2 has acquired semaphore
+Task 3 waiting for semaphore
+Task 3 has acquired semaphore
+Done.

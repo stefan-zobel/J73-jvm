@@ -1,0 +1,7 @@
+julia> @time ack2(4,1)
+elapsed time: 71.98668457 seconds (96 bytes allocated)
+65533
+
+julia> @time ack3(4,1)
+elapsed time: 0.49337724 seconds (30405308 bytes allocated)
+65533

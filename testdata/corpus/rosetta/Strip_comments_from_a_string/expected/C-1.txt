@@ -1,0 +1,9 @@
+Enter the string :apples, pears # and bananas
+
+The modified string is : apples, pears
+Do you want to repeat (y/n): y
+
+Enter the string :apples, pears ; and bananas
+
+The modified string is : apples, pears
+Do you want to repeat (y/n): n

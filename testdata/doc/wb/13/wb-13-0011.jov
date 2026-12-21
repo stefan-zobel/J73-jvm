@@ -1,0 +1,29 @@
+...
+
+WORK'HOURS'THIS'MONTH = 160;
+
+FOR I : 1 TO NUM'EMP;
+
+      BEGIN
+
+      IF PAY'KIND(I) = V(SALARIED);
+
+            COMPUTEPAY(I) = SALARY'PLUS'BONUS;
+
+      ELSE
+
+      COMPUTEPAY(I) = WAGES'PLUS'OVERTIME;
+
+      PAYCHECK(I) = COMPUTEPAY(I)(WORK'HOURS'THIS'MONTH);
+
+      END
+
+...
+
+PROC SALARY'PLUS'BONUS(HOURS) F;
+
+      subroutine-body
+
+PROC WAGES'PLUS'OVERTIME(HOURS)F;
+
+      subroutine-body

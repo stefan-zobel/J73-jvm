@@ -1,0 +1,24 @@
+How many variables do you want to create (max 5) 3
+
+OK, enter the variable names and their values, below
+  Variable 1
+    Name  : v1
+    Value : 123
+  Variable 2
+    Name  : abc
+    Value : mnop
+  Variable 3
+    Name  : l3
+    Value : 21
+
+Press q to quit
+Which variable do you want to inspect ? L3
+It's value is 21
+
+Which variable do you want to inspect ? MNOP
+Sorry there's no variable of that name, try again
+
+Which variable do you want to inspect ? AbC
+It's value is mnop
+
+Which variable do you want to inspect ? q

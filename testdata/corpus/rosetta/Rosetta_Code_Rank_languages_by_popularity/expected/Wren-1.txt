@@ -1,0 +1,32 @@
+Languages with most tasks completed as at 24 February, 2025:
+
+1    Wren         1690
+1 =  Phix         1690
+3    Julia        1665
+4    Raku         1641
+5    FreeBASIC    1596
+6    Nim          1595
+7    Python       1587
+8    Perl         1577
+9    Go           1552
+10   Java         1486
+11   J            1413
+12   C++          1393
+13   C            1308
+14   Ruby         1241
+15   Mathematica  1228
+16   Jq           1205
+17   Haskell      1180
+18   REXX         1164
+19   Kotlin       1154
+20   Racket       1100
+21   ALGOL 68     1075
+22   Sidef        1070
+23   Rust         1031
+24   11l          1016
+25   Ada          1012
+26   Zkl          1011
+27   Factor       1001
+28   C sharp       999
+29   D             991
+30   Tcl           983

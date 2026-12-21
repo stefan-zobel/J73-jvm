@@ -1,0 +1,29 @@
+START !COMPOOL ('J73IO');
+PROGRAM MOSAIC;
+BEGIN
+  "Mosaic matrices of sizes 10 and 11: a 1 in the top left corner, alternating with a dot along
+   rows and columns."
+  DRAW(10);
+  ENDREC(SYSOUT);
+  DRAW(11);
+
+  PROC DRAW(SIZE);
+  BEGIN
+    ITEM SIZE S 15;
+    ITEM ONE B 1;
+    FOR I : 1 BY 1 WHILE I <= SIZE;
+      BEGIN
+      ONE = I MOD 2 = 1;
+      FOR J : 1 BY 1 WHILE J <= SIZE;
+        BEGIN
+        IF ONE;
+          PUTA(SYSOUT, ' 1', 2);
+        ELSE
+          PUTA(SYSOUT, ' .', 2);
+        ONE = NOT ONE;
+        END
+      ENDREC(SYSOUT);
+      END
+  END
+END
+TERM

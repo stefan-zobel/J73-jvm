@@ -1,0 +1,78 @@
+START !COMPOOL ('J73IO');
+PROGRAM CURZON;
+BEGIN
+  "N is a generalized Curzon number to base K if K**N + 1 is divisible by
+   K N + 1, that is, if K**N mod (K N + 1) is K N. MULMOD splits one factor,
+   as the CLU solution does, so that no product exceeds 31 bits."
+  ITEM COUNT S 31;
+  ITEM NN S 31;
+  ITEM MM S 31;
+  FOR K : 2 BY 2 WHILE K <= 10;
+    BEGIN
+    PUTA(SYSOUT, 'Generalised Curzon numbers with base', 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, K, 0);
+    PUTA(SYSOUT, ':', 1);
+    ENDREC(SYSOUT);
+    COUNT = 0;
+    NN = 0;
+    WHILE COUNT < 1000;
+      BEGIN
+      NN = NN + 1;
+      MM = K * NN + 1;
+      IF POWMOD(K, NN, MM) = MM - 1;
+        BEGIN
+        COUNT = COUNT + 1;
+        IF COUNT <= 50;
+          BEGIN
+          PUTI(SYSOUT, NN, 4);
+          IF COUNT MOD 10 = 0;
+            ENDREC(SYSOUT);
+          ELSE
+            PUTX(SYSOUT, 1);
+          END
+        END
+      END
+    PUTA(SYSOUT, '1,000th Generalised Curzon number with base', 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, K, 0);
+    PUTA(SYSOUT, ': ', 2);
+    PUTI(SYSOUT, NN, 0);
+    ENDREC(SYSOUT);
+    IF K < 10;
+      ENDREC(SYSOUT);
+    END
+
+  "AA * BB mod MM for 0 <= AA, BB < MM < 2**22, without overflow in 31 bits"
+  PROC MULMOD (AA, BB, MM) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM MM S 31;
+    ITEM HIGH S 31;
+    HIGH = (AA * (BB / 1024)) MOD MM;
+    MULMOD = (HIGH * 1024 + AA * (BB MOD 1024)) MOD MM;
+    END
+
+  PROC POWMOD (BASE, EXPO, MM) S 31;
+    BEGIN
+    ITEM BASE S 31;
+    ITEM EXPO S 31;
+    ITEM MM S 31;
+    ITEM RR S 31;
+    ITEM BB S 31;
+    ITEM EE S 31;
+    RR = 1 MOD MM;
+    BB = BASE MOD MM;
+    EE = EXPO;
+    WHILE EE > 0;
+      BEGIN
+      IF EE MOD 2 = 1;
+        RR = MULMOD(RR, BB, MM);
+      BB = MULMOD(BB, BB, MM);
+      EE = EE / 2;
+      END
+    POWMOD = RR;
+    END
+END
+TERM

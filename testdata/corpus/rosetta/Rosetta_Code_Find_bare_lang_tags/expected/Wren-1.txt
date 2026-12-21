@@ -1,0 +1,4 @@
+5 bare language tags:
+  2 in C           [example2.txt, example3.txt]
+  1 in Perl        [example.txt]
+  2 in No language [example.txt, example3.txt]

@@ -1,0 +1,9 @@
+Please choose a number between 1 and 20 but don't tell me what it is yet
+
+My guess is 10
+Is this higher/lower than or equal to your chosen number h/l/e : l
+My guess is 15
+Is this higher/lower than or equal to your chosen number h/l/e : h
+My guess is 12
+Is this higher/lower than or equal to your chosen number h/l/e : e
+Good, thanks for playing the game with me!

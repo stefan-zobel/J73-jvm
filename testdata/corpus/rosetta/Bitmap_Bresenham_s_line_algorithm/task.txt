@@ -1,0 +1,2 @@
+Bitmap/Bresenham's line algorithm
+https://rosettacode.org/wiki/Bitmap/Bresenham's_line_algorithm

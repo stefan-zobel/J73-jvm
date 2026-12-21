@@ -1,0 +1,7 @@
+      PROC POP (: VAL);
+            BEGIN
+            ITEM VAL U;
+            VAL = VALUE (TOP);
+            TOP = TOP - 1;
+            END
+      END

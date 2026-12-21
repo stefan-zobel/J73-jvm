@@ -1,0 +1,11 @@
+TYPE INVENTORY
+   BLOCK
+      BEGIN
+      ITEM MAXSIZE U;
+      TABLE PARTS (49);
+         BEGIN
+         ITEM ID C 10;
+         ITEM COUNT U;
+         END
+      ITEM FLAG B;
+      END

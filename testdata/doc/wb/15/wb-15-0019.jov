@@ -1,0 +1,21 @@
+PROC BUILDCHART;
+
+       BEGIN
+
+       ITEM TALLY U 10, 0 : 1000;
+
+       ...
+
+       HANDLER
+
+              (ZERODIVIDE):  BEGIN
+
+                             TALLY = TALLY + 1;
+
+                             HANDLER
+
+                                (RANGEERROR): ERRTALLY = TRUE;
+
+                             END
+
+END

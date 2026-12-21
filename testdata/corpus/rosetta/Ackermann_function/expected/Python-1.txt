@@ -1,0 +1,18 @@
+In [26]: %time a_4_2 = ack_ix(4, 2)
+Wall time: 0 ns
+
+In [27]: # How big is the answer?
+
+In [28]: float(a_4_2)
+Traceback (most recent call last):
+
+  File "<ipython-input-28-af4ad951eff8>", line 1, in <module>
+    float(a_4_2)
+
+OverflowError: int too large to convert to float
+
+
+In [29]: # How many decimal digits in the answer?
+
+In [30]: len(str(a_4_2))
+Out[30]: 19729

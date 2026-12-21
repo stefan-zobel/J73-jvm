@@ -1,0 +1,4 @@
+The original phrase as given:  rosetta code phrase reversal
+1. Reverse the entire phrase:  lasrever esarhp edoc attesor
+2. Reverse words, same order:  attesor edoc esarhp lasrever
+3. Reverse order, same words:  reversal phrase code rosetta

@@ -1,0 +1,17 @@
+List: [6 81 243 14 25 49 123 69 11]
+Two smallest: 6 + 11 = 17
+List: [81 243 14 25 49 123 69 17]
+Two smallest: 14 + 17 = 31
+List: [81 243 25 49 123 69 31]
+Two smallest: 25 + 31 = 56
+List: [81 243 49 123 69 56]
+Two smallest: 49 + 56 = 105
+List: [81 243 123 69 105]
+Two smallest: 69 + 81 = 150
+List: [243 123 105 150]
+Two smallest: 105 + 123 = 228
+List: [243 150 228]
+Two smallest: 150 + 228 = 378
+List: [243 378]
+Two smallest: 243 + 378 = 621
+Last item is 621.

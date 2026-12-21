@@ -1,0 +1,4 @@
+[a, a, a] are all equal : true
+[a, b, c] are ascending : true
+[a, a, b] are all equal : false
+[a, d, c] are ascending : false

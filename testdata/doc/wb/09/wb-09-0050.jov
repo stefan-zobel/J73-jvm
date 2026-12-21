@@ -1,0 +1,14 @@
+TWO'WORD = TRUE;
+FOR IX ; 0 WHILE IX < 99;
+      IF TWO'WORD;
+            BEGIN
+            TWO'WORD = FALSE;
+            A2 (IX) = A2 (IX) + 1;
+            IX = IX + 2;
+            END
+      ELSE
+            BEGIN
+            TWO'WORD = TRUE;
+            B3 (IX) = B3 (IX) + 1;
+            IX = IX + 3;
+            END

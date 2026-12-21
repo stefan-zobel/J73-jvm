@@ -1,0 +1,4 @@
+TABLE TT(9) T 3;
+  BEGIN
+  ITEM AA U 5;
+  END

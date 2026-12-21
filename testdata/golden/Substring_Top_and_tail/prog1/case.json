@@ -1,0 +1,10 @@
+{
+ "task": "Substring/Top and tail",
+ "url": "https://rosettacode.org/wiki/Substring/Top_and_tail",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Substring_Top_and_tail/a68/substring-top-and-tail",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The substrings are BYTE results printed to their length (6.3.4)"
+}

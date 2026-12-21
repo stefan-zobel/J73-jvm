@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM MAGICDOUBLY;
+BEGIN
+  "Magic squares of doubly even order N: the cells are numbered 1 to N*N row by row; where the
+   4 by 4 pattern, scaled to N, has a 1 the number stays, elsewhere it is replaced by N*N + 1
+   minus the number"
+  TABLE PATTERN (1:4, 1:4) U 1 = 1, 0, 0, 1,   0, 1, 1, 0,   0, 1, 1, 0,   1, 0, 0, 1;
+  ITEM WIDTH S 15;
+  ITEM VV S 15;
+  ITEM MM S 15;
+  ITEM CELL S 15;
+
+  FOR N : 8 BY 4 WHILE N <= 12;
+    BEGIN
+    WIDTH = 1;
+    VV = N * N;
+    VV = VV / 10;
+    WHILE VV > 0;
+      BEGIN
+      WIDTH = WIDTH + 1;
+      VV = VV / 10;
+      END
+    MM = N / 4;
+    PUTA(SYSOUT, 'magic square -- n = ', 20);
+    PUTI(SYSOUT, N, 0);
+    ENDREC(SYSOUT);
+    CELL = 0;
+    FOR R : 1 BY 1 WHILE R <= N;
+      BEGIN
+      FOR C : 1 BY 1 WHILE C <= N;
+        BEGIN
+        PUTX(SYSOUT, 1);
+        IF PATTERN((R - 1) / MM + 1, (C - 1) / MM + 1) = 1;
+          PUTI(SYSOUT, CELL + 1, WIDTH);
+        ELSE
+          PUTI(SYSOUT, N * N - CELL, WIDTH);
+        CELL = CELL + 1;
+        END
+      ENDREC(SYSOUT);
+      END
+    PUTA(SYSOUT, 'magic constant = ', 17);
+    PUTI(SYSOUT, (N * N + 1) * N / 2, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

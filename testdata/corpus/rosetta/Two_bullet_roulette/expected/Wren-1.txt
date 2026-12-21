@@ -1,0 +1,4 @@
+load, spin, load, spin, fire, spin, fire produces 55.500% deaths.
+load, spin, load, spin, fire, fire       produces 58.162% deaths.
+load, load, spin, fire, spin, fire       produces 55.512% deaths.
+load, load, spin, fire, fire             produces 50.013% deaths.

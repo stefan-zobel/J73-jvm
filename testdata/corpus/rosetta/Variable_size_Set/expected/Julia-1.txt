@@ -1,0 +1,12 @@
+For type   Bool size is 1 8-bit bytes, or  8 bits.
+For type   Char size is 4 8-bit bytes, or 32 bits.
+For type   Int8 size is 1 8-bit bytes, or  8 bits.
+For type  UInt8 size is 1 8-bit bytes, or  8 bits.
+For type  Int16 size is 2 8-bit bytes, or 16 bits.
+For type UInt16 size is 2 8-bit bytes, or 16 bits.
+For type  Int32 size is 4 8-bit bytes, or 32 bits.
+For type UInt32 size is 4 8-bit bytes, or 32 bits.
+For type  Int64 size is 8 8-bit bytes, or 64 bits.
+For type UInt64 size is 8 8-bit bytes, or 64 bits.
+
+For the 24-bit user defined type MyInt24, size is 3 bytes.

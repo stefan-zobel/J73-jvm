@@ -1,0 +1,7 @@
+./a.out madlibs.txt 
+Enter value for field <name>: John    
+Enter value for field <he or she>: he
+Enter value for field <noun>: Flamingo
+
+John went for a walk in the park. he
+found a Flamingo. John decided to take it home.

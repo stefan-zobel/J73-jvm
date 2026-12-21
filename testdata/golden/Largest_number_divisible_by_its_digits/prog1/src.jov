@@ -1,0 +1,91 @@
+START !COMPOOL ('J73IO');
+PROGRAM LYNCHBEL;
+BEGIN
+  "The largest number with distinct nonzero digits that is divisible by each
+   of its digits, in base 10 and base 16: a depth-first search from the
+   largest digits down, keeping the remainder modulo the lcm of the digits
+   1 to BASE - 1, so that no number grows beyond 31 bits."
+  CONSTANT ITEM DIGITCHARS C 16 = '0123456789abcdef';
+  TABLE DIGITS (1:15) S 15;
+  TABLE USED (1:15) B 1;
+  TABLE REMS (0:16) S 31;
+  PUTA(SYSOUT, 'The largest decimal Lynch-Bell number is ', 41);
+  LARGEST(10);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The largest hexadecimal Lynch-Bell number is ', 45);
+  LARGEST(16);
+  ENDREC(SYSOUT);
+
+  PROC GCD (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM XX S 31;
+    ITEM YY S 31;
+    ITEM TT S 31;
+    XX = AA;
+    YY = BB;
+    WHILE YY <> 0;
+      BEGIN
+      TT = XX MOD YY;
+      XX = YY;
+      YY = TT;
+      END
+    GCD = XX;
+    END
+
+  "Places a digit at position PLACE of an NN-digit number; TRUE when all
+   positions are filled and every digit divides the number"
+  PROC TRY REC (BASE, MM, PLACE, NN) B 1;
+    BEGIN
+    ITEM BASE S 15;
+    ITEM MM S 31;
+    ITEM PLACE S 15;
+    ITEM NN S 15;
+    TRY = FALSE;
+    IF PLACE > NN;
+      BEGIN
+      FOR I : 1 BY 1 WHILE I <= NN;
+        IF REMS(NN) MOD DIGITS(I) <> 0;
+          RETURN;
+      TRY = TRUE;
+      RETURN;
+      END
+    FOR D : BASE - 1 BY -1 WHILE D >= 1;
+      IF NOT USED(D);
+        BEGIN
+        USED(D) = TRUE;
+        DIGITS(PLACE) = D;
+        REMS(PLACE) = (REMS(PLACE - 1) * BASE + D) MOD MM;
+        IF TRY(BASE, MM, PLACE + 1, NN);
+          BEGIN
+          TRY = TRUE;
+          RETURN;
+          END
+        USED(D) = FALSE;
+        END
+    END
+
+  "Writes the largest Lynch-Bell number in base BASE"
+  PROC LARGEST (BASE);
+    BEGIN
+    ITEM BASE S 15;
+    ITEM MM S 31;
+    MM = 1;
+    FOR D : 2 BY 1 WHILE D <= BASE - 1;
+      MM = MM / GCD(MM, D) * D;
+    FOR N : BASE - 1 BY -1 WHILE N >= 1;
+      BEGIN
+      FOR D : 1 BY 1 WHILE D <= BASE - 1;
+        USED(D) = FALSE;
+      REMS(0) = 0;
+      IF TRY(BASE, MM, 1, N);
+        BEGIN
+        FOR I : 1 BY 1 WHILE I <= N;
+          PUTA(SYSOUT, BYTE(DIGITCHARS, DIGITS(I), 1), 1);
+        RETURN;
+        END
+      END
+    END
+END
+TERM

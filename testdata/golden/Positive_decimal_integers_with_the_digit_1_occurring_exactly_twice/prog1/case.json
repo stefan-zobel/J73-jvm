@@ -1,0 +1,10 @@
+{
+ "task": "Positive decimal integers with the digit 1 occurring exactly twice",
+ "url": "https://rosettacode.org/wiki/Positive_decimal_integers_with_the_digit_1_occurring_exactly_twice",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Positive_decimal_integers_with_the_digit_1_occurring_exactly_twice/a68/positive-decimal-integers-with-the-digit-1-occurring-exactly-twice",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end"
+}

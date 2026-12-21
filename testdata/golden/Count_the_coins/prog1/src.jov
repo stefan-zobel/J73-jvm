@@ -1,0 +1,38 @@
+START !COMPOOL ('J73IO');
+PROGRAM COUNTCOINS;
+BEGIN
+  "The number of ways to make 100 cents from coins of 25, 10, 5 and 1, by the naive recursion of
+   the ALGOL 68 solution: the denominations from FIRST on are the slice of the table that the
+   ALGOL 68 program passes. The result prints as ALGOL 68 prints an integer, signed in 11
+   columns."
+  TABLE DENOMS (1:4) S 15 = 25, 10, 5, 1;
+
+  PUTX(SYSOUT, 7);
+  PUTA(SYSOUT, '+', 1);
+  PUTI(SYSOUT, WAYS(1, 100), 0);
+  ENDREC(SYSOUT);
+
+  PROC WAYS REC (START0, AMOUNT) S 15;
+  BEGIN
+    ITEM START0 S 15;
+    ITEM AMOUNT S 15;
+    ITEM SUM S 15;
+    IF AMOUNT = 0;
+      WAYS = 1;
+    ELSE IF START0 > 4;
+      WAYS = 0;
+    ELSE IF START0 = 4;
+      IF AMOUNT MOD DENOMS(START0) = 0;
+        WAYS = 1;
+      ELSE
+        WAYS = 0;
+    ELSE
+      BEGIN
+      SUM = 0;
+      FOR I : 0 BY DENOMS(START0) WHILE I <= AMOUNT;
+        SUM = SUM + WAYS(START0 + 1, AMOUNT - I);
+      WAYS = SUM;
+      END
+  END
+END
+TERM

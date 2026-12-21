@@ -1,0 +1,11 @@
+Number of solutions: 1
+
+Number  Color    Person      Pet     Drink    Cigarettes
+——————  ——————   —————————   —————   ——————   ———————————
+  1     Yellow   Norwegian   Cats    Water    Dunhill    
+  2     Blue     Dane        Horse   Tea      Blend      
+  3     Red      English     Birds   Milk     Pall Mall  
+  4     Green    German      Zebra   Coffee   Prince     
+  5     White    Swede       Dog     Beer     Blue Master
+
+The German owns the zebra.

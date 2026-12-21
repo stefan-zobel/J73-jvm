@@ -1,0 +1,11 @@
+Results from 100000 trials with 10 prisoners:
+
+  strategy = random   pardoned = 99     relative frequency =  0.10%
+
+  strategy = optimal  pardoned = 31205  relative frequency = 31.20%
+
+Results from 100000 trials with 100 prisoners:
+
+  strategy = random   pardoned = 0      relative frequency =  0.00%
+
+  strategy = optimal  pardoned = 31154  relative frequency = 31.15%

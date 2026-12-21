@@ -1,0 +1,10 @@
+{
+ "task": "Binary coded decimal",
+ "url": "https://rosettacode.org/wiki/Binary_coded_decimal",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Binary_coded_decimal/a68/binary-coded-decimal",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The ALGOL 68 operators become procedures with output parameters (ADD is REC, as it calls itself for the tens complement); the two digits of a value are selected with BIT from its eight-bit representation"
+}

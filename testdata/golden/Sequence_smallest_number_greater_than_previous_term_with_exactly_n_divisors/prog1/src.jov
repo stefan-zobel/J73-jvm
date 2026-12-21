@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM DIVISORSEQUENCE;
+BEGIN
+  "The first 15 terms of the sequence whose n-th term is the smallest number after the term
+   before with exactly n divisors. The output has no record end."
+  ITEM NEXTTERM S 15 = 1;
+  ITEM NUMBER S 15 = 0;
+
+  PUTA(SYSOUT, 'The first 15 terms of the sequence are:', 0);
+  WHILE NEXTTERM <= 15;
+    BEGIN
+    NUMBER = NUMBER + 1;
+    IF NEXTTERM = DIVISORS(NUMBER);
+      BEGIN
+      PUTX(SYSOUT, 1);
+      PUTI(SYSOUT, NUMBER, 0);
+      NEXTTERM = NEXTTERM + 1;
+      END
+    END
+
+  PROC DIVISORS(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM COUNT S 15;
+    ITEM ROOT S 15;
+    COUNT = 0;
+    ROOT = 1;
+    WHILE ROOT * ROOT < VALUE;
+      BEGIN
+      IF VALUE MOD ROOT = 0;
+        COUNT = COUNT + 2;
+      ROOT = ROOT + 1;
+      END
+    IF ROOT * ROOT = VALUE;
+      COUNT = COUNT + 1;
+    DIVISORS = COUNT;
+  END
+END
+TERM

@@ -1,0 +1,2 @@
+Rock-paper-scissors
+https://rosettacode.org/wiki/Rock-paper-scissors

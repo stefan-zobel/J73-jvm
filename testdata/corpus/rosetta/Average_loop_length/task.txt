@@ -1,0 +1,2 @@
+Average loop length
+https://rosettacode.org/wiki/Average_loop_length

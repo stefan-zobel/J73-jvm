@@ -1,0 +1,2 @@
+Exception in thread "main" java.lang.AssertionError: valueA is not 42
+   at Example.main(Example.java:5)

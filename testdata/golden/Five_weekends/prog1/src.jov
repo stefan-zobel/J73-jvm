@@ -1,0 +1,64 @@
+START !COMPOOL ('J73IO');
+PROGRAM FIVEWEEKENDS;
+BEGIN
+  "A month of 31 days that starts on a Friday has five weekends. Zeller's congruence gives the
+   weekday as 0 for Saturday up to 6 for Friday, the representations of WEEKDAY (2.1.1.6);
+   January counts as month 13 of the year before."
+  TYPE WEEKDAY STATUS (V(SATURDAY), V(SUNDAY), V(MONDAY), V(TUESDAY), V(WEDNESDAY),
+                       V(THURSDAY), V(FRIDAY));
+  CONSTANT TABLE MONTHN (1:7) S 15 = 13, 3, 5, 7, 8, 10, 12;
+  CONSTANT TABLE MONTHNAME (1:7) C 3 = 'Jan', 'Mar', 'May', 'Jul', 'Aug', 'Oct', 'Dec';
+  ITEM NFIVES S 15;
+  ITEM NOT5 S 15;
+  ITEM NONE B 1;
+  ITEM YY S 15;
+  ITEM YEAR S 15;
+
+  NFIVES = 0;
+  NOT5 = 0;
+  FOR YEAR : 1900 BY 1 WHILE YEAR <= 2100;
+    BEGIN
+    IF YEAR = 1905;
+      BEGIN
+      PUTA(SYSOUT, '...', 3);
+      ENDREC(SYSOUT);
+      END
+    NONE = TRUE;
+    FOR M : 1 BY 1 WHILE M <= 7;
+      BEGIN
+      YY = YEAR;
+      IF MONTHN(M) = 13;
+        YY = YEAR - 1;
+      IF DAYOFWEEK(1, MONTHN(M), YY) = V(FRIDAY);
+        BEGIN
+        IF YEAR < 1905 OR YEAR > 2096;
+          BEGIN
+          PUTA(SYSOUT, MONTHNAME(M), 3);
+          PUTI(SYSOUT, YEAR, 5);
+          ENDREC(SYSOUT);
+          END
+        NFIVES = NFIVES + 1;
+        NONE = FALSE;
+        END
+      END
+    IF NONE;
+      NOT5 = NOT5 + 1;
+    END
+  PUTA(SYSOUT, 'Number of months with five weekends between 1900 and 2100 = ', 60);
+  PUTI(SYSOUT, NFIVES, 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Number of years between 1900 and 2100 with no five weekend months = ', 68);
+  PUTI(SYSOUT, NOT5, 0);
+  ENDREC(SYSOUT);
+
+  PROC DAYOFWEEK(DD, MM, YY) WEEKDAY;
+    BEGIN
+    ITEM DD S 15;
+    ITEM MM S 15;
+    ITEM YY S 15;
+    DAYOFWEEK = NEXT(V(SATURDAY),
+                     (DD + (MM + 1) * 26 / 10 + YY MOD 100 + YY MOD 100 / 4 + YY / 100 / 4
+                      + 5 * (YY / 100)) MOD 7);
+    END
+END
+TERM

@@ -1,0 +1,2 @@
+Ways to make change for $1 using 4 coins     = 242
+Ways to make change for $1,000 using 6 coins = 13,398,445,413,854,501

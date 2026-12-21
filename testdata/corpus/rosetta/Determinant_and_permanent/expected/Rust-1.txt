@@ -1,0 +1,6 @@
+Determinant of m1: -2
+Permanent of m1: 10
+Determinant of m2: 0
+Permanent of m2: 29556
+Determinant of m3: 0
+Permanent of m3: 6778800

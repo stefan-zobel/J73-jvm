@@ -1,0 +1,3 @@
+Type of Mammal[a whale, a wolf] is Array{Mammal,1}
+Habitat of a whale: ocean
+Habitat of a wolf: planet Earth

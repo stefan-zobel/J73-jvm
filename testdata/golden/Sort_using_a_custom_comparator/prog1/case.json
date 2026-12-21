@@ -1,0 +1,10 @@
+{
+ "task": "Sort using a custom comparator",
+ "url": "https://rosettacode.org/wiki/Sort_using_a_custom_comparator",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Sort_using_a_custom_comparator/a68/sort-using-a-custom-comparator",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The comparison is a function parameter of the REC quicksort; the table is a formal output table with a * dimension"
+}

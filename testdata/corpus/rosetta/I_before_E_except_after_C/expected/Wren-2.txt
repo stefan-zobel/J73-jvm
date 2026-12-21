@@ -1,0 +1,17 @@
+The following words fall into more than one category
+and so are counted more than their frequency:
+  societies
+
+Checking plausability of "i before e except after c":
+  Cases for      : 8192
+  Cases against  : 4826
+  Ratio for/agst : 1.70
+  Plausible      : no
+
+Checking plausability of "e before i when preceded by c":
+  Cases for      : 327
+  Cases against  : 994
+  Ratio for/agst : 0.33
+  Plausible      : no
+
+Plausible overall: no

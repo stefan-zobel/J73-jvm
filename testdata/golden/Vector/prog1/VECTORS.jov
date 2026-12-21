@@ -1,0 +1,34 @@
+START COMPOOL VECTORS;
+  "Two-dimensional vectors as a table type with one entry per coordinate, and their operations,
+   which the procedure module VECOPS.jov defines (2.2, 2.5). A table is passed as a whole to a
+   formal table of the same type (3.3)."
+  TYPE PAIR TABLE (0:1) F;
+
+  REF PROC VADD(LEFT, RIGHT : SUM);
+    BEGIN
+    TABLE LEFT PAIR;
+    TABLE RIGHT PAIR;
+    TABLE SUM PAIR;
+    END
+
+  REF PROC VSUB(LEFT, RIGHT : DIFFERENCE);
+    BEGIN
+    TABLE LEFT PAIR;
+    TABLE RIGHT PAIR;
+    TABLE DIFFERENCE PAIR;
+    END
+
+  REF PROC VMUL(LEFT, FACTOR : PRODUCT);
+    BEGIN
+    TABLE LEFT PAIR;
+    ITEM FACTOR F;
+    TABLE PRODUCT PAIR;
+    END
+
+  REF PROC VDIV(LEFT, DIVISOR : QUOTIENT);
+    BEGIN
+    TABLE LEFT PAIR;
+    ITEM DIVISOR F;
+    TABLE QUOTIENT PAIR;
+    END
+TERM

@@ -1,0 +1,7 @@
+$ python otp.py mypad --length 5 --key-size 128
+$
+$ head mypad.1tp
+#one-time pad
+#name=mypad.1tp
+#size=5
+8522ecc603a492693c04a19e55a3340601e3 ...

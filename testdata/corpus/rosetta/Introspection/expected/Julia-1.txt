@@ -1,0 +1,3 @@
+VERSION = v"1.2.0"
+Integer variables: a, b, c.
+Sum of integers in the global scope: 6.

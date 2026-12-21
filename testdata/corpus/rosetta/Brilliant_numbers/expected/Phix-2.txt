@@ -1,0 +1,5 @@
+First brilliant number >= 10^16 is 10,000,001,400,000,049 at position 13,163,230,391,313
+First brilliant number >= 10^17 is 100,000,000,000,000,831 at position 201,431,415,980,419
+First brilliant number >= 10^18 is 1,000,000,014,000,000,049 at position 1,029,540,512,731,473
+First brilliant number >= 10^19 is 10,000,000,000,000,000,049 at position 16,055,469,807,389,094
+"2 minutes and 53s"

@@ -1,0 +1,39 @@
+START !COMPOOL ('J73IO');
+PROGRAM FUSC;
+BEGIN
+  "The sequence itself serves as the queue of the generator: fusc(2N) = fusc(N),
+   fusc(2N+1) = fusc(N) + fusc(N+1)"
+  CONSTANT ITEM MAX S 31 = 700000;
+  TABLE FF (0:MAX) S 31;
+  ITEM SOFAR S 31 = 0;
+  ITEM RECORDS S 15 = 0;
+  FF(0) = 0;
+  FF(1) = 1;
+  FOR N : 2 BY 1 WHILE N <= MAX;
+    IF N MOD 2 = 0;
+      FF(N) = FF(N / 2);
+    ELSE
+      FF(N) = FF(N / 2) + FF(N / 2 + 1);
+  PUTA(SYSOUT, 'First 61:', 0);
+  ENDREC(SYSOUT);
+  FOR N : 0 BY 1 WHILE N <= 60;
+    BEGIN
+    PUTI(SYSOUT, FF(N), 0);
+    PUTX(SYSOUT, 1);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Length records:', 0);
+  ENDREC(SYSOUT);
+  FOR N : 0 BY 1 WHILE N <= MAX AND RECORDS < 5;
+    IF FF(N) >= SOFAR;
+      BEGIN
+      PUTA(SYSOUT, 'fusc(', 5); PUTI(SYSOUT, N, 0); PUTA(SYSOUT, ') = ', 4);
+      PUTI(SYSOUT, FF(N), 0);
+      ENDREC(SYSOUT);
+      RECORDS = RECORDS + 1;
+      SOFAR = 10 * SOFAR;
+      IF SOFAR = 0;
+        SOFAR = 10;
+      END
+END
+TERM

@@ -1,0 +1,10 @@
+First 4 Fermat numbers:
+F0: 5
+F1: 17
+F2: 257
+F3: 65537
+Factor of the first four numbers:
+5 is prime
+17 is prime
+257 is prime
+65537 is prime

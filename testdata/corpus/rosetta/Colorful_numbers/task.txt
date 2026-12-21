@@ -1,0 +1,2 @@
+Colorful numbers
+https://rosettacode.org/wiki/Colorful_numbers

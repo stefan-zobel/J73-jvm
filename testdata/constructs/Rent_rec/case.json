@@ -1,0 +1,12 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "3.1",
+  "3.2",
+  "2.1.5"
+ ],
+ "note": "A REC function with a STATIC counter shared by all invocations, a REC function whose automatic item keeps its value across the recursive call, and a RENT function; FACT(10) needs S 31, so the case runs under j73-32."
+}

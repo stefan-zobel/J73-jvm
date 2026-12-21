@@ -1,0 +1,4 @@
+Even values: @[0, 2, 4, 6, 8]
+Odd values: @[1, 3, 5, 7, 9]
+Even values: @[0, 2, 4, 6, 8]
+Odd values: @[1, 3, 5, 7, 9]

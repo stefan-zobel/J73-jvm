@@ -1,0 +1,4 @@
+   PROC QUARTER'AVE (REPORTAB, QTR, HOUR);
+      subroutine-definition
+   PROC SEM'AVE (REPORTAB, SEM, HOUR);
+      subroutine

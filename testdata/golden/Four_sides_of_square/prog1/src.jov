@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM FOURSIDES;
+BEGIN
+  "Squares of 1s on the edges and 0s inside, for sizes 6 and 7."
+  DRAW(6);
+  ENDREC(SYSOUT);
+  DRAW(7);
+
+  PROC DRAW(SIZE);
+  BEGIN
+    ITEM SIZE S 15;
+    FOR I : 1 BY 1 WHILE I <= SIZE;
+      BEGIN
+      FOR J : 1 BY 1 WHILE J <= SIZE;
+        IF I = 1 OR I = SIZE OR J = 1 OR J = SIZE;
+          PUTA(SYSOUT, ' 1', 2);
+        ELSE
+          PUTA(SYSOUT, ' 0', 2);
+      ENDREC(SYSOUT);
+      END
+  END
+END
+TERM

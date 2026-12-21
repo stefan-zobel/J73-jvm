@@ -1,0 +1,19 @@
+TYPE STATS BLOCK
+
+       BEGIN
+
+       TABLE PRICE;
+
+              BEGIN
+
+              ITEM COST U;
+
+              ITEM VALUE U;
+
+              END
+
+       ITEM PROFIT S;
+
+       END
+
+ITEM STPTR P STATS;

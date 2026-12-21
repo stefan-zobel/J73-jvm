@@ -1,0 +1,20 @@
+Guess my target number that is between 1 and 100 (inclusive).
+
+Your guess(1): 50
+  Too high.
+Your guess(2): 25
+  Too low.
+Your guess(3): 40
+  Too high.
+Your guess(4): 30
+  Too low.
+Your guess(5): 35
+  Too high.
+Your guess(6): 33
+  Too high.
+Your guess(7): 32
+  Too high.
+Your guess(8): 31
+  Ye-Haw!!
+
+Thanks for playing.

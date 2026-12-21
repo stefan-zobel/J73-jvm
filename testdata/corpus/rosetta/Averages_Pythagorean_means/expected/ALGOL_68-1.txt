@@ -1,0 +1,7 @@
+c: 10.0000
+s: 55.0000
+p: 3628800.0000
+r: 2.9290
+Arithmetic mean = 5.5000
+Geometric mean = 4.5287
+Harmonic mean = 3.4142

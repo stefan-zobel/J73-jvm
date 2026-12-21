@@ -1,0 +1,7 @@
+'thisisatest_stinger', 'testing123testingthing' ->> 'sting'
+
+'thisisatest_stinger', 'thisis' ->> 'thisis'
+
+'testing123testingthing', 'thisis' ->> 'thi'
+
+'thisisatest_stinger', 'testing123testingthing', 'thisis' ->> 'thi'

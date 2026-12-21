@@ -1,0 +1,11 @@
+        FOR I : 1 BY 1 WHILE I <= 1000;
+                BEGIN
+                .
+                . NOTE = 'WITHIN ACCEPTABLE VALUES';
+                .
+         XX =   RANGE(SPEED, ERROR1, ERROR2);
+                EXIT;
+ERROR1:         NOTE = 'BELOW ACCEPTABLE VALUES';
+                EXIT;
+ERROR2:         NOTE = 'ABOVE ACCEPTABLE VALUES';
+                END

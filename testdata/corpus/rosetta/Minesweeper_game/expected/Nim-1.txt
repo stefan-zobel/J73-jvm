@@ -1,0 +1,59 @@
+h or ? - this help,
+c x y  - clear cell (x,y),
+m x y  - marks (toggles) cell (x,y),
+n      - start a new game,
+q      - quit/resign the game,
+where 'x' is the (horizontal) column number and 'y' is the (vertical) row number.
+
+Grid has 2 mine(s), 0 mine(s) marked.
+    123456
+    ------
+   1......
+   2......
+   3......
+   4......
+
+>c 3 3
+Grid has 2 mine(s), 0 mine(s) marked.
+    123456
+    ------
+   1.1 1..
+   211 111
+   3      
+   4      
+
+>m 1 1
+Grid has 2 mine(s), 1 mine(s) marked.
+    123456
+    ------
+   1?1 1..
+   211 111
+   3      
+   4      
+
+>m 5 1
+Grid has 2 mine(s), 2 mine(s) marked.
+    123456
+    ------
+   1?1 1?.
+   211 111
+   3      
+   4      
+
+>c 6 1
+Grid has 2 mine(s), 2 mine(s) marked.
+    123456
+    ------
+   1?1 1?1
+   211 111
+   3      
+   4      
+You won!
+    123456
+    ------
+   1Y1 1Y1
+   211 111
+   3      
+   4      
+You found 2 out of 2 mine(s).
+Another game (y/n)? n

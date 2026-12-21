@@ -1,0 +1,6 @@
+Ok("/root")
+
+PATH: /root/.cargo/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PLAYGROUND_EDITION: 2018
+PLAYGROUND_TIMEOUT: 10
+PWD: /playground

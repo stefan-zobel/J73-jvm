@@ -1,0 +1,100 @@
+Check digit calculations for 123
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   0        0      0
+
+ 1   3        6      6
+
+ 2   2        0      6
+
+ 3   1        9      2
+
+inverse[2] = 3
+
+The check digit for 123 is 3
+
+Validation calculations for 1233
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   3        3      3
+
+ 1   3        6      9
+
+ 2   2        0      9
+
+ 3   1        9      0
+
+The validation for "1233" is "correct". 
+Validation calculations for 1239
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   9        9      9
+
+ 1   3        6      3
+
+ 2   2        0      3
+
+ 3   1        9      7
+
+The validation for "1239" is "incorrect". 
+Check digit calculations for 12345
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   0        0      0
+
+ 1   5        8      8
+
+ 2   4        7      1
+
+ 3   3        6      7
+
+ 4   2        5      2
+
+ 5   1        2      4
+
+inverse[4] = 1
+
+The check digit for 12345 is 1
+
+Validation calculations for 123451
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   1        1      1
+
+ 1   5        8      9
+
+ 2   4        7      2
+
+ 3   3        6      8
+
+ 4   2        5      3
+
+ 5   1        2      0
+
+The validation for "123451" is "correct". 
+Validation calculations for 123459
+
+ i  ni  p[i, ni]  c
+-------------------
+ 0   9        9      9
+
+ 1   5        8      1
+
+ 2   4        7      8
+
+ 3   3        6      2
+
+ 4   2        5      7
+
+ 5   1        2      5
+
+The validation for "123459" is "incorrect". 
+The check digit for 123456789012 is 0
+
+The validation for "1234567890120" is "correct". 
+The validation for "1234567890129" is "incorrect". 

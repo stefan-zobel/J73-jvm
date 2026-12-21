@@ -1,0 +1,2 @@
+Permanently below 0.16 at n = 47332
+Execution time: (seconds: 190, nanosecond: 215845101)

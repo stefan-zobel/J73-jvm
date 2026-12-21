@@ -1,0 +1,2 @@
+Modified random distribution
+https://rosettacode.org/wiki/Modified_random_distribution

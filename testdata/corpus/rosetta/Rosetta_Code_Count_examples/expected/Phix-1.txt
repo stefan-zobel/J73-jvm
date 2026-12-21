@@ -1,0 +1,13 @@
+1523 tasks found
+10001th prime: 33
+100 doors: 337
+Chowla numbers: 46
+Exactly three adjacent 3 in lists: 27
+Imaginary base numbers: 21
+Monte Carlo methods: 87
+Prime numbers which contain 123: 23
+Smallest number k such that k+2^m is composite for all m less than k: 5
+Trabb Pardo-Knuth algorithm: 83
+Zig-zag matrix: 113
+Zumkeller numbers: 36
+Total: 88455

@@ -1,0 +1,13 @@
+   7  15  23  28  31  39  47  55  60  63
+  71  79  87  92  95 103 111 112 119 124
+ 127 135 143 151 156 159 167 175 183 188
+ 191 199 207 215 220 223 231 239 240 247
+ 252 255 263 271 279 284 287 295 303 311
+
+There are 82 forbidden numbers <= 500.
+
+There are 831 forbidden numbers <= 5,000.
+
+There are 8,330 forbidden numbers <= 50,000.
+
+There are 83,331 forbidden numbers <= 500,000.

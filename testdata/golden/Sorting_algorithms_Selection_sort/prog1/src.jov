@@ -1,0 +1,32 @@
+START !COMPOOL ('J73IO');
+PROGRAM SELECTIONSORT;
+BEGIN
+  "Selection sort of the characters of a string. The ALGOL 68 solution sorts references to the
+   characters and leaves the string unchanged; here a table holds the characters' positions,
+   and the sort moves the positions. The second line has no record end."
+  ITEM DATA C 32 = 'big fjords vex quick waltz nymph';
+  TABLE REFS (1:32) S 15;
+  ITEM SMALLEST S 15;
+  ITEM TEMP S 15;
+
+  FOR I : 1 BY 1 WHILE I <= 32;
+    REFS(I) = I - 1;
+  FOR I : 1 BY 1 WHILE I <= 32;
+    BEGIN
+    SMALLEST = I;
+    FOR J : I + 1 BY 1 WHILE J <= 32;
+      IF BYTE(DATA, REFS(SMALLEST), 1) > BYTE(DATA, REFS(J), 1);
+        SMALLEST = J;
+    IF SMALLEST <> I;
+      BEGIN
+      TEMP = REFS(I);
+      REFS(I) = REFS(SMALLEST);
+      REFS(SMALLEST) = TEMP;
+      END
+    END
+  FOR I : 1 BY 1 WHILE I <= 32;
+    PUTA(SYSOUT, BYTE(DATA, REFS(I), 1), 1);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, DATA, 32);
+END
+TERM

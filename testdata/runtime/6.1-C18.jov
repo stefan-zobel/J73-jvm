@@ -1,0 +1,10 @@
+" Run-time constraint 6.1/C18 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT61C18;
+BEGIN
+  TYPE CELL S 15;
+  ITEM PP P CELL = NULL;
+  ITEM VV S 15;
+  VV = @ PP;
+END
+TERM

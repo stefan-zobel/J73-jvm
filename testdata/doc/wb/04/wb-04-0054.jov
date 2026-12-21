@@ -1,0 +1,7 @@
+TYPE ID TABLE;
+
+      BEGIN
+
+      ITEM NAME C 20;
+
+      ITEM AGE U 7;

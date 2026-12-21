@@ -1,0 +1,5 @@
+There are 87975303595231975 numbers from 1 to 10^17 ending with 89
+There are 881773944919974509 numbers from 1 to 10^18 ending with 89
+There are 8816770037940618762 numbers from 1 to 10^19 ending with 89
+counter overflow for 10^20
+0.109

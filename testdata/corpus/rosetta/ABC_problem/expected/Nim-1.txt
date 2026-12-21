@@ -1,0 +1,14 @@
+Using the blocks BO XK DQ CP NA GT RE TG QD FS JW HU VI AN OB ER FS LY PC ZM
+ can we make the word 'A'? yes
+ can we make the word 'bArK'? yes
+ can we make the word 'BOOK'? no
+ can we make the word 'treat'? yes
+ can we make the word 'common'? no
+ can we make the word 'sQuAd'? yes
+ can we make the word 'CONFUSE'? yes
+
+Using the blocks AB AB AC AC
+ can we make the word 'ABBa'? yes
+
+Using the blocks US TZ AO QA
+ can we make the word 'Auto'? yes

@@ -1,0 +1,45 @@
+engagement: hope col
+engagement: bea fred
+engagement: ivy dan
+engagement: cath bob
+engagement: abi abe
+engagement broken: abi abe
+engagement: abi jon
+engagement: gay gav
+engagement: eve abe
+engagement: jan ed
+engagement broken: hope col
+engagement: hope ian
+engagement: dee col
+engagement broken: eve abe
+engagement: eve hal
+engagement broken: ivy dan
+engagement: ivy abe
+engagement: fay dan
+
+result:
+fay dan
+dee col
+cath bob
+hope ian
+eve hal
+jan ed
+abi jon
+gay gav
+ivy abe
+bea fred
+stable.
+
+exchanging partners of fred and dan
+ivy abe
+bea dan
+fay fred
+dee col
+cath bob
+hope ian
+eve hal
+jan ed
+abi jon
+gay gav
+unstable.
+dan and fay would prefer each other over their current pairings.

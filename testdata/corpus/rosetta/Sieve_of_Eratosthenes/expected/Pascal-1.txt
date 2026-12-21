@@ -1,0 +1,2 @@
+5761455 primes up to 100000000
+real  0m0.204s user  0m0.193s sys   0m0.013s 

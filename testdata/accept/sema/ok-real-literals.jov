@@ -1,0 +1,8 @@
+ITEM FF F 24 = -0.1;
+CONSTANT ITEM CC F,R 24 = 2.5;
+ITEM JJ F,R 24 = CC + .3;
+ITEM XX A 6, 4 = 1.25;
+ITEM BB B 1;
+XX = XX + 0.5;
+BB = FF > .3;
+FF = 1.0E2;

@@ -1,0 +1,2 @@
+Sorting algorithms/Counting sort
+https://rosettacode.org/wiki/Sorting_algorithms/Counting_sort

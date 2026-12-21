@@ -1,0 +1,6 @@
+Multiton is Multiton{String}("zero")
+Multiton is Multiton{Float64}(1.0)
+Multiton is Multiton{Vector{Int64}}([2])
+Multiton is Multiton{String}("zero")
+Multiton is Multiton{Float64}(1.0)  
+ERROR: LoadError: Cannot find a Multiton in registry with instance reference number 5

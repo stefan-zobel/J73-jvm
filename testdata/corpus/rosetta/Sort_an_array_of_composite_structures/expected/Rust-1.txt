@@ -1,0 +1,6 @@
+Alice  : Sales
+David  : Manager
+Henry  : Admin
+Joanna : Director
+Juan   : Admin
+Tim    : Sales

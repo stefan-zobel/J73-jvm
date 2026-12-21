@@ -1,0 +1,14 @@
+For sides in the range [1, 13] where they can all be of the same length:-
+
+  For an angle of 90 degrees there are 3 solutions, namely:
+  [[3, 4, 5], [5, 12, 13], [6, 8, 10]]
+
+  For an angle of 60 degrees there are 15 solutions, namely:
+  [[1, 1, 1], [2, 2, 2], [3, 3, 3], [3, 8, 7], [4, 4, 4], [5, 5, 5], [5, 8, 7], [6, 6, 6], [7, 7, 7], [8, 8, 8], [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12], [13, 13, 13]]
+
+  For an angle of 120 degrees there are 2 solutions, namely:
+  [[3, 5, 7], [7, 8, 13]]
+
+For sides in the range [1, 10000] where they cannot ALL be of the same length:-
+
+  For an angle of 60 degrees there are 18394 solutions.

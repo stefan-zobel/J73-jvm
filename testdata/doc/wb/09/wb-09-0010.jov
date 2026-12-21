@@ -1,0 +1,5 @@
+TABLE  name  [ ( dimension-list ) ] [ structure-spec ]
+
+        [ packing-spec ];
+
+                entry-description

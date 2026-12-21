@@ -1,0 +1,22 @@
+{Name:Smith Age:0 Addr:0xf840026080 Ph:[]}
+  &{Street:21 2nd Street City:New York State:NY Zip:10021}
+
+[
+    {
+        "name": "Jones",
+        "age": 21
+    },
+    {
+        "name": "Smith",
+        "address": {
+            "street": "21 2nd Street",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10021"
+        },
+        "phone": [
+            "212 555-1234",
+            "646 555-4567"
+        ]
+    }
+]

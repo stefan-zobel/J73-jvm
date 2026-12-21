@@ -1,0 +1,21 @@
+Enter latitude:       -4.95
+Enter longitude:      -150.5
+Enter legal meridian: -150
+
+   sine of latitude:-8.62864E-02
+   diff longitude:-5.00000E-01
+
+hour, sun hour angle, dial hour line angle from 6am to 6pm
+HR=-6; HRA=-8.95000E+01; HLA= 8.42248E+01
+HR=-5; HRA=-7.45000E+01; HLA= 1.72829E+01
+HR=-4; HRA=-5.95000E+01; HLA= 8.33371E+00
+HR=-3; HRA=-4.45000E+01; HLA= 4.84671E+00
+HR=-2; HRA=-2.95000E+01; HLA= 2.79487E+00
+HR=-1; HRA=-1.45000E+01; HLA= 1.27835E+00
+HR= 0; HRA= 5.00000E-01; HLA=-4.31443E-02
+HR= 1; HRA= 1.55000E+01; HLA=-1.37079E+00
+HR= 2; HRA= 3.05000E+01; HLA=-2.90964E+00
+HR= 3; HRA= 4.55000E+01; HLA=-5.01802E+00
+HR= 4; HRA= 6.05000E+01; HLA=-8.67140E+00
+HR= 5; HRA= 7.55000E+01; HLA=-1.84510E+01
+HR= 6; HRA= 9.05000E+01; HLA= 8.42248E+01

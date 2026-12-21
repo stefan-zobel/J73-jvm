@@ -1,0 +1,12 @@
+   PROC ALLOC (ENTSIZE) P;
+      BEGIN
+      ITEM ENTSIZE U;
+      ALLOC = NULL;
+      FOR I : 1 TO 12;
+         IF AVAILABLE (I);
+            BEGIN
+            ALLOC = LOC(ONESPACE (I));
+            FOR J : 1 TO ENTSIZE;
+               AVAILABLE (I - 1 + J) = FALSE;
+            END
+      END

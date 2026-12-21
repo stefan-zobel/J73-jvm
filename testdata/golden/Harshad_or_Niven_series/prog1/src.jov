@@ -1,0 +1,45 @@
+START !COMPOOL ('J73IO');
+PROGRAM HARSHAD;
+BEGIN
+  "The first 20 Harshad numbers, which their digit sum divides, and the first one above 1000.
+   NEXTHARSHAD replaces the iterator of the CLU program."
+  ITEM NUMBER S 15 = 0;
+
+  PUTA(SYSOUT, 'First 20 Harshad numbers: ', 26);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 20;
+    BEGIN
+    NUMBER = NEXTHARSHAD(NUMBER);
+    PUTI(SYSOUT, NUMBER, 3);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'First Harshad number above 1000: ', 33);
+  PUTI(SYSOUT, NEXTHARSHAD(1000), 0);
+  ENDREC(SYSOUT);
+
+  PROC NEXTHARSHAD(AFTER) S 15;
+  BEGIN
+    ITEM AFTER S 15;
+    ITEM CANDIDATE S 15;
+    CANDIDATE = AFTER + 1;
+    WHILE CANDIDATE MOD DIGITSUM(CANDIDATE) <> 0;
+      CANDIDATE = CANDIDATE + 1;
+    NEXTHARSHAD = CANDIDATE;
+  END
+
+  PROC DIGITSUM(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM REST S 15;
+    ITEM SUM S 15;
+    SUM = 0;
+    REST = VALUE;
+    WHILE REST > 0;
+      BEGIN
+      SUM = SUM + REST MOD 10;
+      REST = REST / 10;
+      END
+    DIGITSUM = SUM;
+  END
+END
+TERM

@@ -1,0 +1,4 @@
+ITEM F1 F 10;
+ITEM F2 F 20;
+FOR F1 : 1.0 BY F2 WHILE F1 < 5.0;
+  ;

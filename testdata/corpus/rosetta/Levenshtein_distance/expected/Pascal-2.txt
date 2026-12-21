@@ -1,0 +1,2 @@
+The Levenshtein distance between "kitten" and "sitting" is: 3
+The Levenshtein distance between "rosettacode" and "raisethysword" is: 8

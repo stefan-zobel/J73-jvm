@@ -1,0 +1,4 @@
+fullname = "Foo Barber"
+favouritefruit = "banana"
+needspeeling = true
+otherfamily = SubString{String}["Rhu Barber", "Harry Barber"]

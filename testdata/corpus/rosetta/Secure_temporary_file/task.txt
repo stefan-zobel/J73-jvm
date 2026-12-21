@@ -1,0 +1,2 @@
+Secure temporary file
+https://rosettacode.org/wiki/Secure_temporary_file

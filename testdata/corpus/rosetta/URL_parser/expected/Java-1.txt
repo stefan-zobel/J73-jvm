@@ -1,0 +1,9 @@
+foo://example.com:8042/over/there?name=ferret#nose
+scheme:        foo
+userinfo:      
+host:          example.com
+port:          8042
+authority:     example.com:8042
+path:          /over/there
+query:         name=ferret
+fragment:      nose

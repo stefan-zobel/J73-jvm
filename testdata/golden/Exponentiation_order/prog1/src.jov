@@ -1,0 +1,9 @@
+START !COMPOOL ('J73IO');
+PROGRAM EXPORDER;
+BEGIN
+  "The exponentiation operator associates to the left (integer-factor, 5.1.1)"
+  PUTA(SYSOUT, '5**3**2   = ', 12); PUTI(SYSOUT, 5**3**2, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, '(5**3)**2 = ', 12); PUTI(SYSOUT, (5**3)**2, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, '5**(3**2) = ', 12); PUTI(SYSOUT, 5**(3**2), 0); ENDREC(SYSOUT);
+END
+TERM

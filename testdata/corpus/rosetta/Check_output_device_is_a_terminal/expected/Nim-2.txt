@@ -1,0 +1,2 @@
+Command: ./check_output_dev >somefile
+Result: stdout is not a terminal

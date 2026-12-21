@@ -1,0 +1,5 @@
+IF ALPHA <> BETA;
+
+      ALPHA = GAMMA;
+
+BETA = GAMMA;

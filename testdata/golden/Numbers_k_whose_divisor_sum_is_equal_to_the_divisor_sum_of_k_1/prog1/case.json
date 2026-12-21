@@ -1,0 +1,10 @@
+{
+ "task": "Numbers k whose divisor sum is equal to the divisor sum of k + 1",
+ "url": "https://rosettacode.org/wiki/Numbers_k_whose_divisor_sum_is_equal_to_the_divisor_sum_of_k_%2B_1",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Numbers_k_whose_divisor_sum_is_equal_to_the_divisor_sum_of_k_1/a68/numbers-k-whose-divisor-sum-is-equal-to-the-divisor-sum-of-k-+-1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end. The sieve table has a million entries, more than MAXTABLESIZE under the 16-bit profiles (2.1.2.1), so the case runs under j73-32 only"
+}

@@ -1,0 +1,6 @@
+Stack contains [1, 2]
+Number of elements in stack = 2
+'2' popped from the stack
+Last element is now 1
+Stack cleared
+Is stack now empty? yes

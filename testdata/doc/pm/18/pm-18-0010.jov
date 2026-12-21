@@ -1,0 +1,2 @@
+DEFINE T1(A,B) "!A/!B**EXP";
+DEFINE EXP  "2";

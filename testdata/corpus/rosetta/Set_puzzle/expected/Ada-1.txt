@@ -1,0 +1,26 @@
+>./puzzle 9 4
+  1 Red    Diamond  One   Striped
+  2 Green  Squiggle Two   Solid  
+  3 Red    Squiggle Three Open   
+  4 Green  Squiggle Three Solid  
+  5 Purple Oval     Two   Open   
+  6 Purple Squiggle One   Striped
+  7 Green  Squiggle One   Solid  
+  8 Purple Squiggle One   Solid  
+  9 Purple Diamond  Three Solid  
+( 2, 3, 6 )  ( 1, 4, 5 )  ( 2, 4, 7 )  ( 5, 6, 9 )
+
+>./puzzle 12 6
+  1 Purple Diamond  One   Solid  
+  2 Red    Diamond  One   Striped
+  3 Red    Oval     Three Striped
+  4 Green  Oval     Two   Solid  
+  5 Red    Squiggle Three Solid  
+  6 Green  Squiggle Two   Solid  
+  7 Red    Squiggle Three Striped
+  8 Red    Squiggle Three Open   
+  9 Purple Squiggle One   Striped
+ 10 Red    Diamond  Two   Solid  
+ 11 Red    Squiggle One   Open   
+ 12 Red    Oval     One   Solid  
+( 1, 4, 5 )  ( 5, 7, 8 )  ( 6, 8, 9 )  ( 3, 10, 11 )  ( 5, 10, 12 )  ( 2, 11, 12 )

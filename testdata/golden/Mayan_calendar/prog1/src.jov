@@ -1,0 +1,132 @@
+START !COMPOOL ('J73IO');
+PROGRAM MAYAN;
+BEGIN
+  "The Long Count, the Tzolk'in and Haab' dates and the Lord of the Night,
+   counted from 2012-12-21 = 13.0.0.0.0 4 Ajaw 3 K'ank'in G9. CLU's modulus
+   is never negative for a positive divisor; J73's MOD takes the sign of the
+   dividend (5.1.1), so MODP gives the CLU result."
+  TABLE TZOLKIN (0:19) C 8 = 'Imix''', 'Ik''', 'Ak''bal', 'K''an', 'Chikchan', 'Kimi',
+    'Manik''', 'Lamat', 'Muluk', 'Ok', 'Chuwen', 'Eb', 'Ben', 'Hix', 'Men', 'K''ib''',
+    'Kaban', 'Etz''nab''', 'Kawak', 'Ajaw';
+  TABLE HAAB (0:18) C 8 = 'Pop', 'Wo''', 'Sip', 'Sotz''', 'Sek', 'Xul', 'Yaxk''in', 'Mol',
+    'Ch''en', 'Yax', 'Sak''', 'Keh', 'Mak', 'K''ank''in', 'Muwan', 'Pax', 'K''ayab',
+    'Kumk''u', 'Wayeb''';
+  TABLE DATES (1:9) C 10 = '2004-06-19', '2012-12-18', '2012-12-21', '2019-01-19',
+    '2019-03-27', '2020-02-29', '2020-03-01', '2071-05-16', '2020-02-02';
+  TABLE UNITS (1:5) S 31 = 144000, 7200, 360, 20, 1;
+  ITEM DAYS S 31;
+  ITEM COUNT S 31;
+  ITEM PP S 31;
+  ITEM LINE C 80;
+  ITEM COL S 15;
+  ITEM NUM C 12;
+  ITEM NLEN S 15;
+  PUTA(SYSOUT, 'Gregorian      Long Count         Tzolk''in    Haab''         Lords of the Night', 0);
+  ENDREC(SYSOUT);
+  FOR K : 1 BY 1 WHILE K <= 78;
+    PUTA(SYSOUT, '-', 1);
+  ENDREC(SYSOUT);
+  FOR X : 1 BY 1 WHILE X <= 9;
+    BEGIN
+    DAYS = DAYNUMBER(FIELD(DATES(X), 0, 4), FIELD(DATES(X), 5, 2), FIELD(DATES(X), 8, 2))
+           - DAYNUMBER(2012, 12, 21);
+    LINE = DATES(X);
+    "the Long Count"
+    COUNT = 13 * 144000 + DAYS;
+    COL = 15;
+    FOR U : 1 BY 1 WHILE U <= 5;
+      BEGIN
+      IF U > 1;
+        BEGIN
+        BYTE(LINE, COL, 1) = '.';
+        COL = COL + 1;
+        END
+      BYTE(LINE, COL, 1) = BYTE('0123456789', COUNT / UNITS(U) / 10, 1);
+      BYTE(LINE, COL + 1, 1) = BYTE('0123456789', COUNT / UNITS(U) MOD 10, 1);
+      COL = COL + 2;
+      COUNT = COUNT MOD UNITS(U);
+      END
+    "the Tzolk'in"
+    DECIMAL(MODP(3 + DAYS, 13) + 1);
+    BYTE(LINE, 34, NLEN) = NUM;
+    BYTE(LINE, 35 + NLEN, 8) = TZOLKIN(MODP(19 + DAYS, 20));
+    "the Haab': 3 K'ank'in is day 3 of month 13 (from 0)"
+    PP = MODP(263 + DAYS, 365);
+    IF PP MOD 20 = 0;
+      BEGIN
+      BYTE(LINE, 46, 4) = 'Chum';
+      BYTE(LINE, 51, 8) = HAAB(PP / 20);
+      END
+    ELSE
+      BEGIN
+      DECIMAL(PP MOD 20);
+      BYTE(LINE, 46, NLEN) = NUM;
+      BYTE(LINE, 47 + NLEN, 8) = HAAB(PP / 20);
+      END
+    "the Lord of the Night"
+    BYTE(LINE, 64, 1) = 'G';
+    BYTE(LINE, 65, 1) = BYTE('0123456789', MODP(8 + DAYS, 9) + 1, 1);
+    PUTA(SYSOUT, LINE, 0);
+    ENDREC(SYSOUT);
+    END
+
+  "AA modulo BB > 0, from 0 to BB - 1"
+  PROC MODP (AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    MODP = (AA MOD BB + BB) MOD BB;
+    END
+
+  "The number written in the NN characters of TT from position FROM"
+  PROC FIELD (TT, FROM, NN) S 31;
+    BEGIN
+    ITEM TT C 10;
+    ITEM FROM S 15;
+    ITEM NN S 15;
+    ITEM VALUE S 31;
+    VALUE = 0;
+    FOR K : FROM BY 1 WHILE K < FROM + NN;
+      FOR D : 0 BY 1 WHILE D <= 9;
+        IF BYTE('0123456789', D, 1) = BYTE(TT, K, 1);
+          VALUE = VALUE * 10 + D;
+    FIELD = VALUE;
+    END
+
+  "NUM, NLEN: the decimal digits of NN >= 0"
+  PROC DECIMAL (NN);
+    BEGIN
+    ITEM NN S 31;
+    ITEM RR S 31;
+    ITEM TMP C 12;
+    NLEN = 0;
+    RR = NN;
+    WHILE RR > 0 OR NLEN = 0;
+      BEGIN
+      BYTE(TMP, NLEN, 1) = BYTE('0123456789', RR MOD 10, 1);
+      NLEN = NLEN + 1;
+      RR = RR / 10;
+      END
+    NUM = ' ';
+    FOR K : 0 BY 1 WHILE K < NLEN;
+      BYTE(NUM, K, 1) = BYTE(TMP, NLEN - 1 - K, 1);
+    END
+
+  PROC DAYNUMBER (YEAR, MONTH, DAY) S 31;
+    BEGIN
+    ITEM YEAR S 31;
+    ITEM MONTH S 31;
+    ITEM DAY S 31;
+    ITEM YY S 31;
+    ITEM MM S 31;
+    YY = YEAR;
+    MM = MONTH;
+    IF MM < 3;
+      BEGIN
+      YY = YY - 1;
+      MM = MM + 12;
+      END
+    DAYNUMBER = 365 * YY + YY / 4 - YY / 100 + YY / 400 + (153 * (MM - 3) + 2) / 5 + DAY - 1;
+    END
+END
+TERM

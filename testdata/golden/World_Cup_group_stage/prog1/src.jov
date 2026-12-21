@@ -1,0 +1,65 @@
+START !COMPOOL ('J73IO');
+PROGRAM WORLDCUP;
+BEGIN
+  "All 3**6 outcomes of the six games of a group of four teams: for each
+   place, how often it is reached with 0 to 9 points."
+  TABLE GAME1 (1:6) S 15 = 1, 1, 1, 2, 2, 3;
+  TABLE GAME2 (1:6) S 15 = 2, 3, 4, 3, 4, 4;
+  TABLE NAMES (1:4) C 6 = 'First', 'Second', 'Third', 'Fourth';
+  TABLE HISTOGRAM (1:4, 0:9) S 15;
+  TABLE POINTS (1:4) S 15;
+  ITEM CODE S 15;
+  ITEM RR S 15;
+  ITEM JJ S 15;
+  ITEM TT S 15;
+  FOR P : 1 BY 1 WHILE P <= 4;
+    FOR Q : 0 BY 1 WHILE Q <= 9;
+      HISTOGRAM(P, Q) = 0;
+  FOR O : 0 BY 1 WHILE O <= 728;
+    BEGIN
+    FOR P : 1 BY 1 WHILE P <= 4;
+      POINTS(P) = 0;
+    CODE = O;
+    FOR G : 1 BY 1 WHILE G <= 6;
+      BEGIN
+      RR = CODE MOD 3;
+      CODE = CODE / 3;
+      IF RR = 2;
+        POINTS(GAME1(G)) = POINTS(GAME1(G)) + 3;
+      ELSE IF RR = 1;
+        BEGIN
+        POINTS(GAME1(G)) = POINTS(GAME1(G)) + 1;
+        POINTS(GAME2(G)) = POINTS(GAME2(G)) + 1;
+        END
+      ELSE
+        POINTS(GAME2(G)) = POINTS(GAME2(G)) + 3;
+      END
+    FOR I : 2 BY 1 WHILE I <= 4;
+      BEGIN
+      JJ = I;
+      WHILE JJ > 1 AND POINTS(JJ - 1) < POINTS(JJ);
+        BEGIN
+        TT = POINTS(JJ);
+        POINTS(JJ) = POINTS(JJ - 1);
+        POINTS(JJ - 1) = TT;
+        JJ = JJ - 1;
+        END
+      END
+    FOR P : 1 BY 1 WHILE P <= 4;
+      HISTOGRAM(P, POINTS(P)) = HISTOGRAM(P, POINTS(P)) + 1;
+    END
+  FOR P : 1 BY 1 WHILE P <= 4;
+    BEGIN
+    PUTA(SYSOUT, NAMES(P), 0);
+    PUTA(SYSOUT, ' place: [', 9);
+    FOR Q : 0 BY 1 WHILE Q <= 9;
+      BEGIN
+      IF Q > 0;
+        PUTA(SYSOUT, ', ', 2);
+      PUTI(SYSOUT, HISTOGRAM(P, Q), 0);
+      END
+    PUTA(SYSOUT, ']', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

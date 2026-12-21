@@ -1,0 +1,2 @@
+Xiaolin Wu's line algorithm
+https://rosettacode.org/wiki/Xiaolin_Wu's_line_algorithm

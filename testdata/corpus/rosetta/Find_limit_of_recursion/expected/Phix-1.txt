@@ -1,0 +1,38 @@
+C:\Program Files (x86)\Phix>p e01
+8336837
+16334140
+20283032
+21863323
+22547975
+22875708
+23227196
+23536921
+24051004
+24902668
+25518908
+26211370
+26899260
+27457596
+27946743
+28627343
+29129830
+29811260
+31081002
+31893231
+32970812
+33612604
+34624828
+34886703
+Your program has run out of memory, one moment please
+C:\Program Files (x86)\Phix\e01.exw:48 in procedure recurse()
+memory allocation failure
+... called from C:\Program Files (x86)\Phix\e01.exw:48 in procedure recurse()
+... called from C:\Program Files (x86)\Phix\e01.exw:48 in procedure recurse()
+... called from C:\Program Files (x86)\Phix\e01.exw:48 in procedure recurse()
+... called from C:\Program Files (x86)\Phix\e01.exw:48 in procedure recurse()
+
+Global & Local Variables
+
+--> see C:\Program Files (x86)\Phix\ex.err
+Press Enter...
+C:\Program Files (x86)\Phix>

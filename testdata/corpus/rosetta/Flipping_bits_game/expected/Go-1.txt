@@ -1,0 +1,44 @@
+Target:
+   1 2 3 
+1  0 1 1
+2  0 1 1
+3  1 1 1
+
+Board:
+   1 2 3 
+1  1 0 0
+2  1 0 0
+3  1 1 1
+
+Flip row (r) or column (c)  1 .. 3 (c1, ...): r1
+Row 1 will be flipped
+
+Moves taken:  1
+Target:
+   1 2 3 
+1  0 1 1
+2  0 1 1
+3  1 1 1
+
+Board:
+   1 2 3 
+1  0 1 1
+2  1 0 0
+3  1 1 1
+
+Flip row (r) or column (c)  1 .. 3 (c1, ...): r2
+Row 2 will be flipped
+
+Moves taken:  2
+Target:
+   1 2 3 
+1  0 1 1
+2  0 1 1
+3  1 1 1
+
+Board:
+   1 2 3 
+1  0 1 1
+2  0 1 1
+3  1 1 1
+Finished. You win with 2 moves!

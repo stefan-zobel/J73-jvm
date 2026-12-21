@@ -1,0 +1,5 @@
+A     = <Serena, Bob, Mary, John>
+B     = <Jim, Bob, Mary, John>
+A - B = <Serena>
+B - A = <Jim>
+A △ B = <Serena, Jim>

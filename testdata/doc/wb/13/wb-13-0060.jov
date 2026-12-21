@@ -1,0 +1,11 @@
+TABLE CHART;
+      ITEM AVE'TEMP A 8, 3;
+      ITEM AVE'RAIN A 8, 7;
+      ITEM SEASON STATUS (V(WINT), V(SPRG), V(SUMR),
+        V(FALL));
+      CASE SEASON
+            BEGIN
+            (DEFAULT): ;
+            (V(WINT)):  ITEM BELOWFRZ U;
+            (V(SUMR)) : ITEM ABOVE100 U:
+            END

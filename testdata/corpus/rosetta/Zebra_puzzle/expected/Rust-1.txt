@@ -1,0 +1,6 @@
+House     Color     Man       Drink     Animal    Smoke     
+0         Yellow    Norwegian Water     Cats      Dunhill   
+1         Blue      Dane      Tea       Horse     Blend     
+2         Red       English   Milk      Birds     PallMall  
+3         Green     German    Coffee    Zebra     Prince    
+4         White     Swede     Beer      Dog       BlueMaster

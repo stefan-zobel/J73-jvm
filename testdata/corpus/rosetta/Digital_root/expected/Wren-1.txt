@@ -1,0 +1,8 @@
+              1 has additive persistence 0 and digital root of 1
+             14 has additive persistence 1 and digital root of 5
+            267 has additive persistence 2 and digital root of 6
+          8,128 has additive persistence 3 and digital root of 1
+        627,615 has additive persistence 2 and digital root of 9
+         39,390 has additive persistence 2 and digital root of 6
+        588,225 has additive persistence 2 and digital root of 3
+393,900,588,225 has additive persistence 2 and digital root of 9

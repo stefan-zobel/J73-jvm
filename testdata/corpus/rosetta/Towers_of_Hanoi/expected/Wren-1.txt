@@ -1,0 +1,31 @@
+Towers of Hanoi with 3 disks:
+
+Move disk 1 from L to C
+Move disk 2 from L to R
+Move disk 1 from C to R
+Move disk 3 from L to C
+Move disk 1 from R to L
+Move disk 2 from R to C
+Move disk 1 from L to C
+
+Completed in 7 moves
+
+Towers of Hanoi with 4 disks:
+
+Move disk 1 from L to R
+Move disk 2 from L to C
+Move disk 1 from R to C
+Move disk 3 from L to R
+Move disk 1 from C to L
+Move disk 2 from C to R
+Move disk 1 from L to R
+Move disk 4 from L to C
+Move disk 1 from R to C
+Move disk 2 from R to L
+Move disk 1 from C to L
+Move disk 3 from R to C
+Move disk 1 from L to R
+Move disk 2 from L to C
+Move disk 1 from R to C
+
+Completed in 15 moves

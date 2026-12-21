@@ -1,0 +1,8 @@
+{
+ "task": "Hilbert curve",
+ "url": "https://rosettacode.org/wiki/Hilbert_curve",
+ "name": "hilbert-curve",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

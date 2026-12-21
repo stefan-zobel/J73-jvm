@@ -1,0 +1,2 @@
+Own digits power sum
+https://rosettacode.org/wiki/Own_digits_power_sum

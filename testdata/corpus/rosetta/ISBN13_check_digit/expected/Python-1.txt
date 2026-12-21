@@ -1,0 +1,4 @@
+ISBN13 978-0596528126 validates True
+ISBN13 978-0596528120 validates False
+ISBN13 978-1788399081 validates True
+ISBN13 978-1788399083 validates False

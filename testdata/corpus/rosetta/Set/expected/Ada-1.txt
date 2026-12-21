@@ -1,0 +1,9 @@
+set
+demo
+Sets [est], [demo] of size 3 and 4.
+Intersection:   [e],
+Union:          [demost],
+Difference:     [st],
+Symmetric Diff: [dmost],
+Subset: FALSE, Equal: FALSE.
+quit!

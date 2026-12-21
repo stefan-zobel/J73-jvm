@@ -1,0 +1,5 @@
+Enter an encryption key (min letters 6): Playfair example
+Enter the message: Hide the gold...in the TREESTUMP!!!
+Replace J with I? y/n: y
+Encoded message: BMODZBXDNABEKUDMUIXMMOUVIF
+Decoded message: HIDETHEGOLDINTHETREXESTUMP

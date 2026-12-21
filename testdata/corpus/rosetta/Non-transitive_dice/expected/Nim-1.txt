@@ -1,0 +1,50 @@
+All possible 1..4 4-sided dice.
+  Created 256 dice.
+  Remove duplicate with same bag of numbers on different faces.
+   Return 35 filtered dice.
+
+  Non-transitive length-3 combinations found: 3.
+
+    [(D16: [1, 1, 4, 4]),
+     (D88: [2, 2, 2, 4]),
+     (D43: [1, 3, 3, 3])]
+
+    [(D43: [1, 3, 3, 3]),
+     (D16: [1, 1, 4, 4]),
+     (D88: [2, 2, 2, 4])]
+
+    [(D88: [2, 2, 2, 4]),
+     (D43: [1, 3, 3, 3]),
+     (D16: [1, 1, 4, 4])]
+
+  More verbose comparison of last non-transitive result:
+  D88 < D43, D43 < D16, D88 > D16
+
+  ====
+
+  Non-transitive length-4 combinations found: 4.
+
+    [(D16: [1, 1, 4, 4]),
+     (D88: [2, 2, 2, 4]),
+     (D91: [2, 2, 3, 3]),
+     (D43: [1, 3, 3, 3])]
+
+    [(D43: [1, 3, 3, 3]),
+     (D16: [1, 1, 4, 4]),
+     (D88: [2, 2, 2, 4]),
+     (D91: [2, 2, 3, 3])]
+
+    [(D88: [2, 2, 2, 4]),
+     (D91: [2, 2, 3, 3]),
+     (D43: [1, 3, 3, 3]),
+     (D16: [1, 1, 4, 4])]
+
+    [(D91: [2, 2, 3, 3]),
+     (D43: [1, 3, 3, 3]),
+     (D16: [1, 1, 4, 4]),
+     (D88: [2, 2, 2, 4])]
+
+  More verbose comparison of last non-transitive result:
+  D91 < D43, D43 < D16, D16 < D88, D91 > D88
+
+  ====

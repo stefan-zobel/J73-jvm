@@ -1,0 +1,2 @@
+x = "C BA CB BB F AE F A B"
+y = "AB CA AE GA E C D C"

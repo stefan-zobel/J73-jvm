@@ -1,0 +1,1 @@
+Same as C example depending on whether fakeimglib.so is present in the current directory or not.

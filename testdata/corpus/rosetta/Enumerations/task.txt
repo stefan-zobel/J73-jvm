@@ -1,0 +1,2 @@
+Enumerations
+https://rosettacode.org/wiki/Enumerations

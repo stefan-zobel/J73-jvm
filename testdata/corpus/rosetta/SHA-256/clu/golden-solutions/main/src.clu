@@ -1,0 +1,14 @@
+% Rosetta Code: SHA-256
+% https://rosettacode.org/wiki/SHA-256
+% SHA-256 comes from the CLU-digest library, which writes it out in CLU on
+% top of the 32-bit words of CLU-word32; both give the same results with
+% 32-bit and with 64-bit integers. Shows the digest of "Rosetta code" and the
+% test vectors of FIPS 180-2.
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    for s: string in sequence[string]$elements(sequence[string]$["Rosetta code", "", "abc",
+            "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"]) do
+        stream$putl(po, digest$hex(digest$sha256(digest$string_bytes(s))) || "  \"" || s || "\"")
+    end
+end start_up

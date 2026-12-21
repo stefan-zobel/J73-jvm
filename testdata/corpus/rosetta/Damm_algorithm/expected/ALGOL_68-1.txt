@@ -1,0 +1,3 @@
+check digit of 5724 is valid
+check digit of 5727 is invalid
+check digit of 112946 is valid

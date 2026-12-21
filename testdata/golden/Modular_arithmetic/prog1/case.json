@@ -1,0 +1,14 @@
+{
+ "task": "Modular arithmetic",
+ "url": "https://rosettacode.org/wiki/Modular_arithmetic",
+ "oracle": "clu-solutions",
+ "oracle_ref": "corpus/rosetta/Modular_arithmetic/clu/golden-solutions/main",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "units": [
+  "RINGS.jov",
+  "MODRING.jov"
+ ],
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The residue operations are DEF functions of the procedure module MODRING.jov, declared with REF in the compool RINGS together with the item MODULUS, which the module defines with DEF (2.5); the halving multiplication stays private to the module. J73 has no generic subroutines, so the define RING expands to f for residues and f for integers (2.4.1). An integer overflow would end the program (5.1.1), so the integer operations check their operands and report the overflow that CLU signals"
+}

@@ -1,0 +1,82 @@
+--- Testing Case: Stable: s^3 + 6s^2 + 11s + 6 ---
+
+For coefficient vector: [1, 6, 11, 6]
+Routh-Hurwitz Table:
+ 1 | 11
+ 6 |  6
+10
+ 6
+
+System is STABLE.
+
+Roots of the polynomial:
+  -1.0000
+  -3.0000
+  -2.0000
+------------------------------------------------------------
+
+--- Testing Case: Unstable: s^3 - 6s^2 + 11s - 6 ---
+
+For coefficient vector: [1, -6, 11, -6]
+Routh-Hurwitz Table:
+ 1 | 11
+-6 | -6
+10
+-6
+
+System is UNSTABLE with 3 pole(s) in the RHP.
+
+Roots of the polynomial:
+  1.0000
+  3.0000
+  2.0000
+------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (jw-axis, Row of Zeros): s^3 + s^2 + s + 1 ---
+
+For coefficient vector: [1, 1, 1, 1]
+Routh-Hurwitz Table:
+   1 |    1
+   1 |    1
+0.01
+   1
+
+System is STABLE.
+
+Roots of the polynomial:
+  -1.0000
+  0.0000 + 1.0000i
+  0.0000 - 1.0000i
+------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (jw-axis, Row of Zeros): s^2 + 1 ---
+
+For coefficient vector: [1, 0, 1]
+Routh-Hurwitz Table:
+1 | 1
+2
+1
+
+System is STABLE.
+
+Roots of the polynomial:
+  0.0000 + 1.0000i
+  0.0000 - 1.0000i
+------------------------------------------------------------
+
+--- Testing Case: Marginally Stable (epsilon case): s^3 + 2s^2 + s + 2 ---
+
+For coefficient vector: [1, 2, 1, 2]
+Routh-Hurwitz Table:
+   1 |    1
+   2 |    2
+0.01
+   2
+
+System is STABLE.
+
+Roots of the polynomial:
+  -2.0000
+  0.0000 + 1.0000i
+  0.0000 - 1.0000i
+------------------------------------------------------------

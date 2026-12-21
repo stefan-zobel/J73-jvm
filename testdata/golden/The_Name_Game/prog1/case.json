@@ -1,0 +1,10 @@
+{
+ "task": "The Name Game",
+ "url": "https://rosettacode.org/wiki/The_Name_Game",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/The_Name_Game/a68/the-name-game",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

@@ -1,0 +1,23 @@
+ There are                        911 esthetic numbers between 1e11 and 1.3e11
+ There are                      6,225 esthetic numbers between 1e14 and 1.3e14
+ There are                     44,744 esthetic numbers between 1e17 and 1.3e17
+ There are                    312,019 esthetic numbers between 1e20 and 1.3e20
+ There are                  2,223,504 esthetic numbers between 1e23 and 1.3e23
+ There are                 15,621,426 esthetic numbers between 1e26 and 1.3e26
+ There are                110,820,165 esthetic numbers between 1e29 and 1.3e29
+ There are                781,074,572 esthetic numbers between 1e32 and 1.3e32
+ There are              5,529,362,694 esthetic numbers between 1e35 and 1.3e35
+ There are             39,027,676,220 esthetic numbers between 1e38 and 1.3e38
+ There are            276,017,648,570 esthetic numbers between 1e41 and 1.3e41
+ There are          1,949,472,483,601 esthetic numbers between 1e44 and 1.3e44
+ There are         13,781,324,308,298 esthetic numbers between 1e47 and 1.3e47
+ There are         97,364,252,272,077 esthetic numbers between 1e50 and 1.3e50
+ There are        688,156,000,065,766 esthetic numbers between 1e53 and 1.3e53
+ There are      4,862,434,535,536,899 esthetic numbers between 1e56 and 1.3e56
+ There are     34,363,852,859,396,807 esthetic numbers between 1e59 and 1.3e59
+ There are    242,826,004,764,166,201 esthetic numbers between 1e62 and 1.3e62
+
+ There are 12,010,980,988,448,085,902 esthetic numbers with max 65 digits
+
+ The count of numbers with 64 digits like https://oeis.org/A090994
+   5,751,957,590,040,265,961

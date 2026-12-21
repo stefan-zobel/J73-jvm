@@ -1,0 +1,20 @@
+% ./TopRankPerGroup 
+Enter the number of ranks: 3
+
+Department: D050
+John Rappl, ID: E21437, Salary: 47000
+Nathan Adams, ID: E41298, Salary: 21900
+
+Department: D101
+George Woltman, ID: E00127, Salary: 53500
+David McClellan, ID: E04242, Salary: 41500
+Tyler Bennett, ID: E10297, Salary: 32000
+
+Department: D190
+Kim Arlich, ID: E10001, Salary: 57000
+Timothy Grove, ID: E16398, Salary: 29900
+
+Department: D202
+Rich Holcomb, ID: E01234, Salary: 49500
+Claire Buckman, ID: E39876, Salary: 27800
+David Motsinger, ID: E27002, Salary: 19250

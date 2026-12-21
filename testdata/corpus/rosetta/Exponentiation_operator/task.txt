@@ -1,0 +1,2 @@
+Exponentiation operator
+https://rosettacode.org/wiki/Exponentiation_operator

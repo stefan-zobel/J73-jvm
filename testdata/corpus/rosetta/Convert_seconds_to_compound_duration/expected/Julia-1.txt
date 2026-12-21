@@ -1,0 +1,3 @@
+duration(7259) = "2h, 59s"
+duration(86400) = "1d"
+duration(6000000) = "9w, 6d, 10h, 40m"

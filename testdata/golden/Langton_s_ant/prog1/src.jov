@@ -1,0 +1,77 @@
+START !COMPOOL ('J73IO');
+PROGRAM LANGTON;
+BEGIN
+  "Langton's ant on a plane of 100 by 100 cells, all white at the start:
+   on a white cell it turns right, on a black one left, flips the cell and
+   moves on, until it leaves the plane."
+  CONSTANT ITEM SIZE S 15 = 100;
+  TABLE PLANE (0:SIZE - 1, 0:SIZE - 1) B 1;
+  ITEM XX S 15;
+  ITEM YY S 15;
+  ITEM DX S 15;
+  ITEM DY S 15;
+  ITEM TT S 15;
+  ITEM STEPS S 31;
+  ITEM TOP S 15;
+  ITEM BOTTOM S 15;
+  ITEM LEFT S 15;
+  ITEM RIGHT S 15;
+  FOR R : 0 BY 1 WHILE R < SIZE;
+    FOR C : 0 BY 1 WHILE C < SIZE;
+      PLANE(R, C) = FALSE;
+  XX = SIZE / 2;
+  YY = SIZE / 2;
+  DX = 0;
+  DY = -1;
+  STEPS = 0;
+  WHILE XX >= 0 AND XX < SIZE AND YY >= 0 AND YY < SIZE;
+    BEGIN
+    TT = DX;
+    IF PLANE(YY, XX);
+      BEGIN
+      DX = DY;
+      DY = -TT;
+      END
+    ELSE
+      BEGIN
+      DX = -DY;
+      DY = TT;
+      END
+    PLANE(YY, XX) = NOT PLANE(YY, XX);
+    XX = XX + DX;
+    YY = YY + DY;
+    STEPS = STEPS + 1;
+    END
+  PUTA(SYSOUT, 'The ant left the plane after ', 29);
+  PUTI(SYSOUT, STEPS, 0);
+  PUTA(SYSOUT, ' steps.', 7);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  TOP = SIZE;
+  BOTTOM = -1;
+  LEFT = SIZE;
+  RIGHT = -1;
+  FOR R : 0 BY 1 WHILE R < SIZE;
+    FOR C : 0 BY 1 WHILE C < SIZE;
+      IF PLANE(R, C);
+        BEGIN
+        IF R < TOP;
+          TOP = R;
+        IF R > BOTTOM;
+          BOTTOM = R;
+        IF C < LEFT;
+          LEFT = C;
+        IF C > RIGHT;
+          RIGHT = C;
+        END
+  FOR R : TOP BY 1 WHILE R <= BOTTOM;
+    BEGIN
+    FOR C : LEFT BY 1 WHILE C <= RIGHT;
+      IF PLANE(R, C);
+        PUTA(SYSOUT, '#', 1);
+      ELSE
+        PUTA(SYSOUT, '.', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

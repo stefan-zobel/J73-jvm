@@ -1,0 +1,10 @@
+{
+ "task": "Non-decimal radices/Convert",
+ "url": "https://rosettacode.org/wiki/Non-decimal_radices/Convert",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Non-decimal_radices_Convert/a68/non-decimal-radices-convert-1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the first ALGOL 68 solution; reproduces its output byte for byte. The hexadecimal digits are taken from and looked up in a string"
+}

@@ -1,0 +1,8 @@
+{
+ "task": "Loop over multiple arrays simultaneously",
+ "url": "https://rosettacode.org/wiki/Loop_over_multiple_arrays_simultaneously",
+ "name": "loop-over-multiple-arrays-simultaneously",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

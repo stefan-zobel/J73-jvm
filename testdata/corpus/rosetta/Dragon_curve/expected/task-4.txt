@@ -1,0 +1,7 @@
+n = 1010110000
+        ^
+        bit above lowest 1-bit, turn left or right as 0 or 1
+
+LowMask = n BITXOR (n-1)   # eg. giving 0000011111
+AboveMask = LowMask + 1    # eg. giving 0000100000
+BitAboveLowestOne = n BITAND AboveMask

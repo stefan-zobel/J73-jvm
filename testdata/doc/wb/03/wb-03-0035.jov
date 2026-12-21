@@ -1,0 +1,6 @@
+CASE SPEED;
+      BEGIN
+      (1:10):         ACTION1;
+      (2:4):          ACTION2;
+      (12,25:100):    ACTION3;
+      END

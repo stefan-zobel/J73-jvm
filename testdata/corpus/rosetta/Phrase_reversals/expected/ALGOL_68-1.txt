@@ -1,0 +1,3 @@
+rosetta code phrase reversal: whole reversed -> lasrever esarhp edoc attesor
+rosetta code phrase reversal: words reversed -> attesor edoc esarhp lasrever
+rosetta code phrase reversal: order reversed -> reversal phrase code rosetta

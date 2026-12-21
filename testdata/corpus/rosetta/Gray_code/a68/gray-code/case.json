@@ -1,0 +1,8 @@
+{
+ "task": "Gray code",
+ "url": "https://rosettacode.org/wiki/Gray_code",
+ "name": "gray-code",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

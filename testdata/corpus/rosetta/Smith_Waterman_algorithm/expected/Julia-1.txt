@@ -1,0 +1,24 @@
+COMPARISON OF str001 AND str002
+
+Score: 13
+
+Alignment:
+str001: 0       d-eadly
+                        d ea ly
+str002: 1       dgearly
+
+Score Matrix:
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 6, 6, 2, 2, 0, 0, 0, 0, 0]
+[0, 2, 8, 4, 7, 3, 0, 0, 0, 1]
+[0, 0, 4, 8, 4, 11, 7, 3, 0, 0]
+[0, 6, 6, 4, 10, 7, 9, 5, 1, 0]
+[0, 2, 2, 2, 6, 9, 5, 13, 9, 5]
+[0, 0, 0, 0, 2, 5, 7, 9, 20, 16]
+
+p-value: 0.206
+
+Score: 13
+P-value: 0.222
+p-value for P15172 versus Q10574: 0.001
+p-value for P15172 versus O95363: 0.544

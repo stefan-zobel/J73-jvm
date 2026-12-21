@@ -1,0 +1,14 @@
+encode 10 in base -2:
+-> expected: 11110
+-> resulted: 11110
+-> decoded: 10
+
+encode 143 in base -3:
+-> expected: 21102
+-> resulted: 21112
+-> decoded: 143
+
+encode 15 in base -10:
+-> expected: 195
+-> resulted: 195
+-> decoded: 15

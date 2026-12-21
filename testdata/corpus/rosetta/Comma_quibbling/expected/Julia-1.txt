@@ -1,0 +1,4 @@
+quibble([]) = "{}"
+quibble(["ABC"]) = "{ABC}"
+quibble(["ABC", "DEF"]) = "{ABC and DEF}"
+quibble(["ABC", "DEF", "G", "H"]) = "{ABC, DEF, G and H}"

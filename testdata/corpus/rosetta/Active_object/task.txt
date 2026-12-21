@@ -1,0 +1,2 @@
+Active object
+https://rosettacode.org/wiki/Active_object

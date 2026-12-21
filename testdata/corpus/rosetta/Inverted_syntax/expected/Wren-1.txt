@@ -1,0 +1,2 @@
+Is it raining? true. Do I need an umbrella? true
+Is it raining? false. Do I need an umbrella? false

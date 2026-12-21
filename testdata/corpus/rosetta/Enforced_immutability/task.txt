@@ -1,0 +1,2 @@
+Enforced immutability
+https://rosettacode.org/wiki/Enforced_immutability

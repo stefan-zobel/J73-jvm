@@ -1,0 +1,19 @@
+TABLE SALES;
+
+      BEGIN
+
+      ITEM SUN U;
+
+      ITEM MON U;
+
+      ITEM TUE U;
+
+      ITEM WED U;
+
+      ITEM THU U;
+
+      ITEM FRI U;
+
+      ITEM SAT U;
+
+      END

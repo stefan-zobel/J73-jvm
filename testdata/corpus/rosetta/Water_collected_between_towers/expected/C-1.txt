@@ -1,0 +1,12 @@
+C:\rosettaCode>waterTowers.exe 1 5 3 7 2
+Water collected : 2
+C:\rosettaCode>waterTowers.exe 5 3 7 2 6 4 5 9 1 2
+Water collected : 14
+C:\rosettaCode>waterTowers.exe 2 6 3 5 2 8 1 4 2 2 5 3 5 7 4 1
+Water collected : 35
+C:\rosettaCode>waterTowers.exe 5 5 5 5
+Water collected : 0
+C:\rosettaCode>waterTowers.exe 8 7 7 6
+Water collected : 0
+C:\rosettaCode>waterTowers.exe 6 7 10 7 6
+Water collected : 0

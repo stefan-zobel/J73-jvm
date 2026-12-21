@@ -1,0 +1,4 @@
+CONSTANT TABLE CT(2) = 1, 2, 3;
+  ITEM AA U;
+ITEM XX U;
+XX = AA(1, 1);

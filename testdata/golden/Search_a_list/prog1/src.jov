@@ -1,0 +1,40 @@
+START !COMPOOL ('J73IO');
+PROGRAM SEARCHLIST;
+BEGIN
+  "SEARCH returns the index of the first entry equal to NEEDLE. Where the CLU program signals
+   not_found, SEARCH jumps to the label it receives as a parameter (3.3, 4.7); the jump leaves
+   SEARCH and continues in TRY, which owns the label."
+  TABLE HAYSTACK (1:9) C 8 = 'Zig', 'Zag', 'Wally', 'Ronald', 'Bush', 'Krusty', 'Charlie',
+                             'Bush', 'Bozo';
+  TABLE NEEDLES (1:4) C 8 = 'Ronald', 'McDonald', 'Bush', 'Obama';
+
+  FOR I : 1 BY 1 WHILE I <= 4;
+    TRY(NEEDLES(I));
+
+  PROC TRY(NEEDLE);
+  BEGIN
+    ITEM NEEDLE C 8;
+    PUTA(SYSOUT, NEEDLE, 0);
+    PUTA(SYSOUT, ': ', 2);
+    PUTI(SYSOUT, SEARCH(NEEDLE, MISSING), 0);
+    ENDREC(SYSOUT);
+    RETURN;
+MISSING:
+    PUTA(SYSOUT, 'not found', 0);
+    ENDREC(SYSOUT);
+  END
+
+  PROC SEARCH(NEEDLE, NOTFOUND) S 15;
+  BEGIN
+    ITEM NEEDLE C 8;
+    LABEL NOTFOUND;
+    FOR K : 1 BY 1 WHILE K <= 9;
+      IF HAYSTACK(K) = NEEDLE;
+        BEGIN
+        SEARCH = K;
+        RETURN;
+        END
+    GOTO NOTFOUND;
+  END
+END
+TERM

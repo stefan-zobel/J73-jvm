@@ -1,0 +1,39 @@
+fresh deck
+AC 2C 3C 4C 5C 6C 7C 8C 9C TC JC QC KC
+AD 2D 3D 4D 5D 6D 7D 8D 9D TD JD QD KD
+AH 2H 3H 4H 5H 6H 7H 8H 9H TH JH QH KH
+AS 2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS
+
+shuffled
+9D 5C 3C JS 9S 7H 7D 7S TH QH 3S 6D TC
+TS 7C 5S AH 8D QS 4C 2H 3H QD 3D JH QC
+AS KH 6S KS 9C KC 4S 4D 6H 8C 9H 6C 8H
+2C 8S JD AC 2S TD KD 4H JC 2D AD 5D 5H
+
+5 cards drawn
+9D 5C 3C JS 9S
+
+rank, suit values of cards in drawn:
+Card  Rank   Suit
+9D :  9= 9   D= 1
+5C :  5= 5   C= 0
+3C :  3= 3   C= 0
+JS :  J=11   S= 3
+9S :  9= 9   S= 3
+Drawn cards include the Queen of Spades? false
+Drawn cards include the Jack of Spades? true
+
+Dealing 7 cards to two players
+Player1: 7H 7S QH 6D TS 5S 8D
+Player2: 7D TH 3S TC 7C AH QS
+
+ 33  cards left in deck
+4C 2H 3H QD 3D JH QC AS KH 6S KS 9C KC
+4S 4D 6H 8C 9H 6C 8H 2C 8S JD AC 2S TD
+KD 4H JC 2D AD 5D 5H
+
+Returning the cards to the deck
+4C 2H 3H QD 3D JH QC AS KH 6S KS 9C KC
+4S 4D 6H 8C 9H 6C 8H 2C 8S JD AC 2S TD
+KD 4H JC 2D AD 5D 5H 9D 5C 3C JS 9S 7H
+7S QH 6D TS 5S 8D 7H 7S QH 6D TS 5S 8D

@@ -1,0 +1,4 @@
+There are 2 elements in an array with a capacity of 10 elements:
+
+    the element 0 is the string "apple"
+    the element 1 is the string "orange"

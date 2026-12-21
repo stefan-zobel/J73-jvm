@@ -1,0 +1,11 @@
+ 0 maps to    -1.00
+ 1 maps to    -0.90
+ 2 maps to    -0.80
+ 3 maps to    -0.70
+ 4 maps to    -0.60
+ 5 maps to    -0.50
+ 6 maps to    -0.40
+ 7 maps to    -0.30
+ 8 maps to    -0.20
+ 9 maps to    -0.10
+10 maps to     0.00

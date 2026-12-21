@@ -1,0 +1,7 @@
+poly1 = { {0, 0}, {0, 2}, {1, 4}, {2, 2}, {2, 0} }
+poly2 = { {4, 0}, {4, 2}, {5, 4}, {6, 2}, {6, 0} }
+poly3 = { {1, 0}, {1, 2}, {5, 4}, {9, 2}, {9, 0} }
+
+poly1 and poly2 overlap? false
+poly1 and poly3 overlap? true
+poly2 and poly3 overlap? true

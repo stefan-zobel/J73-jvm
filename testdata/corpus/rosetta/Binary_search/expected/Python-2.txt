@@ -1,0 +1,2 @@
+Word found at index 9
+Word of given length found at index 10

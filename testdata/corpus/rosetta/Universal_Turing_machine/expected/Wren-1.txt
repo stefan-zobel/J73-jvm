@@ -1,0 +1,45 @@
+Simple incrementer
+q0         [1] 1  1 
+q0          1 [1] 1 
+q0          1  1 [1]
+q0          1  1  1 [B]
+qf          1  1  1 [1]
+
+Three-state busy beaver
+a          [0]
+b           1 [0]
+a          [1] 1 
+c          [0] 1  1 
+b          [0] 1  1  1 
+a          [0] 1  1  1  1 
+b           1 [1] 1  1  1 
+b           1  1 [1] 1  1 
+b           1  1  1 [1] 1 
+b           1  1  1  1 [1]
+b           1  1  1  1  1 [0]
+a           1  1  1  1 [1] 1 
+c           1  1  1 [1] 1  1 
+halt        1  1  1 [1] 1  1 
+
+Five-state two-symbol probable busy beaver
+A          [0]
+B           1 [0]
+C           1  1 [0]
+D           1  1  1 [0]
+A           1  1 [1] 1 
+C           1 [1] 1  1 
+E          [1] 0  1  1 
+A          [0] 0  0  1  1 
+B           1 [0] 0  1  1 
+C           1  1 [0] 1  1 
+D           1  1  1 [1] 1 
+D           1  1 [1] 1  1 
+D           1 [1] 1  1  1 
+D          [1] 1  1  1  1 
+D          [0] 1  1  1  1  1 
+A          [0] 1  1  1  1  1  1 
+B           1 [1] 1  1  1  1  1 
+B           1  1 [1] 1  1  1  1 
+B           1  1  1 [1] 1  1  1 
+B           1  1  1  1 [1] 1  1 
+(Only the first 20 lines displayed)

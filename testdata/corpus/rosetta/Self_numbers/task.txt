@@ -1,0 +1,2 @@
+Self numbers
+https://rosettacode.org/wiki/Self_numbers

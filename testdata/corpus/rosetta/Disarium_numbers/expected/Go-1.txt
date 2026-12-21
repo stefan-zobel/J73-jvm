@@ -1,0 +1,65 @@
+# of digits: 1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+# of digits: 2
+89
+
+# of digits: 3
+135
+175
+518
+598
+
+# of digits: 4
+1306
+1676
+2427
+
+# of digits: 5
+
+# of digits: 6
+
+# of digits: 7
+2646798
+
+# of digits: 8
+
+# of digits: 9
+
+# of digits: 10
+
+# of digits: 11
+
+# of digits: 12
+
+# of digits: 13
+
+# of digits: 14
+
+# of digits: 15
+
+# of digits: 16
+
+# of digits: 17
+
+# of digits: 18
+
+# of digits: 19
+
+# of digits: 20
+12157692622039623539
+
+Found the first 20 Disarium numbers.
+
+real	0m57.430s
+user	0m57.420s
+sys	0m0.105s

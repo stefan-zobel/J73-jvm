@@ -1,0 +1,16 @@
+Enter three variables:
+
+  name  : pip
+  value : 3
+
+  name  : squeak
+  value : 4
+
+  name  : wilfred
+  value : 5
+
+Your variables are:
+
+  pip = 3
+  squeak = 4
+  wilfred = 5

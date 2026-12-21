@@ -1,0 +1,26 @@
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62X
+Expected: true Checked: false
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i
+Expected: true Checked: true
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62j
+Expected: false   Checked: false
+Address: 1ANNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i
+Expected: false   Checked: false
+Address: 1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nK9
+Expected: true Checked: true
+Address: BZbvjr
+Expected: false   Checked: false
+Address: 1A Na15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i
+Expected: false   Checked: false
+Address: i55j
+Expected: false   Checked: false
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62izz
+Expected: false   Checked: false
+Address: 1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nJ9
+Expected: false   Checked: false
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62!
+Expected: false   Checked: false
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62I
+Expected: false   Checked: false
+Address: 1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62iz
+Expected: false   Checked: false

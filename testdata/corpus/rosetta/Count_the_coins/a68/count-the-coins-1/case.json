@@ -1,0 +1,8 @@
+{
+ "task": "Count the coins",
+ "url": "https://rosettacode.org/wiki/Count_the_coins",
+ "name": "count-the-coins-1",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.33
+}

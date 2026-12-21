@@ -1,0 +1,7 @@
+ZONE FIRST;
+
+   BEGIN
+   TABLE SPACE (1 : 12);
+         ITEM ONESPACE U;
+      TABLE AVAILTAB (1 : 12) T;
+         ITEM AVAILABLE B;

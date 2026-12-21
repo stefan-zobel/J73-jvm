@@ -1,0 +1,4 @@
+Profit 54500: 15 ichor,  0 panacea, 11 shiney shiney  [weight:25.0, volume:0.247]
+Profit 54500: 10 ichor,  3 panacea, 11 shiney shiney  [weight:24.9, volume:0.247]
+Profit 54500:  5 ichor,  6 panacea, 11 shiney shiney  [weight:24.8, volume:0.247]
+Profit 54500:  0 ichor,  9 panacea, 11 shiney shiney  [weight:24.7, volume:0.247]

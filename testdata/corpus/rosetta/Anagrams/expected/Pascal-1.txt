@@ -1,0 +1,7 @@
+The largest sets of words have 5 members:
+"abel": abel, able, bale, bela, elba
+"aeglr": alger, glare, lager, large, regal
+"aegln": angel, angle, galen, glean, lange
+"acert": caret, carte, cater, crate, trace
+"aeln": elan, lane, lean, lena, neal
+"eilv": evil, levi, live, veil, vile

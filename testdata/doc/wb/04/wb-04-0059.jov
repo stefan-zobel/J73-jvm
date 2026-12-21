@@ -1,0 +1,11 @@
+   TYPE COMPLETE'ID TABLE LIKE ACTIVE;
+
+         BEGIN
+
+         ITEM MARRIED B;
+
+         ITEM EDUC STATUS (V(GS), V(HS), V(TECH, V(BACH), V(GRAD));
+
+         END
+
+   TABLE JOHN'DOE COMPLETE'ID;

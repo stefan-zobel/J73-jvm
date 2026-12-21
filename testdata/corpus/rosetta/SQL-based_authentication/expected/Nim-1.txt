@@ -1,0 +1,3 @@
+User Alice created.
+Failed to authenticate Alice with a wrong password.
+Succeeded to authenticate Alice with the right password.

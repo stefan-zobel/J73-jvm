@@ -1,0 +1,18 @@
+File size distribution for './' :-
+
+  Files less than 10 ^ 0  bytes :     4
++ Files less than 10 ^ 1  bytes :     2
++ Files less than 10 ^ 2  bytes :   135
++ Files less than 10 ^ 3  bytes :   946
++ Files less than 10 ^ 4  bytes :   746
++ Files less than 10 ^ 5  bytes :    79
++ Files less than 10 ^ 6  bytes :    11
++ Files less than 10 ^ 7  bytes :     3
++ Files less than 10 ^ 8  bytes :     0
++ Files less than 10 ^ 9  bytes :     0
++ Files less than 10 ^ 10 bytes :     0
++ Files less than 10 ^ 11 bytes :     0
+                                  -----
+= Number of files               : 1,926
+  Total size in bytes           : 12,683,455
+  Number of sub-directories     :     3

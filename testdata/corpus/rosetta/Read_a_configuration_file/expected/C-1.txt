@@ -1,0 +1,6 @@
+Full name: Foo Barber
+Favorite fruit: banana
+Need spelling: True
+Seeds removed: False
+Other family[0]: Rhu Barber
+Other family[1]: Harry Barber

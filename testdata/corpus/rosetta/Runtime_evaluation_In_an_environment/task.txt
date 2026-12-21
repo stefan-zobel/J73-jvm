@@ -1,0 +1,2 @@
+Runtime evaluation/In an environment
+https://rosettacode.org/wiki/Runtime_evaluation/In_an_environment

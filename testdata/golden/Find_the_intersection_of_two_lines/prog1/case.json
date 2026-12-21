@@ -1,0 +1,10 @@
+{
+ "task": "Find the intersection of two lines",
+ "url": "https://rosettacode.org/wiki/Find_the_intersection_of_two_lines",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Find_the_intersection_of_two_lines/a68/find-the-intersection-of-two-lines",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Points and lines are pairs of floats; FINDLINE returns a line through output parameters (3.3)"
+}

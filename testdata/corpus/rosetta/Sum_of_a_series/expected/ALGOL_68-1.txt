@@ -1,0 +1,1 @@
+Sum of f(x) from 1 to 1000 is  1.64393.

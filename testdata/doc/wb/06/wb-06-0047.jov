@@ -1,0 +1,9 @@
+PROC IFACT (ARG) U;
+      BEGIN
+      ITEM ARG U;
+      ITEM TEMP U;
+      TEMP = 1;
+      FOR I : ARG BY -1 WHILE I > 1;
+            TEMP = TEMP * 1;
+      IFACT = TEMP;
+      END

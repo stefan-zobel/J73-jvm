@@ -1,0 +1,10 @@
+{
+ "task": "Substring",
+ "url": "https://rosettacode.org/wiki/Substring",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Substring/a68/substring",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. Characters are numbered from 0 (6.3.4); FIND replaces the string searches of ALGOL 68"
+}

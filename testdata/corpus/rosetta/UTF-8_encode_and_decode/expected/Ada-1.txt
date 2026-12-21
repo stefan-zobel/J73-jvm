@@ -1,0 +1,7 @@
+Character   Unicode    UTF-8 encoding (hex)
+-------------------------------------------
+A           U+0041     41 
+ö           U+00F6     C3 B6 
+Ж           U+0416     D0 96 
+€           U+20AC     E2 82 AC 
+𝄞           U+1D11E    F0 9D 84 9E 

@@ -1,0 +1,7 @@
+CASE  ACTIONSELECT;
+  BEGIN
+  (DEFAULT):                ACTION(1);
+  (1:5,101,103,105:107)     ACTION(2);
+  (6:10):                   ACTION(3);
+  (11:100):                 ACTION(4);
+  END

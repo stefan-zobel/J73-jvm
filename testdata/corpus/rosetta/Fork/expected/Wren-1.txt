@@ -1,0 +1,3 @@
+waiting for child 15274...
+	child process: done
+child 15274 finished

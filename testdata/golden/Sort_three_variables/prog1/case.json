@@ -1,0 +1,10 @@
+{
+ "task": "Sort three variables",
+ "url": "https://rosettacode.org/wiki/Sort_three_variables",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sort_three_variables/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, including the effect of its last step, which assigns Z to Y. The three variables are BYREF output parameters (3.3); the define SORTER expands to one procedure each for S 31, F and C 30 (2.4.1), and the strings compare in the collating sequence after padding with blanks (5.2.1)"
+}

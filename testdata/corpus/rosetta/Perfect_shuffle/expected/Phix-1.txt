@@ -1,0 +1,7 @@
+    8 cards:    3
+   24 cards:   11
+   52 cards:    8
+  100 cards:   30
+ 1020 cards: 1018
+ 1024 cards:   10
+10000 cards:  300

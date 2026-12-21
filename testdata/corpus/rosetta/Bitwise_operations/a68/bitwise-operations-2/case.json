@@ -1,0 +1,8 @@
+{
+ "task": "Bitwise operations",
+ "url": "https://rosettacode.org/wiki/Bitwise_operations",
+ "name": "bitwise-operations-2",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

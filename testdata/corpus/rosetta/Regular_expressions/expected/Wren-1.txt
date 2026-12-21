@@ -1,0 +1,14 @@
+Original string:
+  This is a story about R2D2 and C3P0 who are best friends.
+
+The following matches were found:
+  R2D2 at index 22
+  C3P0 at index 31
+
+After replacing the second match:
+  This is a story about R2D2 and Luke who are best friends.
+
+Reformatted phone list example:
+  Potter, Harry - 98951212
+  Granger, Hermione - 59867125
+  Weasley, Ron - 56471832

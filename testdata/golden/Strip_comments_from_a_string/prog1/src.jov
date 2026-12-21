@@ -1,0 +1,30 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRIPCOMMENT;
+BEGIN
+  "Cut a line at the comment marker and remove the blanks before it; a length of 0 stands for
+   the empty string (8.3.4)"
+  TRIMCOMMENT('apples, pears # and bananas', 27, '#');
+  TRIMCOMMENT('apples, pears ; and bananas', 27, ';');
+  TRIMCOMMENT('apples, pears and bananas  ', 27, ';');
+  TRIMCOMMENT('    ', 4, ';');
+  TRIMCOMMENT(' ', 0, ';');
+
+  PROC TRIMCOMMENT(LINE, LEN, MARKER);
+    BEGIN
+    ITEM LINE C 30;
+    ITEM LEN S 15;
+    ITEM MARKER C 1;
+    ITEM CUT S 15;
+    CUT = 0;
+    WHILE CUT < LEN AND BYTE(LINE, CUT, 1) <> MARKER;
+      CUT = CUT + 1;
+    WHILE CUT > 0 AND BYTE(LINE, CUT - 1, 1) = ' ';
+      CUT = CUT - 1;
+    PUTA(SYSOUT, '"', 1);
+    IF CUT > 0;
+      PUTA(SYSOUT, LINE, CUT);
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

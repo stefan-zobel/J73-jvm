@@ -1,0 +1,8 @@
+{
+ "task": "The sieve of Sundaram",
+ "url": "https://rosettacode.org/wiki/The_sieve_of_Sundaram",
+ "name": "the-sieve-of-sundaram",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.73
+}

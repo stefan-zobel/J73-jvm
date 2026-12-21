@@ -1,0 +1,4 @@
+boy->bay->ban->man
+girl->gill->gall->gale->gaze->laze->lazy->lady
+john->cohn->conn->cone->cane->jane
+child into adult cannot be done

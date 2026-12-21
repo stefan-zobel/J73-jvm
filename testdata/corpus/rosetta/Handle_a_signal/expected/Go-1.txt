@@ -1,0 +1,5 @@
+1
+2
+3
+^C
+Ran for 1.804877 seconds.

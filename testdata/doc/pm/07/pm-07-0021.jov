@@ -1,0 +1,2 @@
+     TABLE SCHOOLSYSTEM(1:100);
+        ITEM CLASS'SIZE U = 50(1),50(2);

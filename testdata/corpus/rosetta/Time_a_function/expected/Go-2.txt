@@ -1,0 +1,5 @@
+Empty function:     2000000000            0.80 ns/op
+Count to a million:     2000      796071 ns/op
+
+Empty:       0.7974
+Count:  796071.6555

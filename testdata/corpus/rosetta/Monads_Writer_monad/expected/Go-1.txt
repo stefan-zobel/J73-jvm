@@ -1,0 +1,7 @@
+The Golden Ratio is 1.618033988749895
+
+This was derived as follows:-
+  Initial value    : 5
+  Took square root : 2.23606797749979
+  Added one        : 3.23606797749979
+  Divided by two   : 1.618033988749895

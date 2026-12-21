@@ -1,0 +1,2 @@
+Undefined values
+https://rosettacode.org/wiki/Undefined_values

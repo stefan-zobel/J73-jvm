@@ -1,0 +1,9 @@
+{
+ "task": "Ukkonen\u2019s suffix tree construction",
+ "url": "https://rosettacode.org/wiki/Ukkonen%E2%80%99s_suffix_tree_construction",
+ "unit": "main",
+ "oracle": "oracle32",
+ "oracle_commit": "0f941acdde4b673d197104782f1ee76fee8e38db",
+ "exit_status": 0,
+ "seconds": 1.88
+}

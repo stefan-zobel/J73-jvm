@@ -1,0 +1,31 @@
+Attempts: 2
+Number of words: 29
+
+     0  1  2  3  4  5  6  7  8  9
+
+0    s  t  u  c  c  o  R  e  e  f 
+1    h  c  r  e  p  O  d  r  f  k 
+2    x  e  t  a  l  S  o  u  r  f 
+3    i  E  p  e  n  g  n  u  o  b 
+4    m  r  n  T  l  s  m  o  u  T 
+5    e  i  k  i  d  a  p  h  n  e 
+6    A  v  k  w  y  s  h  o  C  e 
+7    a  e  a  b  O  k  s  o  r  b 
+8    n  n  i  g  u  D  c  k  n  t 
+9    d  a  h  E  a  t  r  i  m  k 
+
+kilgore    (2,6)(8,0)   daphne     (4,5)(9,5)
+agave      (4,9)(0,5)   tub        (5,9)(3,7)
+transport  (1,0)(9,8)   perch      (4,1)(0,1)
+snuff      (5,4)(9,0)   stucco     (0,0)(5,0)
+icky       (7,9)(4,6)   murk       (6,4)(9,1)
+honk       (6,6)(9,9)   irk        (0,3)(2,5)
+spoof      (5,6)(9,2)   latex      (4,2)(0,2)
+trim       (5,9)(8,9)   sorb       (6,7)(9,7)
+len        (4,2)(2,4)   riven      (1,4)(1,8)
+wand       (3,6)(0,9)   hub        (7,5)(9,3)
+pap        (4,1)(2,3)   had        (2,9)(0,9)
+ginn       (3,8)(0,8)   don        (6,1)(6,3)
+fee        (9,0)(7,0)   none       (6,3)(9,6)
+kim        (2,6)(0,4)   dna        (0,9)(0,7)
+hook       (7,5)(7,8)

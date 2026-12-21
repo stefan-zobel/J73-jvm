@@ -1,0 +1,1 @@
+Perlin noise applied to (3.14, 42.0, 7.0) gives 0.13691995878400012

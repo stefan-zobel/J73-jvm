@@ -1,0 +1,2 @@
+Kernighans large earthquake problem
+https://rosettacode.org/wiki/Kernighans_large_earthquake_problem

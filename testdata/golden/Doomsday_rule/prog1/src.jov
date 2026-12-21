@@ -1,0 +1,72 @@
+START !COMPOOL ('J73IO');
+PROGRAM DOOMSDAY;
+BEGIN
+  "Day of the week by John Conway's Doomsday rule"
+  TYPE WEEKDAY STATUS (V(SUNDAY), V(MONDAY), V(TUESDAY), V(WEDNESDAY), V(THURSDAY),
+                       V(FRIDAY), V(SATURDAY));
+
+  TESTDOW(1800, 1, 6);
+  TESTDOW(1875, 3, 29);
+  TESTDOW(1915, 12, 7);
+  TESTDOW(1970, 12, 23);
+  TESTDOW(2043, 5, 14);
+  TESTDOW(2077, 2, 12);
+  TESTDOW(2101, 4, 2);
+  TESTDOW(2022, 6, 19);
+
+  "The day of the week of a date: the doomsday of the year, moved by the distance of the date
+   from the anchor day of its month. In J73 the sign of AA MOD BB is that of AA (5.1.1), hence
+   the second MOD."
+  PROC DOW(CCYY, MM, DD) WEEKDAY;
+    BEGIN
+    ITEM CCYY S 15;
+    ITEM MM S 15;
+    ITEM DD S 15;
+    ITEM DOOM S 15;
+    ITEM LEAP B 1;
+    ITEM ANCHOR S 15;
+    DOOM = (2 + 5 * (CCYY MOD 4) + 4 * (CCYY MOD 100) + 6 * (CCYY MOD 400)) MOD 7;
+    LEAP = CCYY MOD 4 = 0 AND (CCYY MOD 100 <> 0 OR CCYY MOD 400 = 0);
+    CASE MM;
+      BEGIN
+      (1): IF LEAP; ANCHOR = 4; ELSE ANCHOR = 3;
+      (2): IF LEAP; ANCHOR = 1; ELSE ANCHOR = 7;
+      (3, 11): ANCHOR = 7;
+      (4, 7): ANCHOR = 4;
+      (5): ANCHOR = 2;
+      (6): ANCHOR = 6;
+      (8): ANCHOR = 1;
+      (9, 12): ANCHOR = 5;
+      (10): ANCHOR = 3;
+      END
+    "The Nth successor of SUNDAY (6.3.2)"
+    DOW = NEXT(V(SUNDAY), ((DOOM + DD - ANCHOR) MOD 7 + 7) MOD 7);
+    END
+
+  PROC TESTDOW(CCYY, MM, DD);
+    BEGIN
+    ITEM CCYY S 15;
+    ITEM MM S 15;
+    ITEM DD S 15;
+    PUTI(SYSOUT, CCYY, 0);
+    PUTA(SYSOUT, '-', 1);
+    PUTI(SYSOUT, MM / 10, 0);
+    PUTI(SYSOUT, MM MOD 10, 0);
+    PUTA(SYSOUT, '-', 1);
+    PUTI(SYSOUT, DD / 10, 0);
+    PUTI(SYSOUT, DD MOD 10, 0);
+    PUTA(SYSOUT, ': ', 2);
+    CASE DOW(CCYY, MM, DD);
+      BEGIN
+      (V(SUNDAY)): PUTA(SYSOUT, 'Sunday', 0);
+      (V(MONDAY)): PUTA(SYSOUT, 'Monday', 0);
+      (V(TUESDAY)): PUTA(SYSOUT, 'Tuesday', 0);
+      (V(WEDNESDAY)): PUTA(SYSOUT, 'Wednesday', 0);
+      (V(THURSDAY)): PUTA(SYSOUT, 'Thursday', 0);
+      (V(FRIDAY)): PUTA(SYSOUT, 'Friday', 0);
+      (V(SATURDAY)): PUTA(SYSOUT, 'Saturday', 0);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

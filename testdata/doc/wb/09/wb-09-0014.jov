@@ -1,0 +1,11 @@
+TABLE CLASS3 (1,1) T 16;
+
+        BEGIN
+
+        ITEM SUB3 U 5;
+
+        ITEM LV3 U 3;
+
+        ITEM HR3 U 6;
+
+        END

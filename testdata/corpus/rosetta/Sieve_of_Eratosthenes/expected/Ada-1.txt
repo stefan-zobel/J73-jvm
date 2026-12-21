@@ -1,0 +1,2 @@
+> ./eratos 31
+Primes less or equal 31 are : 2 3 5 7 11 13 17 19 23 29 31

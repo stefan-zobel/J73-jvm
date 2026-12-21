@@ -1,0 +1,29 @@
+SALES, COUNT = 0;
+
+CASE PRICE;
+      BEGIN
+
+      (DEFAULT):      SALES = 100;
+
+      ('A','B');      BEGIN
+                      SALES = 1;
+                      COUNT = COUNT + 1;
+                      END FALLTHRU
+
+      ('C'):          SALES = SALES + 3; FALLTHRU
+
+      ('D', 'E', 'F'): BEGIN
+                      SALES = SALES + 5;
+                      COUNT = COUNT + 2;
+                      END
+
+      ('G'):          SALES = SALES + 7;
+
+      ('H', 'I'):     BEGIN
+                      SALES = SALES + 9;
+                      COUNT = COUNT + 1;
+                      END FALLTHRU
+
+      ('J'):          SALES = SALES + 11;
+
+      END

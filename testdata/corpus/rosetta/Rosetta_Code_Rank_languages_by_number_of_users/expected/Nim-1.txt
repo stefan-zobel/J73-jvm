@@ -1,0 +1,100 @@
+  1  451 - C
+  2  331 - Java
+  3  328 - Python
+  4  321 - C++
+  5  295 - JavaScript
+  6  194 - PHP
+  7  188 - Perl
+  8  170 - SQL
+  9  154 - UNIX Shell
+ 10  136 - Pascal
+ 11  135 - C sharp
+ 12  134 - BASIC
+ 13  115 - Haskell
+ 14  109 - Ruby
+ 15   94 - Fortran
+ 16   76 - Visual Basic
+ 17   73 - Scheme
+ 18   70 - Prolog
+ 19   68 - AWK
+ 19   68 - Lua
+ 21   66 - Common Lisp
+ 22   62 - HTML
+ 23   56 - X86 Assembly
+ 24   50 - Forth
+ 25   49 - Batch File
+ 26   47 - Assembly
+ 26   47 - Bash
+ 28   45 - MATLAB
+ 29   42 - Lisp
+ 30   41 - APL
+ 30   41 - Delphi
+ 30   41 - Erlang
+ 30   41 - Go
+ 34   40 - R
+ 35   39 - J
+ 35   39 - Tcl
+ 35   39 - Visual Basic .NET
+ 38   38 - COBOL
+ 39   37 - Objective-C
+ 39   37 - Smalltalk
+ 41   35 - Brainf***
+ 42   33 - Clojure
+ 42   33 - Mathematica
+ 44   30 - OCaml
+ 45   28 - LaTeX
+ 45   28 - REXX
+ 47   27 - AutoHotkey
+ 47   27 - Emacs Lisp
+ 47   27 - PostScript
+ 50   26 - Scala
+ 50   26 - Sed
+ 50   26 - VBScript
+ 53   25 - 6502 Assembly
+ 53   25 - CSS
+ 53   25 - Perl 6
+ 53   25 - Racket
+ 57   24 - MySQL
+ 57   24 - XSLT
+ 59   22 - Rust
+ 60   21 - 8086 Assembly
+ 60   21 - Logo
+ 60   21 - VBA
+ 60   21 - Z80 Assembly
+ 64   19 - Apex
+ 64   19 - F Sharp
+ 64   19 - Julia
+ 64   19 - Make
+ 68   18 - AppleScript
+ 68   18 - Factor
+ 68   18 - PL/I
+ 68   18 - TI-83 BASIC
+ 72   17 - D
+ 72   17 - Standard ML
+ 74   16 - Modula-2
+ 74   16 - PowerShell
+ 76   15 - ARM Assembly
+ 76   15 - ActionScript
+ 76   15 - Icon
+ 76   15 - Nim
+ 80   14 - Maxima
+ 80   14 - SNOBOL4
+ 82   13 - 80386 Assembly
+ 82   13 - Befunge
+ 82   13 - Euphoria
+ 85   12 - CoffeeScript
+ 85   12 - Unicon
+ 87   11 - Eiffel
+ 87   11 - Elixir
+ 87   11 - Groovy
+ 87   11 - Korn Shell
+ 87   11 - MIPS Assembly
+ 87   11 - Octave
+ 87   11 - PARI/GP
+ 87   11 - TypeScript
+ 87   11 - UnixPipes
+ ...
+394    0 - Vorpal
+394    0 - Vox
+394    0 - Wrapl
+394    0 - Zonnon

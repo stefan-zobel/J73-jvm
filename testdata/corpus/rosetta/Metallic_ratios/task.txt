@@ -1,0 +1,2 @@
+Metallic ratios
+https://rosettacode.org/wiki/Metallic_ratios

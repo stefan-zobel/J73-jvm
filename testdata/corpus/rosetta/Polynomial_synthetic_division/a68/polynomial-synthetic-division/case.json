@@ -1,0 +1,8 @@
+{
+ "task": "Polynomial synthetic division",
+ "url": "https://rosettacode.org/wiki/Polynomial_synthetic_division",
+ "name": "polynomial-synthetic-division",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.37
+}

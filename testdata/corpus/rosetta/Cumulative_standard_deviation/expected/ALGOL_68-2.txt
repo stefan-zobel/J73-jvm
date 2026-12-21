@@ -1,0 +1,8 @@
+value: 2.000000 standard dev := .000000
+value: 4.000000 standard dev := 1.000000
+value: 4.000000 standard dev := .942809
+value: 4.000000 standard dev := .866025
+value: 5.000000 standard dev := .979796
+value: 5.000000 standard dev := 1.000000
+value: 7.000000 standard dev := 1.399708
+value: 9.000000 standard dev := 2.000000

@@ -1,0 +1,2 @@
+Flatten a list
+https://rosettacode.org/wiki/Flatten_a_list

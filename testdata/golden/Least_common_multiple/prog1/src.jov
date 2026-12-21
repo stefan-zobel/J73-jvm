@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM LCMPROG;
+BEGIN
+  PUTI(SYSOUT, LCM(12, 18), 0);
+  ENDREC(SYSOUT);
+
+  "Greatest common divisor of MM and NN"
+  PROC GCD (MM, NN) S 15;
+    BEGIN
+    ITEM MM S 15;
+    ITEM NN S 15;
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM TT S 15;
+    AA = ABS(MM);
+    BB = ABS(NN);
+    WHILE BB <> 0;
+      BEGIN
+      TT = AA MOD BB;
+      AA = BB;
+      BB = TT;
+      END
+    GCD = AA;
+    END
+
+  "Least common multiple of MM and NN"
+  PROC LCM (MM, NN) S 15;
+    BEGIN
+    ITEM MM S 15;
+    ITEM NN S 15;
+    IF MM = 0 OR NN = 0;
+      LCM = 0;
+    ELSE
+      LCM = ABS(MM * NN) / GCD(MM, NN);
+    END
+END
+TERM

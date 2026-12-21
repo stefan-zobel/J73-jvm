@@ -1,0 +1,3 @@
+gamma =  90 degrees,  a*a + b*b       == c*c,  number of triangles = 3
+gamma =  60 degrees,  a*a + b*b - a*b == c*c,  number of triangles = 15
+gamma = 120 degrees,  a*a + b*b + a*b == c*c,  number of triangles = 2

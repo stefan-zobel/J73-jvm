@@ -1,0 +1,43 @@
+There are 20,457 magic numbers in total.
+
+The largest is 3608528850368400786036725.
+
+There are:
+   10 with  1 digit, the largest being 9
+   45 with  2 digits, the largest being 98
+  150 with  3 digits, the largest being 987
+  375 with  4 digits, the largest being 9876
+  750 with  5 digits, the largest being 98765
+1,200 with  6 digits, the largest being 987654
+1,713 with  7 digits, the largest being 9876545
+2,227 with  8 digits, the largest being 98765456
+2,492 with  9 digits, the largest being 987654564
+2,492 with 10 digits, the largest being 9876545640
+2,225 with 11 digits, the largest being 98765456405
+2,041 with 12 digits, the largest being 987606963096
+1,575 with 13 digits, the largest being 9876069630960
+1,132 with 14 digits, the largest being 98760696309604
+  770 with 15 digits, the largest being 987606963096045
+  571 with 16 digits, the largest being 9876062430364208
+  335 with 17 digits, the largest being 98485872309636009
+  180 with 18 digits, the largest being 984450645096105672
+   90 with 19 digits, the largest being 9812523240364656789
+   44 with 20 digits, the largest being 96685896604836004260
+   18 with 21 digits, the largest being 966858966048360042609
+   12 with 22 digits, the largest being 9668589660483600426096
+    6 with 23 digits, the largest being 72645656402410567240820
+    3 with 24 digits, the largest being 402852168072900828009216
+    1 with 25 digits, the largest being 3608528850368400786036725
+
+
+All magic numbers that are pan-digital in 1 through 9 with no repeats:
+ 381654729
+
+All magic numbers that are pan-digital in 0 through 9 with no repeats:
+ 3816547290
+
+The longest polydivisible number that only uses even digits is:
+ 48000688208466084040
+
+The longest palindromic polydivisible number is:
+ 30000600003

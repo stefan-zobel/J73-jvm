@@ -1,0 +1,7 @@
+START !COMPOOL ('J73IO');
+PROGRAM NONEWLINE;
+BEGIN
+  "The record is never ended; it is written without a record end when the program ends."
+  PUTA(SYSOUT, 'Goodbye, World!', 0);
+END
+TERM

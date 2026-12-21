@@ -1,0 +1,3 @@
+$ ./integer_overflow
+thread '<main>' panicked at 'attempted to negate with overflow', integer_overflow.rs:2
+note: Run with `RUST_BACKTRACE=1` for a backtrace.

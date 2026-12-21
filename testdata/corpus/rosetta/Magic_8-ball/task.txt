@@ -1,0 +1,2 @@
+Magic 8-ball
+https://rosettacode.org/wiki/Magic_8-ball

@@ -1,0 +1,2 @@
+TYPE GG TABLE (3) U;
+TABLE TT(2) GG;

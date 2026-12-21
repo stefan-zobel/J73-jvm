@@ -1,0 +1,29 @@
+not
+-------
+ T  | F
+ M  | M
+ F  | T
+
+and | T  M  F
+-------------
+ T  | T  M  F  
+ M  | M  M  F  
+ F  | F  F  F  
+
+or  | T  M  F
+-------------
+ T  | T  T  T  
+ M  | T  M  M  
+ F  | T  M  F  
+
+imp | T  M  F
+-------------
+ T  | T  M  F  
+ M  | T  M  M  
+ F  | T  T  T  
+
+eqv | T  M  F
+-------------
+ T  | T  M  F  
+ M  | M  M  M  
+ F  | F  M  T  

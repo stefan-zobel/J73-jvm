@@ -1,0 +1,13 @@
+Enter your sequence of 3 (h/t): tth
+Computers sequence of 3 is: htt
+Tossed sequence: ttth
+User wins!
+You have won 1 out of 1 games
+=================================
+
+Enter your sequence of 3 (h/t): tth
+Computers sequence of 3 is: htt
+Tossed sequence: thhhthhhthhhtt
+Ai wins!
+You have won 1 out of 2 games
+=================================

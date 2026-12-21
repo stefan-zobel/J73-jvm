@@ -1,0 +1,2 @@
+Pairs with common factors
+https://rosettacode.org/wiki/Pairs_with_common_factors

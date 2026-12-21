@@ -1,0 +1,4 @@
+{0,-5,5}
+{0.6,2.4,4.2}
+"no intersection"
+"no intersection"

@@ -1,0 +1,10 @@
+{
+ "task": "String case",
+ "url": "https://rosettacode.org/wiki/String_case",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/String_case/a68/string-case",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. A letter changes case through its code: the integer value of its REP, moved by 32 and assigned back to the REP (6.1, 7.0)"
+}

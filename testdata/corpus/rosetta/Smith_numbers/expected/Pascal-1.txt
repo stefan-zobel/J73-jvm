@@ -1,0 +1,13 @@
+64-Bit FPC 3.1.1 -O3 -Xs  i4330 3.5 Ghz
+       6 smith-numbers up to        100
+      49 smith-numbers up to       1000
+     376 smith-numbers up to      10000
+    3294 smith-numbers up to     100000
+   29928 smith-numbers up to    1000000 real   0m00.064s
+  278411 smith-numbers up to   10000000 real   0m00.661s
+ 2632758 smith-numbers up to  100000000 real   0m06.981s
+25154060 smith-numbers up to 1000000000 real   1m14.077s
+
+  Number of Smith numbers below 10^n.     1
+  1:1, 2:6, 3:49, 4:376, 5:3294, 6:29928, 7:278411, 8:2632758,
+  9:25154060, 10:241882509, 11:2335807857, 12:22635291815,13:219935518608

@@ -1,0 +1,17 @@
+X | Not(X)
+T |  F
+? |  ?
+F |  T
+
+X | Y | And(X,Y)
+T | T |  T
+T | ? |  ?
+T | F |  F
+? | T |  ?
+? | ? |  ?
+? | F |  F
+F | T |  F
+F | ? |  F
+F | F |  F
+
+... (and so on)

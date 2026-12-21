@@ -1,0 +1,16 @@
+Level        Element
+
+ 1    Payload#1 
+ 4                Payload#1 Payload#6 
+ 4                Payload#3 Payload#4 
+ 5                    Payload#17 UNDEFINED 
+ 4                Payload#0 
+ 3            Payload#5 
+ 2        Payload#3 
+ 1    Payload#9 UNDEFINED 
+ 2        Payload#888 UNDEFINED 
+ 1    Payload#9 UNDEFINED 
+
+ Unused payloads: [Payload#2]
+
+ Missing payloads: [Payload#17, Payload#888, Payload#9]

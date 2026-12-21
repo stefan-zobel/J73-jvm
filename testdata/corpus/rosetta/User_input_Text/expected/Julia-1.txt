@@ -1,0 +1,12 @@
+String? cheese
+Your input was "cheese".
+
+Integer? 75000
+Your input was "75000".
+
+mike@harlan:~/rosetta/julia$ julia user_input_text.jl
+String? theory
+Your input was "theory".
+
+Integer? 75,000
+Sorry, but "75,000" does not compute as an integer.

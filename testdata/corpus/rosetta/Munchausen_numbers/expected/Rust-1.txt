@@ -1,0 +1,1 @@
+Munchausen numbers below 5_000 : [1, 3435]

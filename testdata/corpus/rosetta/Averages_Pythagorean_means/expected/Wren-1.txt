@@ -1,0 +1,5 @@
+For the numbers 1..10:
+  Arithmetic mean = 5.5
+  Geometric mean  = 4.5287286881168
+  Harmonic mean   = 3.4141715214741
+  A >= G >= H     = true

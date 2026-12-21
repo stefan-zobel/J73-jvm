@@ -1,0 +1,19 @@
+Using Racket data.
+Rule 1 results:
+mean x: 0.0004 std x: 0.7153 mean y: 0.0702 std y: 0.6462
+Rule 2 results:
+mean x: 0.0009 std x: 1.0371 mean y: -0.0103 std y: 0.8999
+Rule 3 results:
+mean x: 0.0439 std x: 7.9871 mean y: -0.0063 std y: 4.7784
+Rule 4 results:
+mean x: 3.1341 std x: 1.5874 mean y: 5.421 std y: 3.9304
+
+Using new data.
+Rule 1 results:
+mean x: -0.0814 std x: 0.7761 mean y: -0.0187 std y: 0.799
+Rule 2 results:
+mean x: 0.0009 std x: 0.9237 mean y: 0.0028 std y: 0.9626
+Rule 3 results:
+mean x: 0.0123 std x: 4.7695 mean y: 0.0658 std y: 3.7198
+Rule 4 results:
+mean x: -6.7132 std x: 4.5367 mean y: 1.632 std y: 2.0975

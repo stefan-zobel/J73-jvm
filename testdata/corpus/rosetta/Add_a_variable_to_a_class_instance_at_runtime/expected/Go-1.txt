@@ -1,0 +1,11 @@
+Create two fields at runtime: 
+  Field #1:
+       Enter name  : a
+       Enter value : rosetta
+
+  Field #2:
+       Enter name  : b
+       Enter value : 64
+
+Which field do you want to inspect ? a
+Its value is 'rosetta'

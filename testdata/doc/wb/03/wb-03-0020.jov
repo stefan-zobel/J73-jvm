@@ -1,0 +1,13 @@
+CONSTANT ITEM READY B 1 = TRUE;
+.
+.
+.
+IF READY;
+
+      SUM = SUM/2;
+
+ELSE
+
+      SUM = SUM-9;
+
+ANSWER = SUM;

@@ -1,0 +1,10 @@
+{
+ "task": "Numbers whose binary and ternary digit sums are prime",
+ "url": "https://rosettacode.org/wiki/Numbers_whose_binary_and_ternary_digit_sums_are_prime",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Numbers_whose_binary_and_ternary_digit_sums_are_prime/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte, including the missing record end after the last line. The short-circuited AND evaluates the second test only when the first is true (5.2)"
+}

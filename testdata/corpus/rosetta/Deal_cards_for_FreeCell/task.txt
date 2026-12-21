@@ -1,0 +1,2 @@
+Deal cards for FreeCell
+https://rosettacode.org/wiki/Deal_cards_for_FreeCell

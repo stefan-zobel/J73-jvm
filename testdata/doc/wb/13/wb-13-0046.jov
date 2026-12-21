@@ -1,0 +1,10 @@
+TABLE INFO (1 : 10);
+      BEGIN
+      ITEM NAME C 20;
+      ITEM MARRIED B;
+      CASE MARRIED
+            BEGIN
+            (FALSE): ;
+            (TRUE):  ITEM NO'OF'KIDS U, 0 : 20;
+            END
+      END

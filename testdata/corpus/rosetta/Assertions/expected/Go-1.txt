@@ -1,0 +1,11 @@
+panic: 42
+
+panic PC=0x2b772d1a1048
+runtime.panic+0xa7 /pool/go/src/pkg/runtime/proc.c:1032
+        runtime.panic(0x40e820, 0x2a)
+main.main+0x48 /pool/test.go:8
+        main.main()
+runtime.mainstart+0xf /pool/go/src/pkg/runtime/amd64/asm.s:77
+        runtime.mainstart()
+runtime.goexit /pool/go/src/pkg/runtime/proc.c:148
+        runtime.goexit()

@@ -1,0 +1,4 @@
+Method load, spin, load, spin, fire, spin, fire produces 55.54253 per cent deaths.
+Method load, spin, load, spin, fire, fire produces 58.32598 per cent deaths.
+Method load, load, spin, fire, spin, fire produces 55.54244 per cent deaths.
+Method load, load, spin, fire, fire produces 50.02247 per cent deaths.

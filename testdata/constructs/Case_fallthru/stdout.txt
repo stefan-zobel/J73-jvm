@@ -1,0 +1,14 @@
+0: zero
+1: small+mid
+2: small+mid
+3: small+mid
+4: +mid
+5: small+mid
+6: mid
+7: mid
+8: mid
+9: mid
+10: big!
+11: !
+12: big!
+cvcvvc

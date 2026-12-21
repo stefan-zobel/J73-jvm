@@ -1,0 +1,2 @@
+Find the intersection of two lines
+https://rosettacode.org/wiki/Find_the_intersection_of_two_lines

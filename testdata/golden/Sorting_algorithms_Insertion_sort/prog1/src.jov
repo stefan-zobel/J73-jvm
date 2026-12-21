@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM INSERTIONSORT;
+BEGIN
+  TABLE TEST (1:10);
+    ITEM VAL S 15 = 7, -5, 0, 2, 99, 16, 4, 20, 47, 19;
+
+  PUTA(SYSOUT, 'Before: ', 8);
+  PRINTARR(TEST, 3);
+  SORTARR(: TEST);
+  PUTA(SYSOUT, 'After:  ', 8);
+  PRINTARR(TEST, 3);
+
+  "Insertion-sort a table in place."
+  PROC SORTARR (: ARR);
+    BEGIN
+    TABLE ARR (1:10);
+      ITEM ELEM S 15;
+    ITEM VALUE S 15;
+    ITEM JJ S 15;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      BEGIN
+      VALUE = ELEM(I);
+      JJ = I - 1;
+      "Both operands of AND have one bit, so the right operand is not"
+      "evaluated when JJ < 1 (MIL-STD-1589C 5.2)."
+      WHILE JJ >= 1 AND VALUE < ELEM(JJ);
+        BEGIN
+        ELEM(JJ + 1) = ELEM(JJ);
+        JJ = JJ - 1;
+        END
+      ELEM(JJ + 1) = VALUE;
+      END
+    END
+
+  "Print a table, each element right-justified in a field of WW characters."
+  PROC PRINTARR (ARR, WW);
+    BEGIN
+    TABLE ARR (1:10);
+      ITEM ELEM S 15;
+    ITEM WW S 15;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      PUTI(SYSOUT, ELEM(I), WW);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

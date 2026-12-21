@@ -1,0 +1,5 @@
+TYPE table-type-name  [ zone-part ]
+
+      TABLE  [ table-heading ];
+
+            entry-description

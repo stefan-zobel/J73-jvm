@@ -1,0 +1,25 @@
+Simple incrementer
+q0	[1] 1  1 
+q0	 1 [1] 1 
+q0	 1  1 [1]
+q0	 1  1  1 [B]
+___________________
+Three-state busy beaver
+a	[0]
+b	 1 [0]
+a	[1] 1 
+c	[0] 1  1 
+b	[0] 1  1  1 
+a	[0] 1  1  1  1 
+b	 1 [1] 1  1  1 
+b	 1  1 [1] 1  1 
+b	 1  1  1 [1] 1 
+b	 1  1  1  1 [1]
+b	 1  1  1  1  1 [0]
+a	 1  1  1  1 [1] 1 
+c	 1  1  1 [1] 1  1 
+halt	 1  1  1 [1] 1  1 
+___________________
+Five-state busy beaver
+Steps: 47176870
+Band lenght: 12289

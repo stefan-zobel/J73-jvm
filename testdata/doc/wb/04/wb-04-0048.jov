@@ -1,0 +1,13 @@
+TYPE ALPHA STATUS (V(A), V(B), V(C), V(D), V(E), V(F);
+  V(G));
+
+TABLE TWO'D (V(B) : V(F)) = POS (V(C)) : 2(10), 2(10),
+  POS(V(F)) : 10;
+
+      BEGIN
+
+      ITEM LENGTH U;
+
+      ITEM WIDTH U;
+
+      END

@@ -1,0 +1,4 @@
+DEF BLOCK PSEUDOBLOCK;
+       BEGIN
+       CONSTANT ITEM PI F = 3.14159;
+       END

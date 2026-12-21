@@ -1,0 +1,10 @@
+{
+ "task": "Array length",
+ "url": "https://rosettacode.org/wiki/Array_length",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Array_length/a68/array-length",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with NENT (6.3.12); the first line is the value of the a68j output without the field width and plus sign of ALGOL 68 transput. The second line is extra and follows from 6.3.8 for BITSINWORD = 32: an entry of C 6 has 6 bytes and the table two entries of two words each, so the program runs under j73-32 only"
+}

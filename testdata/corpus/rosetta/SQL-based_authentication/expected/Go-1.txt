@@ -1,0 +1,6 @@
+User sam authenticated
+
+sam d5d1ef775a89f2b504dc808e66087f3d a939f77466e91527e748377cc14dfd66
+User sam already exits
+User pam unknown
+User sam invalid password

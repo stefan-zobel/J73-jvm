@@ -1,0 +1,24 @@
+Dating service should NOT offer a date with Ariel
+Dating service should offer a date with Bertha
+    Sailor Dune should take an offer to date her.
+    Sailor Kai should take an offer to date her.
+    Sailor Ray should take an offer to date her.
+    Sailor Tao should take an offer to date her.
+Dating service should offer a date with Blue
+    Sailor Dune should take an offer to date her.
+    Sailor Kai should take an offer to date her.
+    Sailor Ray should take an offer to date her.
+    Sailor Tao should take an offer to date her.
+Dating service should NOT offer a date with Cali
+Dating service should NOT offer a date with Catalina
+Dating service should NOT offer a date with Gale
+Dating service should offer a date with Hannah
+    Sailor Adrian should take an offer to date her.
+    Sailor Caspian should take an offer to date her.
+    Sailor Finn should take an offer to date her.
+    Sailor Fisher should take an offer to date her.
+    Sailor Heron should take an offer to date her.
+    Sailor Sailor should take an offer to date her.
+Dating service should NOT offer a date with Isla
+Dating service should NOT offer a date with Marina
+Dating service should NOT offer a date with Shelly

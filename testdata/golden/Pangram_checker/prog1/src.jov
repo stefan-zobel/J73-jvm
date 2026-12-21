@@ -1,0 +1,35 @@
+START !COMPOOL ('J73IO');
+PROGRAM PANGRAM;
+BEGIN
+  TABLE EXAMPLES (1:3) C 44 = 'The quick brown fox jumps over the lazy dog.',
+                              'The five boxing wizards dump quickly.',
+                              'abcdefghijklmnopqrstuvwxyz';
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PUTA(SYSOUT, '"', 1); PUTA(SYSOUT, EXAMPLES(I), 0); PUTA(SYSOUT, '" is', 4);
+    IF NOT PANGRAM(EXAMPLES(I));
+      PUTA(SYSOUT, ' not', 4);
+    PUTA(SYSOUT, ' a pangram.', 11);
+    ENDREC(SYSOUT);
+    END
+
+  "Whether SS contains every letter of the alphabet, in either case"
+  PROC PANGRAM (SS) B 1;
+    BEGIN
+    ITEM SS C 44;
+    CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+    CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    TABLE LETTERS (0:25) B 1;
+    FOR L : 0 BY 1 WHILE L <= 25;
+      LETTERS(L) = FALSE;
+    FOR I : 0 BY 1 WHILE I <= 43;
+      FOR L : 0 BY 1 WHILE L <= 25;
+        IF BYTE(SS, I, 1) = BYTE(LOWER, L, 1) OR BYTE(SS, I, 1) = BYTE(UPPER, L, 1);
+          LETTERS(L) = TRUE;
+    PANGRAM = TRUE;
+    FOR L : 0 BY 1 WHILE L <= 25;
+      IF NOT LETTERS(L);
+        PANGRAM = FALSE;
+    END
+END
+TERM

@@ -1,0 +1,10 @@
+Number of twin prime pairs less than 10: 2
+Number of twin prime pairs less than 100: 8
+Number of twin prime pairs less than 1000: 35
+Number of twin prime pairs less than 10000: 205
+Number of twin prime pairs less than 100000: 1224
+Number of twin prime pairs less than 1000000: 8169
+Number of twin prime pairs less than 10000000: 58980
+Number of twin prime pairs less than 100000000: 440312
+Number of twin prime pairs less than 1000000000: 3424506
+Number of twin prime pairs less than 10000000000: 27412679

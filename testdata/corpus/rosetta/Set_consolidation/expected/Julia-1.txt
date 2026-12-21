@@ -1,0 +1,13 @@
+p = Set{ASCIIString}({"B","A"})
+q = Set{ASCIIString}({"C","D"})
+r = Set{ASCIIString}({"B","D"})
+s = Set{ASCIIString}({"I","K","H"})
+t = Set{ASCIIString}({"G","F","H"})
+consolidate([p, q]) =
+    [Set{ASCIIString}({"B","A"}),Set{ASCIIString}({"C","D"})]
+consolidate([p, r]) =
+    [Set{ASCIIString}({"B","A","D"})]
+consolidate([p, q, r]) =
+    [Set{ASCIIString}({"B","A","C","D"})]
+consolidate([p, q, r, s, t]) =
+    [Set{ASCIIString}({"B","A","C","D"}),Set{ASCIIString}({"I","G","K","H","F"})]

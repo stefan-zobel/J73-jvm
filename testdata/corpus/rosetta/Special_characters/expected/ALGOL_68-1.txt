@@ -1,0 +1,5 @@
+flip:T!
+flop:F!
+blank: !
+error char:*!
+null character:

@@ -1,0 +1,11 @@
+nth_root(1024,10) = 2, builtin = 2
+nth_root(27,3) = 3, builtin = 3
+nth_root(2,2) = 1.414213562, builtin = 1.414213562
+nth_root(5642,125) = 1.071547592, builtin = 1.071547592
+nth_root(4913,3) = 17, builtin = 17
+nth_root(8,3) = 2, builtin = 2
+nth_root(16,2) = 4, builtin = 4
+nth_root(16,4) = 2, builtin = 2
+nth_root(125,3) = 5, builtin = 5
+nth_root(1000000000,3) = 1000, builtin = 1000
+nth_root(1000000000,9) = 10, builtin = 10

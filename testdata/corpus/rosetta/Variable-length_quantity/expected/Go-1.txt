@@ -1,0 +1,4 @@
+2097152 encodes into 4 bytes: 80808002
+2097152 decoded
+2097151 encodes into 4 bytes: feffff01
+2097151 decoded

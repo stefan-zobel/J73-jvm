@@ -1,0 +1,10 @@
+$ ./test_markov rules1 test1
+I bought a bag of apples from my brother.
+$ ./test_markov rules2 test2
+I bought a bag of apples from T shop.
+$ ./test_markov rules3 test3
+I bought a bag of apples with my money from T shop.
+$ ./test_markov rules4 test4
+11111111111111111111
+$ ./test_markov rules5 test5
+00011H1111000

@@ -1,0 +1,233 @@
+ ./FastLucasLehmerMod
+
+===========================================================
+Fast Lucas Calculator – Generalised P,Q + Lucas‑Lehmer Demo
+===========================================================
+
+Default sequence L(n) = V_n(1,-1):
+Operations: ² ² ² ² ³
+Hybrid method time: 0 ms
+L(30) = 1860498
+
+Lucas‑Lehmer test for small Mersenne numbers:
+========================================
+Lucas‑Lehmer test for M_2 = 2^2 - 1
+========================================
+M_2 has 1 decimal digits
+M_2 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_3 = 2^3 - 1
+========================================
+M_3 has 1 decimal digits
+M_3 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_5 = 2^5 - 1
+========================================
+M_5 has 2 decimal digits
+M_5 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_7 = 2^7 - 1
+========================================
+M_7 has 3 decimal digits
+M_7 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_13 = 2^13 - 1
+========================================
+M_13 has 4 decimal digits
+M_13 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_17 = 2^17 - 1
+========================================
+M_17 has 6 decimal digits
+M_17 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_19 = 2^19 - 1
+========================================
+M_19 has 6 decimal digits
+M_19 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_31 = 2^31 - 1
+========================================
+M_31 has 10 decimal digits
+M_31 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_61 = 2^61 - 1
+========================================
+M_61 has 19 decimal digits
+M_61 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_89 = 2^89 - 1
+========================================
+M_89 has 27 decimal digits
+M_89 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_107 = 2^107 - 1
+========================================
+M_107 has 33 decimal digits
+M_107 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_127 = 2^127 - 1
+========================================
+M_127 has 39 decimal digits
+M_127 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_521 = 2^521 - 1
+========================================
+M_521 has 157 decimal digits
+M_521 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_607 = 2^607 - 1
+========================================
+M_607 has 183 decimal digits
+M_607 is PRIME.
+Time: 0 ms
+
+========================================
+Lucas‑Lehmer test for M_1279 = 2^1279 - 1
+========================================
+M_1279 has 386 decimal digits
+M_1279 is PRIME.
+Time: 1 ms
+
+========================================
+Lucas‑Lehmer test for M_2203 = 2^2203 - 1
+========================================
+M_2203 has 664 decimal digits
+M_2203 is PRIME.
+Time: 1 ms
+
+========================================
+Lucas‑Lehmer test for M_2281 = 2^2281 - 1
+========================================
+M_2281 has 687 decimal digits
+M_2281 is PRIME.
+Time: 1 ms
+
+========================================
+Lucas‑Lehmer test for M_3217 = 2^3217 - 1
+========================================
+M_3217 has 969 decimal digits
+M_3217 is PRIME.
+Time: 4 ms
+
+========================================
+Lucas‑Lehmer test for M_4253 = 2^4253 - 1
+========================================
+M_4253 has 1281 decimal digits
+M_4253 is PRIME.
+Time: 7 ms
+
+========================================
+Lucas‑Lehmer test for M_4423 = 2^4423 - 1
+========================================
+M_4423 has 1332 decimal digits
+M_4423 is PRIME.
+Time: 7 ms
+
+========================================
+Lucas‑Lehmer test for M_9689 = 2^9689 - 1
+========================================
+M_9689 has 2917 decimal digits
+M_9689 is PRIME.
+Time: 42 ms
+
+========================================
+Lucas‑Lehmer test for M_9941 = 2^9941 - 1
+========================================
+M_9941 has 2993 decimal digits
+M_9941 is PRIME.
+Time: 33 ms
+
+========================================
+Lucas‑Lehmer test for M_11213 = 2^11213 - 1
+========================================
+M_11213 has 3376 decimal digits
+M_11213 is PRIME.
+Time: 44 ms
+
+========================================
+Lucas‑Lehmer test for M_19937 = 2^19937 - 1
+========================================
+M_19937 has 6002 decimal digits
+M_19937 is PRIME.
+Time: 185 ms
+
+========================================
+Lucas‑Lehmer test for M_21701 = 2^21701 - 1
+========================================
+M_21701 has 6533 decimal digits
+M_21701 is PRIME.
+Time: 226 ms
+
+========================================
+Lucas‑Lehmer test for M_23209 = 2^23209 - 1
+========================================
+M_23209 has 6987 decimal digits
+M_23209 is PRIME.
+Time: 280 ms
+
+========================================
+Lucas‑Lehmer test for M_44497 = 2^44497 - 1
+========================================
+M_44497 has 13395 decimal digits
+M_44497 is PRIME.
+Time: 1258 ms
+
+========================================
+Lucas‑Lehmer test for M_86243 = 2^86243 - 1
+========================================
+M_86243 has 25962 decimal digits
+M_86243 is PRIME.
+Time: 6221 ms
+
+========================================
+Lucas‑Lehmer test for M_110503 = 2^110503 - 1
+========================================
+M_110503 has 33265 decimal digits
+M_110503 is PRIME.
+Time: 10932 ms
+
+========================================
+Lucas‑Lehmer test for M_132049 = 2^132049 - 1
+========================================
+M_132049 has 39751 decimal digits
+M_132049 is PRIME.
+Time: 16596 ms
+
+
+Usage examples:
+  ./FastLucasLehmerMod 1000 -m=1000000007            # L(1000) mod p
+  ./FastLucasLehmerMod 1000 -P=3 -Q=2 -m=123456789   # V_1000(3,2) mod m
+  ./FastLucasLehmerMod -lucaslehmer=13               # Test M_13
+  ./FastLucasLehmerMod -lucaslehmer=31               # Test M_31
+  ./FastLucasLehmerMod -lucaslehmer=11213            # Test M_11213
+  ./FastLucasLehmerMod 1000000 -benchmark            # Benchmark integer
+  ./FastLucasLehmerMod 1000000 -m=1000000007 -benchmark  # Benchmark modular
+
+Program completed.

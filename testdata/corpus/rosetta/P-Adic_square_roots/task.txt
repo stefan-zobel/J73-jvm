@@ -1,0 +1,2 @@
+P-Adic square roots
+https://rosettacode.org/wiki/P-Adic_square_roots

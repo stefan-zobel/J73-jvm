@@ -1,0 +1,2 @@
+Ukkonen’s suffix tree construction
+https://rosettacode.org/wiki/Ukkonen’s_suffix_tree_construction

@@ -1,0 +1,5 @@
+Plain text:            : Rosetta Code
+Plain text as a number : 25512506514985639724585018469
+Encoded                : 916709442744356653386978770799029131264344
+Decoded                : 25512506514985639724585018469
+Decoded number as text : Rosetta Code

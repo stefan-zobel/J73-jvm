@@ -1,0 +1,15 @@
+bottom row: [{1 0 0 0} {0 0 0 11} {0 1 0 0} {0 0 0 4} {0 0 1 0}]
+next row up: [{1 0 0 11} {0 1 0 11} {0 1 0 4} {0 0 1 4}]
+middle row: [{1 1 0 22} {0 2 0 15} {0 1 1 8}]
+xyz relation: {-1 1 -1 0}
+middle row after substituting for z: [{1 1 0 22} {0 2 0 15} {-1 2 0 8}]
+xy relation: {1 1 0 -18}
+middle row after substituting for x: [{0 0 0 40} {0 2 0 15} {0 3 0 -10}]
+next row up: [{0 2 0 55} {0 5 0 5}]
+top row: [{0 7 0 60}]
+y relation: {0 7 0 -91}
+x relation: {1 0 0 -5}
+z relation: {0 0 -1 8}
+x = 5
+y = 13
+z = 8

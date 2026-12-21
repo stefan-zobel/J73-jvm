@@ -1,0 +1,48 @@
+00:00, First watch          8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+00:30, Middle watch         1 bell  ␇ 
+01:00, Middle watch         2 bells ␇ ␇   
+01:30, Middle watch         3 bells ␇ ␇   ␇ 
+02:00, Middle watch         4 bells ␇ ␇   ␇ ␇   
+02:30, Middle watch         5 bells ␇ ␇   ␇ ␇   ␇ 
+03:00, Middle watch         6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+03:30, Middle watch         7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 
+04:00, Middle watch         8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+04:30, Morning watch        1 bell  ␇ 
+05:00, Morning watch        2 bells ␇ ␇   
+05:30, Morning watch        3 bells ␇ ␇   ␇ 
+06:00, Morning watch        4 bells ␇ ␇   ␇ ␇   
+06:30, Morning watch        5 bells ␇ ␇   ␇ ␇   ␇ 
+07:00, Morning watch        6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+07:30, Morning watch        7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 
+08:00, Morning watch        8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+08:30, Forenoon watch       1 bell  ␇ 
+09:00, Forenoon watch       2 bells ␇ ␇   
+09:30, Forenoon watch       3 bells ␇ ␇   ␇ 
+10:00, Forenoon watch       4 bells ␇ ␇   ␇ ␇   
+10:30, Forenoon watch       5 bells ␇ ␇   ␇ ␇   ␇ 
+11:00, Forenoon watch       6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+11:30, Forenoon watch       7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 
+12:00, Forenoon watch       8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+12:30, Afternoon watch      1 bell  ␇ 
+13:00, Afternoon watch      2 bells ␇ ␇   
+13:30, Afternoon watch      3 bells ␇ ␇   ␇ 
+14:00, Afternoon watch      4 bells ␇ ␇   ␇ ␇   
+14:30, Afternoon watch      5 bells ␇ ␇   ␇ ␇   ␇ 
+15:00, Afternoon watch      6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+15:30, Afternoon watch      7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 
+16:00, Afternoon watch      8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+16:30, First/Last dog watch 1 bell  ␇ 
+17:00, First/Last dog watch 2 bells ␇ ␇   
+17:30, First/Last dog watch 3 bells ␇ ␇   ␇ 
+18:00, First/Last dog watch 4 bells ␇ ␇   ␇ ␇   
+18:30, First/Last dog watch 5 bells ␇ ␇   ␇ ␇   ␇ 
+19:00, First/Last dog watch 6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+19:30, First/Last dog watch 7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 
+20:00, First/Last dog watch 8 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ ␇   
+20:30, First watch          1 bell  ␇ 
+21:00, First watch          2 bells ␇ ␇   
+21:30, First watch          3 bells ␇ ␇   ␇ 
+22:00, First watch          4 bells ␇ ␇   ␇ ␇   
+22:30, First watch          5 bells ␇ ␇   ␇ ␇   ␇ 
+23:00, First watch          6 bells ␇ ␇   ␇ ␇   ␇ ␇   
+23:30, First watch          7 bells ␇ ␇   ␇ ␇   ␇ ␇   ␇ 

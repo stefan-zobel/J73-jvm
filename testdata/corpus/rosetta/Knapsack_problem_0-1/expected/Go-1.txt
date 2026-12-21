@@ -1,0 +1,3 @@
+[map compass water sandwich glucose banana suntan cream waterproof trousers waterproof overclothes note-case sunglasses socks]
+weight: 396
+value: 1030

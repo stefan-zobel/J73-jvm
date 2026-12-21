@@ -1,0 +1,5 @@
+1210
+2020
+21200
+3211000
+  1.398922 seconds (8.01 M allocations: 1.049 GiB, 6.91% gc time)

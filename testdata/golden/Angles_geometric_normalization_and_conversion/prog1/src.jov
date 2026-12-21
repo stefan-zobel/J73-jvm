@@ -1,0 +1,77 @@
+START !COMPOOL ('J73IO');
+PROGRAM ANGLES;
+BEGIN
+  "Normalization and conversion of angles in degrees, gradians, mils and radians, with floats
+   of the default precision. J73 has no array of procedures; CONVERT selects the conversion by
+   number with a CASE statement (4.4)."
+  CONSTANT ITEM PI F = 3.14159265358979323846;
+  TABLE VALUES (1:12) F = -2.0, -1.0, 0.0, 1.0, 2.0, 6.2831853, 16.0, 57.2957795, 359.0,
+                          399.0, 6399.0, 1000000.0;
+  ITEM UNDERLINE C 82 =
+    '----------------------------------------------------------------------------------';
+
+  SHOWTABLE('       Degrees        Normalized         Gradians          Mils            Radians', 0);
+  SHOWTABLE('      Gradians        Normalized         Degrees           Mils            Radians', 4);
+  SHOWTABLE('        Mils          Normalized         Degrees         Gradians          Radians', 8);
+  SHOWTABLE('       Radians        Normalized         Degrees         Gradians          Mils', 12);
+
+  "The remainder of X after removing whole multiples of Y, as the ALGOL 68 program forms it."
+  PROC NORM(XX, YY) F;
+  BEGIN
+    ITEM XX F;
+    ITEM YY F;
+    ITEM COUNT S 31;
+    COUNT = (* S,T 31 *)(ABS(XX) / ABS(YY));
+    NORM = XX - (* F *)(COUNT) * YY;
+  END
+
+  "Conversion number WHICH of VALUE: the four conversions of each table follow its
+   normalization, so BASE + 0 normalizes and BASE + 1 .. BASE + 3 convert."
+  PROC CONVERT(WHICH, VALUE) F;
+  BEGIN
+    ITEM WHICH S 15;
+    ITEM VALUE F;
+    CASE WHICH;
+      BEGIN
+      (DEFAULT): CONVERT = 0.0;
+      (0): CONVERT = NORM(VALUE, 360.0);
+      (1): CONVERT = NORM(VALUE, 360.0) * 10.0 / 9.0;
+      (2): CONVERT = NORM(VALUE, 360.0) * 160.0 / 9.0;
+      (3): CONVERT = NORM(VALUE, 360.0) * PI / 180.0;
+      (4): CONVERT = NORM(VALUE, 400.0);
+      (5): CONVERT = NORM(VALUE, 400.0) * 9.0 / 10.0;
+      (6): CONVERT = NORM(VALUE, 400.0) * 16.0;
+      (7): CONVERT = NORM(VALUE, 400.0) * PI / 200.0;
+      (8): CONVERT = NORM(VALUE, 6400.0);
+      (9): CONVERT = NORM(VALUE, 6400.0) * 9.0 / 160.0;
+      (10): CONVERT = NORM(VALUE, 6400.0) / 16.0;
+      (11): CONVERT = NORM(VALUE, 6400.0) * PI / 3200.0;
+      (12): CONVERT = NORM(VALUE, 2.0 * PI);
+      (13): CONVERT = NORM(VALUE, 2.0 * PI) * 180.0 / PI;
+      (14): CONVERT = NORM(VALUE, 2.0 * PI) * 200.0 / PI;
+      (15): CONVERT = NORM(VALUE, 2.0 * PI) * 3200.0 / PI;
+      END
+  END
+
+  PROC SHOWTABLE(HEADING, BASE);
+  BEGIN
+    ITEM HEADING C 82;
+    ITEM BASE S 15;
+    PUTA(SYSOUT, HEADING, 0);
+    ENDREC(SYSOUT);
+    PUTA(SYSOUT, UNDERLINE, 82);
+    ENDREC(SYSOUT);
+    FOR I : 1 BY 1 WHILE I <= 12;
+      BEGIN
+      PUTF(SYSOUT, VALUES(I), 15, 7);
+      FOR P : 0 BY 1 WHILE P <= 3;
+        BEGIN
+        PUTX(SYSOUT, 2);
+        PUTF(SYSOUT, CONVERT(BASE + P, VALUES(I)), 15, 7);
+        END
+      ENDREC(SYSOUT);
+      END
+    ENDREC(SYSOUT);
+  END
+END
+TERM

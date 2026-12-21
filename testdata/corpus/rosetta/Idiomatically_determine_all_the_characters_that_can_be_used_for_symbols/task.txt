@@ -1,0 +1,2 @@
+Idiomatically determine all the characters that can be used for symbols
+https://rosettacode.org/wiki/Idiomatically_determine_all_the_characters_that_can_be_used_for_symbols

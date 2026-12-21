@@ -1,0 +1,6 @@
+message                  Rosetta Code!
+hex data                 b'526f736574746120436f646521'
+plain text integer       6531201667836323769493764728097
+encrypted text integer   5307878626309103053766094186556322974789734
+decrypted text integer   6531201667836323769493764728097
+message                  Rosetta Code!

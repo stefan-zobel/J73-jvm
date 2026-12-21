@@ -1,0 +1,5 @@
+1 2 3 4 cc
+2 1 5 6 cc
+3 4 6 5 cccc
+5 6 4 3 ccbb
+Solution is  6 5 4 3

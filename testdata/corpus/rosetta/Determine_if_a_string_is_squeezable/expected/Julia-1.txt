@@ -1,0 +1,27 @@
+«««»»» (length 0)
+is not squeezed, so remains:
+«««»»» (length 0).
+
+«««"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln »»» (length 72)
+squeezes to:
+«««"If I were two-faced, would I be wearing this one?" - Abraham Lincoln »»» (length 70).
+
+«««..1111111111111111111111111111111111111111111111111111111111111117777888»»» (length 72)
+squeezes to:
+«««..1111111111111111111111111111111111111111111111111111111111111117888»»» (length 69).
+
+«««I never give 'em hell, I just tell the truth, and they think it's hell. »»» (length 72)
+is not squeezed, so remains:
+«««I never give 'em hell, I just tell the truth, and they think it's hell. »»» (length 72).
+
+«««                                                    --- Harry S Truman  »»» (length 72)
+squeezes to:
+««« --- Harry S Truman »»» (length 20).
+
+«««                                                    --- Harry S Truman  »»» (length 72)
+squeezes to:
+«««                                                    - Harry S Truman  »»» (length 70).
+
+«««                                                    --- Harry S Truman  »»» (length 72)
+squeezes to:
+«««                                                    --- Hary S Truman  »»» (length 71).

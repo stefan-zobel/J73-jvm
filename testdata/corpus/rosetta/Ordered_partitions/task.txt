@@ -1,0 +1,2 @@
+Ordered partitions
+https://rosettacode.org/wiki/Ordered_partitions

@@ -1,0 +1,5 @@
+ Decimal: ** -> '<Raised exception>'; pow -> '<Raised exception>'
+Fraction: ** -> Fraction(1, 1); pow -> Fraction(1, 1)
+ complex: ** -> (1+0j); pow -> (1+0j)
+   float: ** -> 1.0; pow -> 1.0
+     int: ** -> 1; pow -> 1

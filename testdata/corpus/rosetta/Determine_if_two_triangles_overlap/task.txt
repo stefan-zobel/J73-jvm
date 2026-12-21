@@ -1,0 +1,2 @@
+Determine if two triangles overlap
+https://rosettacode.org/wiki/Determine_if_two_triangles_overlap

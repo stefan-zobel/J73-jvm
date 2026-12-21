@@ -1,0 +1,38 @@
+Checking the 12 statements against all possibilities.
+
+                 1  2  3  4  5  6  7  8  9 10 11 12
+      Near Miss: T  F  F  T  F  F  F  T* F  F  F  F 
+      Near Miss: T  F  F  F  T  F  F  T* F  F  F  F 
+      Near Miss: T  F  F  F  T  F  F  T  F  F  T* F 
+      Near Miss: T  F  T  T  F  T  T  F  F* F  F  F 
+      Near Miss: T  F  T  T  F  F  T* T  T  F  F  F 
+      Near Miss: T  F  F  T  F  F* F  T  T  F  F  F 
+      Near Miss: T  T  F  T  F  F  T  F* T  F  F  F 
+      Near Miss: T  T  F  T  F  F  T  F  T  F* F  F 
+    Exact Match: T  F  T  T  F  T  T  F  F  F  T  F 
+      Near Miss: T* F  F  F  T  F  F  T  F  F  T  F 
+      Near Miss: T  F  F  F  T  F  F  T  F  F  T  T*
+      Near Miss: T  F  F  F  T  T  F  T* T  F  T  F 
+      Near Miss: T  T  F  T  F  F  T  F  T  F  F  F*
+     Total Miss: T* T* F* F* F* F* T* T* F* F* T* F*
+     Total Miss: T* F* F* T* F* F* F* T* F* T* F* F*
+      Near Miss: T* F  F  T  F  F  F  T  F  T  T  T 
+      Near Miss: T  F  F  T  F  F  F  T  F  T  T  F*
+      Near Miss: T* F  F  F  T  F  F  T  F  T  T  T 
+      Near Miss: T  F  F  F  T  F  F  T  F  T  T  F*
+
+Distribution of matches
+ Matches  Cases
+    12 =>    1
+    11 =>   16
+    10 =>   65
+     9 =>  236
+     8 =>  488
+     7 =>  781
+     6 =>  909
+     5 =>  791
+     4 =>  514
+     3 =>  205
+     2 =>   75
+     1 =>   13
+     0 =>    2

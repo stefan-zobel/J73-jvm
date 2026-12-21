@@ -1,0 +1,5 @@
+{"I bought a B of As from T S.","I bought a bag of apples from my brother.","ok"}
+{"I bought a B of As from T S.","I bought a bag of apples from T shop.","ok"}
+{"I bought a B of As W my Bgage from T S.","I bought a bag of apples with my money from T shop.","ok"}
+{"_1111*11111_","11111111111111111111","ok"}
+{"000000A000000","00011H1111000","ok"}

@@ -1,0 +1,7 @@
+For primes up to 1000000
+    The longest sequence of primes with ascending differences contains 8 primes
+        First such sequence (differences in brackets):
+            128981 (2) 128983 (4) 128987 (6) 128993 (8) 129001 (10) 129011 (12) 129023 (14) 129037
+    The longest sequence of primes with descending differences contains 8 primes
+        First such sequence (differences in brackets):
+            322171 (22) 322193 (20) 322213 (16) 322229 (8) 322237 (6) 322243 (4) 322247 (2) 322249

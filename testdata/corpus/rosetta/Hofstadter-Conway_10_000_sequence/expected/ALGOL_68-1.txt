@@ -1,0 +1,20 @@
+Maximum between 2^1 and 2^2 is about 0.66666667 at 3
+Maximum between 2^2 and 2^3 is about 0.66666667 at 6
+Maximum between 2^3 and 2^4 is about 0.63636364 at 11
+Maximum between 2^4 and 2^5 is about 0.60869565 at 23
+Maximum between 2^5 and 2^6 is about 0.59090909 at 44
+Maximum between 2^6 and 2^7 is about 0.57608696 at 92
+Maximum between 2^7 and 2^8 is about 0.56741573 at 178
+Maximum between 2^8 and 2^9 is about 0.55945946 at 370
+Maximum between 2^9 and 2^10 is about 0.55493741 at 719
+Maximum between 2^10 and 2^11 is about 0.55010087 at 1487
+Maximum between 2^11 and 2^12 is about 0.54746289 at 2897
+Maximum between 2^12 and 2^13 is about 0.54414475 at 5969
+Maximum between 2^13 and 2^14 is about 0.54244271 at 11651
+Maximum between 2^14 and 2^15 is about 0.54007110 at 22223
+Maximum between 2^15 and 2^16 is about 0.53878402 at 45083
+Maximum between 2^16 and 2^17 is about 0.53704366 at 89516
+Maximum between 2^17 and 2^18 is about 0.53602007 at 181385
+Maximum between 2^18 and 2^19 is about 0.53464543 at 353683
+Maximum between 2^19 and 2^20 is about 0.53377923 at 722589
+You too might have won $1000 with an answer of n = 1489

@@ -1,0 +1,5 @@
+Length of 27: 112
+First four: 27, 82, 41, 124
+Last four: 8, 4, 2, 1
+Longest length is 351
+with N = 77031

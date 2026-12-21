@@ -1,0 +1,2 @@
+     C = "ABCDEF";
+     BYTE(C,2,3) = "XYZ";

@@ -1,0 +1,2 @@
+Verify distribution uniformity/Chi-squared test
+https://rosettacode.org/wiki/Verify_distribution_uniformity/Chi-squared_test

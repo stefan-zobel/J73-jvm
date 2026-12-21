@@ -1,0 +1,2 @@
+Wasteful, equidigital and frugal numbers
+https://rosettacode.org/wiki/Wasteful,_equidigital_and_frugal_numbers

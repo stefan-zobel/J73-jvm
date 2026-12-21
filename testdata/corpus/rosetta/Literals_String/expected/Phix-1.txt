@@ -1,0 +1,13 @@
+       Code     Value   Meaning
+        \n       #10     newline
+        \r       #13     carriage return
+        \b       #08     backspace
+        \t       #09     tab
+        \\       #5C     backslash
+        \"       #22	 double quote (the \ is optional in ', mandatory in ")
+        \'       #27	 single quote (the \ is optional in ", mandatory in ')
+        \0       #00     null
+        \#HH     #HH     any hexadecimal byte
+        \xHH     #HH     any hexadecimal byte
+        \uH4      -      any 16-bit unicode point, eg "\u1234", max #FFFF
+        \UH8      -      any 32-bit unicode point, eg "\U00105678", max #10FFFF

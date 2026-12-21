@@ -1,0 +1,4 @@
+The sum of a series:
+(1/x^2 over x = 1..1000)
+    by seriesSumA -> 1.6439345666815615
+    by seriesSumB -> 1.6439345666815615

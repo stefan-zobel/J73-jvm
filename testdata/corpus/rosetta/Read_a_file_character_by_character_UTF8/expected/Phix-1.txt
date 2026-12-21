@@ -1,0 +1,6 @@
+length of utf8 is 9 bytes
+char 1 is 1 bytes
+char 2 is 2 bytes
+char 3 is 3 bytes
+char 4 is 3 bytes
+char 5 - EOF

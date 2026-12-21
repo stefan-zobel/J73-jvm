@@ -1,0 +1,2 @@
+Video display modes
+https://rosettacode.org/wiki/Video_display_modes

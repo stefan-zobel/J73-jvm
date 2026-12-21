@@ -1,0 +1,109 @@
+START !COMPOOL ('J73IO');
+PROGRAM RPNINFIX;
+BEGIN
+  "A stack of infix expressions with the precedence of their outermost
+   operator; an operand has the precedence 9. The tokens of the inputs are
+   single characters separated by blanks."
+  TABLE STACKTEXT (1:20) C 60;
+  TABLE STACKLEN (1:20) S 15;
+  TABLE STACKPREC (1:20) S 15;
+  ITEM DEPTH S 15;
+  CONVERT('3 4 2 * 1 5 - 2 3 ^ ^ / +', 25);
+  ENDREC(SYSOUT);
+  CONVERT('1 2 + 3 4 + ^ 5 6 + ^', 21);
+
+  PROC PRECEDENCE (OP) S 15;
+    BEGIN
+    ITEM OP C 1;
+    IF OP = '^';
+      PRECEDENCE = 4;
+    ELSE IF OP = '*' OR OP = '/';
+      PRECEDENCE = 3;
+    ELSE IF OP = '+' OR OP = '-';
+      PRECEDENCE = 2;
+    ELSE
+      PRECEDENCE = 9;
+    END
+
+  PROC SHOWSTACK;
+    BEGIN
+    PUTA(SYSOUT, '[', 1);
+    FOR I : 1 BY 1 WHILE I <= DEPTH;
+      BEGIN
+      IF I > 1;
+        PUTA(SYSOUT, ', ', 2);
+      PUTA(SYSOUT, STACKTEXT(I), STACKLEN(I));
+      END
+    PUTA(SYSOUT, ']', 1);
+    END
+
+  PROC CONVERT (RPN, LEN);
+    BEGIN
+    ITEM RPN C 40;
+    ITEM LEN S 15;
+    ITEM TOK C 1;
+    ITEM PP S 15;
+    ITEM LEFT C 60;
+    ITEM LLEN S 15;
+    ITEM RIGHT C 60;
+    ITEM RLEN S 15;
+    ITEM RESULT C 60;
+    ITEM NN S 15;
+    PUTA(SYSOUT, 'Postfix : ', 10);
+    PUTA(SYSOUT, RPN, LEN);
+    ENDREC(SYSOUT);
+    DEPTH = 0;
+    FOR K : 0 BY 2 WHILE K < LEN;
+      BEGIN
+      TOK = BYTE(RPN, K, 1);
+      PP = PRECEDENCE(TOK);
+      IF PP = 9;
+        BEGIN
+        DEPTH = DEPTH + 1;
+        STACKTEXT(DEPTH) = TOK;
+        STACKLEN(DEPTH) = 1;
+        STACKPREC(DEPTH) = 9;
+        END
+      ELSE
+        BEGIN
+        "the right operand is on top, the left one below it"
+        RIGHT = STACKTEXT(DEPTH);
+        RLEN = STACKLEN(DEPTH);
+        IF STACKPREC(DEPTH) < PP OR (STACKPREC(DEPTH) = PP AND TOK <> '^');
+          BEGIN
+          RIGHT = '(';
+          BYTE(RIGHT, 1, RLEN) = STACKTEXT(DEPTH);
+          BYTE(RIGHT, RLEN + 1, 1) = ')';
+          RLEN = RLEN + 2;
+          END
+        DEPTH = DEPTH - 1;
+        LEFT = STACKTEXT(DEPTH);
+        LLEN = STACKLEN(DEPTH);
+        IF STACKPREC(DEPTH) < PP OR (STACKPREC(DEPTH) = PP AND TOK = '^');
+          BEGIN
+          LEFT = '(';
+          BYTE(LEFT, 1, LLEN) = STACKTEXT(DEPTH);
+          BYTE(LEFT, LLEN + 1, 1) = ')';
+          LLEN = LLEN + 2;
+          END
+        RESULT = LEFT;
+        NN = LLEN;
+        BYTE(RESULT, NN, 1) = ' ';
+        BYTE(RESULT, NN + 1, 1) = TOK;
+        BYTE(RESULT, NN + 2, 1) = ' ';
+        BYTE(RESULT, NN + 3, RLEN) = RIGHT;
+        STACKTEXT(DEPTH) = RESULT;
+        STACKLEN(DEPTH) = NN + 3 + RLEN;
+        STACKPREC(DEPTH) = PP;
+        END
+      PUTA(SYSOUT, TOK, 1);
+      PUTA(SYSOUT, ' -> ', 4);
+      SHOWSTACK;
+      ENDREC(SYSOUT);
+      END
+    PUTA(SYSOUT, 'Infix : ', 8);
+    PUTA(SYSOUT, STACKTEXT(DEPTH), STACKLEN(DEPTH));
+    ENDREC(SYSOUT);
+    END
+END
+TERM

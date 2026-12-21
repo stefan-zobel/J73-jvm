@@ -1,0 +1,8 @@
+v = Hello world!
+w = this message is a message
+
+v = THIS MESSAGE IS A MESSAGE
+w = this message is a message
+
+v = THIS MESSAGE IS A PROOF
+w = this message is a message

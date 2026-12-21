@@ -1,0 +1,16 @@
+/* start server on terminal 1 */
+$ ./Echo_server
+
+/* start telnet on terminal 2 and type 'hello' */
+$ telnet localhost 12321
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+hello
+hello
+^]
+telnet> quit
+Connection closed.
+
+/* press ctrl-c on terminal 1 to kill the server */
+^C

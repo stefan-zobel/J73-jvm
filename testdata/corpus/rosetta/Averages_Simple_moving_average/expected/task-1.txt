@@ -1,0 +1,14 @@
+function SMA(number: N):
+    stateful integer: P
+    stateful list:    stream
+    number:           average
+
+    stream.append_last(N)
+    if stream.length() > P:
+        # Only average the last P elements of the stream
+        stream.delete_first()
+    if stream.length() == 0:
+        average = 0
+    else:    
+        average = sum( stream.values() ) / stream.length()
+    return average

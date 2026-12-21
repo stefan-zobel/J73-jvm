@@ -1,0 +1,24 @@
+START !COMPOOL ('J73IO');
+PROGRAM ACKERMANN;
+BEGIN
+  "Print a table of ACK(0..3, 0..8)"
+  FOR M : 0 BY 1 WHILE M <= 3;
+    BEGIN
+    FOR N : 0 BY 1 WHILE N <= 8;
+      PUTI(SYSOUT, ACK(M, N), 8);
+    ENDREC(SYSOUT);
+    END
+
+  PROC ACK REC (MM, NN) S 31;
+    BEGIN
+    ITEM MM S 31;
+    ITEM NN S 31;
+    IF MM = 0;
+      ACK = NN + 1;
+    ELSE IF NN = 0;
+      ACK = ACK(MM - 1, 1);
+    ELSE
+      ACK = ACK(MM - 1, ACK(MM, NN - 1));
+    END
+END
+TERM

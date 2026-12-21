@@ -1,0 +1,11 @@
+This will demonstrate function and label scopes.
+All output is happening throung printf(), a function declared in the header stdio.h, which is external to this program.
+Enter a number: 5
+
+You entered an odd number.
+Hello There!
+We now come to goto, it's extremely powerful but it's also prone to misuse. Its use is discouraged and it wasn't even adopted by Java and later languages.
+2 times -1 is -2, which was computed by a function defined in this file. It has global scope within the translation unit.
+Since you jumped in, you will now be greeted, again!
+Hello There!
+If you are trying to figure out what happened, you now understand goto.

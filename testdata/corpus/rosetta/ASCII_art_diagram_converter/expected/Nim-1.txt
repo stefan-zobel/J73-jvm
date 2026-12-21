@@ -1,0 +1,39 @@
+Header from a structure defined at compile time:
+(ID: 30791, QR: 0, Opcode: 15, AA: 0, TC: 1, RD: 1, RA: 1, Z: 3, RCODE: 15, QDCOUNT: 21654, ANCOUNT: 57646, NSCOUNT: 7153, ARCOUNT: 27044)
+
+Same fields/values retrieved with an iterator:
+ID: 30791
+QR: 0
+Opcode: 15
+AA: 0
+TC: 1
+RD: 1
+RA: 1
+Z: 3
+RCODE: 15
+QDCOUNT: 21654
+ANCOUNT: 57646
+NSCOUNT: 7153
+ARCOUNT: 27044
+
+Hexadecimal representation: 7847F7DE5496E12E1BF169A4
+
+Header from a structure defined at runtime: 
+(ID: 30791, QR: 0, Opcode: 15, AA: 0, TC: 1, RD: 1, RA: 1, Z: 3, RCODE: 15, QDCOUNT: 21654, ANCOUNT: 57646, NSCOUNT: 7153, ARCOUNT: 27044)
+
+Same fields/values retrieved with an iterator:
+ID: 30791
+QR: 0
+Opcode: 15
+AA: 0
+TC: 1
+RD: 1
+RA: 1
+Z: 3
+RCODE: 15
+QDCOUNT: 21654
+ANCOUNT: 57646
+NSCOUNT: 7153
+ARCOUNT: 27044
+
+Hexadecimal representation: 78477BBF5496E12E1BF169A4

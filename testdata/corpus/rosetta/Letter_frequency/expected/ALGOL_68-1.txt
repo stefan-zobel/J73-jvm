@@ -1,0 +1,21 @@
+A   11
+B   9
+C   2
+D   13
+E   11
+F   14
+G   4
+H   3
+I   10
+J   0
+[[ Omitted for K – Z and a – p ]]
+q   1
+r   15
+s   19
+t   24
+u   10
+v   0
+w   3
+x   4
+y   1
+z   2

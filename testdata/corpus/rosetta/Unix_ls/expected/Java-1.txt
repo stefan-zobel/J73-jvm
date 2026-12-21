@@ -1,0 +1,23 @@
+total 22.3K
+dr-x    154 Feb 13 02:48 ./
+dr-x  10.9K Apr 14 20:17 ../
+dr-x      0 Dec 09 14:15 boot/
+dr-x    660 May 12 20:48 dev/
+dr-x   2.3K May 12 20:48 etc/
+dr-x     12 Apr 14 20:12 home/
+dr-x    614 Apr 15 15:00 lib/
+dr-x   1.1K Apr 15 15:00 lib32/
+dr-x     46 Feb 13 02:48 lib64/
+dr-x   1.1K Apr 15 15:00 libx32/
+dr-x      0 Feb 13 02:47 media/
+dr-x     32 Apr 14 20:12 mnt/
+dr-x     40 Apr 14 20:18 opt/
+dr-x      0 May 12 20:48 proc/
+d---     30 Feb 13 02:47 root/
+dr-x    400 May 12 20:48 run/
+dr-x   4.2K Feb 13 02:48 sbin/
+dr-x      0 Feb 13 02:47 srv/
+dr-x      0 May 12 20:48 sys/
+drwx    566 May 13 00:41 tmp/
+dr-x    116 Feb 13 02:47 usr/
+dr-x     90 Feb 13 02:47 var/

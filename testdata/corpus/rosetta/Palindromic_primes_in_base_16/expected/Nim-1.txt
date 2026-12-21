@@ -1,0 +1,2 @@
+Found 13 palindromic primes in base 16:
+2 3 5 7 b d 11 101 151 161 191 1b1 1c1

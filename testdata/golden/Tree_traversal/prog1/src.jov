@@ -1,0 +1,96 @@
+START !COMPOOL ('J73IO');
+PROGRAM TREETRAVERSAL;
+BEGIN
+  "The nodes live in a table; LEFT and RIGHT point to entries of it, NULL marks a leaf"
+  TYPE NODE TABLE;
+    BEGIN
+    ITEM VAL S 15;
+    ITEM LEFT P NODE;
+    ITEM RIGHT P NODE;
+    END
+  TABLE NODES (1:9) NODE;
+  TABLE QUEUE (1:20) P NODE;
+  ITEM ROOT P NODE;
+  ITEM HEAD S 15;
+  ITEM TAIL S 15;
+  ITEM CUR P NODE;
+  ITEM USED S 15 = 0;
+  ROOT = MAKE(1, MAKE(2, MAKE(4, MAKE(7, NULL, NULL), NULL), MAKE(5, NULL, NULL)),
+                 MAKE(3, MAKE(6, MAKE(8, NULL, NULL), MAKE(9, NULL, NULL)), NULL));
+  PUTA(SYSOUT, 'preorder:   ', 12); PREORDER(ROOT); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'inorder:    ', 12); INORDER(ROOT); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'postorder:  ', 12); POSTORDER(ROOT); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'level-order:', 12);
+  HEAD = 1;
+  TAIL = 1;
+  QUEUE(1) = ROOT;
+  WHILE HEAD <= TAIL;
+    BEGIN
+    CUR = QUEUE(HEAD);
+    HEAD = HEAD + 1;
+    IF CUR <> NULL;
+      BEGIN
+      PUTV(CUR);
+      QUEUE(TAIL + 1) = LEFT @ CUR;
+      QUEUE(TAIL + 2) = RIGHT @ CUR;
+      TAIL = TAIL + 2;
+      END
+    END
+
+  "A new node with value VV and the subtrees LL and RR"
+  PROC MAKE (VV, LL, RR) P NODE;
+    BEGIN
+    ITEM VV S 15;
+    ITEM LL P NODE;
+    ITEM RR P NODE;
+    ITEM PP P NODE;
+    "Items of a table declared with a table type are reached only through pointers (2.1.2)"
+    USED = USED + 1;
+    PP = LOC(NODES(USED));
+    VAL @ PP = VV;
+    LEFT @ PP = LL;
+    RIGHT @ PP = RR;
+    MAKE = PP;
+    END
+
+  PROC PUTV (NN);
+    BEGIN
+    ITEM NN P NODE;
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, VAL @ NN, 0);
+    END
+
+  PROC PREORDER REC (NN);
+    BEGIN
+    ITEM NN P NODE;
+    IF NN <> NULL;
+      BEGIN
+      PUTV(NN);
+      PREORDER(LEFT @ NN);
+      PREORDER(RIGHT @ NN);
+      END
+    END
+
+  PROC INORDER REC (NN);
+    BEGIN
+    ITEM NN P NODE;
+    IF NN <> NULL;
+      BEGIN
+      INORDER(LEFT @ NN);
+      PUTV(NN);
+      INORDER(RIGHT @ NN);
+      END
+    END
+
+  PROC POSTORDER REC (NN);
+    BEGIN
+    ITEM NN P NODE;
+    IF NN <> NULL;
+      BEGIN
+      POSTORDER(LEFT @ NN);
+      POSTORDER(RIGHT @ NN);
+      PUTV(NN);
+      END
+    END
+END
+TERM

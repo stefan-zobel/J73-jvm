@@ -1,0 +1,12 @@
+Up to 10: 0 triples, 0 primitives.
+Up to 100: 17 triples, 7 primitives.
+Up to 1,000: 325 triples, 70 primitives.
+Up to 10,000: 4,858 triples, 703 primitives.
+Up to 100,000: 64,741 triples, 7,026 primitives.
+Up to 1,000,000: 808,950 triples, 70,229 primitives.
+Up to 10,000,000: 9,706,567 triples, 702,309 primitives.
+Up to 100,000,000: 113,236,940 triples, 7,023,027 primitives.
+Up to 1,000,000,000: 1,294,080,089 triples, 70,230,484 primitives (5s).
+Up to 10,000,000,000: 14,557,915,466 triples, 702,304,875 primitives (1:01).
+Up to 100,000,000,000: 161,750,315,680 triples, 7,023,049,293 primitives (10:58).
+Up to 1,000,000,000,000: 1,779,214,833,461 triples, 70,230,492,763 primitives (1:57:51).

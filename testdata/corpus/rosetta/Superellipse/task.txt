@@ -1,0 +1,2 @@
+Superellipse
+https://rosettacode.org/wiki/Superellipse

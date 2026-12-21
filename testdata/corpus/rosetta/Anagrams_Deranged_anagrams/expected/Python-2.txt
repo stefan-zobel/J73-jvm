@@ -1,0 +1,25 @@
+There are 4 groups of anagrams all containing a max 5 deranged word-pairs:
+
+  angel, glean
+  angel, lange
+  angle, glean
+  galen, angle
+  lange, glean
+
+  bale, abel
+  bela, abel
+  elba, abel
+  elba, able
+  elba, bale
+
+  evil, live
+  evil, vile
+  levi, evil
+  levi, vile
+  veil, live
+
+  emit, item
+  emit, time
+  mite, emit
+  mite, item
+  time, item

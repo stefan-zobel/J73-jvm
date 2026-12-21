@@ -1,0 +1,6 @@
+ITEM AA U;
+CASE AA;
+  BEGIN
+  (1 : 10): ;
+  (5): ;
+  END

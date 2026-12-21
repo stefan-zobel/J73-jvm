@@ -1,0 +1,12 @@
+               1001110011 is a rep-string of 10011.
+               1110111011 is a rep-string of 1110.
+               0010010010 is a rep-string of 001.
+               1010101010 is a rep-string of 10, 1010.
+               1111111111 is a rep-string of 1, 11, 111, 1111, 11111.
+               0100101101 is not a rep-string.
+                  0100100 is a rep-string of 010.
+                      101 is not a rep-string.
+                       11 is a rep-string of 1.
+                       00 is a rep-string of 0.
+                        1 is not a rep-string.
+                 ∀∃∀∃∀∃∀∃ is a rep-string of ∀∃, ∀∃∀∃.

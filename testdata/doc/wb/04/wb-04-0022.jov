@@ -1,0 +1,6 @@
+TABLE DIMENSIONS (2 : 5, 1);
+    BEGIN
+    ITEM LENGTH U;
+    ITEM WIDTH U;
+    ITEM HEIGHT U;
+    END

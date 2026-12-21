@@ -1,0 +1,2 @@
+<Number of records>
+<Each record consisting of two bearings separated by a space>

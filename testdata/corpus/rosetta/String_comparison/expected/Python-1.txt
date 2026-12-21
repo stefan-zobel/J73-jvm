@@ -1,0 +1,29 @@
+'YUP' is of type <class 'str'> and 'YUP' is of type <class 'str'>
+'YUP' is less than or equal to 'YUP'
+'YUP' is greater than or equal to 'YUP'
+'YUP' is equal to 'YUP'
+'YUP' has object identity with 'YUP'
+
+'BALL' is of type <class 'str'> and 'BELL' is of type <class 'str'>
+'BALL' is strictly less than  'BELL'
+'BALL' is less than or equal to 'BELL'
+'BALL' is not equal to 'BELL'
+'BALL' has negated object identity with 'BELL'
+
+'24' is of type <class 'str'> and '123' is of type <class 'str'>
+'24' is strictly greater than  '123'
+'24' is greater than or equal to '123'
+'24' is not equal to '123'
+'24' has negated object identity with '123'
+
+24 is of type <class 'int'> and 123 is of type <class 'int'>
+24 is strictly less than  123
+24 is less than or equal to 123
+24 is not equal to 123
+24 has negated object identity with 123
+
+5.0 is of type <class 'float'> and 5 is of type <class 'int'>
+5.0 is less than or equal to 5
+5.0 is greater than or equal to 5
+5.0 is equal to 5
+5.0 has negated object identity with 5

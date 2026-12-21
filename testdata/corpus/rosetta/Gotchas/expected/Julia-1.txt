@@ -1,0 +1,2 @@
+const x = 2
+x = 1 # will trigger a JIT Julia compiler error

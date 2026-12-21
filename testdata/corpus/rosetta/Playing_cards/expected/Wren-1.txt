@@ -1,0 +1,17 @@
+After creation, deck consists of:
+2s  3s  4s  5s  6s  7s  8s  9s  Ts  Js  Qs  Ks  As  
+2h  3h  4h  5h  6h  7h  8h  9h  Th  Jh  Qh  Kh  Ah  
+2d  3d  4d  5d  6d  7d  8d  9d  Td  Jd  Qd  Kd  Ad  
+2c  3c  4c  5c  6c  7c  8c  9c  Tc  Jc  Qc  Kc  Ac  
+
+After shuffling, deck consists of:
+Qs  9c  3c  Qd  2h  5h  As  5c  7s  7d  6s  Qh  Jc  
+Td  9s  6h  Ad  5d  2d  4c  8d  Kh  Kc  8s  Tc  7c  
+Ts  9h  3d  9d  7h  2s  3s  4d  5s  Ac  Kd  4s  Ks  
+4h  8c  Qc  6d  Th  6c  Jh  8h  2c  3h  Ah  Js  Jd  
+
+The 10 cards dealt from the top of the deck are:
+Qs  9c  3c  Qd  2h  5h  As  5c  7s  7d  
+
+The 10 cards dealt from the bottom of the deck are:
+Jd  Js  Ah  3h  2c  8h  Jh  6c  Th  6d  

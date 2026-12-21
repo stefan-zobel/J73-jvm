@@ -1,0 +1,2 @@
+TYPE LL STATUS (V(AA), V(BB));
+TABLE TT(0 : V(BB)) U;

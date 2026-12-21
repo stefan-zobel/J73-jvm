@@ -1,0 +1,2 @@
+Colour pinstripe/Display
+https://rosettacode.org/wiki/Colour_pinstripe/Display

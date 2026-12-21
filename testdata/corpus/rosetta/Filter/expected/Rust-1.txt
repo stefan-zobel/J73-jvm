@@ -1,0 +1,4 @@
+new vec filtered:
+[2, 4, 6, 8, 10, 12, 14, 16, 18]
+original vec filtered:
+[2, 4, 6, 8, 10, 12, 14, 16, 18]

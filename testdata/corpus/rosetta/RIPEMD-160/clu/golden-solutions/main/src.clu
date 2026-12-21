@@ -1,0 +1,17 @@
+% Rosetta Code: RIPEMD-160
+% https://rosettacode.org/wiki/RIPEMD-160
+% RIPEMD-160 comes from the CLU-digest library, which writes it out in CLU
+% on top of the 32-bit words of CLU-word32; both give the same results with
+% 32-bit and with 64-bit integers. Shows the digest of "Rosetta Code" and the
+% test vectors of the RIPEMD-160 home page.
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    for s: string in sequence[string]$elements(sequence[string]$["Rosetta Code", "", "a",
+            "abc", "message digest", "abcdefghijklmnopqrstuvwxyz",
+            "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq",
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+            "12345678901234567890123456789012345678901234567890123456789012345678901234567890"]) do
+        stream$putl(po, digest$hex(digest$ripemd160(digest$string_bytes(s))) || "  \"" || s || "\"")
+    end
+end start_up

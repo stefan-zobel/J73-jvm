@@ -1,0 +1,2 @@
+Gamma function
+https://rosettacode.org/wiki/Gamma_function

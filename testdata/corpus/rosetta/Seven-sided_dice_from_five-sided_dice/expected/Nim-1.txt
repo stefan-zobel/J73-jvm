@@ -1,0 +1,3 @@
+Checking 1000000 values with a tolerance of 0.5%.
+Random generator passed the uniformity test.
+Max delta encountered = 552   Allowed delta = 714

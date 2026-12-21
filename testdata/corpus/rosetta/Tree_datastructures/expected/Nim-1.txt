@@ -1,0 +1,28 @@
+Displaying tree built using nested structure:
+RosettaCode
+  rocks
+    code
+    comparison
+    wiki
+  mocks
+    trolling
+
+Displaying tree converted to indented structure:
+0 RosettaCode
+1 rocks
+2 code
+2 comparison
+2 wiki
+1 mocks
+2 trolling
+
+Displaying tree converted back to nested structure:
+RosettaCode
+  rocks
+    code
+    comparison
+    wiki
+  mocks
+    trolling
+
+Are they equal? yes

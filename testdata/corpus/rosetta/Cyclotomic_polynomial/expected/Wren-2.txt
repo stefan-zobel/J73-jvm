@@ -1,0 +1,43 @@
+Task 1: Cyclotomic polynomials for n <= 30:
+CP[ 1] = x - 1
+CP[ 2] = x + 1
+CP[ 3] = x² + x + 1
+CP[ 4] = x² + 1
+CP[ 5] = x⁴ + x³ + x² + x + 1
+CP[ 6] = x² - x + 1
+CP[ 7] = x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[ 8] = x⁴ + 1
+CP[ 9] = x⁶ + x³ + 1
+CP[10] = x⁴ - x³ + x² - x + 1
+CP[11] = x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[12] = x⁴ - x² + 1
+CP[13] = x¹² + x¹¹ + x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[14] = x⁶ - x⁵ + x⁴ - x³ + x² - x + 1
+CP[15] = x⁸ - x⁷ + x⁵ - x⁴ + x³ - x + 1
+CP[16] = x⁸ + 1
+CP[17] = x¹⁶ + x¹⁵ + x¹⁴ + x¹³ + x¹² + x¹¹ + x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[18] = x⁶ - x³ + 1
+CP[19] = x¹⁸ + x¹⁷ + x¹⁶ + x¹⁵ + x¹⁴ + x¹³ + x¹² + x¹¹ + x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[20] = x⁸ - x⁶ + x⁴ - x² + 1
+CP[21] = x¹² - x¹¹ + x⁹ - x⁸ + x⁶ - x⁴ + x³ - x + 1
+CP[22] = x¹⁰ - x⁹ + x⁸ - x⁷ + x⁶ - x⁵ + x⁴ - x³ + x² - x + 1
+CP[23] = x²² + x²¹ + x²⁰ + x¹⁹ + x¹⁸ + x¹⁷ + x¹⁶ + x¹⁵ + x¹⁴ + x¹³ + x¹² + x¹¹ + x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[24] = x⁸ - x⁴ + 1
+CP[25] = x²⁰ + x¹⁵ + x¹⁰ + x⁵ + 1
+CP[26] = x¹² - x¹¹ + x¹⁰ - x⁹ + x⁸ - x⁷ + x⁶ - x⁵ + x⁴ - x³ + x² - x + 1
+CP[27] = x¹⁸ + x⁹ + 1
+CP[28] = x¹² - x¹⁰ + x⁸ - x⁶ + x⁴ - x² + 1
+CP[29] = x²⁸ + x²⁷ + x²⁶ + x²⁵ + x²⁴ + x²³ + x²² + x²¹ + x²⁰ + x¹⁹ + x¹⁸ + x¹⁷ + x¹⁶ + x¹⁵ + x¹⁴ + x¹³ + x¹² + x¹¹ + x¹⁰ + x⁹ + x⁸ + x⁷ + x⁶ + x⁵ + x⁴ + x³ + x² + x + 1
+CP[30] = x⁸ + x⁷ - x⁵ - x⁴ - x³ + x + 1
+
+Task 2: Smallest cyclotomic polynomial with n or -n as a coefficient:
+CP[    1] has a coefficient with magnitude 1
+CP[  105] has a coefficient with magnitude 2
+CP[  385] has a coefficient with magnitude 3
+CP[ 1365] has a coefficient with magnitude 4
+CP[ 1785] has a coefficient with magnitude 5
+CP[ 2805] has a coefficient with magnitude 6
+CP[ 3135] has a coefficient with magnitude 7
+CP[ 6545] has a coefficient with magnitude 8
+CP[ 6545] has a coefficient with magnitude 9
+CP[10465] has a coefficient with magnitude 10

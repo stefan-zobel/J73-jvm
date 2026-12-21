@@ -1,0 +1,13 @@
+Playfair keyword: Playfair example
+Regarded Q when filling the table.
+The table is:
+
+P L A Y F
+I R E X M
+B C D G H
+K N O Q S
+T U V W Z
+
+Plain text is  : Hide the gold in...the TREESTUMP!!!!
+Encoded text is: BM OD ZB XD NA BE KU DM UI XM MO UV IF
+Decoded text is: HI DE TH EG OL DI NT HE TR EX ES TU MP

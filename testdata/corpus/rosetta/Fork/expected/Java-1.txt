@@ -1,0 +1,9 @@
+Output of running [ps, -f, -U, developer] is: 
+  UID   PID  PPID   C STIME   TTY           TIME CMD 
+  502 74079     1   0  8:13PM ??         0:00.02 /sbin/launchd
+  ...
+  502 74047 74045   0  8:13PM ttys000    0:00.05 bash
+  502 74198 74047   0  8:18PM ttys000    0:00.21 /usr/bin/java -cp .:.. RFork
+  502 74199 74047   0  8:18PM ttys000    0:00.00 tee data/RForkJ.log
+    0 74200 74198   0  8:18PM ttys000    0:00.00 ps -f -U developer
+  ...

@@ -1,0 +1,19 @@
+   BLOCK INTERFACE;
+
+         BEGIN
+
+         ITEM CHANNEL U;
+
+         ITEM FREQUENCY A 6, 2;
+
+         TABLE PARS (9);
+
+               BEGIN
+
+               ITEM SETTING F;
+
+               ITEM DIAL S 10;
+
+               END
+
+         END

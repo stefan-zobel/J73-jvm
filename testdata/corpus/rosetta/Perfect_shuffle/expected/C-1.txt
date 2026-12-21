@@ -1,0 +1,10 @@
+Cards count: 8, shuffles required: 3.
+Cards count: 24, shuffles required: 11.
+Cards count: 52, shuffles required: 8.
+Cards count: 100, shuffles required: 30.
+Cards count: 1020, shuffles required: 1018.
+Cards count: 1024, shuffles required: 10.
+Cards count: 10000, shuffles required: 300.
+
+
+Press "Enter" to quit...

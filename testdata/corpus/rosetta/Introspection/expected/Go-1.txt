@@ -1,0 +1,7 @@
+task 1: verify version
+   program compiled with go1.0.2
+task 2: check for presence of variable and function
+   bloop symbol table entry: {5468424 68 main.bloop 273827584 <nil>}
+   abs symbol table entry: {4404832 84 math.Abs 943802368 0xf8401fc190}
+   bloop:      -3.4
+   abs(bloop):  3.4

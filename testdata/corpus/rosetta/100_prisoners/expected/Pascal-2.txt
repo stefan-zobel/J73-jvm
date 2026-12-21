@@ -1,0 +1,39 @@
+Checking 10 prisoners for 1000000 rounds
+   0.0000% get pardoned checking max 1
+   0.2584% get pardoned checking max 2
+   4.7431% get pardoned checking max 3
+  17.4409% get pardoned checking max 4
+  35.4983% get pardoned checking max 5
+  52.1617% get pardoned checking max 6
+  66.4807% get pardoned checking max 7
+  78.9761% get pardoned checking max 8
+  90.0488% get pardoned checking max 9
+ 100.0000% get pardoned checking max 10
+
+Checking 100 prisoners for 1000000 rounds
+   0.0000% get pardoned checking max 1
+   0.0000% get pardoned checking max 10
+   0.0459% get pardoned checking max 20
+   2.5996% get pardoned checking max 30
+  13.5071% get pardoned checking max 40
+  31.2258% get pardoned checking max 50
+  49.3071% get pardoned checking max 60
+  64.6128% get pardoned checking max 70
+  77.8715% get pardoned checking max 80
+  89.5385% get pardoned checking max 90
+ 100.0000% get pardoned checking max 100
+
+Checking 1000 prisoners for 1000000 rounds
+   0.0000% get pardoned checking max 1
+   0.0000% get pardoned checking max 100
+   0.0374% get pardoned checking max 200
+   2.3842% get pardoned checking max 300
+  13.1310% get pardoned checking max 400
+  30.7952% get pardoned checking max 500
+  48.9710% get pardoned checking max 600
+  64.3555% get pardoned checking max 700
+  77.6950% get pardoned checking max 800
+  89.4515% get pardoned checking max 900
+ 100.0000% get pardoned checking max 1000
+
+real    0m9,975s

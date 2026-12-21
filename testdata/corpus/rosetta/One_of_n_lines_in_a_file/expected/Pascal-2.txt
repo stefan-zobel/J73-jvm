@@ -1,0 +1,11 @@
+time ./OneOfNLines
+choosen 463 out of 667
+.section .data.n_INITFINAL
+
+rest like above:
+Number of times line 1 was selected: 99891
+....
+Number of times line 10 was selected: 99523
+Total number selected: 1000000
+
+real  0m0.086s

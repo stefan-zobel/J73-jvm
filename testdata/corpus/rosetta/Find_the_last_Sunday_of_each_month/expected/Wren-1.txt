@@ -1,0 +1,29 @@
+$ wren Find_the_last_Sunday_of_each_month.wren 2013
+The dates of the last Sundays in the month for 2013 are:
+2013-01-27
+2013-02-24
+2013-03-31
+2013-04-28
+2013-05-26
+2013-06-30
+2013-07-28
+2013-08-25
+2013-09-29
+2013-10-27
+2013-11-24
+2013-12-29
+
+$ wren Find_the_last_Sunday_of_each_month.wren 2020
+The dates of the last Sundays in the month for 2020 are:
+2020-01-26
+2020-02-23
+2020-03-29
+2020-04-26
+2020-05-31
+2020-06-28
+2020-07-26
+2020-08-30
+2020-09-27
+2020-10-25
+2020-11-29
+2020-12-27

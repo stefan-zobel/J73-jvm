@@ -1,0 +1,34 @@
+      Bishop -> BASAP
+     Carlson -> CARLSAN
+        Carr -> CAR
+     Chapman -> CAPNAN
+    Franklin -> FRANCLAN
+      Greene -> GRAN
+      Harper -> HARPAR
+      Jacobs -> JACAB
+      Larson -> LARSAN
+    Lawrence -> LARANC
+      Lawson -> LASAN
+  Louis, XVI -> LASXV
+       Lynch -> LYNC
+   Mackenzie -> MCANSY
+    Matthews -> MAT
+   McCormack -> MCARNAC
+    McDaniel -> MCDANAL
+    McDonald -> MCDANALD
+  Mclaughlin -> MCLAGLAN
+    Morrison -> MARASAN
+    O'Banion -> OBANAN
+     O'Brien -> OBRAN
+    Richards -> RACARD
+       Silva -> SALV
+     Watkins -> WATCAN
+     Wheeler -> WALAR
+      Willis -> WAL
+   brown, sr -> BRANSR
+ browne, III -> BRAN
+  browne, IV -> BRANAV
+       hayes -> HAY
+      knight -> NAGT
+    mitchell -> MATCAL
+    o'daniel -> ODANAL

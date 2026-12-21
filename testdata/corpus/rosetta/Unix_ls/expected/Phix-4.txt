@@ -1,0 +1,6 @@
+-- name --           attr       size  -- time and date --
+.                     d            0  01:09am Fri Feb 11th 2022
+..                    d            0  01:09am Fri Feb 11th 2022
+.fake                 a            5  06:42am Tue Jun 01st 2021
+directory             a      18.46KB  01:57pm Sat Apr 04th 2020
+for.p2js              a          1KB  03:30pm Sun Jul 28th 2019

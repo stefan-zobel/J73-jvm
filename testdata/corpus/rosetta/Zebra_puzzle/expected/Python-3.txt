@@ -1,0 +1,5 @@
+       Nation:   Norwegian        Dane  Englishman      German       Swede
+        Color:      Yellow        Blue         Red       Green       White
+        Smoke:     Dunhill       Blend    PallMall      Prince  BlueMaster
+          Pet:         Cat       Horse        Bird       Zebra         Dog
+        Drink:       Water         Tea        Milk      Coffee        Beer

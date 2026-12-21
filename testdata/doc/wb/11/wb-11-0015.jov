@@ -1,0 +1,3 @@
+DEFINE NEWNAME(A, B) "ITEM !A$$$!B U 5";
+
+NEWNAME(S, T); yields ITEM S$$$T U 5;

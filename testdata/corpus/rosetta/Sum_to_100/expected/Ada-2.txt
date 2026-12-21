@@ -1,0 +1,7 @@
+Most frequent result: 9
+Frequency of 9: 46
+
+Smallest nonnegative impossible sum: 211
+
+Highest sum: 123456789
+Next nine: 23456790 23456788 12345687 12345669 3456801 3456792 3456790 3456788 3456786

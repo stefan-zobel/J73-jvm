@@ -1,0 +1,21 @@
+$ wren-std Check_output_device_is_a_terminal.wren
+Is output device a terminal?
+  stdout: true
+  stderr: true
+
+$ wren-std Check_output_device_is_a_terminal.wren > tmp
+$ cat tmp
+Is output device a terminal?
+  stdout: false
+  stderr: true
+
+$ wren-std Check_output_device_is_a_terminal.wren | cat
+Is output device a terminal?
+  stdout: false
+  stderr: true
+
+$ wren-std Check_output_device_is_a_terminal.wren > tmp 2>&1
+$ cat tmp
+Is output device a terminal?
+  stdout: false
+  stderr: false

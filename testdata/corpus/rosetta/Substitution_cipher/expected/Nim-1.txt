@@ -1,0 +1,4 @@
+Key =       “5`:S<UqJ& aCwQ?lA_bp"dEv*,'@c$;=FG}o8x\.s-MPrTu~L>[i1N(9Z^h/e#4Hjn]WBXYy7Dg3O+26fKIm|)zkt{R%!0V”
+Message =   “The quick brown fox jumps over the lazy dog, who barks VERY loudly!”
+Encrypted = “17X5K)DW35]I6k25Y6t5g)+fm56zXI5|7X5OnR{5B6yw5k765]nI3m5(x[^5O6)BO{`”
+Decrypted = “The quick brown fox jumps over the lazy dog, who barks VERY loudly!”

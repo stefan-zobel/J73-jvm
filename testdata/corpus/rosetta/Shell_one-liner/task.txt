@@ -1,0 +1,2 @@
+Shell one-liner
+https://rosettacode.org/wiki/Shell_one-liner

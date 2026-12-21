@@ -1,0 +1,16 @@
+The first 50 Blum integers:
+  21  33  57  69  77  93 129 133 141 161
+ 177 201 209 213 217 237 249 253 301 309
+ 321 329 341 381 393 413 417 437 453 469
+ 473 489 497 501 517 537 553 573 581 589
+ 597 633 649 669 681 713 717 721 737 749
+The  26828th Blum integer is      524273
+The 100000th Blum integer is     2075217
+The 200000th Blum integer is     4275533
+The 300000th Blum integer is     6521629
+The 400000th Blum integer is     8802377
+For Blum integers up to 400000:
+      25.001% end with 1
+      25.017% end with 3
+      24.997% end with 7
+      24.985% end with 9

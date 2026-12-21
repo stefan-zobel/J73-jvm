@@ -1,0 +1,2 @@
+SHA-256
+https://rosettacode.org/wiki/SHA-256

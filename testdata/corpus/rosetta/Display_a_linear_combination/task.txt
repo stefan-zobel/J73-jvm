@@ -1,0 +1,2 @@
+Display a linear combination
+https://rosettacode.org/wiki/Display_a_linear_combination

@@ -1,0 +1,4 @@
+a . b = 49
+a x b = Vector { x: 5, y: 5, z: -7 }
+a . (b x c) = 6
+a x (b x c) = Vector { x: -267, y: 204, z: -3 }

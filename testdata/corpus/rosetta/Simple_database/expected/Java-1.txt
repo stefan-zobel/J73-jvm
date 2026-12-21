@@ -1,0 +1,30 @@
+C:\temp>java -jar SimpleDatabase.jar add item1
+
+C:\temp>java -jar SimpleDatabase.jar add item2
+
+C:\temp>java -jar SimpleDatabase.jar add item3 cat3
+
+C:\temp>java -jar SimpleDatabase.jar add item4 cat3
+
+C:\temp>java -jar SimpleDatabase.jar add item5 cat3
+
+C:\temp>java -jar SimpleDatabase.jar latest
+item1,2014-06-03 19:30:05,none
+
+C:\temp>java -jar SimpleDatabase.jar latest cat3
+item3,2014-06-03 19:30:14,cat3
+
+item4,2014-06-03 19:30:20,cat3
+
+item5,2014-06-03 19:30:23,cat3
+
+C:\temp>java -jar SimpleDatabase.jar all
+item1,2014-06-03 19:30:05,none
+
+item2,2014-06-03 19:30:08,none
+
+item3,2014-06-03 19:30:14,cat3
+
+item4,2014-06-03 19:30:20,cat3
+
+item5,2014-06-03 19:30:23,cat3

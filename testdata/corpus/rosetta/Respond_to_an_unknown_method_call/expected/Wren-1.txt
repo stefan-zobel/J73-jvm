@@ -1,0 +1,5 @@
+Foo called.
+Bar called.
+Test does not implement 'baz()'.
+Try and continue anyway y/n ? y
+OK, continuing.

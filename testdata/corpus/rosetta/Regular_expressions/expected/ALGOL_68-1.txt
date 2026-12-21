@@ -1,0 +1,2 @@
+Ends with "string"
+i am another string

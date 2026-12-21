@@ -1,0 +1,8 @@
+{
+ "task": "Separate the house number from the street name",
+ "url": "https://rosettacode.org/wiki/Separate_the_house_number_from_the_street_name",
+ "name": "separate-the-house-number-from-the-street-name",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.38
+}

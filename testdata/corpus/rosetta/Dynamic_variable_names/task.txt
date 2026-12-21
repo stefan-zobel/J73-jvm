@@ -1,0 +1,2 @@
+Dynamic variable names
+https://rosettacode.org/wiki/Dynamic_variable_names

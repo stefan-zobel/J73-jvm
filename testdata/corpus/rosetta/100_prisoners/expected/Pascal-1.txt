@@ -1,0 +1,50 @@
+Checking 20 prisoners
+Optimized  100.00% get pardoned out of 100000 checking max 20
+Optimized   89.82% get pardoned out of 100000 checking max 18
+Optimized   78.25% get pardoned out of 100000 checking max 16
+Optimized   65.31% get pardoned out of 100000 checking max 14
+Optimized   50.59% get pardoned out of 100000 checking max 12
+Optimized   33.20% get pardoned out of 100000 checking max 10
+Optimized   15.28% get pardoned out of 100000 checking max 8
+Optimized    3.53% get pardoned out of 100000 checking max 6
+Optimized    0.10% get pardoned out of 100000 checking max 4
+Optimized    0.00% get pardoned out of 100000 checking max 2
+Optimized    0.00% get pardoned out of 100000 checking max 0
+
+Randomly   100.00% get pardoned out of 100000 checking max 20
+Randomly    13.55% get pardoned out of 100000 checking max 18
+Randomly     1.38% get pardoned out of 100000 checking max 16
+Randomly     0.12% get pardoned out of 100000 checking max 14
+Randomly     0.00% get pardoned out of 100000 checking max 12
+Randomly     0.00% get pardoned out of 100000 checking max 10
+Randomly     0.00% get pardoned out of 100000 checking max 8
+Randomly     0.00% get pardoned out of 100000 checking max 6
+Randomly     0.00% get pardoned out of 100000 checking max 4
+Randomly     0.00% get pardoned out of 100000 checking max 2
+Randomly     0.00% get pardoned out of 100000 checking max 0
+
+
+Checking 100 prisoners
+Optimized  100.00% get pardoned out of 100000 checking max 100
+Optimized   89.48% get pardoned out of 100000 checking max 90
+Optimized   77.94% get pardoned out of 100000 checking max 80
+Optimized   64.48% get pardoned out of 100000 checking max 70
+Optimized   49.35% get pardoned out of 100000 checking max 60
+Optimized   31.10% get pardoned out of 100000 checking max 50
+Optimized   13.38% get pardoned out of 100000 checking max 40
+Optimized    2.50% get pardoned out of 100000 checking max 30
+Optimized    0.05% get pardoned out of 100000 checking max 20
+Optimized    0.00% get pardoned out of 100000 checking max 10
+Optimized    0.00% get pardoned out of 100000 checking max 0
+
+Randomly   100.00% get pardoned out of 100000 checking max 100
+Randomly     0.01% get pardoned out of 100000 checking max 90
+Randomly     0.00% get pardoned out of 100000 checking max 80
+Randomly     0.00% get pardoned out of 100000 checking max 70
+Randomly     0.00% get pardoned out of 100000 checking max 60
+Randomly     0.00% get pardoned out of 100000 checking max 50
+Randomly     0.00% get pardoned out of 100000 checking max 40
+Randomly     0.00% get pardoned out of 100000 checking max 30
+Randomly     0.00% get pardoned out of 100000 checking max 20
+Randomly     0.00% get pardoned out of 100000 checking max 10
+Randomly     0.00% get pardoned out of 100000 checking max 0

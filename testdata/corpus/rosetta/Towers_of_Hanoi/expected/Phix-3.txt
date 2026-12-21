@@ -1,0 +1,29 @@
+left to right:   | 5 4 3 2
+                 |
+                 | 1
+
+left to middle:  | 5 4 3
+                 | 2
+                 | 1
+
+right to middle: | 5 4 3
+                 | 2 1
+                 |
+
+
+    ...
+
+
+middle to left:  | 1
+                 | 2
+                 | 5 4 3
+
+middle to right: | 1
+                 |
+                 | 5 4 3 2
+
+left to right:   |
+                 |
+                 | 5 4 3 2 1
+
+completed in 31 moves

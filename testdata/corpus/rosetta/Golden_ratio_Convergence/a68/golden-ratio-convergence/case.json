@@ -1,0 +1,8 @@
+{
+ "task": "Golden ratio/Convergence",
+ "url": "https://rosettacode.org/wiki/Golden_ratio/Convergence",
+ "name": "golden-ratio-convergence",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.32
+}

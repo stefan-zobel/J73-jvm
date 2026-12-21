@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM DURATION;
+BEGIN
+  "Writes a number of seconds as weeks, days, hours, minutes and seconds, leaving out the zero
+   parts. The parts are found from the seconds upward and printed from the weeks downward."
+  TABLE UNITS (1:5) C 3 = 'wk', 'd', 'hr', 'min', 'sec';
+  TABLE SIZES (2:5) S 15 = 7, 24, 60, 60;
+  TABLE TESTS (1:3) S 31 = 7259, 86400, 6000000;
+  TABLE PARTS (1:5) S 31;
+
+  FOR T : 1 BY 1 WHILE T <= 3;
+    BEGIN
+    PUTI(SYSOUT, TESTS(T), 0);
+    PUTA(SYSOUT, ' => ', 4);
+    SHOWDURATION(TESTS(T));
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOWDURATION(SECONDS);
+  BEGIN
+    ITEM SECONDS S 31;
+    ITEM REST S 31;
+    ITEM STARTED B 1;
+    REST = SECONDS;
+    FOR I : 5 BY -1 WHILE I >= 2;
+      BEGIN
+      PARTS(I) = REST MOD SIZES(I);
+      REST = REST / SIZES(I);
+      END
+    PARTS(1) = REST;
+    STARTED = FALSE;
+    FOR I : 1 BY 1 WHILE I <= 5;
+      IF PARTS(I) <> 0;
+        BEGIN
+        IF STARTED;
+          PUTA(SYSOUT, ', ', 2);
+        STARTED = TRUE;
+        PUTI(SYSOUT, PARTS(I), 0);
+        PUTX(SYSOUT, 1);
+        PUTA(SYSOUT, UNITS(I), 0);
+        END
+  END
+END
+TERM

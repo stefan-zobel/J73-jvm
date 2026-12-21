@@ -1,0 +1,2 @@
+Plausibility of "I before E when not preceded by C": PLAUSIBLE
+Plausibility of "E before I when preceded by C":UNPLAUSIBLE

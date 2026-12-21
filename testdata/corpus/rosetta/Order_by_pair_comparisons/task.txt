@@ -1,0 +1,2 @@
+Order by pair comparisons
+https://rosettacode.org/wiki/Order_by_pair_comparisons

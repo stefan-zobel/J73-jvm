@@ -1,0 +1,2 @@
+Maximum: 100
+twin prime pairs below  100: 8

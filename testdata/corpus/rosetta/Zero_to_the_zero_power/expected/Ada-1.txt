@@ -1,0 +1,6 @@
+Integer           0^0 =  1
+Long Integer      0^0 =  1
+Long Long Integer 0^0 =  1
+Float           0.0^0 =  1.00000E+00
+Long Float      0.0^0 =  1.00000000000000E+00
+Long Long Float 0.0^0 =  1.00000000000000000E+00

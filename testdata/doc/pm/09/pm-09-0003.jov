@@ -1,0 +1,11 @@
+TYPE  OUTPARS
+   BLOCK
+      BEGIN
+      ITEM DISTANCE U;
+      ITEM SPEED U;
+      TABLE SIGHTINGS(100);
+         BEGIN
+         ITEM LONG F;
+         ITEM LAT  F;
+         END
+      END

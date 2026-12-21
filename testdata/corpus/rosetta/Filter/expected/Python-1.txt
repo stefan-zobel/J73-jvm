@@ -1,0 +1,6 @@
+By descending generality and increasing brevity:
+
+reduce(lambda a, x: a + [x] if even(x) else a, xs, []) -> [0, 2, 4, 6, 8, 10]
+       concatMap(lambda x: [x] if even(x) else [])(xs) -> [0, 2, 4, 6, 8, 10]
+                            (x for x in xs if even(x)) -> [0, 2, 4, 6, 8, 10]
+                                      filter(even, xs) -> [0, 2, 4, 6, 8, 10]

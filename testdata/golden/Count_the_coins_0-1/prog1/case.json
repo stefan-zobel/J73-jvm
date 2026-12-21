@@ -1,0 +1,10 @@
+{
+ "task": "Count the coins/0-1",
+ "url": "https://rosettacode.org/wiki/Count_the_coins/0-1",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Count_the_coins_0-1/a68/count-the-coins-0-1",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The array slices of the recursion become a REC procedure with a coin index and a stack of used indices; the number of ordered ways needs S 31"
+}

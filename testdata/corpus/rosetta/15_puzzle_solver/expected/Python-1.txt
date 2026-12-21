@@ -1,0 +1,21 @@
+Creating pattern database 12367.pdb...
+Written 524160 bytes to 12367.pdb
+Creating pattern database 05ABE.pdb...
+Written 524160 bytes to 05ABE.pdb
+Creating pattern database 489CD.pdb...
+Written 524160 bytes to 489CD.pdb
+           (Note that the db files are created only when they don't exist)
+
+F E 1 6
+9 B 4 C
+. A 7 3
+D 8 5 2
+52 steps: RRRULDLUULDRURDDDLUULURRRDLDDRULDLUURDDLULURRULDRRDD
+
+5 1 7 3
+9 2 B 4
+D 6 F 8
+. A E C
+15 steps: UUURDDDRUUURDDD
+
+           (... rest of similar looking output snipped ...)

@@ -1,0 +1,25 @@
+9♠  Q♣  Player 2 takes the 2 cards. Now has 27.
+7♠  6♠  Player 1 takes the 2 cards. Now has 26.
+3♠  2♣  Player 1 takes the 2 cards. Now has 27.
+A♠  2♦  Player 1 takes the 2 cards. Now has 28.
+K♠  Q♥  Player 1 takes the 2 cards. Now has 29.
+6♥  7♦  Player 2 takes the 2 cards. Now has 24.
+2♥  T♣  Player 2 takes the 2 cards. Now has 25.
+3♦  4♠  Player 2 takes the 2 cards. Now has 26.
+Q♦  K♣  Player 2 takes the 2 cards. Now has 27.
+7♥  5♠  Player 1 takes the 2 cards. Now has 26.
+T♠  K♥  Player 2 takes the 2 cards. Now has 27.
+A♦  9♣  Player 1 takes the 2 cards. Now has 26.
+5♦  5♥  War!
+?   ?   Face down cards.
+5♣  2♠  Player 1 takes the 6 cards. Now has 29.
+
+......
+
+6♣  3♣  Player 1 takes the 2 cards. Now has 50.
+3♥  T♥  Player 2 takes the 2 cards. Now has 3.
+K♥  8♠  Player 1 takes the 2 cards. Now has 50.
+Q♣  T♥  Player 1 takes the 2 cards. Now has 51.
+3♦  3♥  War!
+Player 2 has insufficient cards left.
+Player 1 wins the game!

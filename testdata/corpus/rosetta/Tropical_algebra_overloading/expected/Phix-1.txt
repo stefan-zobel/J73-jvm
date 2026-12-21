@@ -1,0 +1,9 @@
+tropicalMul(2,-2) = 0
+tropicalAdd(-0.001,-inf) = -0.001
+tropicalMul(0,-inf) = -inf
+tropicalAdd(1.5,-1) = 1.5
+tropicalMul(-0.5,0) = -0.5
+tropicalExp(5,7) = 35
+tropicalMul(5,tropicalAdd(8,7)) = 13
+tropicalAdd(tropicalMul(5,8),tropicalMul(5,7)) = 13
+tropicalMul(5,tropicalAdd(8,7)) == tropicalAdd(tropicalMul(5,8),tropicalMul(5,7)) = true

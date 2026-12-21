@@ -1,0 +1,10 @@
+{
+ "task": "Nested function",
+ "url": "https://rosettacode.org/wiki/Nested_function",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Nested_function/a68/nested-function",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution with a nested procedure that changes an item of the enclosing procedure; reproduces its output byte for byte"
+}

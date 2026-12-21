@@ -1,0 +1,6 @@
+Tasks, completed according to priority:
+    "Make tea" has priority 5
+    "Feed cat" has priority 4
+    "Clear drains" has priority 3
+    "Tax return" has priority 2
+    "Solve RC tasks" has priority 1

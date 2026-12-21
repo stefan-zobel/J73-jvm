@@ -1,0 +1,9 @@
+Counting Feature {
+    cie: 24,
+    xie: 464,
+    cei: 13,
+    xei: 194,
+}
+I before E when not preceded by C is plausible
+E before I when preceded by C is definitely implausible
+The rule in general is Implausible

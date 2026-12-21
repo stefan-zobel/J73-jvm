@@ -1,0 +1,1 @@
+nim c -r --threads:on events_cond.nim

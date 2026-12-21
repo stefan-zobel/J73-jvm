@@ -1,0 +1,2 @@
+Stay = 337
+Switch = 663

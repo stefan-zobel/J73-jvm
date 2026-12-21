@@ -1,0 +1,2 @@
+Frobenius numbers
+https://rosettacode.org/wiki/Frobenius_numbers

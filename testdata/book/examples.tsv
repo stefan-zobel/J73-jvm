@@ -1,0 +1,84 @@
+example	start	compools	modules	profile	flags	scopes	note
+ch01/sumsq	MODULE			*			
+ch02/check	MODULE	limits		*			
+ch02/comments	DECLARATIONS			*			
+ch02/limits	MODULE			*			
+ch02/names	DECLARATIONS			*			
+ch02/resetalt	MODULE	limits		*			
+ch02/smallest	MODULE			*			
+ch03/aliases	STATEMENTS			*	elision		
+ch03/bits	MODULE			*			
+ch03/chars	MODULE			*			
+ch03/constants	DECLARATIONS			*			
+ch03/fixed	DECLARATIONS			*			
+ch03/floats	DECLARATIONS			*			
+ch03/integers	DECLARATIONS			j73-32,pm16,mil1750a			S 31 needs MAXINTSIZE >= 31 (2.1.1.1)
+ch03/minscale	DECLARATIONS			*			
+ch03/pointers	DECLARATIONS			*			
+ch03/reals	DECLARATIONS			*			
+ch03/rounding	MODULE			*			
+ch03/status	MODULE			*			
+ch04/constants	DECLARATIONS			*			
+ch04/items	DECLARATIONS			*			
+ch04/monitor	MODULE			*		CALLS=RECORD	
+ch04/presets	DECLARATIONS			*			
+ch04/storage	MODULE			*		CALLS=BUMP	
+ch05/bitops	MODULE			*			
+ch05/compare	MODULE			*			
+ch05/consts	DECLARATIONS			*			
+ch05/fixtypes	MODULE			*			
+ch05/intdiv	MODULE			*			
+ch05/thermo	MODULE			*			
+ch06/attitude	MODULE			*			
+ch06/fields	MODULE			*			
+ch06/implicit	MODULE			*			
+ch06/numconv	MODULE			*			
+ch06/rawbits	MODULE			*			
+ch07/blocks	MODULE			*			
+ch07/blocktype	DECLARATIONS			*			
+ch07/bounds	MODULE			*			
+ch07/copy	MODULE			*			
+ch07/header	DECLARATIONS			*			
+ch07/messages	DECLARATIONS			*			
+ch07/overlay	DECLARATIONS			*			
+ch07/packing	DECLARATIONS			*			
+ch07/parallel	DECLARATIONS			*			
+ch07/presets	MODULE			*			
+ch07/scan	STATEMENTS			*	open		
+ch07/squares	MODULE			*			
+ch07/sumall	MODULE			*			
+ch07/survey	MODULE			*			
+ch07/tight	DECLARATIONS			*			
+ch07/tracks	MODULE			*			
+ch07/types	DECLARATIONS			*			
+ch08/buffers	MODULE			*			
+ch08/chain	MODULE			*			
+ch08/dangle	MODULE			*			
+ch08/rooms	MODULE			*			
+ch08/typed	MODULE			*			
+ch09/assign	MODULE			*			
+ch09/loops	MODULE			*			
+ch09/scan	MODULE			*			
+ch10/abort	MODULE			*			
+ch10/binding	MODULE			*			
+ch10/factorial	DECLARATIONS			*			
+ch10/gains	MODULE			*			
+ch10/labelparm	DECLARATIONS			*			
+ch10/procparm	MODULE			*			
+ch10/smooth	MODULE			*			
+ch11/clock	MODULE			*			
+ch11/radar	MODULE	tracks	tracklib	*			
+ch11/timer	MODULE		clock	*			
+ch11/tracklib	MODULE	tracks		*			
+ch11/tracks	MODULE			*			
+ch12/defines	DECLARATIONS			*			
+ch12/interfere	DECLARATIONS			*			
+ch12/params	STATEMENTS			*			
+ch12/quotes	DECLARATIONS			*			
+ch12/skip	MODULE			*			
+ch12/sortdemo	MODULE			*			
+ch12/storage	MODULE			*			
+ch12/subr	MODULE			*			
+ch13/modes	MODULE	telem		*			
+ch13/monitor	MODULE	telem	modes	*			
+ch13/telem	MODULE			*			

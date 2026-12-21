@@ -1,0 +1,9 @@
+$ ./a.out
+stdout is tty
+
+$ ./a.out > tmp
+$ cat tmp
+stdout is not tty
+
+$ ./a.out | cat
+stdout is not tty

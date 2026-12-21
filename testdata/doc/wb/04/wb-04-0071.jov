@@ -1,0 +1,19 @@
+BLOCK SMALL1;
+
+      ITEM BOOKS U 10;
+
+BLOCK SMALL 2; ;
+
+BLOCK SMALL 3;
+
+      BLOCK DATA;
+
+            TABLE NUMBERS;
+
+                  BEGIN
+
+                  ITEM AGE U;
+
+                  ITEM HEIGHT F;
+
+                  END

@@ -1,0 +1,15 @@
+Department: D050
+  E21437  John Rappl                 47000
+  E41298  Nathan Adams               21900
+
+Department: D101
+  E00127  George Woltman             53500
+  E04242  David McClellan            41500
+
+Department: D190
+  E10001  Kim Arlich                 57000
+  E16398  Timothy Grove              29900
+
+Department: D202
+  E01234  Rich Holcomb               49500
+  E39876  Claire Buckman             27800

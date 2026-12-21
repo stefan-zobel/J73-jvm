@@ -1,0 +1,4 @@
+TABLE TT(2) = 1, 2;
+  BEGIN
+  ITEM AA U = 1, 2, 3;
+  END

@@ -1,0 +1,21 @@
+     A B C D E F G H I J
+
+ 1   h m s i o r e h R v 
+ 2   a p n l a i c i a a 
+ 3   l u o s i O S n f t 
+ 4   i b t i f m f l a c 
+ 5   b f e o m E a y T c 
+ 6   u f l u c k n e n o 
+ 7   t u e x e n f r o t 
+ 8   T m k d i w i r v t 
+ 9   A C s f e f e d o n 
+ 10  O m p p o n e p D E 
+
+Words placed: 26
+pew       10H       heroism   1H        skeleton  9C        muff      8B
+flake     3I        one       10E       novo      6I        cia       2G
+halibut   1A        toe       8J        slim      1C        sioux     3D
+can       5J        finny     9D        fir       9F        cot       5J
+cia       2G        ppm       10D       calf      4J        pub       2B
+fmc       4E        vat       1J        node      9J        ned       10F
+sou       3D        fro       7G

@@ -1,0 +1,15 @@
+First 30 Penta power prime seeds:
+1       5       69      1665    2129    25739   29631   62321   77685   80535
+82655   126489  207285  211091  234359  256719  366675  407945  414099  628859
+644399  770531  781109  782781  923405  1121189 1158975 1483691 1490475 1512321
+
+First element over   1000000:   1121189, index:  26
+First element over   2000000:   2066079, index:  39
+First element over   3000000:   3127011, index:  47
+First element over   4000000:   4059525, index:  51
+First element over   5000000:   5279175, index:  59
+First element over   6000000:   6320601, index:  63
+First element over   7000000:   7291361, index:  68
+First element over   8000000:   8334915, index:  69
+First element over   9000000:   9100671, index:  71
+First element over  10000000:  10347035, index:  72

@@ -1,0 +1,7 @@
+>>> values = (TRUE, FALSE, MAYBE)
+>>> for a in values:
+	for b in values:
+		assert (a & ~b) | (b & ~a) == a ^ b
+
+		
+>>> 

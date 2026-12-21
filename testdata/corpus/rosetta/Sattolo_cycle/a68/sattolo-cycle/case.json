@@ -1,0 +1,8 @@
+{
+ "task": "Sattolo cycle",
+ "url": "https://rosettacode.org/wiki/Sattolo_cycle",
+ "name": "sattolo-cycle",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

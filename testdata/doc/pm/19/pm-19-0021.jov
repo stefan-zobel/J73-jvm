@@ -1,0 +1,12 @@
+     ITEM COUNT U;
+     ITEM TIME U;
+     ITEM MASK B 10;
+     ITEM RESULT F;
+     TABLE SPECIFICATIONS (99);
+        BEGIN
+        ITEM HEIGHT U;
+        ITEM LENGTH U;
+        ITEM WIDTH U;
+        END
+     TABLE TEST(1:50);
+        ITEM SUCCESS U;

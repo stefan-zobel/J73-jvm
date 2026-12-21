@@ -1,0 +1,19 @@
+Uniform distribution test
+ dataset:[199809, 200665, 199607, 200270, 199649]
+ samples:                      1000000
+ categories:                   5
+ degrees of freedom:           4
+ chi square test statistic:    4.14628
+ p-value of test statistic:    0.3865708330827673
+ significant at 5% level?      false
+ uniform?                      true
+
+Uniform distribution test
+ dataset:[522573, 244456, 139979, 71531, 21461]
+ samples:                      1000000
+ categories:                   5
+ degrees of freedom:           4
+ chi square test statistic:    790063.27594
+ p-value of test statistic:    2.34864350190378e-11
+ significant at 5% level?      true
+ uniform?                      false

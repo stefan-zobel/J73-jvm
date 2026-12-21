@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM OUTPLACES;
+BEGIN
+  "The places of the actual output parameters are determined before the invocation (3.3),
+   here a table entry, a dereferenced pointer and a substring whose subscripts and pointer
+   the invoked procedure changes"
+  TYPE CELL S 15;
+  TABLE CT (0:3);
+    ITEM CV CELL = 10, 20, 30, 40;
+  TABLE TT (0:4) S 15 = 1, 2, 3, 4, 5;
+  ITEM WORD C 4 = 'ABCD';
+  ITEM PI P CELL;
+  ITEM KK S 15 = 1;
+  PI = LOC(CV(1));
+  MOVE(: TT(KK), @ PI, BYTE(WORD, KK, 1));
+  SHOW;
+  KK = 0;
+  MOVE(: TT(KK), @ PI, BYTE(WORD, KK, 1));
+  SHOW;
+
+  PROC MOVE(: AA, BYRES BB, BYREF CC);
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM CC C 1;
+    KK = KK + 2;
+    PI = LOC(CV(KK));
+    AA = AA + 100;
+    BB = 77 + KK;
+    CC = 'X';
+    END
+
+  PROC SHOW;
+    BEGIN
+    FOR I : 0 BY 1 WHILE I <= 4;
+      PUTI(SYSOUT, TT(I), 4);
+    PUTA(SYSOUT, ' /', 2);
+    FOR I : 0 BY 1 WHILE I <= 3;
+      PUTI(SYSOUT, CV(I), 4);
+    PUTX(SYSOUT, 1);
+    PUTA(SYSOUT, WORD, 4);
+    PUTI(SYSOUT, KK, 3);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,10 @@
+{
+ "task": "Doomsday rule",
+ "url": "https://rosettacode.org/wiki/Doomsday_rule",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Doomsday_rule/a68/doomsday-rule",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The anchor days are a CASE with grouped indices, the weekday is a status type reached with NEXT from SUNDAY"
+}

@@ -1,0 +1,31 @@
+START !COMPOOL ('SORTING');
+  "Shell sort with the gap sequence of the ALGOL 68 solution: half the table, then 5/11 of the
+   gap, with 1 after 2. The bounds come from LBOUND and UBOUND of the * dimension (6.3.9); the
+   inner loop relies on the short-circuited AND of one-bit operands (5.2)."
+  DEF PROC SHELLSORT(: BYVAL SEQUENCE);
+    BEGIN
+    TABLE SEQUENCE (*) S 15;
+    ITEM GAP S 15;
+    ITEM PLACE S 15;
+    ITEM ELEMENT S 15;
+    GAP = (UBOUND(SEQUENCE, 0) + LBOUND(SEQUENCE, 0) + 1) / 2;
+    WHILE GAP <> 0;
+      BEGIN
+      FOR K : LBOUND(SEQUENCE, 0) BY 1 WHILE K <= UBOUND(SEQUENCE, 0);
+        BEGIN
+        PLACE = K;
+        ELEMENT = SEQUENCE(PLACE);
+        WHILE PLACE - LBOUND(SEQUENCE, 0) >= GAP AND SEQUENCE(PLACE - GAP) > ELEMENT;
+          BEGIN
+          SEQUENCE(PLACE) = SEQUENCE(PLACE - GAP);
+          PLACE = PLACE - GAP;
+          END
+        SEQUENCE(PLACE) = ELEMENT;
+        END
+      IF GAP = 2;
+        GAP = 1;
+      ELSE
+        GAP = GAP * 5 / 11;
+      END
+    END
+TERM

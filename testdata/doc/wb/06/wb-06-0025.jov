@@ -1,0 +1,51 @@
+START PROGRAM ERRORS;
+BEGIN
+      ITEM AA U 15;
+      ITEM BB U 15;
+
+      PROC (AA : FUNCA(BB));
+
+      PROC FUNCA (CC) U 15;
+            BEGIN
+            ITEM CC U 15;
+            FUNCA = 12;
+            FUNCB (FUNCA);
+            END
+
+      PROC FUNCB (FF) U 15;
+            BEGIN
+            ITEM FF U 15;
+            ITEM GG U 15;
+            GG = FUNCB * FF;
+            END
+
+      PROC FUNCC (HH) U 15;
+            BEGIN
+            ITEM HH U 15;
+            ITEM FUNCC U 15;
+            FUNCC = HH * HH;
+            END
+
+      PROC PROCA (INA : OUTA);
+            BEGIN
+            ITEM INA U 15;
+            ITEM OUTA U 15 = 234;
+            OUTA = INA;
+            END
+
+      PROC PROCB (INA) C 10;
+            BEGIN
+            ITEM INA C 10;
+            END
+
+      PROC SUM (INA, INB : OUTA);
+            BEGIN
+            ITEM INA STATIC S 16;
+            ITEM INB S 16;
+            ITEM OUTA S 16;
+            INA = INA + 2;
+            OUTA = INA + INB;
+            END
+      END
+END
+TERM

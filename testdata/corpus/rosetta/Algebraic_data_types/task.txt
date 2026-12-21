@@ -1,0 +1,2 @@
+Algebraic data types
+https://rosettacode.org/wiki/Algebraic_data_types

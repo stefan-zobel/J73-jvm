@@ -1,0 +1,1 @@
+print Tanh-Sinh(sin(x),0,1,5)

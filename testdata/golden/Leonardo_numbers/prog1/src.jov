@@ -1,0 +1,42 @@
+START !COMPOOL ('J73IO');
+PROGRAM LEONARDO;
+BEGIN
+  "Leonardo numbers L(N) = L(N-1) + L(N-2) + ADD, with the first two given; the numbers need
+   S 31"
+  PUTA(SYSOUT, 'First 25 Leonardo numbers', 0);
+  ENDREC(SYSOUT);
+  SHOW(25, 1, 1, 1);
+  PUTA(SYSOUT, 'First 25 Leonardo numbers from 0, 1 with add number = 0', 0);
+  ENDREC(SYSOUT);
+  SHOW(25, 0, 1, 0);
+  PUTA(SYSOUT, 'First 25 Leonardo numbers from 0, 2 with add number = 2', 0);
+  ENDREC(SYSOUT);
+  SHOW(25, 1, 2, 2);
+
+  PROC SHOW(NN, L0, L1, ADD);
+    BEGIN
+    ITEM NN S 15;
+    ITEM L0 S 31;
+    ITEM L1 S 31;
+    ITEM ADD S 31;
+    ITEM PREV S 31;
+    ITEM CURR S 31;
+    ITEM NEXTL S 31;
+    PUTI(SYSOUT, L0, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, L1, 0);
+    PUTX(SYSOUT, 1);
+    PREV = L0;
+    CURR = L1;
+    FOR I : 2 BY 1 WHILE I < NN;
+      BEGIN
+      NEXTL = CURR + PREV + ADD;
+      PREV = CURR;
+      CURR = NEXTL;
+      PUTI(SYSOUT, CURR, 0);
+      PUTX(SYSOUT, 1);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

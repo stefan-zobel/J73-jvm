@@ -1,0 +1,27 @@
+dealt 9 cards (172 deals)
+  1: red     oval      two    open
+  2: green   oval      one    solid
+  3: purple  diamond   two    striped
+  4: green   diamond   one    striped
+  5: green   oval      one    striped
+  6: purple  squiggle  three  solid
+  7: green   diamond   two    solid
+  8: red     diamond   two    open
+  9: green   squiggle  one    striped
+
+with 4 sets
+  1: red     oval      two    open
+  4: green   diamond   one    striped
+  6: purple  squiggle  three  solid
+
+  3: purple  diamond   two    striped
+  7: green   diamond   two    solid
+  8: red     diamond   two    open
+
+  4: green   diamond   one    striped
+  5: green   oval      one    striped
+  9: green   squiggle  one    striped
+
+  5: green   oval      one    striped
+  6: purple  squiggle  three  solid
+  8: red     diamond   two    open

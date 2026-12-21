@@ -1,0 +1,2 @@
+ITEM AA U = BB;
+CONSTANT ITEM BB U = 1;

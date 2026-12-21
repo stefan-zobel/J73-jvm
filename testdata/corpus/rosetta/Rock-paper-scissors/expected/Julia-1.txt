@@ -1,0 +1,22 @@
+julia> rps()
+Welcome to Rock, paper, scissors! Go ahead and type your pick.
+
+r(ock), p(aper), or s(cissors)
+
+Enter 'q' to quit.
+>r
+
+You win!Score: 
+you 1
+me  0
+>p
+
+Sorry you lose!
+Score: 
+you 1
+me  1
+>s
+
+You win!Score: 
+you 2
+me  1

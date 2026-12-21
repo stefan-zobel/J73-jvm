@@ -1,0 +1,69 @@
+$ gcc fixedPoint.c  -lm && ./a.out
+
+PRECISION=6
+aaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcdcccbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccddcbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbegfcdbbb
+aaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdccedbb
+aaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdcccb
+aaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbcfdddcccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdded
+aaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbcccccddfcccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccc
+aaaaaaaaaaaaaaaaaabbbbbbbbbbbbbcccccdeccccccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbcc
+aaaaaaaaaaaaaaaaabbbbbbbbbbfcccccddeccccccccccccccccdddddeeeddddccccccbbbbbbbbbbbbbbbbbbbbbbbbbe
+aaaaaaaaaaaaaaaabbbbbbbbbbcccccdddccccccccccccccdeddddeefigeeeddddecccccbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaabbbbbbbecccccdddcccccccccccccdddddddddeefhmgfffddddedcccccbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaabbbbbbbcccccccdcccccccccccccccdgddddddfeefgjpijjfdddddedccccccbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaabbbbbccccccdedccccccccccccccdddddddddeeefgkj ojgfedddddeccccccbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaabbbbbcccccegeccccccccccccccdeedddddddeeeeghhkp hgheefddddecccccccbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbbccccceddcccccccccccccccfddddddddeeeeefmlkr  ihheeeedddddgccccccbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbccccddfcccccccccccccccedddddddddeeegffhnp    rpjffeeeiddddcccccccbbbbbbbbbbbbbbb
+aaaaaaaaaaaabbbcccddecccccccccccccccddddddddddeeffffgghm       jgffeeeegdddccccccccbbbbbbbbbbbbb
+aaaaaaaaaaabbbccdedccccccccccccccccdddddddddeefffffgghil       khggffffeeeddccccccccbbbbbbbbbbbb
+aaaaaaaaaaabbccdeccccccccccccccccddddddddeeef ijjhhhkijlo     qkihjhgffgngeddcccccccbbbbbbbbbbbb
+aaaaaaaaaabbcddccccccccccccccccdddddddfeeeefgjq  lkk p           n khhhiqifedcccccccdbbbbbbbbbbb
+aaaaaaaaaabbccccccccccccccccccddddddefeeeeffgilq                   plk rrqgeddcccccccdbbbbbbbbbb
+aaaaaaaaaabdccccccccccccccccdddhegeeeeeefffghiq                          mfeeddcccccccdbbbbbbbbb
+aaaaaaaaaaccccccccccccccccdddeeeeeeeeeeffffhjklp                        phfeeddcccccccdcbbbbbbbb
+aaaaaaaaabcccccccccccccddddegeeeeeeeeeffffhppp                          jgggedddccccccccbbbbbbbb
+aaaaaaaaabccccccccccddddeefpifffffffffggggik                             hgfedddcccccccdcbbbbbbb
+aaaaaaaaaccccccceddddddeeifl hgggjrhggggghj p                            qjnfdddcccccccdcbbbbbbb
+aaaaaaaabccccddedddddefeefghqnokkloqiqhhhik                                ifdddcccccccdcbbbbbbb
+aaaaaaaaccceddddddddgfeeffghir o n  qmjiijo                               igfedddcccccccccbbbbbb
+aaaaaaaaccddedddddeeeeeefgghkq         lll                                lgfddddcccccccdcbbbbbb
+aaaaaaaacddddddddeeeeeefhgjol           rn                                 geddddcccccccdcbbbbbb
+aaaaaaaaedddddddeeeffggojjll                                              hfeddddeccccccdcbbbbbb
+aaaaaaaaddddddefffffggmkopmop                                            ngfefdddfccccccdcbbbbbb
+aaaaaaaaeeffgihggiihikk                                                  hfeefdddeccccccddbbbbbb
+aaaaaaaa                                                               kigfgefdddecccccceebbbbbb
+aaaaaaaaeeffhgjggghhhklqm                                              ligfhefdddeccccccddbbbbbb
+aaaaaaaaddddddefffffgggirq                                               hffefdddeccccccdebbbbbb
+aaaaaaaahdddddddeefgfggilkjk                                              hfeedddeccccccddbbbbbb
+aaaaaaaacddddddddeeeeeefhhhkl                                             lfefdddeccccccdcbbbbbb
+aaaaaaaaccddedddddefeeeeffgijo           on                                qfedddcccccccdcbbbbbb
+aaaaaaaabcceddddddddegeeefggik       r  kko                               jhfedddcccccccdcbbbbbb
+aaaaaaaabccccddddddddefeeefijmk jkp  kmiijlq                              qhfedddcccccccccbbbbbb
+aaaaaaaaacccccccdddddddeeefh hhghi kjggghil                               r geddcccccccdcbbbbbbb
+aaaaaaaaabccccccccccdddddefgnfgffghggggggghjm                            lj feddcccccccdcbbbbbbb
+aaaaaaaaabccccccccccccccdddeffggeeeefffffggm                             igfefddcccccccdbbbbbbbb
+aaaaaaaaaaccccccccccccccccdddeeeeeeeeeeffffhjm                           kgfeddcccccccdcbbbbbbbb
+aaaaaaaaaabdccccccccccccccccdddfeeeeeeeegffgiikq                          feeddcccccccebbbbbbbbb
+aaaaaaaaaabbccccccccccccccccccdddddegeeeegffgho                     p    nheeddcccccchfbbbbbbbbb
+aaaaaaaaaabbbddcccccccccccccccccdddddeeeeeefhm     l                ki jlnjeddcccccccdbbbbbbbbbb
+aaaaaaaaaaabbccecccccccccccccccccdddddddfeeefir  jii npm         k ohgggineedcccccccdbbbbbbbbbbb
+aaaaaaaaaaabbbccdddccccccccccccccccddddddddeeefggggggiik       mjhhgfffffedddcccccccbbbbbbbbbbbb
+aaaaaaaaaaaabbbcccedfcccccccccccccccdddddddddeegffffgghp        hgffgeeeedddccccccccbbbbbbbbbbbb
+aaaaaaaaaaaabbbbccccdddcccccccccccccccgdddddddddeegffgil        ggfeeeeddddcccccccbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbbbccccdddccccccccccccccfeddddddddeeeefgi l   nkqgeeegeddddcccccccbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbbbbcccccdedccccccccccccccdedddddddeeeeeghik  khhfeefdddddeccccccbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaabbbbbbccccccdddcccccccccccccddedddddddeeefigil jggfedddddddcccccbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaabbbbbbbcccccccdccccccccccccccdefdddddeeeffhlliimfdddddedccccccbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaabbbbbbbccccccdddccccccccccccccdddddddeeefg jggheddddedccccccbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaabbbbbbbbbccccccdddccccccccccccccdedddddefgiffeeddddeccccccbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaabbbbbbbbbbecccccdeeccccccccccccccceddddeffegddddgcccccbbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaabbbbbbbbbbbbcccccdddcccccccccccccccccddddddddccccccbbbbbbbbbbbbbbbbbbbbbbbbbbc
+aaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbccccddeccccccccccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbed
+aaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbccceddcccccccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccd
+aaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbdcccccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbecccc
+aaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccdebb
+aaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdfccbbb
+aaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcgdccbbbb

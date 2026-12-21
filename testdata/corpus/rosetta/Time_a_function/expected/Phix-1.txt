@@ -1,0 +1,2 @@
+identity(4) = 4, taking 0s
+total(4) = 50000004, taking 6.8s

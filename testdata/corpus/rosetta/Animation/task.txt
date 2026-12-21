@@ -1,0 +1,2 @@
+Animation
+https://rosettacode.org/wiki/Animation

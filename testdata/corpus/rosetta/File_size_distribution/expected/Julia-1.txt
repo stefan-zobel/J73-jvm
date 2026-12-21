@@ -1,0 +1,13 @@
+filesizes: 
+ - between          0 B and          1 B bytes:   2
+ - between          1 B and         10 B bytes:   1
+ - between         10 B and        100 B bytes:  21
+ - between        100 B and      1.00 KB bytes: 181
+ - between      1.00 KB and     10.00 KB bytes: 298
+ - between     10.00 KB and    100.00 KB bytes:  67
+ - between    100.00 KB and      1.00 MB bytes:   7
+ - between      1.00 MB and     10.00 MB bytes:   3
+ - between     10.00 MB and    100.00 MB bytes:   6
+ - between    100.00 MB and      1.00 GB bytes:   0
+
+-> total: 176.48 MB and 586 files

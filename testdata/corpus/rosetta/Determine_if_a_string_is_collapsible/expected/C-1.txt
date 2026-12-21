@@ -1,0 +1,48 @@
+C:\My Projects\networks>a collapse "The better the 4-wheel drive, the further you'll be from help when ya get stuck!"
+Specified Operation : COLLAPSE
+Original «««The better the 4-wheel drive, the further you'll be from help when ya get stuck!»»»
+Length : 80
+Final    «««The beter the 4-whel drive, the further you'l be from help when ya get stuck!»»»
+Length : 77
+
+C:\My Projects\networks>a collapse headmistressship
+Specified Operation : COLLAPSE
+Original «««headmistressship»»»
+Length : 16
+Final    «««headmistreship»»»
+Length : 14
+
+C:\My Projects\networks>a collapse ""
+Specified Operation : COLLAPSE
+Original «««»»»
+Length : 0
+Final    «««»»»
+Length : 0
+
+C:\My Projects\networks>a collapse "\"If I were two-faced, would I be wearing this one?\" --- Abraham Lincoln"
+Specified Operation : COLLAPSE
+Original «««"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln»»»
+Length : 71
+Final    «««"If I were two-faced, would I be wearing this one?" - Abraham Lincoln»»»
+Length : 69
+
+C:\My Projects\networks>a collapse ..1111111111111111111111111111111111111111111111111111111111111117777888
+Specified Operation : COLLAPSE
+Original «««..1111111111111111111111111111111111111111111111111111111111111117777888»»»
+Length : 72
+Final    «««.178»»»
+Length : 4
+
+C:\My Projects\networks>a collapse "I never give 'em hell, I just tell the truth, and they think it's hell."
+Specified Operation : COLLAPSE
+Original «««I never give 'em hell, I just tell the truth, and they think it's hell.»»»
+Length : 71
+Final    «««I never give 'em hel, I just tel the truth, and they think it's hel.»»»
+Length : 68
+
+C:\My Projects\networks>a collapse "                                                    --- Harry S Truman"
+Specified Operation : COLLAPSE
+Original «««                                                    --- Harry S Truman»»»
+Length : 70
+Final    ««« - Hary S Truman»»»
+Length : 16

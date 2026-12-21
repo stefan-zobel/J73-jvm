@@ -1,0 +1,14 @@
+ -oo = -Inf*******
+ +oo =  +Inf*******
+ NaN = NaN********
+  -0 = -0.00000E+00
+ -oo < first TRUE
+ +oo > last  TRUE
+ NaN = NaN   FALSE
+  -0 = 0     TRUE
+  +0 = 0     TRUE
+  +0 < least positive   TRUE
+  -0 > biggest negative TRUE
+Valid -oo is FALSE
+Valid +oo is FALSE
+Valid NaN is FALSE

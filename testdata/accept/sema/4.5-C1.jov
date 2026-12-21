@@ -1,0 +1,8 @@
+PROC FF U;
+BEGIN
+FF = 1;
+END
+PROC QQ;
+BEGIN
+FF;
+END

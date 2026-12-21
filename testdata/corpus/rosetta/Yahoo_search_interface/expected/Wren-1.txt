@@ -1,0 +1,55 @@
+Searching for 'rosettacode' on Yahoo!
+
+Page 1:
+=======
+
+URL: https://rosettacode.org/wiki/Rosetta_Code
+Title: rosettacode.org
+Description: Enjoy amazing savings with our 50% off 
+
+URL: https://en.wikipedia.org/wiki/Rosetta_Code
+Title: en.wikipedia.org
+Description: Rosetta Code is a programming chrestomathy site. The idea is to present solutions to the same task in as many different languages as possible, to demonstrate how languages are similar and different, and to aid a person with a grounding in one approach to a problem in learning another.
+
+URL: https://raku.org/community/rosettacode/
+Title: raku.org
+Description: Rosetta Code is a wiki-based programming website with implementations of common algorithms and solutions to various programming problems in many different programming languages. It is named for the Rosetta Stone , which has the same text inscribed on it in three languages, and thus allowed Egyptian hieroglyphs to be deciphered for the first time.
+
+URL: https://metacpan.org/dist/RosettaCode/view/bin/rosettacode
+Title: metacpan.org
+Description: Raku on Rosetta Code. Rosetta Code is a community site that presents solutions to programming tasks in many different languages. It is an excellent place to see how various languages approach the same task, as well as to get a feel for the style and fluent use of each language across a variety of domains.
+
+URL: https://simple.wikipedia.org/wiki/Rosetta_Code
+Title: simple.wikipedia.org
+Description: To install RosettaCode, copy and paste the appropriate command in to your terminal. cpanm. cpanm RosettaCode. CPAN shell. perl -MCPAN -e shell install RosettaCode
+
+
+Page 2:
+=======
+
+URL: https://improbotics.org/rosetta-code/
+Title: improbotics.org
+Description: Enjoy amazing savings with our 50% off 
+
+URL: https://en.wikipedia.org/wiki/Rosetta_Code
+Title: en.wikipedia.org
+Description: Rosetta Code was scheduled to perform at Brighton Fringe 2020 at The Warren: Theatre Box and at Camden Fringe 2020 at The Cockpit Theatre and will return live in 2021. Our show was the subject of a scientific research paper “Rosetta Code: Improv in Any Language“, published at the International Conference on Computational Creativity 2020.
+
+URL: https://www.freecodecamp.org/news/rosetta-code-unlocking-the-mysteries-of-the-programming-languages-that-power-our-world-300b787d8401/
+Title: www.freecodecamp.org
+Description: Rosetta Code is a wiki-based programming website with implementations of common algorithms and solutions to various programming problems in many different programming languages. It is named for the Rosetta Stone , which has the same text inscribed on it in three languages, and thus allowed Egyptian hieroglyphs to be deciphered for the first time.
+
+URL: https://raku.org/community/rosettacode/
+Title: raku.org
+Description: Rosetta Code — unlocking the mysteries of the programming languages that power our world. Peter Gleeson. The original Rosetta Stone, via History.com. It’s no secret that the tech world is dominated by a relatively small pool of programming languages. While exact figures are difficult to obtain (and no doubt vary over time), you could ...
+
+URL: https://rosettacode.org/wiki/SHA-256
+Title: rosettacode.org
+Description: Raku on Rosetta Code. Rosetta Code is a community site that presents solutions to programming tasks in many different languages. It is an excellent place to see how various languages approach the same task, as well as to get a feel for the style and fluent use of each language across a variety of domains.
+
+URL: https://deals.usnews.com/coupons/rosetta-stone
+Title: deals.usnews.com
+Description: We would like to show you a description here but the site won’t allow us.
+
+
+Displayed 2 pages with a total of 12 entries.

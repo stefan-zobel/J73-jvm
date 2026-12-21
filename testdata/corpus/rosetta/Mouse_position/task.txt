@@ -1,0 +1,2 @@
+Mouse position
+https://rosettacode.org/wiki/Mouse_position

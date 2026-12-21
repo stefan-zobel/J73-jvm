@@ -1,0 +1,5 @@
+Stack trace:
+  StackTraceDemo.main
+    StackTraceDemo.outer
+      StackTraceDemo.middle
+        StackTraceDemo.inner

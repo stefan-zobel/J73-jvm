@@ -1,0 +1,22 @@
+Name = "root"
+
+[[Children]]
+   Name = "a"
+
+   [[Children.Children]]
+      Name = "d"
+
+
+   [[Children.Children]]
+      Name = "e"
+
+      [[Children.Children.Children]]
+         Name = "f"
+
+
+[[Children]]
+   Name = "b"
+
+
+[[Children]]
+   Name = "c"

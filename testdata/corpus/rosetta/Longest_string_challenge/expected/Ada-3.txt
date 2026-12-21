@@ -1,0 +1,2 @@
+   function "+"(S: String) return Unbounded_String renames To_Unbounded_String;
+         when Constraint_Error => -- come from (2), S is empty, T is not empty!

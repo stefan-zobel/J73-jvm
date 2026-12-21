@@ -1,0 +1,2 @@
+Jacobsthal numbers
+https://rosettacode.org/wiki/Jacobsthal_numbers

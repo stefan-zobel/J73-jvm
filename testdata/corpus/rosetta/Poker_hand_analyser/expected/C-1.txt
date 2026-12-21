@@ -1,0 +1,10 @@
+2h 2d 2c kc qd: three-of-a-kind
+2h 5h 7d 8c 9s: high-card
+ah 2d 3c 4c 5d: straight
+2h 3h 2d 3c 3d: full-house
+2h 7h 2d 3c 3d: two-pairs
+2h 7h 7d 7c 7s: four-of-a-kind
+th jh qh kh ah: straight-flush
+4h 4s ks 5d ts: one-pair
+qc tc 7c 6c 4c: flush
+ah ah 7c 6c 4c: invalid

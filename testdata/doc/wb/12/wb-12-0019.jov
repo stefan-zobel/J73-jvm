@@ -1,0 +1,27 @@
+START
+COMPOOL TYPES;
+        TYPE LISTYPE TABLE;
+        BEGIN
+        ITEM VALUE U;
+        ITEM ANSWER B 4;
+        ITEM NEXTOPTR P LISTYPE;
+        END
+
+        TYPE HEAP'LISTYPE TABLE
+                (1:100) LISTYPE;
+TERM
+
+START
+!COMPOOL ('TYPES');
+COMPOOL REFS;
+        REF PROC MAKE'HEAP'LISTYPE;
+                BEGIN
+                END
+        REF PROC NEW'LISTYPE P LISTYPE;
+                BEGIN
+                END
+        REF PROC FREE'LISTYPE (IN'PTR);
+                ITEM IN'PTR P LISTYPE;
+        REF PROC ERROR (IN'MSG);
+                ITEM IN'MSG C 20;
+TERM

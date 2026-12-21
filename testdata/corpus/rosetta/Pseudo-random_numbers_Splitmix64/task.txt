@@ -1,0 +1,2 @@
+Pseudo-random numbers/Splitmix64
+https://rosettacode.org/wiki/Pseudo-random_numbers/Splitmix64

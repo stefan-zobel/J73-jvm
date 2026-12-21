@@ -1,0 +1,31 @@
+> rps rpsw
+2014/05/20 20:42:03 note, game is unbalanced
+
+Rock Paper Scissors Well
+Choices are rock, scissors, paper, well.
+Enter one of these choices as your play.  Anything else ends the game.
+Running score shown as <your wins>:<my wins>
+Play: rock
+My play: rock.
+Tie.
+0:0  Play: well
+My play:   paper.
+paper covers well.  My point.
+0:1  Play: scissors
+My play:   paper.
+scissors cut paper.  Your point.
+1:1  Play: well
+My play:   paper.
+paper covers well.  My point.
+1:2  Play: 
+
+> rps rps7
+
+RPS-7
+Choices are rock, scissors, sponge, fire, paper, air, water.
+Enter one of these choices as your play.  Anything else ends the game.
+Running score shown as <your wins>:<my wins>
+Play: air
+My play: water.
+air evaporates water.  Your point.
+1:0  Play: 

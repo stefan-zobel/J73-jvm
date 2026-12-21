@@ -1,0 +1,11 @@
+TABLE SBOX(1:2);            TABLE PBOX(1:2) PARALLEL;
+
+        BEGIN                       BEGIN
+
+        ITEM HEIGHT U;              ITEM HEIGHT U;
+
+        ITEM WIDTH U;               ITEM WIDTH U;
+
+        ITEM LENGTH U;              ITEM LENGTH U;
+
+        END                         END

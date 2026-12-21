@@ -1,0 +1,2 @@
+Solution found with 52 moves: rrrulddluuuldrurdddrullulurrrddldluurddlulurruldrdrd.
+Execution time: 504 milliseconds.

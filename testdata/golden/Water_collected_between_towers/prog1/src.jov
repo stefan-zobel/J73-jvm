@@ -1,0 +1,61 @@
+START !COMPOOL ('J73IO');
+PROGRAM WATER;
+BEGIN
+  "The water held between towers, by two pointers that move inward from the lower side and keep
+   the highest tower seen on each side. The tests are rows of a table with their lengths; the
+   output has a blank after each number and no record end."
+  TABLE TESTS (1:7, 1:16) S 15 = 1, 5, 3, 7, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 5, 3, 7, 2, 6, 4, 5, 9, 1, 2, 0, 0, 0, 0, 0, 0,
+                                 2, 6, 3, 5, 2, 8, 1, 4, 2, 2, 5, 3, 5, 7, 4, 1,
+                                 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 5, 6, 7, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 8, 7, 7, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                 6, 7, 10, 7, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+  TABLE SIZES (1:7) S 15 = 5, 10, 16, 4, 4, 4, 5;
+
+  FOR T : 1 BY 1 WHILE T <= 7;
+    BEGIN
+    PUTI(SYSOUT, WATER(T), 0);
+    PUTX(SYSOUT, 1);
+    END
+
+  PROC MAX(AA, BB) S 15;
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    IF AA < BB;
+      MAX = BB;
+    ELSE
+      MAX = AA;
+  END
+
+  PROC WATER(ROW) S 15;
+  BEGIN
+    ITEM ROW S 15;
+    ITEM TOTAL S 15;
+    ITEM LEFT S 15;
+    ITEM RIGHT S 15;
+    ITEM MAXLEFT S 15;
+    ITEM MAXRIGHT S 15;
+    TOTAL = 0;
+    LEFT = 1;
+    RIGHT = SIZES(ROW);
+    MAXLEFT = TESTS(ROW, 1);
+    MAXRIGHT = TESTS(ROW, SIZES(ROW));
+    WHILE LEFT <= RIGHT;
+      IF TESTS(ROW, LEFT) <= TESTS(ROW, RIGHT);
+        BEGIN
+        MAXLEFT = MAX(TESTS(ROW, LEFT), MAXLEFT);
+        TOTAL = TOTAL + MAX(MAXLEFT - TESTS(ROW, LEFT), 0);
+        LEFT = LEFT + 1;
+        END
+      ELSE
+        BEGIN
+        MAXRIGHT = MAX(TESTS(ROW, RIGHT), MAXRIGHT);
+        TOTAL = TOTAL + MAX(MAXRIGHT - TESTS(ROW, RIGHT), 0);
+        RIGHT = RIGHT - 1;
+        END
+    WATER = TOTAL;
+  END
+END
+TERM

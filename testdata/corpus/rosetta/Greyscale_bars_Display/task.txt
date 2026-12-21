@@ -1,0 +1,2 @@
+Greyscale bars/Display
+https://rosettacode.org/wiki/Greyscale_bars/Display

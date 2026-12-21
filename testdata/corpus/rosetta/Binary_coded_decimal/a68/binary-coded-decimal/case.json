@@ -1,0 +1,8 @@
+{
+ "task": "Binary coded decimal",
+ "url": "https://rosettacode.org/wiki/Binary_coded_decimal",
+ "name": "binary-coded-decimal",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.4
+}

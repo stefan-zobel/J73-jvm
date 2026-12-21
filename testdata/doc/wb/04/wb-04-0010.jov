@@ -1,0 +1,3 @@
+CONSTANT  TABLE  name  [table-preset];
+
+      entry-description  [table-preset];

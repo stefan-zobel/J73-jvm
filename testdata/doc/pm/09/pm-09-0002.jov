@@ -1,0 +1,3 @@
+TYPE  ARRAY
+   TABLE (20,20);
+      ITEM U POINT;

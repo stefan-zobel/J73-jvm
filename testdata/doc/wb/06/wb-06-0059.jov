@@ -1,0 +1,2 @@
+PROC name [ REC | RENT ] [ ( formal-list ) ] [ item-type-description ] ;
+        subroutine-body

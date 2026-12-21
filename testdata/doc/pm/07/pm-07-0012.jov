@@ -1,0 +1,5 @@
+     TABLE STOCKS(1:10);
+         BEGIN
+         ITEM NAME C 6 = "AAA", "ACE", "ACME";
+         ITEM QUOTE C 3;
+         END

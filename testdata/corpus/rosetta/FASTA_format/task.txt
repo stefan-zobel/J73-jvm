@@ -1,0 +1,2 @@
+FASTA format
+https://rosettacode.org/wiki/FASTA_format

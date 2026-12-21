@@ -1,0 +1,10 @@
+{
+ "task": "Modular inverse",
+ "url": "https://rosettacode.org/wiki/Modular_inverse",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Modular_inverse/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. Where CLU signals no_inverse, MULINV jumps to a formal label parameter in the calling procedure (3.3, 4.7); the simultaneous assignments of the CLU program use a temporary item"
+}

@@ -1,0 +1,17 @@
+U [integer-size]
+
+S [integer-size]
+
+F [precision]
+
+A scale [,fraction]
+
+B [bit-size]
+
+C [character-size]
+
+                                           { name          }
+STATUS [size]  ( [status-index]  V  (     { letter        }  ), ...)
+                                           { reserved-word }
+
+P [type-name]

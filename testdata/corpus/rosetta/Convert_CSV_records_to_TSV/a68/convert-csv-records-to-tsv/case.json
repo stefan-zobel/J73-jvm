@@ -1,0 +1,8 @@
+{
+ "task": "Convert CSV records to TSV",
+ "url": "https://rosettacode.org/wiki/Convert_CSV_records_to_TSV",
+ "name": "convert-csv-records-to-tsv",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.38
+}

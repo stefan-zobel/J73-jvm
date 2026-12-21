@@ -1,0 +1,10 @@
+{
+ "task": "Find common directory path",
+ "url": "https://rosettacode.org/wiki/Find_common_directory_path",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Find_common_directory_path/a68/find-common-directory-path",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

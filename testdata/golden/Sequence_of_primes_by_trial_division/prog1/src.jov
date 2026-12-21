@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM PRIMESEQUENCE;
+BEGIN
+  "The first 20 primes from 30 on, by trial division with odd divisors whose square does not
+   exceed the candidate."
+  TABLE SEQ (1:20) S 15;
+  ITEM COUNT S 15 = 0;
+  ITEM CANDIDATE S 15 = 30;
+
+  WHILE COUNT < 20;
+    BEGIN
+    IF ISPRIME(CANDIDATE);
+      BEGIN
+      COUNT = COUNT + 1;
+      SEQ(COUNT) = CANDIDATE;
+      END
+    CANDIDATE = CANDIDATE + 1;
+    END
+  PUTA(SYSOUT, '20 primes starting at 30: ', 26);
+  FOR P : 1 BY 1 WHILE P <= 20;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, SEQ(P), 0);
+    END
+  ENDREC(SYSOUT);
+
+  PROC ISPRIME(PP) B 1;
+  BEGIN
+    ITEM PP S 15;
+    IF PP <= 1 OR (PP MOD 2 = 0 AND PP <> 2);
+      BEGIN
+      ISPRIME = FALSE;
+      RETURN;
+      END
+    ISPRIME = TRUE;
+    FOR I : 3 BY 2 WHILE I * I <= PP;
+      IF PP MOD I = 0;
+        BEGIN
+        ISPRIME = FALSE;
+        RETURN;
+        END
+  END
+END
+TERM

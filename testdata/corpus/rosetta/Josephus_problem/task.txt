@@ -1,0 +1,2 @@
+Josephus problem
+https://rosettacode.org/wiki/Josephus_problem

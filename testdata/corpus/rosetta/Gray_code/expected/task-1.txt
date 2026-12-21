@@ -1,0 +1,4 @@
+if b[i-1] = 1
+   g[i] = not b[i]
+else
+   g[i] = b[i]

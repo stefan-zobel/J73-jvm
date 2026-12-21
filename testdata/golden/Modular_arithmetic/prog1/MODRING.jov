@@ -1,0 +1,44 @@
+START !COMPOOL ('RINGS');
+  DEF ITEM MODULUS S 31 = 1;
+
+  DEF PROC MODADD(AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    MODADD = (AA + BB) MOD MODULUS;
+    END
+
+  "The product of two residues is formed in halves of BB, so that no intermediate value exceeds
+   MODULUS * 2**16, which fits S 31 for a modulus below 2**15. MODMUL is not declared in the
+   compool and is private to this module."
+  PROC MODMUL(AA, BB) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM PRODUCT S 31;
+    PRODUCT = (AA * (BB / 65536)) MOD MODULUS;
+    FOR I : 1 BY 1 WHILE I <= 16;
+      PRODUCT = (PRODUCT * 2) MOD MODULUS;
+    MODMUL = (PRODUCT + AA * (BB MOD 65536)) MOD MODULUS;
+    END
+
+  DEF PROC MODPOW(AA, EXPONENT) S 31;
+    BEGIN
+    ITEM AA S 31;
+    ITEM EXPONENT S 31;
+    ITEM RESULT S 31;
+    ITEM BASE S 31;
+    ITEM REST S 31;
+    RESULT = 1 MOD MODULUS;
+    BASE = AA;
+    REST = EXPONENT;
+    WHILE REST > 0;
+      BEGIN
+      IF REST MOD 2 = 1;
+        RESULT = MODMUL(RESULT, BASE);
+      BASE = MODMUL(BASE, BASE);
+      REST = REST / 2;
+      END
+    MODPOW = RESULT;
+    END
+TERM

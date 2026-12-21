@@ -1,0 +1,6 @@
+Function foo caught exception U0
+Exception in thread "main" U1
+	at ExceptionsTest.baz(ExceptionsTest.java:23)
+	at ExceptionsTest.bar(ExceptionsTest.java:16)
+	at ExceptionsTest.foo(ExceptionsTest.java:8)
+	at ExceptionsTest.main(ExceptionsTest.java:27)

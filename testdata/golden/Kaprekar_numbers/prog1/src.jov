@@ -1,0 +1,96 @@
+START !COMPOOL ('J73IO');
+PROGRAM KAPREKAR;
+BEGIN
+  "Integers of 63 bits hold the squares up to 999999 ** 2"
+  TYPE INT S 63;
+  ITEM KAPS INT = 0;
+  ITEM LL INT;
+  ITEM RR INT;
+  PUTA(SYSOUT, 'Kaprekar numbers < 10,000:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 9999;
+    DISPLAY(I, 10);
+  FOR I : 1 BY 1 WHILE I <= 999999;
+    IF KAPREKAR(I, 10 : LL, RR);
+      KAPS = KAPS + 1;
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'There are ', 10); PUTI(SYSOUT, KAPS, 0);
+  PUTA(SYSOUT, ' Kaprekar numbers under 1,000,000.', 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Base-17 Kaprekar numbers < 1,000,000:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 999999;
+    DISPLAY(I, 17);
+
+  "Whether NN is a Kaprekar number in base BASE: the square splits into LEFT and RIGHT,
+   both nonzero, with LEFT + RIGHT = NN"
+  PROC KAPREKAR (NN, BASE : LEFT, RIGHT) B 1;
+    BEGIN
+    ITEM NN INT;
+    ITEM BASE INT;
+    ITEM LEFT INT;
+    ITEM RIGHT INT;
+    ITEM SQ INT;
+    ITEM STEP INT;
+    SQ = NN ** 2;
+    STEP = BASE;
+    KAPREKAR = FALSE;
+    WHILE SQ >= STEP;
+      BEGIN
+      LEFT = SQ / STEP;
+      RIGHT = SQ MOD STEP;
+      IF LEFT <> 0 AND RIGHT <> 0 AND LEFT + RIGHT = NN;
+        BEGIN
+        KAPREKAR = TRUE;
+        RETURN;
+        END
+      STEP = STEP * BASE;
+      END
+    END
+
+  "Write NN in base BASE, right-justified in WIDTH characters (no padding if WIDTH is 0)"
+  PROC PUTBASE (NN, BASE, WIDTH);
+    BEGIN
+    ITEM NN INT;
+    ITEM BASE INT;
+    ITEM WIDTH S 15;
+    CONSTANT ITEM DIGITS C 36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    ITEM BUF C 20;
+    ITEM LEN S 15;
+    ITEM RR INT;
+    BUF = ' ';
+    LEN = 0;
+    RR = NN;
+    "Digits from the right end of BUF"
+    WHILE LEN = 0 OR RR > 0;
+      BEGIN
+      LEN = LEN + 1;
+      BYTE(BUF, 20 - LEN, 1) = BYTE(DIGITS, RR MOD BASE, 1);
+      RR = RR / BASE;
+      END
+    IF WIDTH > LEN;
+      PUTX(SYSOUT, WIDTH - LEN);
+    PUTA(SYSOUT, BYTE(BUF, 20 - LEN, LEN), LEN);
+    END
+
+  PROC DISPLAY (NN, BASE);
+    BEGIN
+    ITEM NN INT;
+    ITEM BASE INT;
+    ITEM LEFT INT;
+    ITEM RIGHT INT;
+    IF NOT KAPREKAR(NN, BASE : LEFT, RIGHT);
+      RETURN;
+    PUTBASE(NN, 10, 6);
+    IF BASE <> 10;
+      PUTBASE(NN, BASE, 7);
+    PUTBASE(NN ** 2, BASE, 13);
+    PUTX(SYSOUT, 2);
+    PUTBASE(LEFT, BASE, 0);
+    PUTA(SYSOUT, ' + ', 3);
+    PUTBASE(RIGHT, BASE, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

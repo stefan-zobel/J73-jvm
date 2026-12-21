@@ -1,0 +1,10 @@
+[Inf,-Inf,0.0,-0.0,NaN]
+Inf + 2.0 = Inf
+Inf + Inf = Inf
+Inf - Inf = NaN
+Inf * Inf = Inf
+Inf / Inf = NaN
+Inf * 0 = NaN
+0 == 0 = true
+NaN == NaN = false
+NaN === NaN = true

@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM HIGHERORDER;
+BEGIN
+  DOCALCS(1, 10, 'Squares', SQUARE);
+  DOCALCS(1, 10, 'Cubes', CUBE);
+
+  PROC SQUARE (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    SQUARE = NN * NN;
+    END
+
+  PROC CUBE (NN) S 15;
+    BEGIN
+    ITEM NN S 15;
+    CUBE = NN * NN * NN;
+    END
+
+  "Write TITLE and the values of FN from LOW to HIGH"
+  PROC DOCALCS (LOW, HIGH, TITLE, FN);
+    BEGIN
+    ITEM LOW S 15;
+    ITEM HIGH S 15;
+    ITEM TITLE C 8;
+    PROC FN (NN) S 15;
+      ITEM NN S 15;
+    PUTA(SYSOUT, TITLE, 8);
+    PUTA(SYSOUT, ' -> ', 4);
+    FOR I : LOW BY 1 WHILE I <= HIGH;
+      PUTI(SYSOUT, FN(I), 5);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

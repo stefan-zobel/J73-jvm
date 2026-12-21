@@ -1,0 +1,17 @@
+The computer has chosen a number between 1 and 20 inclusive.
+  Your guess 1-20 : 21
+  Inappropriate
+  Your guess 1-20 : 1.5
+  Inappropriate
+  Your guess 1-20 : abc
+  Inappropriate
+  Your guess 1-20 : 10
+  Too low
+  Your guess 1-20 : 15 
+  Too high
+  Your guess 1-20 : 13
+  Too high
+  Your guess 1-20 : 12
+  Too high
+  Your guess 1-20 : 11
+  Spot on!

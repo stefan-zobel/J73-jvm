@@ -1,0 +1,2 @@
+julia> open(line -> read_nth_lines(line, 7), "path/to/file")
+"Hi, I am the content of the seventh line\n"

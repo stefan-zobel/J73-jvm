@@ -1,0 +1,6 @@
+Before: 6, 4, 2
+After: 2, 4, 6
+Before: 0.9, -37.1, 4.0
+After: -37.1, 0.9, 4.0
+Before: lions, tigers, bears
+After: bears, lions, tigers

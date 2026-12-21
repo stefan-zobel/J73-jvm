@@ -1,0 +1,10 @@
+Input  = <<<>>>, length = 0
+Output = <<<>>>, length = 0
+Input  = <<<"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln >>>, length = 72
+Output = <<<"If I were two-faced, would I be wearing this one?" - Abraham Lincoln >>>, length = 70
+Input  = <<<..1111111111111111111111111111111111111111111111111111111111111117777888>>>, length = 72
+Output = <<<.178>>>, length = 4
+Input  = <<<I never give 'em hell, I just tell the truth, and they think it's hell. >>>, length = 72
+Output = <<<I never give 'em hel, I just tel the truth, and they think it's hel. >>>, length = 69
+Input  = <<<                                                    --- Harry S Truman  >>>, length = 72
+Output = <<< - Hary S Truman >>>, length = 17

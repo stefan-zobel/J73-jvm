@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM JEWELS;
+BEGIN
+  "Counts the stones that are jewels. ISJEWEL has an entry for every character code; the code
+   of a character is the integer value of its representation (7.0), after a conversion of the
+   BYTE result to C 1 (6.3.4)."
+  TABLE ISJEWEL (0:255) B 1;
+
+  SHOW('aA', 2, 'aAAbbbb', 7);
+
+  PROC CODE(TEXT, PLACE) S 15;
+  BEGIN
+    ITEM TEXT C 8;
+    ITEM PLACE S 15;
+    CODE = (* S 15 *)((* B 8 *)((* C 1 *)(BYTE(TEXT, PLACE, 1))));
+  END
+
+  PROC COUNTJEWELS(JEWELS, JSIZE, STONES, SSIZE) S 15;
+  BEGIN
+    ITEM JEWELS C 8;
+    ITEM JSIZE S 15;
+    ITEM STONES C 8;
+    ITEM SSIZE S 15;
+    ITEM COUNT S 15;
+    FOR K : 0 BY 1 WHILE K <= 255;
+      ISJEWEL(K) = FALSE;
+    FOR K : 0 BY 1 WHILE K < JSIZE;
+      ISJEWEL(CODE(JEWELS, K)) = TRUE;
+    COUNT = 0;
+    FOR K : 0 BY 1 WHILE K < SSIZE;
+      IF ISJEWEL(CODE(STONES, K));
+        COUNT = COUNT + 1;
+    COUNTJEWELS = COUNT;
+  END
+
+  PROC SHOW(JEWELS, JSIZE, STONES, SSIZE);
+  BEGIN
+    ITEM JEWELS C 8;
+    ITEM JSIZE S 15;
+    ITEM STONES C 8;
+    ITEM SSIZE S 15;
+    PUTA(SYSOUT, '"', 1);
+    PUTA(SYSOUT, JEWELS, JSIZE);
+    PUTA(SYSOUT, '" in "', 6);
+    PUTA(SYSOUT, STONES, SSIZE);
+    PUTA(SYSOUT, '": ', 3);
+    PUTI(SYSOUT, COUNTJEWELS(JEWELS, JSIZE, STONES, SSIZE), 0);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

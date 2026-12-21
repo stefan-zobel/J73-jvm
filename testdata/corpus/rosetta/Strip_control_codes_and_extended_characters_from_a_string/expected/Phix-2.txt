@@ -1,0 +1,3 @@
+The full string: " abcédef�", Length:10
+No Control Chars: " abcédef", Length:8
+" and no Extended: " abcdef", Length:7

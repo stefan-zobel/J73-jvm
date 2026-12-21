@@ -1,0 +1,2 @@
+Spinning rod animation/Text
+https://rosettacode.org/wiki/Spinning_rod_animation/Text

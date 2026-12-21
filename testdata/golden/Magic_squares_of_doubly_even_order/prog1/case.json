@@ -1,0 +1,10 @@
+{
+ "task": "Magic squares of doubly even order",
+ "url": "https://rosettacode.org/wiki/Magic_squares_of_doubly_even_order",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Magic_squares_of_doubly_even_order/a68/magic-squares-of-doubly-even-order",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The pattern is a two-dimensional table with a preset"
+}

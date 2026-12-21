@@ -1,0 +1,19 @@
+lady        loves sailor  lovable
+----        ------------  -------
+Ada         false         false
+Crystal     true          false
+Elena       true          true
+Euphoria    false         true
+Janet       false         false
+Julia       true          true
+Lily        true          false
+Miranda     true          false
+Perl        true          true
+Ruby        false         false
+
+Based on this analysis:
+The dating agency should suggest the following ladies:
+Crystal, Elena, Julia, Lily, Miranda, Perl
+
+and Pascal should offer to date these ones:
+Elena, Julia, Perl

@@ -1,0 +1,18 @@
+"three"
+"two"
+"one"
+-1
+
+C:\Program Files (x86)\Phix\e01.exw:59 in procedure three()
+attempt to divide by 0
+    die = 1
+... called from C:\Program Files (x86)\Phix\e01.exw:66 in procedure two()
+    die = 1
+... called from C:\Program Files (x86)\Phix\e01.exw:70 in procedure one()
+    die = 1
+... called from C:\Program Files (x86)\Phix\e01.exw:75
+
+Global & Local Variables
+
+--> see C:\Program Files (x86)\Phix\ex.err
+Press Enter...

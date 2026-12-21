@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM MUTUALRECURSION;
+BEGIN
+  PRINTFIRST16('F', FF);
+  PRINTFIRST16('M', MM);
+
+  "Print the first values of the function FN, labeled NAME"
+  PROC PRINTFIRST16 (NAME, FN);
+    BEGIN
+    ITEM NAME C 1;
+    PROC FN REC (XX) S 31;
+      ITEM XX S 31;
+    PUTA(SYSOUT, NAME, 1);
+    PUTA(SYSOUT, ':', 1);
+    FOR I : 0 BY 1 WHILE I <= 15;
+      BEGIN
+      PUTA(SYSOUT, ' ', 1);
+      PUTI(SYSOUT, FN(I), 0);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  "Hofstadter Female sequence"
+  PROC FF REC (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    IF NN = 0;
+      FF = 1;
+    ELSE
+      FF = NN - MM(FF(NN - 1));
+    END
+
+  "Hofstadter Male sequence"
+  PROC MM REC (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    IF NN = 0;
+      MM = 0;
+    ELSE
+      MM = NN - FF(MM(NN - 1));
+    END
+END
+TERM

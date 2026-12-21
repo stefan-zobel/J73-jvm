@@ -1,0 +1,23 @@
+Enter 11 numbers (one number per line)
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+overflow
+overflow
+overflow
+overflow
+overflow
+overflow
+overflow
+322
+136.73206
+41.414215
+6

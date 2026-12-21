@@ -1,0 +1,39 @@
+Path from 'a' to 'e' = [a,c,d,e] distance = 26
+Path from 'a' to 'f' = [a,c,f] distance = 11
+
+Path from 'a' to 'a' = [a] distance = 0
+Path from 'a' to 'b' = [a,b] distance = 7
+Path from 'a' to 'c' = [a,c] distance = 9
+Path from 'a' to 'd' = [a,c,d] distance = 20
+Path from 'a' to 'e' = [a,c,d,e] distance = 26
+Path from 'a' to 'f' = [a,c,f] distance = 11
+Path from 'b' to 'a' = no path
+Path from 'b' to 'b' = [b] distance = 0
+Path from 'b' to 'c' = [b,c] distance = 10
+Path from 'b' to 'd' = [b,d] distance = 15
+Path from 'b' to 'e' = [b,d,e] distance = 21
+Path from 'b' to 'f' = [b,c,f] distance = 12
+Path from 'c' to 'a' = no path
+Path from 'c' to 'b' = no path
+Path from 'c' to 'c' = [c] distance = 0
+Path from 'c' to 'd' = [c,d] distance = 11
+Path from 'c' to 'e' = [c,d,e] distance = 17
+Path from 'c' to 'f' = [c,f] distance = 2
+Path from 'd' to 'a' = no path
+Path from 'd' to 'b' = no path
+Path from 'd' to 'c' = no path
+Path from 'd' to 'd' = [d] distance = 0
+Path from 'd' to 'e' = [d,e] distance = 6
+Path from 'd' to 'f' = [d,e,f] distance = 15
+Path from 'e' to 'a' = no path
+Path from 'e' to 'b' = no path
+Path from 'e' to 'c' = no path
+Path from 'e' to 'd' = no path
+Path from 'e' to 'e' = [e] distance = 0
+Path from 'e' to 'f' = [e,f] distance = 9
+Path from 'f' to 'a' = no path
+Path from 'f' to 'b' = no path
+Path from 'f' to 'c' = no path
+Path from 'f' to 'd' = no path
+Path from 'f' to 'e' = no path
+Path from 'f' to 'f' = [f] distance = 0

@@ -1,0 +1,17 @@
+C:\bobby\15puzzlesolver\my15puzzlesolver>testone.py
+100000 positions examined
+200000 positions examined
+300000 positions examined
+400000 positions examined
+500000 positions examined
+600000 positions examined
+700000 positions examined
+800000 positions examined
+
+Path length = 52
+
+Path using rlud:
+
+rrruldluuldrurdddluulurrrdlddruldluurddlulurruldrrdd
+
+Run time in seconds: 56.601139201

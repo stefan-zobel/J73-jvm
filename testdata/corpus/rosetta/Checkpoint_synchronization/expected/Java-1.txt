@@ -1,0 +1,35 @@
+Enter number of workers to use: 5
+Enter number of tasks to complete:3
+Starting task number 1.
+Worker 1 will work for 882 msec.
+Worker 2 will work for 330 msec.
+Worker 3 will work for 618 msec.
+Worker 4 will work for 949 msec.
+Worker 5 will work for 805 msec.
+Worker 2 is ready
+Worker 3 is ready
+Worker 5 is ready
+Worker 1 is ready
+Worker 4 is ready
+Starting task number 2.
+Worker 1 will work for 942 msec.
+Worker 2 will work for 247 msec.
+Worker 3 will work for 545 msec.
+Worker 4 will work for 850 msec.
+Worker 5 will work for 888 msec.
+Worker 2 is ready
+Worker 3 is ready
+Worker 4 is ready
+Worker 5 is ready
+Worker 1 is ready
+Starting task number 3.
+Worker 2 will work for 976 msec.
+Worker 1 will work for 194 msec.
+Worker 4 will work for 532 msec.
+Worker 3 will work for 515 msec.
+Worker 5 will work for 326 msec.
+Worker 1 is ready
+Worker 5 is ready
+Worker 3 is ready
+Worker 4 is ready
+Worker 2 is ready

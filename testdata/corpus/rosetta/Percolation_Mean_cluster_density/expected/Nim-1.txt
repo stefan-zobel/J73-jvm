@@ -1,0 +1,23 @@
+Found 14 clusters in this 15 by 15 grid
+
+0)  a a     b     c c   c c     d
+1)      e e       c c c c c c c  
+2)  f   e   c     c   c   c     c
+3)  f f     c     c c c c c c c c
+4)  f   c c c c c c c c c c     c
+5)    g   c c c         c c   c c
+6)  h   i   c c c   c c c c c    
+7)      i i           c c   c    
+8)            j j j j   c c   k  
+9)          l       j     c   k k
+0)  l       l l l   j       j   k
+1)  l l l   l l l   j j j j j    
+2)      l l l     m       j j j j
+3)      l l l l         j   j    
+4)  n   l l l l   j j j j j j j j
+
+t = 5  p = 0.50  n =    4  sim = 0.11250
+t = 5  p = 0.50  n =   64  sim = 0.07085
+t = 5  p = 0.50  n =  256  sim = 0.06702
+t = 5  p = 0.50  n = 1024  sim = 0.06619
+t = 5  p = 0.50  n = 4096  sim = 0.06587

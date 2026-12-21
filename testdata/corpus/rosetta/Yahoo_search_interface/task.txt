@@ -1,0 +1,2 @@
+Yahoo! search interface
+https://rosettacode.org/wiki/Yahoo!_search_interface

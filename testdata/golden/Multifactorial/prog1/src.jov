@@ -1,0 +1,23 @@
+START !COMPOOL ('J73IO');
+PROGRAM MULTIFACT;
+BEGIN
+  FOR N : 1 BY 1 WHILE N <= 10;
+    BEGIN
+    FOR D : 1 BY 1 WHILE D <= 5;
+      PUTI(SYSOUT, MFACT(N, D), 10);
+    ENDREC(SYSOUT);
+    END
+
+  "The multifactorial of NN of the given degree"
+  PROC MFACT (NN, DEGREE) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM DEGREE S 31;
+    ITEM RESULT S 31;
+    RESULT = 1;
+    FOR I : NN BY -DEGREE WHILE I >= 1;
+      RESULT = RESULT * I;
+    MFACT = RESULT;
+    END
+END
+TERM

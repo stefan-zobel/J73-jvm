@@ -1,0 +1,6 @@
+First 25 SPDS primes:
+2 3 5 7 23 37 53 73 223 227 233 257 277 337 353 373 523 557 577 727 733 757 773 2,237 2,273
+Hundredth SPDS prime: 33,223
+Thousandth SPDS prime: 3,273,527
+Ten thousandth SPDS prime: 273,322,727
+Largest SPDS prime less than 1,000,000,000: 777,777,773

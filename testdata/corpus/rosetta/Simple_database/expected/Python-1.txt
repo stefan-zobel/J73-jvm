@@ -1,0 +1,43 @@
+paddy3118:~$ ./simple_db.py -h
+usage: simple_db.py [-h] [-d DESCRIPTION] [-t TAG] [-f FIELD FIELD]
+                    {add,pl,plc,pa}
+
+positional arguments:
+  {add,pl,plc,pa}       add: Add a new entry pl: Print the latest entry plc:
+                        Print the latest entry for each category/tag pa: Print
+                        all entries sorted by a date
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DESCRIPTION, --description DESCRIPTION
+                        A description of the item. (e.g., title, name)
+  -t TAG, --tag TAG     A category or tag (genre, topic, relationship such as
+                        “friend” or “family”)
+  -f FIELD FIELD, --field FIELD FIELD
+                        Other optional fields with value (can be repeated)
+
+Simple database for: http://rosettacode.org/wiki/Simple_database
+paddy3118:~$ ./simple_db.py -d Book -f title 'Windy places' -f type hardback --tag DISCOUNT add
+Writing record to _simple_db_db.py
+paddy3118:~$ ./simple_db.py -d Book -f title 'RC spammers'  -f type paperback -t   DISCOUNT add
+Writing record to _simple_db_db.py
+paddy3118:~$ ./simple_db.py -d Book -f title 'Splat it' -f type hardback -f special 'first edition' -t PREMIUM add
+Writing record to _simple_db_db.py
+paddy3118:~$ ./simple_db.py pl
+Getting last record from _simple_db_db.py
+Namespace(description='Book', field=[['title', 'Splat it'], ['type', 'hardback'], ['special', 'first edition']], tag='PREMIUM')
+paddy3118:~$ ./simple_db.py plc
+Getting latest record for each tag from _simple_db_db.py
+Namespace(description='Book', field=[['title', 'Splat it'], ['type', 'hardback'], ['special', 'first edition']], tag='PREMIUM')
+Namespace(description='Book', field=[['title', 'RC spammers'], ['type', 'paperback']], tag='DISCOUNT')
+paddy3118:~$ ./simple_db.py pa
+Getting all records by date from _simple_db_db.py
+Namespace(description='Book', field=[['title', 'Windy places'], ['type', 'hardback']], tag='DISCOUNT')
+Namespace(description='Book', field=[['title', 'RC spammers'], ['type', 'paperback']], tag='DISCOUNT')
+Namespace(description='Book', field=[['title', 'Splat it'], ['type', 'hardback'], ['special', 'first edition']], tag='PREMIUM')
+paddy3118:~$ 
+paddy3118:~$ cat _simple_db_db.py 
+Namespace(_date='2012-08-18T06:02:44.947091', description='Book', field=[['title', 'Windy places'], ['type', 'hardback']], tag='DISCOUNT')
+Namespace(_date='2012-08-18T06:03:11.477429', description='Book', field=[['title', 'RC spammers'], ['type', 'paperback']], tag='DISCOUNT')
+Namespace(_date='2012-08-18T06:03:34.319799', description='Book', field=[['title', 'Splat it'], ['type', 'hardback'], ['special', 'first edition']], tag='PREMIUM')
+paddy3118:~$ 

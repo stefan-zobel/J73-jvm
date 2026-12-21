@@ -1,0 +1,5 @@
+The max. number of licenses out is    99
+ at these times 
+2008/10/03_08:39:34
+2008/10/03_08:40:40
+[2010-06-06 01:06:07] process terminated successfully (elapsed time: 00.25s)

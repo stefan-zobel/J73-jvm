@@ -1,0 +1,10 @@
+{
+ "task": "Chinese remainder theorem",
+ "url": "https://rosettacode.org/wiki/Chinese_remainder_theorem",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Chinese_remainder_theorem/a68/chinese-remainder-theorem",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

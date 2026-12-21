@@ -1,0 +1,3 @@
+sizeof INT i =        +32
+UPB STRING s =         +6
+UPB []CHAR c =       +666

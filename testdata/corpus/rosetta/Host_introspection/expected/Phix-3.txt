@@ -1,0 +1,2 @@
+Endianness: n/a (web browser)
+Word size: 4 bytes/32 bits

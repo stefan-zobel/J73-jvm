@@ -1,0 +1,11 @@
+      s: {1,2,3,4} length: 4
+   𝑷(s): {∅,{1},{2},{1,2},{3},{1,3},{2,3},{1,2,3},{4},{1,4},{2,4},{1,2,4},{3,4},{1,3,4},{2,3,4},{1,2,3,4}} length: 16
+
+(extra credit)
+  empty: ∅ len: 0
+   𝑷(∅): {∅} len: 1
+𝑷(𝑷(∅)): {∅,{∅}} len: 2
+
+(regression test for earlier bug)
+      s: {1,2,3,4,5} length: 5 ok: true
+   𝑷(s): length: 32 ok: true

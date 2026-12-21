@@ -1,0 +1,30 @@
+Given a 3 by 3 sqare array of zeroes or ones in an initial
+configuration, and a target configuration of zeroes and ones
+The task is to transform one to the other in as few moves as 
+possible by inverting whole numbered rows or whole lettered 
+columns at once.
+In an inversion any 1 becomes 0 and any 0 becomes 1 for that
+whole row or column.
+
+
+Target configuration is:
+     a b c
+   1 0 1 0
+   2 0 0 0
+   3 0 0 0
+
+1:
+     a b c
+   1 1 0 0
+   2 0 0 1
+   3 0 0 1
+  X, T, or 1-3 / a-c to flip: 1
+2:
+     a b c
+   1 0 1 1
+   2 0 0 1
+   3 0 0 1
+  X, T, or 1-3 / a-c to flip: c
+
+Well done!
+Bye.

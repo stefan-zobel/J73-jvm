@@ -1,0 +1,5 @@
+BAKER on floor  3
+COOPER on floor  2
+FLETCHER on floor  4
+MILLER on floor  5
+SMITH on floor  1

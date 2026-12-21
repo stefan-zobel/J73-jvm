@@ -1,0 +1,9 @@
+Dictionary words paired by equivalence under reversal:
+
+(longest of 158 in http://wiki.puzzlers.org/pub/wordlists/unixdict.txt)
+
+kramer -> remark
+ damon -> nomad
+ lager -> regal
+ leper -> repel
+ lever -> revel

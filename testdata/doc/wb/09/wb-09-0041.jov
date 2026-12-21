@@ -1,0 +1,5 @@
+TABLE DRIVER(9) T 8 W;
+      BEGIN
+      ITEM READY B POS(0, 0);
+      ITEM STATBIT U 5 POS(2, 0);
+      END

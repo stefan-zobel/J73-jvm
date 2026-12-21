@@ -1,0 +1,6 @@
+gnuplot> f(x) = C0 + C1*x
+gnuplot> set logscale xy
+gnuplot> load 'data_quick_sr_u.fd'
+gnuplot> set xrange [100:100000]
+gnuplot> set key left
+gnuplot> plot 10**f(log10(x)), 'data_quick_sr_u.dat'

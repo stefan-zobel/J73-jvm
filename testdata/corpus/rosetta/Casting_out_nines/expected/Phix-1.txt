@@ -1,0 +1,11 @@
+{1,9,10,18,19,27,28,36,37,45,46,54,55,63,64,72,73,81,82,90,91,99}
+Kaprekar numbers: {1,9,45,55,99} - valid subset
+Trying 22 numbers instead of 99 saves 77.78%
+
+{17,32,33,48,49,64,65,80,81,"...",225,240,241,256,257,272,273,288,289}
+Kaprekar numbers: {64,225,288} - valid subset
+Trying 35 numbers instead of 273 saves 87.18%
+
+{1,9,10,18,19,27,28,36,37,"...",964,972,973,981,982,990,991,999,1000}
+Kaprekar numbers: {1,9,45,55,99,297,703,999} - valid subset
+Trying 223 numbers instead of 1000 saves 77.70%

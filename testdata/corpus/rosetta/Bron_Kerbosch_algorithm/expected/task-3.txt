@@ -1,0 +1,77 @@
+FUNCTION BronKerbosch(R, P, X, G, Cliques)
+    // R: Current clique (Set)
+    // P: Potential candidates to expand the clique (Set)
+    // X: Vertices already processed (Set)
+    // G: Graph represented as an adjacency list (Dictionary)
+    // Cliques: List to store all maximal cliques (List of Lists)
+
+    IF P is empty AND X is empty THEN
+        IF size of R > 2 THEN
+            SORT R lexicographically
+            ADD R to Cliques
+        END IF
+        RETURN
+    END IF
+
+    // Select a pivot vertex from P ∪ X with the maximum degree
+    Pivot := vertex in (P ∪ X) with the highest number of neighbors in G
+
+    // Candidates are vertices in P that are not neighbors of the pivot
+    Candidates := P - Neighbors(Pivot)
+
+    FOR EACH vertex v IN Candidates DO
+        // New clique including vertex v
+        NewR := R ∪ {v}
+
+        // New potential candidates are neighbors of v in P
+        Neighbors_v := G[v]
+        NewP := P ∩ Neighbors_v
+
+        // New excluded vertices are neighbors of v in X
+        NewX := X ∩ Neighbors_v
+
+        // Recursive call with updated sets
+        BronKerbosch(NewR, NewP, NewX, G, Cliques)
+
+        // Move vertex v from P to X
+        P := P - {v}
+        X := X ∪ {v}
+    END FOR
+END FUNCTION
+
+FUNCTION Main()
+    // Define input edges as a list of tuples
+    Input := [
+        ('a', 'b'), ('b', 'a'), ('a', 'c'), ('c', 'a'),
+        ('b', 'c'), ('c', 'b'), ('d', 'e'), ('e', 'd'),
+        ('d', 'f'), ('f', 'd'), ('e', 'f'), ('f', 'e')
+    ]
+
+    // Build the graph as an adjacency list
+    Graph := empty Dictionary
+    FOR EACH (src, dest) IN Input DO
+        IF src NOT IN Graph THEN
+            Graph[src] := empty Set
+        END IF
+        ADD dest TO Graph[src]
+    END FOR
+
+    // Initialize R, P, X
+    R := empty Set
+    P := set of all vertices in Graph
+    X := empty Set
+
+    // Initialize list to store cliques
+    Cliques := empty List
+
+    // Execute the Bron-Kerbosch algorithm
+    BronKerbosch(R, P, X, Graph, Cliques)
+
+    // Sort the cliques for consistent output
+    SORT Cliques lexicographically
+
+    // Print each clique
+    FOR EACH Clique IN Cliques DO
+        PRINT elements of Clique separated by commas
+    END FOR
+END FUNCTION

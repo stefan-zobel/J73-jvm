@@ -1,0 +1,19 @@
+IF LIMIT/2 = 4;
+
+      BEGIN
+      .
+      .
+      .
+      IF SUM = 0;
+
+                  GOTO L'ONE;
+      .
+      .
+      .
+      END
+
+ELSE
+
+      SUM = LIMIT;
+
+L'ONE : ANSWER = SUM;

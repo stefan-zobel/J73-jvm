@@ -1,0 +1,22 @@
+procedure TanhSinh(func,lower,upper,steps,acc)
+h := 0.1
+h0 := (upper-lower) / 2
+h1 := (lower+upper) / 2
+rr := 0
+for k := 1 to steps until Abs(rr-ro) < acc do
+    ro := rr
+    n := 2**k - 1
+    ss := 0
+    for i := -n to n do
+        t := i*h
+        sh := Sinh(t)
+        ch := Cosh(t)
+        th := Tanh(sh*Pi/2)
+        dx := (ch*Pi/2) / (Cosh(sh*Pi/2)**2)
+        xi := h1 + h0*th
+        wt := h*dx
+        ss := ss + func(xi)*wt
+    endfor
+    rr := h0*ss
+endfor
+return rr

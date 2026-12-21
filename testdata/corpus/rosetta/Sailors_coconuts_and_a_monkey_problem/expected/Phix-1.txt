@@ -1,0 +1,23 @@
+Solution with 1 sailors: 1
+Sailor #1 takes 0, monkey gets 1, leaving 0
+In the morning each sailor gets 0 nuts
+Solution with 2 sailors: 11
+Sailor #1 takes 5, monkey gets 1, leaving 5
+Sailor #2 takes 2, monkey gets 1, leaving 2
+In the morning each sailor gets 1 nuts
+Solution with 3 sailors: 25
+Sailor #1 takes 8, monkey gets 1, leaving 16
+Sailor #2 takes 5, monkey gets 1, leaving 10
+Sailor #3 takes 3, monkey gets 1, leaving 6
+In the morning each sailor gets 2 nuts
+Solution with 5 sailors: 3121
+Sailor #1 takes 624, monkey gets 1, leaving 2496
+Sailor #2 takes 499, monkey gets 1, leaving 1996
+Sailor #3 takes 399, monkey gets 1, leaving 1596
+Sailor #4 takes 319, monkey gets 1, leaving 1276
+Sailor #5 takes 255, monkey gets 1, leaving 1020
+In the morning each sailor gets 204 nuts
+Solution with 6 sailors: 233275
+In the morning each sailor gets 13020 nuts
+Solution with 9 sailors: 387420481
+In the morning each sailor gets 14913080 nuts

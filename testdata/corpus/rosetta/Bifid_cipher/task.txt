@@ -1,0 +1,2 @@
+Bifid cipher
+https://rosettacode.org/wiki/Bifid_cipher

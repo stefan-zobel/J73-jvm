@@ -1,0 +1,7 @@
+     FOR I:0 BY 1 WHILE I<1000;
+        BEGIN
+        VAL = INPUT;
+        IF VAL < 0;
+           EXIT;
+        GIVEN(I) = VAL;
+        END

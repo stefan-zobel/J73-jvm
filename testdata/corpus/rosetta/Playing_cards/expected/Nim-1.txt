@@ -1,0 +1,17 @@
+Initial deck after shuffling: 
+ A♦  Q♣  2♣  A♥ 10♣  3♠  Q♦  7♦  A♣  4♠  9♥  4♦  7♠ ...
+ 6♣  J♦  7♥  6♦  9♠  2♥  8♥  8♣  8♦  8♠  4♣  5♠  2♦ ...
+ 3♣  9♦  6♠  K♦  K♣  5♦  3♦ 10♠  J♠  9♣  Q♥ 10♦  Q♠ ...
+ 6♥  5♣  2♠  J♣  3♥  K♠  A♠  4♥  J♥  K♥ 10♥  7♣  5♥
+
+Deal eight cards for five players from the deck:
+Player 1 hand:  5♥  4♥  2♠  Q♥  5♦  3♣  8♦  6♦
+Player 2 hand:  7♣  A♠  5♣  9♣  K♣  2♦  8♣  7♥
+Player 3 hand: 10♥  K♠  6♥  J♠  K♦  5♠  8♥  J♦
+Player 4 hand:  K♥  3♥  Q♠ 10♠  6♠  4♣  2♥  6♣
+Player 5 hand:  J♥  J♣ 10♦  3♦  9♦  8♠  9♠  7♠
+Remaining cards:  A♦  Q♣  2♣  A♥ 10♣  3♠  Q♦  7♦  A♣  4♠  9♥  4♦
+
+After player 1 drew a card from the deck: 
+Player 1 hand:  5♥  4♥  2♠  Q♥  5♦  3♣  8♦  6♦  4♦
+Remaining cards:  A♦  Q♣  2♣  A♥ 10♣  3♠  Q♦  7♦  A♣  4♠  9♥

@@ -1,0 +1,2 @@
+Isograms and heterograms
+https://rosettacode.org/wiki/Isograms_and_heterograms

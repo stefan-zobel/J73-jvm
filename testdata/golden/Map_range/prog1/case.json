@@ -1,0 +1,10 @@
+{
+ "task": "Map range",
+ "url": "https://rosettacode.org/wiki/Map_range",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Map_range/a68/map-range",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The values are floats of the default precision, printed with PUTF"
+}

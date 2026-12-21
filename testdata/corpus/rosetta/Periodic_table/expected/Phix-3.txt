@@ -1,0 +1,13 @@
+Element 1 (H) is at 1, 1
+Element 2 (He) is at 1, 18
+Element 29 (Cu) is at 4, 11
+Element 42 (Mo) is at 5, 6
+Element 57 (La) is at 8, 4
+Element 58 (Ce) is at 8, 5
+Element 59 (Pr) is at 8, 6
+Element 71 (Lu) is at 8, 18
+Element 72 (Hf) is at 6, 4
+Element 89 (Ak) is at 9, 4
+Element 90 (Th) is at 9, 5
+Element 103 (Lr) is at 9, 18
+Element 113 (Nh) is at 7, 13

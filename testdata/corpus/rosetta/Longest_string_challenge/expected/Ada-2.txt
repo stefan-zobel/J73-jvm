@@ -1,0 +1,2 @@
+   function "+"(S: String) return Unbounded_String renames To_Unbounded_String;
+   procedure Funny_Stuff(B, L: in out Unbounded_String; N: Unbounded_String) is

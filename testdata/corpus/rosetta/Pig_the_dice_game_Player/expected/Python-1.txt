@@ -1,0 +1,36 @@
+ONE GAME
+Winner: RandPlay(0); Scores: [24, 12]
+
+Game(players=(RandPlay(0), RandPlay(1)), maxscore=20,
+  rounds=[
+    Round(who=RandPlay(0), start=0, scores=[], safe=0),
+    Round(who=RandPlay(1), start=0, scores=[6, 2], safe=8),
+    Round(who=RandPlay(0), start=0, scores=[], safe=0),
+    Round(who=RandPlay(1), start=8, scores=[], safe=8),
+    Round(who=RandPlay(0), start=0, scores=[], safe=0),
+    Round(who=RandPlay(1), start=8, scores=[4], safe=12),
+    Round(who=RandPlay(0), start=0, scores=[4, 5, 6, 4, 5], safe=24)
+  ])
+
+
+MULTIPLE STATISTICS using 'RollTo20, RandPlay, Desparat'
+  for 100000 GAMES
+  Players(position) winning on left; occurrences on right:
+    ('(Desparat(1), RandPlay(0))', 11152),
+    ('(RollTo20(1), RandPlay(0))', 11114),
+    ('(Desparat(0), RandPlay(1))', 11072),
+    ('(RollTo20(0), RandPlay(1))', 11007),
+    ('(Desparat(0), RollTo20(1))', 6405),
+    ('(RollTo20(0), RollTo20(1))', 6013),
+    ('(Desparat(0), Desparat(1))', 5820),
+    ('(Desparat(1), RollTo20(0))', 5772),
+    ('(RandPlay(0), RandPlay(1))', 5667),
+    ('(RandPlay(1), RandPlay(0))', 5481),
+    ('(RollTo20(0), Desparat(1))', 5385),
+    ('(Desparat(1), Desparat(0))', 5235),
+    ('(RollTo20(1), RollTo20(0))', 5090),
+    ('(RollTo20(1), Desparat(0))', 4625),
+    ('(RandPlay(0), Desparat(1))', 59),
+    ('(RandPlay(1), RollTo20(0))', 37),
+    ('(RandPlay(1), Desparat(0))', 35),
+    ('(RandPlay(0), RollTo20(1))', 31)

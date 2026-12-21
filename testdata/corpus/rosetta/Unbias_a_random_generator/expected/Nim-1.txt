@@ -1,0 +1,8 @@
+Biased(3) → count1 = 249654, count0 = 750346, percent = 24.965
+Unbiased  → count1 = 498631, count0 = 501369, percent = 49.863
+Biased(4) → count1 = 200117, count0 = 799883, percent = 20.012
+Unbiased  → count1 = 499425, count0 = 500575, percent = 49.943
+Biased(5) → count1 = 167218, count0 = 832782, percent = 16.722
+Unbiased  → count1 = 500020, count0 = 499980, percent = 50.002
+Biased(6) → count1 = 143388, count0 = 856612, percent = 14.339
+Unbiased  → count1 = 500378, count0 = 499622, percent = 50.038

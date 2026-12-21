@@ -1,0 +1,6 @@
+ITEM AA U;
+CASE 3;
+  BEGIN
+  (1): AA = 1;
+  (2): AA = 2;
+  END

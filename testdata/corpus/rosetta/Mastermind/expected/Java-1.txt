@@ -1,0 +1,35 @@
+Enter your guess (ABCDEFGH): abcd
+
+--------------------------------
+1: A B C D  :  X O O - 
+
+Enter your guess (ABCDEFGH): bcde
+
+--------------------------------
+1: A B C D  :  X O O - 
+--------------------------------
+2: B C D E  :  O O O - 
+
+Enter your guess (ABCDEFGH): fbcd
+
+--------------------------------
+1: A B C D  :  X O O - 
+--------------------------------
+2: B C D E  :  O O O - 
+--------------------------------
+3: F B C D  :  X O O O 
+
+Enter your guess (ABCDEFGH): fbdc
+
+--------------------------------
+1: A B C D  :  X O O - 
+--------------------------------
+2: B C D E  :  O O O - 
+--------------------------------
+3: F B C D  :  X O O O 
+--------------------------------
+4: F B D C  :  X X O O 
+
+Enter your guess (ABCDEFGH): 
+
+// continues ...

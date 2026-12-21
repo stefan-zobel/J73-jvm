@@ -1,0 +1,9 @@
+{
+ "source": "CLU-jvm testdata",
+ "commit": "a3a612099d4c0bef04383b5fa9460f14ef45a07a",
+ "cases": {
+  "golden": 221,
+  "golden-solutions": 293
+ },
+ "tasks": 514
+}

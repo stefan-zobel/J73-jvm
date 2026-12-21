@@ -1,0 +1,2 @@
+Numerical integration/Gauss-Legendre Quadrature
+https://rosettacode.org/wiki/Numerical_integration/Gauss-Legendre_Quadrature

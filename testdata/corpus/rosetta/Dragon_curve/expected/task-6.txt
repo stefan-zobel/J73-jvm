@@ -1,0 +1,3 @@
+Axiom F, angle 90 degrees
+F -> F+S
+S -> F-S

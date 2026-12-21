@@ -1,0 +1,59 @@
+Test 1 (spaced):
+ascending:
+alpha
+    epsilon
+    iota
+    theta
+zeta
+    beta
+    delta
+    gamma
+        kappa
+        lambda
+        mu
+
+descending:
+zeta
+    gamma
+        mu
+        lambda
+        kappa
+    delta
+    beta
+alpha
+    theta
+    iota
+    epsilon
+
+Test 2 (tabbed):
+ascending:
+alpha
+        epsilon
+        iota
+        theta
+zeta
+        beta
+        delta
+        gamma
+                kappa
+                lambda
+                mu
+
+descending:
+zeta
+        gamma
+                mu
+                lambda
+                kappa
+        delta
+        beta
+alpha
+        theta
+        iota
+        epsilon
+
+Test 3 (confused):
+**inconsistent indent** (gamma, line 3)
+
+Test 4 (ragged):
+**inconsistent indent** (gamma, line 3)

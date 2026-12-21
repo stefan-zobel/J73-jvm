@@ -1,0 +1,24 @@
+Dealt 9 cards:
+[('purple', 'three', 'squiggle', 'striped'),
+ ('red', 'one', 'squiggle', 'solid'),
+ ('red', 'three', 'diamond', 'striped'),
+ ('red', 'two', 'oval', 'open'),
+ ('purple', 'three', 'squiggle', 'open'),
+ ('green', 'three', 'oval', 'open'),
+ ('purple', 'three', 'squiggle', 'solid'),
+ ('green', 'two', 'squiggle', 'open'),
+ ('purple', 'two', 'oval', 'open')]
+
+Containing 4 sets:
+[(('purple', 'three', 'squiggle', 'striped'),
+  ('red', 'one', 'squiggle', 'solid'),
+  ('green', 'two', 'squiggle', 'open')),
+ (('purple', 'three', 'squiggle', 'striped'),
+  ('purple', 'three', 'squiggle', 'open'),
+  ('purple', 'three', 'squiggle', 'solid')),
+ (('red', 'one', 'squiggle', 'solid'),
+  ('red', 'three', 'diamond', 'striped'),
+  ('red', 'two', 'oval', 'open')),
+ (('red', 'three', 'diamond', 'striped'),
+  ('green', 'three', 'oval', 'open'),
+  ('purple', 'three', 'squiggle', 'solid'))]

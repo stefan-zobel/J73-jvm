@@ -1,0 +1,2 @@
+27^5+84^5+110^5+133^5 = 144^5
+real  0m1.091s {Uint64; Linux 32}real  0m0.761s {double; Linux 32}real  0m0.511s{Uint64; Linux 64}

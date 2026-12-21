@@ -1,0 +1,3 @@
+circle.center.x=18.97851566014882
+circle.center.y=16.265410797715866
+circle.radius=14.708623978334176

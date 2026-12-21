@@ -1,0 +1,11 @@
+Before sorting:
+  {grass, green}
+  {snow, white}
+  {sky, blue}
+  {cherry, red}
+
+After sorting:
+  {cherry, red}
+  {grass, green}
+  {sky, blue}
+  {snow, white}

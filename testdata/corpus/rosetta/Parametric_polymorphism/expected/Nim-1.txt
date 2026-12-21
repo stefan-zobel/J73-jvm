@@ -1,0 +1,17 @@
+Initial tree:
+value: 5
+  value: 2
+    nil
+    nil
+  value: 7
+    nil
+    nil
+
+Tree created by applying a function to each node:
+value: 0.2
+  value: 0.5
+    nil
+    nil
+  value: 0.1428571428571428
+    nil
+    nil

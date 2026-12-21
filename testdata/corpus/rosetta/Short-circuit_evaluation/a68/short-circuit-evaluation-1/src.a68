@@ -1,0 +1,47 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Short-circuit evaluation", ALGOL 68 solution short-circuit-evaluation-1.alg.
+  https://rosettacode.org/wiki/Short-circuit_evaluation#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/short-circuit-evaluation-1.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+prio ORELSE = 2, ANDTHEN = 3; { user defined operators }
+op ORELSE =  (bool a, proc bool b)bool: ( a | a | b ),
+   ANDTHEN = (bool a, proc bool b)bool: ( a | b | a );
+
+{ user defined Short-circuit_evaluation procedures }
+proc or_else =  (bool a, proc bool b)bool: ( a | a | b ),
+     and_then = (bool a, proc bool b)bool: ( a | b | a );
+
+test:(
+
+  proc a = (bool a)bool: ( print(("a=",a,", ")); a),
+       b = (bool b)bool: ( print(("b=",b,", ")); b);
+
+{
+# Valid for Algol 68 Rev0: using "user defined" operators #
+# Note: here BOOL is being automatically "procedured" to PROC BOOL #
+  print(("T ORELSE F = ", a(TRUE) ORELSE b(FALSE), new line));
+  print(("F ANDTHEN T = ", a(FALSE) ANDTHEN b(TRUE), new line));
+
+  print(("or else(T, F) = ", or else(a(TRUE), b(FALSE)), new line));
+  print(("and then(F, T) = ", and then(a(FALSE), b(TRUE)), new line));
+END }
+
+{ Valid for Algol68 Rev1: using "user defined" operators }
+{ Note: BOOL must be manually "procedured" to PROC BOOL }
+  print(("T ORELSE F = ",  a(true) ORELSE  (bool:b(false)), new_line));
+  print(("T ORELSE T = ",  a(true) ORELSE  (bool:b(true)), new_line));
+
+  print(("F ANDTHEN F = ", a(false) ANDTHEN (bool:b(false)), new_line));
+  print(("F ANDTHEN T = ", a(false) ANDTHEN (bool:b(true)), new_line));
+
+  print(("F ORELSE F = ",  a(false) ORELSE  (bool:b(false)), new_line));
+  print(("F ORELSE T = ",  a(false) ORELSE  (bool:b(true)), new_line));
+
+  print(("T ANDTHEN F = ", a(true) ANDTHEN (bool:b(false)), new_line));
+  print(("T ANDTHEN T = ", a(true) ANDTHEN (bool:b(true)), new_line))
+
+)
+)

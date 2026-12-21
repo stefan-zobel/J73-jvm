@@ -1,0 +1,51 @@
+START !COMPOOL ('J73IO');
+PROGRAM MATMULB;
+BEGIN
+  CONSTANT ITEM MAXN S 31 = 400;
+  TABLE AA (0 : MAXN - 1, 0 : MAXN - 1) F 53;
+  TABLE BB (0 : MAXN - 1, 0 : MAXN - 1) F 53;
+  TABLE CC (0 : MAXN - 1, 0 : MAXN - 1) F 53;
+  ITEM NN S 31;
+  ITEM SS F 53;
+  ITEM TOTAL F 53 = 0.0;
+  NN = ARGN(MAXN);
+  FOR I : 0 BY 1 WHILE I < NN;
+    FOR J : 0 BY 1 WHILE J < NN;
+      BEGIN
+      AA(I, J) = (* F 53 *)((I + J) MOD 10) / 10.0;
+      BB(I, J) = (* F 53 *)((I * J) MOD 10) / 10.0;
+      END
+  FOR R : 1 BY 1 WHILE R <= 3;
+    FOR I : 0 BY 1 WHILE I < NN;
+      FOR J : 0 BY 1 WHILE J < NN;
+        BEGIN
+        SS = 0.0;
+        FOR K : 0 BY 1 WHILE K < NN;
+          SS = SS + AA(I, K) * BB(K, J);
+        CC(I, J) = SS;
+        END
+  FOR I : 0 BY 1 WHILE I < NN;
+    FOR J : 0 BY 1 WHILE J < NN;
+      TOTAL = TOTAL + CC(I, J);
+  PUTI(SYSOUT, (* S 63 *)(TOTAL * 1000.0), 0);
+  ENDREC(SYSOUT);
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

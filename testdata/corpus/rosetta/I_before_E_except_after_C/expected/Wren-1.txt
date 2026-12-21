@@ -1,0 +1,23 @@
+The following words fall into more than one category
+and so are counted more than once:
+  eightieth
+  einstein
+  einsteinian
+  einsteinium
+  liechtenstein
+  meier
+  weierstrass
+
+Checking plausability of "i before e except after c":
+  Cases for      : 465
+  Cases against  : 216
+  Ratio for/agst : 2.15
+  Plausible      : yes
+
+Checking plausability of "e before i when preceded by c":
+  Cases for      : 13
+  Cases against  : 24
+  Ratio for/agst : 0.54
+  Plausible      : no
+
+Plausible overall: no

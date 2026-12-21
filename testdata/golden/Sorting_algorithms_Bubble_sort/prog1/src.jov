@@ -1,0 +1,41 @@
+START !COMPOOL ('J73IO');
+PROGRAM BUBBLESORT;
+BEGIN
+  TABLE TEST (1:10);
+    ITEM VAL S 15 = 7, -5, 0, 2, 99, 16, 4, 20, 47, 19;
+
+  PUTA(SYSOUT, 'Before: ', 8);
+  PRINTARR(TEST, 3);
+  SORTARR(: TEST);
+  PUTA(SYSOUT, 'After:  ', 8);
+  PRINTARR(TEST, 3);
+
+  "Bubble-sort a table in place."
+  PROC SORTARR (: ARR);
+    BEGIN
+    TABLE ARR (1:10);
+      ITEM ELEM S 15;
+    ITEM TEMP S 15;
+    ITEM HI S 15;
+    FOR HI : 10 BY -1 WHILE HI >= 1;
+      FOR I : 1 BY 1 WHILE I <= HI - 1;
+        IF ELEM(HI) < ELEM(I);
+          BEGIN
+          TEMP = ELEM(I);
+          ELEM(I) = ELEM(HI);
+          ELEM(HI) = TEMP;
+          END
+    END
+
+  "Print a table, each element right-justified in a field of WW characters."
+  PROC PRINTARR (ARR, WW);
+    BEGIN
+    TABLE ARR (1:10);
+      ITEM ELEM S 15;
+    ITEM WW S 15;
+    FOR I : 1 BY 1 WHILE I <= 10;
+      PUTI(SYSOUT, ELEM(I), WW);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

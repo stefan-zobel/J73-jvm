@@ -1,0 +1,27 @@
+ 1: IS    red LESS-THAN violet ? y/n: y
+
+ 2: IS  green LESS-THAN violet ? y/n: y
+
+ 3: IS  green LESS-THAN    red ? y/n: n
+
+ 4: IS indigo LESS-THAN  green ? y/n: n
+
+ 5: IS indigo LESS-THAN violet ? y/n: y
+
+ 6: IS   blue LESS-THAN indigo ? y/n: y
+
+ 7: IS   blue LESS-THAN  green ? y/n: n
+
+ 8: IS yellow LESS-THAN   blue ? y/n: y
+
+ 9: IS yellow LESS-THAN  green ? y/n: y
+
+10: IS yellow LESS-THAN    red ? y/n: n
+
+11: IS orange LESS-THAN   blue ? y/n: y
+
+12: IS orange LESS-THAN yellow ? y/n: y
+
+13: IS orange LESS-THAN    red ? y/n: n
+
+red orange yellow green blue indigo violet

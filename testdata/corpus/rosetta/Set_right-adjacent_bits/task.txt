@@ -1,0 +1,2 @@
+Set right-adjacent bits
+https://rosettacode.org/wiki/Set_right-adjacent_bits

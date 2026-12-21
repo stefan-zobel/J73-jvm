@@ -1,0 +1,6 @@
+1675 isn't semi-prime
+1676 isn't semi-prime
+1677 isn't semi-prime
+1678 is semi-prime
+1679 is semi-prime
+1680 isn't semi-prime

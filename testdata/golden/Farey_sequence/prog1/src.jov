@@ -1,0 +1,70 @@
+START !COMPOOL ('J73IO');
+PROGRAM FAREY;
+BEGIN
+  "Farey sequences: each next fraction C/D follows from the two before it; the lengths of the
+   sequences of order 100 to 1000 need more than 16 bits. A function cannot be called as a
+   statement (4.5), so the length of the printed sequences is assigned to an unused item."
+  ITEM UNUSED S 31;
+  FOR I : 1 BY 1 WHILE I <= 11;
+    UNUSED = FAREYLEN(I, TRUE);
+  FOR N : 100 BY 100 WHILE N <= 1000;
+    BEGIN
+    PUTA(SYSOUT, 'Farey Sequence of order ', 24);
+    PUTI(SYSOUT, N, 4);
+    PUTA(SYSOUT, ' has length: ', 13);
+    PUTI(SYSOUT, FAREYLEN(N, FALSE), 6);
+    ENDREC(SYSOUT);
+    END
+
+  PROC FAREYLEN(NN, SHOW) S 31;
+    BEGIN
+    ITEM NN S 31;
+    ITEM SHOW B 1;
+    ITEM AA S 31;
+    ITEM BB S 31;
+    ITEM CC S 31;
+    ITEM DD S 31;
+    ITEM KK S 31;
+    ITEM OLDA S 31;
+    ITEM OLDB S 31;
+    ITEM LENGTH S 31;
+    AA = 0;
+    BB = 1;
+    CC = 1;
+    DD = NN;
+    IF SHOW;
+      BEGIN
+      PUTI(SYSOUT, NN, 2);
+      PUTA(SYSOUT, ':', 1);
+      ELEMENT(AA, BB);
+      END
+    LENGTH = 1;
+    WHILE CC <= NN;
+      BEGIN
+      KK = (NN + BB) / DD;
+      OLDA = AA;
+      OLDB = BB;
+      AA = CC;
+      BB = DD;
+      CC = KK * CC - OLDA;
+      DD = KK * DD - OLDB;
+      IF SHOW;
+        ELEMENT(AA, BB);
+      LENGTH = LENGTH + 1;
+      END
+    IF SHOW;
+      ENDREC(SYSOUT);
+    FAREYLEN = LENGTH;
+    END
+
+  PROC ELEMENT(AA, BB);
+    BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, AA, 0);
+    PUTA(SYSOUT, '/', 1);
+    PUTI(SYSOUT, BB, 0);
+    END
+END
+TERM

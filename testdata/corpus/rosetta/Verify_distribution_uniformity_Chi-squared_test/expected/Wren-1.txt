@@ -1,0 +1,5 @@
+Dataset: [199809, 200665, 199607, 200270, 199649]
+DOF: 4  Distance: 4.1463  Probability: 0.386571  Uniform? Yes
+
+Dataset: [522573, 244456, 139979, 71531, 21461]
+DOF: 4  Distance: 790063.2759  Probability: 0.000000  Uniform? No

@@ -1,0 +1,13 @@
+Element   1 -> 1,  1
+Element   2 -> 1, 18
+Element  29 -> 4, 11
+Element  42 -> 5,  6
+Element  57 -> 8,  4
+Element  58 -> 8,  5
+Element  59 -> 8,  6
+Element  71 -> 8, 18
+Element  72 -> 6,  4
+Element  89 -> 9,  4
+Element  90 -> 9,  5
+Element 103 -> 9, 18
+Element 113 -> 7, 13

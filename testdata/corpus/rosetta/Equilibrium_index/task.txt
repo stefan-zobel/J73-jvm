@@ -1,0 +1,2 @@
+Equilibrium index
+https://rosettacode.org/wiki/Equilibrium_index

@@ -1,0 +1,5 @@
+0      dunhill         cats       yellow        water       Norske 
+1        blend        horse         blue          tea       Danske 
+2    pall_mall        birds          red         milk     AEnglisk 
+3       prince        zebra        green       coffee      Deutsch 
+4  blue_master          dog        white         beer       Svensk

@@ -1,0 +1,11 @@
+Initial data: Singleton initialized
+Counter: 1
+Data from another scope: Modified data
+Counter from another scope: 1
+Thread 0 incremented counter to: 2
+Thread 1 incremented counter to: 3
+Thread 2 incremented counter to: 4
+Final counter value: 4
+
+--- Using LazyLock alternative ---
+LazyLock data: LazyLock data

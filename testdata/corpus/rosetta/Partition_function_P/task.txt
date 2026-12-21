@@ -1,0 +1,2 @@
+Partition function P
+https://rosettacode.org/wiki/Partition_function_P

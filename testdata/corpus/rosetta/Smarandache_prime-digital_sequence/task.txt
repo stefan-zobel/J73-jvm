@@ -1,0 +1,2 @@
+Smarandache prime-digital sequence
+https://rosettacode.org/wiki/Smarandache_prime-digital_sequence

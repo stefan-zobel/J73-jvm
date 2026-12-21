@@ -1,0 +1,25 @@
+----------------- sentence 1 -----------------
+Valid!
+
+----------------- sentence 2 -----------------
+Valid!
+
+----------------- sentence 4 -----------------
+Valid!
+
+----------------- sentence 5 -----------------
+Valid!
+
+----------------- sentence 6 -----------------
+Valid!
+
+----------------- sentence 7 -----------------
+.: Missing from sentence. True count: 1.
+,: Missing from sentence. True count: 13.
+': Missing from sentence. True count: 14.
+Invalid!
+
+----------------- sentence 8 -----------------
+z: INVALID. True count: 1, Sentence says: 4.
+x: Missing from sentence. True count: 3.
+Invalid!

@@ -1,0 +1,3 @@
+Iterate forward: Was it a cat I saw 
+Iterate backward: saw I cat a it Was 
+Empty from tail: saw I cat a it Was 

@@ -1,0 +1,7 @@
+There are 24978 words in "unixdict.txt" which can be represented by the digit key mapping.
+They require 22903 digit combinations to represent them.
+1473 digit combinations represent Textonyms.
+
+The numbers mapping to the most words map to 9 words each:
+	 269 maps to: amy, any, bmw, bow, box, boy, cow, cox, coy
+	 729 maps to: paw, pax, pay, paz, raw, ray, saw, sax, say

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/main.py", line 12, in <module>
+    class Random(FinalClass):
+  File "/home/user/main.py", line 5, in __new__
+    raise TypeError(f'Cannot inherit from {b.__name__}')
+TypeError: Cannot inherit from FinalClass

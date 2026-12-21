@@ -1,0 +1,28 @@
+START !COMPOOL ('J73IO');
+PROGRAM BINOMIAL;
+BEGIN
+  "The binomial coefficient 5 over 3 from factorials, printed as ALGOL 68 prints an integer:
+   signed and right-justified in 11 columns."
+  PUTX(SYSOUT, 8);
+  PUTA(SYSOUT, '+', 1);
+  PUTI(SYSOUT, CHOOSE(5, 3), 0);
+  ENDREC(SYSOUT);
+
+  PROC FACTORIAL(NN) S 15;
+  BEGIN
+    ITEM NN S 15;
+    ITEM RESULT S 15;
+    RESULT = 1;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      RESULT = RESULT * I;
+    FACTORIAL = RESULT;
+  END
+
+  PROC CHOOSE(NN, KK) S 15;
+  BEGIN
+    ITEM NN S 15;
+    ITEM KK S 15;
+    CHOOSE = FACTORIAL(NN) / (FACTORIAL(KK) * FACTORIAL(NN - KK));
+  END
+END
+TERM

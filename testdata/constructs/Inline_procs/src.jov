@@ -1,0 +1,50 @@
+START !COMPOOL ('J73IO');
+PROGRAM INLINES;
+BEGIN
+  "SQUARE and CLAMP are expanded in line wherever they are called in this scope (3.4); apart
+   from compile-time evaluation the semantics are those of an ordinary call. SQUARE(12) has a
+   constant argument. A call through a formal parameter is an ordinary, closed call (3.4)."
+  INLINE SQUARE, CLAMP;
+
+  FOR I : -3 BY 2 WHILE I <= 5;
+    BEGIN
+    PUTI(SYSOUT, I, 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, SQUARE(I), 0);
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, CLAMP(I * 4, -5, 10), 0);
+    ENDREC(SYSOUT);
+    END
+  PUTI(SYSOUT, SQUARE(12), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, APPLY(SQUARE, 7), 0);
+  ENDREC(SYSOUT);
+
+  PROC SQUARE(VV) S 15;
+    BEGIN
+    ITEM VV S 15;
+    SQUARE = VV * VV;
+    END
+
+  PROC CLAMP(VV, LO, HI) S 15;
+    BEGIN
+    ITEM VV S 15;
+    ITEM LO S 15;
+    ITEM HI S 15;
+    IF VV < LO;
+      CLAMP = LO;
+    ELSE IF VV > HI;
+      CLAMP = HI;
+    ELSE
+      CLAMP = VV;
+    END
+
+  PROC APPLY(FN, ARG) S 15;
+    BEGIN
+    PROC FN(VV) S 15;
+      ITEM VV S 15;
+    ITEM ARG S 15;
+    APPLY = FN(ARG);
+    END
+END
+TERM

@@ -1,0 +1,8 @@
+{
+ "task": "URL decoding",
+ "url": "https://rosettacode.org/wiki/URL_decoding",
+ "name": "url-decoding",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

@@ -1,0 +1,11 @@
+PROC FACTORIAL(ARG) U;
+   BEGIN
+   ITEM ARG U;
+   ITEM TEMP U;
+   IF ARG > MAXARG;
+      ABORT;
+   TEMP = 1;
+   FOR I : ARG BY -1 WHILE I>0;
+      TEMP = TEMP*I;
+   FACTORIAL = TEMP;
+   END

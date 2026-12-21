@@ -1,0 +1,11 @@
+goroutine 16 [running]:
+main.main()
+	/tmpfs/gosandbox-efa5a722_5cfcad46_bebc14b4_0486dec5_bd9e34fc/prog.go:10 +0xa0
+
+goroutine 19 [runnable]:
+runfinq()
+	/tmp/sandbox/go/src/pkg/runtime/mgc0.c:2606
+runtime.goexit()
+	/tmp/sandbox/go/src/pkg/runtime/proc.c:1445
+
+(259 bytes)

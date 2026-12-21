@@ -1,0 +1,25 @@
+order    [0] before     [] : false
+order     [] before     [] : false
+order     [] before    [0] : true
+order   [-1] before    [0] : true
+order    [0] before    [0] : false
+order    [0] before   [-1] : false
+order    [0] before [0 -1] : true
+order    [0] before  [0 0] : true
+order    [0] before  [0 1] : true
+order [0 -1] before    [0] : false
+order  [0 0] before    [0] : false
+order  [0 0] before    [1] : true
+
+order    "b" before     "" : false
+order     "" before     "" : false
+order     "" before    "b" : true
+order    "a" before    "b" : true
+order    "b" before    "b" : false
+order    "b" before    "a" : false
+order    "b" before   "ba" : true
+order    "b" before   "bb" : true
+order    "b" before   "bc" : true
+order   "ba" before    "b" : false
+order   "bb" before    "b" : false
+order   "bb" before    "c" : true

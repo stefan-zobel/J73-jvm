@@ -1,0 +1,5 @@
+Input: as⃝df̅
+Code points: 6
+Graphemes: 4
+Naive reversal: ̅fd⃝sa
+Grapheme reversal: f̅ds⃝a

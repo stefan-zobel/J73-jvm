@@ -1,0 +1,2 @@
+\x0CHello\x07\n\r <-> |LHello|G|J|M (decoded same:true)
+\r\n\0\x05\xF4\r\xFF <-> |M|J|@|E|!t|M|!|? (decoded same:true)

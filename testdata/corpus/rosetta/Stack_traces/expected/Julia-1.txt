@@ -1,0 +1,9 @@
+g() at test6.jl:2
+f() at test6.jl:1
+top-level scope at test6.jl:4
+eval(m::Module, e::Any) at boot.jl:489
+include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String) at loading.jl:2952
+include_string(m::Module, txt::String, fname::String) at loading.jl:2962
+inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool) at eval.jl:296
+kwcall(::@NamedTuple{softscope::Bool}, ::typeof(VSCodeServer.inlineeval), m::Module, code::String, code_line::Int64, code_column::Int64, file::String) at eval.jl:293
+...

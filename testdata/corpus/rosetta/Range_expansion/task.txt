@@ -1,0 +1,2 @@
+Range expansion
+https://rosettacode.org/wiki/Range_expansion

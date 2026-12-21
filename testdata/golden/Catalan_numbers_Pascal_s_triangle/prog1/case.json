@@ -1,0 +1,10 @@
+{
+ "task": "Catalan numbers/Pascal's triangle",
+ "url": "https://rosettacode.org/wiki/Catalan_numbers/Pascal's_triangle",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Catalan_numbers_Pascal_s_triangle/a68/catalan-numbers-pascals-triangle",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte, which has no record end"
+}

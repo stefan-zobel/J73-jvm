@@ -1,0 +1,27 @@
+START !COMPOOL ('J73IO');
+PROGRAM ONESTHREE;
+BEGIN
+  "Integers of 63 bits hold 11111113 ** 2 = 123456832098769"
+  TYPE INT S 63;
+  ITEM NN INT;
+  FOR I : 0 BY 1 WHILE I <= 7;
+    BEGIN
+    NN = ONESPLUSTHREE(I);
+    PUTI(SYSOUT, NN, 8);
+    PUTA(SYSOUT, '^2 = ', 5);
+    PUTI(SYSOUT, NN ** 2, 15);
+    ENDREC(SYSOUT);
+    END
+
+  "The number of NN ones followed by a 3"
+  PROC ONESPLUSTHREE (NN) INT;
+    BEGIN
+    ITEM NN INT;
+    ITEM RR INT;
+    RR = 0;
+    FOR I : 1 BY 1 WHILE I <= NN;
+      RR = RR * 10 + 1;
+    ONESPLUSTHREE = RR * 10 + 3;
+    END
+END
+TERM

@@ -1,0 +1,8 @@
+Triangles.overlap(t1, t2) = true
+Triangles.overlap(t1, t2, widing=Both()) = true
+Triangles.overlap(t1, t2) = false
+Triangles.overlap(t1, t2) = true
+Triangles.overlap(t1, t2) = false
+Triangles.overlap(t1, t2) = false
+Triangles.overlap(t1, t2, StrictCheck()) = true
+Triangles.overlap(t1, t2, MildCheck()) = false

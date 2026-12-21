@@ -1,0 +1,21 @@
+First 200 primes:
+Category 1: 2,3,5,7,11,...,431,647,863,971,1151, (20 primes)
+Category 2: 13,19,29,41,43,...,1069,1087,1103,1187,1223, (82 primes)
+Category 3: 37,103,113,151,157,...,1163,1171,1181,1193,1217, (77 primes)
+Category 4: 73,313,443,617,661,...,1093,1109,1129,1201,1213, (20 primes)
+Category 5: 1021
+
+First 1,000,000 primes:
+Category  1:       2 .. 10616831  Count: 46
+Category  2:      13 .. 15482669  Count: 10497
+Category  3:      37 .. 15485863  Count: 201987
+Category  4:      73 .. 15485849  Count: 413891
+Category  5:    1021 .. 15485837  Count: 263109
+Category  6:    2917 .. 15485857  Count: 87560
+Category  7:   15013 .. 15484631  Count: 19389
+Category  8:   49681 .. 15485621  Count: 3129
+Category  9:  532801 .. 15472811  Count: 363
+Category 10: 1065601 .. 15472321  Count: 28
+Category 11: 8524807 .. 8524807   Count: 1
+
+"11.0s"

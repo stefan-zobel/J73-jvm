@@ -1,0 +1,65 @@
+Original matrix:
+[3,2+i]
+[2-i,1]
+Conjugate transpose:
+[3,2+i]
+[2-i,1]
+Hermitian?: true
+Normal?: true
+Unitary?: false
+
+Original matrix:
+[1,1+i,2i]
+[1-i,5,-3]
+[-2i,-3,0]
+Conjugate transpose:
+[1,1+i,2i]
+[1-i,5,-3]
+[-2i,-3,0]
+Hermitian?: true
+Normal?: true
+Unitary?: false
+
+Original matrix:
+[0.5+0.5i,0.5-0.5i]
+[0.5-0.5i,0.5+0.5i]
+Conjugate transpose:
+[0.5-0.5i,0.5+0.5i]
+[0.5+0.5i,0.5-0.5i]
+Hermitian?: false
+Normal?: true
+Unitary?: true
+
+Original matrix:
+[1,1,0]
+[0,1,1]
+[1,0,1]
+Conjugate transpose:
+[1,0,1]
+[1,1,0]
+[0,1,1]
+Hermitian?: false
+Normal?: true
+Unitary?: false
+
+Original matrix:
+[0.707107,0.707107,0]
+[-0.707107i,0.707107i,0]
+[0,0,i]
+Conjugate transpose:
+[0.707107,0.707107i,0]
+[0.707107,-0.707107i,0]
+[0,0,-i]
+Hermitian?: false
+Normal?: true
+Unitary?: true
+
+Original matrix:
+[2+7i,9-5i]
+[3+4i,8-6i]
+Conjugate transpose:
+[2-7i,3-4i]
+[9+5i,8+6i]
+Hermitian?: false
+Normal?: false
+Unitary?: false

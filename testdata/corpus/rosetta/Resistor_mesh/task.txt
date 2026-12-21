@@ -1,0 +1,2 @@
+Resistor mesh
+https://rosettacode.org/wiki/Resistor_mesh

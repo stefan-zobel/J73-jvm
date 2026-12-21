@@ -1,0 +1,4 @@
+Inner's field has a value of 42
+Outer's field has a value of 43
+Inner's field has a value of 44
+Outer's field has a value of 45

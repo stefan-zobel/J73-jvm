@@ -1,0 +1,5 @@
+   TYPE LETTERS STATUS 2 (V(A), V(B), V(C), V(D));
+
+   FOR I : FIRST (LETTERS) THEN NEXT (I,1)
+
+   WHILE I < = LAST (LETTERS);

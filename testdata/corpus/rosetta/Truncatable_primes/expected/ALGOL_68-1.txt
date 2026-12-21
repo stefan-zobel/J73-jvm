@@ -1,0 +1,4 @@
+Highest left- and right-truncatable primes under 1000000:
+998443
+739399
+Press Enter

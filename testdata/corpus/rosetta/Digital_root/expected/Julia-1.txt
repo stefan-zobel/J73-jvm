@@ -1,0 +1,5 @@
+627615 has persistence 2 and digital root 9
+39390 has persistence 2 and digital root 6
+588225 has persistence 2 and digital root 3
+393900588225 has persistence 2 and digital root 9
+1267650600228229401496703205376 has persistence 2 and digital root 7

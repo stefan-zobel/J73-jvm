@@ -1,0 +1,4 @@
+Collection of the Hailstone sequence from 27: HailstoneSeq{27, 82, 411, 124, 62...}
+First 5 elements: 27, 82, 41, 124, 62
+Last 5 elements: 16, 8, 4, 2, 1
+The number with the longest sequence under 100,000 is: HailstoneSeq{777031, 231094, 115547, 346642, 173321...}

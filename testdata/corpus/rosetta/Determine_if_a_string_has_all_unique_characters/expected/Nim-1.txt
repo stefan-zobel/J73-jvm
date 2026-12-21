@@ -1,0 +1,31 @@
+Checking string "":
+All characters in the string are unique.
+
+Checking string ".":
+All characters in the string are unique.
+
+Checking string "abcABC":
+All characters in the string are unique.
+
+Checking string "XYZ ZYX":
+The string contains duplicate characters.
+Character X (58) is present at positions 1 and 7.
+
+Checking string "1234567890ABCDEFGHIJKLMN0PQRSTUVWXYZ":
+The string contains duplicate characters.
+Character 0 (30) is present at positions 10 and 25.
+
+Checking string "hétérogénéité":
+The string contains duplicate characters.
+Character é (e9) is present at positions 2 and 4.
+
+Checking string "🎆🎃🎇🎈":
+All characters in the string are unique.
+
+Checking string "😍😀🙌💃😍🙌":
+The string contains duplicate characters.
+Character 😍 (1f60d) is present at positions 1 and 5.
+
+Checking string "🐠🐟🐡🦈🐬🐳🐋🐡":
+The string contains duplicate characters.
+Character 🐡 (1f421) is present at positions 3 and 8.

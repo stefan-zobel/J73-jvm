@@ -1,0 +1,26 @@
+START !COMPOOL ('J73IO');
+PROGRAM DOTPRODUCT;
+BEGIN
+  TABLE AA (1:3);
+    ITEM AVAL S 15 = 1, 3, -5;
+  TABLE BB (1:3);
+    ITEM BVAL S 15 = 4, -2, -1;
+
+  PUTI(SYSOUT, DOT(AA, BB), 0);
+  ENDREC(SYSOUT);
+
+  "Compute the dot product of two vectors of three elements."
+  PROC DOT (XX, YY) S 31;
+    BEGIN
+    TABLE XX (1:3);
+      ITEM XVAL S 15;
+    TABLE YY (1:3);
+      ITEM YVAL S 15;
+    ITEM SUM S 31;
+    SUM = XVAL(1) * YVAL(1);
+    FOR I : 2 BY 1 WHILE I <= 3;
+      SUM = SUM + XVAL(I) * YVAL(I);
+    DOT = SUM;
+    END
+END
+TERM

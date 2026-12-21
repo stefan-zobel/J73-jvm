@@ -1,0 +1,10 @@
+{
+ "task": "Mosaic matrix",
+ "url": "https://rosettacode.org/wiki/Mosaic_matrix",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Mosaic_matrix/a68/mosaic-matrix",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

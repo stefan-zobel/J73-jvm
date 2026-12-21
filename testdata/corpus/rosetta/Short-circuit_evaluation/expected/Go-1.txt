@@ -1,0 +1,27 @@
+Testing a(false) && b(false)
+Trace:  a
+Result: false
+Testing a(false) || b(false)
+Trace:  ab
+Result: false
+
+Testing a(false) && b(true)
+Trace:  a
+Result: false
+Testing a(false) || b(true)
+Trace:  ab
+Result: true
+
+Testing a(true) && b(false)
+Trace:  ab
+Result: false
+Testing a(true) || b(false)
+Trace:  a
+Result: true
+
+Testing a(true) && b(true)
+Trace:  ab
+Result: true
+Testing a(true) || b(true)
+Trace:  a
+Result: true

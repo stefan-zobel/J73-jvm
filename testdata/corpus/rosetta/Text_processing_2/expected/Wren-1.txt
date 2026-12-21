@@ -1,0 +1,12 @@
+File = readings.txt
+
+Duplicated dates:
+  1990-03-25  (2 times)
+  1991-03-31  (2 times)
+  1992-03-29  (2 times)
+  1993-03-28  (2 times)
+  1995-03-26  (2 times)
+
+Total number of records   : 5471
+Number of invalid records : 0 ( 0.00)%
+Number which are all good : 5017 (91.70)%

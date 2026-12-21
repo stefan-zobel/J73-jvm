@@ -1,0 +1,2 @@
+Berlekamp–Massey algorithm
+https://rosettacode.org/wiki/Berlekamp–Massey_algorithm

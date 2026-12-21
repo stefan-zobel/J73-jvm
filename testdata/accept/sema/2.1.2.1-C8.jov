@@ -1,0 +1,3 @@
+TYPE S1 STATUS (V(AA), V(BB));
+TYPE S2 STATUS (V(AA), V(BB), V(CC));
+TABLE TT(V(AA) : V(BB)) U;

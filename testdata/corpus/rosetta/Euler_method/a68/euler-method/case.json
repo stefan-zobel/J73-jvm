@@ -1,0 +1,8 @@
+{
+ "task": "Euler method",
+ "url": "https://rosettacode.org/wiki/Euler_method",
+ "name": "euler-method",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.35
+}

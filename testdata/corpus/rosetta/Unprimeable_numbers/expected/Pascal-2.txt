@@ -1,0 +1,64 @@
+Base 10:   --followed by base 18 
+There are 0 unprimable numbers upto 20
+There are 0 unprimable numbers upto 100
+There are 40 unprimable numbers upto 1000
+There are 1306 unprimable numbers upto 10000
+There are 19188 unprimable numbers upto 100000
+There are 243803 unprimable numbers upto 1000000
+There are 2855168 unprimable numbers upto 10000000
+There are 31837357 unprimable numbers upto 100000000
+There are 345335295 unprimable numbers upto 1000000000
+
+lowest digit  0 found first     200
+lowest digit  1 found first  595631
+lowest digit  2 found first     322
+lowest digit  3 found first 1203623
+lowest digit  4 found first     204
+lowest digit  5 found first     325
+lowest digit  6 found first     206
+lowest digit  7 found first  872897
+lowest digit  8 found first     208
+lowest digit  9 found first  212159
+
+There are 345335295 unprimable numbers upto 1,000,000,000
+
+Base 18
+There are 0 unprimable numbers upto 36
+There are 0 unprimable numbers upto 36
+There are 0 unprimable numbers upto 108
+There are 0 unprimable numbers upto 324
+There are 0 unprimable numbers upto 1008
+There are 120 unprimable numbers upto 5832
+There are 300 unprimable numbers upto 10008
+There are 7066 unprimable numbers upto 100008
+There are 7498 unprimable numbers upto 104976
+There are 118508 unprimable numbers upto 1000008
+There are 248858 unprimable numbers upto 1889568
+There are 1634278 unprimable numbers upto 10000008
+There are 6287718 unprimable numbers upto 34012224
+There are 20277016 unprimable numbers upto 100000008
+There are 141171269 unprimable numbers upto 612220032
+There are 237623105 unprimable numbers upto 1000000008
+There are 2682010638 unprimable numbers upto 10000000008
+There are 2968851319 unprimable numbers upto 11019960576
+
+lowest digit  0 found first    1332
+lowest digit  1 found first 2909178757
+lowest digit  2 found first    1334
+lowest digit  3 found first    1335
+lowest digit  4 found first    1336
+lowest digit  5 found first 9046616783
+lowest digit  6 found first    1338
+lowest digit  7 found first 10,921,015,789 <=  wow!
+lowest digit  8 found first    1340
+lowest digit  9 found first    1341
+lowest digit 10 found first    1342
+lowest digit 11 found first 4414723463
+lowest digit 12 found first    1344
+lowest digit 13 found first 456383101
+lowest digit 14 found first    1346
+lowest digit 15 found first    1347
+lowest digit 16 found first    1348
+lowest digit 17 found first 3609203741
+
+There are 2968851319 unprimable numbers upto 11,019,960,576

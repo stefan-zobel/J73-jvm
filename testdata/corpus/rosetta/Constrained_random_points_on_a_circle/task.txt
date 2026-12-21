@@ -1,0 +1,2 @@
+Constrained random points on a circle
+https://rosettacode.org/wiki/Constrained_random_points_on_a_circle

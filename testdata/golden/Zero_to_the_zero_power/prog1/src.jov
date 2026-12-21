@@ -1,0 +1,15 @@
+START !COMPOOL ('J73IO');
+PROGRAM ZEROTOZERO;
+BEGIN
+  "Integer exponentiation to the zero power is one (5.1.1); a floating base with an
+   integer power gives ABS(base) ** power (5.1.3)"
+  ITEM ZZINT S 15;
+  ITEM ZZREAL F;
+  ITEM ZERO S 15 = 0;
+  ITEM FZERO F = 0.0;
+  ZZINT = ZERO ** ZERO;
+  ZZREAL = FZERO ** ZERO;
+  PUTA(SYSOUT, 'integer 0**0: ', 14); PUTI(SYSOUT, ZZINT, 0); ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'real 0**0: ', 11); PUTF(SYSOUT, ZZREAL, 0, 1); ENDREC(SYSOUT);
+END
+TERM

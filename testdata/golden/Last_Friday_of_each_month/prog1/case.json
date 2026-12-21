@@ -1,0 +1,10 @@
+{
+ "task": "Last Friday of each month",
+ "url": "https://rosettacode.org/wiki/Last_Friday_of_each_month",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Last_Friday_of_each_month/a68/last-friday-of-each-month",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The weekday from Zeller's congruence is a status value reached with NEXT, the length of a month a CASE with a default option"
+}

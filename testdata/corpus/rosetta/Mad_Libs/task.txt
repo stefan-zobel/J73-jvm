@@ -1,0 +1,2 @@
+Mad Libs
+https://rosettacode.org/wiki/Mad_Libs

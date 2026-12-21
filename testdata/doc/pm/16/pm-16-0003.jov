@@ -1,0 +1,6 @@
+PROC MONITOR(STATE);
+   BEGIN
+   DEF ITEM FLAGS STATIC B 5;
+   ...
+
+   END

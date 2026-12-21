@@ -1,0 +1,1 @@
+Quotient= 17 Remainder= 2

@@ -1,0 +1,14 @@
+I have chosen a number from 4 unique digits from 1 to 9 arranged in a random order.
+You need to input a 4 digit, unique digit number as a guess at what I have chosen (or type Q to quit).
+
+Next guess [1]: 79
+Problem, try again. You need to enter 4 unique digits from 1 to 9.
+
+Next guess [1]: 7983
+  2 Bulls
+  2 Cows
+
+Next guess [2]: 7938
+
+Congratulations! You guessed correctly in 2 attempts.
+Thanks for playing!

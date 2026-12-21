@@ -1,0 +1,74 @@
+START !COMPOOL ('J73IO');
+PROGRAM STERNBROCOT;
+BEGIN
+  "The Stern-Brocot sequence up to 1200 terms: the first 15 terms, the first positions of 1 to
+   10 and of 100, and a check that adjacent terms are coprime."
+  TABLE SS (1:1200) S 15;
+  ITEM COPRIME B 1 = TRUE;
+
+  FOR I : 1 BY 1 WHILE I <= 1200;
+    SS(I) = 1;
+  FOR I : 2 BY 1 WHILE I <= 600;
+    BEGIN
+    SS(I * 2 - 1) = SS(I) + SS(I - 1);
+    SS(I * 2) = SS(I);
+    END
+  PUTA(SYSOUT, 'First 15 numbers:', 0);
+  FOR I : 1 BY 1 WHILE I <= 15;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, SS(I), 0);
+    END
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 10;
+    SHOWFIRST(I);
+  SHOWFIRST(100);
+  FOR I : 2 BY 1 WHILE I <= 1200 AND COPRIME;
+    IF GCD(SS(I - 1), SS(I)) <> 1;
+      BEGIN
+      COPRIME = FALSE;
+      PUTA(SYSOUT, 'The GCD of the pair at ', 23);
+      PUTI(SYSOUT, I, 0);
+      PUTA(SYSOUT, ' is not 1.', 10);
+      ENDREC(SYSOUT);
+      END
+  IF COPRIME;
+    BEGIN
+    PUTA(SYSOUT, 'The GCD of every pair of adjacent elements is 1.', 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOWFIRST(VALUE);
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM PLACE S 15;
+    PLACE = 0;
+    FOR I : 1200 BY -1 WHILE I >= 1;
+      IF SS(I) = VALUE;
+        PLACE = I;
+    PUTA(SYSOUT, 'First ', 6);
+    PUTI(SYSOUT, VALUE, 0);
+    PUTA(SYSOUT, ' at ', 4);
+    PUTI(SYSOUT, PLACE, 0);
+    ENDREC(SYSOUT);
+  END
+
+  PROC GCD(AA, BB) S 15;
+  BEGIN
+    ITEM AA S 15;
+    ITEM BB S 15;
+    ITEM XX S 15;
+    ITEM YY S 15;
+    ITEM SAVED S 15;
+    XX = AA;
+    YY = BB;
+    WHILE YY <> 0;
+      BEGIN
+      SAVED = YY;
+      YY = XX MOD YY;
+      XX = SAVED;
+      END
+    GCD = XX;
+  END
+END
+TERM

@@ -1,0 +1,17 @@
+> ls ?.txt
+1.txt  2.txt  x.txt  y.txt
+
+> more 2.txt
+This is a text.
+"Goodbye London!" 
+"Goodbye London!" 
+"Byebye London!" "Byebye London!" "Byebye London!" 
+
+> ./global_replace "Goodbye London" "Hello New York" ?.txt
+Replacing "Goodbye London" by "Hello New York" in 4 files.
+
+> more 2.txt
+This is a text.
+"Hello New York!" 
+"Hello New York!" 
+"Byebye London!" "Byebye London!" "Byebye London!" 

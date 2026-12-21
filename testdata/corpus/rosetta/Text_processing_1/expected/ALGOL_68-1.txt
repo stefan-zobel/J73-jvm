@@ -1,0 +1,13 @@
+Line: 1991-03-30  Reject:  0  Accept: 24  Line tot:        240.000  Line avg:         10.000
+Line: 1991-03-31  Reject:  0  Accept: 24  Line tot:        565.000  Line avg:         23.542
+Line: 1991-03-31  Reject: 23  Accept:  1  Line tot:         40.000  Line avg:         40.000
+Line: 1991-04-01  Reject:  1  Accept: 23  Line tot:        534.000  Line avg:         23.217
+Line: 1991-04-02  Reject:  0  Accept: 24  Line tot:        475.000  Line avg:         19.792
+Line: 1991-04-03  Reject:  0  Accept: 24  Line tot:        335.000  Line avg:         13.958
+
+File     = data
+Total    = 2189.000
+Readings = 120
+Average  = 18.242
+
+Maximum run of 24 consecutive false readings ends at line starting with date: 1991-04-01

@@ -1,0 +1,7 @@
+string with 'a', 'b' and 'c'
+abc
+Amout of letters:
+a:1
+b:1
+c:1
+True

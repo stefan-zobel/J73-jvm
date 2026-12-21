@@ -1,0 +1,2 @@
+Set consolidation
+https://rosettacode.org/wiki/Set_consolidation

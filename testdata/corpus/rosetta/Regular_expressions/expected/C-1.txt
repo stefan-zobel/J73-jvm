@@ -1,0 +1,4 @@
+Does the string match the pattern '^[a-z]+$'?
+  string = 'test': yes
+  string = 'Test': no
+Replace pattern '[0-9]' in string 'Test2' by 'X': 'TestX'

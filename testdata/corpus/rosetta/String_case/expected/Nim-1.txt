@@ -1,0 +1,4 @@
+alphaBETA_123 as upper case: ALPHABETA_123
+alphaBETA_123 as lower case: alphabeta_123
+alphaBETA_123 as capitalized: AlphaBETA_123
+alphaBETA_123 as normal case: alphabeta123

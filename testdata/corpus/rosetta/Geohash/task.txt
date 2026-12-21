@@ -1,0 +1,2 @@
+Geohash
+https://rosettacode.org/wiki/Geohash

@@ -1,0 +1,4 @@
+$ perl -e 'exec {"./myname"} "/nobin/fakename"' 
+argv[0]: /nobin/fakename
+__progname: fakename
+ucomm: myname

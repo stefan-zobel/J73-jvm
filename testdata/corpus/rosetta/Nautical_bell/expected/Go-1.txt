@@ -1,0 +1,6 @@
+...
+15:30 = 7 bells : Afternoon watch
+16:00 = 8 bells : Afternoon watch
+16:30 = 1 bell  : First Dog watch
+17:00 = 2 bells : First Dog watch
+...

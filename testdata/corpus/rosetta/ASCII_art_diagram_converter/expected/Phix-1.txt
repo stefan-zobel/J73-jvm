@@ -1,0 +1,34 @@
+--Name--  Size  Offset
+ ID        16      0
+ QR         1     16
+ Opcode     4     17
+ AA         1     21
+ TC         1     22
+ RD         1     23
+ RA         1     24
+ Z          3     25
+ RCODE      4     28
+ QDCOUNT   16     32
+ ANCOUNT   16     48
+ NSCOUNT   16     64
+ ARCOUNT   16     80
+ total      0     96
+
+
+Test bit string:
+011110000100011101111011101111110101010010010110111000010010111000011011111100010110100110100100
+
+Unpacked:
+     ID, 16 bits: 0111100001000111
+     QR, 01 bits: 0
+ Opcode, 04 bits: 1111
+     AA, 01 bits: 0
+     TC, 01 bits: 1
+     RD, 01 bits: 1
+     RA, 01 bits: 1
+      Z, 03 bits: 011
+  RCODE, 04 bits: 1111
+QDCOUNT, 16 bits: 0101010010010110
+ANCOUNT, 16 bits: 1110000100101110
+NSCOUNT, 16 bits: 0001101111110001
+ARCOUNT, 16 bits: 0110100110100100

@@ -1,0 +1,40 @@
+Using polybius:
+5×5 Matrix{Char}:
+ 'A'  'B'  'C'  'D'  'E'
+ 'F'  'G'  'H'  'I'  'K'
+ 'L'  'M'  'N'  'O'  'P'
+ 'Q'  'R'  'S'  'T'  'U'
+ 'V'  'W'  'X'  'Y'  'Z'
+
+  Message: ATTACKATDAWN
+    Encrypted: DQBDAXDQPDQH
+    Decrypted: ATTACKATDAWN
+
+
+Using polybius:
+5×5 Matrix{Char}:
+ 'B'  'G'  'W'  'K'  'Z'
+ 'Q'  'P'  'N'  'D'  'S'
+ 'I'  'O'  'A'  'X'  'E'
+ 'F'  'C'  'L'  'U'  'M'
+ 'T'  'H'  'Y'  'V'  'R'
+
+  Message: FLEEATONCE
+    Encrypted: UAEOLWRINS
+    Decrypted: FLEEATONCE
+
+
+Using polybius:
+8×8 Matrix{Char}:
+ ' '  '.'  'A'  'B'  'C'  'D'  'E'  'F'
+ 'G'  'H'  'I'  'J'  'K'  'L'  'M'  'N'
+ 'O'  'P'  'Q'  'R'  'S'  'T'  'U'  'V'
+ 'W'  'X'  'Y'  'Z'  'a'  'b'  'c'  'd'
+ 'e'  'f'  'g'  'h'  'i'  'j'  'k'  'l'
+ 'm'  'n'  'o'  'p'  'q'  'r'  's'  't'
+ 'u'  'v'  'w'  'x'  'y'  'z'  '0'  '1'
+ '2'  '3'  '4'  '5'  '6'  '7'  '8'  '9'
+
+  Message: The invasion will start on the first of January 2023.
+    Encrypted: SejxqrEierbmrDiCjrDeJsbu89DWCHkgGS9E6tAG5 Ks2PBfCq uH
+    Decrypted: The invasion will start on the first of January 2023.

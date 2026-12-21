@@ -1,0 +1,3 @@
+ITEM CC C 2;
+ITEM AA U;
+AA = CC MOD 2;

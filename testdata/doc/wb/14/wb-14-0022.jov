@@ -1,0 +1,12 @@
+TABLE TAX ENCAPSULATION;
+      BEGIN
+      EXPORTS READONLY TAXRATE, CHANGERATE;
+      TABLE TAXRATE (9);
+            ITEM RATE F;
+      PROC CHANGERATE (FACTOR);
+            BEGIN
+            ITEM FACTOR F;
+            FOR I : 0 TO 9;
+                  RATE (I) = (1 + FACTOR) * RATE (I);
+            END
+      END

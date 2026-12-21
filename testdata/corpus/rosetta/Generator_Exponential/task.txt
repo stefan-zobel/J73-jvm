@@ -1,0 +1,2 @@
+Generator/Exponential
+https://rosettacode.org/wiki/Generator/Exponential

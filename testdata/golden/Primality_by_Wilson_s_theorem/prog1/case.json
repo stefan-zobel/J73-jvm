@@ -1,0 +1,10 @@
+{
+ "task": "Primality by Wilson's theorem",
+ "url": "https://rosettacode.org/wiki/Primality_by_Wilson%27s_theorem",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Primality_by_Wilson_s_theorem/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte"
+}

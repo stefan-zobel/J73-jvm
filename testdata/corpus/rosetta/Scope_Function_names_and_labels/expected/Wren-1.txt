@@ -1,0 +1,12 @@
+(as it stands)
+func has been called.
+method has been called.
+21
+
+(with line 1 uncommented)
+[./Scope_Function_names_and_labels line 3] Error at '}': Variable 'func' referenced before this definition (first use at line 1).
+
+(with only line 7 uncommented)
+func has been called.
+Null does not implement 'init()'.
+[./Scope_Function_names_and_labels line 7] in (script)

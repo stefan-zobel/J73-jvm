@@ -1,0 +1,40 @@
+Months with five weekends:
+   1901 March
+   1902 August
+   1903 May
+   1904 January
+   1904 July
+...
+   2097 March
+   2098 August
+   2099 May
+   2100 January
+   2100 October
+201 total
+
+First five dates of weekends:
+   Friday, March 1, 1901
+   Friday, March 8, 1901
+   Friday, March 15, 1901
+   Friday, March 22, 1901
+   Friday, March 29, 1901
+Last five dates of weekends:
+   Friday, October 1, 2100
+   Friday, October 8, 2100
+   Friday, October 15, 2100
+   Friday, October 22, 2100
+   Friday, October 29, 2100
+
+Years with no months with five weekends:
+   1900
+   1906
+   1917
+   1923
+   1928
+....
+   2068
+   2074
+   2085
+   2091
+   2096
+29 total

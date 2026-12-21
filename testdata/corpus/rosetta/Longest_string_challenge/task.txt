@@ -1,0 +1,2 @@
+Longest string challenge
+https://rosettacode.org/wiki/Longest_string_challenge

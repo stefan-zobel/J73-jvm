@@ -1,0 +1,78 @@
+START !COMPOOL ('J73IO');
+PROGRAM POPCOUNT;
+BEGIN
+  "Integers of 63 bits hold 3 ** 29 = 68630377364883"
+  TYPE INT S 63;
+
+  FOR I : 0 BY 1 WHILE I <= 29;
+    PUTI(SYSOUT, POPCOUNT(POWER(3, I)), 3);
+  ENDREC(SYSOUT);
+
+  PRINTFIRST(30, EVIL);
+  ENDREC(SYSOUT);
+
+  PRINTFIRST(30, ODIOUS);
+  ENDREC(SYSOUT);
+
+  "BASE ** EXPO (EXPO >= 0)."
+  PROC POWER (BASE, EXPO) INT;
+    BEGIN
+    ITEM BASE INT;
+    ITEM EXPO INT;
+    ITEM PW INT;
+    PW = 1;
+    FOR K : 1 BY 1 WHILE K <= EXPO;
+      PW = PW * BASE;
+    POWER = PW;
+    END
+
+  "The number of one bits of NN (NN >= 0)."
+  PROC POPCOUNT (NN) INT;
+    BEGIN
+    ITEM NN INT;
+    ITEM REST INT;
+    ITEM PP INT;
+    PP = 0;
+    REST = NN;
+    WHILE REST > 0;
+      BEGIN
+      PP = PP + REST MOD 2;
+      REST = REST / 2;
+      END
+    POPCOUNT = PP;
+    END
+
+  PROC EVIL (NN) B 1;
+    BEGIN
+    ITEM NN INT;
+    EVIL = POPCOUNT(NN) MOD 2 = 0;
+    END
+
+  PROC ODIOUS (NN) B 1;
+    BEGIN
+    ITEM NN INT;
+    ODIOUS = NOT EVIL(NN);
+    END
+
+  "Print the first COUNT nonnegative integers that satisfy PRED."
+  PROC PRINTFIRST (COUNT, PRED);
+    BEGIN
+    ITEM COUNT INT;
+    PROC PRED (NN) B 1;
+      ITEM NN INT;
+    ITEM LEFT INT;
+    ITEM II INT;
+    LEFT = COUNT;
+    II = 0;
+    WHILE LEFT > 0;
+      BEGIN
+      IF PRED(II);
+        BEGIN
+        PUTI(SYSOUT, II, 3);
+        LEFT = LEFT - 1;
+        END
+      II = II + 1;
+      END
+    END
+END
+TERM

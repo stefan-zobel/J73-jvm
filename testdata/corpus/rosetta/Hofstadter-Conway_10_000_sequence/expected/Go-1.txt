@@ -1,0 +1,20 @@
+max between 2^1 and 2^2 was 0.666667
+max between 2^2 and 2^3 was 0.666667
+max between 2^3 and 2^4 was 0.636364
+max between 2^4 and 2^5 was 0.608696
+max between 2^5 and 2^6 was 0.590909
+max between 2^6 and 2^7 was 0.576087
+max between 2^7 and 2^8 was 0.567416
+max between 2^8 and 2^9 was 0.559459
+max between 2^9 and 2^10 was 0.554937
+max between 2^10 and 2^11 was 0.550101
+max between 2^11 and 2^12 was 0.547463
+max between 2^12 and 2^13 was 0.544145
+max between 2^13 and 2^14 was 0.542443
+max between 2^14 and 2^15 was 0.540071
+max between 2^15 and 2^16 was 0.538784
+max between 2^16 and 2^17 was 0.537044
+max between 2^17 and 2^18 was 0.536020
+max between 2^18 and 2^19 was 0.534645
+max between 2^19 and 2^20 was 0.533779
+winning number 1489

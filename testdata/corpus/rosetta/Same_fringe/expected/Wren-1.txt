@@ -1,0 +1,3 @@
+tree 1 and tree 2 have the same leaves: true
+tree 1 and tree 3 have the same leaves: false
+tree 2 and tree 3 have the same leaves: false

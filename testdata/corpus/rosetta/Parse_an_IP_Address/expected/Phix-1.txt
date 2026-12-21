@@ -1,0 +1,44 @@
+                                    127.0.0.1 ivp4 address: 7F000001
+                                 127.0.0.1:80 ivp4 address: 7F000001, port 80
+                                          ::1 ivp6 address: 00000000000000000000000000000001
+                                     [::1]:80 ivp6 address: 00000000000000000000000000000001, port 80
+                     2605:2700:0:3::4713:93e3 ivp6 address: 260527000000000300000000471393E3
+                [2605:2700:0:3::4713:93e3]:80 ivp6 address: 260527000000000300000000471393E3, port 80
+                        ::ffff:192.168.173.22 ivp6 address: 00000000000000000000FFFFC0A8AD16
+                   [::ffff:192.168.173.22]:80 ivp6 address: 00000000000000000000FFFFC0A8AD16, port 80
+                                          1:: ivp6 address: 00010000000000000000000000000000
+                                     [1::]:80 ivp6 address: 00010000000000000000000000000000, port 80
+                                           :: ivp6 address: 00000000000000000000000000000000
+                                      [::]:80 ivp6 address: 00000000000000000000000000000000, port 80
+                                  192.168.0.1 ivp4 address: C0A80001
+              2001:db8:85a3:0:0:8a2e:370:7334 ivp6 address: 20010DB885A3000000008A2E03707334
+                 2001:db8:85a3::8a2e:370:7334 ivp6 address: 20010DB885A3000000008A2E03707334
+   [2001:db8:85a3:8d3:1319:8a2e:370:7334]:443 ivp6 address: 20010DB885A308D313198A2E03707334, port 443
+                                    256.0.0.0 **not a valid ip address**
+                                         g::1 **not a valid ip address**
+                           ::ffff:127.0.0.0.1 **not a valid ip address**
+                                      a::b::1 **not a valid ip address**
+                                         0000 **not a valid ip address**
+                                    0000:0000 **not a valid ip address**
+      0000:0000:0000:0000:0000:0000:0000:0000 ivp6 address: 00000000000000000000000000000000
+                    0000:0000:0000::0000:0000 ivp6 address: 00000000000000000000000000000000
+                        0000::0000::0000:0000 **not a valid ip address**
+      ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff ivp6 address: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      ffff:ffff:ffff:fffg:ffff:ffff:ffff:ffff **not a valid ip address**
+       fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff ivp6 address: 0FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          fff:ffff:0:ffff:ffff:ffff:ffff:ffff ivp6 address: 0FFFFFFF0000FFFFFFFFFFFFFFFFFFFF
+                  2001:0db8:0:0:0:0:1428:57ab ivp6 address: 20010DB80000000000000000142857AB
+                         2001:0db8::1428:57ab ivp6 address: 20010DB80000000000000000142857AB
+                      2001:0db8:0:0:8d3:0:0:0 ivp6 address: 20010DB80000000008D3000000000000
+                          2001:0db8:0:0:8d3:: ivp6 address: 20010DB80000000008D3000000000000
+                         2001:0db8::8d3:0:0:0 ivp6 address: 20010DB80000000008D3000000000000
+                            http://127.0.0.1/ ivp4 address: 7F000001
+                           https://127.0.0.1/ ivp4 address: 7F000001
+                                        http: **not a valid ip address**
+                http:/2001:db8:3:4::127.0.2.0 ivp6 address: 20010DB800030004000000007F000200
+                                ::192.168.0.1 ivp6 address: 000000000000000000000000C0A80001
+                     ::ffff:0:255.255.255.255 ivp6 address: 0000000000000000FFFF0000FFFFFFFF
+                                              **not a valid ip address**
+           ffffffffffffffffffffffffffffffff:: **not a valid ip address**
+           [1::]:9999999999999999999999999999 **not a valid ip address**
+          I think that's enough tests for now **not a valid ip address**

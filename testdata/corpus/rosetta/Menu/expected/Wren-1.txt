@@ -1,0 +1,30 @@
+   M E N U
+
+1. fee fie
+2. huff and puff
+3. mirror mirror
+4. tick tock
+
+Enter your choice (1 - 4): 6
+Must be an integer between 1 and 4, try again.
+
+   M E N U
+
+1. fee fie
+2. huff and puff
+3. mirror mirror
+4. tick tock
+
+Enter your choice (1 - 4): m
+Must be an integer between 1 and 4, try again.
+
+   M E N U
+
+1. fee fie
+2. huff and puff
+3. mirror mirror
+4. tick tock
+
+Enter your choice (1 - 4): 4
+
+You chose : tick tock

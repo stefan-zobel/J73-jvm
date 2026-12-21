@@ -1,0 +1,16 @@
+Enter Filenames:
+0.txt 1.txt 2.txt
+
+Enter one or more words to search for; <return> to finish:
+it
+Found in the following files: 0.txt, 1.txt, 2.txt
+
+Enter one or more words to search for; <return> to finish:
+that
+I did not find this in any of the given files!
+
+Enter one or more words to search for; <return> to finish:
+what is it
+Found in the following files: 0.txt, 1.txt
+
+Enter one or more words to search for; <return> to finish:

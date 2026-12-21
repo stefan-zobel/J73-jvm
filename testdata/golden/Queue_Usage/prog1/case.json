@@ -1,0 +1,14 @@
+{
+ "task": "Queue/Usage",
+ "url": "https://rosettacode.org/wiki/Queue/Usage",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Queue_Usage/expected/Go-1.txt",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "units": [
+  "FIFO.jov",
+  "QUEUE.jov"
+ ],
+ "note": "Prints the Go output of the task page byte for byte. The compool FIFO declares the element type and the operations with REF; the procedure module QUEUE.jov keeps the queue as a ring of table entries in data declared without DEF, so only its DEF subroutines reach them (1.2.2, 2.5); the main program uses the queue through the compool alone"
+}

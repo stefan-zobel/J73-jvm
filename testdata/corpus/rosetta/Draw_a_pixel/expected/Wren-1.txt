@@ -1,0 +1,2 @@
+$ ./dome draw_pixel.wren
+The color of the pixel at (100, 100) is {255, 0, 0}

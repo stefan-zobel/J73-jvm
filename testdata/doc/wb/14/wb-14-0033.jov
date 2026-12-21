@@ -1,0 +1,3 @@
+FOR I : 0 TO 100;
+
+      TRANSACT (BANK (I), 10);

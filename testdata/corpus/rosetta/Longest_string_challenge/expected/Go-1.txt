@@ -1,0 +1,2 @@
+if a[len(b)] panics, it means that len(a) <= len(b)
+if a[len(b)] does not panic, it means that len(a) > len(b)

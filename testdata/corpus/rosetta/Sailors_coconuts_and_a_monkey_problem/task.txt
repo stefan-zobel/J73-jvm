@@ -1,0 +1,2 @@
+Sailors, coconuts and a monkey problem
+https://rosettacode.org/wiki/Sailors,_coconuts_and_a_monkey_problem

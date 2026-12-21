@@ -1,0 +1,10 @@
+{
+ "task": "Largest proper divisor of n",
+ "url": "https://rosettacode.org/wiki/Largest_proper_divisor_of_n",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Largest_proper_divisor_of_n/a68/largest-proper-divisor-of-n",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The loop has a WHILE phrase that ends the search once a divisor is found (4.2)"
+}

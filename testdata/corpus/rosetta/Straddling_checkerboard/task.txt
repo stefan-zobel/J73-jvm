@@ -1,0 +1,2 @@
+Straddling checkerboard
+https://rosettacode.org/wiki/Straddling_checkerboard

@@ -1,0 +1,71 @@
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'accomodate' are:
+    Word      |  Distance
+accommodate   | 0.01819
+accommodated  | 0.03333
+accommodates  | 0.03333
+accommodating | 0.08154
+accommodation | 0.08154
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'definately' are:
+    Word      |  Distance
+definitely    | 0.04
+defiantly     | 0.04224
+define        | 0.08
+definite      | 0.085
+definable     | 0.0872
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'goverment' are:
+    Word      |  Distance
+government    | 0.05334
+govern        | 0.06665
+governments   | 0.0697
+movement      | 0.081
+governmental  | 0.0833
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'occured' are:
+    Word      |  Distance
+occurred      | 0.025
+occur         | 0.05713
+occupied      | 0.07855
+occurs        | 0.09045
+accursed      | 0.0917
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'publically' are:
+    Word      |  Distance
+publicly      | 0.04
+public        | 0.08
+publicity     | 0.10443
+publication   | 0.1327
+biblically    | 0.14
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'recieve' are:
+    Word      |  Distance
+receive       | 0.03333
+received      | 0.0625
+receiver      | 0.0625
+receives      | 0.0625
+relieve       | 0.06665
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'seperate' are:
+    Word      |  Distance
+desperate     | 0.07086
+separate      | 0.0917
+temperate     | 0.1042
+separated     | 0.1144
+separates     | 0.1144
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'untill' are:
+    Word      |  Distance
+until         | 0.03333
+untie         | 0.1067
+untimely      | 0.10834
+till          | 0.1111
+Antilles      | 0.1263
+
+Close dictionary words ( distance < 0.15 using Jaro-Winkler distance) to 'wich' are:
+    Word      |  Distance
+witch         | 0.05334
+which         | 0.06
+switch        | 0.1111
+twitch        | 0.1111
+witches       | 0.1142

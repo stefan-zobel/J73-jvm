@@ -1,0 +1,1 @@
+t = (1, 2, 3)  # now t[2] = 0 is flagged as an error

@@ -1,0 +1,5 @@
+Edge 0--3 with weight 5.0 is included in the minimum spanning tree
+Edge 0--1 with weight 10.0 is included in the minimum spanning tree
+Edge 2--3 with weight 4.0 is included in the minimum spanning tree
+
+Weight of minimum spanning tree is 19.0

@@ -1,0 +1,5 @@
+ Bias    rand_n  unbiased
+bias 3:  33.32%   49.80%
+bias 4:  25.22%   50.16%
+bias 5:  19.91%   50.00%
+bias 6:  16.66%   49.95%

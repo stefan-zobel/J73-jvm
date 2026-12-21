@@ -1,0 +1,14 @@
+The plain text is:     "The spy 我 lives in Iž"
+
+The plain text bytes are:     
+[54, 68, 65, 20, 73, 70, 79, 20][e6, 88, 91, 20, 6c, 69, 76, 65][73, 20, 69, 6e, 20, 49, c5, be]
+
+The encrypted text bytes are: 
+[aa, 67, e0, 72, 66, 3a, 97, 42][7b, 9f, e6, 88, f3, d0, 70, 25][27, 3f, 2c, 40, 43, 59, e0, 9e]
+
+The encrypted text is: "ªgàrf:B{æóÐp%'?,@CYà"
+
+The decrypted text bytes are: 
+[54, 68, 65, 20, 73, 70, 79, 20][e6, 88, 91, 20, 6c, 69, 76, 65][73, 20, 69, 6e, 20, 49, c5, be]
+
+The decrypted text is: "The spy 我 lives in Iž"

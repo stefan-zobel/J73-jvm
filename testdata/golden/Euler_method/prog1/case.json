@@ -1,0 +1,10 @@
+{
+ "task": "Euler method",
+ "url": "https://rosettacode.org/wiki/Euler_method",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Euler_method/a68/euler-method",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The derivative is a function passed as a subroutine parameter (3.0, 3.3); the values are floats of the default precision, 1750A floats under this profile, printed with PUTF to three decimals"
+}

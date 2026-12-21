@@ -1,0 +1,14 @@
+[France, Paris]
+[Russia, Moscow]
+[Germany, Berlin]
+[Spain, Madrid]
+
+France
+Russia
+Germany
+Spain
+
+Paris
+Moscow
+Berlin
+Madrid

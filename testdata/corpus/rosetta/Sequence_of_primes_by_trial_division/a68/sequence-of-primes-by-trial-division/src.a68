@@ -1,0 +1,43 @@
+{ dg-modules "genietransput" }
+{ Rosetta Code, task "Sequence of primes by trial division", ALGOL 68 solution sequence-of-primes-by-trial-division.alg.
+  https://rosettacode.org/wiki/Sequence_of_primes_by_trial_division#ALGOL_68
+  The text of Rosetta Code is available under the GNU Free Documentation
+  License 1.3 (see README.md).  The solution is unchanged in orig/sequence-of-primes-by-trial-division.a68;
+  this copy was prepared for ga68 and converted to SUPPER stropping by
+  tools/rosetta_prep.py. }
+access Genie_Transput (
+{ is prime PROC from the primality by trial division task }
+mode Isprimeint = int;
+proc is_prime = ( Isprimeint p )bool:
+  if p <= 1 OR ( NOT ODD p AND p/= 2) then
+    false
+  else
+    bool prime := true;
+    for i from 3 by 2 to ENTIER sqrt(p)
+      while prime := p MOD i /= 0 do skip od;
+    prime
+  fi;
+{ end of code from the primality by trial division task }
+
+{ returns an array of n primes >= start value }
+proc prime_sequence = ( int start_value, int n )[]int:
+     begin
+        [ n ]int seq;
+        int      prime_count := 0;
+        for p from start_value while prime_count < n do
+            if is_prime( p ) then
+                prime_count +:= 1;
+                seq[ prime_count ] := p
+            fi
+        od;
+        seq
+     end; { prime sequence }
+
+{ find 20 primes >= 30 }
+[]int primes = prime_sequence( 30, 20 );
+print( ( "20 primes starting at 30: " ) );
+for p from LWB primes to UPB primes do
+    print( ( " ", whole( primes[ p ], 0 ) ) )
+od;
+print( ( newline ) )
+)

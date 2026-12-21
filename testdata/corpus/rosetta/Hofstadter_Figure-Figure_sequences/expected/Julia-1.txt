@@ -1,0 +1,5 @@
+The first 10 values of R are:
+    1  3  7  12  18  26  35  45  56  69  
+
+The first 40 values of R and 960 of S are contained in the interval 1:1000.
+These values cover the entire interval.

@@ -1,0 +1,26 @@
+BEGIN
+.
+.
+.
+CALCULATE (LENGTH : ESTIMATE) ABORT RECOVERY;
+.
+.
+.
+RECOVERY : STOP;
+.
+.
+.
+END
+
+PROC CALCULATE (IN : OUT);
+      BEGIN
+      .
+      .
+      .
+      IF IN < 0;
+            ABORT;
+      OUT = IN * 3.2;
+      .
+      .
+      .
+      END

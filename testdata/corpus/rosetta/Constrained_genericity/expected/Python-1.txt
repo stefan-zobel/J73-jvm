@@ -1,0 +1,2 @@
+eating cheese
+TypeError: expected food, found Shoe

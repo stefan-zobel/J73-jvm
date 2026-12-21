@@ -1,0 +1,66 @@
+1 black and 1 white queens on a 2x2 board:
+Solution not found           4 backtracks
+
+1 black and 1 white queens on a 3x3 board:
+                             0 backtracks
+B . o
+. o W
+o . o
+
+
+4 black and 4 white queens on a 5x5 board:
+                             2 backtracks
+B . o . B
+. o W o .
+o W o W o
+. o W o .
+B . o . B
+
+
+6 black and 6 white queens on a 7x7 board:
+                             0 backtracks
+B . o . B . o
+. o W o . o W
+B . o . B . o
+. o W o . o W
+B . o . B . o
+. o W o . o W
+o . o . o . o
+
+
+7 black and 7 white queens on a 7x7 board:
+                         10082 backtracks
+B . o . B . B
+. o W o . o .
+o W o W o W o
+. o W o . o .
+B . o . o . B
+. o W W . o .
+B . o . o . B
+
+
+8 black and 8 white queens on a 7x7 board:
+Solution not found    17495739 backtracks
+
+8 black and 8 white queens on a 8x8 board:
+                           302 backtracks
+B . o . B . o .
+. o W o . o W W
+B . o . B . o .
+. o W o . o W o
+o . o W o . o W
+. B . o . B . o
+B . o . B . o .
+. o W o . o . o
+
+
+9 black and 9 white queens on a 8x8 board:
+                      29673595 backtracks
+B B B . o . o .
+. o . o . o W W
+o . o . o W W W
+B o . B . o . o
+B B o . o . o .
+B B . o . o . o
+o . o . W W o .
+. o . o . W W o

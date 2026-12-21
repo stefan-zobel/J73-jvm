@@ -1,0 +1,8 @@
+999983 is prime
+999809 is prime
+999727 is prime
+52633 is composite
+60787 is composite
+999999 is composite
+999995 is composite
+999991 is composite

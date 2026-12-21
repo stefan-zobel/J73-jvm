@@ -1,0 +1,9 @@
+Space separated list of contestants: Paddy Maggie
+Paddy, input a wordiff from “beta”: bet
+Maggie, input a wordiff from “bet”: bee
+Paddy, input a wordiff from “bee”: tee
+Maggie, input a wordiff from “tee”: teen
+Paddy, input a wordiff from “teen”: teeny
+That word is not in my dictionary.
+You have lost, Paddy.
+You could have used: then steen tern keen teem teet been seen ten

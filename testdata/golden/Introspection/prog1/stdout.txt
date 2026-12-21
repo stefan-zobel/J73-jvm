@@ -1,0 +1,3 @@
+x = 5 4 3 2 1
+LWB x = 1, UPB x = 5
+entry: 16 bits, 2 bytes, 1 word; table: 5 words

@@ -1,0 +1,2 @@
+Vogel's approximation method
+https://rosettacode.org/wiki/Vogel's_approximation_method

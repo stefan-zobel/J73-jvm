@@ -1,0 +1,8 @@
+{
+ "task": "Spiral matrix",
+ "url": "https://rosettacode.org/wiki/Spiral_matrix",
+ "name": "spiral-matrix",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

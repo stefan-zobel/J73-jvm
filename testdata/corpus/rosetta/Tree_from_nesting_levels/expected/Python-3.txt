@@ -1,0 +1,131 @@
+From: []
+Through tuple nest:
+(None, [])
+
+Tree:
+None
+
+to bracket nest:
+[]
+and back to: []
+
+From: [1, 2, 4]
+Through tuple nest:
+(None, [(1, [(2, [(None, [(4, [])])])])])
+
+Tree:
+None
+|
+└─ 1
+   |
+   └─ 2
+      |
+      └─ None
+         |
+         └─ 4
+
+to bracket nest:
+[1, [2, [[4]]]]
+and back to: [1, 2, 4]
+
+From: [3, 1, 3, 1]
+Through tuple nest:
+(None, [(None, [(None, [(3, [])])]), (1, [(None, [(3, [])])]), (1, [])])
+
+Tree:
+None
+|
+├─ None
+│  |
+│  └─ None
+│     |
+│     └─ 3
+|
+├─ 1
+│  |
+│  └─ None
+│     |
+│     └─ 3
+|
+└─ 1
+
+to bracket nest:
+[[[3]], 1, [[3]], 1]
+and back to: [3, 1, 3, 1]
+
+From: [1, 2, 3, 1]
+Through tuple nest:
+(None, [(1, [(2, [(3, [])])]), (1, [])])
+
+Tree:
+None
+|
+├─ 1
+│  |
+│  └─ 2
+│     |
+│     └─ 3
+|
+└─ 1
+
+to bracket nest:
+[1, [2, [3]], 1]
+and back to: [1, 2, 3, 1]
+
+From: [3, 2, 1, 3]
+Through tuple nest:
+(None, [(None, [(None, [(3, [])]), (2, [])]), (1, [(None, [(3, [])])])])
+
+Tree:
+None
+|
+├─ None
+│  |
+│  ├─ None
+│  │  |
+│  │  └─ 3
+│  |
+│  └─ 2
+|
+└─ 1
+   |
+   └─ None
+      |
+      └─ 3
+
+to bracket nest:
+[[[3], 2], 1, [[3]]]
+and back to: [3, 2, 1, 3]
+
+From: [3, 3, 3, 1, 1, 3, 3, 3]
+Through tuple nest:
+(None, [(None, [(None, [(3, []), (3, []), (3, [])])]), (1, []), (1, [(None, [(3, []), (3, []), (3, [])])])])
+
+Tree:
+None
+|
+├─ None
+│  |
+│  └─ None
+│     |
+│     ├─ 3
+│     |
+│     ├─ 3
+│     |
+│     └─ 3
+|
+├─ 1
+|
+└─ 1
+   |
+   └─ None
+      |
+      ├─ 3
+      |
+      ├─ 3
+      |
+      └─ 3
+
+to bracket nest:
+[[[3, 3, 3]], 1, 1, [[3, 3, 3]]]
+and back to: [3, 3, 3, 1, 1, 3, 3, 3]

@@ -1,0 +1,2 @@
+ 
+$ julia --color=yes terminal_control_color.jl

@@ -1,0 +1,6 @@
+missingperm(arr) = "DBAC"
+missingperm1(arr) = "DBAC"
+missingperm2(arr) = "DBAC"
+  3.500 μs (196 allocations: 8.80 KiB)
+  1.750 μs (20 allocations: 1.38 KiB)
+  457.868 ns (51 allocations: 1.77 KiB)

@@ -1,0 +1,2 @@
+O'Halloran numbers
+https://rosettacode.org/wiki/O'Halloran_numbers

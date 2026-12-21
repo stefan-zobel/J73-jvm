@@ -1,0 +1,18 @@
+START !COMPOOL ('J73IO');
+PROGRAM ARRAYLEN;
+BEGIN
+  "NENT gives the number of entries of a table (6.3.12)"
+  CONSTANT TABLE FRUITS (1:2) C 6 = 'apple', 'orange';
+  PUTI(SYSOUT, NENT(FRUITS), 0);
+  ENDREC(SYSOUT);
+  "The size of one entry is that of its item, C 6; the table is counted from the first bit of
+   its first word to the last bit of its last word, so it includes the bytes that fill each
+   entry up to a whole number of words (6.3.8)"
+  PUTA(SYSOUT, 'entry: ', 7);
+  PUTI(SYSOUT, BYTESIZE(FRUITS(1)), 0);
+  PUTA(SYSOUT, ' bytes, table: ', 15);
+  PUTI(SYSOUT, BYTESIZE(FRUITS), 0);
+  PUTA(SYSOUT, ' bytes', 6);
+  ENDREC(SYSOUT);
+END
+TERM

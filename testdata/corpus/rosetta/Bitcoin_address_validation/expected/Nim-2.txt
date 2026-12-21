@@ -1,0 +1,12 @@
+Address “3yQ” is invalid (address too short).
+Address “1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nK9” is valid.
+Address “1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i” is valid.
+Address “1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nJ9” is invalid (wrong checksum).
+Address “1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62I” is invalid (invalid character: I).
+Address “1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62ix” is invalid (wrong checksum).
+Address “1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62ixx” is invalid (decoded address is too long).
+Address “17NdbrSGoUotzeGCcMMCqnFkEvLymoou9j” is valid.
+Address “1badbadbadbadbadbadbadbadbadbadbad” is invalid (wrong checksum).
+Address “16UwLL9Risc3QfPqBUvKofHmBQ7wMtjvM” is valid.
+Address “1111111111111111111114oLvT2” is valid.
+Address “BZbvjr” is invalid (starting character is not 1 or 3).

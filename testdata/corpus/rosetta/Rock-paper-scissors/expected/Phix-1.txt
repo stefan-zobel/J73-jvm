@@ -1,0 +1,16 @@
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: scissors, rock blunts scissors. You win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: rock, a draw.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: rock, a draw.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors? you: rock, me: paper, paper wraps rock. I win.
+What is your move (r)ock, (p)aper, (s)cissors?
+
+Your wins:1, My wins:7, Draws:2
+            rock    paper scissors
+you:        10        0        0
+ me:         2        7        1

@@ -1,0 +1,2 @@
+  $ convert plasma.gif -coalesce plasma2.gif
+  $ eog plasma2.gif

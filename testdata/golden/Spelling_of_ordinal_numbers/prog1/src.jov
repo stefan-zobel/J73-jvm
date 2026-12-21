@@ -1,0 +1,196 @@
+START !COMPOOL ('J73IO');
+PROGRAM ORDINALS;
+BEGIN
+  "A number, possibly written with a decimal point or an exponent, is
+   turned into its decimal digits, spelled in groups of three digits from
+   the right, and the last word is made ordinal."
+  TABLE SMALL (0:19) C 9 = ' ', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
+    'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+    'sixteen', 'seventeen', 'eighteen', 'nineteen';
+  TABLE TENS (0:9) C 7 = ' ', ' ', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy',
+    'eighty', 'ninety';
+  TABLE SCALE (0:11) C 11 = ' ', 'thousand', 'million', 'billion', 'trillion', 'quadrillion',
+    'quintillion', 'sextillion', 'septillion', 'octillion', 'nonillion', 'decillion';
+  TABLE INPUTS (1:15) C 16 = '1', '2', '3', '4', '5', '11', '65', '100', '101', '272', '23456',
+    '8007006005004003', '123', '00123.0', '1.23e2';
+  ITEM WORDS C 200;
+  ITEM WLEN S 15;
+  ITEM DIGITS C 40;
+  ITEM DLEN S 15;
+  ITEM LASTW S 15;
+  ITEM TAIL C 20;
+  ITEM TLEN S 15;
+  FOR X : 1 BY 1 WHILE X <= 15;
+    BEGIN
+    PUTA(SYSOUT, INPUTS(X), 0);
+    PUTA(SYSOUT, ' = ', 3);
+    INTDIGITS(INPUTS(X));
+    CARDINAL;
+    "the last word starts after the last blank or hyphen"
+    LASTW = WLEN;
+    WHILE LASTW > 0 AND BYTE(WORDS, LASTW - 1, 1) <> ' ' AND BYTE(WORDS, LASTW - 1, 1) <> '-';
+      LASTW = LASTW - 1;
+    TLEN = WLEN - LASTW;
+    TAIL = BYTE(WORDS, LASTW, TLEN);
+    IF LASTW > 0;
+      PUTA(SYSOUT, WORDS, LASTW);
+    IF TAIL = 'one';
+      PUTA(SYSOUT, 'first', 0);
+    ELSE IF TAIL = 'two';
+      PUTA(SYSOUT, 'second', 0);
+    ELSE IF TAIL = 'three';
+      PUTA(SYSOUT, 'third', 0);
+    ELSE IF TAIL = 'five';
+      PUTA(SYSOUT, 'fifth', 0);
+    ELSE IF TAIL = 'eight';
+      PUTA(SYSOUT, 'eighth', 0);
+    ELSE IF TAIL = 'nine';
+      PUTA(SYSOUT, 'ninth', 0);
+    ELSE IF TAIL = 'twelve';
+      PUTA(SYSOUT, 'twelfth', 0);
+    ELSE IF BYTE(TAIL, TLEN - 1, 1) = 'y';
+      BEGIN
+      PUTA(SYSOUT, TAIL, TLEN - 1);
+      PUTA(SYSOUT, 'ieth', 0);
+      END
+    ELSE
+      BEGIN
+      PUTA(SYSOUT, TAIL, TLEN);
+      PUTA(SYSOUT, 'th', 0);
+      END
+    ENDREC(SYSOUT);
+    END
+
+  PROC DIGITVALUE (CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    DIGITVALUE = -1;
+    FOR K : 0 BY 1 WHILE K < 10;
+      IF BYTE('0123456789', K, 1) = CH;
+        DIGITVALUE = K;
+    END
+
+  "DIGITS, DLEN: the decimal digits of the integer written in SS, which may
+   have a decimal point and an exponent (all the inputs are integers)"
+  PROC INTDIGITS (SS);
+    BEGIN
+    ITEM SS C 16;
+    ITEM LEN S 15;
+    ITEM EXPO S 15;
+    ITEM EXPNUM S 15;
+    ITEM CH C 1;
+    ITEM INEXP B 1;
+    ITEM AFTERDOT B 1;
+    LEN = 16;
+    WHILE LEN > 0 AND BYTE(SS, LEN - 1, 1) = ' ';
+      LEN = LEN - 1;
+    EXPO = 0;
+    EXPNUM = 0;
+    INEXP = FALSE;
+    AFTERDOT = FALSE;
+    DLEN = 0;
+    FOR K : 0 BY 1 WHILE K < LEN;
+      BEGIN
+      CH = BYTE(SS, K, 1);
+      IF CH = 'e' OR CH = 'E';
+        INEXP = TRUE;
+      ELSE IF INEXP;
+        EXPNUM = EXPNUM * 10 + DIGITVALUE(CH);
+      ELSE IF CH = '.';
+        AFTERDOT = TRUE;
+      ELSE
+        BEGIN
+        BYTE(DIGITS, DLEN, 1) = CH;
+        DLEN = DLEN + 1;
+        IF AFTERDOT;
+          EXPO = EXPO - 1;
+        END
+      END
+    EXPO = EXPO + EXPNUM;
+    WHILE EXPO > 0;
+      BEGIN
+      BYTE(DIGITS, DLEN, 1) = '0';
+      DLEN = DLEN + 1;
+      EXPO = EXPO - 1;
+      END
+    WHILE EXPO < 0;
+      BEGIN
+      DLEN = DLEN - 1;
+      EXPO = EXPO + 1;
+      END
+    END
+
+  "Appends TT without its trailing blanks to WORDS, after SEP unless WORDS is
+   empty"
+  PROC ADDWORD (TT, SEP);
+    BEGIN
+    ITEM TT C 20;
+    ITEM SEP C 1;
+    ITEM NN S 15;
+    NN = 20;
+    WHILE NN > 0 AND BYTE(TT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    IF WLEN > 0;
+      BEGIN
+      BYTE(WORDS, WLEN, 1) = SEP;
+      WLEN = WLEN + 1;
+      END
+    BYTE(WORDS, WLEN, NN) = TT;
+    WLEN = WLEN + NN;
+    END
+
+  "WORDS, WLEN: the cardinal spelling of DIGITS(0:DLEN-1)"
+  PROC CARDINAL;
+    BEGIN
+    TABLE GROUPS (0:11) S 15;
+    ITEM NGROUPS S 15;
+    ITEM FROM S 15;
+    ITEM HI S 15;
+    ITEM VALUE S 15;
+    ITEM NN S 15;
+    WORDS = ' ';
+    WLEN = 0;
+    FROM = 0;
+    WHILE FROM < DLEN - 1 AND BYTE(DIGITS, FROM, 1) = '0';
+      FROM = FROM + 1;
+    IF DLEN - FROM = 1 AND BYTE(DIGITS, FROM, 1) = '0';
+      BEGIN
+      ADDWORD('zero', ' ');
+      RETURN;
+      END
+    NGROUPS = 0;
+    HI = DLEN;
+    WHILE HI > FROM;
+      BEGIN
+      VALUE = 0;
+      FOR K : HI - 3 BY 1 WHILE K < HI;
+        IF K >= FROM;
+          VALUE = VALUE * 10 + DIGITVALUE(BYTE(DIGITS, K, 1));
+      GROUPS(NGROUPS) = VALUE;
+      NGROUPS = NGROUPS + 1;
+      HI = HI - 3;
+      END
+    FOR G : NGROUPS - 1 BY -1 WHILE G >= 0;
+      IF GROUPS(G) > 0;
+        BEGIN
+        NN = GROUPS(G);
+        IF NN >= 100;
+          BEGIN
+          ADDWORD(SMALL(NN / 100), ' ');
+          ADDWORD('hundred', ' ');
+          NN = NN MOD 100;
+          END
+        IF NN >= 20;
+          BEGIN
+          ADDWORD(TENS(NN / 10), ' ');
+          IF NN MOD 10 > 0;
+            ADDWORD(SMALL(NN MOD 10), '-');
+          END
+        ELSE IF NN > 0;
+          ADDWORD(SMALL(NN), ' ');
+        IF G > 0;
+          ADDWORD(SCALE(G), ' ');
+        END
+    END
+END
+TERM

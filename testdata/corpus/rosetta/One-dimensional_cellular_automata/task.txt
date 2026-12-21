@@ -1,0 +1,2 @@
+One-dimensional cellular automata
+https://rosettacode.org/wiki/One-dimensional_cellular_automata

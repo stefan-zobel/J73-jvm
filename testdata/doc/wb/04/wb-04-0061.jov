@@ -1,0 +1,5 @@
+   TYPE LETTERS STATUS (V(A), V(B), V(C), V(D),
+   V(E), V(F), V(G), V(H), V(I), V(J),
+
+   TABLE RESULTS(9, V(J));
+   ITEM DATA POINT U;

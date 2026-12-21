@@ -1,0 +1,10 @@
+{
+ "task": "Averages/Root mean square",
+ "url": "https://rosettacode.org/wiki/Averages/Root_mean_square",
+ "oracle": "rc-page",
+ "oracle_ref": "corpus/rosetta/Averages_Root_mean_square/expected/Ada-1.txt",
+ "status": "reviewed",
+ "profile": "pm16",
+ "exit_status": 0,
+ "note": "Prints the Ada output of the task page byte for byte. The numbers are passed as a whole table (3.3); the square root is Newton's iteration on floats of the default precision, 1750A floats under this profile, printed with PUTF to five decimals"
+}

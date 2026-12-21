@@ -1,0 +1,18 @@
+Values of h(n), truncated to 1 dp, and whether 'almost integers' or not:
+ 1:                  1.0 true
+ 2:                  3.0 true
+ 3:                 12.9 true
+ 4:                 74.9 true
+ 5:                541.0 true
+ 6:               4683.0 true
+ 7:              47292.9 true
+ 8:             545834.9 true
+ 9:            7087261.0 true
+10:          102247563.0 true
+11:         1622632572.9 true
+12:        28091567594.9 true
+13:       526858348381.0 true
+14:     10641342970443.0 true
+15:    230283190977853.0 true
+16:   5315654681981354.5 false
+17: 130370767029135900.4 false

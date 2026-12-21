@@ -1,0 +1,6 @@
+Found 5 anadromes:
+   damon <=> nomad   
+  kramer <=> remark  
+   lager <=> regal   
+   leper <=> repel   
+   lever <=> revel   

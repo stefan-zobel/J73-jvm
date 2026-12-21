@@ -1,0 +1,32 @@
+For 5x5 polybius ABCDE
+                 FGHIK
+                 LMNOP
+                 QRSTU
+                 VWXYZ
+
+Message  : ATTACKATDAWN
+Encrypted: DQBDAXDQPDQH
+Decrypted: ATTACKATDAWN
+
+For 5x5 polybius BGWKZ
+                 QPNDS
+                 IOAXE
+                 FCLUM
+                 THYVR
+
+Message  : FLEEATONCE
+Encrypted: UAEOLWRINS
+Decrypted: FLEEATONCE
+
+For 8x8 polybius  .ABCDEF
+                 GHIJKLMN
+                 OPQRSTUV
+                 WXYZabcd
+                 efghijkl
+                 mnopqrst
+                 uvwxyz01
+                 23456789
+
+Message  : The invasion will start on the first of January 2023.
+Encrypted: SejxqrEierbmrDiCjrDeJsbu89DWCHkgGS9E6tAG5 Ks2PBfCq uH
+Decrypted: The invasion will start on the first of January 2023.

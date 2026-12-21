@@ -1,0 +1,33 @@
+Matrix:
+3+0j, 2+1j
+2-1j, 1+0j
+Its conjugate transpose:
+3-0j, 2+1j
+2-1j, 1-0j
+Hermitian? True.
+Normal?    True.
+Unitary?   False.
+
+Matrix:
+1+0j, 1+0j, 0+0j
+0+0j, 1+0j, 1+0j
+1+0j, 0+0j, 1+0j
+Its conjugate transpose:
+1-0j, 0-0j, 1-0j
+1-0j, 1-0j, 0-0j
+0-0j, 1-0j, 1-0j
+Hermitian? False.
+Normal?    True.
+Unitary?   False.
+
+Matrix:
+0.707107+0j, 0.707107+0j,        0+0j
+0-0.707107j, 0+0.707107j,        0+0j
+       0+0j,        0+0j,        0+1j
+Its conjugate transpose:
+0.707107-0j, 0+0.707107j,        0-0j
+0.707107-0j, 0-0.707107j,        0-0j
+       0-0j,        0-0j,        0-1j
+Hermitian? False.
+Normal?    True.
+Unitary?   True.

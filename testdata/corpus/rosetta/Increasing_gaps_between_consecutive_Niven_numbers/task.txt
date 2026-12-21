@@ -1,0 +1,2 @@
+Increasing gaps between consecutive Niven numbers
+https://rosettacode.org/wiki/Increasing_gaps_between_consecutive_Niven_numbers

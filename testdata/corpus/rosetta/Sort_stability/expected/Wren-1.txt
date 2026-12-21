@@ -1,0 +1,17 @@
+Initial data:
+  [UK, London]
+  [US, New York]
+  [US, Birmingham]
+  [UK, Birmingham]
+
+Sorted by country:
+  [UK, London]
+  [UK, Birmingham]
+  [US, New York]
+  [US, Birmingham]
+
+Sorted by city:
+  [US, Birmingham]
+  [UK, Birmingham]
+  [UK, London]
+  [US, New York]

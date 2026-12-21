@@ -1,0 +1,91 @@
+START !COMPOOL ('J73IO');
+PROGRAM BTCVALID;
+BEGIN
+  "Decodes the base58 address into 25 bytes (invalid if a character is not
+   in the alphabet or the number does not fit), and compares the last four
+   bytes with the first four of a double SHA-256 digest of the first 21.
+   SHA-256 comes from the copy file DIGEST.jov (on top of WORD32.jov)."
+  CONSTANT ITEM ALPHABET C 58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  TABLE ADDRS (1:13) C 36 =
+    '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i', '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62j',
+    '1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nK9', '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62X',
+    '1ANNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i', '1A Na15ZQXAZUgFiqJ2i7Z2DPU2J6hW62i',
+    'BZbvjr', 'i55j', '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62!',
+    '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62iz', '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62izz',
+    '1Q1pE5vPGEEMqRcVRMbtBK842Y6Pzo6nJ9', '1AGNa15ZQXAZUgFiqJ2i7Z2DPU2J6hW62I';
+  TABLE LENS (1:13) S 15 = 34, 34, 34, 34, 34, 34, 6, 4, 34, 35, 36, 34, 34;
+  TABLE MSG (0:1087) U 8;
+  ITEM MLEN S 15;
+  TABLE DIG (0:31) U 8;
+  TABLE DECODED (1:25) U 8;
+  FOR X : 1 BY 1 WHILE X <= 13;
+    BEGIN
+    PUTA(SYSOUT, ADDRS(X), LENS(X));
+    IF VALID(ADDRS(X), LENS(X));
+      PUTA(SYSOUT, ' : true', 7);
+    ELSE
+      PUTA(SYSOUT, ' : false', 8);
+    ENDREC(SYSOUT);
+    END
+
+  "DECODED: the 25 bytes of the base58 string, high byte first; FALSE if a
+   character is not in the alphabet or the number does not fit"
+  PROC DECODE58 (TEXT, LEN) B 1;
+    BEGIN
+    ITEM TEXT C 36;
+    ITEM LEN S 15;
+    ITEM CARRY S 31;
+    ITEM CH C 1;
+    DECODE58 = FALSE;
+    FOR I : 1 BY 1 WHILE I <= 25;
+      DECODED(I) = 0;
+    FOR K : 0 BY 1 WHILE K < LEN;
+      BEGIN
+      CH = BYTE(TEXT, K, 1);
+      CARRY = -1;
+      FOR J : 0 BY 1 WHILE J < 58;
+        IF BYTE(ALPHABET, J, 1) = CH;
+          BEGIN
+          CARRY = J;
+          EXIT;
+          END
+      IF CARRY < 0;
+        RETURN;
+      FOR I : 25 BY -1 WHILE I >= 1;
+        BEGIN
+        CARRY = CARRY + 58 * DECODED(I);
+        DECODED(I) = CARRY MOD 256;
+        CARRY = CARRY / 256;
+        END
+      IF CARRY <> 0;
+        RETURN;
+      END
+    DECODE58 = TRUE;
+    END
+
+  PROC VALID (TEXT, LEN) B 1;
+    BEGIN
+    ITEM TEXT C 36;
+    ITEM LEN S 15;
+    VALID = FALSE;
+    IF LEN < 26 OR LEN > 35;
+      RETURN;
+    IF NOT DECODE58(TEXT, LEN);
+      RETURN;
+    FOR I : 1 BY 1 WHILE I <= 21;
+      MSG(I - 1) = DECODED(I);
+    MLEN = 21;
+    SHA256MSG;
+    FOR I : 0 BY 1 WHILE I <= 31;
+      MSG(I) = DIG(I);
+    MLEN = 32;
+    SHA256MSG;
+    FOR I : 1 BY 1 WHILE I <= 4;
+      IF DIG(I - 1) <> DECODED(21 + I);
+        RETURN;
+    VALID = TRUE;
+    END
+  !COPY 'WORD32.jov';
+  !COPY 'DIGEST.jov';
+END
+TERM

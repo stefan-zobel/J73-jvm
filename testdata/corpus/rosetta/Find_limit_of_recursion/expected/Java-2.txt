@@ -1,0 +1,2 @@
+Default size of stack is 320 kB.. To extend the memory allocated for stack can be used switch -Xss with the memmory limits.
+For example: java -cp . -Xss1m RecursionTest (set the stack size to 1 MB).

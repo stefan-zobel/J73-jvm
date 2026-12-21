@@ -1,0 +1,6 @@
+The variable's history, oldest values first, is:
+1
+2
+3
+
+Current value is 3

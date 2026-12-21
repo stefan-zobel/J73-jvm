@@ -1,0 +1,8 @@
+while True:
+    random1 = rgen()
+    random2 = rgen()
+    if random2 < modifier(random1):
+        answer = random1
+        break
+    endif
+endwhile

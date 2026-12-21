@@ -1,0 +1,10 @@
+{
+ "task": "Greatest element of a list",
+ "url": "https://rosettacode.org/wiki/Greatest_element_of_a_list",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Greatest_element_of_a_list/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; the second line differs from the CLU output only in the exponent letter: the float is written with PUTE, which writes E (docs/runtime-io.md), where CLU real$unparse writes e"
+}

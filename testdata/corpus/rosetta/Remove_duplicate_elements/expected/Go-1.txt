@@ -1,0 +1,7 @@
+intArray: [5 1 2 3 2 3 4] → [5 1 2 3 4] false
+intSlice: [5 1 2 3 2 3 4] → [5 1 2 3 4] false
+stringSlice: [five one two three two three four] → [five one two three four] false
+floats: [1 2 2 4 NaN 2 NaN +Inf +Inf -Inf -Inf] → [1 2 4 +Inf -Inf] true
+complexes: [(1+0i) (0+1i) (1+1i) (1+1i) (NaN+1i) (1+NaNi) (+Inf+1i) (1+Infi) (-Inf+1i) (1+Infi)]
+ → [(1+0i) (0+1i) (1+1i) (+Inf+1i) (1+Infi) (-Inf+1i)] true
+structs: [{foo 42} {foo 2} {foo 42} {bar 42} {bar 2} {fail NaN}] → [{foo 42} {foo 2} {bar 42} {bar 2}] true

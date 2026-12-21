@@ -1,0 +1,16 @@
+./Emirp t
+the first 20 Emirp primE:
+13 17 31 37 71 73 79 97 107 113 149 157 167 179 199 311 337 347 359 389
+Emirp primes between 7700 and 8000 :
+7717 7757 7817 7841 7867 7879 7901 7927 7949 7951 7963
+the 10000.th Emirp prime: 948349
+240 Emirp primes up to 9999
+Emirp primes between 400000000 and 700000000 :
+none
+
+real    0m0.033s
+...
+a little "stress test"
+Emirp primes between 300000000 and 400000000 :
+   1058667
+rumtime for this: 2m 3 secs  

@@ -1,0 +1,2 @@
+Averages/Mean time of day
+https://rosettacode.org/wiki/Averages/Mean_time_of_day

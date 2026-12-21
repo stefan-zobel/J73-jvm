@@ -1,0 +1,5 @@
+Time pass: 33 ms [AMD 2200G-Linux Fossa]
+
+Longest derangement words are:
+
+excitation - intoxicate

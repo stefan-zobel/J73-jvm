@@ -1,0 +1,7 @@
+broood       -> [1, 17, 15, 0, 0, 5]
+bananaaa     -> [1, 1, 13, 1, 1, 1, 0, 0]
+hiphophiphop -> [7, 8, 15, 2, 15, 2, 2, 3, 2, 2, 3, 2]
+
+[1, 17, 15, 0, 0, 5]                   -> broood       -> correct
+[1, 1, 13, 1, 1, 1, 0, 0]              -> bananaaa     -> correct
+[7, 8, 15, 2, 15, 2, 2, 3, 2, 2, 3, 2] -> hiphophiphop -> correct

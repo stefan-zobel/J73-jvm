@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM SORTPRIMES;
+BEGIN
+  "The primes of a list in ascending order, each inserted into its place in a second list. The
+   insertion loop relies on the short-circuited AND of one-bit operands (5.2)."
+  TABLE LIST (1:9) S 15 = 2, 43, 81, 122, 63, 13, 7, 95, 103;
+  TABLE SORTED (1:9) S 15;
+  ITEM COUNT S 15 = 0;
+  ITEM PLACE S 15;
+
+  FOR L : 1 BY 1 WHILE L <= 9;
+    IF ISPRIME(LIST(L));
+      BEGIN
+      PLACE = COUNT;
+      COUNT = COUNT + 1;
+      WHILE PLACE > 0 AND SORTED(PLACE) > LIST(L);
+        BEGIN
+        SORTED(PLACE + 1) = SORTED(PLACE);
+        PLACE = PLACE - 1;
+        END
+      SORTED(PLACE + 1) = LIST(L);
+      END
+  FOR L : 1 BY 1 WHILE L <= COUNT;
+    BEGIN
+    PUTX(SYSOUT, 1);
+    PUTI(SYSOUT, SORTED(L), 0);
+    END
+  ENDREC(SYSOUT);
+
+  PROC ISPRIME(NN) B 1;
+  BEGIN
+    ITEM NN S 15;
+    IF NN < 2;
+      ISPRIME = FALSE;
+    ELSE IF NN MOD 2 = 0;
+      ISPRIME = NN = 2;
+    ELSE
+      BEGIN
+      ISPRIME = TRUE;
+      FOR I : 3 BY 2 WHILE I * I <= NN;
+        IF NN MOD I = 0;
+          ISPRIME = FALSE;
+      END
+  END
+END
+TERM

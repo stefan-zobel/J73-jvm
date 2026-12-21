@@ -1,0 +1,90 @@
+------------- 1 -------------
+Y  Y Y        Y YY   Y Y Y  Y        Y
+Y Y  YYY   YY  Y      Y  Y  Y     Y
+Y     YY Y  Y Y Y  Y   Y   Y   Y YY
+          Y          Y Y     Y  YY
+Y         YY YYY  Y Y        Y   Y   Y
+Y Y         YY  Y    Y        Y    Y
+       Y  Y    Y Y          Y Y Y Y
+  Y   Y  Y     YYY  Y  Y  Y   Y  Y
+------------- 2 -------------
+Y  Y Y   YYYYY# YYY  Y Y Y  YYY  Y Y Y
+YY#  YYY   YY  Y Y Y  Y  #Y Y    YY  Y
+YYY   YY Y  YY# Y  YY  Y Y Y   Y YY
+  Y Y     YY   Y  Y YYYY   Y Y YYY  YY
+Y    Y   Y#Y YYY YYYY       YYY  Y Y Y
+Y Y Y    Y YYY Y#    Y Y Y    Y    Y
+       Y  Y   Y# Y   Y  Y Y Y YYY Y
+  YY YY  Y  Y  YYY  YYYYY Y   Y YY  Y
+------------- 3 -------------
+YY # Y   YYYY#  YY#  Y Y #  YYY Y# Y Y
+Y# Y YYYYY Y#  # YYY YYY  #YY Y  YY  Y
+Y##  Y#Y Y  Y#  YY YY YY # Y   Y YYY
+  # Y    Y##   #  YYYYYY YYY YYYYYY YY
+Y Y YY   # # YY# #YYYYYY  YYYYY  YY# Y
+YYY YYY Y# #YYY#     YYY Y    YY   Y
+    Y  YY Y   # Y# Y YY YYY Y YYYYY
+  YY #Y YYY Y  ###  YYYY# YY YYYYY YY
+------------- 4 -------------
+##   Y   YY## Y ## Y YYY  Y YYY #  Y Y
+# Y# ###YYY#  Y  ### YYYY  #Y Y Y##  Y
+#    # # #  #   #YYYY Y#  Y# YYYYYYYY
+Y   YY YY#   YY Y ##YYYY ##Y YYYYY#Y#Y
+YY#YYY  Y Y  Y# Y #YYYYYY YYYYY  Y#  Y
+YY#YYY#Y#   ### Y YY #YY Y    YY   # Y
+    #Y ## #    Y#  YYY# ##Y Y YYYYY  Y
+ YYY  #YYY# YYY     YYY#  YYYYY#YY YY
+------------- 5 -------------
+  Y  #   Y#   Y    #YYYYY #Y#YYY  Y# Y
+ Y# Y   ###   Y      Y###Y  # Y #    Y
+ Y    Y Y Y      #### #   #  #YY#####
+#   ## ##   Y##Y#   #Y##Y  # YYYY# # #
+Y# #Y#YY#Y#Y # YY  ####Y# ##YYYY #   #
+Y# ### #   Y    # ##Y ##Y#    YY  Y  Y
+   Y #         #   Y##    # Y ###Y#  Y
+ Y##   ###  YYY  Y  Y##   #YYY# #Y YYY
+------------- 6 -------------
+ Y#   YY #    Y  Y  #####Y # #Y#Y #  Y
+ # Y#Y      Y YY  YYY#   #Y   #Y  Y  #
+ #    # # #   Y               ##
+           Y#  #   Y #  # Y  ####
+# Y # ## # #Y  ## Y    # Y  #YYY   Y
+#         Y#YYYY    #   #   Y ##YY#  #
+ Y #    Y  Y Y    Y#        Y    # Y Y
+ #  Y     Y YY# YY Y#      #Y# Y #Y#YY
+------------- 7 -------------
+Y# Y  YY      Y  Y       #  Y # #Y  Y#
+   # # YY   # YY YY##  Y  #Y   #Y #Y
+Y Y    Y Y    #Y  Y  YY     Y     Y
+  Y   Y    # Y  Y YY     YYY         Y
+  YY        #    YY   Y  #   ###Y  #
+ Y        # ####YY       YY #   ##
+Y#    Y Y  # #  Y #    YY  Y#Y     # #
+  Y #     Y Y# YYYY#     Y  #  YY # #Y
+------------- 8 -------------
+#  #  #Y Y  Y YYYY Y   Y    Y    #  #
+YYY    YY Y   ## Y#  Y Y Y #  Y #Y #Y
+Y #Y  Y#YY     #Y #  #Y  Y  YY    #Y
+  Y   Y      #  YYYYYY  Y##Y Y   Y   Y
+YYYY   Y  Y  Y  YYY   Y Y Y Y   #   YY
+ # YY  YY  Y    ##Y   YYY##Y YYY
+#   Y Y Y       #Y   YY#Y  # # Y YY
+  #Y Y YYY# # YY###      Y    YYY    #
+------------- 9 -------------
+     Y # YY YY####Y# YYYYYY #      Y
+###    ## # Y    #   # Y Y    YY #  #
+Y  #Y # #Y Y  Y #     # Y#  #Y Y   # Y
+  #   # YYYY    ######YY#  # Y  Y#  YY
+###Y  YY YYY #  ###   YY# # YY      YY
+  YYY  YY  Y Y    # Y ###  # ### Y YY
+    Y Y Y  Y   Y #Y  Y# #Y     Y Y#
+   # Y YY#    Y#         # Y  #Y#  YY
+------------- 10 -------------
+  YYYY   ## Y#    #  ##YYYYY      Y#
+   Y        Y       Y Y# #    YYY YY
+#Y  #    # #  Y   Y  Y  # Y  # YYYY Y#
+   Y   Y###Y          ##  Y Y# Y#   #Y
+   #  ## YYY         Y##    ## YY   YY
+  ##Y  YY YYY#      Y           Y# #Y
+    # Y #  Y Y #  #  #   #     # #
+ Y   YYY#     #           YY Y #   #Y

@@ -1,0 +1,11 @@
+      10 encoded in base -2  = 11110
+   11110 decoded in base -2  = 10
+
+     146 encoded in base -3  = 21102
+   21102 decoded in base -3  = 146
+
+      15 encoded in base -10 = 195
+     195 decoded in base -10 = 15
+
+-7425195 encoded in base -62 = Wren
+    Wren decoded in base -62 = -7425195

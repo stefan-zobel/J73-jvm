@@ -1,0 +1,17 @@
+Reading XML from standard input...
+item variable: {{ item} Invisibility Cream 123456789 12 14.5 Makes you invisible}
+As XML:
+<item upc="123456789" stock="12">
+	<name>Invisibility Cream</name>
+	<price>14.5</price>
+	<description>Makes you invisible</description>
+</item>
+
+Prices:
+14.5
+23.99
+4.95
+3.56
+Total inventory value: 3994.81
+
+names: ["Invisibility Cream" "Levitation Salve" "Blork and Freen Instameal" "Grob winglets"]

@@ -1,0 +1,4 @@
+Input size:   231536
+Encoded size: 100010 (43%)
+Decoded size: 231536
+Decoded OK.

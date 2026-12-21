@@ -1,0 +1,17 @@
+Test phrase 1 is a valid autogram.
+
+Test phrase 2 is a valid autogram.
+
+Test phrase 3 is a valid autogram.
+
+Test phrase 4 is a valid autogram.
+
+Test phrase 5 is a valid autogram.
+
+Test phrase 6 is a valid autogram.
+
+The letter and count '\'' => 14 was not mentioned in the counts in the phrase.
+Test phrase 7 is not a valid autogram.
+
+The count of z in the phrase is incorrect.
+Test phrase 8 is not a valid autogram.

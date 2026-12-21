@@ -1,0 +1,2 @@
+The largest  left truncatable prime ≤ 1000000 is 998443.
+The largest right truncatable prime ≤ 1000000 is 739399.

@@ -1,0 +1,6 @@
+Name,Birthdate,State,Relation,Email
+Sally Whittaker,1988-12-05,Illinois,friend,sally@mail.com
+Belinda Jameson,1994-02-17,California,family,beljames@example.com
+Jeff Bragg,2018-10-10,Texas,family,jb@texas.edu
+Sandy Allen,2002-03-09,Colorado,friend,sandya@mail.com
+Fred Kobo,1967-10-10,Colorado,friend,fkobo@example.net

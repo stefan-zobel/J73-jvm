@@ -1,0 +1,24 @@
+$ ./siminput
+TECLA = 13
+TECLA = 13
+TECLA = 1000
+TECLA = 1001
+TECLA = 1002
+TECLA = 1003
+TECLA = 1007
+TECLA = 1008
+TECLA = 1005
+TECLA = 1006
+TECLA = 32
+TECLA = 127
+TECLA = 9
+TECLA = 1004
+TECLA = 1
+TECLA = 2
+TECLA = 23
+TECLA = 65
+TECLA = 27
+
+TEXTO = Hola mundo[](){},.:;-_=?$%&/#@! 	<cruel>
+ Año 2023
+Char = 51

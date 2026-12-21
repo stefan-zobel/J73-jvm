@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO');
+PROGRAM XMLOUT;
+BEGIN
+  "An XML document of character remarks; the five special characters of XML are written as
+   entities"
+  CONSTANT TABLE CHARS (1:3) C 15 = 'April', 'Tam O''Shanter', 'Emily';
+  CONSTANT TABLE REMARKS (1:3) C 50 =
+    'Bubbly: I''m > Tam and <= Emily',
+    'Burns: "When chapman billies leave the street ...',
+    'Short & shrift';
+  PUTA(SYSOUT, '<CharacterRemarks>', 0);
+  FOR I : 1 BY 1 WHILE I <= 3;
+    BEGIN
+    PUTA(SYSOUT, '<Character name="', 0);
+    PUTXML(CHARS(I));
+    PUTA(SYSOUT, '">', 0);
+    PUTXML(REMARKS(I));
+    PUTA(SYSOUT, '</Character>', 0);
+    ENDREC(SYSOUT);
+    END
+  PUTA(SYSOUT, '</CharacterRemarks>', 0);
+  ENDREC(SYSOUT);
+
+  PROC PUTXML(TXT);
+    BEGIN
+    ITEM TXT C 50;
+    ITEM LEN S 15;
+    ITEM CH C 1;
+    LEN = 50;
+    WHILE LEN > 0 AND BYTE(TXT, LEN - 1, 1) = ' ';
+      LEN = LEN - 1;
+    FOR I : 0 BY 1 WHILE I < LEN;
+      BEGIN
+      CH = BYTE(TXT, I, 1);
+      CASE CH;
+        BEGIN
+        ('<'): PUTA(SYSOUT, '&lt;', 0);
+        ('>'): PUTA(SYSOUT, '&gt;', 0);
+        ('&'): PUTA(SYSOUT, '&amp;', 0);
+        (''''): PUTA(SYSOUT, '&apos;', 0);
+        ('"'): PUTA(SYSOUT, '&quot;', 0);
+        (DEFAULT): PUTA(SYSOUT, CH, 1);
+        END
+      END
+    END
+END
+TERM

@@ -1,0 +1,10 @@
+{
+ "task": "Loops/Downward for",
+ "url": "https://rosettacode.org/wiki/Loops/Downward_for",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Loops_Downward_for/a68/loops-downward-for-1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the first ALGOL 68 solution; reproduces its output byte for byte. The loop has a negative step (4.2); the numbers are printed as ALGOL 68 prints integers, signed in 11 columns"
+}

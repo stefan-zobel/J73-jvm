@@ -1,0 +1,2 @@
+Chinese remainder theorem
+https://rosettacode.org/wiki/Chinese_remainder_theorem

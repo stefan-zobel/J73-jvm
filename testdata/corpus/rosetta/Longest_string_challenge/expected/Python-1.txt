@@ -1,0 +1,15 @@
+paddy@paddy-VirtualBox:~$ cat <<! | python3.2 longlines.py 
+a
+bb
+ccc
+ddd
+ee
+f
+ggg
+!
+ccc
+ddd
+ggg
+paddy@paddy-VirtualBox:~$ touch nothing.txt
+paddy@paddy-VirtualBox:~$ cat nothing.txt  | python3.2 longlines.py 
+paddy@paddy-VirtualBox:~$ 

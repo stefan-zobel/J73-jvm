@@ -1,0 +1,49 @@
+START !COMPOOL ('J73IO');
+PROGRAM VECTORPRODUCTS;
+BEGIN
+  "Integer vectors (X, Y, Z), as in the CLU program"
+  TYPE VEC TABLE (1:3) S 31;
+  TABLE AA VEC = 3, 4, 5;
+  TABLE BB VEC = 4, 3, 5;
+  TABLE CC VEC = -5, -12, -13;
+  TABLE TT VEC;
+  TABLE UU VEC;
+  PUTA(SYSOUT, '          a = ', 14); PUTVEC(AA);
+  PUTA(SYSOUT, '          b = ', 14); PUTVEC(BB);
+  PUTA(SYSOUT, '          c = ', 14); PUTVEC(CC);
+  PUTA(SYSOUT, '      a . b = ', 14); PUTI(SYSOUT, DOT(AA, BB), 0); ENDREC(SYSOUT);
+  CROSS(AA, BB : TT);
+  PUTA(SYSOUT, '      a x b = ', 14); PUTVEC(TT);
+  CROSS(BB, CC : TT);
+  PUTA(SYSOUT, 'a . (b x c) = ', 14); PUTI(SYSOUT, DOT(AA, TT), 0); ENDREC(SYSOUT);
+  CROSS(AA, TT : UU);
+  PUTA(SYSOUT, 'a x (b x c) = ', 14); PUTVEC(UU);
+
+  PROC DOT (PP, QQ) S 31;
+    BEGIN
+    TABLE PP VEC;
+    TABLE QQ VEC;
+    DOT = PP(1) * QQ(1) + PP(2) * QQ(2) + PP(3) * QQ(3);
+    END
+
+  PROC CROSS (PP, QQ : RR);
+    BEGIN
+    TABLE PP VEC;
+    TABLE QQ VEC;
+    TABLE RR VEC;
+    RR(1) = PP(2) * QQ(3) - PP(3) * QQ(2);
+    RR(2) = PP(3) * QQ(1) - PP(1) * QQ(3);
+    RR(3) = PP(1) * QQ(2) - PP(2) * QQ(1);
+    END
+
+  PROC PUTVEC (PP);
+    BEGIN
+    TABLE PP VEC;
+    PUTA(SYSOUT, '(', 1); PUTI(SYSOUT, PP(1), 0);
+    PUTA(SYSOUT, ', ', 2); PUTI(SYSOUT, PP(2), 0);
+    PUTA(SYSOUT, ', ', 2); PUTI(SYSOUT, PP(3), 0);
+    PUTA(SYSOUT, ')', 1);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

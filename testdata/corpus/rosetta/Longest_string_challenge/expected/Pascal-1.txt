@@ -1,0 +1,12 @@
+% ./LongestStringChallenge_1
+a
+b
+ccc
+ddd
+ee
+f
+ggg
+
+ccc
+ddd
+ggg

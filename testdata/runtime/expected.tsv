@@ -1,0 +1,29 @@
+case	clauses	expect	profile	note
+3.1-C3.jov	3.1/C3	[constraint 3.1/C3]	j73-32	
+3.1-C4.jov	3.1/C4	[constraint 3.1/C3]	j73-32	in a single task a re-entrant invocation is a recursive one
+3.2-C5.jov	3.2/C5	[constraint 3.2/C5]	j73-32	
+3.2-C6.jov	3.2/C6	[constraint 3.2/C5]	j73-32	in a single task a re-entrant invocation is a recursive one
+3.2-C7.jov	3.2/C7	[constraint 3.2/C7]	j73-32	
+4.4-C2.jov	4.4/C2	[constraint 4.4/C2]	j73-32	
+4.9-C1.jov	4.9/C1	[constraint 4.9/C1]	j73-32	MAXSTOP is 255 in the profile j73-32
+5.1.1-C1.jov	5.1.1/C1	[constraint 5.1.1/C1]	j73-32	
+5.1.1-C4.jov	5.1.1/C4	[constraint 5.1.1/C4]	j73-32	
+5.1.2-C1.jov	5.1.2/C1	[constraint 5.1.2/C1]	j73-32	
+5.1.2-C4.jov	5.1.2/C4	[constraint 5.1.2/C4]	j73-32	
+5.1.2-C7.jov	5.1.2/C7	[constraint 5.1.2/C7]	j73-32	
+5.1.3-C1.jov	5.1.3/C1	[constraint 5.1.3/C1]	j73-32	A 5,2 is implemented with 31 bits in the profile j73-32, so its range is about -32 .. 32
+5.1.3-C5.jov	5.1.3/C5	[constraint 5.1.3/C5]	j73-32	
+6.1-C7.jov	6.1/C7	[constraint 6.1/C7]	j73-32	
+6.1-C10.jov	6.1/C10	[constraint 6.1/C10]	j73-32	
+6.1-C11.jov	6.1/C11	[constraint 6.1/C11]	j73-32	
+6.1-C12.jov	6.1/C12	[constraint 6.1/C12]	j73-32	
+6.1-C13.jov	6.1/C13	[constraint 6.1/C13]	j73-32	
+6.1-C17.jov	6.1/C17	[constraint 6.1/C17]	j73-32	LOCSINWORD is 4 in the profile j73-32, so address 3 is no word address
+6.1-C18.jov	6.1/C18	[constraint 6.1/C18]	j73-32	
+6.3.2-C3.jov	6.3.2/C3	[constraint 6.3.2/C3]	j73-32	
+6.3.2-C4.jov	6.3.2/C4	[constraint 6.3.2/C4]	j73-32	
+6.3.3-C1.jov	6.3.3/C1	[constraint 6.3.3/C1]	j73-32	
+6.3.3-C2.jov	6.3.3/C2	[constraint 6.3.3/C2]	j73-32	
+6.3.4-C1.jov	6.3.4/C1	[constraint 6.3.4/C1]	j73-32	
+6.3.4-C2.jov	6.3.4/C2	[constraint 6.3.4/C2]	j73-32	
+6.3.5-C1.jov	6.3.5/C1	[constraint 6.3.5/C1]	j73-32	

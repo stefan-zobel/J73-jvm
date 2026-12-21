@@ -1,0 +1,43 @@
+START !COMPOOL ('J73IO');
+PROGRAM COLLAPSIBLE;
+BEGIN
+  "Collapses runs of equal characters to one character. A J73 string has a fixed length of at
+   least one character (2.1.1.5), so each example is a string with a count of its characters;
+   the empty example has the count 0."
+  TABLE EXAMPLES (1:5) C 72 =
+    ' ',
+    '"If I were two-faced, would I be wearing this one?" --- Abraham Lincoln ',
+    '..1111111111111111111111111111111111111111111111111111111111111117777888',
+    'I never give ''em hell, I just tell the truth, and they think it''s hell. ',
+    '                                                    --- Harry S Truman  ';
+  TABLE SIZES (1:5) S 15 = 0, 72, 72, 72, 72;
+  ITEM COLLAPSED C 72;
+  ITEM CSIZE S 15;
+
+  FOR E : 1 BY 1 WHILE E <= 5;
+    BEGIN
+    BRACKETS(EXAMPLES(E), SIZES(E));
+    CSIZE = 0;
+    FOR K : 0 BY 1 WHILE K < SIZES(E);
+      IF K = 0 OR BYTE(EXAMPLES(E), K, 1) <> BYTE(EXAMPLES(E), K - 1, 1);
+        BEGIN
+        BYTE(COLLAPSED, CSIZE, 1) = BYTE(EXAMPLES(E), K, 1);
+        CSIZE = CSIZE + 1;
+        END
+    BRACKETS(COLLAPSED, CSIZE);
+    ENDREC(SYSOUT);
+    END
+
+  PROC BRACKETS(TEXT, SIZE);
+  BEGIN
+    ITEM TEXT C 72;
+    ITEM SIZE S 15;
+    PUTI(SYSOUT, SIZE, 0);
+    PUTA(SYSOUT, ' <<<', 4);
+    IF SIZE > 0;
+      PUTA(SYSOUT, TEXT, SIZE);
+    PUTA(SYSOUT, '>>>', 3);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

@@ -1,0 +1,12 @@
+(1) Is orange < violet? y
+(2) Is red < orange? y
+(3) Is green < orange? n
+(4) Is indigo < green? n
+(5) Is blue < indigo? y
+(6) Is blue < green? n
+(7) Is yellow < indigo? y
+(8) Is yellow < blue? y
+(9) Is yellow < green? y
+(10) Is yellow < orange? n
+(11) Is violet < indigo? n
+[red orange yellow green blue indigo violet]

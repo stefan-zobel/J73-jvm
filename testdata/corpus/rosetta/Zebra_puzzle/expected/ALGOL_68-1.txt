@@ -1,0 +1,7 @@
+1 norwegian, cats, yellow, water, dunhill
+2 dane, horse, blue, tea, blend
+3 english, birds, red, milk, pall mall
+4 german, ZEBRA, green, coffee, prince
+5 swede, dog, white, beer, blue master
+
+solutions: 1

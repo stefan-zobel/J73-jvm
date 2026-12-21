@@ -1,0 +1,101 @@
+START !COMPOOL ('J73IO'); !COMPOOL ('RINGS');
+PROGRAM MODULAR;
+BEGIN
+  "f(x) = x**100 + x + 1 on residues and on integers. J73 has no generic subroutines, so the
+   define RING expands to one function per kind of arithmetic (2.4.1); the residue operations
+   come from the procedure module MODRING.jov through the compool RINGS. Integer overflow is a
+   run-time error in J73 (5.1.1), so the integer operations check their operands first and
+   report an overflow in OVERFLOWED instead."
+  DEFINE RING(N, A, P) "PROC !N(XX) S 31;
+                                 BEGIN
+                                 ITEM XX S 31;
+                                 !N = !A(!A(!P(XX, 100), XX), !P(XX, 0));
+                                 END";
+  CONSTANT ITEM LARGEST S 31 = MAXINT(31);
+  ITEM OVERFLOWED B 1;
+  TABLE TESTS (1:4);
+    BEGIN
+    ITEM RESIDUE S 31;
+    ITEM BASE S 31;
+    END
+  TABLE VALUES (1:4) S 31 = 0, 1, -1, 10;
+  ITEM VALUE S 31;
+
+  RESIDUE(1) = 10;
+  BASE(1) = 13;
+  RESIDUE(2) = 2;
+  BASE(2) = 7;
+  RESIDUE(3) = 3;
+  BASE(3) = 1000;
+  RESIDUE(4) = 12345;
+  BASE(4) = 32749;
+  PUTA(SYSOUT, 'f(x) = x^100 + x + 1', 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'On modular integers:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    MODULUS = BASE(I);
+    PUTA(SYSOUT, 'f(', 2);
+    SHOWMOD(RESIDUE(I) MOD MODULUS);
+    PUTA(SYSOUT, ') = ', 4);
+    SHOWMOD(FMOD(RESIDUE(I) MOD MODULUS));
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The same function on int:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    OVERFLOWED = FALSE;
+    PUTA(SYSOUT, 'f(', 2);
+    PUTI(SYSOUT, VALUES(I), 0);
+    PUTA(SYSOUT, ') = ', 4);
+    VALUE = FINT(VALUES(I));
+    IF OVERFLOWED;
+      PUTA(SYSOUT, 'overflow', 0);
+    ELSE
+      PUTI(SYSOUT, VALUE, 0);
+    ENDREC(SYSOUT);
+    END
+
+  RING(FMOD, MODADD, MODPOW)
+  RING(FINT, INTADD, INTPOW)
+
+  PROC SHOWMOD(RESIDUE);
+  BEGIN
+    ITEM RESIDUE S 31;
+    PUTA(SYSOUT, 'ModInt(', 7);
+    PUTI(SYSOUT, RESIDUE, 0);
+    PUTA(SYSOUT, ', ', 2);
+    PUTI(SYSOUT, MODULUS, 0);
+    PUTA(SYSOUT, ')', 1);
+  END
+
+  PROC INTADD(AA, BB) S 31;
+  BEGIN
+    ITEM AA S 31;
+    ITEM BB S 31;
+    INTADD = 0;
+    IF OVERFLOWED OR (BB > 0 AND AA > LARGEST - BB) OR (BB < 0 AND AA < -LARGEST - BB);
+      OVERFLOWED = TRUE;
+    ELSE
+      INTADD = AA + BB;
+  END
+
+  PROC INTPOW(AA, EXPONENT) S 31;
+  BEGIN
+    ITEM AA S 31;
+    ITEM EXPONENT S 31;
+    ITEM RESULT S 31;
+    RESULT = 1;
+    FOR K : 1 BY 1 WHILE K <= EXPONENT AND (NOT OVERFLOWED);
+      IF AA <> 0 AND ABS(RESULT) > LARGEST / ABS(AA);
+        OVERFLOWED = TRUE;
+      ELSE
+        RESULT = RESULT * AA;
+    INTPOW = RESULT;
+  END
+END
+TERM

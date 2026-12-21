@@ -1,0 +1,5 @@
+Topologically sorted order:
+[std, ieee, dware, dw02, dw05, dw06, dw07, gtech, dw01, dw04, ramlib, std_cell_lib, synopsys, des_system_lib, dw03]
+
+Following the addition of dw04 to the dependencies of dw01:
+Graph has cycles

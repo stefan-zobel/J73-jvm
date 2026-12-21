@@ -1,0 +1,8 @@
+New stack empty? true
+Pushed stack empty? false
+Popped single entry: There can be only one
+Popped entry should be second: Second
+Exception in thread "main" java.util.EmptyStackException
+	at java.util.Stack.peek(Stack.java:85)
+	at java.util.Stack.pop(Stack.java:67)
+	at StackTest.main(StackTest.java:21)

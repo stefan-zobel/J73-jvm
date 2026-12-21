@@ -1,0 +1,5 @@
+Phrase given: One bicycle at the park
+Number of occurences of the letter a: 2
+Number of occurences of the letter b: 1
+Number of occurences of the letter c: 2
+Conclusion is: false

@@ -1,0 +1,2 @@
+Heronian triangles
+https://rosettacode.org/wiki/Heronian_triangles

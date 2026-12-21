@@ -1,0 +1,72 @@
+START !COMPOOL ('J73IO');
+PROGRAM LCP;
+BEGIN
+  "The strings of all tests in one table; test T has COUNT(T) strings from FIRSTS(T) on.
+   A string ends at its first blank, so the empty string is all blanks."
+  TABLE STRS (1:16) C 12 = 'interspecies', 'interstellar', 'interstate',
+                           'throne', 'throne',
+                           'throne', 'dungeon',
+                           'throne', ' ', 'dungeon',
+                           'cheese',
+                           ' ',
+                           'prefix', 'suffix',
+                           'foo', 'foobar';
+  TABLE FIRSTS (1:9) S 15 = 1, 4, 6, 8, 11, 12, 13, 13, 15;
+  TABLE COUNT (1:9) S 15 = 3, 2, 2, 3, 1, 1, 0, 2, 2;
+  ITEM NN S 15;
+  FOR T : 1 BY 1 WHILE T <= 9;
+    BEGIN
+    NN = LCP(FIRSTS(T), COUNT(T));
+    PUTA(SYSOUT, '"', 1);
+    IF NN > 0;
+      PUTA(SYSOUT, STRS(FIRSTS(T)), NN);
+    PUTA(SYSOUT, '"', 1);
+    ENDREC(SYSOUT);
+    END
+
+  "The number of characters of SS before its first blank"
+  PROC LENGTH (SS) S 15;
+    BEGIN
+    ITEM SS C 12;
+    ITEM NN S 15;
+    NN = 0;
+    WHILE NN < 12;
+      BEGIN
+      IF BYTE(SS, NN, 1) = ' ';
+        EXIT;
+      NN = NN + 1;
+      END
+    LENGTH = NN;
+    END
+
+  "The length of the longest common prefix of the strings STRS(FIRST) .. STRS(FIRST + CNT - 1);
+   the prefix itself is the start of the first string"
+  PROC LCP (FIRSTIX, CNT) S 15;
+    BEGIN
+    ITEM FIRSTIX S 15;
+    ITEM CNT S 15;
+    ITEM PFX S 15;
+    ITEM NOMATCH S 15;
+    LCP = 0;
+    IF CNT = 0;
+      RETURN;
+    PFX = LENGTH(STRS(FIRSTIX));
+    FOR I : FIRSTIX BY 1 WHILE I <= FIRSTIX + CNT - 1;
+      BEGIN
+      IF PFX = 0;
+        RETURN;
+      IF LENGTH(STRS(I)) < PFX;
+        PFX = LENGTH(STRS(I));
+      NOMATCH = 0;
+      WHILE NOMATCH < PFX;
+        BEGIN
+        IF BYTE(STRS(I), NOMATCH, 1) <> BYTE(STRS(FIRSTIX), NOMATCH, 1);
+          EXIT;
+        NOMATCH = NOMATCH + 1;
+        END
+      PFX = NOMATCH;
+      END
+    LCP = PFX;
+    END
+END
+TERM

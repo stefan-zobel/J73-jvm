@@ -1,0 +1,13 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRINGPREPEND;
+BEGIN
+  "Prepends to a string: the old text moves one place right, as the substring after the new
+   first character (6.1), and the new character takes the first place. The output has no
+   record end."
+  ITEM STR C 9 = '12345678';
+
+  BYTE(STR, 1, 8) = BYTE(STR, 0, 8);
+  BYTE(STR, 0, 1) = '0';
+  PUTA(SYSOUT, STR, 9);
+END
+TERM

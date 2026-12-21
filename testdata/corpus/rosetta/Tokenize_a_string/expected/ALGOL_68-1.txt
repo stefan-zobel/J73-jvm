@@ -1,0 +1,2 @@
+ John Lennon.Paul McCartney.George Harrison.Ringo Starr.
+ John.Lennon..Paul.McCartney..George.Harrison..Ringo.Starr.

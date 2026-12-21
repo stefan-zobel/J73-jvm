@@ -1,0 +1,558 @@
+# Rosetta Code tasks with an ALGOL 68 solution that runs with ga68, a68j and Algol 68 Genie
+# (tests/rosetta/passing.txt of a68j) and that have no J73 golden program yet.
+# The expected output is the stdout of a68j 1.0.0 (identical to ga68 for every listed program).
+# clu: clu-golden or clu-sol if a CLU oracle exists as well (see clu-triage*.tsv), - otherwise.
+# class: tiny, plain, struct (pointers, unions, procedure values, flexible rows), real (uses REAL),
+#   realfmt (prints REAL in floating-point form), multi (more than 19 digits), slow (over 10 s),
+#   input (reads stdin or files), rand (random numbers), empty (no output), demo (shows a language
+#   feature of ALGOL 68 with no J73 counterpart worth testing).
+# targets: J73 constructs that a J73 version of the task would exercise naturally.
+# j73: ported, later or blocked once a port has been attempted.
+name	task	clu	class	src_lines	out_lines	a68_ms	targets	j73
+100-prisoners	100-prisoners	-	rand	62	2	519		
+4-rings-or-4-squares-puzzle	4-rings-or-4-squares-puzzle	-	plain	79	18	412		ported
+abbreviations-easy	Abbreviations-easy	-	struct	88	4	423		
+abbreviations-simple	Abbreviations-simple	-	struct	126	2	432		
+abelian-sandpile-model	Abelian-sandpile-model	-	plain	93	36	446		ported
+abundant-odd-numbers	Abundant-odd-numbers	clu-golden	real	60	30	605		
+address-of-a-variable-1	Address-of-a-variable	-	struct	5	1	348	LOC BYREF	ported
+air-mass	Air-mass	-	real	43	21	465		
+amicable-pairs	Amicable-pairs	clu-golden	plain	19	8	427		
+anadromes	Anadromes	-	input	92	7	534		
+anaprimes	Anaprimes	clu-sol	real	108	6	746		
+angle-difference-between-two-bearings	Angle-difference-between-two-bearings	-	real	34	15	461		ported: oracle is the page output; the a68j run differs in the last four lines (single-precision floats)
+angles-geometric-normalization-and-conversion	Angles-geometric-normalization-and-conversion	-	real	54	60	659		ported
+anti-primes	Anti-primes	clu-golden	struct	24	1	497		
+append-numbers-at-same-position-in-strings	Append-numbers-at-same-position-in-strings	clu-golden	plain	17	1	455		
+apply-a-digital-filter-direct-form-ii-transposed-	Apply-a-digital-filter-direct-form-II-transposed-	-	real	37	4	559		
+approximate-equality	Approximate-equality	-	realfmt	20	8	440		
+archimedean-spiral	Archimedean-spiral	-	real	37	38	470		
+arithmetic-derivative-2	Arithmetic-derivative	clu-golden	plain	13	20	408		
+arithmetic-geometric-mean	Arithmetic-geometric-mean	-	multi	24	7	457		
+array-concatenation	Array-concatenation	-	struct	24	3	404		ported
+array-length	Array-length	-	tiny	4	1	378	NENT BYTESIZE	ported
+arrays	Arrays	-	struct	20	6	402	LIKE NENT	ported
+associative-array-iteration	Associative-array-Iteration	-	struct	145	4	465		
+averages-arithmetic-mean	Averages-Arithmetic-mean	-	realfmt	13	1	401		
+averages-median	Averages-Median	-	rand	59	5	522		
+averages-root-mean-square	Averages-Root-mean-square	-	realfmt	25	2	424		ported: oracle is the Ada output of the page; the ALGOL 68 output is in floating-point form
+b-spline	B-spline	-	real	144	62	578		
+babbage-problem	Babbage-problem	-	real	29	1	388		ported
+bacon-cipher	Bacon-cipher	-	plain	105	10	467	CASE DEFAULT FALLTHRU	ported
+balanced-brackets	Balanced-brackets	-	rand	61	25	423		
+berlekamp-massey-algorithm	Berlekamp-Massey-algorithm	clu-sol	struct	170	1	474		
+bernoullis-triangle	Bernoullis-triangle	-	struct	30	15	427		
+bernstein-basis-polynomials	Bernstein-basis-polynomials	clu-sol	real	138	22	525		
+best-shuffle	Best-shuffle	-	plain	32	6	433		ported
+bin-given-limits	Bin-given-limits	clu-golden	plain	74	21	487		
+binary-coded-decimal	Binary-coded-decimal	-	struct	115	24	494	REP OVERLAY BIT	ported
+bioinformatics-base-count	Bioinformatics-Base-count	-	plain	114	21	477		ported
+bitwise-io	Bitwise-IO	clu-sol	multi	105	14	502		
+bitwise-operations-2	Bitwise-operations	-	tiny	11	2	409		ported
+blum-integer	Blum-integer	-	plain	89	16	950		
+call-an-object-method	Call-an-object-method	-	demo	23	1	393		
+calmosoft-primes-1	CalmoSoft-primes	-	plain	59	2	446		
+camel-case-and-snake-case	Camel-case-and-snake-case	-	plain	115	27	492		blocked: the data contains a non-ASCII character
+cantor-set	Cantor-set	clu-golden	plain	28	5	403		
+carmichael-3-strong-pseudoprimes	Carmichael-3-strong-pseudoprimes	-	real	41	69	464		
+cartesian-product-of-two-or-more-lists	Cartesian-product-of-two-or-more-lists	-	input	106	7	502		
+case-sensitivity-of-identifiers-1	Case-sensitivity-of-identifiers	-	demo	11	1	409		
+casting-out-nines	Casting-out-nines	-	plain	20	3	416		ported
+catalan-numbers-pascals-triangle	Catalan-numbers-Pascals-triangle	-	tiny	11	1	405		ported
+centre-and-radius-of-a-circle-passing-through-3-points-in-a-plane	Centre-and-radius-of-a-circle-passing-through-3-points-in-a-plane	-	real	43	1	435		
+centroid-of-a-set-of-n-dimensional-points	Centroid-of-a-set-of-N-dimensional-points	-	real	52	5	461		
+check-if-a-polygon-overlaps-with-a-rectangle	Check-if-a-polygon-overlaps-with-a-rectangle	-	real	122	6	501		
+check-if-two-polygons-overlap	Check-if-two-polygons-overlap	-	real	108	7	500		
+chemical-calculator	Chemical-calculator	-	real	149	8	525		
+chinese-remainder-theorem	Chinese-remainder-theorem	-	plain	36	1	433		ported
+chinese-zodiac	Chinese-zodiac	-	plain	24	9	436	STATUS NEXT CASE	ported
+chowla-numbers	Chowla-numbers	clu-golden	plain	51	49	1717		
+circles-of-given-radius-through-two-points	Circles-of-given-radius-through-two-points	-	real	103	5	487		
+circular-primes	Circular-primes	clu-sol	real	67	1	492		
+classes	Classes	-	demo	72	2	458		
+code-golf-1	Code-Golf	-	demo	2	1	367		
+code-golf-2	Code-Golf	-	demo	2	1	396		
+collections	Collections	-	empty	22	0	377		
+colorful-numbers	Colorful-numbers	clu-sol	plain	78	18	4950		
+comma-quibbling	Comma-quibbling	clu-golden	plain	73	4	395		
+commatizing-numbers	Commatizing-numbers	-	real	99	14	459		
+common-list-elements	Common-list-elements	clu-golden	struct	52	1	429		
+compare-a-list-of-strings	Compare-a-list-of-strings	-	plain	37	15	412		
+compare-length-of-two-strings	Compare-length-of-two-strings	-	plain	13	2	374		ported
+composite-numbers-k-with-no-single-digit-factors-whose-factors-are-all-substrings-of-k	Composite-numbers-k-with-no-single-digit-factors-whose-factors-are-all-substrings-of-k	clu-sol	slow	54	2	10780		
+concurrent-computing	Concurrent-computing	-	demo	10	3	383		
+consecutive-primes-with-ascending-or-descending-differences	Consecutive-primes-with-ascending-or-descending-differences	-	real	78	7	477		
+constrained-random-points-on-a-circle	Constrained-random-points-on-a-circle	-	rand	55	1	505		
+continued-fraction	Continued-fraction	-	realfmt	21	4	409		
+continued-fraction-arithmetic-construct-from-rational-number	Continued-fraction-Arithmetic-Construct-from-rational-number	clu-sol	real	59	23	451		
+continued-fraction-convergents	Continued-fraction-convergents	-	real	43	5	442		later: the components depend on every rounding of a correctly rounded square root, which the program would have to reproduce exactly
+convert-csv-records-to-tsv	Convert-CSV-records-to-TSV	-	plain	106	26	434		blocked: the data contains control characters, which a character literal cannot hold (8.3.4)
+convex-hull	Convex-hull	clu-sol	plain	39	1	438		
+coprime-triplets	Coprime-triplets	-	plain	55	5	431		
+coprimes	Coprimes	-	plain	25	2	420		ported
+copy-a-string	Copy-a-string	-	empty	5	0	339		
+cordic	CORDIC	-	realfmt	113	16	472		
+count-how-many-vowels-and-consonants-occur-in-a-string	Count-how-many-vowels-and-consonants-occur-in-a-string	clu-golden	plain	32	6	429		
+count-in-factors	Count-in-factors	-	struct	34	22	419		
+count-in-octal	Count-in-octal	-	tiny	9	17	448		ported
+count-occurrences-of-a-substring	Count-occurrences-of-a-substring	-	plain	14	1	387		ported
+count-the-coins-0-1	Count-the-coins-0-1	-	plain	76	36	491		ported
+count-the-coins-1	Count-the-coins	-	plain	29	1	392		ported
+create-an-executable-for-a-program-in-an-interpreted-language-2	Create-an-executable-for-a-program-in-an-interpreted-language	-	demo	2	1	361		
+create-an-html-table	Create-an-HTML-table	-	real	84	74	450		
+curve-that-touches-three-points	Curve-that-touches-three-points	-	real	36	2	400		
+day-of-the-week-of-christmas-and-new-year	Day-of-the-week-of-Christmas-and-New-Year	clu-golden	plain	19	2	403		
+days-between-dates	Days-between-dates	-	plain	39	7	418		ported
+de-bruijn-sequences	De-Bruijn-sequences	clu-golden	multi	96	18	512		
+de-polignac-numbers	De-Polignac-numbers	-	real	61	8	475		
+death-star	Death-Star	-	real	80	42	484		
+decorate-sort-undecorate-idiom	Decorate-sort-undecorate-idiom	-	struct	90	1	454		
+decreasing-contiguous-subsequences	Decreasing-contiguous-subsequences	-	real	116	6	559		
+delegates	Delegates	-	struct	62	3	406	subroutine-parameter	ported
+detect-division-by-zero	Detect-division-by-zero	clu-golden	empty	22	0	416		
+determinant-and-permanent	Determinant-and-permanent	clu-sol	real	79	8	466		
+determine-if-a-string-has-all-the-same-characters	Determine-if-a-string-has-all-the-same-characters	-	plain	65	8	417		
+determine-if-a-string-has-all-unique-characters	Determine-if-a-string-has-all-unique-characters	-	plain	41	5	408		
+determine-if-a-string-is-collapsible	Determine-if-a-string-is-collapsible	clu-golden	multi	33	10	414		
+determine-if-a-string-is-squeezable	Determine-if-a-string-is-squeezable	-	multi	39	14	423		
+determine-if-two-triangles-overlap	Determine-if-two-triangles-overlap	clu-sol	real	118	7	488		
+determine-sentence-type	Determine-sentence-type	clu-golden	plain	39	1	396		
+dice-game-probabilities	Dice-game-probabilities	-	rand	39	16	413		
+digital-root-multiplicative-digital-root	Digital-root-Multiplicative-digital-root	clu-golden	plain	71	16	442		
+dinesmans-multiple-dwelling-problem	Dinesmans-multiple-dwelling-problem	-	struct	60	5	430		
+disarium-numbers	Disarium-numbers	clu-golden	plain	37	1	476		
+display-a-linear-combination	Display-a-linear-combination	-	plain	48	10	409		
+display-an-outline-as-a-nested-table-1	Display-an-outline-as-a-nested-table	clu-sol	input	136	47	477		
+distinct-power-numbers	Distinct-power-numbers	-	plain	38	1	410		
+distribution-of-0-digits-in-factorial-series	Distribution-of-0-digits-in-factorial-series	-	real	61	9	5582		
+diversity-prediction-theorem	Diversity-prediction-theorem	-	real	57	6	435		
+dividuus-numbers	Dividuus-numbers	-	plain	60	8	575		
+doomsday-rule	Doomsday-rule	-	plain	48	8	400	STATUS CASE DEFAULT	ported
+draw-a-cuboid	Draw-a-cuboid	-	plain	55	28	410		ported
+dutch-national-flag-problem	Dutch-national-flag-problem	-	rand	78	6	422		
+eban-numbers	Eban-numbers	-	plain	64	23	438		ported
+egyptian-division	Egyptian-division	-	struct	40	1	397		
+elementary-cellular-automaton	Elementary-cellular-automaton	clu-sol	plain	47	36	412		
+elementary-cellular-automaton-random-number-generator	Elementary-cellular-automaton-Random-number-generator	-	rand	48	1	419		
+elliptic-curve-arithmetic	Elliptic-curve-arithmetic	-	real	76	7	438		
+empty-program-1	Empty-program	-	empty	2	0	326		
+empty-program-2	Empty-program	-	empty	2	0	329		
+empty-string	Empty-string	-	tiny	10	2	368		blocked: J73 strings have a fixed length of at least one character (2.1.1.5), so there is no empty string to assign or compare
+enforced-immutability	Enforced-immutability	-	empty	5	0	345		
+entropy-narcissist	Entropy-Narcissist	-	input	59	1	415		
+enumerations-1	Enumerations	-	plain	14	1	378	STATUS FIRST LAST NEXT	ported
+environment-variables	Environment-variables	-	demo	2	1	356		
+equilibrium-index	Equilibrium-index	-	struct	23	1	391		ported
+esthetic-numbers	Esthetic-numbers	clu-sol	struct	98	53	476		
+euclidean-rhythm	Euclidean-rhythm	-	plain	44	2	399		
+euler-method	Euler-method	-	real	23	11	410		ported
+evaluate-binomial-coefficients	Evaluate-binomial-coefficients	-	plain	20	1	383		ported
+even-numbers-which-cannot-be-expressed-as-the-sum-of-two-twin-primes	Even-numbers-which-cannot-be-expressed-as-the-sum-of-two-twin-primes	-	real	54	14	531		
+evolutionary-algorithm	Evolutionary-algorithm	-	rand	62	143	511		
+exactly-three-adjacent-3-in-lists	Exactly-three-adjacent-3-in-lists	clu-golden	plain	34	8	430		
+exceptions-catch-an-exception-thrown-in-a-nested-call	Exceptions-Catch-an-exception-thrown-in-a-nested-call	-	struct	47	1	414	ABORT LABEL	ported
+execute-brain--3	Execute-Brain-	clu-golden	plain	84	1	428		
+exponentiation-operator-1	Exponentiation-operator	-	demo	52	4	433		
+exponentiation-operator-2	Exponentiation-operator	-	demo	43	4	430		
+exponentiation-with-infix-operators-in-or-operating-on-the-base	Exponentiation-with-infix-operators-in-or-operating-on-the-base	-	demo	14	4	407		
+extend-your-language	Extend-your-language	-	plain	13	1	382	DEFINE	ported
+extra-primes	Extra-primes	-	plain	43	3	409		
+extract-file-extension	Extract-file-extension	clu-golden	plain	46	6	398		
+factorions	Factorions	-	plain	22	8	576		later: six million numbers with digit loops are far too slow for the interpreter
+factorize-string-into-lyndon-words	Factorize-string-into-Lyndon-words	-	multi	48	10	420		
+fairshare-between-two-and-more	Fairshare-between-two-and-more	-	plain	29	4	396		
+farey-sequence	Farey-sequence	-	plain	39	21	432		ported
+fasta-format	FASTA-format	-	empty	22	1	387		
+feigenbaum-constant-calculation	Feigenbaum-constant-calculation	-	real	30	14	405		
+fibonacci-n-step-number-sequences	Fibonacci-n-step-number-sequences	clu-golden	plain	29	4	413		
+fibonacci-word	Fibonacci-word	clu-golden	real	81	38	414		
+filter	Filter	-	struct	20	2	400	subroutine-parameter	ported
+find-common-directory-path	Find-common-directory-path	-	plain	52	1	411		ported
+find-first-missing-positive	Find-first-missing-positive	clu-golden	plain	32	1	401		
+find-if-a-point-is-within-a-triangle	Find-if-a-point-is-within-a-triangle	-	real	75	7	457		
+find-minimum-number-of-coins-that-make-a-given-value	Find-minimum-number-of-coins-that-make-a-given-value	-	plain	21	11	400		ported
+find-prime-n-such-that-reversed-n-is-also-prime	Find-prime-n-such-that-reversed-n-is-also-prime	clu-golden	real	29	5	422		
+find-prime-numbers-of-the-form-n-n-n+2	Find-prime-numbers-of-the-form-n-n-n+2	clu-golden	real	16	19	382		
+find-square-difference	Find-square-difference	-	plain	15	3	377		ported
+find-the-intersection-of-two-lines	Find-the-intersection-of-two-lines	-	real	28	1	403		ported
+find-the-last-sunday-of-each-month	Find-the-last-Sunday-of-each-month	-	plain	51	12	419		ported
+find-the-missing-permutation	Find-the-missing-permutation	-	struct	22	1	380		ported
+first-class-functions-use-numbers-analogously	First-class-functions-Use-numbers-analogously	-	realfmt	19	3	398		
+five-weekends	Five-weekends	-	plain	48	13	438		ported
+flow-control-structures-1	Flow-control-structures	-	rand	13	1	389		
+flow-control-structures-2	Flow-control-structures	-	rand	9	1	386		
+flow-control-structures-3	Flow-control-structures	-	rand	19	1	387		
+floyd-warshall-algorithm	Floyd-Warshall-algorithm	-	real	76	13	462		
+forbidden-numbers	Forbidden-numbers	clu-golden	plain	36	11	576		
+formatted-numeric-output-1	Formatted-numeric-output	-	realfmt	18	14	428		
+formatted-numeric-output-2	Formatted-numeric-output	-	realfmt	56	14	460		
+forward-difference	Forward-difference	-	real	18	10	448		ported
+four-sides-of-square	Four-sides-of-square	-	plain	15	14	387		ported
+frobenius-numbers	Frobenius-numbers	-	real	30	1	424		ported
+function-prototype	Function-prototype	-	empty	30	0	367		
+gapful-numbers	Gapful-numbers	-	plain	40	6	416		ported
+gauss-jordan-matrix-inversion	Gauss-Jordan-matrix-inversion	clu-sol	real	59	15	448		
+gaussian-elimination-4	Gaussian-elimination	-	empty	9	0	342		
+generic-swap	Generic-swap	-	struct	9	1	383	BYREF BYRES	ported
+giuga-numbers	Giuga-numbers	-	plain	29	1	448		
+golden-ratio-convergence	Golden-ratio-Convergence	-	real	13	2	384		ported
+gray-code	Gray-code	-	plain	13	32	452	XOR SHIFTR	ported
+greatest-common-divisor	Greatest-common-divisor	-	plain	25	10	399		ported
+greatest-prime-dividing-the-n-th-cubefree-number	Greatest-prime-dividing-the-n-th-cubefree-number	clu-sol	plain	42	4	433		
+greatest-subsequential-sum	Greatest-subsequential-sum	-	plain	23	1	392		ported
+harmonic-series	Harmonic-series	-	real	31	30	439		ported
+harriss-spiral	Harriss-Spiral	-	real	92	2586	664		
+harshad-or-niven-series	Harshad-or-Niven-series	clu-golden	plain	14	1	434		
+haversine-formula	Haversine-formula	-	real	19	1	460		later: J73 has no trigonometric functions; the program would need series for sine, cosine and arc sine
+hello-world-newbie	Hello-world-Newbie	-	tiny	4	1	380		ported
+hello-world-newline-omission	Hello-world-Newline-omission	-	tiny	4	1	357		ported
+here-document	Here-document	-	demo	15	9	387		
+heronian-triangles	Heronian-triangles	clu-sol	real	82	23	593		
+hilbert-curve	Hilbert-curve	-	plain	51	32	454		blocked: the output uses non-ASCII box-drawing characters, and J73IO writes ASCII
+honaker-primes	Honaker-primes	clu-golden	real	55	12	679		
+horners-rule-for-polynomial-evaluation	Horners-rule-for-polynomial-evaluation	-	realfmt	13	1	387		
+humble-numbers	Humble-numbers	-	plain	46	7	441		ported
+idoneal-numbers	Idoneal-numbers	clu-golden	plain	24	5	401		
+inconsummate-numbers-in-base-10	Inconsummate-numbers-in-base-10	-	plain	69	9	691		
+increasing-gaps-between-consecutive-niven-numbers	Increasing-gaps-between-consecutive-Niven-numbers	-	plain	61	29	3424		
+increment-a-numerical-string	Increment-a-numerical-string	-	input	6	1	369		
+input-loop-1	Input-loop	-	empty	12	0	375		
+integer-overflow-1	Integer-overflow	-	tiny	5	1	355	BITSIZE	ported
+intersecting-number-wheels	Intersecting-number-wheels	clu-sol	struct	57	20	445		
+introspection-1	Introspection	-	realfmt	7	4	374		
+introspection-3	Introspection	-	demo	7	1	396		
+introspection-4	Introspection	-	tiny	5	2	373	BITSIZE BYTESIZE WORDSIZE	ported
+inventory-sequence	Inventory-sequence	clu-golden	plain	31	20	431		
+inverted-syntax	Inverted-syntax	-	demo	30	3	398		
+iterated-digits-squaring	Iterated-digits-squaring	clu-sol	plain	43	1	2128		
+jaccard-index	Jaccard-index	-	real	47	7	436		
+jacobi-symbol	Jacobi-symbol	-	plain	32	18	415		ported
+jaro-similarity	Jaro-similarity	clu-golden	real	28	3	404		
+jensens-device	Jensens-Device	-	realfmt	17	1	371		
+jewels-and-stones	Jewels-and-stones	clu-golden	plain	36	4	409		
+jordan-p-lya-numbers	Jordan-P-lya-numbers	clu-sol	plain	42	2	499		
+josephus-problem	Josephus-problem	-	plain	13	1	414		ported
+julia-set-1	Julia-set	-	input	34	22	441		
+julia-set-2	Julia-set	-	real	14	41	451		
+kahan-summation	Kahan-summation	-	realfmt	133	2	454		
+klarner-rado-sequence	Klarner-Rado-sequence	-	plain	44	9	727		
+knapsack-problem-continuous	Knapsack-problem-Continuous	-	real	24	5	416		ported
+knuth-shuffle	Knuth-shuffle	-	rand	20	1	392		
+kronecker-product-based-fractals	Kronecker-product-based-fractals	-	struct	52	166	542		
+largest-five-adjacent-number	Largest-five-adjacent-number	-	rand	22	2	400		
+largest-int-from-concatenated-ints	Largest-int-from-concatenated-ints	-	plain	44	2	426		ported
+largest-product-in-a-grid	Largest-product-in-a-grid	-	plain	41	1	460		ported
+largest-proper-divisor-of-n	Largest-proper-divisor-of-n	-	tiny	11	10	392		ported
+last-friday-of-each-month	Last-Friday-of-each-month	-	plain	53	12	429		ported
+last-list-item-2	Last-list-item	-	plain	33	9	434		
+law-of-cosines---triples	Law-of-cosines---triples	-	plain	49	23	438		
+lempel-ziv-complexity	Lempel-Ziv-complexity	-	multi	89	21	471		
+length-of-an-arc-between-two-angles	Length-of-an-arc-between-two-angles	-	real	14	1	397		ported
+leonardo-numbers	Leonardo-numbers	-	plain	43	6	421		ported
+linear-congruential-generator	Linear-congruential-generator	-	struct	80	21	454	STATIC	ported
+literals-floating-point	Literals-Floating-point	-	empty	25	0	353		
+literals-string-8	Literals-String	-	empty	3	0	366		
+logistic-curve-fitting-in-epidemiology	Logistic-curve-fitting-in-epidemiology	-	real	62	1	444		
+long-stairs	Long-stairs	-	plain	29	12	852		
+long-year	Long-year	clu-golden	plain	25	1	395		
+longest-common-subsequence	Longest-common-subsequence	-	plain	17	2	747		ported
+longest-common-substring	Longest-common-substring	-	plain	35	1	401		ported
+longest-common-suffix	Longest-common-suffix	-	plain	65	9	446		
+longest-palindromic-substrings	Longest-palindromic-substrings	-	plain	78	10	447		ported
+longest-string-challenge-2	Longest-string-challenge	-	empty	80	0	444		
+loop-over-multiple-arrays-simultaneously	Loop-over-multiple-arrays-simultaneously	-	struct	6	3	420	PARALLEL	ported
+loops-break	Loops-Break	-	rand	12	16	391		
+loops-continue	Loops-Continue	-	tiny	10	2	377	GOTO LABEL	ported
+loops-do-while	Loops-Do-while	-	tiny	6	1	371		ported
+loops-downward-for-1	Loops-Downward-for	-	tiny	4	11	371		ported
+loops-n-plus-one-half-1	Loops-N-plus-one-half	-	tiny	7	1	383		
+loops-n-plus-one-half-2	Loops-N-plus-one-half	-	tiny	8	1	380		
+loops-n-plus-one-half-3	Loops-N-plus-one-half	-	tiny	8	1	380		ported
+loops-nested	Loops-Nested	-	rand	20	2	409		
+loops-with-multiple-ranges	Loops-With-multiple-ranges	-	plain	30	2	416		
+loops-wrong-ranges	Loops-Wrong-ranges	-	plain	32	9	432		
+lu-decomposition	LU-decomposition	-	real	107	39	513		
+lunar-arithmetic	Lunar-arithmetic	-	struct	132	17	534		
+m-bius-function	M-bius-function	-	plain	28	11	489		blocked: the output contains a non-ASCII character
+magic-squares-of-doubly-even-order	Magic-squares-of-doubly-even-order	-	plain	50	24	464		ported
+man-or-boy-test	Man-or-boy-test	-	tiny	9	1	414	REC subroutine-parameter	ported
+map-range	Map-range	-	real	9	11	397		ported
+matrix-transposition	Matrix-transposition	-	real	24	5	443		ported
+maximum-difference-between-adjacent-elements-of-list	Maximum-difference-between-adjacent-elements-of-list	-	realfmt	57	11	465		
+maximum-triangle-path-sum	Maximum-triangle-path-sum	-	struct	40	1	478		
+mayan-numerals	Mayan-numerals	clu-golden	plain	67	42	474		
+mcnuggets-problem	McNuggets-problem	clu-golden	plain	23	1	406		
+memory-layout-of-a-data-structure	Memory-layout-of-a-data-structure	-	plain	19	2	391	OVERLAY POS BITSIZE BLOCK	ported
+mertens-function	Mertens-function	clu-golden	plain	33	14	439		
+metaprogramming	Metaprogramming	-	demo	109	8	457		
+minimum-multiple-of-m-where-digital-sum-equals-m	Minimum-multiple-of-m-where-digital-sum-equals-m	clu-golden	plain	26	7	678		
+minimum-number-of-cells-after-before-above-and-below-nxn-squares	Minimum-number-of-cells-after-before-above-and-below-NxN-squares	clu-golden	plain	32	53	431		
+modified-random-distribution	Modified-random-distribution	-	rand	38	23	494		
+modular-inverse	Modular-inverse	clu-golden	plain	36	1	450		
+monads-maybe-monad	Monads-Maybe-monad	-	realfmt	104	3	479		
+monte-carlo-methods	Monte-Carlo-methods	-	rand	16	5	790		
+monty-hall-problem	Monty-Hall-problem	-	rand	49	3	482		
+mosaic-matrix	Mosaic-matrix	-	plain	18	22	405		ported
+mosers-circle-problem	Mosers-circle-problem	-	struct	83	16	533		
+most-frequent-k-chars-distance	Most-frequent-k-chars-distance	-	plain	88	20	552		
+move-to-front-algorithm	Move-to-front-algorithm	clu-golden	plain	101	3	458		
+multi-dimensional-array-8	Multi-dimensional-array	-	empty	25	0	430		
+multiplication-tables	Multiplication-tables	-	plain	18	16	491		ported
+multisplit	Multisplit	-	plain	64	5	463		ported
+munchausen-numbers-1	Munchausen-numbers	clu-golden	plain	37	2	423		
+n-body-problem	N-body-problem	-	input	119	1	616		
+n-grams	N-grams	clu-golden	plain	49	41	490		
+narcissistic-decimal-number	Narcissistic-decimal-number	clu-sol	plain	55	1	721		
+native-shebang	Native-shebang	-	empty	5	0	392		
+nested-function	Nested-function	-	tiny	12	3	400	STATIC REC	ported
+non-continuous-subsequences-1	Non-continuous-subsequences	-	struct	34	16	429		
+non-continuous-subsequences-2	Non-continuous-subsequences	-	struct	43	16	547		
+non-decimal-radices-convert-1	Non-decimal-radices-Convert	-	tiny	11	2	451		ported
+non-decimal-radices-convert-2	Non-decimal-radices-Convert	-	plain	32	9	462		
+non-decimal-radices-input	Non-decimal-radices-Input	-	struct	19	4	461		ported
+non-decimal-radices-output	Non-decimal-radices-Output	-	tiny	6	33	444		ported
+non-transitive-dice	Non-transitive-dice	clu-sol	struct	86	9	497		
+null-object	Null-object	-	demo	15	6	407		
+number-names-1	Number-names	clu-sol	input	37	1	469		
+numbers-divisible-by-their-individual-digits-but-not-by-the-product-of-their-digits	Numbers-divisible-by-their-individual-digits-but-not-by-the-product-of-their-digits	clu-golden	plain	26	3	428		
+numbers-in-base-10-that-are-palindromic-in-bases-2-4-and-16	Numbers-in-base-10-that-are-palindromic-in-bases-2-4-and-16	-	plain	55	1	471		
+numbers-in-base-16-representation-that-cannot-be-written-with-decimal-digits	Numbers-in-base-16-representation-that-cannot-be-written-with-decimal-digits	clu-golden	plain	18	4	424		
+numbers-k-such-that-the-last-letter-of-k-is-the-same-as-the-first-letter-of-k+1	Numbers-k-such-that-the-last-letter-of-k-is-the-same-as-the-first-letter-of-k+1	clu-sol	plain	67	58	753		
+numbers-k-whose-divisor-sum-is-equal-to-the-divisor-sum-of-k-+-1	Numbers-k-whose-divisor-sum-is-equal-to-the-divisor-sum-of-k-+-1	-	plain	17	7	538		ported
+numbers-which-are-not-the-sum-of-distinct-squares	Numbers-which-are-not-the-sum-of-distinct-squares	clu-sol	real	37	3	464		
+numbers-which-are-the-cube-roots-of-the-product-of-their-proper-divisors	Numbers-which-are-the-cube-roots-of-the-product-of-their-proper-divisors	-	plain	31	8	498		
+numbers-whose-count-of-divisors-is-prime	Numbers-whose-count-of-divisors-is-prime	clu-golden	plain	23	12	531		
+numbers-with-equal-rises-and-falls	Numbers-with-equal-rises-and-falls	clu-golden	plain	38	13	1030		
+numbers-with-prime-digits-whose-sum-is-13	Numbers-with-prime-digits-whose-sum-is-13	-	plain	44	9	461		
+numbers-with-same-digit-set-in-base-10-and-base-16-1	Numbers-with-same-digit-set-in-base-10-and-base-16	-	plain	51	8	496		
+numbers-with-same-digit-set-in-base-10-and-base-16-2	Numbers-with-same-digit-set-in-base-10-and-base-16	-	plain	26	8	447		
+numeric-error-propagation	Numeric-error-propagation	-	real	71	2	479		
+numeric-separator-syntax	Numeric-separator-syntax	-	demo	6	1	402		
+nysiis	NYSIIS	-	plain	167	34	560		ported
+odd-and-square-numbers	Odd-and-square-numbers	clu-golden	plain	13	1	415		
+odd-squarefree-semiprimes	Odd-squarefree-semiprimes	-	real	42	10	488		
+ohalloran-numbers	OHalloran-numbers	-	plain	24	1	562		ported
+old-lady-swallowed-a-fly-1	Old-lady-swallowed-a-fly	clu-golden	input	31	82	752		
+old-lady-swallowed-a-fly-2	Old-lady-swallowed-a-fly	clu-golden	input	35	82	444		
+optional-parameters	Optional-parameters	-	empty	38	0	441		
+orbital-elements	Orbital-elements	-	realfmt	49	2	501		
+order-two-numerical-lists	Order-two-numerical-lists	-	plain	52	7	463		
+overloaded-operators	Overloaded-operators	-	demo	28	3	438		
+padovan-n-step-number-sequences	Padovan-n-step-number-sequences	-	plain	32	8	463		
+pandigital-prime-1	Pandigital-prime	-	real	112	2	517		
+pandigital-prime-2	Pandigital-prime	-	plain	18	2	452		ported
+particle-swarm-optimization	Particle-swarm-optimization	-	rand	157	11	694		
+partition-an-integer-x-into-n-primes	Partition-an-integer-x-into-n-primes	clu-golden	real	82	10	515		
+pascals-triangle	Pascals-triangle	-	struct	17	9	490		ported
+pentagram	Pentagram	-	real	39	4	939		
+percolation-mean-run-density	Percolation-Mean-run-density	-	rand	35	28	3674		
+perfect-shuffle	Perfect-shuffle	-	struct	54	7	949		
+perfect-totient-numbers	Perfect-totient-numbers	clu-golden	plain	40	1	1060		
+periodic-table	Periodic-table	-	plain	62	13	791		
+perlin-noise	Perlin-noise	-	real	75	1	812		
+permutation-test	Permutation-test	-	real	32	2	587		
+permutations-by-swapping	Permutations-by-swapping	clu-sol	struct	40	6	524		
+pernicious-numbers	Pernicious-numbers	clu-golden	real	43	2	633		
+pfaffian-and-hfaffian	Pfaffian-and-hfaffian	-	real	146	42	1171		
+phrase-reversals	Phrase-reversals	-	struct	51	3	468		
+pi	Pi	clu-sol	multi	47	1	522		
+pick-random-element	Pick-random-element	-	rand	17	1	425		
+pig-latin	Pig-Latin	-	input	112	25	531		
+pointers-and-references-10	Pointers-and-references	-	empty	4	0	421		
+pointers-and-references-11	Pointers-and-references	-	struct	5	1	578	BYVAL BYREF	ported
+polymorphic-copy	Polymorphic-copy	-	demo	46	9	604		
+polymorphism	Polymorphism	-	realfmt	83	3	562		
+polynomial-derivative	Polynomial-derivative	-	plain	46	5	633		
+polynomial-long-division	Polynomial-long-division	-	struct	101	3	519		
+polynomial-synthetic-division	Polynomial-synthetic-division	-	plain	64	4	511		ported
+positive-decimal-integers-with-the-digit-1-occurring-exactly-twice	Positive-decimal-integers-with-the-digit-1-occurring-exactly-twice	-	plain	20	3	461		ported
+practical-numbers	Practical-numbers	-	real	68	3	573		
+price-fraction	Price-fraction	-	rand	27	2	491		ported: J73 version of the Ada solution on the task page; the ALGOL 68 solution uses random numbers
+primality-by-trial-division	Primality-by-trial-division	-	real	20	1	444		ported
+prime-decomposition	Prime-decomposition	-	slow	89	17	22512		
+prime-numbers-of-measurement	Prime-numbers-of-measurement	-	plain	22	12	612		ported
+prime-numbers-p-for-which-the-sum-of-primes-less-than-or-equal-to-p-is-prime	Prime-numbers-p-for-which-the-sum-of-primes-less-than-or-equal-to-p-is-prime	-	real	50	25	541		
+prime-triangle	Prime-triangle	clu-sol	real	95	18	795		
+prime-triplets	Prime-triplets	-	real	57	10	561		
+print-itself-1	Print-itself	-	input	26	1	468		
+problem-of-apollonius	Problem-of-Apollonius	-	real	77	2	537		
+product-of-divisors-1	Product-of-divisors	-	plain	14	10	482		ported
+product-of-min-and-max-prime-factors	Product-of-min-and-max-prime-factors	clu-golden	real	34	10	511		
+proper-divisors-1	Proper-divisors	-	real	88	11	723		
+proper-divisors-2	Proper-divisors	-	plain	39	2	9346		
+punched-cards	Punched-cards	-	multi	86	33	606		
+pythagoras-tree	Pythagoras-tree	-	real	89	6140	988		
+pythagorean-quadruples	Pythagorean-quadruples	-	plain	35	1	536		
+pythagorean-triples	Pythagorean-triples	clu-sol	plain	38	3	503		
+quine-1	Quine	clu-golden	tiny	2	1	427		
+quine-2	Quine	clu-golden	tiny	2	1	435		
+quoting-constructs	Quoting-constructs	-	demo	39	5	458		
+radical-of-an-integer	Radical-of-an-integer	clu-golden	plain	42	20	619		
+rainbow	Rainbow	-	plain	22	10	497		ported
+ramer-douglas-peucker-line-simplification	Ramer-Douglas-Peucker-line-simplification	-	real	59	1	531		
+random-latin-squares	Random-Latin-squares	-	rand	76	22	760		
+random-numbers	Random-numbers	-	rand	13	1	502		
+range-consolidation	Range-consolidation	-	real	106	5	597		
+range-expansion	Range-expansion	-	struct	134	1	554		
+range-modifications	Range-modifications	-	input	149	23	616		
+ranking-methods	Ranking-methods	-	real	150	45	619		
+read-a-specific-line-from-a-file	Read-a-specific-line-from-a-file	-	input	65	1	488		
+remove-vowels-from-a-string	Remove-vowels-from-a-string	-	plain	26	5	479		ported
+rep-string	Rep-string	clu-golden	plain	60	11	487		
+repeat	Repeat	-	struct	17	6	465	subroutine-parameter	ported
+repeat-a-string	Repeat-a-string	-	tiny	2	1	441		ported
+reverse-words-in-a-string	Reverse-words-in-a-string	-	plain	43	10	500		ported
+rhonda-numbers	Rhonda-numbers	clu-sol	plain	96	26	4771		
+rice-coding	Rice-coding	-	plain	81	34	541		ported
+round-robin-tournament-schedule	Round-robin-tournament-schedule	-	plain	20	33	517		ported
+rpg-attributes-generator	RPG-attributes-generator	-	struct	51	1	505		
+run-length-encoding	Run-length-encoding	-	struct	64	2	539		
+runge-kutta-method	Runge-Kutta-method	-	realfmt	27	12	582		
+ruth-aaron-numbers	Ruth-Aaron-numbers	clu-sol	real	104	11	4177		
+s-expressions	S-expressions	clu-sol	struct	125	19	558		
+safe-primes-and-unsafe-primes	Safe-primes-and-unsafe-primes	clu-golden	real	72	8	788		
+sailors-coconuts-and-a-monkey-problem	Sailors-coconuts-and-a-monkey-problem	-	plain	34	76	1173		later: 112 s in the interpreter (draft golden case)
+sattolo-cycle	Sattolo-cycle	-	struct	27	5	497		blocked: the output depends on the random numbers of a68j (next_random)
+search-a-list-1	Search-a-list	clu-golden	struct	22	2	525		
+search-a-list-2	Search-a-list	clu-golden	plain	28	2	501		
+search-a-list-of-records	Search-a-list-of-records	-	real	60	3	528		
+selectively-replace-multiple-instances-of-a-character-within-a-string	Selectively-replace-multiple-instances-of-a-character-within-a-string	-	plain	31	1	502		
+self-describing-numbers	Self-describing-numbers	clu-golden	plain	36	5	4201		
+self-numbers	Self-numbers	clu-sol	plain	61	14	7867		
+semiprime	Semiprime	-	real	38	3	528		ported
+send-+-more-=-money	SEND-+-MORE-=-MONEY	-	plain	38	1	501		ported
+separate-the-house-number-from-the-street-name	Separate-the-house-number-from-the-street-name	-	plain	84	33	563		blocked: the data contains a non-ASCII character
+sequence-nth-number-with-exactly-n-divisors	Sequence:-nth-number-with-exactly-n-divisors	clu-sol	plain	39	23	589		
+sequence-of-non-squares	Sequence-of-non-squares	clu-golden	real	17	1	491		
+sequence-of-primes-by-trial-division	Sequence-of-primes-by-trial-division	-	real	33	1	487		ported
+sequence-smallest-number-greater-than-previous-term-with-exactly-n-divisors	Sequence:-smallest-number-greater-than-previous-term-with-exactly-n-divisors	-	plain	20	1	477		ported
+sequence-smallest-number-with-exactly-n-divisors	Sequence:-smallest-number-with-exactly-n-divisors	-	plain	33	2	498		
+seven-sided-dice-from-five-sided-dice	Seven-sided-dice-from-five-sided-dice	-	rand	31	2	585		
+shoelace-formula-for-polygonal-area	Shoelace-formula-for-polygonal-area	-	real	29	1	508		ported
+short-circuit-evaluation-1	Short-circuit-evaluation	-	plain	29	8	518	EQV	ported
+short-circuit-evaluation-2	Short-circuit-evaluation	-	plain	19	8	483	EQV	ported
+shortest-common-supersequence	Shortest-common-supersequence	-	plain	19	1	490		ported
+sierpinski-carpet	Sierpinski-carpet	-	plain	27	27	507		ported
+sign-of-an-integer-signum-	Sign-of-an-integer-signum-	-	tiny	8	4	465	SGN	ported
+singly-linked-list-element-insertion	Singly-linked-list-Element-insertion	-	struct	21	1	481	pointer NEXT	ported
+singly-linked-list-element-removal	Singly-linked-list-Element-removal	-	struct	44	1	509		ported
+singly-linked-list-reversal	Singly-linked-list-Reversal	-	struct	28	2	478		ported
+singly-linked-list-traversal	Singly-linked-list-Traversal	-	struct	14	1	467		ported
+sleeping-beauty-problem	Sleeping-Beauty-problem	clu-golden	real	19	2	515		
+smallest-square-that-begins-with-n	Smallest-square-that-begins-with-n	clu-golden	plain	25	5	494		
+smarandache-prime-digital-sequence	Smarandache-prime-digital-sequence	-	real	95	5	705		
+smith-numbers	Smith-numbers	clu-golden	real	69	39	559		
+solve-a-holy-knights-tour	Solve-a-Holy-Knights-tour	clu-sol	plain	168	11	857		
+solve-equations-with-substitution-method	Solve-equations-with-substitution-method	-	real	21	1	514		ported
+solve-the-no-connection-puzzle	Solve-the-no-connection-puzzle	clu-sol	struct	85	28	658		
+solve-triangle-solitaire-puzzle	Solve-triangle-solitaire-puzzle	-	struct	117	113	823		
+sort-an-integer-array	Sort-an-integer-array	-	struct	22	1	519		ported
+sort-numbers-lexicographically	Sort-numbers-lexicographically	-	struct	50	2	512		
+sort-primes-from-list-to-a-list-2	Sort-primes-from-list-to-a-list	-	real	35	1	513		ported
+sort-the-letters-of-string-in-alphabetical-order	Sort-the-letters-of-string-in-alphabetical-order	clu-golden	plain	24	2	476		
+sort-three-variables	Sort-three-variables	clu-golden	struct	50	6	511		
+sort-using-a-custom-comparator	Sort-using-a-custom-comparator	-	struct	94	2	538	subroutine-parameter	ported
+sorting-algorithms-bead-sort	Sorting-algorithms-Bead-sort	-	struct	39	1	536		
+sorting-algorithms-bogosort	Sorting-algorithms-Bogosort	-	rand	34	1	510		
+sorting-algorithms-circle-sort	Sorting-algorithms-Circle-sort	-	struct	61	14	552		
+sorting-algorithms-cocktail-sort-1	Sorting-algorithms-Cocktail-sort	-	struct	32	1	480		
+sorting-algorithms-cocktail-sort-with-shifting-bounds	Sorting-algorithms-Cocktail-sort-with-shifting-bounds	-	struct	64	14	540		
+sorting-algorithms-counting-sort	Sorting-algorithms-Counting-sort	-	rand	34	1	528		
+sorting-algorithms-cycle-sort	Sorting-algorithms-Cycle-sort	-	struct	59	8	526		
+sorting-algorithms-gnome-sort	Sorting-algorithms-Gnome-sort	-	struct	20	1	479		ported
+sorting-algorithms-merge-sort-1	Sorting-algorithms-Merge-sort	-	struct	38	1	509		
+sorting-algorithms-permutation-sort	Sorting-algorithms-Permutation-sort	-	struct	68	1	561		
+sorting-algorithms-quicksort	Sorting-algorithms-Quicksort	-	rand	56	3	504		
+sorting-algorithms-radix-sort	Sorting-algorithms-Radix-sort	-	rand	45	3	511		
+sorting-algorithms-selection-sort	Sorting-algorithms-Selection-sort	-	struct	25	2	488		ported
+sorting-algorithms-stooge-sort	Sorting-algorithms-Stooge-sort	-	struct	25	2	488		ported
+special-characters-1	Special-characters	-	demo	6	5	500		
+special-characters-2	Special-characters	-	demo	5	3	482		
+special-divisors	Special-divisors	clu-golden	plain	33	9	502		
+special-pythagorean-triplet	Special-pythagorean-triplet	-	plain	32	2	487		
+specific-characters	Specific-characters	-	struct	35	1	485		
+spinning-rod-animation-text	Spinning-rod-animation-Text	-	demo	5	1	482		
+spiral-matrix	Spiral-matrix	-	plain	32	5	489		ported
+split-a-character-string-based-on-change-of-character	Split-a-character-string-based-on-change-of-character	clu-golden	plain	29	1	481		
+square-but-not-cube	Square-but-not-cube	clu-golden	plain	24	33	480		
+stair-climbing-puzzle-2	Stair-climbing-puzzle	-	rand	25	1	453		
+start-from-a-main-routine	Start-from-a-main-routine	-	demo	4	1	440		
+statistics-basic	Statistics-Basic	-	rand	78	48	605		
+steady-squares	Steady-squares	clu-golden	plain	21	8	475		
+steffensens-method	Steffensens-method	-	real	71	11	534		
+stem-and-leaf-plot-2	Stem-and-leaf-plot	-	multi	42	15	535		
+stern-brocot-sequence	Stern-Brocot-sequence	clu-golden	struct	75	9	549		
+strange-numbers	Strange-numbers	clu-golden	plain	25	5	478		
+strange-plus-numbers	Strange-plus-numbers	-	plain	17	7	473		ported
+stream-merge	Stream-merge	-	input	98	1	545		
+string-append	String-append	-	tiny	6	1	429		ported
+string-case	String-case	-	struct	24	2	517		ported
+string-comparison	String-comparison	-	plain	55	4	509		
+string-concatenation	String-concatenation	-	tiny	5	2	453		ported
+string-interpolation-included--1	String-interpolation-included-	-	tiny	11	3	514	DEFINE	ported
+string-interpolation-included--2	String-interpolation-included-	-	plain	20	4	528		
+string-length-2	String-length	-	tiny	7	4	469		ported
+string-matching	String-matching	-	plain	17	1	488		ported
+string-prepend	String-prepend	-	tiny	6	1	437		ported
+strip-a-set-of-characters-from-a-string	Strip-a-set-of-characters-from-a-string	clu-golden	tiny	12	1	526		
+strip-comments-from-a-string	Strip-comments-from-a-string	-	plain	23	5	473		ported
+strip-control-codes-and-extended-characters-from-a-string	Strip-control-codes-and-extended-characters-from-a-string	-	plain	30	6	500		
+strip-whitespace-from-a-string-top-and-tail-1	Strip-whitespace-from-a-string-Top-and-tail	-	plain	44	3	476		
+strip-whitespace-from-a-string-top-and-tail-2	Strip-whitespace-from-a-string-Top-and-tail	-	empty	28	0	476		
+strong-and-weak-primes	Strong-and-weak-primes	-	real	92	8	784		
+sturmian-word	Sturmian-word	-	multi	46	1	493		
+subleq	Subleq	clu-golden	input	47	1	496		
+substitution-cipher	Substitution-cipher	-	plain	52	4	514		ported
+substring	Substring	-	plain	15	5	492		ported
+substring-top-and-tail	Substring-Top-and-tail	-	plain	14	9	475		ported
+successive-prime-differences	Successive-prime-differences	-	real	69	28	686		
+sum-and-product-of-an-array	Sum-and-product-of-an-array	clu-golden	plain	20	1	498		
+sum-and-product-puzzle	Sum-and-product-puzzle	clu-sol	real	119	6	609		
+sum-digits-of-an-integer-1	Sum-digits-of-an-integer	clu-golden	plain	37	6	512		
+sum-of-elements-below-main-diagonal-of-matrix	Sum-of-elements-below-main-diagonal-of-matrix	-	plain	32	1	486		
+sum-of-first-n-cubes	Sum-of-first-n-cubes	clu-golden	tiny	7	5	455		
+sum-of-squares-1	Sum-of-squares	clu-golden	real	11	1	487		
+sum-of-squares-2	Sum-of-squares	clu-golden	real	13	2	510		
+sum-of-the-digits-of-n-is-substring-of-n	Sum-of-the-digits-of-n-is-substring-of-n	clu-golden	plain	19	6	498		
+tau-number	Tau-number	clu-golden	plain	40	11	497		
+text-between	Text-between	-	plain	71	45	522		ported
+the-name-game	The-Name-Game	-	plain	26	25	487		ported
+the-sieve-of-sundaram	The-sieve-of-Sundaram	-	plain	41	13	912		later: 24 s in the interpreter (draft golden case)
+the-twelve-days-of-christmas	The-Twelve-Days-of-Christmas	clu-golden	plain	26	102	472		
+thue-morse	Thue-Morse	clu-golden	multi	16	7	472		
+tokenize-a-string-with-escaping	Tokenize-a-string-with-escaping	clu-golden	plain	39	5	502		
+top-rank-per-group	Top-rank-per-group	-	struct	116	16	579		
+total-circles-area	Total-circles-area	-	real	77	1	593		
+trigonometric-functions	Trigonometric-functions	-	realfmt	23	6	482		
+tropical-algebra-overloading	Tropical-algebra-overloading	-	demo	41	7	498		
+truncatable-primes	Truncatable-primes	-	input	52	4	981		
+twin-primes-whose-sum-is-square-number-1	Twin-primes-whose-sum-is-square-number	-	real	25	69	496		
+two-identical-strings	Two-identical-strings	clu-golden	plain	25	30	492		
+two-sum	Two-sum	-	plain	37	4	501		
+twos-complement	Twos-complement	-	tiny	5	1	438	REP	ported
+undefined-values	Undefined-values	-	demo	14	2	459		
+unescape-a-string	Unescape-a-string	-	plain	217	15	659		
+unique-characters-1	Unique-characters	-	plain	23	1	508		ported
+unique-characters-2	Unique-characters	-	struct	42	1	503		
+unique-characters-in-each-string	Unique-characters-in-each-string	-	plain	34	1	691		
+url-decoding	URL-decoding	-	plain	35	2	480		blocked: the second test decodes to non-ASCII characters, and J73IO writes ASCII
+url-encoding	URL-encoding	-	plain	34	1	488		ported
+van-eck-sequence	Van-Eck-sequence	clu-golden	plain	28	2	501		
+variable-declaration-reset	Variable-declaration-reset	-	empty	11	0	460		
+variadic-function	Variadic-function	-	struct	16	1	479	*-dimension LIKE	ported
+verhoeff-algorithm	Verhoeff-algorithm	-	plain	66	65	606		ported
+vigen-re-cipher	Vigen-re-cipher	-	struct	51	3	523		
+visualize-a-tree	Visualize-a-tree	-	struct	94	74	527		
+wasteful-equidigital-and-frugal-numbers	Wasteful-equidigital-and-frugal-numbers	clu-sol	plain	62	31	735		
+weird-numbers	Weird-numbers	clu-sol	real	72	2	573		
+welchs-t-test	Welchs-t-test	-	real	100	5	616		
+wireworld	Wireworld	-	input	109	70	648		
+wordle-comparison	Wordle-comparison	-	struct	59	5	536		
+worthwhile-task-shaving	Worthwhile-task-shaving	-	real	56	12	561		
+write-entire-file	Write-entire-file	-	input	12	1	448		
+write-float-arrays-to-a-text-file	Write-float-arrays-to-a-text-file	-	input	44	7	573		
+xml-output-1	XML-Output	-	plain	45	4	494		ported
+yellowstone-sequence	Yellowstone-sequence	-	struct	63	1	549		
+zebra-puzzle	Zebra-puzzle	clu-sol	struct	142	7	611		
+zeckendorf-number-representation	Zeckendorf-number-representation	clu-golden	plain	41	21	494		
+zig-zag-matrix	Zig-zag-matrix	-	struct	38	5	496		

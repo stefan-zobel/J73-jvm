@@ -1,0 +1,9 @@
+Choose a number between 1 and 100.
+Is the number 50? (Y/H/L) L
+Is the number 75? (Y/H/L) H
+Is the number 62? (Y/H/L) H
+Is the number 56? (Y/H/L) L
+Is the number 59? (Y/H/L) H
+Is the number 57? (Y/H/L) Y
+
+Awwwright

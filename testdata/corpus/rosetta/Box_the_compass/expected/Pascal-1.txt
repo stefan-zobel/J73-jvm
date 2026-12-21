@@ -1,0 +1,34 @@
+:> ./BoxTheCompass
+ 1 North                0.0000
+ 2 North by east       16.8700
+ 3 North-northeast     16.8800
+ 4 Northeast by north  33.7500
+ 5 Northeast           50.6200
+ 6 Northeast by east   50.6300
+ 7 East-northeast      67.5000
+ 8 East by north       84.3700
+ 9 East                84.3800
+10 East by south      101.2500
+11 East-southeast     118.1200
+12 Southeast by east  118.1300
+13 Southeast          135.0000
+14 Southeast by south 151.8700
+15 South-southeast    151.8800
+16 South by east      168.7500
+17 South              185.6200
+18 South by west      185.6300
+19 South-southwest    202.5000
+20 Southwest by south 219.3700
+21 Southwest          219.3800
+22 Southwest by west  236.2500
+23 West-southwest     253.1200
+24 West by south      253.1300
+25 West               270.0000
+26 West by north      286.8700
+27 West-northwest     286.8800
+28 Northwest by west  303.7500
+29 Northwest          320.6200
+30 Northwest by north 320.6300
+31 North-northwest    337.5000
+32 North by west      354.3700
+ 1 North              354.3800

@@ -1,0 +1,11 @@
+-- name --           attr       size  -- time and date --
+.                     d            0  01:25pm Thu Jun 11th 2020
+..                    d            0  01:25pm Thu Jun 11th 2020
+.hg                   d            0  06:42am Sat Apr 04th 2020
+.hgignore             a      18.46KB  01:57pm Sat Apr 04th 2020
+1KB.zip               a          1KB  03:30pm Sun Jul 28th 2019
+a.exe                 a     130.75KB  08:27pm Sat Aug 24th 2019
+address.sqlite        a         12KB  07:44pm Fri Jul 20th 2018
+alice_oz.txt          a     329.03KB  07:12pm Wed Mar 15th 2017
+animation.svg         a          900  12:49pm Sat May 25th 2019
+...etc

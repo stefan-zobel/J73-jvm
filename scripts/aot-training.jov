@@ -1,0 +1,70 @@
+" A program for the training run of scripts/j73 and scripts/j73.ps1: it uses the common parts of
+  the language and of J73IO, so that the AOT cache holds the classes most programs need. "
+START
+!COMPOOL ('J73IO');
+PROGRAM TRAINING;
+BEGIN
+  TYPE COLOR STATUS (V(RED), V(GREEN), V(BLUE));
+  ITEM II S 31;
+  ITEM SUM S 31;
+  ITEM XX F 40;
+  ITEM CC C 12;
+  ITEM BB B 16;
+  ITEM HUE COLOR;
+  TABLE SQ (1:10) S 31;
+  TABLE PTS (1:3);
+    BEGIN
+    ITEM PX S 15;
+    ITEM PY S 15;
+    END
+  SUM = 0;
+  FOR II : 1 BY 1 WHILE II <= 10;
+    BEGIN
+    SQ(II) = II * II;
+    SUM = SUM + SQ(II);
+    END
+  FOR II : 1 BY 1 WHILE II <= 3;
+    BEGIN
+    PX(II) = II;
+    PY(II) = FACT(II);
+    END
+  XX = 2.0;
+  XX = XX / 3.0 + 1.0E-3;
+  CC = 'training';
+  BYTE(CC, 0, 1) = 'T';
+  BB = 4B'F0F0';
+  HUE = V(GREEN);
+  CASE HUE;
+    BEGIN
+    (V(RED)): PUTA(SYSOUT, 'red', 0);
+    (V(GREEN)): PUTA(SYSOUT, 'green', 0);
+    (DEFAULT): PUTA(SYSOUT, 'other', 0);
+    END
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, SUM, 6);
+  PUTF(SYSOUT, XX, 12, 5);
+  PUTE(SYSOUT, XX, 14, 6);
+  PUTB(SYSOUT, BB, 4, 0);
+  PUTT(SYSOUT, 60);
+  PUTA(SYSOUT, CC, 0);
+  ENDREC(SYSOUT);
+  FOR II : 1 BY 1 WHILE II <= 3;
+    BEGIN
+    PUTI(SYSOUT, PX(II), 3);
+    PUTI(SYSOUT, PY(II), 4);
+    PUTI(SYSOUT, RANINT(1, 6), 3);
+    ENDREC(SYSOUT);
+    END
+  PUTI(SYSOUT, ARGCNT, 0);
+  ENDREC(SYSOUT);
+
+  PROC FACT REC (NN) S 31;
+    BEGIN
+    ITEM NN S 31;
+    IF NN <= 1;
+      FACT = 1;
+    ELSE
+      FACT = NN * FACT(NN - 1);
+    END
+END
+TERM

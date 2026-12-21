@@ -1,0 +1,6 @@
+Page Segmented Bit-Packed Odds-Only Sieve of Eratosthenes
+Needs at least 16384 bytes of CPU L1 cache memory.
+
+First 25 primes:  2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 
+The number of primes up to a million is:  78498 - these both found by (slower) enumeration.
+Found 50847534 primes up to 1000000000 in 0.7931935787200928 seconds.

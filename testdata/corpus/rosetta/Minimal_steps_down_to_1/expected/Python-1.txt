@@ -1,0 +1,34 @@
+MINIMUM STEPS TO 1: Recursive algorithm
+  Possible divisors:   {2, 3}
+  Possible decrements: {1}
+    minrec( 1) in  0 by:  
+    minrec( 2) in  1 by:  /2=> 1
+    minrec( 3) in  1 by:  /3=> 1
+    minrec( 4) in  2 by:  /2=> 2, /2=> 1
+    minrec( 5) in  3 by:  -1=> 4, /2=> 2, /2=> 1
+    minrec( 6) in  2 by:  /3=> 2, /2=> 1
+    minrec( 7) in  3 by:  -1=> 6, /3=> 2, /2=> 1
+    minrec( 8) in  3 by:  /2=> 4, /2=> 2, /2=> 1
+    minrec( 9) in  2 by:  /3=> 3, /3=> 1
+    minrec(10) in  3 by:  -1=> 9, /3=> 3, /3=> 1
+
+    Those numbers up to 2000 that take the maximum, "minimal steps down to 1":
+      Taking 14 steps is/are the 16 numbers: 863, 1079, 1295, 1439, 1511, 1583, 1607, 1619, 1691, 1727, 1823, 1871, 1895, 1907, 1919, 1943
+
+
+MINIMUM STEPS TO 1: Recursive algorithm
+  Possible divisors:   {2, 3}
+  Possible decrements: {2}
+    minrec( 1) in  0 by:  
+    minrec( 2) in  1 by:  /2=> 1
+    minrec( 3) in  1 by:  /3=> 1
+    minrec( 4) in  2 by:  /2=> 2, /2=> 1
+    minrec( 5) in  2 by:  -2=> 3, /3=> 1
+    minrec( 6) in  2 by:  /3=> 2, /2=> 1
+    minrec( 7) in  3 by:  -2=> 5, -2=> 3, /3=> 1
+    minrec( 8) in  3 by:  /2=> 4, /2=> 2, /2=> 1
+    minrec( 9) in  2 by:  /3=> 3, /3=> 1
+    minrec(10) in  3 by:  /2=> 5, -2=> 3, /3=> 1
+
+    Those numbers up to 2000 that take the maximum, "minimal steps down to 1":
+      Taking 17 steps is/are the 1 numbers: 1699

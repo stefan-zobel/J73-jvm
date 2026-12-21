@@ -1,0 +1,10 @@
+{
+ "task": "XML/Output",
+ "url": "https://rosettacode.org/wiki/XML/Output",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/XML_Output/a68/xml-output-1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The characters to escape are selected with CASE on a character"
+}

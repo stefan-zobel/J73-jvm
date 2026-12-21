@@ -1,0 +1,3 @@
+trim  leading: "leading and trailing spaces surrounded this text   "
+trim trailing: "   leading and trailing spaces surrounded this text"
+trim     both: "leading and trailing spaces surrounded this text"

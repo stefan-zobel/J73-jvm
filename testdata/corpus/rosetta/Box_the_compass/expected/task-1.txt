@@ -1,0 +1,7 @@
+for i in 0..32 inclusive:
+    heading = i * 11.25
+    case i %3:
+      if 1: heading += 5.62; break
+      if 2: heading -= 5.62; break
+    end
+    index = ( i mod 32) + 1

@@ -1,0 +1,11 @@
+Wikipedia example data:
+Point: [9, 2]
+Nearest neighbor: Point { coords: [8.0, 1.0] }
+Distance: 1.4142135
+Nodes visited: 4
+1,000 3d points (Construction time: 6ms)
+Point: Point { coords: [-353.30945, 277.02594, -260.73093] }
+Nearest neighbor: Point { coords: [-345.98798, -24.195671, -350.5432] }
+Distance: 314.41107
+Nodes visited: 183
+Visited an average of 351.573 nodes on 1000 searches in 415 ms

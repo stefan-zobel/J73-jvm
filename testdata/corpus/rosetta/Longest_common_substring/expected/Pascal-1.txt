@@ -1,0 +1,8 @@
+JPD 2021/06/18
+Output:
+
+string A = thisisatest
+
+string B = testing123testing
+
+test

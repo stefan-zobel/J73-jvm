@@ -1,0 +1,34 @@
+     BANANA
+---> NNBAAA
+       index = 3
+---> BANANA
+
+     CANAAN
+---> NCANAA
+       index = 3
+---> CANAAN
+
+     CANCAN
+---> CCNNAA
+       index = 2
+---> CANCAN
+
+     appellee
+---> eelplepa
+       index = 0
+---> appellee
+
+     dogwood
+---> odoodwg
+       index = 1
+---> dogwood
+
+     TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+---> OOORREEETTRTW   BBB  ATTT   NNOOONOO?
+       index = 36
+---> TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+
+     SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES
+---> TEXYDST.E.IXIXIXXSSMPPS.B..E.S.EUSFXDIIOIIIT
+       index = 29
+---> SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES

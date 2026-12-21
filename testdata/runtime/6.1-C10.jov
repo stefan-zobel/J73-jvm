@@ -1,0 +1,9 @@
+" Run-time constraint 6.1/C10 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT61C10;
+BEGIN
+  ITEM BB B 8;
+  ITEM II S 15 = 6;
+  BIT(BB, II, 4) = 4B'F';
+END
+TERM

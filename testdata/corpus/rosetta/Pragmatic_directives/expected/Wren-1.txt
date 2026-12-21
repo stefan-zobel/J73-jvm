@@ -1,0 +1,2 @@
+$ wren_cli Pragmatic_directives.wren
+Using Linux which has a "\n" line separator.

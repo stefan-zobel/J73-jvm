@@ -1,0 +1,17 @@
+Original: BANANA
+Transformation: BNN�AA�A
+Inverse transformation: BANANA
+
+Original: dogwood
+Transformation: �do�oodwg
+Inverse transformation: dogwood
+
+Original: SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES
+Transformation: TEXYDST.E.IXIXIXXSSMPPS.B..E.�.UESFXDIIOIIIT�S
+Inverse transformation: SIX.MIXED.PIXIES.SIFT.SIXTY.PIXIE.DUST.BOXES
+
+Original: TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+Transformation: OOORREEETTRTW   BBB  ATTT   NNOOONOO�   �?
+Inverse transformation: TO BE OR NOT TO BE OR WANT TO BE OR NOT?
+
+ERROR: LoadError: "String for Burrows-Wheeler input cannot contain STX or ETX"

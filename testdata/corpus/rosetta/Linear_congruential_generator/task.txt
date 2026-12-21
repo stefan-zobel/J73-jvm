@@ -1,0 +1,2 @@
+Linear congruential generator
+https://rosettacode.org/wiki/Linear_congruential_generator

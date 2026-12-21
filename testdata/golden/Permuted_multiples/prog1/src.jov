@@ -1,0 +1,53 @@
+START !COMPOOL ('J73IO');
+PROGRAM PERMUTED;
+BEGIN
+  "The smallest number from 123 on whose multiples by 2 to 6 have the same digits as the number
+   itself. A digit set is the count of each decimal digit, kept in a row of a table."
+  TABLE COUNTS (0:1, 0:9) S 15;
+  ITEM NUMBER S 31 = 123;
+
+  WHILE NOT PERMUTED(NUMBER);
+    NUMBER = NUMBER + 1;
+  FOR M : 1 BY 1 WHILE M <= 6;
+    BEGIN
+    PUTI(SYSOUT, M, 0);
+    PUTA(SYSOUT, ' * n = ', 7);
+    PUTI(SYSOUT, M * NUMBER, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC DIGITSET(VALUE, ROW);
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM ROW S 15;
+    ITEM REST S 31;
+    FOR D : 0 BY 1 WHILE D <= 9;
+      COUNTS(ROW, D) = 0;
+    REST = VALUE;
+    WHILE REST > 0;
+      BEGIN
+      COUNTS(ROW, REST MOD 10) = COUNTS(ROW, REST MOD 10) + 1;
+      REST = REST / 10;
+      END
+  END
+
+  PROC PERMUTED(VALUE) B 1;
+  BEGIN
+    ITEM VALUE S 31;
+    ITEM MULTIPLE S 31;
+    DIGITSET(VALUE, 0);
+    FOR M : 2 BY 1 WHILE M <= 6;
+      BEGIN
+      MULTIPLE = M * VALUE;
+      DIGITSET(MULTIPLE, 1);
+      FOR D : 0 BY 1 WHILE D <= 9;
+        IF COUNTS(0, D) <> COUNTS(1, D);
+          BEGIN
+          PERMUTED = FALSE;
+          RETURN;
+          END
+      END
+    PERMUTED = TRUE;
+  END
+END
+TERM

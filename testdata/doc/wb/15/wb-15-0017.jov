@@ -1,0 +1,19 @@
+CONDITION BADSTRING;
+
+PROC FINDCHAR (STRING, CHAR : COUNT);
+
+       BEGIN
+
+       ITEM STRING C *;
+
+       ITEM CHAR C;
+
+       ITEM COUNT U;
+
+       COUNT = 0;
+
+       FOR INDEX : 0 WHILE INDEX <= BYTESIZE (STRING);
+
+              IF GETCHAR (STRING, INDEX) = CHAR;
+
+                     COUNT = COUNT + 1;

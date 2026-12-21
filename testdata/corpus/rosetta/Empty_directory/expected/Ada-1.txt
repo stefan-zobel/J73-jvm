@@ -1,0 +1,4 @@
+Not empty
+Is empty.
+Not a Directory.
+Does not exist.

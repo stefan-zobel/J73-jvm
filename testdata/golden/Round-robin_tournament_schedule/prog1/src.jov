@@ -1,0 +1,37 @@
+START !COMPOOL ('J73IO');
+PROGRAM ROUNDROBIN;
+BEGIN
+  "A round-robin schedule for 12 players: player 1 stays, the others rotate by one place each
+   round. The fields are separated by tab characters; a character literal cannot hold a tab,
+   so it is the bit conversion of its ASCII code, the character set of J73IO (7.0)."
+  CONSTANT ITEM NN S 15 = 12;
+  TABLE PLAYER (1:12) S 15;
+  ITEM TAB C 1;
+  ITEM LASTP S 15;
+  TAB = (* C 1 *)(4B'09');
+  FOR I : 1 BY 1 WHILE I <= NN;
+    PLAYER(I) = I;
+  FOR R : 1 BY 1 WHILE R < NN;
+    BEGIN
+    PUTI(SYSOUT, R, 0);
+    PUTA(SYSOUT, ':', 1);
+    FOR I : 1 BY 1 WHILE I <= NN / 2;
+      BEGIN
+      PUTA(SYSOUT, TAB, 1);
+      PUTI(SYSOUT, PLAYER(I), 0);
+      END
+    ENDREC(SYSOUT);
+    FOR I : NN BY -1 WHILE I > NN / 2;
+      BEGIN
+      PUTA(SYSOUT, TAB, 1);
+      PUTI(SYSOUT, PLAYER(I), 0);
+      END
+    ENDREC(SYSOUT);
+    ENDREC(SYSOUT);
+    LASTP = PLAYER(NN);
+    FOR I : NN BY -1 WHILE I >= 3;
+      PLAYER(I) = PLAYER(I - 1);
+    PLAYER(2) = LASTP;
+    END
+END
+TERM

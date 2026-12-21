@@ -1,0 +1,19 @@
+The store contains:
+ - beef (3.80 kg, 36.00 €, 9.47 €/kg)
+ - pork (5.40 kg, 43.00 €, 7.96 €/kg)
+ - ham (3.60 kg, 90.00 €, 25.00 €/kg)
+ - greaves (2.40 kg, 45.00 €, 18.75 €/kg)
+ - flitch (4.00 kg, 30.00 €, 7.50 €/kg)
+ - brawn (2.50 kg, 56.00 €, 22.40 €/kg)
+ - welt (3.70 kg, 67.00 €, 18.11 €/kg)
+ - salami (3.00 kg, 95.00 €, 31.67 €/kg)
+ - sausage (5.90 kg, 98.00 €, 16.61 €/kg)
+
+The thief should take::
+ - salami (3.00 kg, 95.00 €, 31.67 €/kg)
+ - ham (3.60 kg, 90.00 €, 25.00 €/kg)
+ - brawn (2.50 kg, 56.00 €, 22.40 €/kg)
+ - greaves (2.40 kg, 45.00 €, 18.75 €/kg)
+ - welt (3.50 kg, 63.38 €, 67.00 €/kg)
+
+Total value in the sack: 349.38 €

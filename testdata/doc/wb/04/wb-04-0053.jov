@@ -1,0 +1,9 @@
+TYPE GRID TABLE (1 : 5, 2 : 4);
+
+      BEGIN
+
+      ITEM XCOORD F;
+
+      ITEM YCOORD F;
+
+      END

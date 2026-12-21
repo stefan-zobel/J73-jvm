@@ -1,0 +1,6 @@
+The first 20 Hamming numbers are:  1 2 3 4 5 6 8 9 10 12 15 16 18 20 24 25 27 30 32 36.
+The 1691st Hamming number is 2125764000.
+The millionth Hamming number is approximately  5.19312780448555124533E+0083.
+The millionth Hamming triplet is 2^55 * 3^47 * 5^64.
+The millionth Hamming number is 519312780448388736089589843750000000000000000000000000000000000000000000000000000000.
+This last took 13 milliseconds.

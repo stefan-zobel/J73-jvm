@@ -1,0 +1,6 @@
+ 2 4 6 8 9 contains 2 at 1
+ 2 4 6 8 9 does not contain 1
+ 2 4 6 8 9 contains 8 at 4
+ 2 4 6 8 9 does not contain 10
+ 2 4 6 8 9 contains 9 at 5
+ 2 4 6 8 9 does not contain 5

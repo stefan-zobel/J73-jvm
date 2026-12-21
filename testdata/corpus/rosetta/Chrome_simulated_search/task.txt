@@ -1,0 +1,2 @@
+Chrome simulated search
+https://rosettacode.org/wiki/Chrome_simulated_search

@@ -1,0 +1,2 @@
+Jensen's Device
+https://rosettacode.org/wiki/Jensen's_Device

@@ -1,0 +1,9 @@
+Some(1) -> Some('$2.00')
+Some(99) -> Some('$100.00')
+Nothing() -> Nothing()
+Some(4) -> Some('$5.00')
+---
+Some(1) -> Some('$2.00')
+Some(99) -> Some('$100.00')
+Nothing() -> Nothing()
+Some(4) -> Some('$5.00')

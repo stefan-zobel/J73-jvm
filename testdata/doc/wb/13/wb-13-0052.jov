@@ -1,0 +1,15 @@
+TABLE CREDIT;
+      BEGIN
+      ITEM NEW'BOOK C 20;
+      ITEM AUTHOR C 20;
+      ITEM DATE C 8;
+      TABLE FIRST'BOOK;
+            BEGIN
+            ITEM DATE C 8;
+            TABLE OTHER'INFO;
+                  BEGIN
+                  ITEM PUBLISHER C 20;
+                  ITEM ILLUS B;
+                  END
+            END
+      END

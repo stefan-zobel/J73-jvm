@@ -1,0 +1,8 @@
+Size 5 board, 4 queens:
+    W  o  W  o  . 
+    o  .  o  .  B 
+    W  o  W  o  . 
+    o  .  o  .  B 
+    .  B  .  B  . 
+
+Remainder same as C entry.

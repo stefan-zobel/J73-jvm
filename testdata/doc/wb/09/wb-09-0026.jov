@@ -1,0 +1,11 @@
+TABLE DATA(1:10) T 16;
+
+        BEGIN
+
+        ITEM POINT U 5;
+
+        ITEM XCOORD U 5;
+
+        ITEM Y COORD U 5;
+
+        END

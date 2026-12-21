@@ -1,0 +1,32 @@
+5♦        3♥        Player 1 takes the cards.
+8♥        K♥        Player 2 takes the cards.
+5♠        K♦        Player 2 takes the cards.
+3♦        6♥        Player 2 takes the cards.
+9♣        J♠        Player 2 takes the cards.
+8♦        2♦        Player 1 takes the cards.
+J♣        5♥        Player 1 takes the cards.
+3♠        4♥        Player 2 takes the cards.
+9♥        A♣        Player 2 takes the cards.
+9♠        9♦        Tie!
+?         ?         Cards are face down.     
+A♠        4♦        Player 1 takes the cards.
+5♣        Q♠        Player 2 takes the cards.
+6♦        8♠        Player 2 takes the cards.
+4♣        10♦       Player 2 takes the cards.
+4♠        2♥        Player 1 takes the cards.
+Q♦        K♣        Player 2 takes the cards.
+A♥        2♣        Player 1 takes the cards.
+Q♣        2♠        Player 1 takes the cards.
+10♥       6♣        Player 1 takes the cards.
+
+... many other lines ...
+
+10♥       Q♣        Player 2 takes the cards.
+4♣        5♦        Player 2 takes the cards.
+A♣        8♦        Player 1 takes the cards.
+9♣        2♣        Player 1 takes the cards.
+Q♥        Q♣        Tie!
+?         ?         Cards are face down.
+Q♠        5♦        Player 1 takes the cards.
+8♥        4♣        Player 1 takes the cards.
+Player 1 wins the game.

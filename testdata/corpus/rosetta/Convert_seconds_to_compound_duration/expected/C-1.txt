@@ -1,0 +1,8 @@
+Number entered: 7259
+2 hr, 59 sec 
+
+Number entered: 86400
+1 d
+
+Number entered: 6000000
+9 wk, 6 d, 10 hr, 40 min

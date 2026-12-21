@@ -1,0 +1,4 @@
+using demo\unixdict.txt, 24948 words read
+{"arc","rca","car"}
+{"ate","tea","eat"}
+{"apt","pta","tap"}

@@ -1,0 +1,12 @@
+matching `A Short String' with `ort S':
+matched: pos 4
+end match
+
+matching `aBaBaBaBa' with `aBa':
+matched: pos 0
+matched: pos 2
+matched: pos 4
+matched: pos 6 (at end)
+
+matching `something random' with `Rand':
+end match

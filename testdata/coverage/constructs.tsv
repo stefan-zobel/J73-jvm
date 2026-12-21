@@ -1,0 +1,565 @@
+construct	terminal	definition	references	page	pdf
+A	yes		2.1.1.3, 7.0, 8.1, 8.3.2	133	143
+ABORT	yes		4.5, 4.10, 8.2.2	133	143
+abort-phrase	no	4.5	4.5	133	143
+abort-statement	no	4.10	4.0	133	143
+ABS	yes		6.3.6, 8.2.2	133	143
+abs-function	no	6.3.6	6.3	133	143
+absolute-address	no	2.6	2.6	133	143
+actual-define-parameter	no	2.4.1	2.4.1	133	143
+actual-define-parameter-list	no	2.4.1	2.4.1	133	143
+actual-input-parameter	no	4.5	4.5	133	143
+actual-output-parameter	no	4.5	4.5	133	143
+actual-parameter-list	no	4.5	4.5, 6.3	133	143
+allocation-specifier	no	2.1.5	2.1.1, 2.1.2, 2.1.4	133	143
+AND	yes		5.2, 8.2.2, 8.2.3	133	143
+and-continuation	no	5.2	5.2	133	143
+arithmetic-operator	no	8.2.3	8.2.3	133	143
+assignment-operator	no	8.2.3	8.2.3	133	143
+assignment-statement	no	4.1	4.0	133	143
+B	yes		2.1.1.4, 7.0, 8.1, 8.3.2	133	143
+BASE	yes		9.8	133	143
+base-directive	no	9.8	9.0	134	144
+bead	no	8.3.2	8.3.2	134	144
+bead-size	no	8.3.2	8.3.2	134	144
+BEGIN	yes		1.2.3, 2.0, 2.1.2.3, 2.1.2.4, 2.1.4, 2.5.1, 2.5.2, 2.7, 3.1, 4.0, 4.4, 8.2.2, 9.2.2	134	144
+begin-directive	no	9.2.2	9.0	134	144
+BIT	yes		6.1, 8.2.2	134	144
+bit-conversion	no	7.0	5.2	134	144
+bit-formula	no	5.2	4.4, 5.0, 5.2, 5.2.2, 6.3.3, 6.3.5	134	144
+bit-function	no	6.3.3	6.3	134	144
+bit-function-call	no	5.2	5.2	134	144
+bit-function-variable	no	6.1	6.1	134	144
+bit-item-description	no	2.1.1.4	2.1.1.4	134	144
+bit-literal	no	8.3.2	5.2, 8.3	134	144
+bit-operator	no	8.2.3	8.2.3	134	144
+bit-primary	no	5.2	5.2, 5.2.1	134	144
+BITSINBYTE	yes		1.4	134	144
+BITSINPOINTER	yes		1.4	134	144
+BITSINWORD	yes		1.4	134	144
+BITSIZE	yes		6.3.8, 8.2.2	134	144
+bit-size	no	2.1.1.4	2.1.1.4	134	144
+bits-per-entry	no	2.1.2.2	2.1.2.2	134	144
+bit-type-conversion	no	7.0	7.0	134	144
+bit-type-description	no	2.1.1.4	2.1.1, 7.0	135	145
+bit-type-name	no	2.1.1.4	2.1.1.4, 7.0	135	145
+bit-variable	no	5.2	5.2, 6.1	135	145
+BLOCK	yes		2.1.4, 2.2, 8.2.2	135	145
+block-body-options	no	2.1.4	2.1.4	135	145
+block-body-part	no	2.1.4	2.1.4, 2.2	135	145
+block-declaration	no	2.1.4	2.1	135	145
+block-dereference	no	6.1	6.1	135	145
+block-item	no	6.1	6.1	135	145
+block-name	no	2.1.4	2.1.4, 2.5.1, 2.6, 6.1, 6.3.8	135	145
+block-preset	no	2.1.6	2.1.4	135	145
+block-preset-list	no	2.1.6	2.1.6	135	145
+block-preset-values-option	no	2.1.6	2.1.6	135	145
+block-reference	no	6.1	4.5, 6.3.1	135	145
+block-table	no	6.1	6.1	135	145
+block-table-entry	no	6.1	6.1	135	145
+block-table-item	no	6.1	6.1	135	145
+block-type-declaration	no	2.2	2.2	135	145
+block-type-name	no	2.2	2.1.1.7, 2.1.4, 2.2	135	145
+boolean-formula	no	5.2.2	4.2, 4.3, 9.4	135	145
+boolean-literal	no	8.3.3	5.2, 8.3	135	145
+bounds-argument	no	6.3.9	6.3.9	135	145
+bounds-function	no	6.3.9	6.3	135	145
+BY	yes		4.2, 8.2.2	135	145
+by-formula	no	4.2	4.2	136	146
+by-or-then-phrase	no	4.2	4.2	136	146
+by-phrase	no	4.2	4.2	136	146
+BYREF	yes		3.3, 8.2.2	136	146
+BYRES	yes		3.3, 8.2.2	136	146
+BYTE	yes		6.1, 6.3.4, 8.2.2	136	146
+byte-function	no	6.3.4	6.3	136	146
+byte-function-variable	no	6.1	6.1	136	146
+BYTEPOS	yes		1.4	136	146
+BYTESINWORD	yes		1.4	136	146
+BYTESIZE	yes		6.3.8, 8.2.2	136	146
+BYVAL	yes		3.3, 8.2.2	136	146
+C	yes		2.1.1.5, 7.0, 8.1, 8.3.2	136	146
+CASE	yes	4.4	4.4	136	146
+case-alternative	no	4.4	4.4	136	146
+case-body	no	4.4	4.4	136	146
+case-index	no	4.4	4.4	136	146
+case-index-group	no	4.4	4.4	136	146
+case-selector-formula	no	4.4	4.4	136	146
+case-statement	no	4.4	4.0	136	146
+character	no	8.1	2.4, 2.4.1, 8.3.4, 8.4	136	146
+character-conversion	no	7.0	5.3	136	146
+character-formula	no	5.3	4.4, 5.0, 5.2.1, 5.3, 6.3.4	137	147
+character-function-call	no	5.3	5.3	137	147
+character-item-description	no	2.1.1.5	2.1.1.5	137	147
+character-literal	no	8.3.4	8.3, 9.1, 9.2.1	137	147
+character-size	no	2.1.1.5	2.1.1.5	137	147
+character-type-description	no	2.1.1.5	2.1.1, 7.0	137	147
+character-type-name	no	2.1.1.5	2.1.1.5, 7.0	137	147
+character-variable	no	5.3	5.3, 6.1	137	147
+comment	no	8.4	8.2	137	147
+compile-time-bit-formula	no	5.2	4.4, 5.0	137	147
+compile-time-character-formula	no	5.3	4.4, 5.0	137	147
+compile-time-fixed-formula	no	5.1.3	5.1	137	147
+compile-time-floating-formula	no	5.1.2	1.4, 5.1	137	147
+compile-time-formula	no	5.0	2.1.6	137	147
+compile-time-integer-formula	no	5.1.1	1.4, 2.1.1.1, 2.1.1.2, 2.1.1.3, 2.1.1.4, 2.1.1.5, 2.1.1.6, 2.1.2.1, 2.1.2.2, 2.1.2.4, 2.1.6, 2.6, 4.4, 5.1, 6.3.9	137	147
+compile-time-numeric-formula	no	5.1	5.0	137	147
+compile-time-pointer-formula	no	5.5	5.0	137	147
+compile-time-status-formula	no	5.4	2.1.2.1, 2.1.6, 4.4, 5.0	137	147
+complete-program	no	1.1		137	147
+COMPOOL	yes		1.2.1, 8.2.2, 9.1	137	147
+compool-declaration	no	2.0	1.2.1, 2.0	137	147
+compool-declared-name	no	9.1	9.1	138	148
+compool-directive	no	9.1	9.0	138	148
+compool-directive-list	no	9.1	9.1	138	148
+compool-file-name	no	9.1	9.1	138	148
+compool-module	no	1.2.1	1.1	138	148
+compool-name	no	1.2.1	1.2.1	138	148
+compound-def	no	2.5.1	2.5.1	138	148
+compound-ref	no	2.5.2	2.5.2	138	148
+compound-statement	no	4.0	4.0	138	148
+CONDITION	yes		8.2.2	138	148
+conditional-statement	no	4.3	4.3	138	148
+CONSTANT	yes		8.2.2	138	148
+constant-declaration	no	2.1.3	2.0, 2.1	138	148
+constant-index	no	2.1.6	2.1.6	138	148
+constant-item-name	no	2.1.3	2.1.3, 6.1, 6.2	138	148
+constant-table-item-name	no	6.2	6.2	138	148
+constant-table-name	no	2.1.3	2.1.3, 6.2	138	148
+continuation	no	4.2	4.2	138	148
+control-clause	no	4.2	4.2	138	148
+control-item	no	4.2	4.2	138	148
+controlled-statement	no	4.2	4.2	138	148
+control-letter	no	4.2	4.2, 6.2	138	148
+control-variable	no	4.2	4.2	138	148
+COPY	yes		9.2.1	138	148
+copy-directive	no	9.2.1	9.0	138	148
+D	yes		2.1.2.3, 8.1, 8.3.2	139	149
+data-declaration	no	2.1	2.0, 2.1.4, 2.5.1, 2.5.2	139	149
+data-name	no	2.6	2.6, 3.3, 9.5, 9.8	139	149
+declaration	no	2.0	1.2.2, 1.2.3, 2.0, 3.1, 3.2	139	149
+DEF	yes		1.2.2, 2.5.1, 8.2.2	139	149
+DEFAULT	yes		4.4, 8.2.2	139	149
+default-option	no	4.4	4.4	139	149
+default-preset-sublist	no	2.1.6	2.1.6	139	149
+default-sublist	no	2.1.1.6	2.1.1.6	139	149
+def-block-instantiation	no	2.5.1	2.5.1	139	149
+DEFINE	yes		2.4, 8.2.2	139	149
+define-call	no	2.4.1	8.2	139	149
+define-declaration	no	2.4	2.0	139	149
+define-name	no	2.4	2.4, 2.4.1	139	149
+define-string	no	2.4	2.4, 8.2	139	149
+definition-part	no	2.4	2.4	139	149
+def-specification	no	2.5.1	2.5	139	149
+def-specification-choice	no	2.5.1	2.5.1	139	149
+dereference	no	6.1	6.1	139	149
+dereference-operator	no	8.2.3	8.2.3	139	149
+digit	no	8.1	8.1, 8.2.1, 8.3.1, 8.3.2	139	149
+dimension	no	2.1.2.1	2.1.2.1	139	149
+dimension-list	no	2.1.2.1	2.1.2, 2.1.3, 2.2	139	149
+dimension-number	no	6.3.9	6.3.9	140	150
+directive	no	9.0		140	150
+DROP	yes		9.8	140	150
+drop-directive	no	9.8	9.0	140	150
+E	yes		8.1, 8.3.2	140	150
+EJECT	yes		9.7.1	140	150
+eject-directive	no	9.7.1	9.0	140	150
+ELSE	yes		4.3, 8.2.2	140	150
+else-clause	no	4.3	4.3	140	150
+ENCAPSULATION	yes		8.2.2	140	150
+END	yes		1.2.3, 2.0, 2.1.2.3, 2.1.2.4, 2.1.4, 2.5.1, 2.5.2, 2.7, 3.1, 4.0, 4.4, 8.2.2, 9.2.2	140	150
+end-directive	no	9.2.2	9.0	140	150
+entry-size	no	2.1.2.4	2.1.2.4	140	150
+entry-specifier	no	2.1.2	2.1.2, 2.2	140	150
+equal-or-not-equal-operator	no	8.2.3	5.2.1, 8.2.3	140	150
+EQV	yes		5.2, 8.2.2, 8.2.3	140	150
+eqv-continuation	no	5.2	5.2	140	150
+EXIT	yes		4.8, 8.2.2	140	150
+exit-statement	no	4.8	4.0	140	150
+exponent	no	8.3.1	8.3.1	140	150
+EXPORTS	yes		8.2.2	140	150
+external-declaration	no	2.5	2.0	140	150
+F	yes		2.1.1.2, 7.0, 8.1, 8.3.2	141	151
+FALLTHRU	yes		4.4, 8.2.2	141	151
+FALSE	yes		8.2.2, 8.3.3	141	151
+fbit	no	6.3.3	6.1, 6.3.3	141	151
+fbyte	no	6.3.4	6.1, 6.3.4	141	151
+FIRST	yes		6.3.11, 8.2.2	141	151
+fixed-conversion	no	7.0	5.1.3	141	151
+fixed-factor	no	5.1.3	5.1.3	141	151
+fixed-formula	no	5.1.3	5.1, 5.1.3, 5.2.1	141	151
+fixed-function-call	no	5.1.3	5.1.3	141	151
+fixed-item-description	no	2.1.1.3	2.1.1.3	141	151
+fixed-literal	no	8.3.1	5.1.3, 8.3.1	141	151
+fixed-machine-parameter	no	1.4	5.1.3	141	151
+FIXEDPRECISION	yes		1.4	141	151
+fixed-term	no	5.1.3	5.1.3	141	151
+fixed-type-description	no	2.1.1.3	2.1.1, 7.0	141	151
+fixed-type-name	no	2.1.1.3	2.1.1.3, 7.0	141	151
+fixed-variable	no	5.1.3	5.1.3	141	151
+floating-conversion	no	7.0	5.1.2	141	151
+floating-factor	no	5.1.2	5.1.2	141	151
+floating-formula	no	5.1.2	5.1, 5.1.2, 5.2.1	141	151
+floating-function-call	no	5.1.2	5.1.2	141	151
+floating-item-description	no	2.1.1.2	2.1.1.2	141	151
+floating-literal	no	8.3.1	5.1.2, 8.3.1	141	151
+floating-machine-parameter	no	1.4	5.1.2	142	152
+floating-primary	no	5.1.2	5.1.2	142	152
+floating-term	no	5.1.2	5.1.2	142	152
+floating-type-description	no	2.1.1.2	2.1.1, 7.0	142	152
+floating-type-name	no	2.1.1.2	2.1.1.2, 7.0	142	152
+floating-variable	no	5.1.2	5.1.2	142	152
+FLOATPRECISION	yes		1.4	142	152
+FLOATRADIX	yes		1.4	142	152
+FLOATRELPRECISION	yes		1.4	142	152
+FLOATUNDERFLOW	yes		1.4	142	152
+FOR	yes		4.2, 8.2.2	142	152
+for-clause	no	4.2	4.2	142	152
+formal-define-parameter	no	2.4	2.4	142	152
+formal-define-parameter-list	no	2.4	2.4	142	152
+formal-input-parameter	no	3.3	3.3	142	152
+formal-output-parameter	no	3.3	3.3	142	152
+formal-parameter-list	no	3.3	3.1, 3.2	142	152
+formula	no	5.0	4.1, 4.2, 4.5, 5.1.1, 5.1.2, 5.1.3, 5.2, 5.3, 5.4, 5.5, 5.6, 6.3.8	142	152
+fractional-form	no	8.3.1	8.3.1	142	152
+fraction-specifier	no	2.1.1.3	1.4, 2.1.1.3	142	152
+FREE	yes		8.2.2	142	152
+function-body	no	3.2	3.2	142	152
+function-call	no	6.3	5.1.1, 5.1.2, 5.1.3, 5.2, 5.3, 5.4	143	153
+function-declaration	no	3.2	3.0	143	153
+function-definition	no	3.2	3.0	143	153
+function-heading	no	3.2	3.2	143	153
+function-name	no	3.2	3.2, 3.3, 4.5, 6.1, 6.3, 6.3.1	143	153
+G	yes		8.1, 8.3.2	143	153
+GOTO	yes		4.7, 8.2.2	143	153
+goto-statement	no	4.7	4.0	143	153
+H	yes		8.1, 8.3.2	143	153
+HANDLER	yes		8.2.2	143	153
+I	yes		8.1, 8.3.2	143	153
+IF	yes		4.3, 8.2.2	143	153
+if-statement	no	4.3	4.0	143	153
+IMPLFIXEDPRECISION	yes		1.4	143	153
+IMPLFLOATPRECISION	yes		1.4	143	153
+IMPLINTSIZE	yes		1.4	143	153
+IN	yes		8.2.2	143	153
+increment-amount	no	6.3.2	6.3.2	143	153
+index	no	6.1	6.1	143	153
+INITIALIZE	yes		9.10	143	153
+initialize-directive	no	9.10	9.0	143	153
+initial-value	no	4.2	4.2	143	153
+INLINE	yes		3.4, 8.2.2	143	153
+inline-declaration	no	3.4	2.0	144	154
+input-parameter-name	no	3.3	3.3	144	154
+INSTANCE	yes		8.2.2	144	154
+integer-conversion	no	7.0	5.1.1	144	154
+integer-factor	no	5.1.1	5.1.1, 5.1.3	144	154
+integer-formula	no	5.1.1	4.4, 4.9, 5.1, 5.1.1, 5.2.1, 6.1, 6.3.2, 6.3.3, 6.3.4, 6.3.5	144	154
+integer-function-call	no	5.1.1	5.1.1	144	154
+integer-item-description	no	2.1.1.1	2.1.1.1	144	154
+integer-literal	no	8.3.1	5.1.1, 8.3.1, 9.8	144	154
+integer-machine-parameter	no	1.4	5.1.1	144	154
+integer-primary	no	5.1.1	5.1.1, 5.1.2	144	154
+integer-size	no	2.1.1.1	1.4, 2.1.1.1	144	154
+integer-term	no	5.1.1	5.1.1, 5.1.3	144	154
+integer-type-description	no	2.1.1.1	2.1.1, 7.0	144	154
+integer-type-name	no	2.1.1.1	2.1.1.1, 7.0	144	154
+integer-variable	no	5.1.1	5.1.1	144	154
+INTERFERENCE	yes		9.5	144	154
+interference-control	no	9.5	9.5	144	154
+interference-directive	no	9.5	9.0	144	154
+INTERRUPT	yes		8.2.2	144	154
+INTPRECISION	yes		1.4	144	154
+intrinsic-function-call	no	6.3	6.3	144	154
+ISBASE	yes		9.8	144	154
+isbase-directive	no	9.8	9.0	144	154
+ITEM	yes		2.1.1, 2.1.2.3, 2.1.2.4, 8.2.2,	145	155
+item	no	6.1	6.1	145	155
+item-declaration	no	2.1.1	2.1	145	155
+item-dereference	no	6.1	6.1	145	155
+item-name	no	2.1.1	2.1.1, 2.6, 4.2, 6.1	145	155
+item-preset	no	2.1.6	2.1.1, 2.1.3	145	155
+item-preset-value	no	2.1.6	2.1.6	145	155
+item-type-declaration	no	2.2	2.2	145	155
+item-type-description	no	2.1.1	2.1.1, 2.1.2.3, 2.1.2.4, 2.2, 3.2	145	155
+item-type-name	no	2.2	2.1.1.1, 2.1.1.2, 2.1.1.3, 2.1.1.4, 2.1.1.5, 2.1.1.6, 2.1.1.7, 2.2	145	155
+J	yes		8.1, 8.3.2	145	155
+K	yes		8.1, 8.3.2	145	155
+L	yes		8.1, 8.3.2	145	155
+LABEL	yes		2.3, 8.2.2	145	155
+label	no	4.0	1.2.3, 3.1, 4.0, 4.4	145	155
+LAST	yes		6.3.11, 8.2.2	145	155
+LBOUND	yes		6.3.9, 8.2.2	145	155
+LEFTRIGHT	yes		9.9	145	155
+leftright-directive	no	9.9	9.0	145	155
+letter	no	8.1	2.1.1.6, 2.4, 4.2, 8.1, 8.2, 8.2.1	145	155
+letter-digit-$-or-prime	no	8.2.1	8.2.1	146	156
+letter-or-$	no	8.2.1	8.2.1	146	156
+LIKE	yes		2.2, 8.2.2	146	156
+like-option	no	2.2	2.2	146	156
+LINKAGE	yes		9.3	146	156
+linkage-directive	no	9.3	9.0	146	156
+LIST	yes		9.7.1	146	156
+LISTBOTH	yes		9.7.2	146	156
+listboth-directive	no	9.7.2	9.0	146	156
+list-directive	no	9.7.1	9.0	146	156
+LISTEXP	yes		9.7.2	146	156
+listexp-directive	no	9.7.2	9.0	146	156
+LISTINV	yes		9.7.2	146	156
+listinv-directive	no	9.7.2	9.0	146	156
+literal	no	8.3	8.2	146	156
+LOC	yes		6.3.1, 8.2.2	146	156
+loc-argument	no	6.3.1	6.3.1	146	156
+location-specifier	no	2.1.2.4	2.1.2.4	146	156
+loc-function	no	6.3.1	6.3	146	156
+LOCSINWORD	yes		1.4	146	156
+logical-continuation	no	5.2	5.2	146	156
+logical-operand	no	5.2	5.2	146	156
+logical-operator	no	8.2.3	8.2.3	146	156
+loop-statement	no	4.2	4.0	146	156
+loop-type	no	4.2	4.2	147	157
+lower-bound	no	2.1.2.1	2.1.2.1, 4.4	147	157
+lower-bound-option	no	2.1.2.1	2.1.2.1	147	157
+M	yes		2.1.2.3, 8.1, 8.3.2	147	157
+machine-specific-function-call	no	6.3	6.3	147	157
+machine-specific-procedure-call	no	4.5	4.5	147	157
+main-program-module	no	1.2.3	1.1	147	157
+mark	no	8.1	8.1	147	157
+MAXBITS	yes		1.4	147	157
+MAXBYTES	yes		1.4	147	157
+MAXFIXED	yes		1.4	147	157
+MAXFIXEDPRECISION	yes		1.4	147	157
+MAXFLOAT	yes		1.4	147	157
+MAXFLOATPRECISION	yes		1.4	147	157
+MAXINT	yes		1.4	147	157
+MAXINTSIZE	yes		1.4	147	157
+MAXSIGDIGITS	yes		1.4	147	157
+MAXTABLESIZE	yes		1.4	147	157
+MINFIXED	yes		1.4	147	157
+MINFLOAT	yes		1.4	147	157
+MINFRACTION	yes		1.4	147	157
+MININT	yes		1.4	147	157
+MINRELPRECISION	yes		1.4	147	157
+MINSCALE	yes		1.4	147	157
+MINSIZE	yes		1.4	147	157
+MOD	yes		8.2.2, 8.2.3	148	158
+module	no	1.1	1.1	148	158
+multiply-divide-or-mod	no	8.2.3	5.1.1, 8.2.3	148	158
+multiply-or-divide	no	8.2.3	5.1.2, 5.1.3, 8.2.3	148	158
+N	yes		2.1.2.3, 8.1, 8.3.2	148	158
+name	no	8.2.1	1.2.1, 1.2.3, 2.1.1, 2.1.1.6, 2.1.2.3, 2.1.3, 2.2, 2.4, 3.1, 3.2, 4.0, 8.2, 9.1, 9.4	148	158
+named-bit-constant	no	5.2	5.2	148	158
+named-character-constant	no	5.3	5.3	148	158
+named-constant	no	6.2	5.1.1, 5.1.2, 5.1.3, 5.2, 5.3, 5.4, 5.5, 5.6	148	158
+named-fixed-constant	no	5.1.3	5.1.3	148	158
+named-floating-constant	no	5.1.2	5.1.2	148	158
+named-integer-constant	no	5.1.1	5.1.1	148	158
+named-pointer-constant	no	5.5	5.5	148	158
+named-status-constant	no	5.4	5.4	148	158
+named-table-constant	no	5.6	5.6	148	158
+named-variable	no	6.1	6.1, 6.3.1	148	158
+nbit	no	6.3.3	6.1, 6.3.3	148	158
+nbyte	no	6.3.4	6.1, 6.3.4	148	158
+NENT	yes		6.3.12, 8.2.2	148	158
+nent-argument	no	6.3.12	6.3.12	148	158
+nent-function	no	6.3.12	6.3	148	158
+NEW	yes		8.2.2	149	159
+NEXT	yes		6.3.2, 8.2.2	149	159
+next-argument	no	6.3.2	6.3.2	149	159
+next-function	no	6.3.2	6.3	149	159
+NOLIST	yes		9.7.1	149	159
+nolist-directive	no	9.7.1	9.0	149	159
+non-nested-subroutine	no	1.2.2	1.2.2, 1.2.3	149	159
+NOT	yes		5.2, 8.2.2, 8.2.3	149	159
+NULL	yes		8.2.2, 8.3.5	149	159
+null-declaration	no	2.7	2.0, 2.1.2.3, 2.1.2.4, 2.1.4, 2.5.1, 2.5.2	149	159
+null-statement	no	4.0	4.0	149	159
+number	no	8.3.1	8.3.1	149	159
+numeric-formula	no	5.1	4.2, 5.0, 6.3.6, 6.3.7	149	159
+numeric-literal	no	8.3.1	8.3	149	159
+NWDSEN	yes		6.3.10, 8.2.2	149	159
+nwdsen-argument	no	6.3.10	6.3.10	149	159
+nwdsen-function	no	6.3.10	6.3	149	159
+O	yes		8.1, 8.3.2	149	159
+operator	no	8.2.3	8.2	149	159
+OR	yes		5.2, 8.2.2, 8.2.3	149	159
+or-continuation	no	5.2	5.2	149	159
+ORDER	yes		9.11	149	159
+order-directive	no	9.11	9.0	149	159
+ordinary-entry-specifier	no	2.1.2.3	2.1.2	150	160
+ordinary-table-body	no	2.1.2.3	2.1.2.3	150	160
+ordinary-table-item-declaration	no	2.1.2.3	2.1.2.3	150	160
+ordinary-table-options	no	2.1.2.3	2.1.2.3	150	160
+other-character	no		8.1	150	160
+output-parameter-name	no	3.3	3.3	150	160
+OVERLAY	yes		2.6, 8.2.2	150	160
+overlay-address	no	2.6	2.6	150	160
+overlay-declaration	no	2.6	2.0, 2.1.4	150	160
+overlay-element	no	2.6	2.6	150	160
+overlay-expression	no	2.6	2.6	150	160
+overlay-string	no	2.6	2.6	150	160
+P	yes		2.1.1.7, 7.0, 8.1, 8.3.2	150	160
+packing-specifier	no	2.1.2.3	2.1.2.3	150	160
+PARALLEL	yes		2.1.2.2, 8.2.2	150	160
+parameter-binding	no	3.3	3.3	150	160
+plus-or-minus	no	8.2.3	5.1.1, 5.1.2, 5.1.3, 8.2.3	150	160
+pointer-conversion	no	7.0	5.5	150	160
+pointer-formula	no	5.5	5.0, 5.2.1, 5.5, 6.1, 6.3.2	150	160
+pointer-function-call	no	5.5	5.5	150	160
+pointer-item-description	no	2.1.1.7	2.1.1.7	150	160
+pointer-item-name	no	6.1	6.1	150	160
+pointer-literal	no	8.3.5	5.5	150	160
+pointer-type-description	no	2.1.1.7	2.1.1, 7.0	151	161
+pointer-type-name	no	2.1.1.7	2.1.1.7, 7.0	151	161
+pointer-variable	no	5.5	5.5	151	161
+POS	yes		2.1.2.4, 2.1.6, 2.6	151	161
+precision	no	2.1.1.2	1.4, 2.1.1.2	151	161
+preset-index-specifier	no	2.1.6	2.1.6	151	161
+preset-values-option	no	2.1.6	2.1.6	151	161
+PROC	yes		3.1, 3.2, 8.2.2	151	161
+procedure-body	no	3.1	3.1	151	161
+procedure-call-statement	no	4.5	4.0	151	161
+procedure-declaration	no	3.1	3.0	151	161
+procedure-definition	no	3.1	3.0	151	161
+procedure-heading	no	3.1	3.1	151	161
+procedure-module	no	1.2.2	1.1	151	161
+procedure-name	no	3.1	3.1, 3.3, 4.5, 6.3.1	151	161
+PROGRAM	yes		1.2.3, 8.2.2	151	161
+program-body	no	1.2.3	1.2.3	151	161
+program-name	no	1.2.3	1.2.3	151	161
+PROTECTED	yes		8.2.2	151	161
+Q	yes		8.1, 8.3.2	151	161
+R	yes		2.1.1.2, 8.1, 8.3.2	151	161
+READONLY	yes		8.2.2	151	161
+real-literal	no	8.3.1	8.3.1	151	161
+REARRANGE	yes		9.9	151	161
+rearrange-directive	no	9.9	9.0	152	162
+REC	yes		3.1, 8.2.2	152	162
+REDUCIBLE	yes		9.6	152	162
+reducible-directive	no	9.6	9.0	152	162
+REF	yes		2.5.2, 8.2.2	152	162
+ref-specification	no	2.5.2	2.5	152	162
+ref-specification-choice	no	2.5.2	2.5.2	152	162
+REGISTER	yes		8.2.2	152	162
+relational-expression	no	5.2.1	5.2	152	162
+relational-operator	no	8.2.3	5.2.1, 8.2.3	152	162
+RENT	yes		3.1, 8.2.2	152	162
+REP	yes		7.0, 8.2.2	152	162
+rep-conversion	no	7.0	6.1, 7.0	152	162
+repetition-count	no	2.1.6	2.1.6	152	162
+rep-function-variable	no	6.1	6.1	152	162
+reserved-word	no	8.2.2	2.1.1.6, 8.2	152	162
+RETURN	yes		4.6, 8.2.2	152	162
+return-statement	no	4.6	4.0	152	162
+round-or-truncate	no	2.1.1.2	2.1.1.1, 2.1.1.2, 2.1.1.3	152	162
+S	yes		2.1.1.1, 7.0, 8.1, 8.3.2	152	162
+scale-specifier	no	2.1.1.3	1.4, 2.1.1.3	152	162
+separator	no	8.2.4	8.2	152	162
+SGN	yes		6.3.7, 8.2.2	152	162
+shift-count	no	6.3.5	6.3.5	153	163
+shift-direction	no	6.3.5	6.3.5	153	163
+shift-function	no	6.3.5	6.3	153	163
+SHIFTL	yes		6.3.5, 8.2.2	153	163
+SHIFTR	yes		6.3.5, 8.2.2	153	163
+sign	no	8.3.1	5.1.1, 5.1.2, 5.1.3, 8.3.1	153	163
+SIGNAL	yes		8.2.2	153	163
+sign-function	no	6.3.7	6.3	153	163
+simple-def	no	2.5.1	2.5.1	153	163
+simple-ref	no	2.5.2	2.5.2	153	163
+simple-statement	no	4.0	4.0	153	163
+size-argument	no	6.3.8	6.3.8	153	163
+size-function	no	6.3.8	6.3	153	163
+size-type	no	6.3.8	6.3.8	153	163
+SKIP	yes		9.2.2	153	163
+skip-directive	no	9.2.2	9.0	153	163
+spacer	no	2.6	2.6	153	163
+specified-entry-specifier	no	2.1.2.4	2.1.2	153	163
+specified-item-description	no	2.1.2.4	2.1.2.4	153	163
+specified-preset-sublist	no	2.1.6	2.1.6	153	163
+specified-sublist	no	2.1.1.6	2.1.1.6	153	163
+specified-table-body	no	2.1.2.4	2.1.2.4	153	163
+specified-table-item-declaration	no	2.1.2.4	2.1.2.4	153	163
+specified-table-options	no	2.1.2.4	2.1.2.4	153	163
+START	yes		1.2.1, 1.2.2, 1.2.3, 8.2.2	154	164
+starting-bit	no	2.1.2.4	2.1.2.4	154	164
+starting-word	no	2.1.2.4	2.1.2.4	154	164
+statement	no	4.0	1.2.3, 3.1, 4.0, 4.2, 4.3, 4.4	154	164
+statement-name	no	4.0	2.3, 3.3, 4.0, 4.5, 4.7, 6.3.1	154	164
+statement-name-declaration	no	2.3	2.0, 2.5.1	154	164
+STATIC	yes		2.1.5, 8.2.2	154	164
+STATUS	yes		2.1.1.6, 8.2.2	154	164
+status	no	2.1.1.6	2.1.1.6	154	164
+status-constant	no	2.1.1.6	2.1.1.6, 5.4, 8.2	154	164
+status-conversion	no	7.0	5.4	154	164
+status-formula	no	5.4	4.4, 5.0, 5.4, 6.1, 6.3.11	154	164
+status-function-call	no	5.4	5.4	154	164
+status-inverse-argument	no	6.3.11	6.3.11	154	164
+status-inverse-function	no	6.3.11	6.3	154	164
+status-item-description	no	2.1.1.6	2.1.1.6	154	164
+status-list	no	2.1.1.6	2.1.1.6	154	164
+status-list-index	no	2.1.1.6	2.1.1.6	154	164
+status-size	no	2.1.1.6	2.1.1.6	154	164
+status-type-description	no	2.1.1.6	2.1.1, 7.0	154	164
+status-type-name	no	2.1.1.6	2.1.1.6, 6.3.11, 7.0	154	164
+status-variable	no	5.4	5.4	154	164
+STOP	yes		4.9, 8.2.2	154	164
+stop-statement	no	4.9	4.0	155	165
+structure-specifier	no	2.1.2.2	2.1.2, 2.2	155	165
+subroutine-attribute	no	3.1	3.1, 3.2	155	165
+subroutine-body	no	3.1	3.1, 3.2	155	165
+subroutine-declaration	no	3.0	2.0, 2.5.2	155	165
+subroutine-definition	no	3.0	1.2.2, 1.2.3, 3.1	155	165
+subroutine-name	no	3.3	3.3, 3.4	155	165
+subscript	no	6.1	6.1, 6.2	155	165
+symbol	no	8.2	9.3	155	165
+T	yes		2.1.1.2, 2.1.2.2, 8.1, 8.3.2	155	165
+TABLE	yes		2.1.2, 2.2, 8.2.2	155	165
+table	no	6.1	6.1	155	165
+table-conversion	no	7.0	5.6	155	165
+table-declaration	no	2.1.2	2.1	155	165
+table-dereference	no	6.1	6.1	155	165
+table-description	no	2.1.2	2.1.2, 2.1.3	155	165
+table-entry	no	6.1	6.1	155	165
+table-formula	no	5.6	5.0, 5.6	155	165
+table-item	no	6.1	6.1	155	165
+table-item-name	no	2.1.2.3	2.1.2.3, 2.1.2.4, 6.1, 6.2	155	165
+table-name	no	2.1.2	2.1.2, 2.6, 6.1, 6.3.9, 6.3.10, 6.3.12	155	165
+table-preset	no	2.1.6	2.1.2, 2.1.2.3, 2.1.2.4	156	166
+table-preset-list	no	2.1.6	2.1.6	156	166
+table-type-declaration	no	2.2	2.2	156	166
+table-type-name	no	2.2	2.1.1.7, 2.1.2, 2.2, 6.3.9, 6.3.10, 6.3.12, 7.0	156	166
+table-type-specifier	no	2.2	2.2	156	166
+table-variable	no	5.6	5.6	156	166
+TERM	yes		1.2.1, 1.2.3, 8.2.2	156	166
+THEN	yes		4.2, 8.2.2	156	166
+then-phrase	no	4.2	4.2	156	166
+TO	yes		8.2.2	156	166
+TRACE	yes		9.4	156	166
+trace-control	no	9.4	9.4	156	166
+trace-directive	no	9.4	9.0	156	166
+TRUE	yes		8.2.2, 8.3.3	156	166
+TYPE	yes		2.2, 8.2.2	156	166
+type-declaration	no	2.2	2.0	156	166
+type-name	no	2.1.1.7	2.1.1.7	156	166
+U	yes		2.1.1.1, 7.0, 8.1, 8.3.2	156	166
+UBOUND	yes		6.3.9, 8.2.2	156	166
+UPDATE	yes		8.2.2	156	166
+upper-bound	no	2.1.2.1	2.1.2.1, 4.4	156	166
+user-defined-function-call	no	6.3	6.3	156	166
+user-defined-procedure-call	no	4.5	4.5	156	166
+V	yes		2.1.1.6, 2.1.2.4, 8.1, 8.3.2	157	167
+variable	no	6.1	4.1, 4.5, 5.1.1, 5.1.2, 5.1.3, 5.2, 5.3, 5.4, 5.5, 5.6	157	167
+variable-list	no	4.1	4.1	157	167
+W	yes		2.1.2.4, 2.6, 8.1	157	167
+which-bound	no	6.3.9	6.3.9	157	167
+WHILE	yes		4.2, 8.2.2	157	167
+while-clause	no	4.2	4.2	157	167
+while-phrase	no	4.2	4.2	157	167
+WITH	yes		8.2.2	157	167
+WORDSIZE	yes		6.3.8, 8.2.2	157	167
+words-per-entry	no	2.1.2.4	2.1.2.4	157	167
+WRITEONLY	yes		8.2.2	157	167
+X	yes		8.1	157	167
+XOR	yes		5.2, 8.2.2, 8.2.3	157	167
+xor-continuation	no	5.2	5.2	157	167
+Y	yes		8.1	157	167
+Z	yes		2.1.1.2, 8.1	157	167
+ZONE	yes		8.2.2	157	167

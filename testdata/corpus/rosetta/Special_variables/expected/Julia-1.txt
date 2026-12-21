@@ -1,0 +1,1 @@
+"ARGS, C_NULL, DEPOT_PATH, DL_LOAD_PATH, ENDIAN_BOM, ENV, Inf, Inf16, Inf32, Inf64, InsertionSort, LOAD_PATH, MergeSort, NaN, NaN16, NaN32, NaN64, PROGRAM_FILE, QuickSort, RoundDown, RoundFromZero, RoundNearest, RoundNearestTiesAway, RoundNearestTiesUp, RoundToZero, RoundUp, VERSION, Vararg, devnull, im, missing, nothing, pi, stderr, stdin, stdout, text_colors, undef, π, ℯ"

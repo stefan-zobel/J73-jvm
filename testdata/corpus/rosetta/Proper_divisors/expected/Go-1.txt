@@ -1,0 +1,17 @@
+The proper divisors of the following numbers are :
+
+ 1 -> (None)
+ 2 ->  1
+ 3 ->  1
+ 4 ->  1 2
+ 5 ->  1
+ 6 ->  1 2 3
+ 7 ->  1
+ 8 ->  1 2 4
+ 9 ->  1 3
+10 ->  1 2 5
+
+The following number(s) <= 20000 have the most proper divisors, namely 79 
+
+15120
+18480

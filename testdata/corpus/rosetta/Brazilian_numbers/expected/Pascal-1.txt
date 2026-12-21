@@ -1,0 +1,86 @@
+first 20 brazilian numbers
+         7 = 7              111 to base 2
+         8 = 2^3            22 to base 3
+        10 = 2*5            22 to base 4
+        12 = 2^2*3              22 to base 5
+        13 = 13             111 to base 3
+        14 = 2*7            22 to base 6
+        15 = 3*5            33 to base 4
+        16 = 2^4            22 to base 7
+        18 = 2*3^2              22 to base 8
+        20 = 2^2*5              22 to base 9
+        21 = 3*7            33 to base 6
+        22 = 2*11           22 to base 10
+        24 = 2^3*3              22 to base 11
+        26 = 2*13           22 to base 12
+        27 = 3^3            33 to base 8
+        28 = 2^2*7              22 to base 13
+        30 = 2*3*5              22 to base 14
+        31 = 31             11111 to base 2
+        32 = 2^5            22 to base 15
+        33 = 3*11           33 to base 10
+
+first 33 odd brazilian numbers
+         7 = 7              111 to base 2
+        13 = 13             111 to base 3
+        15 = 3*5            33 to base 4
+        21 = 3*7            33 to base 6
+        27 = 3^3            33 to base 8
+        31 = 31             11111 to base 2
+        33 = 3*11           33 to base 10
+        35 = 5*7            55 to base 6
+        39 = 3*13           33 to base 12
+        43 = 43             111 to base 6
+        45 = 3^2*5              33 to base 14
+        51 = 3*17           33 to base 16
+        55 = 5*11           55 to base 10
+        57 = 3*19           33 to base 18
+        63 = 3^2*7              33 to base 20
+        65 = 5*13           55 to base 12
+        69 = 3*23           33 to base 22
+        73 = 73             111 to base 8
+        75 = 3*5^2              33 to base 24
+        77 = 7*11           77 to base 10
+        81 = 3^4            33 to base 26
+        85 = 5*17           55 to base 16
+        87 = 3*29           33 to base 28
+        91 = 7*13           77 to base 12
+        93 = 3*31           33 to base 30
+        95 = 5*19           55 to base 18
+        99 = 3^2*11             33 to base 32
+       105 = 3*5*7              33 to base 34
+       111 = 3*37           33 to base 36
+       115 = 5*23           55 to base 22
+       117 = 3^2*13             33 to base 38
+       119 = 7*17           77 to base 16
+       121 = 11^2           11111 to base 3
+
+first 20 brazilian prime numbers
+         7 = 7              111 to base 2
+        13 = 13             111 to base 3
+        31 = 31             11111 to base 2
+        43 = 43             111 to base 6
+        73 = 73             111 to base 8
+       127 = 127            1111111 to base 2
+       157 = 157            111 to base 12
+       211 = 211            111 to base 14
+       241 = 241            111 to base 15
+       307 = 307            111 to base 17
+       421 = 421            111 to base 20
+       463 = 463            111 to base 21
+       601 = 601            111 to base 24
+       757 = 757            111 to base 27
+      1093 = 1093           1111111 to base 3
+      1123 = 1123           111 to base 33
+      1483 = 1483           111 to base 38
+      1723 = 1723           111 to base 41
+      2551 = 2551           111 to base 50
+      2801 = 2801           11111 to base 7
+
+count brazilian numbers up to 1053421821 = 1000000000
+Count of primes                 53422305
+     21657 ms  ( from 30971 ms )
+
+real	0m26,411s -> marking small factors improved 7.8-> 3.8 seconds
+user	0m26,239s
+sys	0m0,157s

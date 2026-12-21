@@ -1,0 +1,19 @@
+TYPE SHORT'ID TABLE;
+
+      BEGIN
+
+      ITEM NAME C 20;
+
+      ITEM ADDRESS C 50;
+
+      END
+
+TYPE A'MED'ID TABLE LIKE SHORT'ID;
+
+      BEGIN
+
+      ITEM PHONE C 10;
+
+      ITEM MARRIED B;
+
+      END

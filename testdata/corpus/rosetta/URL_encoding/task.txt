@@ -1,0 +1,2 @@
+URL encoding
+https://rosettacode.org/wiki/URL_encoding

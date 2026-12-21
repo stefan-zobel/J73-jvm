@@ -1,0 +1,6 @@
+julia> gcd(4,12)
+4
+julia> gcd(6,12)
+6
+julia> gcd(7,12)
+1

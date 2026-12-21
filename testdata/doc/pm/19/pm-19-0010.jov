@@ -1,0 +1,7 @@
+     TABLE FACTORS (1:100) D;
+        BEGIN
+        ITEM FIRST A 2,4;
+        ITEM SECOND A 2,4;
+        ITEM LAST  A 2,4;
+        END
+     ITEM TEMP A 2,4;

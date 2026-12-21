@@ -1,0 +1,46 @@
+START !COMPOOL ('J73IO');
+PROGRAM BELLNUMBERS;
+BEGIN
+  CONSTANT ITEM ROWS S 15 = 15;
+  "The Bell triangle, row by row: element (ROW, COL) is at ROW * (ROW - 1) / 2 + COL"
+  TABLE TRI (0 : ROWS * (ROWS + 1) / 2 - 1) S 31;
+  MAKE;
+  PUTA(SYSOUT, 'The first 15 Bell numbers are:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= ROWS;
+    BEGIN
+    PUTI(SYSOUT, I, 0); PUTA(SYSOUT, ': ', 2); PUTI(SYSOUT, TRI(IDX(I, 0)), 0);
+    ENDREC(SYSOUT);
+    END
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'The first 10 rows of the Bell triangle:', 0);
+  ENDREC(SYSOUT);
+  FOR R : 1 BY 1 WHILE R <= 10;
+    BEGIN
+    FOR C : 0 BY 1 WHILE C <= R - 1;
+      PUTI(SYSOUT, TRI(IDX(R, C)), 7);
+    ENDREC(SYSOUT);
+    END
+
+  PROC IDX (ROW, COL) S 15;
+    BEGIN
+    ITEM ROW S 15;
+    ITEM COL S 15;
+    IDX = ROW * (ROW - 1) / 2 + COL;
+    END
+
+  "Fill the triangle"
+  PROC MAKE;
+    BEGIN
+    FOR I : 0 BY 1 WHILE I <= UBOUND(TRI, 0);
+      TRI(I) = 0;
+    TRI(IDX(1, 0)) = 1;
+    FOR I : 2 BY 1 WHILE I <= ROWS;
+      BEGIN
+      TRI(IDX(I, 0)) = TRI(IDX(I - 1, I - 2));
+      FOR J : 1 BY 1 WHILE J <= I - 1;
+        TRI(IDX(I, J)) = TRI(IDX(I, J - 1)) + TRI(IDX(I - 1, J - 1));
+      END
+    END
+END
+TERM

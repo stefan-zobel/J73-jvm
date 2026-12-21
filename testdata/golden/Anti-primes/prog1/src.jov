@@ -1,0 +1,44 @@
+START !COMPOOL ('J73IO');
+PROGRAM ANTIPRIMES;
+BEGIN
+  "The first 20 anti-primes, which have more divisors than every smaller number. FACTORS counts
+   the divisors in pairs up to the square root, which gives the same counts as the CLU program
+   with far fewer divisions. The output has a blank after each number and no record end."
+  ITEM BEST S 15 = 0;
+  ITEM COUNT S 15 = 0;
+  ITEM NUMBER S 15 = 0;
+  ITEM DIVS S 15;
+
+  WHILE COUNT < 20;
+    BEGIN
+    NUMBER = NUMBER + 1;
+    DIVS = FACTORS(NUMBER);
+    IF DIVS > BEST;
+      BEGIN
+      PUTI(SYSOUT, NUMBER, 0);
+      PUTX(SYSOUT, 1);
+      BEST = DIVS;
+      COUNT = COUNT + 1;
+      END
+    END
+
+  PROC FACTORS(VALUE) S 15;
+  BEGIN
+    ITEM VALUE S 15;
+    ITEM DIVISOR S 15;
+    ITEM TALLY S 15;
+    TALLY = 0;
+    DIVISOR = 1;
+    WHILE DIVISOR * DIVISOR <= VALUE;
+      BEGIN
+      IF VALUE MOD DIVISOR = 0;
+        IF DIVISOR * DIVISOR = VALUE;
+          TALLY = TALLY + 1;
+        ELSE
+          TALLY = TALLY + 2;
+      DIVISOR = DIVISOR + 1;
+      END
+    FACTORS = TALLY;
+  END
+END
+TERM

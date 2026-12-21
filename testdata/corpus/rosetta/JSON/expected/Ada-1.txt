@@ -1,0 +1,2 @@
+{"parents":["Linus Torvalds", "Alan Cox", "Greg Kroah-Hartman"], "name":"Linux", "born":1992}
+{"parents":["Otmar Gutmann", "Silvio Mazzola"], "name":"Pingu", "born":1986}

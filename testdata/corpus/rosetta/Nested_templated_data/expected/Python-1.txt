@@ -1,0 +1,43 @@
+##PAYLOADS:
+  Payload#0
+  Payload#1
+  Payload#2
+  Payload#3
+  Payload#4
+  Payload#5
+  Payload#6
+
+
+# TEMPLATE:
+(((1, 2),
+  (3, 4, 1),
+  5),)
+
+ TEMPLATE WITH PAYLOADS:
+((('Payload#1', 'Payload#2'),
+  ('Payload#3', 'Payload#4', 'Payload#1'),
+  'Payload#5'),)
+
+ UNUSED PAYLOADS:
+  Payload#0
+  Payload#6
+ MISSING PAYLOADS:
+  -
+
+
+# TEMPLATE:
+(((1, 2),
+  (10, 4, 1),
+  5),)
+
+ TEMPLATE WITH PAYLOADS:
+((('Payload#1', 'Payload#2'),
+  ('??#10', 'Payload#4', 'Payload#1'),
+  'Payload#5'),)
+
+ UNUSED PAYLOADS:
+  Payload#0
+  Payload#3
+  Payload#6
+ MISSING PAYLOADS:
+  ??#10

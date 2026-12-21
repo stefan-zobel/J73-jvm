@@ -1,0 +1,87 @@
+START !COMPOOL ('J73IO');
+PROGRAM PASCALMATRIX;
+BEGIN
+  CONSTANT ITEM SIZE S 15 = 5;
+  TYPE MATRIX TABLE (0 : SIZE - 1, 0 : SIZE - 1) S 15;
+  TABLE MAT MATRIX;
+  PUTA(SYSOUT, 'Upper-triangular matrix:', 0); ENDREC(SYSOUT);
+  MAKE(UPPER : MAT);
+  PRINT(MAT, 1);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Lower-triangular matrix:', 0); ENDREC(SYSOUT);
+  MAKE(LOWER : MAT);
+  PRINT(MAT, 1);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Symmetric matrix:', 0); ENDREC(SYSOUT);
+  MAKE(SYMMETRIC : MAT);
+  PRINT(MAT, 2);
+
+  "Fill MM row by row with the values of GEN(X, Y, MM)"
+  PROC MAKE (GEN : MM);
+    BEGIN
+    PROC GEN (XX, YY, MM) S 15;
+      BEGIN
+      ITEM XX S 15;
+      ITEM YY S 15;
+      TABLE MM MATRIX;
+      END
+    TABLE MM MATRIX;
+    FOR Y : 0 BY 1 WHILE Y <= SIZE - 1;
+      FOR X : 0 BY 1 WHILE X <= SIZE - 1;
+        MM(Y, X) = GEN(X, Y, MM);
+    END
+
+  PROC LOWER (XX, YY, MM) S 15;
+    BEGIN
+    ITEM XX S 15;
+    ITEM YY S 15;
+    TABLE MM MATRIX;
+    IF XX > YY;
+      LOWER = 0;
+    ELSE IF XX = YY OR XX = 0;
+      LOWER = 1;
+    ELSE
+      LOWER = MM(YY - 1, XX - 1) + MM(YY - 1, XX);
+    END
+
+  PROC UPPER (XX, YY, MM) S 15;
+    BEGIN
+    ITEM XX S 15;
+    ITEM YY S 15;
+    TABLE MM MATRIX;
+    IF XX < YY;
+      UPPER = 0;
+    ELSE IF XX = YY OR YY = 0;
+      UPPER = 1;
+    ELSE
+      UPPER = MM(YY - 1, XX - 1) + MM(YY, XX - 1);
+    END
+
+  PROC SYMMETRIC (XX, YY, MM) S 15;
+    BEGIN
+    ITEM XX S 15;
+    ITEM YY S 15;
+    TABLE MM MATRIX;
+    IF XX = 0 OR YY = 0;
+      SYMMETRIC = 1;
+    ELSE
+      SYMMETRIC = MM(YY, XX - 1) + MM(YY - 1, XX);
+    END
+
+  "Write MM with the elements right-aligned in fields of width WW, each followed by a blank"
+  PROC PRINT (MM, WW);
+    BEGIN
+    TABLE MM MATRIX;
+    ITEM WW S 15;
+    FOR Y : 0 BY 1 WHILE Y <= SIZE - 1;
+      BEGIN
+      FOR X : 0 BY 1 WHILE X <= SIZE - 1;
+        BEGIN
+        PUTI(SYSOUT, MM(Y, X), WW);
+        PUTX(SYSOUT, 1);
+        END
+      ENDREC(SYSOUT);
+      END
+    END
+END
+TERM

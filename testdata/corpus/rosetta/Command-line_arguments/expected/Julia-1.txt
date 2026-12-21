@@ -1,0 +1,6 @@
+$ julia command_line_arguments.jl -c "alpha beta" -h "gamma"
+command_line_arguments.jl's command-line arguments are:
+    -c
+    alpha beta
+    -h
+    gamma

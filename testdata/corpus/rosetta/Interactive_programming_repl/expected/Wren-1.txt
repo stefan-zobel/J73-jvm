@@ -1,0 +1,9 @@
+$ ./wren
+\\/"-
+ \_/   wren v0.4.0
+> var f = Fn.new { |s1, s2, sep| s1 + sep + sep + s2 }
+> f.call("Rosetta", "Code", ":")
+Rosetta::Code
+> 
+^C
+$ 

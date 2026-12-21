@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM STRINGCASE;
+BEGIN
+  "Converts a string to upper and to lower case in place, one character at a time through its
+   code: the integer value of its representation (7.0), changed by the distance between 'A'
+   and 'a' and assigned back to the representation (6.1)."
+  ITEM TEXT C 9 = 'alphaBETA';
+
+  FOR I : 0 BY 1 WHILE I < 9;
+    BYTE(TEXT, I, 1) = SHIFTCASE(BYTE(TEXT, I, 1), 'a', 'z', -32);
+  PUTA(SYSOUT, 'uppercase: ', 11);
+  PUTA(SYSOUT, TEXT, 9);
+  ENDREC(SYSOUT);
+  FOR I : 0 BY 1 WHILE I < 9;
+    BYTE(TEXT, I, 1) = SHIFTCASE(BYTE(TEXT, I, 1), 'A', 'Z', 32);
+  PUTA(SYSOUT, 'lowercase: ', 11);
+  PUTA(SYSOUT, TEXT, 9);
+  ENDREC(SYSOUT);
+
+  "CHAR moved by DISTANCE codes if it lies between LOW and HIGH."
+  PROC SHIFTCASE(CHAR, LOW, HIGH, DISTANCE) C 1;
+  BEGIN
+    ITEM CHAR C 1;
+    ITEM LOW C 1;
+    ITEM HIGH C 1;
+    ITEM DISTANCE S 15;
+    ITEM RESULT C 1;
+    RESULT = CHAR;
+    IF CHAR >= LOW AND CHAR <= HIGH;
+      REP(RESULT) = (* B 8 *)((* S 15 *)(REP(RESULT)) + DISTANCE);
+    SHIFTCASE = RESULT;
+  END
+END
+TERM

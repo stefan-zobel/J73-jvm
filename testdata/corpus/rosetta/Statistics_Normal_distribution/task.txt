@@ -1,0 +1,2 @@
+Statistics/Normal distribution
+https://rosettacode.org/wiki/Statistics/Normal_distribution

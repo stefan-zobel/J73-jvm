@@ -1,0 +1,4 @@
+Phrase:              rosetta code phrase reversal
+Reversed phrase:     lasrever esarhp edoc attesor
+Reversed words:      attesor edoc esarhp lasrever
+Reversed word order: reversal phrase code rosetta

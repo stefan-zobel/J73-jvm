@@ -1,0 +1,8 @@
+Turing machine halts after 4 operations
+Resulting tape:  1  1  1 [1]
+Turing machine halts after 13 operations
+Resulting tape:  1  1  1 [1] 1  1 
+Turing machine halts after 47176870 operations
+Resulting tape has 12289 cells
+Turing machine halts after 118 operations
+Resulting tape:    [a] a  a  a  a  a  b  b  b  b  b  b  b  b    

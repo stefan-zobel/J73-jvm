@@ -1,0 +1,1 @@
+Entropy of 'entropy.adb' is  4.559854

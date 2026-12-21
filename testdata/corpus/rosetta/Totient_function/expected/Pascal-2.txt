@@ -1,0 +1,35 @@
+totient calculated in 854 ms  //@home 7840HS 5.17 Ghz  in 105 ms
+  1 with totient  1 is NOT prime
+  2 with totient  1 is PRIME
+  3 with totient  2 is PRIME
+  4 with totient  2 is NOT prime
+  5 with totient  4 is PRIME
+  6 with totient  2 is NOT prime
+  7 with totient  6 is PRIME
+  8 with totient  4 is NOT prime
+  9 with totient  6 is NOT prime
+ 10 with totient  4 is NOT prime
+ 11 with totient 10 is PRIME
+ 12 with totient  4 is NOT prime
+ 13 with totient 12 is PRIME
+ 14 with totient  6 is NOT prime
+ 15 with totient  8 is NOT prime
+ 16 with totient  8 is NOT prime
+ 17 with totient 16 is PRIME
+ 18 with totient  6 is NOT prime
+ 19 with totient 18 is PRIME
+ 20 with totient  8 is NOT prime
+ 21 with totient 12 is NOT prime
+ 22 with totient 10 is NOT prime
+ 23 with totient 22 is PRIME
+ 24 with totient  8 is NOT prime
+ 25 with totient 20 is NOT prime
+
+Up to         1 count of primes is:          0
+Up to        10 count of primes is:          4
+Up to       100 count of primes is:         25
+Up to      1000 count of primes is:        168
+Up to     10000 count of primes is:       1229
+Up to    100000 count of primes is:       9592
+Up to   1000000 count of primes is:      78498
+Up to  10000000 count of primes is:     664579

@@ -1,0 +1,42 @@
+PROC FINDCHAR (STRING, CHAR : COUNT);
+
+       BEGIN
+
+       ITEM STRING C *;
+
+       ITEM CHAR C;
+
+       ITEM COUNT U;
+
+       COUNT = 0;
+
+       FOR INDEX : 0 WHILE INDEX <= BYTESIZE (STRING);
+
+              IF GETCHAR (STRING, INDEX) = CHAR;
+
+                     COUNT = COUNT + 1;
+
+       PROC GETCHAR (STRING, INDEX) C;
+
+              BEGIN
+
+              ITEM STRING C *;
+
+              ITEM INDEX U;
+
+              FOR INDEX : INDEX BY 1 WHILE BYTE
+              (STRING, INDEX, 1) = ' ';
+
+                     BEGIN
+
+                     END
+
+              GETCHAR = BYTE (STRING, INDEX, 1);
+
+              END
+
+       HANDLER
+
+              (DEFAULT): ID = 10;
+
+       END

@@ -1,0 +1,72 @@
+START !COMPOOL ('J73IO');
+PROGRAM KNAP01;
+BEGIN
+  "The 0-1 knapsack problem by dynamic programming: BEST(I, W) is the best
+   value of the first I items with a weight of at most W."
+  CONSTANT ITEM CAPACITY S 15 = 400;
+  CONSTANT ITEM NITEMS S 15 = 22;
+  TABLE NAMES (1:NITEMS) C 22 = 'map', 'compass', 'water', 'sandwich', 'glucose', 'tin',
+    'banana', 'apple', 'cheese', 'beer', 'suntan cream', 'camera', 'T-shirt', 'trousers',
+    'umbrella', 'waterproof trousers', 'waterproof overclothes', 'note-case', 'sunglasses',
+    'towel', 'socks', 'book';
+  TABLE WEIGHTS (1:NITEMS) S 15 = 9, 13, 153, 50, 15, 68, 27, 39, 23, 52, 11, 32, 24, 48, 73,
+    42, 43, 22, 7, 18, 4, 30;
+  TABLE VALUES (1:NITEMS) S 15 = 150, 35, 200, 160, 60, 45, 60, 40, 30, 10, 70, 30, 15, 10,
+    40, 70, 75, 80, 20, 12, 50, 10;
+  TABLE BEST (0:NITEMS, 0:CAPACITY) S 15;
+  TABLE CHOSEN (1:NITEMS) B 1;
+  ITEM VV S 15;
+  ITEM WW S 15;
+  ITEM TOTAL S 15;
+  FOR W : 0 BY 1 WHILE W <= CAPACITY;
+    BEST(0, W) = 0;
+  FOR I : 1 BY 1 WHILE I <= NITEMS;
+    BEGIN
+    FOR W : 0 BY 1 WHILE W <= CAPACITY;
+      BEST(I, W) = BEST(I - 1, W);
+    FOR W : WEIGHTS(I) BY 1 WHILE W <= CAPACITY;
+      BEGIN
+      VV = BEST(I - 1, W - WEIGHTS(I)) + VALUES(I);
+      IF VV > BEST(I, W);
+        BEST(I, W) = VV;
+      END
+    END
+  WW = CAPACITY;
+  TOTAL = 0;
+  FOR I : NITEMS BY -1 WHILE I >= 1;
+    BEGIN
+    CHOSEN(I) = BEST(I, WW) <> BEST(I - 1, WW);
+    IF CHOSEN(I);
+      BEGIN
+      WW = WW - WEIGHTS(I);
+      TOTAL = TOTAL + WEIGHTS(I);
+      END
+    END
+  PUTA(SYSOUT, 'Maximal weight           = ', 27);
+  PUTI(SYSOUT, CAPACITY, 0);
+  PUTA(SYSOUT, ' dag', 4);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Total weight of solution = ', 27);
+  PUTI(SYSOUT, TOTAL, 0);
+  PUTA(SYSOUT, ' dag', 4);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'Total value              = ', 27);
+  PUTI(SYSOUT, BEST(NITEMS, CAPACITY), 0);
+  ENDREC(SYSOUT);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'You can carry the following items in the knapsack:', 0);
+  ENDREC(SYSOUT);
+  FOR I : 1 BY 1 WHILE I <= NITEMS;
+    IF CHOSEN(I);
+      BEGIN
+      PUTA(SYSOUT, NAMES(I), 22);
+      PUTX(SYSOUT, 2);
+      PUTI(SYSOUT, WEIGHTS(I), 0);
+      PUTT(SYSOUT, 29);
+      PUTA(SYSOUT, 'dag   (value = ', 15);
+      PUTI(SYSOUT, VALUES(I), 0);
+      PUTA(SYSOUT, ')', 1);
+      ENDREC(SYSOUT);
+      END
+END
+TERM

@@ -1,0 +1,6 @@
+1675 -> false
+1676 -> false
+1677 -> false
+1678 -> true
+1679 -> true
+1680 -> false

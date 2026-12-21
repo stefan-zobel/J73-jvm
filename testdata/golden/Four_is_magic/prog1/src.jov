@@ -1,0 +1,191 @@
+START !COMPOOL ('J73IO');
+PROGRAM FOURMAGI;
+BEGIN
+  "The numbers are given as strings of decimal digits; they are spelled in
+   groups of three digits from the right. The spelling of a number is
+   replaced by the spelling of its length until it is four."
+  TABLE SMALL (0:19) C 9 = 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
+    'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+    'sixteen', 'seventeen', 'eighteen', 'nineteen';
+  TABLE TENS (0:9) C 7 = ' ', ' ', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy',
+    'eighty', 'ninety';
+  TABLE SCALE (0:6) C 11 = ' ', 'thousand', 'million', 'billion', 'trillion', 'quadrillion',
+    'quintillion';
+  TABLE NUMBERS (1:22) C 20 = '6', '60', '89', '300', '670', '2000', '2467', '20000', '24500',
+    '200000', '230000', '246571', '2300000', '2465712', '20000000', '24657123', '230000000',
+    '245000000', '-246570000', '123456789712345', '8777777777777777777', '9223372036854775807';
+  ITEM WORDS C 400;
+  ITEM WLEN S 15;
+  ITEM CURRENT C 400;
+  ITEM CLEN S 15;
+  ITEM DIGITS C 20;
+  ITEM DLEN S 15;
+  ITEM FIRSTOUT B 1;
+  FOR X : 1 BY 1 WHILE X <= 22;
+    BEGIN
+    DLEN = TRIMMED(NUMBERS(X));
+    PUTA(SYSOUT, NUMBERS(X), DLEN);
+    PUTA(SYSOUT, ' = ', 3);
+    SPELL(NUMBERS(X), DLEN);
+    FIRSTOUT = TRUE;
+    WHILE WLEN <> 4 OR BYTE(WORDS, 0, 4) <> 'four';
+      BEGIN
+      CURRENT = WORDS;
+      CLEN = WLEN;
+      DIGITSOF(CLEN);
+      SPELL(DIGITS, DLEN);
+      PUTWORDS(CURRENT, CLEN, FIRSTOUT);
+      FIRSTOUT = FALSE;
+      PUTA(SYSOUT, ' is ', 4);
+      PUTA(SYSOUT, WORDS, WLEN);
+      PUTA(SYSOUT, ', ', 2);
+      END
+    PUTWORDS('four is magic.', 14, FIRSTOUT);
+    ENDREC(SYSOUT);
+    END
+
+  "The length of TT without its trailing blanks"
+  PROC TRIMMED (TT) S 15;
+    BEGIN
+    ITEM TT C 20;
+    ITEM NN S 15;
+    NN = 20;
+    WHILE NN > 0 AND BYTE(TT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    TRIMMED = NN;
+    END
+
+  "Writes TT(0:NN-1), with its first letter in upper case if CAPITAL"
+  PROC PUTWORDS (TT, NN, CAPITAL);
+    BEGIN
+    ITEM TT C 400;
+    ITEM NN S 15;
+    ITEM CAPITAL B 1;
+    CONSTANT ITEM LOWER C 26 = 'abcdefghijklmnopqrstuvwxyz';
+    CONSTANT ITEM UPPER C 26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    ITEM FIRSTCH C 1;
+    FIRSTCH = BYTE(TT, 0, 1);
+    IF CAPITAL;
+      FOR K : 0 BY 1 WHILE K < 26;
+        IF BYTE(LOWER, K, 1) = FIRSTCH;
+          FIRSTCH = BYTE(UPPER, K, 1);
+    PUTA(SYSOUT, FIRSTCH, 1);
+    IF NN > 1;
+      PUTA(SYSOUT, BYTE(TT, 1, NN - 1), NN - 1);
+    END
+
+  "DIGITS, DLEN: the decimal digits of NN > 0"
+  PROC DIGITSOF (NN);
+    BEGIN
+    ITEM NN S 15;
+    ITEM RR S 15;
+    ITEM TMP C 20;
+    DLEN = 0;
+    RR = NN;
+    WHILE RR > 0;
+      BEGIN
+      BYTE(TMP, DLEN, 1) = BYTE('0123456789', RR MOD 10, 1);
+      DLEN = DLEN + 1;
+      RR = RR / 10;
+      END
+    FOR K : 0 BY 1 WHILE K < DLEN;
+      BYTE(DIGITS, K, 1) = BYTE(TMP, DLEN - 1 - K, 1);
+    END
+
+  "Appends TT without its trailing blanks to WORDS, after a blank unless
+   WORDS is empty"
+  PROC ADDWORD (TT);
+    BEGIN
+    ITEM TT C 400;
+    ITEM NN S 15;
+    NN = 400;
+    WHILE NN > 0 AND BYTE(TT, NN - 1, 1) = ' ';
+      NN = NN - 1;
+    IF WLEN > 0;
+      BEGIN
+      BYTE(WORDS, WLEN, 1) = ' ';
+      WLEN = WLEN + 1;
+      END
+    BYTE(WORDS, WLEN, NN) = TT;
+    WLEN = WLEN + NN;
+    END
+
+  "Appends the words of the group GG (1 to 999)"
+  PROC ADDGROUP (GG);
+    BEGIN
+    ITEM GG S 15;
+    ITEM NN S 15;
+    NN = GG;
+    IF NN >= 100;
+      BEGIN
+      ADDWORD(SMALL(NN / 100));
+      ADDWORD('hundred');
+      NN = NN MOD 100;
+      END
+    IF NN >= 20;
+      BEGIN
+      ADDWORD(TENS(NN / 10));
+      IF NN MOD 10 > 0;
+        ADDWORD(SMALL(NN MOD 10));
+      END
+    ELSE IF NN > 0;
+      ADDWORD(SMALL(NN));
+    END
+
+  "WORDS, WLEN: the spelling of the number with the digits DD(0:NN-1)"
+  PROC SPELL (DD, NN);
+    BEGIN
+    ITEM DD C 20;
+    ITEM NN S 15;
+    TABLE GROUPS (0:6) S 15;
+    ITEM NGROUPS S 15;
+    ITEM FROM S 15;
+    ITEM HI S 15;
+    ITEM VALUE S 15;
+    WORDS = ' ';
+    WLEN = 0;
+    FROM = 0;
+    IF BYTE(DD, 0, 1) = '-';
+      BEGIN
+      ADDWORD('negative');
+      FROM = 1;
+      END
+    WHILE FROM < NN - 1 AND BYTE(DD, FROM, 1) = '0';
+      FROM = FROM + 1;
+    IF NN - FROM = 1 AND BYTE(DD, FROM, 1) = '0';
+      BEGIN
+      ADDWORD('zero');
+      RETURN;
+      END
+    "the groups of three digits, from the right"
+    NGROUPS = 0;
+    HI = NN;
+    WHILE HI > FROM;
+      BEGIN
+      VALUE = 0;
+      FOR K : HI - 3 BY 1 WHILE K < HI;
+        IF K >= FROM;
+          VALUE = VALUE * 10 + DIGITVALUE(BYTE(DD, K, 1));
+      GROUPS(NGROUPS) = VALUE;
+      NGROUPS = NGROUPS + 1;
+      HI = HI - 3;
+      END
+    FOR G : NGROUPS - 1 BY -1 WHILE G >= 0;
+      IF GROUPS(G) > 0;
+        BEGIN
+        ADDGROUP(GROUPS(G));
+        IF G > 0;
+          ADDWORD(SCALE(G));
+        END
+    END
+
+  PROC DIGITVALUE (CH) S 15;
+    BEGIN
+    ITEM CH C 1;
+    DIGITVALUE = 0;
+    FOR K : 0 BY 1 WHILE K < 10;
+      IF BYTE('0123456789', K, 1) = CH;
+        DIGITVALUE = K;
+    END
+END
+TERM

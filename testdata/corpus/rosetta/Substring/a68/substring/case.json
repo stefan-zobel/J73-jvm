@@ -1,0 +1,8 @@
+{
+ "task": "Substring",
+ "url": "https://rosettacode.org/wiki/Substring",
+ "name": "substring",
+ "oracle": "a68j",
+ "exit_status": 0,
+ "seconds": 0.34
+}

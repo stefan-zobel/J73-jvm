@@ -1,0 +1,2 @@
+Cut a rectangle
+https://rosettacode.org/wiki/Cut_a_rectangle

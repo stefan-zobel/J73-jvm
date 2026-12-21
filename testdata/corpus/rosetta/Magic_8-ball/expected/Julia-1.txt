@@ -1,0 +1,6 @@
+Ask a question (blank to exit):
+Will there be an eclipse tomorrow?
+Outlook good
+Ask a question (blank to exit):
+Is that a fact?
+Reply hazy, try again

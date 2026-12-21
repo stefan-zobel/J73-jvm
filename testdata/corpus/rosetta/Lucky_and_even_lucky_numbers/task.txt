@@ -1,0 +1,2 @@
+Lucky and even lucky numbers
+https://rosettacode.org/wiki/Lucky_and_even_lucky_numbers

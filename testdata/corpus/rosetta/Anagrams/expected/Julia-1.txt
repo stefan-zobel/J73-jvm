@@ -1,0 +1,6 @@
+Set(String["live", "vile", "veil", "evil", "levi"])
+Set(String["abel", "able", "bale", "bela", "elba"])
+Set(String["crate", "cater", "carte", "trace", "caret"])
+Set(String["galen", "angel", "lange", "angle", "glean"])
+Set(String["lager", "regal", "glare", "large", "alger"])
+Set(String["neal", "elan", "lena", "lane", "lean"])

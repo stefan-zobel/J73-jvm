@@ -1,0 +1,2 @@
+Multiplicative order
+https://rosettacode.org/wiki/Multiplicative_order

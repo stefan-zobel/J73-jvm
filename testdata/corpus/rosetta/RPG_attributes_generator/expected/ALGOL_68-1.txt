@@ -1,0 +1,4 @@
+attribs: 12 7 15 12 7 13 sum=66 highCount=1 failed
+attribs: 10 10 11 13 9 9 sum=62 highCount=0 failed
+attribs: 10 13 10 15 10 11 sum=69 highCount=1 failed
+attribs: 10 16 15 11 16 8 sum=76 highCount=3 success

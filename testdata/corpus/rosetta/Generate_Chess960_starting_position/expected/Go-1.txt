@@ -1,0 +1,11 @@
+ ID  Start position
+  0  BBQNNRKR
+518  RNBQKBNR
+959  RKRNNQBB
+
+Random
+♗♘♖♗♘♔♕♖
+♕♘♖♔♘♖♗♗
+♖♘♗♔♖♕♘♗
+♘♘♖♕♗♔♖♗
+♗♕♘♗♘♖♔♖

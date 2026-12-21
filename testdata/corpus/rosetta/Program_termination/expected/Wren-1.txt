@@ -1,0 +1,4 @@
+$ wren_cli Program_termination.wren
+Do you want to terminate the program y/n ?  y
+OK, shutting down
+$ 

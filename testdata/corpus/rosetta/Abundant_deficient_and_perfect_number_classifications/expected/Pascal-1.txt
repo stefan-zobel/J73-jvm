@@ -1,0 +1,19 @@
+Limit:     20000
+deficient: 15043
+abundant:  4953
+perfect:   4
+runtime 0.003 s
+
+Limit:     1000000
+deficient: 752451
+abundant:  247545
+perfect:   4
+runtime 0.052 s
+
+Limit:     524000000
+deficient: 394250308
+abundant:  129749687
+perfect:   5
+runtime 32.987 s
+
+Real time: 33.203 s User time: 32.881 s Sys. time: 0.048 s CPU share: 99.17 %

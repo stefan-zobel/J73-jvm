@@ -1,0 +1,2 @@
+Function prototype
+https://rosettacode.org/wiki/Function_prototype

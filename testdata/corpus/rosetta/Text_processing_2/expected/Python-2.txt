@@ -1,0 +1,13 @@
+Duplicate dates:
+  1990-03-25
+  1991-03-31
+  1992-03-29
+  1993-03-28
+  1995-03-26
+Bad format:
+  
+Bad number of fields:
+  
+Records with good readings: 5017 = 91.70%
+
+Total records: 5471

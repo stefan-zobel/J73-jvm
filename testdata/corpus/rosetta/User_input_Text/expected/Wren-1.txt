@@ -1,0 +1,6 @@
+Enter a string : Rosetta Code
+Enter a number : 75000
+
+You entered:
+  string: Rosetta Code
+  number: 75000

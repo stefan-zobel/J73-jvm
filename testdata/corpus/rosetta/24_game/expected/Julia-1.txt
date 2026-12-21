@@ -1,0 +1,9 @@
+julia> twentyfour()
+enter expression using [2,5,8,9] => 5 * 2 - 8 + 9
+incorrect: expression (5 * 2 - 8) + 9 evaluated to 11, not 24
+enter expression using [2,5,8,9] => 5 * 5 + 2 + 8 - 9
+incorrect: expression (5 * 5 + 2 + 8) - 9 used numbers [2,5,5,8,9] != [2,5,8,9]
+enter expression using [2,5,8,9] => 8*2*2
+incorrect: expression 8 * 2 * 2 used numbers [2,2,8] != [2,5,8,9]
+enter expression using [2,5,8,9] => (8 + 9) + (5 + 2)
+you won!

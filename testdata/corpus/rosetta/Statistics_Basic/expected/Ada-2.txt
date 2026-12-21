@@ -1,0 +1,78 @@
+.................................................
+ 5% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28867
+.................................................
+ 10% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28867
+.................................................
+ 15% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 20% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 25% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 30% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 35% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 40% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 45% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 50% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 55% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 60% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 65% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 70% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 75% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 80% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 85% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 90% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 95% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+.................................................
+ 100% done; current results:
+Mean: 0.50000,  Standard Deviation: 0.28868
+
+
+
+
+After sampling 1000000000000 random numnbers: 
+0.00..0.05: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.05..0.15: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.15..0.25: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.25..0.35: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.35..0.45: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.45..0.55: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.55..0.65: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.65..0.75: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.75..0.85: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.85..0.95: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+0.95..1.00: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+Mean: 0.50000,  Standard Deviation: 0.28868

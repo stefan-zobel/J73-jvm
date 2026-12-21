@@ -1,0 +1,10 @@
+{
+ "task": "Exceptions/Catch an exception thrown in a nested call",
+ "url": "https://rosettacode.org/wiki/Exceptions/Catch_an_exception_thrown_in_a_nested_call",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Exceptions_Catch_an_exception_thrown_in_a_nested_call/a68/exceptions-catch-an-exception-thrown-in-a-nested-call",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its standard output and standard error byte for byte. The handler of U0 is passed down as a statement-name parameter (LABEL, 3.3) and reached with a GOTO that ends the intervening invocations (4.7); U1 is not handled, so BAZ writes the message to SYSERR and stops"
+}

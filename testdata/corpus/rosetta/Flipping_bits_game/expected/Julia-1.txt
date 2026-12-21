@@ -1,0 +1,42 @@
+Insert the size of the matrix (nrow [> 1] *space* ncol [> 1]):3 3
+
+0 flips until now.
+Current configuration:
+     1  2  3
+    ---------
+ 1 | F  F  F 
+ 2 | T  F  T 
+ 3 | F  F  T 
+
+Objective configuration:
+     1  2  3
+    ---------
+ 1 | F  F  T 
+ 2 | F  T  T 
+ 3 | F  F  F 
+
+Insert R[ind] to flip row, C[ind] to flip a column, Q to quit: c3
+
+1 flips until now.
+Current configuration:
+     1  2  3
+    ---------
+ 1 | F  F  T 
+ 2 | T  F  F 
+ 3 | F  F  F 
+
+Objective configuration:
+     1  2  3
+    ---------
+ 1 | F  F  T 
+ 2 | F  T  T 
+ 3 | F  F  F 
+
+Insert R[ind] to flip row, C[ind] to flip a column, Q to quit: r2
+
+SUCCED! In 2 flips.
+     1  2  3
+    ---------
+ 1 | F  F  T 
+ 2 | F  T  T 
+ 3 | F  F  F 

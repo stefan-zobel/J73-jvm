@@ -1,0 +1,9 @@
+Descending sorted list: @[243, 123, 81, 69, 49, 25, 14, 11, 6]; two smallest: 6 and 11; sum = 17
+Descending sorted list: @[243, 123, 81, 69, 49, 25, 17, 14]; two smallest: 14 and 17; sum = 31
+Descending sorted list: @[243, 123, 81, 69, 49, 31, 25]; two smallest: 25 and 31; sum = 56
+Descending sorted list: @[243, 123, 81, 69, 56, 49]; two smallest: 49 and 56; sum = 105
+Descending sorted list: @[243, 123, 105, 81, 69]; two smallest: 69 and 81; sum = 150
+Descending sorted list: @[243, 150, 123, 105]; two smallest: 105 and 123; sum = 228
+Descending sorted list: @[243, 228, 150]; two smallest: 150 and 228; sum = 378
+Descending sorted list: @[378, 243]; two smallest: 243 and 378; sum = 621
+Last item is 621.

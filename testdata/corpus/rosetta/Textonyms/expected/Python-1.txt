@@ -1,0 +1,24 @@
+Read 25104 words from 'http://www.puzzlers.org/pub/wordlists/unixdict.txt'
+
+There are 24978 words in http://www.puzzlers.org/pub/wordlists/unixdict.txt which can be represented by the Textonyms mapping.
+They require 22903 digit combinations to represent them.
+1473 digit combinations represent Textonyms.
+
+The numbers mapping to the most words map to 9 words each:
+  269 maps to: amy, any, bmw, bow, box, boy, cow, cox, coy
+  729 maps to: paw, pax, pay, paz, raw, ray, saw, sax, say
+
+Type a number or a word to get the translation and textonyms: rosetta
+  Word rosetta is in the dictionary and is number 7673882 with textonyms: rosetta
+
+Type a number or a word to get the translation and textonyms: code
+  Word code is in the dictionary and is number 2633 with textonyms: bode, code, coed
+
+Type a number or a word to get the translation and textonyms: 2468
+  Number 2468 has the following textonyms in the dictionary: ainu, chou
+
+Type a number or a word to get the translation and textonyms: 3579
+  Number 3579 has no textonyms in the dictionary.
+
+Type a number or a word to get the translation and textonyms: 
+Thank you

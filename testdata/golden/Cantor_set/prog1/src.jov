@@ -1,0 +1,34 @@
+START !COMPOOL ('J73IO');
+PROGRAM CANTOR;
+BEGIN
+  "The first five levels of the Cantor set, 81 columns wide. STEP blanks the middle third of a
+   segment on its own level and all levels below, and recurses on the outer thirds (3.1)."
+  TABLE LINES (0:4) C 81;
+
+  FOR I : 0 BY 1 WHILE I <= 4;
+    FOR J : 0 BY 1 WHILE J < 81;
+      BYTE(LINES(I), J, 1) = '*';
+  STEP(0, 81, 1);
+  FOR I : 0 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTA(SYSOUT, LINES(I), 81);
+    ENDREC(SYSOUT);
+    END
+
+  PROC STEP REC (START0, LENGTH, LEVEL);
+  BEGIN
+    ITEM START0 S 15;
+    ITEM LENGTH S 15;
+    ITEM LEVEL S 15;
+    ITEM THIRD S 15;
+    THIRD = LENGTH / 3;
+    IF THIRD = 0;
+      RETURN;
+    FOR I : LEVEL BY 1 WHILE I <= 4;
+      FOR J : START0 + THIRD BY 1 WHILE J < START0 + 2 * THIRD;
+        BYTE(LINES(I), J, 1) = ' ';
+    STEP(START0, THIRD, LEVEL + 1);
+    STEP(START0 + 2 * THIRD, THIRD, LEVEL + 1);
+  END
+END
+TERM

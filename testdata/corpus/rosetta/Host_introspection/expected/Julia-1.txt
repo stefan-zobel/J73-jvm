@@ -1,0 +1,1 @@
+This host's word size is 64.And it is a little-endian machine.

@@ -1,0 +1,5 @@
+p         : 12.0
+NKTg1     : 24.0
+NKTg2     : -6.0
+Tendency1 : Moving away from stable state
+Tendency2 : Mass variation resists movement

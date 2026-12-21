@@ -1,0 +1,26 @@
+fruits  : <banana, orange, pear, apple>
+fruits2 : <lemon, gooseberry, orange, melon>
+
+fruits  contains 'banana'     : true
+fruits2 contains 'elderberry' : false
+
+Union        : <banana, lemon, gooseberry, orange, melon, pear, apple>
+Intersection : <orange>
+Difference   : <banana, pear, apple>
+
+fruits2 is a subset of fruits : false
+
+fruits3 : <banana, orange, pear, apple>
+
+fruits2 and fruits are equal  : false
+fruits3 and fruits are equal  : true
+
+fruits4 : <orange, apple>
+
+fruits3 is a proper subset of fruits : false
+fruits4 is a proper subset of fruits : true
+
+fruits5 : <raspberry, blueberry, cherry>
+
+fruits5 + 'guava'  : <raspberry, guava, blueberry, cherry>
+fruits5 - 'cherry' : <raspberry, guava, blueberry>

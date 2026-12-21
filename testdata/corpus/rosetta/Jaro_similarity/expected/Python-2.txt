@@ -1,0 +1,6 @@
+Jaro distances:
+
+        ('DWAYNE', 'DUANE') -> 0.822
+       ('MARTHA', 'MARHTA') -> 0.944
+      ('DIXON', 'DICKSONX') -> 0.767
+('JELLYFISH', 'SMELLYFISH') -> 0.896

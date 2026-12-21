@@ -1,0 +1,9 @@
+Chinese remainder theorem:
+
+         (moduli, residues) -> Either solution or explanation
+
+([10, 4, 12], [11, 12, 13]) -> 'No solution: no modular inverse for 48 and 10'
+([11, 12, 13], [10, 4, 12]) ->  1000 
+ ([10, 4, 9], [11, 22, 19]) -> 'No solution: no modular inverse for 36 and 10'
+     ([3, 5, 7], [2, 3, 2]) ->  23 
+     ([2, 3, 2], [3, 5, 7]) -> 'No solution: no modular inverse for 6 and 2'

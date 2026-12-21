@@ -1,0 +1,3 @@
+distance between 'kitten' and 'sitting': 3
+distance between 'rosettacode' and 'raisethysword': 8
+distance between 'edocattesor' and 'drowsyhtesiar': 8

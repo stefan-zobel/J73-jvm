@@ -1,0 +1,10 @@
+Lychrel numbers in the range [1, 10000]
+Maximum iterations = 500
+
+There are 5 seed Lychrel numbers, namely:
+[196, 879, 1997, 7059, 9999]
+
+There are also 244 related Lychrel numbers in this range.
+
+There are 3 palindromic Lychrel numbers, namely:
+[4994, 8778, 9999]

@@ -1,0 +1,60 @@
+  2 digits with   0 solutions in     0 ms
+  3 digits with   4 solutions in     0 ms
+  4 digits with   7 solutions in     0 ms
+  5 digits with  10 solutions in     0 ms
+  6 digits with  11 solutions in     0 ms
+  7 digits with  15 solutions in     0 ms
+  8 digits with  18 solutions in     1 ms
+  9 digits with  22 solutions in     3 ms
+ 10 digits with  23 solutions in     6 ms
+ 11 digits with  31 solutions in    13 ms
+ 12 digits with  31 solutions in    25 ms
+ 13 digits with  31 solutions in    46 ms
+ 14 digits with  32 solutions in    82 ms
+ 15 digits with  32 solutions in   141 ms
+ 16 digits with  34 solutions in   238 ms
+ 17 digits with  37 solutions in   395 ms
+ 18 digits with  37 solutions in   644 ms
+ 19 digits with  41 solutions in  1028 ms
+20029999 recursions
+  1                 153
+  2                 370
+  3                 371
+  4                 407
+  5                1634
+  6                8208
+  7                9474
+  8               54748
+  9               92727
+ 10               93084
+ 11              548834
+ 12             1741725
+ 13             4210818
+ 14             9800817
+ 15             9926315
+ 16            24678050
+ 17            24678051
+ 18            88593477
+ 19           146511208
+ 20           472335975
+ 21           534494836
+ 22           912985153
+ 23          4679307774
+ 24         32164049650
+ 25         32164049651
+ 26         40028394225
+ 27         42678290603
+ 28         44708635679
+ 29         49388550606
+ 30         82693916578
+ 31         94204591914
+ 32      28116440335967
+ 33    4338281769391370
+ 34    4338281769391371
+ 35   21897142587612075
+ 36   35641594208964132
+ 37   35875699062250035
+ 38 1517841543307505039
+ 39 3289582984443187032
+ 40 4498128791164624869
+ 41 4929273885928088826

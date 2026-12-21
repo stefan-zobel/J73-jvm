@@ -1,0 +1,13 @@
+# example unbalanced game described with both win and lose statements
+
+title = "Rock Paper Scissors Well"
+win = [
+    "rock breaks scissors",
+    "paper covers rock",
+    "paper covers well",
+    "scissors cut paper",
+]
+lose = [
+    "rock falls into well",
+    "scissors fall into well",
+]

@@ -1,0 +1,24 @@
+             1: terminating    : 0
+             2: terminating    : 1 0
+             3: terminating    : 1 0
+             4: terminating    : 3 1 0
+             5: terminating    : 1 0
+             6: perfect        : 6
+             7: terminating    : 1 0
+             8: terminating    : 7 1 0
+             9: terminating    : 4 3 1 0
+            10: terminating    : 8 7 1 0
+            11: terminating    : 1 0
+            12: terminating    : 16 15 9 4 3 1 0
+            28: perfect        : 28
+           496: perfect        : 496
+           220: amicable       : 284 220
+          1184: amicable       : 1210 1184
+         12496: sociable       : 14288 15472 14536 14264 12496
+       1264460: sociable       : 1547860 1727636 1305184 1264460
+           790: aspiring       : 650 652 496 496
+           909: aspiring       : 417 143 25 6 6
+           562: cyclic         : 284 220 284
+          1064: cyclic         : 1336 1184 1210 1184
+          1488: non-terminating: 2480 3472 4464 8432 9424 10416 21328 22320 55056 95728 96720 236592 459792 881392 882384
+15355717786080: non terminating: 44534663601120 144940087464480

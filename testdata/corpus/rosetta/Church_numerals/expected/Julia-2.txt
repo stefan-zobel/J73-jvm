@@ -1,0 +1,11 @@
+Church 3 + Church 4 = 7
+Church 3 * Church 4 = 12
+Church 3 ^ Church 4 = 81
+Church 4 ^ Church 3 = 64
+isZero(Church 0) = 1
+isZero(Church 3) = 0
+pred(Church 4) = 3
+pred(Church 0) = 0
+Church 11 - Church 3 = 8
+Church 11 / Church 3 = 3
+Church 12 / Church 3 = 4

@@ -1,0 +1,10 @@
+00417D7F in ?? at cygming-crtend.c:0
+00401A61 in test_stack_trace.call_stack at test_stack_trace.adb:10
+00401A25 in test_stack_trace.inner at test_stack_trace.adb:16
+00401A0C in test_stack_trace.middle at test_stack_trace.adb:21
+0040193E in test_stack_trace.outer at test_stack_trace.adb:26
+004018A2 in _ada_test_stack_trace at test_stack_trace.adb:30
+004016BE in main at b~test_stack_trace.adb:183
+00401235 in ?? at cygming-crtend.c:0
+00401286 in ?? at cygming-crtend.c:0
+7C817075 in ?? at ??:0

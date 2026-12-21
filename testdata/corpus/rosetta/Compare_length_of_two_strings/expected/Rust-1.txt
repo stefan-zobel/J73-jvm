@@ -1,0 +1,7 @@
+"a" and "a" are of equal length, 1
+
+"d" has length 1 and is the longest  
+"bc" has length 2 and is the shortest
+
+"fg" has length 2 and is the longest 
+"e" has length 1 and is the shortest

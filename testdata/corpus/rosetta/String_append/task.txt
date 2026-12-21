@@ -1,0 +1,2 @@
+String append
+https://rosettacode.org/wiki/String_append

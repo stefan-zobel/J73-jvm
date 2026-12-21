@@ -1,0 +1,15 @@
+" Run-time constraint 3.2/C7 (MIL-STD-1589C): the program must stop with a run-time error. "
+START
+PROGRAM RT32C7;
+BEGIN
+  ITEM RR S 15;
+  ITEM SW B 1 = FALSE;
+  RR = FF(1);
+  PROC FF(KK) S 15;
+    BEGIN
+    ITEM KK S 15;
+    IF SW;
+      FF = KK;
+    END
+END
+TERM

@@ -1,0 +1,17 @@
+original:    1234
+incremented: 1235
+
+strconv.ParseInt: parsing " 1234": invalid syntax
+strconv.ParseInt: parsing "12345678901": value out of range
+strconv.ParseInt: parsing "_1234": invalid syntax
+strconv.ParseFloat: parsing "12.D34": invalid syntax
+
+original:    12.34
+incremented: 13.34
+what format? 1.3340e+01
+
+original:    (12+34i)
+incremented: (13+34i)
+
+original:    170141183460469231731687303715884105728
+incremented: 170141183460469231731687303715884105729

@@ -1,0 +1,2 @@
+   This      is   the order     in  which    many strings should      be sorted.
+ alpha1 beta001 beta1 beta3 beta05 beta11 Beta11a beta11a beta40 beta041 Betamax

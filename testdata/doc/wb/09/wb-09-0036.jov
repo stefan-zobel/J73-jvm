@@ -1,0 +1,5 @@
+TABLE DEVICE (5) W 2;
+      BEGIN
+      ITEM CHANNEL1 U 10 POS (0, 0);
+      ITEM CHANNEL2 U 10 POS (0, 1);
+      END

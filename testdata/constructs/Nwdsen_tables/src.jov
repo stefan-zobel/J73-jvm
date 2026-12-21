@@ -1,0 +1,54 @@
+START !COMPOOL ('J73IO');
+PROGRAM TABLESIZES;
+BEGIN
+  "Sizes of tables of each structure for BITSINWORD = 32 and BYTESINWORD = 4. Unpacked items do
+   not share a word (2.1.2.3): an S 15 item takes one word, a C 6 item two. Items of a parallel
+   table do not cross a word boundary (2.1.2.2). A tight entry has its bits-per-entry; a
+   specified entry has its words-per-entry (2.1.2.4). NWDSEN: 6.3.10; sizes: 6.3.8."
+  TABLE SER (1:4);
+    BEGIN
+    ITEM AA S 15;
+    ITEM BB C 6;
+    END
+  TABLE PAR (1:4) PARALLEL;
+    BEGIN
+    ITEM PA S 15;
+    ITEM PB C 4;
+    END
+  TABLE TIG (1:10) T 4;
+    ITEM NIB U 4;
+  TABLE SPEC (1:3) W 2;
+    BEGIN
+    ITEM HI U 16 POS(0, 0);
+    ITEM LO U 16 POS(16, 0);
+    ITEM FLAG B 1 POS(0, 1);
+    END
+
+  PUTA(SYSOUT, 'serial: NWDSEN ', 15);
+  PUTI(SYSOUT, NWDSEN(SER), 0);
+  PUTA(SYSOUT, ', entry ', 8);
+  PUTI(SYSOUT, BITSIZE(SER(1)), 0);
+  PUTA(SYSOUT, ' bits, table ', 13);
+  PUTI(SYSOUT, WORDSIZE(SER), 0);
+  PUTA(SYSOUT, ' words', 6);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'parallel: NWDSEN ', 17);
+  PUTI(SYSOUT, NWDSEN(PAR), 0);
+  PUTA(SYSOUT, ', table ', 8);
+  PUTI(SYSOUT, WORDSIZE(PAR), 0);
+  PUTA(SYSOUT, ' words', 6);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'tight: entry ', 13);
+  PUTI(SYSOUT, BITSIZE(TIG(1)), 0);
+  PUTA(SYSOUT, ' bits', 5);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'specified: NWDSEN ', 18);
+  PUTI(SYSOUT, NWDSEN(SPEC), 0);
+  PUTA(SYSOUT, ', table ', 8);
+  PUTI(SYSOUT, WORDSIZE(SPEC), 0);
+  PUTA(SYSOUT, ' words, ', 8);
+  PUTI(SYSOUT, BYTESIZE(SPEC), 0);
+  PUTA(SYSOUT, ' bytes', 6);
+  ENDREC(SYSOUT);
+END
+TERM

@@ -1,0 +1,5 @@
+ERROR. First argument must be a (float) number
+Traceback (most recent call last):
+  File "C:\Users\Paddy\Google Drive\Code\old_russian_lengths.py", line 18, in <module>
+    value = float(argv[1])
+ValueError: could not convert string to float: '1xx'

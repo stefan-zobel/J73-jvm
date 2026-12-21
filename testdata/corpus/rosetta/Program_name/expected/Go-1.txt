@@ -1,0 +1,6 @@
+> go build scriptname.go
+> ./scriptname
+Program: ./scriptname
+> mv scriptname newname
+> ./newname
+Program: ./newname

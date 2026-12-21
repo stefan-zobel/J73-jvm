@@ -1,0 +1,1 @@
+CONSTANT ITEM CC C 4 = BYTE('ABCD', 1, 0);

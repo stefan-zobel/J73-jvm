@@ -1,0 +1,2 @@
+Caught U0 in foo: 42
+Error: U1("This will be returned from main")

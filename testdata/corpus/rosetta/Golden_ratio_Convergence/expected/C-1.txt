@@ -1,0 +1,7 @@
+Using type float --
+Result: 1.618033 after 14 iterations
+The error is approximately -0.000001
+
+Using type double --
+Result: 1.618033 after 14 iterations
+The error is approximately -0.000001

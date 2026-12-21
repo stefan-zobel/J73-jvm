@@ -1,0 +1,7 @@
+Before any changes:
+  my  = {c: [2, 3], d: {e: 4}, b: 1, a: 0}
+  my2 = {c: [2, 3], d: {e: 4}, b: 1, a: 0}
+
+After changes to my2:
+  my  = {c: [2, 3], d: {e: 4}, b: 1, a: 0}
+  my2 = {c: [7, 8], d: {e: 9, f: 10}, b: 6, a: 5}

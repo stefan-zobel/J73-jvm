@@ -1,0 +1,13 @@
+ENCAPSULATION ;
+
+BEGIN
+
+EXPORTS  exported-component ,... ;
+
+[ type-declaration ... ]
+
+entry-description
+
+subroutine-definition ...
+
+END

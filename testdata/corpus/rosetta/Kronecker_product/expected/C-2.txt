@@ -1,0 +1,6 @@
+Enter full path of input file : input3.txt
+Enter full path of output file : output3.txt
+
+
+
+Kronecker product of the two matrices written to output3.txt.

@@ -1,0 +1,2 @@
+x^100 + x + 1 for x == 10 is 1e+100
+x^100 + x + 1 for x == modint(10,13) is modint(1,13)

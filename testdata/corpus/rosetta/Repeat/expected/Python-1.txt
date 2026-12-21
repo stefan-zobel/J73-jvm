@@ -1,0 +1,17 @@
+Application of a given function, repeated N times:
+
+Repeated * 3:
+ (def f(x):
+        return x + 'Example\n')('\n') -> 
+Example
+Example
+Example
+
+             
+Repeated * 3:
+ (def g(x):
+        return 2 * x)(1) -> 8
+        
+Repeated * 3:
+ (def h(x):
+        return 1.05 * x)(100) -> 115.7625

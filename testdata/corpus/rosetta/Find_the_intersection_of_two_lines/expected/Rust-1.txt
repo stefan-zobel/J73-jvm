@@ -1,0 +1,2 @@
+Some(Point { x: 5.0, y: 5.0 })
+None

@@ -1,0 +1,11 @@
+Largest prime class with  3 digits count  4
+Minimum:  179, Maximum:  971
+Minimum:  149, Maximum:  941
+Minimum:  379, Maximum:  937
+Largest prime class with  4 digits count  11
+Minimum:  1237, Maximum:  7321
+Minimum:  1279, Maximum:  9721
+Largest prime class with  5 digits count  39
+Minimum:  13789, Maximum:  98731
+Largest prime class with  6 digits count  148
+Minimum:  123479, Maximum:  974213

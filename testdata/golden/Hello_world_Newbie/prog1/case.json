@@ -1,0 +1,10 @@
+{
+ "task": "Hello world/Newbie",
+ "url": "https://rosettacode.org/wiki/Hello_world/Newbie",
+ "oracle": "a68j",
+ "oracle_ref": "corpus/rosetta/Hello_world_Newbie/a68/hello-world-newbie",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte"
+}

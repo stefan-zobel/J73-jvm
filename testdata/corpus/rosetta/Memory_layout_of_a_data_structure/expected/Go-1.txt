@@ -1,0 +1,1 @@
+Type=main.rs232p9 value=0x0105

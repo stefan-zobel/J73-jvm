@@ -1,0 +1,23 @@
+$ python otp.py --help
+usage: otp.py [-h] [--length LENGTH] [--key-size KEY_SIZE] [-o OUTFILE]
+              [--encrypt FILE | --decrypt FILE]
+              pad
+
+One-time pad.
+
+positional arguments:
+  pad                   Path to one-time pad. If neither --encrypt or --decrypt
+                        are given, will create a new pad.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --length LENGTH       Pad size. Ignored if --encrypt or --decrypt are given.
+                        Defaults to 10.
+  --key-size KEY_SIZE   Key size in bytes. Ignored if --encrypt or --decrypt
+                        are given. Defaults to 64.
+  -o OUTFILE, --outfile OUTFILE
+                        Write encoded/decoded message to a file. Ignored if
+                        --encrypt or --decrypt is not given. Defaults to
+                        stdout.
+  --encrypt FILE        Encrypt FILE using the next available key from pad.
+  --decrypt FILE        Decrypt FILE using the next available key from pad.

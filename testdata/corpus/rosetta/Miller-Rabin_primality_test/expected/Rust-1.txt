@@ -1,0 +1,6 @@
+Q: Is 1234687 prime?  A: true
+Q: Is 1234689 prime?  A: false
+Q: Is 123123423463 prime?  A: true
+Q: Is 123123423465 prime?  A: false
+Q: Is 123123423467 prime?  A: false
+Q: Is 123123423469 prime?  A: true

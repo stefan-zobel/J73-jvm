@@ -1,0 +1,5 @@
+Digit sums of numbers in bases 10 and 16:
+  1 in base 10 -> 1
+ 10 in base 10 -> 1
+ fe in base 16 -> 29
+f0e in base 16 -> 29

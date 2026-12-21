@@ -1,0 +1,11 @@
+$ ./word_frequency 135-0.txt
+    41093 the
+    19954 of
+    14943 and
+    14558 a
+    13953 to
+    11219 in
+     9649 he
+     8622 was
+     7924 that
+     6661 it 

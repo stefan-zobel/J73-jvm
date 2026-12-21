@@ -1,0 +1,10 @@
+{
+ "task": "Sort the letters of string in alphabetical order",
+ "url": "https://rosettacode.org/wiki/Sort_the_letters_of_string_in_alphabetical_order",
+ "oracle": "clu-golden",
+ "oracle_ref": "corpus/rosetta/Sort_the_letters_of_string_in_alphabetical_order/clu/golden/prog1",
+ "status": "reviewed",
+ "profile": "tiny16",
+ "exit_status": 0,
+ "note": "J73 version of the CLU program; reproduces its output byte for byte. The characters are counted by code, the integer value of their representation (7.0), and the sorted string is built by assigning each code to the REP of a character (6.1)"
+}

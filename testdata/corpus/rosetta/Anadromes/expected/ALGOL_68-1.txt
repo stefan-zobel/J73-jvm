@@ -1,0 +1,24 @@
+read 466551 words, the longest is 45 characters
+     387537 words are longer than 6 characters
+
+The following anadromes are present:
+
+   amaroid :: diorama
+   degener :: reneged
+   deifier :: reified
+   deliver :: reviled
+   dessert :: tressed
+  desserts :: stressed
+   deviler :: relived
+  dioramas :: samaroid
+   gateman :: nametag
+   leveler :: relevel
+   pat-pat :: tap-tap
+  redrawer :: rewarder
+   reknits :: stinker
+   relever :: reveler
+   reliver :: reviler
+   revotes :: setover
+   sallets :: stellas
+
+Found 17 anadromes

@@ -1,0 +1,2 @@
+Permutation test
+https://rosettacode.org/wiki/Permutation_test

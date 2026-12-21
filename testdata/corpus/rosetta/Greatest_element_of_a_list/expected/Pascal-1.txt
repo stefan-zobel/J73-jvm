@@ -1,0 +1,2 @@
+FindMaxInt 999999 @ 691620
+FindMaxFlt 999999.0265 @ 14824

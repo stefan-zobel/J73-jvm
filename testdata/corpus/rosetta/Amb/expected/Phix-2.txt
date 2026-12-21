@@ -1,0 +1,11 @@
+The original:
+success: {"that","thing","grows","slowly"}
+
+Small Pythagorean triples problem:
+success: {3,4,5}
+success: {4,3,5}
+success: {6,8,10}
+success: {8,6,10}
+
+Some strange not 8 problem:
+success: {2,4}
