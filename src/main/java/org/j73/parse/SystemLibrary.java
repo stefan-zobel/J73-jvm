@@ -8,14 +8,15 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The compools the implementation supplies (docs/runtime-io.md). A compool-directive or
- * copy-directive whose file name names none of the units of the source set finds them here; the
- * name is compared without regard to case, and a trailing {@code .jov} is ignored.
+ * The compools the implementation supplies (docs/runtime-io.md, docs/runtime-bus.md). A
+ * compool-directive or copy-directive whose file name names none of the units of the source set
+ * finds them here; the name is compared without regard to case, and a trailing {@code .jov} is
+ * ignored.
  */
 public final class SystemLibrary {
 
     /** The names of the supplied compools. */
-    public static final List<String> NAMES = List.of("J73IO");
+    public static final List<String> NAMES = List.of("J73IO", "J73BUS");
 
     private SystemLibrary() {
     }

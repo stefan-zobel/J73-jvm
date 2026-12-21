@@ -5,8 +5,8 @@ import java.math.BigInteger;
 
 /**
  * Support of compiled programs that is not arithmetic: cancellation, the procedures of J73IO whose
- * arguments or results need converting, and the machine-specific functions with their domain
- * checks.
+ * arguments or results need converting, the procedures of J73BUS, and the machine-specific
+ * functions with their domain checks.
  */
 public final class Rt {
 
@@ -42,6 +42,36 @@ public final class Rt {
     public static long ranint(Io io, long low, long high, Site s) {
         try {
             return io.ranint(low, high);
+        } catch (Io.Failure e) {
+            throw s.fail(e.getMessage());
+        }
+    }
+
+    // ================================================================== J73BUS
+
+    /** BUSOPEN: the ordinal of the status; a failure of the device is reported at the call. */
+    public static int busOpen(Io io, String device, String options, long base, long words, Memory mem,
+            int locsInWord, Site s) {
+        try {
+            return io.bus().open(device, options, base, words, mem, locsInWord);
+        } catch (Io.Failure e) {
+            throw s.fail(e.getMessage());
+        }
+    }
+
+    /** BUSFRAME: 1 if the run continues, 0 if not. */
+    public static long busFrame(Io io, Site s) {
+        try {
+            return io.bus().frame() ? 1 : 0;
+        } catch (Io.Failure e) {
+            throw s.fail(e.getMessage());
+        }
+    }
+
+    /** BUSSHUT. */
+    public static void busShut(Io io, Site s) {
+        try {
+            io.bus().shut();
         } catch (Io.Failure e) {
             throw s.fail(e.getMessage());
         }

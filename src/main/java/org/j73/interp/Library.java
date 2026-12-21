@@ -6,13 +6,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import org.j73.rt.Bus;
 import org.j73.rt.Io;
 import org.j73.sema.Type;
 import org.j73.sema.Value;
 
 /**
- * The procedures of the supplied compool J73IO for the interpreter: converts between the values of
- * the interpreter and the typed arguments of the shared runtime {@link Io}, which implements them.
+ * The procedures of the supplied compools J73IO and J73BUS for the interpreter: converts between
+ * the values of the interpreter and the typed arguments of the shared runtime {@link Io} and
+ * {@link Bus}, which implement them.
  */
 final class Library {
 
@@ -21,13 +23,21 @@ final class Library {
         Value call(List<Value> inputs, Value[] outputs);
     }
 
+    /** A function of the library whose result has a status type: the name of the constant it gives. */
+    interface StatusRoutine {
+        String call(List<Value> inputs);
+    }
+
     static final int MAXREC = Io.MAXREC;
 
+    private final Interpreter in;
     private final Io io;
     final Map<String, Routine> routines = new HashMap<>();
+    final Map<String, StatusRoutine> statusRoutines = new HashMap<>();
 
     Library(Interpreter in, Supplier<String> stdin, List<String> args, Path workDir, StringBuilder stdout,
             StringBuilder stderr) {
+        this.in = in;
         this.io = new Io(in.m, stdin, args, workDir, stdout, stderr);
         define();
     }
@@ -45,19 +55,22 @@ final class Library {
         return new Value.Chars(s + " ".repeat(MAXREC - s.length()));
     }
 
-    /** Shuts every open unit at the end of the program (docs/runtime-io.md). */
+    /** Shuts every open unit and closes the device of J73BUS at the end of the program. */
     void finish() {
         io.finish();
     }
 
-    /** FSTAT (its result type is the status type IOSTAT). */
-    Value fstat(Value unit, Type result) {
-        String constant = Io.STATUS_NAMES.get(io.fstat(integer(unit)));
+    /** The value of a status constant of the result type of a library function. */
+    static Value status(String constant, Type result) {
         return new Value.Status(constant, ((Type.Status) result).list().rep(constant));
     }
 
+    private static long address(Value v) {
+        return v instanceof Value.Pointer p ? p.address() : 0;
+    }
+
     private void define() {
-        routines.put("FSTAT", (ins, outs) -> null);
+        statusRoutines.put("FSTAT", ins -> Io.STATUS_NAMES.get(io.fstat(integer(ins.get(0)))));
         routines.put("OPENIN", (ins, outs) -> {
             io.openin(integer(ins.get(0)), chars(ins.get(1)));
             return null;
@@ -162,6 +175,35 @@ final class Library {
         });
         routines.put("GETTIM", (ins, outs) -> {
             outs[0] = new Value.Chars(io.gettim());
+            return null;
+        });
+        defineBus();
+    }
+
+    /** The procedures of the supplied compool J73BUS (docs/runtime-bus.md). */
+    private void defineBus() {
+        statusRoutines.put("BUSOPEN", ins -> {
+            try {
+                return Bus.STATUS_NAMES.get(io.bus().open(chars(ins.get(0)), chars(ins.get(1)),
+                        address(ins.get(2)), integer(ins.get(3)), in.mem, in.m.locsInWord));
+            } catch (Io.Failure e) {
+                throw new RuntimeError(null, e.getMessage());
+            }
+        });
+        routines.put("BUSFRAME", (ins, outs) -> {
+            try {
+                outs[0] = new Value.Bits(io.bus().frame() ? BigInteger.ONE : BigInteger.ZERO, 1);
+            } catch (Io.Failure e) {
+                throw new RuntimeError(null, e.getMessage());
+            }
+            return null;
+        });
+        routines.put("BUSSHUT", (ins, outs) -> {
+            try {
+                io.bus().shut();
+            } catch (Io.Failure e) {
+                throw new RuntimeError(null, e.getMessage());
+            }
             return null;
         });
     }

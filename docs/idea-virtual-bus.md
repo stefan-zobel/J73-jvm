@@ -1,7 +1,9 @@
 # Idea: a virtual bus mapped into J73 storage
 
-Status: idea for a future extension. Absolute addresses, its first building block, are
-implemented (section 2); the rest is not planned yet.
+Status: idea for a future extension. Its first two building blocks are implemented (section 2):
+absolute addresses, and the bus compool J73BUS of variant A
+([`runtime-bus.md`](runtime-bus.md)). The bus simulator and the demonstrations are not planned
+yet.
 
 This note describes a way to connect J73 programs to a simulated data bus driven from Java. The bus
 data would live in a `MemorySegment` (or a similar buffer) that J73 programs reach through
@@ -70,6 +72,12 @@ library could be supplied the same way.
 - The bytecode compiler keeps the members of overlay-declarations in this shared memory with the
   interpreter's layout (`docs/bytecode-backend.md`, section 3). A bus buffer at an absolute address
   therefore serves both back ends at once.
+- **The bus compool J73BUS is supplied** (variant A of section 3; `docs/runtime-bus.md`). A program
+  opens a device written in Java with `BUSOPEN`, giving it the value of LOC of a window of storage
+  and the number of its words, and advances it one frame with each `BUSFRAME`. Devices implement
+  the Java interface `org.j73.bus.BusDevice` and are found with `ServiceLoader`; the device `LOOP`
+  is supplied for tests. Both back ends run the same Java code (`org.j73.rt.Bus`), and the
+  bytecode compiler translates programs that use J73BUS.
 
 ## 3. Execution model
 
@@ -82,21 +90,26 @@ ways to arrange this.
 invokes an external procedure of a bus compool at each frame boundary:
 
 ```
-START !COMPOOL ('BUS');
+START !COMPOOL ('J73BUS');
 PROGRAM CONTROLLER;
   BEGIN
+  TABLE BUSMEM W 32;
+    ITEM WD U 16 POS(0,0);
+  OVERLAY POS(61440) : BUSMEM;
   ITEM RUNNING B 1 = TRUE;
+  IF BUSOPEN('TANK', ' ', LOC(BUSMEM), WORDSIZE(BUSMEM)) <> V(NORM);
+    STOP 1;
   WHILE RUNNING;
     BEGIN
     BUSFRAME(: RUNNING);
-    % compute the outputs from the inputs in the buffer %
+    "compute the outputs from the inputs in the buffer"
     END
   END
 TERM
 ```
 
 During `BUSFRAME` Java reads the outputs, advances the plant model by one frame and writes the
-next inputs. The names are examples.
+next inputs. The device name `TANK` is an example; `docs/runtime-bus.md` defines the procedures.
 - The program is an ordinary complete program, with a main program module, and needs nothing
   outside the standard except the implementation of the external procedures, as J73IO does.
 - The bus data change only during the invocation of an external procedure, which is ordinary J73
@@ -104,9 +117,9 @@ next inputs. The names are examples.
 - STOP and ABORT keep their meaning; the program ends when the bus procedure reports the end of
   the run, for example through an output parameter that ends the loop.
 - No new host API is needed; both engines already invoke the external procedures of J73IO.
-- The exchange could even do without absolute addresses, with procedures that copy a message into
-  a table (`BUSREAD(TERMINAL, SUBADDR : BUF)`). This would be a second library beside J73IO, so
-  its conventions would be settled together with `docs/runtime-io.md`.
+- The window need not be at an absolute address: J73BUS takes the value of LOC of any table that
+  stays allocated while the device is open. An absolute address fixes the place of the buffer as
+  the shared memory of a bus interface would.
 
 **Variant B: the host invokes the program.** Java is the clock and invokes a J73 subroutine, for
 example `DEF PROC FRAME;`, in each frame. This needs a host API on both engines and definitions the
@@ -134,7 +147,7 @@ costs performance and complexity, and a control loop does not need it.
 | Building block | Effort | Notes |
 |---|---|---|
 | Absolute overlays in `Memory` | done | Any address in the storage that is a multiple of LOCSINWORD and does not straddle its middle; static data skips the regions and the stack starts below one in the upper half (`docs/interpretations.md`, "Absolute addresses"). No range check in word access. On `j73-32` the arrays of the memory grow up to the highest address used, up to 256 MB for an address near the middle or the top |
-| Bus compool (variant A): external procedures such as `BUSFRAME`, implemented in Java | small to medium | Supplied like J73IO, on both engines; its conventions settled together with `docs/runtime-io.md` |
+| Bus compool (variant A): external procedures such as `BUSFRAME`, implemented in Java | done | The compool J73BUS with `BUSOPEN`, `BUSFRAME` and `BUSSHUT`, supplied like J73IO, on both engines; devices implement `org.j73.bus.BusDevice` (`docs/runtime-bus.md`) |
 | Host API (variant B only): load a program, initialize its presets, invoke DEF subroutines repeatedly, on both engines | medium | A new public interface; defines what STOP and ABORT mean in continuous operation |
 | Bus simulator in Java (bus controller, remote terminals, frame schedule) | medium | Plain Java, testable on its own |
 | Demonstration: closed loop with a plant model in Java | small to medium | Deterministic, as a golden case |
@@ -169,8 +182,9 @@ In increasing order of size:
 - **Own semantics.** The meaning of an overlay-address is a definition of this implementation, not
   of the standard; it is documented in `docs/interpretations.md` and does not affect the existing
   golden cases.
-- **A new API.** With variant B the project would have a Java interface to maintain for the first
-  time. Variant A needs only a further library of external procedures.
+- **A new API.** Variant A brought a small public Java interface for devices,
+  `org.j73.bus.BusDevice` with `Window` and `BusException`. Variant B would add a host API that
+  loads and invokes programs, a much larger interface to maintain.
 - **Addresses of formal parameters.** Bus code is likely to pass buffers by reference and apply LOC
   or REP to them. The bytecode compiler handles this when the buffers live in storage, as buffers
   at absolute addresses or named in overlay-declarations do: the formal parameter then receives
@@ -187,9 +201,13 @@ In increasing order of size:
     in storage, and a temporary in storage for a call with an abort-phrase.
 - **Fixed arithmetic.** Controllers use fixed types, and the compiler declines two forms of them:
   fixed products of more than 63 bits outside a conversion (for example three factors with 31
-  fraction bits each on `j73-32`), and rounded (R) fixed items in tightly packed storage. Scaled
-  values packed into bus words come close to the second; whether specified tables with `POS` are
-  affected has to be checked.
+  fraction bits each on `j73-32`), and assignments to rounded (R) fixed items in storage when the
+  value has more fraction bits of implemented precision than the item. The first does not occur
+  on the 16-bit profiles. The second affects bus code directly: every item of a bus buffer lies in
+  storage, and a field such as `ITEM SP A,R 7,8 POS(0,0)` in a specified table is declined even
+  for a plain copy from an `A 3,4` item. One such field makes the whole program run with the
+  interpreter. A program avoids it by rounding with an explicit conversion before the assignment,
+  as in `SP(1) = (* A,R 7,8 *)(KK * EE);`, or by declaring the fields without R.
 - **Speed of storage.** Data in storage cost about 8 to 10 times the Java reference
   (`docs/bytecode-backend.md`, section 10, "Access to the word memory"). A controller at 50 Hz does
   not notice; the remedies listed there would help larger programs.
@@ -202,7 +220,7 @@ In increasing order of size:
 ## 8. Suggested order
 
 1. Absolute overlays, in both engines, with their definition in `docs/interpretations.md` (done).
-2. The bus compool of variant A (or the host API, if variant B is chosen).
+2. The bus compool of variant A (done: J73BUS, `docs/runtime-bus.md`).
 3. The bus simulator.
 4. The tank or pendulum controller as a golden case.
 5. Formal tables with * dimensions in storage, if the controller's routines need them.

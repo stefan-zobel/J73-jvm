@@ -98,6 +98,8 @@ public final class Io {
     private long state = INITIAL_STATE;
     /** The time the program started (ELAPSE), from System.nanoTime. */
     private final long started = System.nanoTime();
+    /** The procedures of the supplied compool J73BUS for this run (docs/runtime-bus.md). */
+    private final Bus bus = new Bus();
 
     public Io(Machine machine, Supplier<String> stdin, List<String> args, Path workDir, StringBuilder stdout,
             StringBuilder stderr) {
@@ -263,13 +265,22 @@ public final class Io {
         }
     }
 
-    /** Shuts every open unit at the end of the program (docs/runtime-io.md). */
+    /** The procedures of J73BUS for this run. */
+    public Bus bus() {
+        return bus;
+    }
+
+    /**
+     * Shuts every open unit at the end of the program (docs/runtime-io.md) and closes the device
+     * of J73BUS (docs/runtime-bus.md).
+     */
     public void finish() {
         for (Unit u : units) {
             if (u.output) {
                 flush(u);
             }
         }
+        bus.finish();
     }
 
     /** The number of binary digits to which a floating value of the given precision is rounded. */

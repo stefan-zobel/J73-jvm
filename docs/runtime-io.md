@@ -10,6 +10,7 @@ environment. It supplies two things:
 |---|---|---|
 | Compool `J73IO` | Input/output and program environment: ordinary external procedures, declared in a compool module written in J73 | `!COMPOOL ('J73IO');` |
 | Machine-specific functions | Mathematical functions (MIL-STD-1589C 3.5) | always present, at system scope |
+| Compool `J73BUS` | Connection to a device written in Java that reads and writes a window of storage once in every frame; described in [`runtime-bus.md`](runtime-bus.md) | `!COMPOOL ('J73BUS');` |
 
 This document is the contract for the golden test cases (`testdata/golden/`). The programs there
 use only what is described here.

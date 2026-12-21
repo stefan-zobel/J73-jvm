@@ -27,10 +27,13 @@ FrontEnd / Analysis (bound tree) ─ analyses ─ Gen ─ measure, cut ─ Progr
   statements that become methods), and in `Gen` the residents of the word memory.
 - **Gen** writes one class, `j73.p.Program`, directly from the bound tree: the main program body is
   `main$()`, each subroutine a static method, static data static fields.
-- **Runtime** (package `org.j73.rt`): `Io` (the J73IO library), `Memory` (the word memory, shared
-  with the interpreter), `Site` (the place and message of a check), `Ints`, `Floats` (IEEE 754),
-  `Floats1750` (MIL-STD-1750A), `Fixed`, `Chars`, `Tables`, `Rt`, `Proc`, `Signal`, `J73Error`. The interpreter calls the same `Io` and `Memory`,
-  so library behavior and storage are the same by construction.
+- **Runtime** (package `org.j73.rt`): `Io` (the J73IO library), `Bus` (the J73BUS library,
+  `docs/runtime-bus.md`), `Memory` (the word memory, shared with the interpreter), `Site` (the
+  place and message of a check), `Ints`, `Floats` (IEEE 754), `Floats1750` (MIL-STD-1750A),
+  `Fixed`, `Chars`, `Tables`, `Rt`, `Proc`, `Signal`, `J73Error`. The interpreter calls the same
+  `Io`, `Bus` and `Memory`, so library behavior and storage are the same by construction. A call
+  of J73BUS passes the program's `Memory` to `Bus`, whose device reads and writes the words of the
+  window there.
 - **JvmEngine** is a `J73Engine` with the capabilities RUN, EVALUATE and EXECUTE; the test suites
   find it through `ServiceLoader` next to the interpreter. A construct the compiler cannot
   translate yet rejects the program with the diagnostic "not supported by the bytecode compiler".
@@ -391,8 +394,14 @@ Seeds 1 to 6000 give no difference.
 ## 10. Open points
 
 - Fixed products of more than 63 bits outside a conversion, for example a product of three
-  fixed values with 31 fraction bits each on `j73-32`, and rounded (R) fixed items in tightly
-  packed storage: the compiler rejects them.
+  fixed values with 31 fraction bits each on `j73-32`: the compiler rejects them. On the 16-bit
+  profiles no valid product comes near this limit.
+- Rounded (R) fixed items in storage: the compiler rejects an assignment to such an item when the
+  value has more fraction bits of implemented precision than the item. This applies to any item
+  in storage (named in an overlay-declaration, at an absolute address, or given to LOC or REP),
+  not only to packed tables, and it includes a plain copy: on `mil1750a`, `A 3,4` has 12 fraction
+  bits and `A,R 7,8` only 8. An explicit conversion with R before the assignment, or an item
+  without R, is compiled.
 - The rounding of MIL-STD-1750A values in floating-point registers.
 - Subroutine bodies beyond the size limits are not cut (see below).
 - Formal parameters in storage: the cases the compiler still declines (see below).

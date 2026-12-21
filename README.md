@@ -14,7 +14,7 @@ possible, followed by an optimizing compiler to JVM bytecode built on the ClassF
 | Test harness | runs; the engine `interp` takes part in all suites (`CHECK`, `LAYOUT`, `EVALUATE`, `EXECUTE`, `RUN`), the engine `jvm` in those with `EVALUATE`, `EXECUTE` and `RUN` |
 | Front end | lexer, define processing, text directives and parser for the full syntax of MIL-STD-1589C |
 | Semantic analysis | names, types, conversions, compile-time values, storage layout and the static constraints of MIL-STD-1589C; produces a bound tree |
-| Interpreter | executes complete programs, statements and formulas on a simulated word memory of the profile's machine; the run-time library J73IO |
+| Interpreter | executes complete programs, statements and formulas on a simulated word memory of the profile's machine; the run-time libraries J73IO and J73BUS |
 | Bytecode compiler | translates complete programs, statements and formulas to JVM classes with the ClassFile API; all golden, expr and workbook cases on all four profiles, including the MIL-STD-1750A floating format and fixed types ([`docs/bytecode-backend.md`](docs/bytecode-backend.md)) |
 
 ## Building
@@ -129,7 +129,7 @@ tables and the workbook with the analysis.
 
 | Package | Content |
 |---|---|
-| `org.j73.interp` | `Interpreter` (formulas, statements, subroutine invocation), `Code` (statements lowered to instructions with jumps), `Storage` (allocation, tables, blocks, overlays, presets), `Representation` (two's complement, scaled fixed values, IEEE 754 and MIL-STD-1750A floating formats, ASCII), `Library` (J73IO), `MathLib` (machine-specific functions), `Execution` (runs, sessions, exit status) |
+| `org.j73.interp` | `Interpreter` (formulas, statements, subroutine invocation), `Code` (statements lowered to instructions with jumps), `Storage` (allocation, tables, blocks, overlays, presets), `Representation` (two's complement, scaled fixed values, IEEE 754 and MIL-STD-1750A floating formats, ASCII), `Library` (J73IO, J73BUS), `MathLib` (machine-specific functions), `Execution` (runs, sessions, exit status) |
 
 The interpreter executes the bound tree of the semantic analysis. Values are computed with the same
 rules as compile-time values (`org.j73.sema.ValueOps`); `FoldingConsistencyTest` checks that every
@@ -159,7 +159,8 @@ java -cp target/classes org.j73.cli.J73 run --profile testdata/profiles/j73-32.p
 | Package | Content |
 |---|---|
 | `org.j73.jvm` | `Gen` (the class of a program), `JvmEngine` (compiling, rounds of cuts, running), `Launcher` (programs compiled ahead of time), analyses: `ProgramIndex`, `SubroutineArguments`, `Captures`, `Counters`, `Cuts` |
-| `org.j73.rt` | the runtime shared with the interpreter: `Io` (J73IO), `Memory` (words of BITSINWORD bits), `Site`, `Ints`, `Floats` (IEEE 754), `Floats1750` (MIL-STD-1750A), `Fixed`, `Chars`, `Tables`, `Rt`, `Proc`, `Signal`, `J73Error` |
+| `org.j73.bus` | the Java interface of the devices of J73BUS: `BusDevice`, `Window`, `BusException`, and the supplied device `LoopDevice` |
+| `org.j73.rt` | the runtime shared with the interpreter: `Io` (J73IO), `Bus` (J73BUS), `Memory` (words of BITSINWORD bits), `Site`, `Ints`, `Floats` (IEEE 754), `Floats1750` (MIL-STD-1750A), `Fixed`, `Chars`, `Tables`, `Rt`, `Proc`, `Signal`, `J73Error` |
 
 `j73 run` compiles the program and runs it; a program the compiler cannot translate runs with the
 interpreter, after a warning. `j73 compile` translates a program ahead of time into a directory or
@@ -186,7 +187,11 @@ Implementations plug into the harness through `org.j73.spi.J73Engine`, registere
 compiler can be compared case by case. Input/output, which J73 leaves to the implementation, comes
 from the supplied compool `J73IO` (`!COMPOOL ('J73IO');`, source in
 `src/main/resources/org/j73/lib/`), and mathematical functions are machine-specific functions
-(MIL-STD-1589C 3.5); both are described in [`docs/runtime-io.md`](docs/runtime-io.md).
+(MIL-STD-1589C 3.5); both are described in [`docs/runtime-io.md`](docs/runtime-io.md). The
+supplied compool `J73BUS` (`!COMPOOL ('J73BUS');`) connects a program to a device written in Java
+that reads and writes a window of its storage once in every frame
+([`docs/runtime-bus.md`](docs/runtime-bus.md)); devices plug in through
+`org.j73.bus.BusDevice`, also registered with `java.util.ServiceLoader`.
 
 ## Rosetta Code data
 

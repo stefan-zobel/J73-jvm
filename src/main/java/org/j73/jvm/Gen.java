@@ -6338,6 +6338,34 @@ final class Gen {
                     cb.invokestatic(CHARS, "convert", MethodTypeDesc.of(BYTES, BYTES, CD_int));
                 });
             }
+            case "BUSOPEN" -> {
+                // the constants of BUSSTAT are declared in the order of their ordinals in Bus
+                cb.getstatic(PROG, repsField(((Type.Status) sub.result).list()), CD_long.arrayType());
+                io(cb);
+                argText(c, sub, ins, 0, false);
+                argText(c, sub, ins, 1, false);
+                argLong(c, sub, ins, 2);
+                argLong(c, sub, ins, 3);
+                mem(cb);
+                cb.loadConstant(m.locsInWord);
+                loadSite(cb, site(null, "", "", c.where));
+                cb.invokestatic(RT, "busOpen", MethodTypeDesc.of(CD_int, IO, CD_String, CD_String, CD_long, CD_long,
+                        MEMORY, CD_int, SITE));
+                cb.laload();
+            }
+            case "BUSFRAME" -> {
+                io(cb);
+                loadSite(cb, site(null, "", "", c.where));
+                cb.invokestatic(RT, "busFrame", MethodTypeDesc.of(CD_long, IO, SITE));
+                int s = c.local(TypeKind.LONG);
+                cb.lstore(s);
+                storeOut(c, sub, outs, 0, () -> cb.lload(s));
+            }
+            case "BUSSHUT" -> {
+                io(cb);
+                loadSite(cb, site(null, "", "", c.where));
+                cb.invokestatic(RT, "busShut", MethodTypeDesc.of(CD_void, IO, SITE));
+            }
             default -> throw new Unsupported("the program contains no definition of the " + sub.kind() + " " + name);
         }
     }

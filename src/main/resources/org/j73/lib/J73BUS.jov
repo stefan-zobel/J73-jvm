@@ -1,0 +1,42 @@
+START COMPOOL J73BUS;
+
+"J73BUS - bus library of J73-jvm, release 1.
+
+ Import with   !COMPOOL ('J73BUS');   before the module heading.
+ The routines are external procedures provided by the run-time system;
+ they connect the program to a device written in Java, which reads
+ and writes a window of the program's storage once in every frame.
+ Their effects are described in docs/runtime-bus.md."
+
+"--------------------------------------------------------------- limits"
+
+CONSTANT ITEM MAXDEV S 15 = 16;      "characters in a device name"
+CONSTANT ITEM MAXOPT S 15 = 80;      "characters in the options"
+
+"----------------------------------------------------------- bus status"
+
+TYPE BUSSTAT STATUS (V(NORM),        "device opened"
+                     V(NODEV),       "no device of this name"
+                     V(OPTION),      "the device rejects the options"
+                     V(WINDOW),      "the window is not words of storage
+                                      or does not suit the device"
+                     V(BUSY));       "a device is already open"
+
+"--------------------------------------------------------------- device"
+
+REF PROC BUSOPEN(DEVICE, OPTIONS, BASE, WORDS) BUSSTAT;
+  BEGIN
+  ITEM DEVICE C MAXDEV;              "name of the device"
+  ITEM OPTIONS C MAXOPT;             "options, as the device defines them"
+  ITEM BASE P;                       "LOC of the first word of the window"
+  ITEM WORDS S 15;                   "words in the window"
+  END
+
+REF PROC BUSFRAME(: BYRES RUNNING);  "one frame of the device"
+  ITEM RUNNING B 1;                  "FALSE when the device ends the run"
+
+REF PROC BUSSHUT;                    "close the device"
+  BEGIN
+  END
+
+TERM

@@ -1161,10 +1161,11 @@ public final class Interpreter {
         }
     }
 
-    /** A call of a procedure of the supplied library J73IO (docs/runtime-io.md). */
+    /** A call of a procedure of the supplied compools J73IO and J73BUS (docs/runtime-io.md, docs/runtime-bus.md). */
     private Value callLibrary(Symbol.Subroutine sub, List<BFormula> ins, List<BFormula> outs, Frame caller) {
         Library.Routine r = library.routines.get(sub.name());
-        if (r == null || sub.definition != null) {
+        Library.StatusRoutine sr = library.statusRoutines.get(sub.name());
+        if ((r == null && sr == null) || sub.definition != null) {
             throw new RuntimeError(null, "the program contains no definition of the " + sub.kind() + " " + sub.name()
                     + " (2.5)");
         }
@@ -1172,8 +1173,8 @@ public final class Interpreter {
         for (BFormula b : ins) {
             values.add(eval(b, caller));
         }
-        if (sub.name().equals("FSTAT")) {
-            return library.fstat(values.getFirst(), sub.result);
+        if (sr != null) {
+            return Library.status(sr.call(values), sub.result);
         }
         Place[] places = new Place[outs.size()];
         for (int i = 0; i < outs.size(); i++) {
