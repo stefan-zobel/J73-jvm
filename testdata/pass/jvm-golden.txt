@@ -15,6 +15,7 @@ Angles_geometric_normalization_and_conversion/prog1
 Anti-primes/prog1
 Append_numbers_at_same_position_in_strings/prog1
 Apply_a_callback_to_an_array/prog1
+Arithmetic_numbers/prog1
 Array_concatenation/prog1
 Array_length/prog1
 Arrays/prog1
@@ -89,6 +90,7 @@ Eban_numbers/prog1
 Entropy/prog1
 Enumerations/prog1
 Equilibrium_index/prog1
+Erd_s-Nicolas_numbers/prog1
 Ethiopian_multiplication/prog1
 Euler_method/prog1
 Evaluate_binomial_coefficients/prog1
@@ -152,6 +154,7 @@ Inventory_sequence/prog1
 Jacobi_symbol/prog1
 Jewels_and_stones/prog1
 Josephus_problem/prog1
+Kaprekar_numbers/prog1
 Knapsack_problem_0-1/prog1
 Knapsack_problem_Bounded/prog1
 Knapsack_problem_Continuous/prog1
@@ -159,6 +162,7 @@ Kosaraju/prog1
 LZW_compression/prog1
 Langton_s_ant/prog1
 Largest_int_from_concatenated_ints/prog1
+Largest_number_divisible_by_its_digits/prog1
 Largest_product_in_a_grid/prog1
 Largest_proper_divisor_of_n/prog1
 Last_Friday_of_each_month/prog1
@@ -278,6 +282,7 @@ Round-robin_tournament_schedule/prog1
 SEND_MORE_MONEY/prog1
 SHA-1/prog1
 SHA-256/prog1
+Sailors_coconuts_and_a_monkey_problem/prog1
 Search_a_list/prog1
 Semiprime/prog1
 Sequence_of_primes_by_trial_division/prog1
@@ -355,6 +360,7 @@ Temperature_conversion/prog1
 Text_between/prog1
 The_Name_Game/prog1
 The_Twelve_Days_of_Christmas/prog1
+The_sieve_of_Sundaram/prog1
 Thue-Morse/prog1
 Tokenize_a_string/prog1
 Tokenize_a_string_with_escaping/prog1

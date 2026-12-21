@@ -75,6 +75,20 @@ public final class Cases {
             return names("lib");
         }
 
+        /**
+         * The engines that run the case (key {@code engines}); empty means every engine. A case
+         * that the interpreter runs too slowly for the test suite names only the compiler engines.
+         */
+        public List<String> engines() {
+            return names("engines");
+        }
+
+        /** Whether the engine runs the case. */
+        public boolean runsOn(String engine) {
+            List<String> engines = engines();
+            return engines.isEmpty() || engines.contains(engine);
+        }
+
         /** Further source units of the case, files of its own folder (key {@code units}). */
         public List<String> units() {
             return names("units");

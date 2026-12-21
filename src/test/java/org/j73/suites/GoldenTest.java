@@ -23,8 +23,9 @@ import org.junit.jupiter.api.TestFactory;
  * <p>A case consists of {@code src.jov}, {@code stdout.txt}, optionally {@code stderr.txt} and
  * {@code stdin.txt}, the command line arguments {@code args.txt} (one per line), the files of the
  * working directory {@code files/}, and {@code case.json} with at least {@code task}, {@code url},
- * {@code oracle}, {@code status} and optionally {@code profile}, {@code exit_status} and {@code data}
- * (names of shared files below {@code testdata/data/} that are copied into the working directory). The time
+ * {@code oracle}, {@code status} and optionally {@code profile}, {@code exit_status}, {@code data}
+ * (names of shared files below {@code testdata/data/} that are copied into the working directory) and
+ * {@code engines} (the names of the engines that run the case; without it every engine does). The time
  * limit per case is {@code -Dj73.golden.timeout=SECONDS} (default 60).
  */
 class GoldenTest {
@@ -49,6 +50,9 @@ class GoldenTest {
                 .map(g -> new GoldenCase(g.id(), g)).toList();
         return EngineSuite.of(name, J73Engine.Capability.RUN, cases, (engine, c) -> {
             Cases.Golden g = c.golden();
+            if (!g.runsOn(engine.name())) {
+                throw new EngineSuite.NotApplicable("the case runs only on " + String.join(", ", g.engines()));
+            }
             Path work = g.needsWorkDir() ? workDir(g) : null;
             RunResult r;
             try {

@@ -3,8 +3,12 @@
  "url": "https://rosettacode.org/wiki/Kaprekar_numbers",
  "oracle": "rc-page",
  "oracle_ref": "corpus/rosetta/Kaprekar_numbers/expected/CLU-1.txt",
- "status": "draft",
+ "status": "reviewed",
  "profile": "j73-32",
  "exit_status": 0,
- "note": "J73 version of the CLU program; prints the output shown for CLU on the task page. The 32-bit CLU oracle overflows at 4879 ** 2, so the page output is the expectation; the squares need 63-bit integers, available only under j73-32 (MAXINTSIZE 63). Status draft because the interpreter needs about 40 s (2 million calls of KAPREKAR); it matches the expectation"
+ "engines": [
+  "jvm",
+  "jvmcut"
+ ],
+ "note": "J73 version of the CLU program; prints the output shown for CLU on the task page. The 32-bit CLU oracle overflows at 4879 ** 2, so the page output is the expectation; the squares need 63-bit integers, available only under j73-32 (MAXINTSIZE 63). The interpreter needs about 40 s (2 million calls of KAPREKAR) and matches the expectation; only the compiler engines run the case"
 }

@@ -8,9 +8,9 @@
 #   files = needs input files, standard input, arguments or unixdict.txt;
 #   perf = 2 s or more under PCLU; multi = needs multi-precision integers written in J73;
 #   later = 10 s or more under PCLU; skip = no reproducible expectation.
-# j73 = state of the J73 port: ported (reviewed golden case), later (deferred: a draft golden case
-#   or not ported, with the time or the reason in the note), blocked (reason in the note),
-#   empty = not yet attempted.
+# j73 = state of the J73 port: ported (reviewed golden case; "compiler engines only" in the note if
+#   the interpreter is too slow for the test suite), later (deferred: not ported, with the time or
+#   the reason in the note), blocked (reason in the note), empty = not yet attempted.
 # page = textual comparison of the PCLU output with the <pre> blocks of the task page:
 #   exact | ws (equal up to white space) | contains (one contains the other) | overlap (80 % of the
 #   words of a block occur) | none (formatted differently), with the language of the best block.
@@ -29,7 +29,7 @@ Anagrams_Deranged_anagrams	files		97	0.36	exact:Java-1	rec,aryDyn,str	needs unix
 Anaprimes	struct		127	0.78	overlap:Java-1	aryDyn,str	
 Arithmetic_Rational	perf		154	2.05	exact:CLU-1	rec,cluster,str	2.0 s under PCLU
 Arithmetic_evaluation	text		187	0.39	exact:Java-1	rec,oneof,cluster,str	
-Arithmetic_numbers	number	later	45	0.4	exact:Java-1	str	draft golden case: 10.8 s in the interpreter
+Arithmetic_numbers	number	ported	45	0.4	exact:Java-1	str	compiler engines only: 10.8 s in the interpreter
 Autogram_checker	text		160	0.56	overlap:ALGOL_68-1	aryDyn,str	
 Balanced_ternary	multi		166	0.46	contains:Java-1	cluster,aryDyn,str,bigint	numbers of up to 106 digits
 Berlekamp_Massey_algorithm	struct		139	1.18	overlap:Python-1	aryDyn,str	
@@ -94,7 +94,7 @@ Elementary_cellular_automaton	struct		53	0.61	overlap:C-1	rec,cluster,aryDyn,str
 Elementary_cellular_automaton_Infinite_length	struct		50	0.59	contains:Java-1	aryDyn,str	
 Elliptic_Curve_Digital_Signature_Algorithm	multi		659	0.65	none	rec,cluster,aryDyn,str,bigint	word32/digest library and numbers of up to 78 digits
 Engel_expansion	multi		73	0.86	exact:Java-1	aryDyn,str,bigint	numbers of up to 178 digits
-Erd_s-Nicolas_numbers	number	later	27	1	ws:ALGOL_68-1	str	draft golden case: 17.3 s in the interpreter
+Erd_s-Nicolas_numbers	number	ported	27	1	ws:ALGOL_68-1	str	compiler engines only: 17.3 s in the interpreter
 Erd_s-Selfridge_categorization_of_primes	struct		89	0.73	exact:Wren-1	aryDyn,str	
 Erd_s_Woods_numbers	multi		139	1.2	overlap:Java-1	aryDyn,str,bigint	numbers of up to 39 digits
 Esthetic_numbers	struct		96	0.79	exact:Java-1	aryDyn,str	
@@ -156,7 +156,7 @@ Kosaraju	struct	ported	60	0.35	exact:Java-1	aryDyn,str
 LZW_compression	text	ported	75	0.33	contains:Python-1	cluster,aryDyn,str	
 Lah_numbers	multi		43	0.33	exact:Java-1	aryDyn,str,bigint	numbers of up to 164 digits
 Langton_s_ant	struct	ported	54	0.3	none	aryDyn,str	
-Largest_number_divisible_by_its_digits	struct	later	66	0.39	exact:Java-2	str,bigint	bigint, output up to 7 digits: check that 63 bits hold the intermediates; needs only 31-bit integers (the remainders modulo lcm(1..15)); draft golden case: 37.1 s in the interpreter
+Largest_number_divisible_by_its_digits	struct	ported	66	0.39	exact:Java-2	str,bigint	bigint, output up to 7 digits: check that 63 bits hold the intermediates; needs only 31-bit integers (the remainders modulo lcm(1..15)); compiler engines only: 37.1 s in the interpreter
 Last_letter-first_letter	struct		113	0.56	exact:C-1	rec,cluster,aryDyn,str	
 Latin_Squares_in_reduced_form	struct		102	0.42	exact:Java-1	aryDyn,str	
 Latin_Squares_in_reduced_form_Randomizing_using_Jacobson_and_Matthews_technique	skip		242	0.81	none	rec,cluster,aryDyn,str	output depends on the PCLU random$ sequence

@@ -411,7 +411,7 @@ runge-kutta-method	Runge-Kutta-method	-	realfmt	27	12	582
 ruth-aaron-numbers	Ruth-Aaron-numbers	clu-sol	real	104	11	4177		
 s-expressions	S-expressions	clu-sol	struct	125	19	558		
 safe-primes-and-unsafe-primes	Safe-primes-and-unsafe-primes	clu-golden	real	72	8	788		
-sailors-coconuts-and-a-monkey-problem	Sailors-coconuts-and-a-monkey-problem	-	plain	34	76	1173		later: 112 s in the interpreter (draft golden case)
+sailors-coconuts-and-a-monkey-problem	Sailors-coconuts-and-a-monkey-problem	-	plain	34	76	1173		ported: compiler engines only (112 s in the interpreter)
 sattolo-cycle	Sattolo-cycle	-	struct	27	5	497		blocked: the output depends on the random numbers of a68j (next_random)
 search-a-list-1	Search-a-list	clu-golden	struct	22	2	525		
 search-a-list-2	Search-a-list	clu-golden	plain	28	2	501		
@@ -517,7 +517,7 @@ sum-of-the-digits-of-n-is-substring-of-n	Sum-of-the-digits-of-n-is-substring-of-
 tau-number	Tau-number	clu-golden	plain	40	11	497		
 text-between	Text-between	-	plain	71	45	522		ported
 the-name-game	The-Name-Game	-	plain	26	25	487		ported
-the-sieve-of-sundaram	The-sieve-of-Sundaram	-	plain	41	13	912		later: 24 s in the interpreter (draft golden case)
+the-sieve-of-sundaram	The-sieve-of-Sundaram	-	plain	41	13	912		ported: compiler engines only (24 s in the interpreter)
 the-twelve-days-of-christmas	The-Twelve-Days-of-Christmas	clu-golden	plain	26	102	472		
 thue-morse	Thue-Morse	clu-golden	multi	16	7	472		
 tokenize-a-string-with-escaping	Tokenize-a-string-with-escaping	clu-golden	plain	39	5	502		

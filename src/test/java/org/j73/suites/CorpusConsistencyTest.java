@@ -297,6 +297,8 @@ class CorpusConsistencyTest {
         List<Cases.Golden> constructs = Cases.constructs();
         golden.addAll(constructs);
         Set<String> profiles = new HashSet<>(TestData.profileNames());
+        Set<String> engines = org.j73.spi.Engines.all().stream().map(org.j73.spi.J73Engine::name)
+                .collect(Collectors.toSet());
         Set<String> sections = Tsv.read(TestData.root().resolve("spec/clauses.tsv")).rows().stream()
                 .map(r -> r.get("section")).collect(Collectors.toSet());
         for (Cases.Golden g : constructs) {
@@ -337,6 +339,11 @@ class CorpusConsistencyTest {
             for (String name : g.units()) {
                 if (!Files.isRegularFile(g.dir().resolve(name))) {
                     problems.add(g.id() + ": unknown source unit " + name);
+                }
+            }
+            for (String name : g.engines()) {
+                if (!engines.contains(name)) {
+                    problems.add(g.id() + ": unknown engine " + name);
                 }
             }
         }

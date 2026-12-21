@@ -4,8 +4,9 @@
 #   perf = 1 s or more under PCLU; multi = needs multi-precision integers written in J73;
 #   special = needs its own oracle; later = too slow or too large for the interpreter now;
 #   skip = no faithful J73 version or no reproducible expectation.
-# j73 = state of the J73 port: ported (reviewed golden case), ported-draft (golden case with status draft),
-#   later (deferred, reason in the note), empty = not yet attempted.
+# j73 = state of the J73 port: ported (reviewed golden case; "compiler engines only" in the note if
+#   the interpreter is too slow for the test suite), later (deferred, reason in the note),
+#   empty = not yet attempted.
 # clu_lines = lines of the CLU program; pclu_s = run time of PCLU; page = CLU output vs. the task page;
 # features = CLU features used (real, rec, oneof, proctype, cluster, aryDyn = growing arrays, str, bigint).
 task	class	j73	clu_lines	pclu_s	page	features	note
@@ -159,7 +160,7 @@ Tokenize_a_string	text	ported	23	0.01	exact	str
 Tokenize_a_string_with_escaping	text	ported	27	0.01	exact	aryDyn,str	
 Yin_and_yang	text		35	0.01	exact	cluster,aryDyn,str	
 Zeckendorf_number_representation	text	ported	41	0.01	exact	aryDyn,str	
-Kaprekar_numbers	wide	ported-draft	86	0.02	differs	rec,oneof,aryDyn,str	PCLU stops with an integer overflow; expectation from the CLU block of the page
+Kaprekar_numbers	wide	ported	86	0.02	differs	rec,oneof,aryDyn,str	PCLU stops with an integer overflow; expectation from the CLU block of the page; compiler engines only: about 40 s in the interpreter
 Pseudo-random_numbers_Middle-square_method	wide	ported	21	0.01	differs	cluster	PCLU stops with an integer overflow; expectation from the CLU block of the page
 Show_the_decimal_value_of_a_number_of_1s_appended_with_a_3_then_squared	wide	ported	21	0.01	differs		PCLU stops with an integer overflow; check that 63 bits suffice
 Summation_of_primes	wide	ported	36	0.07	differs		PCLU stops with an integer overflow; sum 142913828922 fits in 63 bits

@@ -3,8 +3,12 @@
  "url": "https://rosettacode.org/wiki/Sailors,_coconuts_and_a_monkey_problem",
  "oracle": "a68j",
  "oracle_ref": "corpus/rosetta/Sailors_coconuts_and_a_monkey_problem/a68/sailors-coconuts-and-a-monkey-problem",
- "status": "draft",
+ "status": "reviewed",
  "profile": "mil1750a",
  "exit_status": 0,
- "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The piles need S 31. Draft because the search takes about 110 s in the interpreter; a case for the compiler"
+ "engines": [
+  "jvm",
+  "jvmcut"
+ ],
+ "note": "J73 version of the ALGOL 68 solution; reproduces its output byte for byte. The piles need S 31. The search takes about 110 s in the interpreter, so only the compiler engines run the case"
 }
