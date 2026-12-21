@@ -1,5 +1,6 @@
 package org.j73.interp;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,10 +21,13 @@ final class Program {
     private final Map<String, Symbol.Data> dataDefs = new HashMap<>();
     /** The program body of the main program module, or null. */
     final BRoutine main;
+    /** The scopes of the modules and of all routines, in the order of the text. */
+    final List<Scope> scopes = new ArrayList<>();
 
     Program(List<BModule> modules, BRoutine fragment) {
         BRoutine body = null;
         for (BModule m : modules) {
+            scope(m.scope());
             if (m.module() instanceof Module.MainProgram && m.body() != null) {
                 body = m.body();
                 add(m.body());
@@ -44,7 +48,14 @@ final class Program {
         this.main = body;
     }
 
+    private void scope(Scope s) {
+        if (s != null && !scopes.contains(s)) {
+            scopes.add(s);
+        }
+    }
+
     private void add(BRoutine r) {
+        scope(r.scope());
         if (r.subroutine() != null) {
             routines.put(r.subroutine(), r);
             if (r.subroutine().def) {

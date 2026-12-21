@@ -1,0 +1,12 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "3.3",
+  "6.1",
+  "6.3.1"
+ ],
+ "note": "Actual parameters in storage bound by reference: each change through the formal parameter is seen at once through the actual parameter (3.3)."
+}

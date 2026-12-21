@@ -1,0 +1,78 @@
+START !COMPOOL ('J73IO');
+PROGRAM ABSADDR;
+BEGIN
+  "Overlay-declarations with an absolute address (2.6). The meaning of an overlay-address is
+   implementation-dependent; this implementation takes it as the value of LOC for the first
+   word of the overlay (docs/interpretations.md), so on j73-32, with four locations in a word,
+   POS(16) is word 4. Two separate overlays at the same address share storage, which an
+   interference-directive states (9.5)."
+  ITEM AA S 31 = 5;
+  ITEM BB S 31;
+  OVERLAY POS(16) : AA;
+  OVERLAY POS(16) : BB;
+  !INTERFERENCE AA : BB;
+
+  "A message buffer: a command word with fields at fixed bit positions (2.1.2.4), the same words
+   as bit strings, a spacer of one word and a status word."
+  TABLE CMD (1:2) W 1;
+    BEGIN
+    ITEM RT U 5 POS(0, 0);
+    ITEM SA U 5 POS(5, 0);
+    ITEM WC U 5 POS(11, 0);
+    END
+  TABLE RAW (1:2) B 32;
+  ITEM STATUSWORD B 32 = 4B'0000BEEF';
+  OVERLAY POS(4096) : CMD : RAW, W 1, STATUSWORD;
+
+  "Other static data in storage, which must not share the absolute regions."
+  TABLE BIG (1:10) S 31;
+  ITEM PP P;
+  ITEM AT U 32;
+
+  "The presets of data at an absolute address hold from the start of the program: BB is assigned
+   before AA is first used, and AA shows the new value, not its preset."
+  BB = 7;
+  SHOW('AA after assigning 7 to BB', AA);
+
+  SHOW('LOC(AA)', (* U 32 *)(LOC(AA)));
+  SHOW('LOC(BB)', (* U 32 *)(LOC(BB)));
+  SHOW('LOC(CMD)', (* U 32 *)(LOC(CMD)));
+  SHOW('LOC(RAW)', (* U 32 *)(LOC(RAW)));
+  SHOW('LOC(STATUSWORD)', (* U 32 *)(LOC(STATUSWORD)));
+
+  "RT = 3, SA = 17 and WC = 4 in bits 0-4, 5-9 and 11-15: 00011 10001 0 00100, then zeros."
+  RT(1) = 3;
+  SA(1) = 17;
+  WC(1) = 4;
+  SHOWB('RAW(1)', RAW(1));
+  SHOWB('STATUSWORD', STATUSWORD);
+  RAW(2) = 4B'FFFF0000';
+  SHOW('WC(2)', WC(2));
+
+  "BIG lies outside both regions: from word 5 on, and not in words 1024 to 1027."
+  PP = LOC(BIG);
+  AT = (* U 32 *)(PP);
+  IF AT >= 20 AND (AT + 40 <= 4096 OR AT >= 4112);
+    SHOW('BIG outside the regions', 1);
+
+  PROC SHOW(WHAT, VV);
+    BEGIN
+    ITEM WHAT C 30;
+    ITEM VV S 31;
+    PUTA(SYSOUT, WHAT, 0);
+    PUTA(SYSOUT, ' = ', 3);
+    PUTI(SYSOUT, VV, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOWB(WHAT, VV);
+    BEGIN
+    ITEM WHAT C 30;
+    ITEM VV B 32;
+    PUTA(SYSOUT, WHAT, 0);
+    PUTA(SYSOUT, ' = ', 3);
+    PUTB(SYSOUT, VV, 4, 8);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,62 @@
+START !COMPOOL ('BUS.jov');
+  "A procedure module that defines the bus buffer and places it at address 61440. On mil1750a
+   an address is a word, and the storage has 65536 words: the buffer lies in the upper half,
+   where the stack is, so the stack of this implementation starts below it."
+  DEF BEGIN
+    TABLE INBOX (1:4) S 15;
+    TABLE OUTBOX (1:4) S 15;
+    ITEM FRAMES S 15 = 100;
+  END
+  OVERLAY POS(61440) : INBOX, OUTBOX, FRAMES;
+
+  DEF PROC EXCHANGE;
+    BEGIN
+    FOR I : 1 BY 1 WHILE I <= 4;
+      OUTBOX(I) = 2 * INBOX(I) + 1;
+    FRAMES = FRAMES + 1;
+    END
+TERM
+START !COMPOOL ('J73IO'); !COMPOOL ('BUS.jov');
+PROGRAM BUSFRAME;
+BEGIN
+  "The main program writes the inputs, invokes the procedure, and prints the outputs and the
+   frame count, whose preset holds from the start of the program. A recursive procedure with
+   automatic data in storage shows that the stack lies in the upper half, below the buffer."
+  FOR I : 1 BY 1 WHILE I <= 4;
+    INBOX(I) = 10 * I;
+  EXCHANGE;
+  FOR I : 1 BY 1 WHILE I <= 4;
+    BEGIN
+    PUTI(SYSOUT, OUTBOX(I), 0);
+    PUTX(SYSOUT, 1);
+    END
+  PUTI(SYSOUT, FRAMES, 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, (* U 16 *)(LOC(INBOX)), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, (* U 16 *)(LOC(OUTBOX)), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, (* U 16 *)(LOC(FRAMES)), 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, BELOW(20), 0);
+  ENDREC(SYSOUT);
+
+  PROC BELOW REC (NN) S 15;
+    BEGIN
+    "1 if the automatic data of this invocation and of the deeper ones lies in words 32768 to
+     61439"
+    ITEM NN S 15;
+    ITEM HERE S 15;
+    ITEM AT U 16;
+    ITEM OK S 15;
+    HERE = NN;
+    AT = (* U 16 *)(LOC(HERE));
+    OK = 0;
+    IF AT >= 32768 AND AT < 61440;
+      OK = 1;
+    IF NN > 0;
+      OK = OK * BELOW(NN - 1);
+    BELOW = OK;
+    END
+END
+TERM

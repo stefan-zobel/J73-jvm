@@ -25,6 +25,7 @@ public final class StaticStorage {
     public StaticStorage(Profile profile, List<BModule> modules, BRoutine fragment) {
         this.in = new Interpreter(profile, new Program(modules, fragment), () -> "", List.of(), null,
                 new StringBuilder(), new StringBuilder(), Long.MAX_VALUE / 4);
+        in.storage.reserveAbsolute();
     }
 
     /** The first word of a static data object (or of a component of a static block), allocated and preset. */
@@ -82,6 +83,24 @@ public final class StaticStorage {
      */
     public Map<Symbol, long[]> overlayPlaces(Scope s) {
         return new HashMap<>(in.storage.scopeOverlays(s));
+    }
+
+    /**
+     * The regions of the overlay-declarations with an absolute address (2.6), each the first word
+     * followed by the contents of its words after the presets.
+     */
+    public List<long[]> absoluteRegions() {
+        List<long[]> out = new java.util.ArrayList<>();
+        int w = in.m.bitsInWord;
+        for (Storage.AbsolutePlace p : in.storage.absolutePlaces()) {
+            long[] r = new long[(int) p.words() + 1];
+            r[0] = p.first();
+            for (int i = 0; i < p.words(); i++) {
+                r[i + 1] = in.mem.get((p.first() + i) * w, w);
+            }
+            out.add(r);
+        }
+        return out;
     }
 
     /** The first word after the static data allocated so far. */

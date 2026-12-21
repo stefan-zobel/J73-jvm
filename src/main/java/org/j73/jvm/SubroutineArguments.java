@@ -61,7 +61,7 @@ final class SubroutineArguments {
     }
 
     /** The definitions a subroutine name can denote: itself, or the actuals of a formal. */
-    private Set<Symbol.Subroutine> targets(Symbol.Subroutine s) {
+    Set<Symbol.Subroutine> targets(Symbol.Subroutine s) {
         if (s.role == Symbol.Role.INPUT) {
             return actuals.getOrDefault(s, Set.of());
         }

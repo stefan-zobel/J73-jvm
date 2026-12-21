@@ -1,0 +1,99 @@
+START !COMPOOL ('J73IO');
+PROGRAM BYREFSTO;
+BEGIN
+  "Reference binding of actual parameters that live in storage because LOC is applied to them
+   (3.3, 6.3.1). The formal and the actual parameter denote the same physical object, so a change
+   through the formal parameter is seen at once through the actual parameter: each procedure
+   changes its formal parameter and then reads the actual parameter directly. The actual
+   parameters are an item, an object designated by a pointer (6.1), an entry of a table, an item
+   of a table and a character item."
+  TYPE CELL S 15;
+  ITEM GG S 15 = 5;
+  ITEM CC CELL = 7;
+  ITEM PC P CELL;
+  TABLE TT (1:3) S 15 = 10, 20, 30;
+  TABLE RR (1:2);
+    BEGIN
+    ITEM RV S 15 = 1, 2;
+    ITEM RW S 15 = 3, 4;
+    END
+  ITEM NAME C 5 = 'alpha';
+  ITEM PP P;
+
+  PP = LOC(GG);
+  PC = LOC(CC);
+  PP = LOC(TT);
+  PP = LOC(RR);
+  PP = LOC(NAME);
+
+  BUMPG(: GG);
+  SHOW('item', GG);
+  BUMPC(: @ PC);
+  SHOW('pointer', CC);
+  BUMPT(: TT(2));
+  SHOW('entry', TT(2));
+  BUMPR(: RW(1));
+  SHOW('table item', RW(1));
+  RENAME(: NAME);
+  PUTA(SYSOUT, 'chars: after ', 13);
+  PUTA(SYSOUT, NAME, 0);
+  ENDREC(SYSOUT);
+
+  PROC BUMPG(: BYREF YY);
+    BEGIN
+    ITEM YY S 15;
+    YY = YY + 1;
+    INSIDE('item', GG);
+    END
+
+  PROC BUMPC(: BYREF YC);
+    BEGIN
+    ITEM YC CELL;
+    YC = YC + 1;
+    INSIDE('pointer', CC);
+    END
+
+  PROC BUMPT(: BYREF YT);
+    BEGIN
+    ITEM YT S 15;
+    YT = YT + 1;
+    INSIDE('entry', TT(2));
+    END
+
+  PROC BUMPR(: BYREF YR);
+    BEGIN
+    ITEM YR S 15;
+    YR = YR + 1;
+    INSIDE('table item', RW(1));
+    END
+
+  PROC RENAME(: BYREF YN);
+    BEGIN
+    ITEM YN C 5;
+    BYTE(YN, 0, 1) = 'A';
+    PUTA(SYSOUT, 'chars: inside ', 14);
+    PUTA(SYSOUT, NAME, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC INSIDE(WHAT, VV);
+    BEGIN
+    ITEM WHAT C 10;
+    ITEM VV S 15;
+    PUTA(SYSOUT, WHAT, 0);
+    PUTA(SYSOUT, ': inside ', 9);
+    PUTI(SYSOUT, VV, 0);
+    ENDREC(SYSOUT);
+    END
+
+  PROC SHOW(WHAT, VV);
+    BEGIN
+    ITEM WHAT C 10;
+    ITEM VV S 15;
+    PUTA(SYSOUT, WHAT, 0);
+    PUTA(SYSOUT, ': after ', 8);
+    PUTI(SYSOUT, VV, 0);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

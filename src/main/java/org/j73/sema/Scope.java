@@ -35,6 +35,11 @@ public final class Scope {
     public final List<org.j73.ast.Decl.Overlay> overlays = new ArrayList<>();
     /** The number of words of each spacer of the overlay-declarations in the scope (2.6). */
     public final Map<org.j73.ast.Decl.Spacer, Long> spacers = new java.util.HashMap<>();
+    /**
+     * The overlay-address of each overlay-declaration of the scope that has one and passed the
+     * checks of this implementation, in the units of LOC (2.6).
+     */
+    public final Map<org.j73.ast.Decl.Overlay, Long> overlayAddresses = new java.util.HashMap<>();
 
     public Scope(Kind kind, Scope parent, Symbol.Subroutine owner) {
         this.kind = kind;

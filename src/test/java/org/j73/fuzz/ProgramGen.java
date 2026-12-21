@@ -14,7 +14,8 @@ import java.util.Random;
  *   <li>procedures and functions with inputs and outputs of every binding (value, value-result,
  *       BYVAL, BYREF and BYRES), tables as parameters (also with a * dimension), statement names
  *       and functions as parameters, REC procedures, nested procedures that use the data of the
- *       procedure around them, and STATIC data in procedures;
+ *       procedure around them, STATIC data in procedures, and formal items with storage of their
+ *       own that LOC or REP is applied to, which then live in storage;
  *   <li>data: signed and unsigned items, one- and two-dimensional tables, a table of several
  *       items, whole-table and entry assignment, characters with BYTE, bit strings with BIT, the
  *       logical operators and the shift functions, floating values of two precisions, fixed
@@ -291,6 +292,11 @@ public final class ProgramGen {
     // ---------------------------------------------------------------- generator state
 
     private final Random rnd;
+    /**
+     * The choices of formal parameters in storage, drawn from a generator of their own so that
+     * the other choices, and so the programs without this feature, stay as they were.
+     */
+    private final Random storeRnd;
     private final boolean fTables;
     private final boolean fTable2;
     private final boolean fMulti;
@@ -306,6 +312,7 @@ public final class ProgramGen {
     private final boolean fFloats;
     private final boolean fFixed;
     private final boolean fStatus;
+    private final boolean fStorage;
     private final List<Proc> procs = new ArrayList<>();
     private int labels;
     private int budget;
@@ -332,6 +339,8 @@ public final class ProgramGen {
         fFloats = chance(0.4);
         fFixed = chance(0.4);
         fStatus = chance(0.4);
+        storeRnd = new Random(seed * 0x9E3779B97F4A7C15L + 0x632BE59BD9B4E019L);
+        fStorage = storeRnd.nextDouble() < 0.5;
     }
 
     /** The program of a seed. */
@@ -682,6 +691,9 @@ public final class ProgramGen {
             prologue.add(fixed("FOR I : 0 BY 1 WHILE I <= 4;\n  " + n + "(I) = I * " + num(between(-19, 19)) + ";"));
             s.tables.add(new TVar(n, 0, 5, true, false));
         }
+        if (fStorage) {
+            storedFormals(p, s, prologue);
+        }
         prologue.add(fixed("IF ZFUEL <= 0;\n  RETURN;\nZFUEL = ZFUEL - 1;"));
         if (fNested && p.parent == null && chance(0.6)) {
             int nn = between(1, 2);
@@ -700,6 +712,38 @@ public final class ProgramGen {
             kids.add(definition(q, s));
         }
         return new Node(p.heading(), List.of(new Node("BEGIN", kids, "END", null, 0, false)), null, null, 2, true);
+    }
+
+    /**
+     * Applies LOC or REP to some formal items with storage of their own (bound by value,
+     * value-result or result), which makes them live in storage (3.3, 6.3.1). Formal parameters
+     * bound by reference are left alone: their actual parameters are never in storage here. A
+     * formal item in storage is no longer passed on as an actual parameter, since a formal item
+     * bound by reference that also receives items outside storage cannot denote it; the body and
+     * the procedures nested in it still use it directly.
+     */
+    private void storedFormals(Proc p, Scope s, List<Node> prologue) {
+        List<Formal> all = new ArrayList<>(p.ins);
+        all.addAll(p.outs);
+        int k = 0;
+        for (Formal f : all) {
+            if (f.kind != FK.ITEM || f.bind.equals("BYREF") || storeRnd.nextDouble() >= 0.5) {
+                continue;
+            }
+            String q = s.prefix + "Q" + (++k);
+            for (int i = 0; i < s.own.size(); i++) {
+                if (s.own.get(i).name().equals(f.name)) {
+                    s.ints.add(s.own.remove(i));
+                    break;
+                }
+            }
+            s.decls.add(fixed("ITEM " + q + " P;"));
+            if (storeRnd.nextBoolean()) {
+                prologue.add(fixed(q + " = LOC(" + f.name + ");"));
+            } else {
+                prologue.add(fixed("IF REP(" + f.name + ") = REP(" + f.name + ");\n  " + q + " = NULL;"));
+            }
+        }
     }
 
     /** The procedures a body may call, and whether a procedure is the body's own (recursion). */

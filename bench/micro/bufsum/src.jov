@@ -1,0 +1,66 @@
+START !COMPOOL ('J73IO');
+PROGRAM BUFSUMB;
+BEGIN
+  "A buffer in storage, as a program that exchanges data through storage keeps it, passed to
+   procedures that work with addresses of their formal parameters: CHECKSUM receives the buffer
+   by reference (the standard binding for tables) and applies LOC to it, so the formal table
+   denotes the buffer in storage itself (3.3, 6.3.1); MIX applies LOC to its value parameter,
+   which then has a place of its own in storage. Each round sums the buffer once and changes one
+   of its words."
+  TYPE WORD S 31;
+  CONSTANT ITEM NBUF S 31 = 256;
+  TABLE BUF (1 : NBUF) WORD;
+  ITEM PP P;
+  ITEM ROUNDS S 31;
+  ITEM SUM S 63 = 0;
+  ROUNDS = ARGN(2000);
+  PP = LOC(BUF);
+  FOR I : 1 BY 1 WHILE I <= NBUF;
+    BUF(I) = I * 7 MOD 1000;
+  FOR R : 1 BY 1 WHILE R <= ROUNDS;
+    BEGIN
+    SUM = (SUM + CHECKSUM(BUF)) MOD 1000000007;
+    BUF(R MOD NBUF + 1) = MIX(R);
+    END
+  PUTI(SYSOUT, SUM, 0);
+  ENDREC(SYSOUT);
+
+  PROC CHECKSUM(TB) S 63;
+    BEGIN
+    TABLE TB (1 : NBUF) WORD;
+    ITEM PT P;
+    ITEM ACC S 63;
+    PT = LOC(TB);
+    ACC = 0;
+    FOR I : 1 BY 1 WHILE I <= NBUF;
+      ACC = ACC + TB(I) * I;
+    CHECKSUM = ACC;
+    END
+
+  PROC MIX(VV) S 31;
+    BEGIN
+    ITEM VV WORD;
+    ITEM PV P WORD;
+    PV = LOC(VV);
+    MIX = (@ PV * 3) MOD 1000;
+    END
+
+  "The problem size: the first command line argument, or DFLT."
+  PROC ARGN(DFLT) S 31;
+    BEGIN
+    ITEM DFLT S 31;
+    ITEM ARG C MAXREC;
+    ITEM LEN S 15;
+    ITEM VAL S 31;
+    VAL = DFLT;
+    IF ARGCNT >= 1;
+      BEGIN
+      GETARG(1 : ARG, LEN);
+      VAL = 0;
+      FOR K : 0 BY 1 WHILE K < LEN;
+        VAL = VAL * 10 + (* S 31 *)((* B 8 *)((* C 1 *)(BYTE(ARG, K, 1)))) - 48;
+      END
+    ARGN = VAL;
+    END
+END
+TERM

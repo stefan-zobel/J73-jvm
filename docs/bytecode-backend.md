@@ -88,7 +88,11 @@ components. All other data lives in locals, static fields and arrays.
 presets the static data in storage with the interpreter's own code, and the compiler embeds the
 resulting memory image in the class. Pointer dereferences, LOC, NEXT on pointers, REP, table items
 reached through pointers and whole-table copies in storage use the same bit addresses as the
-interpreter.
+interpreter. Overlay-declarations with an absolute address (2.6) are placed and preset by the same
+code before any other static data; the class initializer reserves their regions in the memory
+(`Memory.reserve`, which also lowers the top of the stack below a region in the upper half) and
+stores their contents (`Memory.place`). Their words are ordinary words of the memory, so an access
+costs nothing more (`docs/interpretations.md`, "Absolute addresses").
 
 Automatic data in storage (an automatic item LOC is applied to, the members of an overlay-declaration
 of a subroutine, a block declared in a subroutine) lives in a frame that each invocation pushes on
@@ -100,7 +104,9 @@ can use that subroutine's automatic data in storage. Every way out of the invoca
 frame: the normal exit, an ABORT, a STOP and a GOTO to a formal statement name. A released frame
 is cleared, so the next invocation finds zeros again. Pointer values into a frame can differ from
 the interpreter's, because the compiler pushes no frame for a subroutine without automatic data in
-storage. Formal parameters in storage (LOC of a formal parameter) are not supported.
+storage. Formal parameters in storage (LOC or REP of a formal parameter, or reference binding of
+actual parameters in storage) live in the same frame or denote their actual parameter in the
+memory; see section 10.
 
 ## 4. Subroutines
 
@@ -112,7 +118,13 @@ storage. Formal parameters in storage (LOC of a formal parameter) are not suppor
   of one element) for an item, the item's array for a table element. Only the items that are passed
   by reference or that nested subroutines use live in boxes. Character items pass their `byte[]`.
   An actual parameter that is not a variable of the formal's type in a place of its own goes through
-  a temporary, as in the interpreter.
+  a temporary, as in the interpreter. A variable in the word memory that the interpreter binds by
+  reference (of the formal's type, and a whole word or more that can start at a word) cannot be
+  denoted by such a pair, and a temporary would break 3.3 ("Any change in the value of the formal
+  parameter entails an immediate change in the value of the actual parameter"). When all actual
+  parameters of a formal parameter live in the word memory, the formal parameter lives there too
+  and receives the first word of its actual parameter, a `long`; otherwise the compiler declines
+  the program (section 10).
 - **Nested subroutines.** A subroutine that declares nested subroutines makes a frame for each
   invocation, an `Object[]` with the boxes, tables and parameters they use, and the frame it
   received itself in element 0. A nested subroutine receives the frame of the enclosing invocation
@@ -258,6 +270,7 @@ compiler. JDK 25.0.5, median of 5 runs:
 |---|---|---|---|---|
 | bits | 30000000 | 576 | 561 | 0.97 |
 | bubble | 20000 | 239 | 205 | 0.86 |
+| bufsum | 200000 | 27 | 263 | 9.82 |
 | calls | 100000000 | 402 | 352 | 0.88 |
 | case | 200000000 | 282 | 250 | 0.89 |
 | chars | 20000000 | 254 | 378 | 1.49 |
@@ -275,9 +288,9 @@ compiler. JDK 25.0.5, median of 5 runs:
 | quick | 1000000 | 127 | 179 | 1.41 |
 | sieve | 4000000 | 62 | 92 | 1.48 |
 
-The compile time of a kernel is 60 to 100 ms. `pointers` uses the word memory; `queens` runs too
-briefly to measure. Runs of the same kernel vary by up to 15 % (`mandel` 1.9 to
-2.2 in repeated series).
+The compile time of a kernel is 60 to 100 ms. `pointers` and `bufsum` (formal parameters in
+storage, section 10) use the word memory; `queens` runs too briefly to measure. Runs of the same
+kernel vary by up to 15 % (`mandel` 1.9 to 2.2 in repeated series).
 
 The golden programs the interpreter needs a second or more for (`bench/golden-slow.txt`,
 `python scripts/bench.py --goldens`), in one warm JVM, compile time included: the compiled
@@ -382,7 +395,7 @@ Seeds 1 to 6000 give no difference.
   packed storage: the compiler rejects them.
 - The rounding of MIL-STD-1750A values in floating-point registers.
 - Subroutine bodies beyond the size limits are not cut (see below).
-- Formal parameters in storage (LOC of a formal parameter).
+- Formal parameters in storage: the cases the compiler still declines (see below).
 - Performance: floating checks still cost about twice the arithmetic in dependent chains (mandel
   2.0); a range pass that removes index, integer and floating checks; bit and integer tables
   narrower than their values in general; `pointers` (word memory, see below) and short-running kernels.
@@ -419,6 +432,91 @@ Possible remedies, in order of effort:
    subroutine live in JVM locals that another method cannot see. They would have to be passed
    and stored back, or kept in a frame object, which costs speed again. `jvmcut` and
    `MethodSizeTest` would test it as they test the cuts of the main program.
+
+### Formal parameters in storage
+
+LOC (6.3.1) gives the machine address of the word in which its argument is stored, and REP (7.0)
+treats a variable as the bits of storage it occupies. Both apply to any named variable, formal
+parameters included. The interpreter gives every formal item a place in the frame of the
+invocation (`interp/Storage.java`): a value, value-result or result parameter its own copy, a
+reference parameter a place for the temporary that 3.3 requires when the actual parameter cannot
+be passed by reference.
+
+The compiler keeps a formal parameter out of the word memory unless the program can observe its
+storage. A formal parameter lives in the word memory when LOC or REP is applied to it, or when it
+is bound by reference (an item with BYREF, a table without BYVAL or BYRES) or is a table, and every
+actual parameter at every call of every subroutine it can belong to, also through formal
+subroutines, lives in the word memory (`Gen.residentReferences`). An actual parameter that is
+itself such a formal parameter counts as in the word memory, so the step is repeated until nothing
+changes. Then:
+
+1. **Value, value-result and result binding.** The parameter has a place in the frame of storage
+   of the invocation (section 3), with the automatic data in the order of the declarations. An item
+   still arrives as a JVM value and is stored in the frame on entry, unless it is bound by result. A
+   table arrives as the first word of its actual parameter, which must live in the word memory, and
+   is copied into the frame. On normal exit a value-result or result parameter is read back from
+   the frame and assigned to the actual parameter; an ABORT or a GOTO out of the invocation assigns
+   nothing (3.3). Nested subroutines find the parameter through the first word of the frame, as
+   other automatic data in storage, and each invocation of a reentrant subroutine has its own.
+2. **Reference binding.** The JVM parameter is the first word (a `long`) of the actual parameter,
+   so the formal parameter denotes the actual parameter itself and LOC gives the same address
+   (3.3). An actual parameter that cannot be passed by reference (a formula, or an item that is
+   narrower than its type or placed within a word) goes through a temporary pushed on the stack of
+   the word memory for the call, as 3.3 requires; an output parameter is copied back from it.
+
+The compiler declines the remaining cases, and `j73 run` falls back to the interpreter:
+
+- a variable outside the word memory as the actual parameter of a formal parameter in storage
+  bound by reference, and a table outside the word memory for a formal table in storage. The
+  formal parameter would have to denote a JVM array element and an address at once; closing this
+  needs the actual parameters to move into the word memory along the whole call chain, or a
+  temporary where no other path reaches the actual parameter during the call;
+- an entry or an item of a tight table for a formal item in storage bound by reference: whether it
+  starts at a word depends on the subscript;
+- a temporary for a call with an abort-phrase, which would leave the temporary on the stack;
+- a nested subroutine that uses a formal parameter in storage bound by reference of the
+  subroutine around it;
+- a formal table with * dimensions in storage.
+
+An actual parameter in the word memory that is bound to a formal item outside it by reference,
+because another actual parameter of that formal is not in storage, is declined too: `the item NAME
+in storage as an actual parameter bound by reference`. An earlier version passed such an item
+through a temporary, which 3.3 allows only for an actual parameter that cannot be passed by
+reference: a procedure that changed its formal parameter and then read the actual parameter
+directly saw the old value. The check follows the interpreter's rule (`Interpreter.actualInput`,
+`actualOutput`): a variable of the formal's type whose place is as wide as the type and may start
+at a word is bound by reference; only a narrower place, or one that can never start at a word,
+still goes through a temporary.
+
+`testdata/constructs/Byref_storage` (an item, an object a pointer designates, an entry and an item
+of a table, and a character item, each changed through the formal parameter and read directly
+during the call) and `Formal_storage` (LOC and REP with every binding, items and tables, an abort,
+recursion) run on all engines; `FormalStorageTest` runs them on all four profiles and checks the
+temporaries and the declined cases. The random programs apply LOC or REP to formal items with
+storage of their own (`ProgramGen.storedFormals`, 71 of the 160 seeds). The decisions are made at
+compile time: the class files of all golden, construct and random programs and of the book
+examples that have no formal parameter in storage are the same as before. They were compared by
+their hashes in a JVM with constant identity hash codes (`-XX:+UnlockExperimentalVMOptions
+-XX:hashCode=2`): with the usual ones, the bytes of a class can differ between two compilations of
+the same program in one JVM, depending on what was compiled before.
+
+The cost lies in the accesses to the word memory (see "Access to the word memory" below). The
+kernel `bench/micro/bufsum` keeps a buffer of 256 words in storage and passes it each round to a
+function whose formal table LOC is applied to, and one word to a function whose value parameter
+LOC is applied to (`j73-32`, median of 5 runs):
+
+| Variant | Run time | Per round |
+|---|---|---|
+| Java reference, 200000 rounds | 27 ms | 0.14 us |
+| compiled, the same program without LOC (all data in JVM arrays and locals), 200000 rounds | 62 ms | 0.31 us |
+| compiled, formal parameters in storage, 200000 rounds | 255 ms | 1.28 us |
+| interpreter (the fallback before), 2000 rounds | 596 ms | 298 us |
+
+With a buffer of 4 words, so that the calls dominate, a round takes 49 ns compiled with formal
+parameters in storage, 13 ns without LOC and 12.6 us in the interpreter. Formal parameters in
+storage thus cost about 4 times the same program on JVM arrays and about 10 times the Java
+reference, as the kernel `pointers` (8 times), and are 230 to 260 times faster than the fallback
+to the interpreter they replace.
 
 ### Access to the word memory
 

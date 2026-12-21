@@ -191,6 +191,13 @@ final class Directives {
                     }
                     // @constraint 9.5/C2
                     dataNames(d, d.names(), "9.5");
+                    Scope s = scopeAt(d);
+                    if (s != null) {
+                        Symbol left = s.lookup(d.names().getFirst().key());
+                        for (Name n : d.names().subList(1, d.names().size())) {
+                            a.overlays.interference(left, s.lookup(n.key()));
+                        }
+                    }
                 }
                 case "LISTINV", "LISTEXP", "LISTBOTH" -> {
                     if (afterStatement(d)) {

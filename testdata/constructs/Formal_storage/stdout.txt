@@ -1,0 +1,24 @@
+value: own place
+value: same bits
+value: formal = 77
+value: actual = 5
+value-result: actual during = 9
+value-result: actual = 18
+result: actual = 42
+after abort: actual = 9
+recursion = 6
+reference: same place
+reference: actual during = 6
+reference: actual = 6
+reference: same place
+reference: actual during = 7
+reference again = 7
+formula: formal = 107
+table by reference: same place
+table by reference: during = 21
+table by reference = 21
+table by value: other place
+table by value: formal = 21
+table by value = 900
+table by value-result: during = 0
+table by value-result = 40

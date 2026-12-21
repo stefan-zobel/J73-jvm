@@ -1,0 +1,10 @@
+item: inside 6
+item: after 6
+pointer: inside 8
+pointer: after 8
+entry: inside 21
+entry: after 21
+table item: inside 4
+table item: after 4
+chars: inside Alpha
+chars: after Alpha

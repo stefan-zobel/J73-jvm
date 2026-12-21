@@ -1,0 +1,10 @@
+AA after assigning 7 to BB = 7
+LOC(AA) = 16
+LOC(BB) = 16
+LOC(CMD) = 4096
+LOC(RAW) = 4096
+LOC(STATUSWORD) = 4108
+RAW(1) = 1C440000
+STATUSWORD = 0000BEEF
+WC(2) = 31
+BIG outside the regions = 1

@@ -1,0 +1,13 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "3.3",
+  "4.5",
+  "6.1",
+  "6.3.1"
+ ],
+ "note": "LOC and REP applied to formal parameters bound by value, value-result, result and reference: items and tables, an abort without the assignment back, and the own parameters of each invocation of a reentrant procedure. Only comparisons of pointer values are written."
+}

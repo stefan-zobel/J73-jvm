@@ -202,10 +202,6 @@ final class Storage {
         long[] sizes = new long[s.overlays.size()];
         for (int i = 0; i < s.overlays.size(); i++) {
             Decl.Overlay d = s.overlays.get(i);
-            if (d.address() != null) {
-                throw new RuntimeError(null, "an overlay-declaration with an absolute address is not supported by this"
-                        + " implementation (2.6)");
-            }
             Map<Symbol, Long> offsets = new LinkedHashMap<>();
             sizes[i] = overlay(d.expression(), 0, s, offsets);
             for (Map.Entry<Symbol, Long> e : offsets.entrySet()) {
@@ -236,21 +232,13 @@ final class Storage {
         long[] place = ov.get(d);
         if (place != null) {
             int index = (int) place[0];
-            long size = ov.get(null)[index];
-            long first = mem.allocateStatic(size);
-            for (Map.Entry<Symbol, long[]> e : ov.entrySet()) {
-                if (e.getKey() instanceof Symbol.Data x && e.getValue()[0] == index) {
-                    statics.put(key(x), first + e.getValue()[1]);
-                    if (x.zeroed) {
-                        mem.clear(first, size);
-                    }
-                }
+            if (s.overlayAddresses.containsKey(s.overlays.get(index))) {
+                throw new IllegalStateException("the overlay-declaration of " + d.name() + " has an absolute address,"
+                        + " but its region was not reserved");
             }
-            for (Map.Entry<Symbol, long[]> e : ov.entrySet()) {
-                if (e.getKey() instanceof Symbol.Data x && e.getValue()[0] == index) {
-                    preset(x, first + e.getValue()[1]);
-                }
-            }
+            long first = mem.allocateStatic(ov.get(null)[index]);
+            placeOverlay(ov, index, first);
+            presetOverlay(ov, index, first);
             return statics.get(k);
         }
         long first = mem.allocateStatic(words(d));
@@ -264,6 +252,78 @@ final class Storage {
         }
         preset(d, first);
         return first;
+    }
+
+    /** Gives the names of an overlay-declaration their places from word {@code first}, clearing it for !INITIALIZE. */
+    private void placeOverlay(Map<Symbol, long[]> ov, int index, long first) {
+        long size = ov.get(null)[index];
+        for (Map.Entry<Symbol, long[]> e : ov.entrySet()) {
+            if (e.getKey() instanceof Symbol.Data x && e.getValue()[0] == index) {
+                statics.put(key(x), first + e.getValue()[1]);
+                if (x.zeroed) {
+                    mem.clear(first, size);
+                }
+            }
+        }
+    }
+
+    private void presetOverlay(Map<Symbol, long[]> ov, int index, long first) {
+        for (Map.Entry<Symbol, long[]> e : ov.entrySet()) {
+            if (e.getKey() instanceof Symbol.Data x && e.getValue()[0] == index) {
+                preset(x, first + e.getValue()[1]);
+            }
+        }
+    }
+
+    private boolean reserved;
+
+    /**
+     * Places the overlay-declarations with an absolute address (2.6), before any other static data
+     * is allocated: this implementation takes the overlay-address as the value of LOC for the first
+     * word of the overlay. All regions are reserved first, then cleared for !INITIALIZE, then
+     * preset, so that a later preset is never lost to an overlapping region. Unlike other static
+     * data they are preset when the program starts, not when it first refers to them, because data
+     * at an absolute address may be reached in other ways too (9.5).
+     */
+    void reserveAbsolute() {
+        if (reserved) {
+            return;
+        }
+        reserved = true;
+        List<AbsolutePlace> places = absolutePlaces();
+        for (AbsolutePlace p : places) {
+            mem.reserve(p.first(), p.words());
+        }
+        for (AbsolutePlace p : places) {
+            placeOverlay(p.overlays(), p.index(), p.first());
+        }
+        for (AbsolutePlace p : places) {
+            presetOverlay(p.overlays(), p.index(), p.first());
+        }
+    }
+
+    /**
+     * An overlay-declaration with an absolute address: the places of its scope's overlays, its
+     * number among them, its first word and its number of words.
+     */
+    record AbsolutePlace(Map<Symbol, long[]> overlays, int index, long first, long words) {}
+
+    /** The overlay-declarations with an absolute address of the program, in the order of the text. */
+    List<AbsolutePlace> absolutePlaces() {
+        List<AbsolutePlace> out = new java.util.ArrayList<>();
+        for (Scope s : in.program.scopes) {
+            if (s.overlayAddresses.isEmpty()) {
+                continue;
+            }
+            Map<Symbol, long[]> ov = scopeOverlays(s);
+            for (int i = 0; i < s.overlays.size(); i++) {
+                Long address = s.overlayAddresses.get(s.overlays.get(i));
+                if (address != null) {
+                    out.add(new AbsolutePlace(ov, i, address / m.locsInWord, ov.get(null)[i]));
+                }
+            }
+        }
+        return out;
     }
 
     /** A word whose address stands for a statement or subroutine (LOC, 6.3.1). */

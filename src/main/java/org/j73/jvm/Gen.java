@@ -928,6 +928,10 @@ final class Gen {
         final Map<BFormula, List<BFormula>> placeParts = new java.util.IdentityHashMap<>();
         /** Where the items of the routine (and those it uses from enclosing subroutines) are. */
         final Map<Symbol, Loc> locs = new HashMap<>();
+        /** The local slots (a long) of the first words of the actual parameters of formal parameters bound by reference in the memory. */
+        final Map<Symbol, Integer> memRefs = new HashMap<>();
+        /** The local slots (a long) of the first words of the actual parameters of tables bound by value or result in the memory. */
+        final Map<Symbol, Integer> memArgs = new HashMap<>();
         final Map<ItemKey, Integer> tableSlots = new HashMap<>();
         /** The statement names of this routine passed as actual parameters, in the order of their numbers. */
         final List<Symbol.Label> passed = new ArrayList<>();
@@ -953,6 +957,8 @@ final class Gen {
         /** The first word of the frame of storage of this invocation, and the stack mark to restore. */
         int baseSlot = -1;
         int markSlot = -1;
+        /** Whether the call whose actual parameters are being pushed has an abort-phrase (4.5). */
+        boolean abortCall;
         String where;
 
         Ctx(CodeBuilder cb, BRoutine routine, Meth meth) {
@@ -1047,6 +1053,10 @@ final class Gen {
      * item of its entries (in their order), then the number of entries of each * dimension.
      */
     private List<ClassDesc> paramDescs(Symbol.Subroutine def, Symbol formal) {
+        if (formal instanceof Symbol.Table t && inMemory(t) || formal instanceof Symbol.Item i && residentRef(i)) {
+            // a formal parameter in the memory: the first word of the actual parameter (a long)
+            return List.of(CD_long);
+        }
         if (formal instanceof Symbol.Item it) {
             K k = kind(it.type);
             if ("BYREF".equals(binding(def, formal)) && k != K.C) {
@@ -1132,6 +1142,11 @@ final class Gen {
             all.addAll(def.outputs);
             for (Symbol.Subroutine.Param p : all) {
                 switch (p.symbol) {
+                    case Symbol.Table t when inMemory(t) -> {
+                        // the first word of the actual parameter in the memory
+                        (residentRef(t) ? c.memRefs : c.memArgs).put(def(t), slot);
+                        slot += 2;
+                    }
                     case Symbol.Table t -> {
                         List<Type> its = entryTypes(t.shape);
                         int[] slots = new int[its.size()];
@@ -1152,7 +1167,10 @@ final class Gen {
                     case Symbol.Label l -> c.slots.put(l, slot++);
                     case Symbol.Item it -> {
                         K k = kind(it.type);
-                        if ("BYREF".equals(p.binding) && k != K.C) {
+                        if (residentRef(it)) {
+                            c.memRefs.put(def(it), slot);
+                            slot += 2;
+                        } else if ("BYREF".equals(p.binding) && k != K.C) {
                             c.locs.put(it, new Ref(slot, slot + 1));
                             slot += 2;
                         } else {
@@ -1165,7 +1183,7 @@ final class Gen {
             }
             // a table bound by value or result has storage of its own (3.3)
             for (Symbol.Subroutine.Param p : all) {
-                if (!(p.symbol instanceof Symbol.Table t)) {
+                if (!(p.symbol instanceof Symbol.Table t) || inMemory(t)) {
                     continue;
                 }
                 String bnd = binding(def, t);
@@ -1184,7 +1202,8 @@ final class Gen {
                 }
             }
             for (Symbol.Subroutine.Param p : all) {
-                if (!(p.symbol instanceof Symbol.Item it) || "BYREF".equals(p.binding)) {
+                if (!(p.symbol instanceof Symbol.Item it) || "BYREF".equals(p.binding) || residentValue(it)) {
+                    // a value in the memory is stored in the frame of storage of the invocation below
                     continue;
                 }
                 K k = kind(it.type);
@@ -1288,6 +1307,24 @@ final class Gen {
             cb.loadConstant(af.words());
             cb.invokevirtual(MEMORY, "push", MethodTypeDesc.of(CD_long, CD_long));
             cb.lstore(c.baseSlot);
+            // formal parameters in the memory with storage of their own receive the value of the
+            // actual parameter, unless they are bound by result (3.3)
+            List<Symbol.Subroutine.Param> params = new ArrayList<>(def.inputs);
+            params.addAll(def.outputs);
+            for (Symbol.Subroutine.Param p : params) {
+                if (!(p.symbol instanceof Symbol.Data d) || !residentValue(d) || "BYRES".equals(binding(def, d))) {
+                    continue;
+                }
+                switch (d) {
+                    case Symbol.Item it -> {
+                        K k = kind(it.type);
+                        int s = ((Slot) c.locs.get(it)).slot();
+                        memStore(c, ownPlace(c, it), () -> cb.loadLocal(k.tk(), s));
+                    }
+                    case Symbol.Table tb -> memCopy(c, actualTablePlace(c, tb), List.of(ownPlace(c, tb)));
+                    default -> throw new Unsupported("parameters of kind " + d.kind());
+                }
+            }
         }
         if (captures.framed(r)) {
             makeFrame(c, def);
@@ -1323,6 +1360,12 @@ final class Gen {
             // normal exit: value-result and result parameters are assigned (3.3)
             for (int i = 0; i < def.outputs.size(); i++) {
                 Symbol formal = def.outputs.get(i).symbol;
+                if (formal instanceof Symbol.Table t && inMemory(t)) {
+                    if (residentValue(t)) {
+                        memCopy(c, ownPlace(c, t), List.of(actualTablePlace(c, t)));
+                    }
+                    continue;
+                }
                 if (formal instanceof Symbol.Table t) {
                     TableParam tp = c.tableParams.get(t);
                     List<Type> its = entryTypes(t.shape);
@@ -1341,7 +1384,11 @@ final class Gen {
                 }
                 Symbol.Item it = (Symbol.Item) formal;
                 K k = kind(it.type);
-                loadItem(c, c.locs.get(it), k);
+                if (residentValue(it)) {
+                    memLoad(c, ownPlace(c, it));
+                } else {
+                    loadItem(c, c.locs.get(it), k);
+                }
                 cb.putstatic(PROG, mt.outFields().get(i), k.cd());
             }
             leave(c, mt);
@@ -1437,6 +1484,9 @@ final class Gen {
         Map<Symbol, Integer> index = new HashMap<>();
         int at = 1;
         for (Symbol sym : captures.captured(owner)) {
+            if (sym instanceof Symbol.Data d && residentRef(d)) {
+                throw new Unsupported("the formal parameter " + sym.name() + " in storage of an enclosing subroutine");
+            }
             if (!inFrame(sym)) {
                 if (sym instanceof Symbol.Data d && autoResident(d)) {
                     // found through the first word of the frame of storage of the invocation
@@ -1678,7 +1728,7 @@ final class Gen {
         while (outer.block != null && outer.block.symbol != null) {
             outer = outer.block.symbol;
         }
-        return outer.block == null && !outer.formal() && automatic(outer) && inMemory(outer);
+        return outer.block == null && inMemory(outer) && (outer.formal() ? residentValue(outer) : automatic(outer));
     }
 
     /** The frame of storage of the invocations of a subroutine, or null if it has no automatic data in the memory. */
@@ -1725,6 +1775,40 @@ final class Gen {
             }
             return offsets.isEmpty() ? Optional.empty() : Optional.of(new AutoFrame(offsets, at));
         }).orElse(null);
+    }
+
+    /** The place in the frame of storage of the invocation of a formal parameter with storage of its own in the memory. */
+    private MemPlace ownPlace(Ctx c, Symbol.Data d) {
+        if (d instanceof Symbol.Item it) {
+            return new MemPlace(it.type, types.storageBits(it.type), () -> {
+                autoWord(c, d);
+                wordToBit(c.cb);
+            });
+        }
+        Symbol.Table t = (Symbol.Table) d;
+        return new MemPlace(null, tableBits(t), () -> {
+            autoWord(c, d);
+            wordToBit(c.cb);
+        });
+    }
+
+    /** The place of the actual parameter of a formal table with storage of its own in the memory. */
+    private MemPlace actualTablePlace(Ctx c, Symbol.Table t) {
+        int slot = c.memArgs.get(def(t));
+        return new MemPlace(null, tableBits(t), () -> {
+            c.cb.lload(slot);
+            wordToBit(c.cb);
+        });
+    }
+
+    /** The number of bits of a table in the memory. */
+    private long tableBits(Symbol.Table t) {
+        for (Dim dim : t.shape.dims) {
+            if (dim.star()) {
+                throw new Unsupported("a table with * dimensions in storage");
+            }
+        }
+        return storage().tableBits(t.shape);
     }
 
     /** Pushes the first word (a long) of automatic data in the memory, or of a component of such a block. */
@@ -3148,6 +3232,116 @@ final class Gen {
                 }
             }
         }
+        residentReferences(all);
+    }
+
+    /**
+     * Adds the formal items bound by reference and the formal tables whose actual parameters all
+     * live in the memory, at every call of every subroutine the formal can belong to (also through
+     * formal subroutines). Such a formal parameter is passed as the first word of its actual
+     * parameter: a formal bound by reference then denotes the actual parameter itself (3.3), and a
+     * table bound by value or result is copied within the memory. An actual parameter that is
+     * itself such a formal parameter counts as in the memory, so the step is repeated until
+     * nothing changes.
+     */
+    private void residentReferences(List<BRoutine> all) {
+        Map<Symbol.Data, List<BFormula>> bound = new java.util.LinkedHashMap<>();
+        Walk w = new Walk() {
+            @Override
+            void call(Symbol.Subroutine callee, List<BFormula> ins, List<BFormula> outs) {
+                for (Symbol.Subroutine target : subArgs.targets(callee)) {
+                    collect(target.inputs, ins);
+                    collect(target.outputs, outs);
+                }
+                super.call(callee, ins, outs);
+            }
+
+            private void collect(List<Symbol.Subroutine.Param> formals, List<BFormula> actuals) {
+                for (int i = 0; i < Math.min(formals.size(), actuals.size()); i++) {
+                    if (formals.get(i).symbol instanceof Symbol.Data d
+                            && (d instanceof Symbol.Item && refBound(d) || d instanceof Symbol.Table)) {
+                        bound.computeIfAbsent((Symbol.Data) def(d), k -> new ArrayList<>()).add(actuals.get(i));
+                    }
+                }
+            }
+        };
+        for (BRoutine r : all) {
+            w.routine(r);
+        }
+        for (BFormula q : queries) {
+            w.formula(q);
+        }
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (Map.Entry<Symbol.Data, List<BFormula>> e : bound.entrySet()) {
+                if (!residents.contains(e.getKey())
+                        && e.getValue().stream().allMatch(a -> boundInMemory(e.getKey(), a))) {
+                    residents.add(e.getKey());
+                    changed = true;
+                }
+            }
+        }
+    }
+
+    /** Whether an actual parameter can be passed as the first word of its place to a formal parameter in the memory. */
+    private boolean boundInMemory(Symbol.Data formal, BFormula a) {
+        try {
+            if (formal instanceof Symbol.Table) {
+                return a instanceof BFormula.TableRef r && r.subscript() == null && r.pointer() == null
+                        && r.table() != null && inMemory(r.table());
+            }
+            return storageReference(null, a, ((Symbol.Item) formal).type) && wordAligned(a);
+        } catch (Unsupported e) {
+            return false;
+        }
+    }
+
+    /**
+     * Whether a place in the memory that {@link #storageReference} accepts starts at a word for
+     * every subscript: not an entry or an item of a tight table, whose entries share words.
+     */
+    private static boolean wordAligned(BFormula a) {
+        return switch (a) {
+            case BFormula.TableItemRef r -> !r.item().owner.tight();
+            case BFormula.TableRef r -> r.table() != null && !r.table().shape.tight();
+            default -> true;
+        };
+    }
+
+    /** The definition of the subroutine of which a data object is a formal parameter. */
+    private Symbol.Subroutine formalOwner(Symbol.Data d) {
+        Symbol.Subroutine o = Captures.owner(d);
+        if (o == null) {
+            return null;
+        }
+        BRoutine r = prog.routine(o);
+        return r == null ? o : r.subroutine();
+    }
+
+    /**
+     * Whether a formal parameter denotes its actual parameter (reference binding, 3.3): a table
+     * unless BYVAL or BYRES is given, an item only with BYREF.
+     */
+    private boolean refBound(Symbol.Data formal) {
+        Symbol.Subroutine o = formalOwner(formal);
+        String b = o == null ? null : binding(o, formal);
+        if (formal instanceof Symbol.Table) {
+            return !"BYVAL".equals(b) && !"BYRES".equals(b);
+        }
+        return "BYREF".equals(b);
+    }
+
+    /** Whether a formal parameter bound by reference lives in the memory: its JVM parameter is the first word of the actual. */
+    private boolean residentRef(Symbol.Data d) {
+        Symbol.Data x = def(d);
+        return x.formal() && residents.contains(x) && refBound(x);
+    }
+
+    /** Whether a formal parameter with storage of its own (value, value-result or result binding) lives in the memory. */
+    private boolean residentValue(Symbol.Data d) {
+        Symbol.Data x = def(d);
+        return x.formal() && residents.contains(x) && !refBound(x);
     }
 
     private void reside(BFormula f) {
@@ -3186,9 +3380,12 @@ final class Gen {
         cb.getstatic(PROG, "$mem", MEMORY);
     }
 
-    /** The place of a variable in the memory, or null if it is not in the memory. */
+    /**
+     * The place of a variable in the memory, or null if it is not in the memory. With no method
+     * being generated ({@code c} null) only the type and width of the place are of use.
+     */
     private MemPlace memPlace(Ctx c, BFormula f) {
-        CodeBuilder cb = c.cb;
+        CodeBuilder cb = c == null ? null : c.cb;
         int w = m.bitsInWord;
         switch (f) {
             case BFormula.ItemRef r -> {
@@ -3268,7 +3465,7 @@ final class Gen {
 
     /** The place of a table in the memory, or of one of its entries (its unnamed item or the entry as a whole). */
     private MemPlace tablePlace(Ctx c, TableShape s, Runnable base, List<BFormula> subscript, Type type) {
-        CodeBuilder cb = c.cb;
+        CodeBuilder cb = c == null ? null : c.cb;
         int w = m.bitsInWord;
         for (Dim d : s.dims) {
             if (d.star()) {
@@ -3401,7 +3598,20 @@ final class Gen {
             throw new Unsupported(d.name() + " belongs to a block type and needs a dereference");
         }
         if (outer.formal()) {
-            throw new Unsupported("a formal parameter in storage");
+            if (residentRef(outer)) {
+                // the first word of the actual parameter, passed to the invocation
+                Integer slot = c.memRefs.get(def(outer));
+                if (slot == null) {
+                    throw new Unsupported("the formal parameter " + outer.name() + " in storage of an enclosing subroutine");
+                }
+                cb.lload(slot);
+                return;
+            }
+            if (!residentValue(outer)) {
+                throw new Unsupported("a formal parameter in storage");
+            }
+            autoWord(c, d);
+            return;
         }
         if (automatic(outer)) {
             autoWord(c, d);
@@ -3531,6 +3741,14 @@ final class Gen {
         cb.loadConstant(m.bitsInPointer - locBits);
         cb.invokespecial(MEMORY, "<init>", MethodTypeDesc.of(CD_void, CD_int, CD_int));
         cb.putstatic(PROG, "$mem", MEMORY);
+        // the regions of overlay-declarations with an absolute address (2.6), before anything else
+        List<long[]> regions = storage().absoluteRegions();
+        for (long[] r : regions) {
+            cb.getstatic(PROG, "$mem", MEMORY);
+            cb.loadConstant(r[0]);
+            cb.loadConstant((long) r.length - 1);
+            cb.invokevirtual(MEMORY, "reserve", MethodTypeDesc.of(CD_void, CD_long, CD_long));
+        }
         long[] image = storage().image();
         for (int at = 0; at < image.length; at += org.j73.rt.Tables.LONGS) {
             String part = org.j73.rt.Tables.encode(image, at, Math.min(image.length, at + org.j73.rt.Tables.LONGS));
@@ -3538,6 +3756,16 @@ final class Gen {
             cb.loadConstant(1L + at);
             cb.loadConstant(part);
             cb.invokevirtual(MEMORY, "load", MethodTypeDesc.of(CD_void, CD_long, CD_String));
+        }
+        for (long[] r : regions) {
+            long[] words = java.util.Arrays.copyOfRange(r, 1, r.length);
+            for (int at = 0; at < words.length; at += org.j73.rt.Tables.LONGS) {
+                String part = org.j73.rt.Tables.encode(words, at, Math.min(words.length, at + org.j73.rt.Tables.LONGS));
+                cb.getstatic(PROG, "$mem", MEMORY);
+                cb.loadConstant(r[0] + at);
+                cb.loadConstant(part);
+                cb.invokevirtual(MEMORY, "place", MethodTypeDesc.of(CD_void, CD_long, CD_String));
+            }
         }
     }
 
@@ -5057,6 +5285,17 @@ final class Gen {
      */
     private void call(Ctx c, Symbol.Subroutine sub, List<BFormula> ins, List<BFormula> outs, Symbol.Label abortLabel,
             boolean value) {
+        boolean outer = c.abortCall;
+        c.abortCall = abortLabel != null;
+        try {
+            callOf(c, sub, ins, outs, abortLabel, value);
+        } finally {
+            c.abortCall = outer;
+        }
+    }
+
+    private void callOf(Ctx c, Symbol.Subroutine sub, List<BFormula> ins, List<BFormula> outs, Symbol.Label abortLabel,
+            boolean value) {
         CodeBuilder cb = c.cb;
         if (sub.role == Symbol.Role.INPUT) {
             formalCall(c, sub, ins, outs, abortLabel, value);
@@ -5200,9 +5439,18 @@ final class Gen {
     private void refArgument(Ctx c, Symbol.Item formal, BFormula a, boolean output, List<Runnable> after) {
         CodeBuilder cb = c.cb;
         K k = kind(formal.type);
+        if (residentRef(formal)) {
+            memRefArgument(c, formal, a, output, after);
+            return;
+        }
         if (referencable(c, a, formal.type)) {
             pushRef(c, a, k);
             return;
+        }
+        if (storageReference(c, a, formal.type)) {
+            // the formal parameter must denote the actual parameter itself (3.3), but a formal
+            // item bound by reference is an element of an array, not a place in the memory
+            throw new Unsupported("the " + variableName(a) + " in storage as an actual parameter bound by reference");
         }
         if (output) {
             spillPlace(c, a);
@@ -5240,6 +5488,111 @@ final class Gen {
                 convert(c, formal.type, a.type(), ' ', true);
             }));
         }
+    }
+
+    /**
+     * Pushes an actual parameter for a formal item bound by reference that lives in the memory: the
+     * first word of the actual parameter in the memory, so that the formal parameter denotes it
+     * (3.3); or, for an actual parameter that cannot be passed by reference, the first word of a
+     * temporary pushed on the stack of the memory, which an output parameter copies back after the
+     * invocation (3.3, BYREF).
+     */
+    private void memRefArgument(Ctx c, Symbol.Item formal, BFormula a, boolean output, List<Runnable> after) {
+        CodeBuilder cb = c.cb;
+        if (storageReference(c, a, formal.type)) {
+            if (!wordAligned(a)) {
+                throw new Unsupported("an entry of a tight table as the actual parameter of the formal parameter "
+                        + formal.name() + " in storage");
+            }
+            memPlace(c, a).bit().run();
+            cb.loadConstant((long) m.bitsInWord);
+            cb.ldiv();
+            return;
+        }
+        if (referencable(c, a, formal.type)) {
+            throw new Unsupported("the " + variableName(a) + ", which is not in storage, as the actual parameter"
+                    + " of the formal parameter " + formal.name() + " in storage");
+        }
+        if (c.abortCall) {
+            // the abort-phrase would leave the temporary on the stack of the memory
+            throw new Unsupported("a temporary in storage for a call with an abort-phrase");
+        }
+        if (output) {
+            spillPlace(c, a);
+        }
+        int mark = c.local(TypeKind.LONG);
+        mem(cb);
+        cb.invokevirtual(MEMORY, "stackMark", MethodTypeDesc.of(CD_long));
+        cb.lstore(mark);
+        int base = c.local(TypeKind.LONG);
+        mem(cb);
+        cb.loadConstant(Math.max(1L, types.words(types.storageBits(formal.type))));
+        cb.invokevirtual(MEMORY, "push", MethodTypeDesc.of(CD_long, CD_long));
+        cb.lstore(base);
+        MemPlace tmp = new MemPlace(formal.type, types.storageBits(formal.type), () -> {
+            cb.lload(base);
+            wordToBit(cb);
+        });
+        memStore(c, tmp, () -> {
+            expr(c, a);
+            convert(c, a.type(), formal.type, ' ', true);
+        });
+        cb.lload(base);
+        if (output) {
+            after.add(savedStore(c, a, () -> {
+                memLoad(c, tmp);
+                convert(c, formal.type, a.type(), ' ', true);
+            }));
+        }
+        after.add(() -> {
+            mem(cb);
+            cb.lload(mark);
+            cb.invokevirtual(MEMORY, "pop", MethodTypeDesc.of(CD_void, CD_long));
+        });
+    }
+
+    /**
+     * Whether an actual parameter is a variable in the memory that reference binding must denote
+     * itself (3.3), as the interpreter binds it: a variable of the formal's type that may occupy
+     * whole words of its own. Only a place that can never start at a word is left to a temporary,
+     * as 3.3 requires for an actual parameter that cannot be passed by reference.
+     */
+    private boolean storageReference(Ctx c, BFormula a, Type type) {
+        if (!(a instanceof BFormula.ItemRef || a instanceof BFormula.TableItemRef || a instanceof BFormula.TableRef
+                || a instanceof BFormula.Deref || a instanceof BFormula.BlockRef)) {
+            return false;
+        }
+        if (!types.equivalent(a.type(), type)) {
+            return false;
+        }
+        MemPlace mp = memPlace(c, a);
+        if (mp == null || mp.width() != types.storageBits(type)) {
+            return false;
+        }
+        int w = m.bitsInWord;
+        return switch (a) {
+            case BFormula.TableItemRef r -> r.item().owner.tight() || r.item().bit % w == 0;
+            case BFormula.TableRef r -> {
+                TableShape s = r.table() == null ? null : r.table().shape;
+                if (s == null || s.tight()) {
+                    yield true;
+                }
+                TableShape e = s.entryShape();
+                yield !(e.specified && !e.entryStarBit && e.entryBit % w != 0);
+            }
+            default -> true;
+        };
+    }
+
+    /** The name of a variable for a message. */
+    private static String variableName(BFormula a) {
+        return switch (a) {
+            case BFormula.ItemRef r -> "item " + r.item().name();
+            case BFormula.TableItemRef r -> "item " + r.item().name();
+            case BFormula.TableRef r -> r.table() == null ? "table entry" : "entry of " + r.table().name();
+            case BFormula.BlockRef r -> "block " + r.block().name();
+            default -> "dereferenced object";
+        };
     }
 
     /** Whether a formal parameter of a type can denote the actual parameter itself (3.3). */
@@ -5584,6 +5937,19 @@ final class Gen {
     /** Pushes an actual table parameter: its arrays in the order of the formal's items, then the * counts. */
     private void tableArgument(Ctx c, Symbol.Table formal, BFormula a) {
         CodeBuilder cb = c.cb;
+        if (inMemory(formal)) {
+            // a formal table in the memory: the first word of the actual table in the memory
+            if (!(a instanceof BFormula.TableRef r) || r.subscript() != null || r.pointer() != null
+                    || r.table() == null) {
+                throw new Unsupported("an actual table parameter that is not a table name");
+            }
+            if (!inMemory(r.table())) {
+                throw new Unsupported("the table " + r.table().name() + ", which is not in storage, as the actual"
+                        + " parameter of the formal table " + formal.name() + " in storage");
+            }
+            dataWord(c, (Symbol.Data) def(r.table()), null);
+            return;
+        }
         if (!(a instanceof BFormula.TableRef r) || r.subscript() != null || r.pointer() != null) {
             throw new Unsupported("an actual table parameter that is not a table name");
         }

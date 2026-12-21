@@ -1,0 +1,13 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "2.6",
+  "2.1.2.4",
+  "6.3.1",
+  "9.5"
+ ],
+ "note": "Overlay-declarations with an absolute address. 2.6 leaves the meaning of an overlay-address to the implementation; this one takes it as the value of LOC for the first word (docs/interpretations.md), so the LOC values follow from the addresses, LOCSINWORD = 4 and the sizes of the data. Two overlays at one address share storage, stated with an interference-directive (9.5); presets of data at an absolute address hold from the start of the program; the field values follow from the explicit bit positions; other static data lies outside the regions."
+}

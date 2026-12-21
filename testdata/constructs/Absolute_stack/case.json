@@ -1,0 +1,16 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "clauses": [
+  "2.5.2",
+  "2.6",
+  "6.3.1",
+  "9.1"
+ ],
+ "units": [
+  "BUS.jov"
+ ],
+ "note": "A bus buffer at an absolute address in the upper half of the address space: a compool declares it with REF, a procedure module defines it with DEF and places it, and the main program reaches it through the compool. With LOCSINWORD = 1 the LOC values are word numbers and follow from the address and the sizes of the tables; the outputs follow from the arithmetic, the frame count from its preset. The stack of this implementation starts below the buffer (docs/interpretations.md), which the recursive procedure checks for 21 invocations."
+}

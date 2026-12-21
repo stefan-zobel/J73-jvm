@@ -844,6 +844,7 @@ public final class Analyzer {
             }
         }
         directives.check();
+        overlays.checkOverlaps();
     }
 
     private boolean reachesInline(Symbol.Subroutine from, Symbol.Subroutine target, Set<Symbol.Subroutine> seen) {

@@ -1,0 +1,12 @@
+START COMPOOL BUS;
+  "The interface of a bus buffer: names that a procedure module defines and places at an
+   absolute address (2.5.2, 2.6), and the procedure that processes one frame."
+  REF BEGIN
+    TABLE INBOX (1:4) S 15;
+    TABLE OUTBOX (1:4) S 15;
+    ITEM FRAMES S 15;
+    PROC EXCHANGE;
+      BEGIN
+      END
+  END
+TERM

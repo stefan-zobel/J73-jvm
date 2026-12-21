@@ -72,6 +72,17 @@ public final class Machine {
         implFixedSizes = profile.list("IMPLFIXEDPRECISION").stream().mapToLong(Long::longValue).toArray();
     }
 
+    /**
+     * The number of words of the storage of a running program: as many as a word address of
+     * BITSINPOINTER bits, less the bits that select a location within a word, can address, at least
+     * 16 and at most 2**26 (the size {@code org.j73.rt.Memory} gives itself).
+     */
+    public long storageWords() {
+        int locBits = 63 - Long.numberOfLeadingZeros(Math.max(1, locsInWord));
+        int addressBits = bitsInPointer - locBits;
+        return addressBits >= 26 ? 1L << 26 : 1L << Math.max(addressBits, 4);
+    }
+
     public Profile profile() {
         return profile;
     }

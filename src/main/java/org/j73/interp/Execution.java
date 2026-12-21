@@ -64,6 +64,7 @@ public final class Execution {
             int status = 0;
             RunResult.Outcome outcome = RunResult.Outcome.COMPLETED;
             try {
+                in.storage.reserveAbsolute();
                 in.runBody(program.main);
             } catch (Signals.Stop s) {
                 status = s.code == null ? 0 : (int) (long) s.code;
@@ -156,6 +157,7 @@ public final class Execution {
             this.in = new Interpreter(profile, program, () -> "", List.of(), null, new StringBuilder(), new StringBuilder(),
                     Long.MAX_VALUE / 4);
             fillUndefined(in);
+            in.storage.reserveAbsolute();
         }
 
         /** Executes the statements of the fragment. */

@@ -10,7 +10,8 @@ import java.util.Arrays;
  * <p>The address space has as many words as a pointer of BITSINPOINTER bits can address (at most
  * {@link #LIMIT}). Word 0 is never allocated, so that address 0 can represent NULL. Static data is
  * allocated in the lower half from word 1 upwards; the stack of automatic data grows downwards
- * from the top of the upper half.
+ * from the top of the upper half. Overlay-declarations with an absolute address occupy regions
+ * reserved before the program runs ({@link #reserve}).
  */
 public final class Memory {
 
@@ -27,6 +28,10 @@ public final class Memory {
     private long staticTop = 1;
     /** The lowest word of the stack. */
     private long stackBottom;
+    /** The word above the stack: the end of the address space, or the first absolute region above the middle. */
+    private long stackTop;
+    /** The regions of absolute overlays: pairs of first word and the word after the last. */
+    private long[] regions = new long[0];
     /** The source of the contents of newly allocated words, or null: they are zero. */
     private java.util.SplittableRandom fill;
     /** Whether newly allocated words have all bits set. */
@@ -46,6 +51,7 @@ public final class Memory {
         this.size = addressBits >= 26 ? LIMIT : 1L << Math.max(addressBits, 4);
         this.half = size / 2;
         this.stackBottom = size;
+        this.stackTop = size;
     }
 
     public int bitsInWord() {
@@ -91,9 +97,43 @@ public final class Memory {
         return staticTop;
     }
 
+    /**
+     * Reserves {@code n} words from word {@code first} for an overlay-declaration with an absolute
+     * address (1589C 2.6). Static data allocated afterwards skips the region; a region in the upper
+     * half lowers the top of the stack to its first word, so the stack stays below it. Regions must
+     * be reserved before the first push and before static data reaches them.
+     */
+    public void reserve(long first, long n) {
+        if (first < 1 || n < 0 || first + n > size || first < half && first + n > half) {
+            throw new IllegalArgumentException("words " + first + " to " + (first + n - 1)
+                    + " cannot hold an absolute overlay");
+        }
+        if (first < staticTop && n > 0) {
+            throw new IllegalStateException("static data was allocated before the absolute overlay at word " + first);
+        }
+        if (first >= half) {
+            if (stackBottom != stackTop) {
+                throw new IllegalStateException("the stack is in use");
+            }
+            stackTop = Math.min(stackTop, first);
+            stackBottom = stackTop;
+        }
+        long[] r = Arrays.copyOf(regions, regions.length + 2);
+        r[regions.length] = first;
+        r[regions.length + 1] = first + n;
+        regions = r;
+        fill(first, n);
+    }
+
     /** Allocates {@code n} words of static storage and returns the first. */
     public long allocateStatic(long n) {
         long first = staticTop;
+        for (int i = 0; i < regions.length; i += 2) {
+            if (first < regions[i + 1] && first + Math.max(n, 1) > regions[i]) {
+                first = regions[i + 1];
+                i = -2;
+            }
+        }
         if (first + n > half) {
             throw new J73Error(null, "the static data of the program needs more than " + (half - 1) + " words", null);
         }
@@ -106,7 +146,7 @@ public final class Memory {
     public long push(long n) {
         long first = stackBottom - Math.max(n, 0);
         if (first < half) {
-            throw new J73Error(null, "the stack of the program needs more than " + (size - half) + " words"
+            throw new J73Error(null, "the stack of the program needs more than " + (stackTop - half) + " words"
                     + " (too deep a recursion?)", null);
         }
         stackBottom = first;
@@ -335,6 +375,17 @@ public final class Memory {
             throw site.fail("(" + pointer + ", " + n + ")");
         }
         return r;
+    }
+
+    /**
+     * Stores words from {@code from} on, each a group of characters as {@code Tables.encode} makes
+     * them, without changing the end of the static data: the contents of an absolute region.
+     */
+    public void place(long from, String words) {
+        long[] ws = Tables.decode(words);
+        for (int i = 0; i < ws.length; i++) {
+            setWord(from + i, ws[i] & wordMask);
+        }
     }
 
     /** Stores words from {@code from} on, each a group of characters as {@code Tables.encode} makes them. */
