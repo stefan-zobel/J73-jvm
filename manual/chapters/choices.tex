@@ -243,6 +243,13 @@ both profiles, and more of them under \cmd{j73-32}, where it has a word of
 32 bits. J73-jvm adjusts the value once, from the exact result of the
 formula to the bits of the item, so a value is never rounded twice.
 
+Rounding up can take a value beyond the largest one that the item can
+hold: a value just below 8, stored in \code|NEAR|, would become 8, but the
+values of the type \code|A 3,4| end at 7.9375. J73-jvm then stops the
+program with the run-time error ``the value 8.0 is not in the range of A
+3,4 (7.0)'', and it reports a preset with such a value before the program
+runs.
+
 \section{Overlays and absolute addresses}\label{sec-choices-overlays}
 
 An overlay-declaration controls where data lies in storage (\std{2.6});
