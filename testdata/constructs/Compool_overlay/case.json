@@ -1,0 +1,16 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "clauses": [
+  "2.5.1",
+  "2.6",
+  "6.3.1",
+  "9.1"
+ ],
+ "units": [
+  "POOL.jov"
+ ],
+ "note": "A compool that defines data with DEF and names it in overlay-declarations, one with an absolute address and one without. A procedure module and the main program name the compool and reach the same storage: the main program reads through the overlaid tables what the procedure wrote through the others. The values follow from the assignments and the preset; with LOCSINWORD = 1 the LOC values are word numbers and follow from the overlay-address and the sizes of the tables."
+}

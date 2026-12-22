@@ -1,0 +1,46 @@
+START !COMPOOL ('POOL.jov');
+  "A procedure module that writes the header, the body and the upper item."
+  DEF PROC FILL;
+    BEGIN
+    HEADER(1) = 1;
+    HEADER(2) = 2;
+    FOR I : 1 BY 1 WHILE I <= 3;
+      BODY(I) = 2 + I;
+    UPPER = 9;
+    END
+TERM
+START !COMPOOL ('J73IO'); !COMPOOL ('POOL.jov');
+PROGRAM SHARING;
+BEGIN
+  "The main program reads through the overlaid tables what the procedure wrote, and writes
+   through one of them. The preset of LOWER holds, and the LOC values follow from the
+   overlay-address and the sizes of the tables: on mil1750a an address is a word."
+  REF PROC FILL;
+    BEGIN
+    END
+  FILL;
+  FOR I : 1 BY 1 WHILE I <= 5;
+    BEGIN
+    PUTI(SYSOUT, WINDOW(I), 0);
+    PUTX(SYSOUT, 1);
+    END
+  WINDOW(4) = 40;
+  PUTI(SYSOUT, BODY(2), 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, PAIR(1), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, PAIR(2), 0);
+  PAIR(1) = 70;
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, LOWER, 0);
+  ENDREC(SYSOUT);
+  PUTI(SYSOUT, (* U 16 *)(LOC(HEADER)), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, (* U 16 *)(LOC(BODY)), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, (* U 16 *)(LOC(WINDOW)), 0);
+  PUTX(SYSOUT, 1);
+  PUTI(SYSOUT, (* U 16 *)(LOC(UPPER)) - (* U 16 *)(LOC(PAIR)), 0);
+  ENDREC(SYSOUT);
+END
+TERM

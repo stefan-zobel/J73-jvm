@@ -109,7 +109,8 @@ class AbsoluteOverlayTest {
 
     @ParameterizedTest
     @CsvSource({
-        "Absolute_overlay, j73-32", "Absolute_stack, mil1750a", "Absolute_stack, pm16"})
+        "Absolute_overlay, j73-32", "Absolute_stack, mil1750a", "Absolute_stack, pm16", "Compool_overlay, mil1750a",
+        "Compool_overlay, pm16"})
     void constructsOnTheirProfiles(String name, String profileName) throws Exception {
         compiledAsInterpreted(name, construct(name), profileName);
     }

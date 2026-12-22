@@ -84,6 +84,26 @@ public final class Scope {
         return names.values();
     }
 
+    /**
+     * Adds the module scopes of the compools whose names are available in this scope, and of the
+     * compools those name in turn (9.1), each once. The data a compool declares belongs to the
+     * complete program, so its overlay-declarations (2.6) apply wherever its names are used.
+     */
+    public void addCompools(List<Scope> out) {
+        for (Scope s = this; s != null; s = s.parent) {
+            if (s.kind != Kind.COMPOOL) {
+                continue;
+            }
+            for (Symbol sym : s.names.values()) {
+                Scope home = sym.scope();
+                if (home != null && home.kind == Kind.MODULE && !out.contains(home)) {
+                    out.add(home);
+                    home.addCompools(out);
+                }
+            }
+        }
+    }
+
     /** Records a status type declared in this scope; status constants are typed with them (7.0). */
     public void addStatusType(Type.Status t) {
         for (Type.Status s : statusTypes) {

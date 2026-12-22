@@ -1,0 +1,15 @@
+START COMPOOL POOL;
+  "A compool that defines data itself (2.5.1) and overlays it (2.6): a message buffer of a header
+   and a body at an absolute address, with a table of five words over both, and two items
+   elsewhere in storage with a table over them. Every module that names the compool reaches the
+   same storage."
+  DEF TABLE HEADER (1:2) S 15;
+  DEF TABLE BODY (1:3) S 15;
+  DEF TABLE WINDOW (1:5) S 15;
+  OVERLAY POS(61440) : HEADER, BODY : WINDOW;
+
+  DEF ITEM LOWER S 15 = 7;
+  DEF ITEM UPPER S 15;
+  DEF TABLE PAIR (1:2) S 15;
+  OVERLAY LOWER, UPPER : PAIR;
+TERM

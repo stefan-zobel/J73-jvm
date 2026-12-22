@@ -21,13 +21,17 @@ final class Program {
     private final Map<String, Symbol.Data> dataDefs = new HashMap<>();
     /** The program body of the main program module, or null. */
     final BRoutine main;
-    /** The scopes of the modules and of all routines, in the order of the text. */
+    /**
+     * The scopes of the modules and of all routines, in the order of the text, each module
+     * followed by the compools whose names it uses (9.1).
+     */
     final List<Scope> scopes = new ArrayList<>();
 
     Program(List<BModule> modules, BRoutine fragment) {
         BRoutine body = null;
         for (BModule m : modules) {
             scope(m.scope());
+            m.scope().addCompools(scopes);
             if (m.module() instanceof Module.MainProgram && m.body() != null) {
                 body = m.body();
                 add(m.body());
@@ -44,6 +48,7 @@ final class Program {
         if (fragment != null) {
             add(fragment);
             collectData(fragment.scope());
+            fragment.scope().addCompools(scopes);
         }
         this.main = body;
     }

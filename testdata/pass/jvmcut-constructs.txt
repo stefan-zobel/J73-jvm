@@ -2,6 +2,7 @@ Absolute_overlay
 Absolute_stack
 Byref_storage
 Case_fallthru
+Compool_overlay
 Def_block_instance
 Def_ref_modules
 For_then

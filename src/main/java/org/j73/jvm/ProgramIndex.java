@@ -21,6 +21,7 @@ final class ProgramIndex {
     final Map<Symbol.Subroutine, BRoutine> routines = new LinkedHashMap<>();
     private final Map<String, Symbol.Subroutine> subroutineDefs = new HashMap<>();
     private final Map<String, Symbol.Data> dataDefs = new HashMap<>();
+    /** The scopes of the modules, each followed by the compools whose names it uses (9.1). */
     final List<Scope> scopes = new ArrayList<>();
     final BRoutine main;
 
@@ -40,10 +41,12 @@ final class ProgramIndex {
             }
             collectData(m.scope());
             scopes.add(m.scope());
+            m.scope().addCompools(scopes);
         }
         if (fragment != null) {
             add(fragment);
             collectData(fragment.scope());
+            fragment.scope().addCompools(scopes);
         }
         // the body of a program, or else the statements of a fragment
         this.main = body != null ? body : fragment;
