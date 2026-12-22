@@ -36,17 +36,15 @@ interpreter. The compiler does not yet translate every program. When it
 cannot, it says why before the program starts, and \cmd{j73 run} runs the
 program with the interpreter instead. Section~\ref{sec-cli-args} showed
 one such case; here is another:
-\program{engines/rounded}
-\session{engines/rounded}
-The item \code|SHOWN| is fixed-point with rounding (\code|R|) and, since
-\code|LOC| is applied to it, lies in the simulated storage of the target
-machine. The compiler does not yet round a value with more fraction bits
-than such an item has when it stores it. \cmd{docs/bytecode-backend.md}
-lists the constructs that the compiler declines, in its section ``Open
-points'':
+\program{engines/product}
+\session{engines/product}
+On the 32-bit profile a fixed-point item of type \code|A 0,10| holds 31
+fraction bits, so the exact product of the three items has 93 of them. The
+compiler computes fixed-point formulas in 64-bit integers and does not yet
+translate a product that needs more, unless it is the operand of a
+conversion. \cmd{docs/bytecode-backend.md} lists the constructs that the
+compiler declines, in its section ``Open points'':
 \begin{itemize}
-\item a rounded fixed-point item in storage that receives a value with
-  more fraction bits than it holds;
 \item some formal parameters in storage, as in
   Section~\ref{sec-cli-args};
 \item fixed-point products of more than 63 bits outside a conversion,

@@ -70,7 +70,12 @@ as the interpreter's storage does. A formula keeps every bit: a sum has the larg
 operands, a product the sum of their fractions. So a formula is exact until the interpreter rounds
 it: in a conversion (with the round-or-truncate attribute of the conversion), in a quotient by an
 integer (towards zero), and in a store (with the attribute of the item or the formal parameter).
-An assignment and an actual parameter round the exact value once. Products of fixed values that
+An assignment and an actual parameter round the exact value once. An item or an unnamed entry of
+a packed or specified table has a field with fewer fraction bits than the implemented precision
+of its type (`A 3,4` in a dense table has 4, alone 12 on `mil1750a`): a store rounds the exact
+value once to the bits of the field, with the attribute of the item, keeps the bits the field
+holds, and leaves the result in the array or the word memory; a preset does the same at compile
+time (`RoundedStorageTest`). Products of fixed values that
 would need more than 63 bits are computed with 128 bits when they are the operand of a conversion;
 elsewhere the compiler rejects them.
 
@@ -398,12 +403,6 @@ Seeds 1 to 6000 give no difference.
 - Fixed products of more than 63 bits outside a conversion, for example a product of three
   fixed values with 31 fraction bits each on `j73-32`: the compiler rejects them. On the 16-bit
   profiles no valid product comes near this limit.
-- Rounded (R) fixed items in storage: the compiler rejects an assignment to such an item when the
-  value has more fraction bits of implemented precision than the item. This applies to any item
-  in storage (named in an overlay-declaration, at an absolute address, or given to LOC or REP),
-  not only to packed tables, and it includes a plain copy: on `mil1750a`, `A 3,4` has 12 fraction
-  bits and `A,R 7,8` only 8. An explicit conversion with R before the assignment, or an item
-  without R, is compiled.
 - The rounding of MIL-STD-1750A values in floating-point registers.
 - Subroutine bodies beyond the size limits are not cut (see below).
 - Formal parameters in storage: the cases the compiler still declines (see below).

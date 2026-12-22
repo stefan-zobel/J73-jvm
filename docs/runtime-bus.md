@@ -207,8 +207,6 @@ Output:
  4   815     1
 ```
 
-Fixed fields of a window work like any other items in storage. The bytecode compiler declines an
-assignment to a rounded (R) fixed item in storage when the value has more fraction bits of
-implemented precision than the item, and the program then runs with the interpreter
-([`bytecode-backend.md`](bytecode-backend.md), section 10). A program avoids this by rounding
-with an explicit conversion before the assignment, or by declaring the fields without R.
+Fixed fields of a window work like any other items in storage: an assignment rounds or truncates
+the value once to the fraction bits of the field, as the round-or-truncate attribute of the item
+says.

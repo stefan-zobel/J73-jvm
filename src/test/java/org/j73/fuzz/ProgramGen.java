@@ -486,6 +486,12 @@ public final class ProgramGen {
             d.add(fixed("ITEM ZX2 A,R 7,6 = " + between(-60, 60) + ".25;"));
             dump.add(fixed("PUTF(SYSOUT, (* F 30 *)(ZX1), 14, 5); PUTF(SYSOUT, (* F 30 *)(ZX2), 14, 5);"
                     + " ENDREC(SYSOUT);"));
+            // items of a dense table hold fewer fraction bits than values of their type have
+            d.add(fixed("TABLE ZXT (0:3) D;\n  BEGIN\n  ITEM ZXA A,R 7,6;\n  ITEM ZXB A 7,6;\n  END"));
+            for (int i = 0; i < 4; i++) {
+                dump.add(fixed("PUTF(SYSOUT, (* F 30 *)(ZXA(" + i + ")), 14, 5); PUTF(SYSOUT, (* F 30 *)(ZXB(" + i
+                        + ")), 14, 5); ENDREC(SYSOUT);"));
+            }
         }
         if (fStatus) {
             d.add(fixed("TYPE ZCOL STATUS (V(RED), V(GRN), V(BLU), V(YEL));"));
@@ -1541,7 +1547,9 @@ public final class ProgramGen {
         String b = a.equals("ZX1") ? "ZX2" : "ZX1";
         E e = iexpr(c, 2);
         String small = e.lo >= -59 && e.hi <= 59 ? e.t : "(" + e.t + " MOD 60)";
-        return switch (rnd.nextInt(4)) {
+        return switch (rnd.nextInt(5)) {
+            case 4 -> line("ZXA(" + rnd.nextInt(4) + ") = " + a + " / 4;\nZXB(" + rnd.nextInt(4) + ") = " + b
+                    + " / 8 - " + a + " / 4;");
             case 0 -> line(a + " = " + b + " / 2 + (* A 7,6 *)(" + small + ");");
             case 1 -> line(a + " = " + a + " / 4 - " + b + " / 4;");
             case 2 -> fFloats ? line(a + " = (* A 7,6 *)(ZR1 / 200.0);") : null;

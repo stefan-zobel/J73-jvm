@@ -770,8 +770,13 @@ final class Gen {
         int n = fields.length;
         Value[][] values = new Value[n][];
         Type[] itemTypes = new Type[n];
+        FixedField[] narrow = new FixedField[n];
         for (int i = 0; i < n; i++) {
             itemTypes[i] = items == null ? s.entryShape().entryType : items.get(i).type;
+            if (itemTypes[i] instanceof Type.Fixed ft) {
+                narrow[i] = items == null ? narrowField(ft, storage().entryWidth(s), s.entryShape().entryRounding)
+                        : narrowField(ft, storage().itemWidth(items.get(i)), items.get(i).rounding);
+            }
         }
         boolean any = false;
         if (t.presetValue != null) {
@@ -798,6 +803,7 @@ final class Gen {
             K k = kinds[i];
             Value[] vs = values[i];
             Type it = itemTypes[i];
+            FixedField nf = narrow[i];
             if (k == K.C) {
                 int len = ((Type.Char) it).size();
                 StringBuilder sb = new StringBuilder();
@@ -826,8 +832,9 @@ final class Gen {
                     a[e] = switch (k) {
                         case F -> Float.floatToRawIntBits(vs[e].asNumber().floatValue());
                         case D -> Double.doubleToRawLongBits(vs[e].asNumber().doubleValue());
-                        default -> it instanceof Type.Fixed ft ? fixedUnits(vs[e].asNumber(), ff(ft),
-                                java.math.RoundingMode.FLOOR) : longOf(vs[e]);
+                        default -> nf != null ? fieldUnits(vs[e].asNumber(), nf)
+                                : it instanceof Type.Fixed ft ? fixedUnits(vs[e].asNumber(), ff(ft),
+                                        java.math.RoundingMode.FLOOR) : longOf(vs[e]);
                     };
                 }
             }
@@ -2769,8 +2776,21 @@ final class Gen {
     }
 
     /** Stores a value (pushed by {@code value}, of the target's type) in a variable. */
-    private void store(Ctx c, BFormula target, Runnable value) {
+    private void store(Ctx c, BFormula target, Runnable value0) {
         CodeBuilder cb = c.cb;
+        Runnable value = value0;
+        FixedField nf = narrowField(target);
+        if (nf != null) {
+            // the value has the fraction of its type; the field rounds it to the bits it holds
+            value = () -> {
+                fieldRounded = false;
+                value0.run();
+                if (!fieldRounded) {
+                    fixedToField(c, ff(nf.type()), nf);
+                }
+                fieldRounded = false;
+            };
+        }
         MemPlace mp = memPlace(c, target);
         if (mp != null) {
             memStore(c, mp, value);
@@ -5199,25 +5219,108 @@ final class Gen {
         char mode = switch (target) {
             case BFormula.ItemRef r -> r.item().rounding;
             case BFormula.TableItemRef r -> r.item().rounding;
+            case BFormula.TableRef r when r.table() != null && r.subscript() != null && !r.subscript().isEmpty() ->
+                r.table().shape.entryShape().entryRounding;
             default -> ' ';
         };
-        if (mode == 'R' && e > ff(t) && memPlace(c, target) != null) {
-            throw new Unsupported("a rounded fixed item in storage");
+        FixedField nf = narrowField(target);
+        if (nf == null) {
+            fixedBind(c, e, from, t, mode);
+            return;
         }
-        fixedBind(c, e, from, t, mode);
+        fixedCheck(c, e, from, t);
+        fixedToField(c, e, nf);
+        fieldRounded = true;
+    }
+
+    /** A field of a table entry that holds fewer fraction bits than the values of its fixed type have. */
+    private record FixedField(Type.Fixed type, int width, char mode) {
+        int fraction() {
+            return width - 1 - type.scale();
+        }
+    }
+
+    /** Set by {@link #fixedStoreValue} when the value it pushed is already rounded to the field of the target. */
+    private boolean fieldRounded;
+
+    /**
+     * The field of a variable if it is a fixed item or entry of a table that holds fewer fraction
+     * bits than its type has in the implemented precision (a packed or specified table), else null.
+     */
+    private FixedField narrowField(BFormula target) {
+        if (!(target.type() instanceof Type.Fixed t)) {
+            return null;
+        }
+        long width;
+        char mode;
+        switch (target) {
+            case BFormula.TableItemRef r -> {
+                width = storage().itemWidth(r.item());
+                mode = r.item().rounding;
+            }
+            case BFormula.TableRef r when r.table() != null && r.subscript() != null && !r.subscript().isEmpty()
+                    && r.table().shape.entryShape().entryType != null -> {
+                width = storage().entryWidth(r.table().shape);
+                mode = r.table().shape.entryShape().entryRounding;
+            }
+            default -> {
+                return null;
+            }
+        }
+        return narrowField(t, width, mode);
+    }
+
+    private FixedField narrowField(Type.Fixed t, long width, char mode) {
+        return width - 1 - t.scale() < ff(t) && width <= 64 ? new FixedField(t, (int) width, mode) : null;
+    }
+
+    /**
+     * Rounds a fixed value at fraction e to the fraction bits of a field, with the round-or-truncate
+     * attribute of the field, keeps the bits the field holds, and leaves the value at the fraction
+     * of the type: what a read of the field yields after the store.
+     */
+    private void fixedToField(Ctx c, int e, FixedField f) {
+        CodeBuilder cb = c.cb;
+        fixedRescale(c, e, f.fraction(), f.mode());
+        if (f.width() < 64) {
+            cb.loadConstant(64 - f.width());
+            cb.lshl();
+            cb.loadConstant(64 - f.width());
+            cb.lshr();
+        }
+        fixedRescale(c, f.fraction(), ff(f.type()), 'T');
+    }
+
+    /** The value a preset leaves in a field, in units of the fraction of the type. */
+    private long fieldUnits(java.math.BigDecimal v, FixedField f) {
+        java.math.RoundingMode mode = switch (f.mode()) {
+            case 'R' -> java.math.RoundingMode.HALF_UP;
+            case 'Z' -> java.math.RoundingMode.DOWN;
+            default -> java.math.RoundingMode.FLOOR;
+        };
+        long u = v.multiply(Machine.pow2(f.fraction())).setScale(0, mode).toBigInteger().longValue();
+        if (f.width() < 64) {
+            u = u << (64 - f.width()) >> (64 - f.width());
+        }
+        return u << (ff(f.type()) - f.fraction());
     }
 
     /** A fixed value at fraction e bound to a place of type {@code to} with the given rounding (3.3). */
     private void fixedBind(Ctx c, int e, Type.Fixed from, Type to, char mode) {
-        CodeBuilder cb = c.cb;
         Type.Fixed t = (Type.Fixed) to;
+        fixedCheck(c, e, from, t);
+        fixedRescale(c, e, ff(t), mode);
+    }
+
+    /** Checks a fixed value at fraction e as an implicit conversion to {@code t} (7.0). */
+    private void fixedCheck(Ctx c, int e, Type.Fixed from, Type.Fixed t) {
+        CodeBuilder cb = c.cb;
         if (!types.equivalent(from, t)) {
             pushRange(cb, typeRange(t, e));
             cb.loadConstant(e);
             loadSite(cb, conversionSite(from, t, c.where));
             cb.invokestatic(FIXED, "check", MethodTypeDesc.of(CD_long, CD_long, CD_long, CD_long, CD_int, SITE));
         }
-        fixedRescale(c, e, ff(t), mode);
     }
 
     // ================================================================== intrinsic functions (6.3)

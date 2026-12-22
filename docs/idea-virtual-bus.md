@@ -212,15 +212,9 @@ In increasing order of size:
   - a nested subroutine that uses a formal parameter of the enclosing subroutine bound by
     reference in storage, an entry of a tight table as the actual parameter of a formal parameter
     in storage, and a temporary in storage for a call with an abort-phrase.
-- **Fixed arithmetic.** Controllers use fixed types, and the compiler declines two forms of them:
+- **Fixed arithmetic.** Controllers use fixed types, and the compiler declines one form of them:
   fixed products of more than 63 bits outside a conversion (for example three factors with 31
-  fraction bits each on `j73-32`), and assignments to rounded (R) fixed items in storage when the
-  value has more fraction bits of implemented precision than the item. The first does not occur
-  on the 16-bit profiles. The second affects bus code directly: every item of a bus buffer lies in
-  storage, and a field such as `ITEM SP A,R 7,8 POS(0,0)` in a specified table is declined even
-  for a plain copy from an `A 3,4` item. One such field makes the whole program run with the
-  interpreter. A program avoids it by rounding with an explicit conversion before the assignment,
-  as in `SP(1) = (* A,R 7,8 *)(KK * EE);`, or by declaring the fields without R.
+  fraction bits each on `j73-32`). It does not occur on the 16-bit profiles.
 - **Speed of storage.** Data in storage cost about 2 to 5 times the Java reference
   (`docs/bytecode-backend.md`, section 10, "Access to the word memory"). A controller at 50 Hz does
   not notice.
