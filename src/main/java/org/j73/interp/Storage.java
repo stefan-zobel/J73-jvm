@@ -418,18 +418,12 @@ final class Storage {
 
     /** The width of the unnamed item of a table entry (2.1.2.3, 2.1.2.4). */
     long entryWidth(TableShape s) {
-        TableShape e = s.entryShape();
-        if (e.specified) {
-            return e.entryStarBit ? types.storageBits(e.entryType) : types.bitSize(e.entryType);
-        }
-        return e.entryBits > 0 ? e.entryBits : types.storageBits(e.entryType);
+        return types.entryWidth(s);
     }
 
     /** The width of a table item in its entry. */
     long itemWidth(Symbol.TableItem item) {
-        TableShape owner = item.owner;
-        boolean packed = owner.specified || owner.tight() || Types.packing(owner, item) != 'N';
-        return packed ? item.bits : types.storageBits(item.type);
+        return types.itemWidth(item);
     }
 
     /**

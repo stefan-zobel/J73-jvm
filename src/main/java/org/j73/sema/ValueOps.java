@@ -399,6 +399,22 @@ public final class ValueOps {
         }
     }
 
+    /**
+     * The two's complement integer that a field of {@code width} bits holds after a store of the
+     * fixed value {@code v}: v rounded or truncated once to the fraction bits of the field, with the
+     * attribute of the variable (2.1.1.3, 4.1). A value that rounding takes beyond the largest value
+     * of the field is no value of the type, so the store is illegal.
+     */
+    public static BigInteger fieldValue(Type.Fixed t, BigDecimal v, int width, char rounding) {
+        int fraction = width - 1 - t.scale();
+        BigDecimal r = Machine.roundFixed(v, fraction, rounding);
+        BigInteger units = r.multiply(Machine.pow2(fraction)).toBigInteger();
+        if (units.bitLength() > width - 1) {
+            throw new Violation("7.0", "the value " + new Value.Real(r) + " is not in the range of " + t + " (7.0)");
+        }
+        return units;
+    }
+
     /** Whether a fixed value lies in the range of a fixed type (2.1.1.3). */
     public static boolean inFixedRange(Type.Fixed t, BigDecimal v) {
         return v.compareTo(Machine.maxFixed(t.scale(), t.fraction())) <= 0

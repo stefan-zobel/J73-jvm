@@ -1024,26 +1024,31 @@ final class Declarations {
     private BPreset tablePreset(Preset p, TableShape shape, Scope s) {
         List<Type> slots = new ArrayList<>();
         List<Character> roundings = new ArrayList<>();
+        List<Long> widths = new ArrayList<>();
         TableShape e = shape.entryShape();
         if (e.entryType != null) {
             slots.add(e.entryType);
             roundings.add(e.entryRounding);
+            widths.add(a.types.entryWidth(shape));
         } else {
             for (Symbol.TableItem i : e.items) {
                 slots.add(i.type);
                 roundings.add(i.rounding);
+                widths.add(a.types.itemWidth(i));
             }
         }
-        return presetList(p, slots, roundings, shape, s);
+        return presetList(p, slots, roundings, widths, shape, s);
     }
 
     /** The preset of one item of a table: a value for the item in each entry. */
     private BPreset itemPreset(Symbol.TableItem item, TableShape shape, Scope s) {
-        return presetList(item.node.preset(), List.of(item.type), List.of(item.rounding), shape, s);
+        return presetList(item.node.preset(), List.of(item.type), List.of(item.rounding),
+                List.of(a.types.itemWidth(item)), shape, s);
     }
 
-    private BPreset presetList(Preset p, List<Type> slots, List<Character> roundings, TableShape shape, Scope s) {
-        PresetWalk w = new PresetWalk(slots, roundings, shape, s);
+    private BPreset presetList(Preset p, List<Type> slots, List<Character> roundings, List<Long> widths,
+            TableShape shape, Scope s) {
+        PresetWalk w = new PresetWalk(slots, roundings, widths, shape, s);
         List<BPreset.Option> options = new ArrayList<>();
         for (Preset.Option o : p.options()) {
             options.add(w.option(o));
@@ -1061,15 +1066,17 @@ final class Declarations {
     private final class PresetWalk {
         final List<Type> slots;
         final List<Character> roundings;
+        final List<Long> widths;
         final TableShape shape;
         final Scope s;
         long position;
         long maxPosition;
         final Set<Long> positioned = new HashSet<>();
 
-        PresetWalk(List<Type> slots, List<Character> roundings, TableShape shape, Scope s) {
+        PresetWalk(List<Type> slots, List<Character> roundings, List<Long> widths, TableShape shape, Scope s) {
             this.slots = slots;
             this.roundings = roundings;
+            this.widths = widths;
             this.shape = shape;
             this.s = s;
         }
@@ -1084,6 +1091,9 @@ final class Declarations {
                     int slot = slots.isEmpty() ? 0 : (int) (position % slots.size());
                     Type t = slots.isEmpty() ? Type.ERROR : slots.get(slot);
                     BFormula b = presetValue(v.value(), t, slots.isEmpty() ? ' ' : roundings.get(slot), s);
+                    if (t instanceof Type.Fixed ft && b.value() != null && b.value().asNumber() != null) {
+                        checkField(ft, b, widths.get(slot), roundings.get(slot));
+                    }
                     advance(v.span());
                     return new BPreset.Item(b);
                 }
@@ -1137,6 +1147,15 @@ final class Declarations {
                     a.error(n.span(), "a parenthesized preset list belongs to a block preset (2.1.6)");
                     return new BPreset.Omitted();
                 }
+            }
+        }
+
+        /** A preset is an assignment (4.1, note): the value must fit the field once it is rounded to it. */
+        void checkField(Type.Fixed t, BFormula b, long width, char rounding) {
+            try {
+                ValueOps.fieldValue(t, b.value().asNumber(), (int) width, rounding);
+            } catch (ValueOps.Violation x) {
+                a.error(b.span(), x.getMessage());
             }
         }
 

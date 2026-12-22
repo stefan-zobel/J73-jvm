@@ -94,6 +94,18 @@ public final class Fixed {
         return r.longValue();
     }
 
+    /**
+     * V at fraction {@code e} rounded in the given mode to the fraction {@code f} of a field of
+     * {@code width} bits, which must be able to hold the result (2.1.1.3, 7.0).
+     */
+    public static long toField(long v, int e, int f, char mode, int width, Site s) {
+        long r = rescale(v, e, f, mode, s);
+        if (r << (64 - width) >> (64 - width) != r) {
+            throw s.fail(value(r, f));
+        }
+        return r;
+    }
+
     /** Checks that V at fraction {@code e} lies from {@code lo} to {@code hi}; returns it. */
     public static long check(long v, long lo, long hi, int e, Site s) {
         if (v < lo || v > hi) {

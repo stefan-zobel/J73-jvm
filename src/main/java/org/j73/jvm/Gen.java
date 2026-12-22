@@ -5276,32 +5276,29 @@ final class Gen {
 
     /**
      * Rounds a fixed value at fraction e to the fraction bits of a field, with the round-or-truncate
-     * attribute of the field, keeps the bits the field holds, and leaves the value at the fraction
-     * of the type: what a read of the field yields after the store.
+     * attribute of the field, and leaves the value at the fraction of the type: what a read of the
+     * field yields after the store. Rounding up can give a value that the field cannot hold, which
+     * is an error; truncation cannot, since the value lies in the range of the implemented precision.
      */
     private void fixedToField(Ctx c, int e, FixedField f) {
         CodeBuilder cb = c.cb;
-        fixedRescale(c, e, f.fraction(), f.mode());
-        if (f.width() < 64) {
-            cb.loadConstant(64 - f.width());
-            cb.lshl();
-            cb.loadConstant(64 - f.width());
-            cb.lshr();
+        if (f.mode() == 'R') {
+            cb.loadConstant(e);
+            cb.loadConstant(f.fraction());
+            cb.loadConstant((int) f.mode());
+            cb.loadConstant(f.width());
+            loadSite(cb, conversionSite(f.type(), f.type(), c.where));
+            cb.invokestatic(FIXED, "toField", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_int, CD_char(), CD_int,
+                    SITE));
+        } else {
+            fixedRescale(c, e, f.fraction(), f.mode());
         }
         fixedRescale(c, f.fraction(), ff(f.type()), 'T');
     }
 
     /** The value a preset leaves in a field, in units of the fraction of the type. */
     private long fieldUnits(java.math.BigDecimal v, FixedField f) {
-        java.math.RoundingMode mode = switch (f.mode()) {
-            case 'R' -> java.math.RoundingMode.HALF_UP;
-            case 'Z' -> java.math.RoundingMode.DOWN;
-            default -> java.math.RoundingMode.FLOOR;
-        };
-        long u = v.multiply(Machine.pow2(f.fraction())).setScale(0, mode).toBigInteger().longValue();
-        if (f.width() < 64) {
-            u = u << (64 - f.width()) >> (64 - f.width());
-        }
+        long u = ValueOps.fieldValue(f.type(), v, f.width(), f.mode()).longValue();
         return u << (ff(f.type()) - f.fraction());
     }
 

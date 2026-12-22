@@ -57,14 +57,6 @@ final class Representation {
         return width > 0 && bits.testBit(width - 1) ? bits.subtract(mask(width)).subtract(BigInteger.ONE) : bits;
     }
 
-    static RoundingMode roundingMode(char mode) {
-        return switch (mode) {
-            case 'R' -> RoundingMode.HALF_UP;
-            case 'Z' -> RoundingMode.DOWN;
-            default -> RoundingMode.FLOOR;
-        };
-    }
-
     /**
      * The bits (an unsigned number of {@code width} bits) that represent a value of type {@code t}
      * in a field of {@code width} bits; {@code rounding} is the round-or-truncate attribute of the
@@ -73,10 +65,7 @@ final class Representation {
     BigInteger encode(Value v, Type t, int width, char rounding) {
         BigInteger bits = switch (t) {
             case Type.Int i -> v.asInteger();
-            case Type.Fixed f -> {
-                int frac = width - 1 - f.scale();
-                yield v.asNumber().multiply(Machine.pow2(frac)).setScale(0, roundingMode(rounding)).toBigInteger();
-            }
+            case Type.Fixed f -> ValueOps.fieldValue(f, v.asNumber(), width, rounding);
             case Type.Float f -> encodeFloat(v.asNumber(), f);
             case Type.Bit b -> ((Value.Bits) v).bits();
             case Type.Char c -> {

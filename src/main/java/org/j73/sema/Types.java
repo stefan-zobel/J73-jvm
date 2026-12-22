@@ -250,6 +250,22 @@ public final class Types {
         };
     }
 
+    /** The number of bits that the unnamed item of a table entry occupies (2.1.2.2-2.1.2.4). */
+    public long entryWidth(TableShape s) {
+        TableShape e = s.entryShape();
+        if (e.specified) {
+            return e.entryStarBit ? storageBits(e.entryType) : bitSize(e.entryType);
+        }
+        return e.entryBits > 0 ? e.entryBits : storageBits(e.entryType);
+    }
+
+    /** The number of bits that a table item occupies in its entry (2.1.2.2-2.1.2.4). */
+    public long itemWidth(Symbol.TableItem item) {
+        TableShape owner = item.owner;
+        boolean packed = owner.specified || owner.tight() || packing(owner, item) != 'N';
+        return packed ? item.bits : storageBits(item.type);
+    }
+
     /** The number of words needed for {@code bits} bits. */
     public long words(long bits) {
         return (bits + m.bitsInWord - 1) / m.bitsInWord;

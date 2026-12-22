@@ -73,9 +73,10 @@ integer (towards zero), and in a store (with the attribute of the item or the fo
 An assignment and an actual parameter round the exact value once. An item or an unnamed entry of
 a packed or specified table has a field with fewer fraction bits than the implemented precision
 of its type (`A 3,4` in a dense table has 4, alone 12 on `mil1750a`): a store rounds the exact
-value once to the bits of the field, with the attribute of the item, keeps the bits the field
-holds, and leaves the result in the array or the word memory; a preset does the same at compile
-time (`RoundedStorageTest`). Products of fixed values that
+value once to the bits of the field, with the attribute of the item, and leaves the result in the
+array or the word memory. A value that rounding up (R) takes beyond the field stops the program
+(`Fixed.toField`). A preset does the same at compile time, where the analysis has already rejected
+a value that does not fit (`RoundedStorageTest`). Products of fixed values that
 would need more than 63 bits are computed with 128 bits when they are the operand of a conversion;
 elsewhere the compiler rejects them.
 
