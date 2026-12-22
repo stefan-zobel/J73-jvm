@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties --time 1 forever.jov
+time limit exceeded
+$ echo $?
+124

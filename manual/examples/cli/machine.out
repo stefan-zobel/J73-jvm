@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties machine.jov
+word: 16 bits, largest integer: 2147483647
+$ j73 run --profile j73-32.properties machine.jov
+word: 32 bits, largest integer: 9223372036854775807

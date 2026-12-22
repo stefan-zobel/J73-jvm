@@ -1,0 +1,5 @@
+$ j73 run --profile mil1750a.properties total.jov
+warning: not supported by the bytecode compiler: the table DATA, which is not in storage, as the actual parameter of the formal table TT in storage; the program runs with the interpreter
+14
+$ j73 run --profile mil1750a.properties --backend interp total.jov
+14

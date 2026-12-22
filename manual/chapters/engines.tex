@@ -1,0 +1,178 @@
+\chapter{The interpreter and the compiler}\label{ch-engines}
+
+J73-jvm executes a program in one of two ways. The \term{interpreter}
+walks the analyzed program and computes every value with the exact rules
+of the standard. The \term{bytecode compiler} translates the analyzed
+program into a JVM class, which the JVM compiles to machine code like any
+Java program. Both share the front end, the semantic analysis, the
+run-time library and the model of the target machine's storage. This
+chapter describes how they relate, where they differ, and the options
+that control the compiler.
+
+\section{Two engines, one result}\label{sec-engines-oracle}
+
+The interpreter is the reference. It is written to follow the standard
+as directly as possible, not to be fast, and every test of J73-jvm runs
+on it. The compiler is held to it: every program of the test suites runs
+on both engines, and the compiled program must give the same standard
+output, the same standard error and the same exit status, including the
+text and the constraint identifier of every run-time error. The suites
+hold the programs of Rosetta Code, the examples of the J73 workbook and
+of \emph{Modern Terms}, and many programs written to exercise single
+constructs; the Rosetta Code programs and the examples of \emph{Modern
+Terms} run on all four profiles. The examples of this guide run on both
+engines too, as the preface describes.
+
+For a user this means that the choice of engine is a choice of speed,
+with the exceptions of Section~\ref{sec-engines-differ}. The interpreter
+is slower by a large factor, 20 to 350 times on the programs that
+\cmd{docs/bytecode-backend.md} measures, so it is the engine for checking
+a program rather than for running it.
+
+\section{Choosing the engine}\label{sec-engines-choose}
+
+\cmd{j73 run} uses the compiler unless \cmd{--backend interp} asks for the
+interpreter. The compiler does not yet translate every program. When it
+cannot, it says why before the program starts, and \cmd{j73 run} runs the
+program with the interpreter instead. Section~\ref{sec-cli-args} showed
+one such case; here is another:
+\program{engines/rounded}
+\session{engines/rounded}
+The item \code|SHOWN| is fixed-point with rounding (\code|R|) and, since
+\code|LOC| is applied to it, lies in the simulated storage of the target
+machine. The compiler does not yet round a value with more fraction bits
+than such an item has when it stores it. \cmd{docs/bytecode-backend.md}
+lists the constructs that the compiler declines, in its section ``Open
+points'':
+\begin{itemize}
+\item a rounded fixed-point item in storage that receives a value with
+  more fraction bits than it holds;
+\item some formal parameters in storage, as in
+  Section~\ref{sec-cli-args};
+\item fixed-point products of more than 63 bits outside a conversion,
+  which only the 32-bit profile can produce;
+\item subroutines whose code exceeds the 64~KiB that the JVM allows a
+  method (Section~\ref{sec-engines-limits}).
+\end{itemize}
+\cmd{j73 compile} has no interpreter to fall back to and reports these
+cases as errors (Section~\ref{sec-cli-compile}).
+
+\section{Differences you can see}\label{sec-engines-differ}
+
+\subsection*{The order of standard output and standard error}
+
+The compiled program writes to the terminal while it runs. Its standard
+output is buffered and flushed whenever the program writes to standard
+error, so the two streams keep their order. The interpreter collects both
+and writes them when the program ends: first all of standard output, then
+all of standard error. Where both go to the same place, as in a terminal,
+the order differs:
+\program{engines/streams}
+\session{engines/streams}
+The output of the interpreter also appears only at the end, which matters
+for a program that runs for long or that asks for input.
+
+\subsection*{The depth of recursion}
+
+The interpreter keeps the frame of every invocation on the stack of the
+simulated storage, as a compiler for the target machine would. Under
+\cmd{mil1750a} that stack has 32768 words, and a deep recursion exhausts
+it. The compiled program keeps a frame in that storage only for a
+subroutine whose automatic data must be there, because \code|LOC| or
+\code|REP| is applied to it or it is part of an overlay or block; other
+invocations use the stack of the JVM. A recursion that the interpreter
+stops may therefore run to its end when compiled:
+\program{engines/deep}
+\session{engines/deep}
+
+\begin{implnote}
+This is the one place where the compiler gives another result than the
+interpreter for a program without an error: the limit of the stack is a
+property of the machine model that the compiler does not reproduce for
+every invocation. A program for a real target should not recurse deeper
+than its stack allows; test such a program with \cmd{--backend interp}.
+For the same reason, pointers to automatic data can have other values in
+the compiled program than in the interpreter; a program cannot rely on
+the value of a pointer anyway.
+\end{implnote}
+
+\subsection*{Data without a value}
+
+The fill mode of Section~\ref{sec-choices-undefined}, which starts data
+without a value with one bits or random bits, exists only in the
+interpreter.
+
+\section{The size of methods}\label{sec-engines-limits}
+
+The JVM limits the code of one method to 64~KiB, and its just-in-time
+compiler HotSpot does not compile a method of more than 8000 bytes to
+machine code at all; such a method runs in the JVM's own, much slower,
+bytecode interpreter. A line of J73 gives roughly 20 to 55 bytes of code.
+
+The compiler cuts the body of the main program into methods of a size
+that HotSpot compiles, however long the body is. It does not yet cut the
+body of a subroutine. A subroutine above 8000 bytes, roughly 150 to 400
+lines, gives the warning that Section~\ref{sec-errors-warnings} shows: the
+program runs correctly, but that subroutine runs slowly. A subroutine
+above 64~KiB cannot become a method at all, and the program runs with the
+interpreter. Splitting a long subroutine into several helps in both
+cases.
+
+\section{Programs compiled ahead of time}\label{sec-engines-aot}
+
+As Section~\ref{sec-cli-compile} showed, \cmd{j73 compile} writes the
+class \cmd{j73.p.Program} to a directory or to a jar whose manifest names
+it as the main class. With it goes the resource
+\cmd{j73/p/profile.properties}, the profile with the values it inherits
+resolved. The class
+needs the jar of J73-jvm on the class path, for the run-time library, and
+nothing else. It runs as \cmd{j73 run} runs it: its arguments are the
+arguments of \code|GETARG|, standard input is read to its end when the
+program first reads it, and its exit status is the program's. It has no
+option \cmd{--time}.
+
+A compiled program can have an ahead-of-time cache of its own, which
+holds its class besides those of the run-time library. The JDK builds it
+in two steps from a training run, and uses it from then on:
+\begin{lstlisting}[style=plain]
+java -XX:AOTMode=record -XX:AOTConfiguration=p.conf -cp j73-jvm.jar:p.jar j73.p.Program
+java -XX:AOTMode=create -XX:AOTConfiguration=p.conf -XX:AOTCache=p.aot -cp j73-jvm.jar:p.jar
+java -XX:AOTCache=p.aot -cp j73-jvm.jar:p.jar j73.p.Program
+\end{lstlisting}
+The scripts \cmd{scripts/j73} and \cmd{scripts\textbackslash j73.ps1}
+keep such a cache for the tool itself (Section~\ref{sec-cli-start}). A
+program that \cmd{j73 run} compiles is loaded by a class loader of its
+own, so that cache holds the tool and the library but not the program.
+The JVM ignores a cache that does not fit, such as one made by another
+JDK, and starts without it.
+
+\section{System properties}\label{sec-engines-properties}
+
+A few system properties of the JVM control the engines. They are given
+to \cmd{java} before \cmd{-jar}, so a run with one of them starts the jar
+directly instead of through \cmd{scripts/j73}. With
+\cmd{-Dj73.timing=true}, \cmd{run} writes the time it took to compile and
+to run the program to standard error; the times, which change from run to
+run, are replaced by \cmd{N} below:
+\session{engines/timing}
+The interpreter has nothing to compile, and its timing line comes before
+the output, which it writes at the end.
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+Property & Effect \\
+\midrule
+\endhead
+\cmd{-Dj73.timing=true} & Writes the compile and run times to standard error. \\
+\cmd{-Dj73.fill=ones}, \cmd{-Dj73.fill=SEED} & The interpreter starts data without a preset with one bits, or with pseudo-random words from the seed (Section~\ref{sec-choices-undefined}). \\
+\cmd{-Dj73.dump=DIR} & The compiler writes the class it generates to \cmd{DIR/j73/p/Program.class}, for \cmd{javap -c -p}. \\
+\cmd{-Dj73.jvm.verify=true} & The compiler verifies every class it generates; the test suites use it. \\
+\cmd{-Dj73.cut=every} & The compiler makes every statement of the main program body a method of its own, to test the cutting of the body. \\
+\cmd{-Dj73.loops=false} & The compiler keeps the loops of the main program body inline instead of making each a method. \\
+\cmd{-Dj73.intindex=false} & The compiler checks every index in 64-bit arithmetic instead of 32-bit. \\
+\bottomrule
+\end{longtable}
+\end{center}
+None of the properties changes the result of a correct program, only how
+it is computed.

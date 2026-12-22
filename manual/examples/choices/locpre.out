@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties locpre.jov
+locpre.jov:9:27: error: the argument of a LOC function used as a preset must not have automatic allocation (2.1.6)
+$ echo $?
+1

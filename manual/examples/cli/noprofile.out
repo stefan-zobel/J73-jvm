@@ -1,0 +1,4 @@
+$ j73 check hello.jov
+check needs --profile PROFILE.properties (implementation parameters, see testdata/profiles)
+$ echo $?
+2

@@ -1,0 +1,17 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM THIRD;
+BEGIN
+  ITEM XX F;
+  ITEM YY F;
+  XX = 1.0 / 3.0;
+  YY = XX * 3.0;
+  PUTE(SYSOUT, XX, 16, 9);
+  PUTE(SYSOUT, YY, 16, 9);
+  IF YY = 1.0;
+    PUTA(SYSOUT, '  equal', 0);
+  ELSE
+    PUTA(SYSOUT, '  not equal', 0);
+  ENDREC(SYSOUT);
+END
+TERM

@@ -1,0 +1,291 @@
+\chapter{The virtual bus}\label{ch-bus}
+
+J73 programs ran on computers inside aircraft, ships and missiles, where
+they exchanged data with sensors, actuators and other computers over a
+data bus. A program of that kind does little on its own: it reads its
+inputs from the bus, computes, and writes its outputs back, frame after
+frame. J73-jvm gives such a program a \term{virtual bus}: a device
+written in Java that reads and writes a part of the program's storage
+once in every frame. The device can be a simulated MIL-STD-1553B bus, the
+bus of most military aircraft since the 1970s, with simulated terminals
+and the physical system behind them. This chapter describes the compool
+\code|J73BUS|, the two supplied devices, and how to write a device of your
+own.
+
+\section{The idea}\label{sec-bus-idea}
+
+Three decisions make the virtual bus simple, and keep the programs within
+the standard:
+\begin{itemize}
+\item \emph{The program owns the frame loop.} It opens a device and calls
+  \code|BUSFRAME| at each frame boundary. During the call the device reads
+  the outputs of the program, advances by one frame, and writes the next
+  inputs. The program and the device never run at the same time, so a run
+  is deterministic when the device is.
+\item \emph{The window is ordinary storage.} The program gives the device
+  the location of a table, the \term{window}, and the number of its words.
+  It describes what the words mean with a specified table, whose items are
+  placed at given bits of given words (\std{2.1.2.4}); this is how message
+  formats with bit fields are written in J73
+  (\bigbook{7}{Tables and blocks}). In a specified table an item occupies
+  exactly the bits of its size, so \code|U 16| is one word under
+  \cmd{mil1750a}, unlike the items of Section~\ref{sec-choices-storage}.
+\item \emph{No rule beyond the standard.} The standard knows no data that
+  change outside the program. The words of the window change only while
+  the program calls \code|BUSOPEN| or \code|BUSFRAME|, so to the program
+  they are changed by an external procedure it invoked, just as an output
+  parameter is.
+\end{itemize}
+A run has at most one open device. A simulated bus with several terminals
+is one device.
+
+\section{The compool J73BUS}\label{sec-bus-j73bus}
+
+A program that uses the bus names the compool \code|J73BUS| besides
+\code|J73IO|; like \code|J73IO|, it is supplied with J73-jvm
+(Section~\ref{sec-compools-supplied}). Its declarations:
+\lstinputlisting[language=J73,firstline=13,lastline=40]{../src/main/resources/org/j73/lib/J73BUS.jov}
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+Procedure & Effect \\
+\midrule
+\endhead
+\code|BUSOPEN(DEVICE, OPTIONS, BASE, WORDS)| & Opens the device named \code|DEVICE| with the window of \code|WORDS| words that begins with the word at \code|BASE|, the value of \code|LOC| of the window. Leading and trailing blanks of the name and the options do not count, and the name is compared without regard to case. The result is the status of the device; the device may write the first inputs into the window. \\
+\code|BUSFRAME(: RUNNING)| & One frame of the open device. \code|RUNNING| becomes \code|FALSE| when the device ends the run. \\
+\code|BUSSHUT| & Closes the open device; without one it does nothing. When the program ends, however it ends, an open device is closed. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.7\linewidth}@{}}
+\toprule
+Status & Meaning \\
+\midrule
+\code|V(NORM)| & The device is open. \\
+\code|V(NODEV)| & No device has this name. \\
+\code|V(OPTION)| & The device rejects the options. \\
+\code|V(WINDOW)| & The window is not words of storage, or the device cannot use it. \\
+\code|V(BUSY)| & A device is already open; it stays open. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{MAXDEV,MAXOPT,BUSSTAT,BUSOPEN,BUSFRAME,BUSSHUT,V(NODEV),V(OPTION),V(WINDOW),V(BUSY)}
+A character literal has at least one character (\std{8.3.4}), so a
+program without options passes a blank. The window must stay allocated
+while the device is open: a table of the main program, of a compool or
+declared \code|STATIC|, or one named in an overlay-declaration. The
+automatic data of a subroutine that returns while the device is open do
+not qualify, and J73-jvm does not check this.
+
+\subsection*{The device LOOP}
+
+The device \code|LOOP| is meant for tests and first steps. Its window has
+$w$ words. Word 0 is the number of the frame, written by the device: 0
+after \code|BUSOPEN| and $k$ after frame $k$. With $h = (w-1)/2$, words 1
+to $h$ are the outputs of the program, and words $h+1$ to $2h$ its inputs:
+in each frame the device sets input $i$ to output $i$ plus one. The option
+\cmd{FRAMES=}$n$ sets the number of frames, 10 by default; \code|RUNNING|
+becomes \code|FALSE| in frame $n$. The program below doubles what it gets
+back:
+\program{bus/echo}
+\session{bus/echo}
+
+\code|BUSOPEN| reports what is wrong, and leaves the decision to the
+program. This program tries a device that does not exist, an option that
+\code|LOOP| does not know, a window at \code|NULL|, a correct call, and
+the same call again while the device is open:
+\example{bus/opens}
+A call of \code|BUSFRAME| without an open device is an error of the
+program, which stops it (Section~\ref{sec-errors-runtime}):
+\program{bus/noopen}
+\session{bus/noopen}
+A device that fails while it opens or advances stops the program the same
+way, with a message that names the device and the failure, such as
+\cmd{BUSFRAME: the device TANK failed: \ldots}.
+
+\section{A MIL-STD-1553B bus}\label{sec-bus-mil1553}
+
+The device \code|MIL1553| simulates a MIL-STD-1553B data bus at the level
+of messages. The program is the \term{bus controller}: it writes the
+commands of the messages into the window, and each frame sends them to
+\term{remote terminals}, the simulated subsystems on the bus, addressed by
+numbers from 0 to 30. The signals, their timing on the wire and their
+coding are not simulated, and words are never corrupted; faults come from
+the options. A word of the bus has 16 bits, and so must a word of the
+window: the device works on the profiles whose \code|BITSINWORD| is 16,
+\cmd{mil1750a}, \cmd{pm16} and \cmd{tiny16}, and gives \code|V(WINDOW)| on
+others. \cmd{docs/bus-mil1553.md} describes the device in full, with the
+sections of MIL-STD-1553B it follows; this section gives what a program
+needs.
+
+\subsection*{The window}
+
+The window is a header of 4 words followed by message blocks of 38 words
+each. Bits are numbered from the most significant bit of a word, as the
+positions of a specified table are.
+
+\begin{center}\small
+\begin{longtable}{@{}l>{\raggedright}p{0.62\linewidth}l@{}}
+\toprule
+Word & Contents & Written by \\
+\midrule
+\endhead
+header 0 & The number of the frame. & device \\
+header 1 & The number of blocks to send. & program \\
+header 2 & The bus time of the last frame in microseconds. & device \\
+header 3 & The number of blocks with an error in the last frame. & device \\
+\midrule
+block 0 & Command word 1. & program \\
+block 1 & Command word 2, the transmit command of a transfer from terminal to terminal. & program \\
+block 2 & Control word: bit 0 a transfer from terminal to terminal, bit 1 skip the block. & program \\
+block 3 & Block status: bit 0 sent; bits 1 to 3 no answer, message error, or a flag in status word 1; bits 4 to 6 the same for status word 2. & device \\
+block 4, 5 & The status words of the terminals of command words 1 and 2. & device \\
+block 6 to 37 & Data words 1 to 32. & program or device \\
+\bottomrule
+\end{longtable}
+\end{center}
+A command word holds the terminal address in bits 0 to 4 (31 is a
+broadcast to all terminals), in bit 5 whether the terminal is to transmit
+(1) or receive (0), in bits 6 to 10 the subaddress, a channel of the
+terminal, from 1 to 30, and in bits 11 to 15 the number of data words, 0
+meaning 32. A subaddress of 0 or 31 makes the command a mode command,
+whose last field is then a mode code, such as 2 for ``transmit your
+status word''. A status word holds the address of the terminal in bits 0
+to 4, and in bits 5 to 15 its flags: message error (bit 5), broadcast
+received (bit 11), busy (bit 12), subsystem flag (bit 13) and terminal
+flag (bit 15), among others.
+
+\subsection*{Messages, time and faults}
+
+A block with a receive command sends data words from the controller to a
+terminal, which answers with its status word. A block with a transmit
+command asks a terminal for data words, which it sends after its status
+word. A block with the control bit 0 moves data words from the terminal
+of command word 2 to the terminal of command word 1. Each terminal of the
+device \code|MIL1553| keeps for each subaddress the data words it last
+received there, and transmits them when asked.
+
+The bus adds up the time of each message in microseconds: 20 for each
+word on the bus, 8 before each status word, 14 for a status word that does
+not come, and 4 after each message. The options of \code|MIL1553| are
+\cmd{RT=}$a,b,\ldots$, the addresses of the terminals; \cmd{FRAMES=}$n$,
+as for \code|LOOP|; and any number of faults
+\cmd{FAULT=}\emph{rt,kind,first,last}, which make the terminal at address
+\emph{rt} fail from frame \emph{first} to frame \emph{last}. A terminal
+with the fault \cmd{NORESP} does not answer, one with \cmd{MERR} answers
+with a message error and ignores the data, and one with \cmd{BUSY},
+\cmd{SSF} or \cmd{TF} sets the busy, subsystem or terminal flag. A busy
+terminal moves no data and answers a transmit command with its status
+word only.
+
+\subsection*{An example}
+
+The program below declares the window as two specified tables, which an
+overlay-declaration places one after the other. Terminals 3 and 4 are on
+the bus. In each frame, block 1 sends two data words to subaddress 2 of
+terminal 3, block 2 moves them from there to subaddress 5 of terminal 4,
+and block 3 asks terminal 4 for them. Terminal 4 is busy in frame 2:
+\program{bus/mission}
+\session{bus/mission}
+Each line shows the frame, the bus time, the number of blocks with an
+error, the two data words of block 3, the flag bit of its block status,
+and the status word of terminal 4. In frames 1 and 3 the data come back:
+block 1 takes $3 \cdot 20 + 8 + 20 + 4 = 92$ microseconds, block 2,
+with two command words, two status words and two data words, 140, and
+block 3 again 92, together 324. In frame 2 terminal 4 is busy: it
+receives nothing in block 2 and sends only its status word in block 3,
+which takes $20 + 8 + 20 + 4 = 52$ microseconds, so block 3 keeps the data
+of frame 1. Both blocks report the flag, and the status word is
+$8192 = 4 \cdot 2048$, the address 4 in bits 0 to 4, plus 8, the busy
+bit. On the 32-bit profile the bus cannot work, and the program says so.
+
+\section{A device of your own}\label{sec-bus-device}
+
+A device is a Java class that implements the interface
+\cmd{org.j73.bus.BusDevice} of the jar of J73-jvm, has a public
+constructor without parameters, and is listed in a file
+\cmd{META-INF/services/org.j73.bus.BusDevice}; J73-jvm finds it with the
+\cmd{ServiceLoader} of Java.
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
+\toprule
+Member & Meaning \\
+\midrule
+\endhead
+\cmd{String name()} & The name that \code|BUSOPEN| finds the device by: letters and digits, at most \code|MAXDEV| characters. \\
+\cmd{Connection open(String options, Window window)} & Opens a connection. Throws \cmd{BusException} of the kind \cmd{OPTION} or \cmd{WINDOW} to reject the options or the window. \\
+\cmd{boolean Connection.frame()} & One frame; the result becomes \code|RUNNING|. \\
+\cmd{void Connection.close()} & Called once, by \code|BUSSHUT| or at the end of the program. \\
+\cmd{Window} & \cmd{bitsInWord()}, \cmd{words()}, \cmd{get(i)} (unsigned), \cmd{getSigned(i)}, \cmd{set(i, value)}: the words of the window. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+A device that simulates subsystems on a 1553 bus need not decode the
+window itself. The class \cmd{org.j73.bus.mil1553.Mil1553} is the bus of
+the device \code|MIL1553| as a library: the device builds it on its
+window, lets it take the faults out of the options, attaches its own
+terminals, and calls its method \cmd{frame()} in each frame. A terminal
+implements \cmd{org.j73.bus.mil1553.Terminal}: \cmd{receive(sa, words,
+broadcast)} gets the data words of a receive command, and \cmd{transmit(sa,
+words)} fills those of a transmit command; either returns \cmd{false} to
+reject the command, which the terminal then answers with a message error.
+
+The device \code|TANK| below is a water tank with an inlet valve and an
+outlet. Terminal 1 is the level sensor; it transmits the level on
+subaddress 1 as one word \code|A 3,12|, meters with 12 fraction bits.
+Terminal 2 is the valve; it receives the opening on subaddress 1 as one
+word \code|A 0,15|, from 0 for closed to just below 1 for open. A frame is
+one second. After the messages of a frame the level changes by the inflow,
+proportional to the opening, minus the outflow, proportional to the
+square root of the level:
+\javafile{bus/tank/guide/Tank.java}
+A fixed-point value travels as its bits: an item \code|A 3,12| holds the
+level times $2^{12}$ as a 16-bit two's complement integer, which is how
+the sensor writes it. Java's \cmd{double} arithmetic and \cmd{Math.sqrt}
+are exactly specified, so the device computes the same on every
+computer.
+
+The service file \cmd{META-INF/services/org.j73.bus.BusDevice} holds the
+line \cmd{guide.Tank}. The device is compiled against the jar of J73-jvm
+and packed into a jar of its own:
+\begin{lstlisting}[style=plain]
+javac -cp j73-jvm.jar -d classes guide/Tank.java
+jar cf tank.jar -C classes . META-INF
+\end{lstlisting}
+To run a program with the device, both jars must be on the class path.
+\cmd{java -jar} ignores a class path, so the tool is started by the name of
+its main class, \cmd{org.j73.cli.J73}, as the next section shows. On
+Windows the class path is separated by \cmd{;} instead of \cmd{:}.
+
+\section{A closed loop}\label{sec-bus-loop}
+
+The controller below keeps the level of the tank at a set point. It is a
+proportional-integral controller: the valve opening is the difference
+between the set point and the level, times a gain, plus the sum of all
+earlier differences, times another gain. The sum stops growing while the
+valve is fully open or closed, so that it does not overshoot when the
+valve comes back into range. The set point rises from 1 meter to 2 at
+frame 61, and the level sensor fails in frames 101 to 110, during which
+the controller keeps the last level it received:
+\program{bus/control}
+Every fifth frame, the procedure \code|SHOW| writes the frame, the set
+point, the level, the valve opening, and a small plot, in which \cmd{*}
+marks the level, \cmd{|} the set point, and \cmd{?} a level that the
+sensor did not send:
+\session{bus/control}
+The level settles at 1 meter with the valve at 0.502 and at 2 meters at
+0.707; for a steady level the inflow must equal the outflow, so the
+opening is $0.5\sqrt{h}$. After the step the valve stays fully open until
+the level comes near the set point; the opening 0.9999, the largest that
+the program allows because \code|A 0,15| cannot hold 1, is printed with
+three decimals as 1.000. While the sensor is silent, the controller works
+with a level that is too low and opens the valve a little more, so the
+level rises above the set point and returns when the sensor answers again.
+
+The same program runs on the interpreter with the same output, since the
+device and both engines compute deterministically.

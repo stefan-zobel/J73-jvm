@@ -1,0 +1,502 @@
+\chapter{Input and output: J73IO}\label{ch-io}
+
+J73 has no statements for input and output. The \emph{Computer
+Programming Manual for the JOVIAL (J73) Language} gives the reason in its
+first chapter: a JOVIAL program was assumed to run in a specialized
+environment that provides subroutines for these operations. J73-jvm is
+such an environment. Its subroutines are the procedures of the compool
+\code|J73IO|, which this chapter describes.
+
+\code|J73IO| is a compool in the sense of the standard, written in J73;
+its source is \cmd{src/main/resources/org/j73/lib/J73IO.jov}. Its
+procedures are declared there with \code|REF PROC|, so the semantic
+analysis checks every call like any other call, and their definitions
+belong to J73-jvm. The design follows the file model of JOVIAL J3, the
+predecessor of J73: a file is a sequence of records, and the vocabulary
+of J3's input and output statements (\code|OPEN INPUT|, \code|INPUT|,
+\code|SHUT INPUT| and so on) lives on in the names of the procedures. The
+editing of values into text, which J3 left to the program, is added in
+the manner of FORTRAN's edit descriptors. The rules of editing are those
+of J73-jvm; \code|J73IO| does not reproduce a historical library.
+
+A program imports the compool before its heading:
+\begin{lstlisting}
+!COMPOOL ('J73IO');
+\end{lstlisting}
+
+The model of \code|J73IO| is older than the streams of C or Java, and
+some of its ideas look strange today. Most of them have a familiar
+counterpart, though:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}}
+\toprule
+Familiar idea & In \code|J73IO| \\
+\midrule
+a file handle or stream object that \cmd{open} returns & a unit number
+  from 0 to 63, which the program chooses and passes to \code|OPENIN| or
+  \code|OPENOUT| \\
+\cmd{stdin}, \cmd{stdout}, \cmd{stderr} (descriptors 0, 1, 2) &
+  \code|SYSIN| (5), \code|SYSOUT| (6), \code|SYSERR| (0) \\
+an exception, or an error code in \cmd{errno} & the status of the unit,
+  which \code|FSTAT| returns after the operation \\
+a line of a text file & a record \\
+\cmd{printf("\%6d", n)} & \code|PUTI(SYSOUT, N, 6)| \\
+the \cmd{\textbackslash{}n} at the end of a format & \code|ENDREC(SYSOUT)| \\
+\cmd{fgets}, \cmd{readLine} & \code|INPUT(UNIT : RECORD, LENGTH)| \\
+\cmd{scanf("\%d", \&n)} & \code|GETI(UNIT : N)| \\
+\cmd{close} & \code|SHUTIN(UNIT)| or \code|SHUTOUT(UNIT)| \\
+a string of any length & a character item of fixed length, filled up
+  with blanks \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two sections of this chapter explain the parts that differ
+most: units and their status, and the way a line of output is built.
+
+\section{Units and status}\label{sec-io-units}
+
+\subsection*{Units}
+
+In C or Java, opening a file creates an object, and the program keeps a
+reference to it. In \code|J73IO|, the program picks a \term{unit}, a
+number from 0 to 63, and names it in every operation: it opens unit 10,
+writes to unit 10 and shuts unit 10. A unit is a channel, not an object;
+FORTRAN programs designate their files the same way. The compool declares
+the type of a unit number, the three standard units, three limits and the
+status type:
+\lstinputlisting[firstline=11,lastline=32]{../src/main/resources/org/j73/lib/J73IO.jov}
+A record holds at most \code|MAXREC| characters, a file name at most
+\code|MAXNAM|, and \code|PUTB| writes at most \code|MAXBIT| bits.
+\explains{IOUNIT,SYSERR,SYSIN,SYSOUT,MAXREC,MAXNAM,MAXBIT}
+
+The three standard units are open from the start to the end of the run.
+Their numbers come from the Honeywell JOVIAL compiler, which reserved the
+file codes 5 and 6 for its system input and output. They are not the
+descriptors of a Unix process: unit 0 is standard \emph{error}, and
+standard input is unit 5.
+
+Every other unit is closed when the program starts, and goes through a
+simple life:
+\begin{itemize}
+\item \code|OPENIN| opens it for input, or \code|OPENOUT| for output; a
+  unit is never open for both;
+\item the program reads from an input unit, or writes to an output unit;
+\item \code|SHUTIN| or \code|SHUTOUT| closes it again, and the number is
+  free for another file.
+\end{itemize}
+\explains{OPENIN,OPENOUT,SHUTIN,SHUTOUT}
+A unit that the program leaves open is shut when the program ends,
+however it ends; Section~\ref{sec-io-end} has the details.
+
+\subsection*{Status}
+
+A failed operation of \code|J73IO| neither throws an exception nor
+returns an error code: its procedures have no result. Instead, every
+operation on a unit stores its outcome with the unit, as a value of the
+status type \code|IOSTAT|, an enumeration in the sense of
+\bigbook{3}{Scalar types}. The function \code|FSTAT(UNIT)| returns it:
+
+\begin{center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.7\textwidth}}
+\toprule
+Status & Meaning \\
+\midrule
+\code|V(NORM)| & the operation completed normally \\
+\code|V(EOF)| & input: there is no further record or value \\
+\code|V(BUF)| & a record was longer than \code|MAXREC| characters; the
+  excess characters are lost \\
+\code|V(DATA)| & input: the characters read are not a value of the kind
+  requested; output: a width, a digit count or a bead size is out of
+  range \\
+\code|V(NOFILE)| & the file could not be opened \\
+\code|V(NOTOPEN)| & the unit is not open for the operation (input or
+  output) \\
+\code|V(ERROR)| & any other failure, such as opening a unit that is open
+  already, or opening, shutting or rewinding a standard unit \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{IOSTAT,FSTAT,V(NORM),V(EOF),V(BUF),V(DATA),V(NOFILE),V(NOTOPEN),V(ERROR)}
+
+The status resembles \cmd{errno} of C, with two differences: each unit has
+a status of its own, and every operation replaces it, a successful one
+with \code|V(NORM)|. The status therefore describes the \emph{last}
+operation on the unit only, and a program that wants to know whether an
+operation failed must ask right after it. \code|FSTAT| and \code|RECTRM|
+are the exceptions: they change no status.
+
+The program below takes unit 10 through its life and writes the status
+after each step; the last step tries to shut the standard output:
+\program{io/status}
+\outputof{io/status}
+Before the first operation, the status is \code|V(NOTOPEN)|; for the
+standard units it is \code|V(NORM)|. The file \cmd{missing.txt} does not
+exist. \code|GETI| fails because the unit is open for output, not for
+input. The failed \code|PUTI| with the width $-1$ leaves \code|V(DATA)|,
+and the next operation, \code|SHUTOUT|, replaces it with \code|V(NORM)|.
+
+No procedure of \code|J73IO| stops the program. A program that does not
+look at the status continues after a failed operation, and its later
+operations fail as well, silently. The usual pattern is therefore to test
+the status after every operation that can fail for reasons outside the
+program, above all after opening a file:
+\program{io/open}
+\session{io/open}
+The message goes to the standard error, and \code|STOP 2| makes the
+failure visible in the exit status (Section~\ref{sec-cli-status}). The
+loop reads the records of the file until \code|INPUT| no longer reports
+\code|V(NORM)|; Section~\ref{sec-io-files} describes \code|INPUT| and
+\code|OUTPUT|.
+
+\section{Edited output}\label{sec-io-edit}
+
+There are no format strings in \code|J73IO|. Where a C program writes a
+line with one call,
+\begin{center}
+\cmd{printf("\%-8s\%6d\%8.2f\textbackslash{}n", name, count, price);}
+\end{center}
+a J73 program makes one call for each field, which converts one value to
+characters, and a last call that ends the line:
+\program{io/line}
+\outputof{io/line}
+Each \code|PUT| call does the work of one conversion of the format, and
+its width argument is the field width of that conversion; \code|ENDREC|
+takes the place of the \cmd{\textbackslash{}n}. The calls are the
+\term{edit procedures}. The last letter of \code|PUTA|, \code|PUTI|,
+\code|PUTF|, \code|PUTE|, \code|PUTX| and \code|PUTT| is the edit
+descriptor of FORTRAN formats that the procedure follows; \code|PUTB|
+writes bit strings with the beads of J73.
+
+\subsection*{The current record}
+
+The edit procedures do not write a line; they build one. Every unit open
+for output has a \term{current record}, a line under construction, much
+like a \cmd{StringBuilder} that belongs to the unit. Each edit procedure
+appends characters to it. \code|ENDREC| completes the record, writes it
+as a line and starts a new, empty one; \code|ENDREC| on an empty record
+writes an empty line.
+
+The term \emph{record} comes from the time when a record was a punched
+card of 80 characters or a printer line of 132. In J73-jvm, a record is a
+line of a text file, and a record end is a line feed. A record holds at
+most \code|MAXREC| characters: a record that would grow beyond them keeps
+its first \code|MAXREC| characters, and the status is \code|V(BUF)|.
+
+When the program ends, an unfinished current record is written as it is,
+without a record end. The output of the following program therefore ends
+without a line feed:
+\program{io/partial}
+\outputof{io/partial}
+
+\subsection*{Fields and widths}
+
+The width argument decides how many characters a value takes. All edit
+procedures treat it alike:
+\begin{itemize}
+\item width 0: the value takes as many characters as it needs (free
+  format);
+\item width greater than 0: the value occupies a \term{field} of exactly
+  that many characters; numbers stand at the right end of the field, text
+  at its left end, and the rest of the field is blanks;
+\item width less than 0: nothing is appended, and the status is
+  \code|V(DATA)|.
+\end{itemize}
+A number that needs more characters than its field has fills the field
+with asterisks. \cmd{printf} behaves differently: it widens the field.
+The asterisks keep every field of the line in its columns, at the price
+of the value.
+
+Fixed widths are what make columns. Every line of the table below is
+built by the same three calls, so its numbers end in the same columns
+whatever their values:
+\program{io/table}
+\outputof{io/table}
+The fields of a line are \code|PUTI(SYSOUT, I, 2)| in the columns 1 and
+2, \code|PUTI(SYSOUT, I * I, 10)| in the columns 3 to 12, and
+\code|PUTF(SYSOUT, ..., 9, 4)| in the columns 13 to 21. For the heading,
+\code|PUTT| moves to a column: it appends blanks until the next character
+goes to the column it names, counted from 1. Each heading is placed so
+that it ends in the last column of its field, as the numbers below it
+do. \code|SQRT| is one of the machine-specific functions of
+Section~\ref{sec-io-math}.
+
+\subsection*{The edit procedures}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+Procedure & Appends \\
+\midrule
+\code|PUTA(UNIT, TEXT, WIDTH)| & characters; with width 0 without the
+  blanks at the end of \code|TEXT|, otherwise the first \code|WIDTH|
+  characters, filled up with blanks \\
+\code|PUTI(UNIT, VALUE, WIDTH)| & an integer in decimal, with a \code|-|
+  if it is negative \\
+\code|PUTF(UNIT, VALUE, WIDTH, DIGITS)| & a floating-point value with
+  \code|DIGITS| digits (0 to 30) after the decimal point, rounded half
+  away from zero; no decimal point if \code|DIGITS| is 0 \\
+\code|PUTE(UNIT, VALUE, WIDTH, DIGITS)| & a floating-point value in
+  scientific notation: one digit before the decimal point, \code|DIGITS|
+  after it, then \code|E| and the exponent with its sign and at least two
+  digits \\
+\code|PUTB(UNIT, VALUE, BEAD, WIDTH)| & a bit string as the beads of a
+  bit literal (\std{8.3.2}): \code|BEAD| bits (1 to 5) per digit; with
+  width 0 without leading zeros \\
+\code|PUTX(UNIT, COUNT)| & \code|COUNT| blanks \\
+\code|PUTT(UNIT, COLUMN)| & blanks up to the column \code|COLUMN|, so
+  that the next character is written there; nothing if the record is
+  longer already \\
+\code|ENDREC(UNIT)| & nothing; writes the current record and a record
+  end \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{PUTA,PUTI,PUTF,PUTE,PUTB,PUTX,PUTT,ENDREC}
+
+The program below shows each procedure with several widths. The brackets
+mark where each field begins and ends:
+\program{io/edit}
+\outputof{io/edit}
+The first line shows the three cases of a width: free format, a field of
+six characters with the number at its right end, and asterisks, because
+$-273$ needs four characters. In the second line, $-0.004$ rounded to two
+digits is written as \code|0.00|, without the sign that \cmd{printf}
+would write; 2.5 rounded to no digits is 3. \code|PUTF| and \code|PUTE|
+convert the exact binary value of their argument, so the digits do not
+depend on the host.
+
+A \term{bead} is a group of bits written as one digit, as in the bit
+literals of J73: a bead of one bit gives binary digits, three bits octal
+digits, four bits hexadecimal digits. The third line therefore writes the
+bit string \code|4B'1F'| in binary, in hexadecimal in a field of four
+digits, and in octal. With five bits per bead, the digits run from
+\code|0| to \code|9| and on from \code|A| to \code|V|.
+
+\subsection*{Text has a fixed length}
+
+J73 has no strings of variable length. A character item has the length
+of its type, and a shorter value is filled up with blanks
+(\bigbook{3}{Scalar types}). The item \code|NAME| of the program below
+has the type \code|C 12|, so it holds \code|Ada| followed by nine blanks.
+A procedure cannot tell those blanks from blanks that belong to the
+text, so \code|PUTA| with width 0 takes the text to end at its last
+nonblank character:
+\program{io/text}
+\outputof{io/text}
+With width 12, \code|PUTA| writes the whole item; with width 2, its
+first two characters. Blanks at the start and inside the text are kept;
+only the blanks at the end are lost. A literal that ends in a blank on
+purpose therefore needs its exact length as the width, or a \code|PUTX|
+after it, as the pitfall in Section~\ref{sec-cli-io} shows.
+
+\subsection*{Parameter types}
+
+The parameters of the edit procedures have the largest types of the
+profile: \code|S MAXINTSIZE| for \code|PUTI|, \code|F MAXFLOATPRECISION|
+for \code|PUTF| and \code|PUTE|, \code|B MAXBIT| for \code|PUTB|, and
+\code|C MAXREC| for \code|PUTA|. Every integer and every floating-point
+value converts to them implicitly and exactly (\std{7.0}); a shorter
+character value is filled up with blanks on the way, which is why
+\code|PUTA| with a width larger than the text appends blanks.
+
+\begin{pitfall}
+There is no edit procedure for fixed-point values, and a fixed-point value
+does not convert implicitly to a floating-point type (\std{7.0}). Convert
+it explicitly, as \cmd{edit.jov} does with \code|SPEED|:
+\code|(* F MAXFLOATPRECISION *)(SPEED)|. With \code|(* F *)|, the
+conversion gives only \code|FLOATPRECISION| bits and may lose digits;
+with \code|F MAXFLOATPRECISION| it is exact for every fixed-point value
+under \cmd{mil1750a}, and for every one of at most 53 significant bits
+under \cmd{j73-32}.
+\end{pitfall}
+
+\section{Files and records}\label{sec-io-files}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+Procedure & Effect \\
+\midrule
+\code|OPENIN(UNIT, NAME)| & opens the file \code|NAME| for input; status
+  \code|V(NOFILE)| if it cannot be read \\
+\code|OPENOUT(UNIT, NAME)| & opens the file \code|NAME| for output,
+  creating it or replacing its contents \\
+\code|SHUTIN(UNIT)| & closes an input unit \\
+\code|SHUTOUT(UNIT)| & closes an output unit; an unfinished current
+  record is written first, without a record end \\
+\code|REWIND(UNIT)| & positions an input unit before its first record \\
+\code|INPUT(UNIT : RECORD, LENGTH)| & reads the next record into
+  \code|RECORD|, padded with blanks, and its number of characters into
+  \code|LENGTH| \\
+\code|OUTPUT(UNIT, RECORD, LENGTH)| & appends the first \code|LENGTH|
+  characters of \code|RECORD| to the current record, and writes it \\
+\code|RECTRM(UNIT)| & \code|TRUE| if the record that the last
+  \code|INPUT| delivered ended with a line feed \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{OPENIN,OPENOUT,SHUTIN,SHUTOUT,REWIND,INPUT,OUTPUT,RECTRM}
+
+A file name has its blanks at the end removed; a relative name is taken
+relative to the working directory. A file is a sequence of records,
+stored as lines of ASCII text. On input, a record ends at a line feed, and
+a carriage return before the line feed is removed; a last line without a
+line feed is a record as well, for which \code|RECTRM| is \code|FALSE|. At
+the end of the file, \code|INPUT| gives a blank record, the length 0 and
+the status \code|V(EOF)|. On output, every record end is a line feed.
+
+The program below writes a file of three records, by \code|OUTPUT| and by
+edit procedures, reads it back, and reads it once more after
+\code|REWIND| to count its records:
+\program{io/files}
+\outputof{io/files}
+
+The record of \code|INPUT| and \code|OUTPUT| has the type \code|C MAXREC|.
+An actual parameter shorter than that is padded with blanks on the way
+in, and cut off at its size on the way out (\std{7.0}). A program that
+reads into \code|ITEM LINE C 80| can recognize a longer record by a
+\code|LENGTH| greater than 80.
+
+\section{Free-format input}\label{sec-io-get}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+Procedure & Reads \\
+\midrule
+\code|GETI(UNIT : VALUE)| & an integer: an optional sign and decimal
+  digits; \code|VALUE| has the type \code|S MAXINTSIZE| \\
+\code|GETF(UNIT : VALUE)| & a number with optional decimal point and
+  exponent (\code|E| or \code|e|), rounded to \code|FLOATPRECISION| bits;
+  \code|VALUE| has the type \code|F| \\
+\code|GETD(UNIT : VALUE)| & the same, rounded to
+  \code|MAXFLOATPRECISION| bits \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{GETI,GETF,GETD}
+
+The three procedures scan the input from where the last scan stopped, on
+into the following records as needed. They skip blanks, commas and record
+ends before a number, and a number ends at a blank, a comma or the end of
+a record. If nothing else remains, the status is \code|V(EOF)|. If the
+characters are not a number of the kind requested, or the number is out
+of the range of the type of \code|VALUE|, the status is \code|V(DATA)|
+and the field is skipped. In both cases \code|VALUE| is 0. The file
+\cmd{values.txt} holds the lines \cmd{12, -7 +3}, \cmd{4x 99}, an empty
+line, and \cmd{2147483648 5}:
+\program{io/values}
+\session{io/values}
+\cmd{4x} is not an integer, and 2147483648 is one more than
+\code|MAXINT(MAXINTSIZE)| of \cmd{mil1750a}.
+
+The precision of the item that receives a floating-point value decides
+between \code|GETF| and \code|GETD|: a floating-point value converts
+implicitly only to a type of the same or a greater precision (\std{7.0}).
+An item of type \code|F| needs \code|GETF|; an item of the precision
+\code|MAXFLOATPRECISION| can take the full precision from \code|GETD|. The
+two correspond to the input of \code|REAL| and \code|DOUBLE PRECISION|
+values in FORTRAN. Under \cmd{j73-32}, the input \cmd{0.1} gives:
+\program{io/reals}
+\session{io/reals}
+
+If \code|INPUT| follows free-format input in the same record, it skips the
+rest of that record.
+
+\section{Arguments and the end of a program}\label{sec-io-end}
+
+\code|ARGCNT| is the number of the arguments of the program, and
+\code|GETARG(N : TEXT, LENGTH)| stores argument \code|N|, counted from 1,
+as \code|INPUT| stores a record; \code|LENGTH| is $-1$ if there is no such
+argument. Section~\ref{sec-cli-args} shows both.
+\explains{ARGCNT,GETARG}
+
+When the program ends, however it ends, every open file is shut, and an
+unfinished current record is written as it is. The exit status is that of
+Section~\ref{sec-cli-status}.
+
+\section{Random numbers and time}\label{sec-io-random}
+
+The standard provides neither random numbers nor a clock. \code|J73IO|
+offers both:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}}
+\toprule
+Procedure & Effect \\
+\midrule
+\code|RANDOM| & the next number of the generator, of type \code|F|,
+  greater than 0 and less than 1 \\
+\code|RANINT(LOW, HIGH)| & the next number of the generator as an integer
+  from \code|LOW| to \code|HIGH| \\
+\code|RANSET(VALUE)| & restarts the generator; every integer is a valid
+  seed \\
+\code|ELAPSE| & the seconds since the program started, of type \code|F| \\
+\code|GETDAT( : TEXT)| & the local date as eight digits, as
+  \code|'19840630'| \\
+\code|GETTIM( : TEXT)| & the local time of day as six digits, as
+  \code|'140509'| \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{RANDOM,RANINT,RANSET,ELAPSE,GETDAT,GETTIM}
+
+The generator is the multiplicative congruential generator
+$s_{k+1} = 16807 \cdot s_k \bmod (2^{31}-1)$ of Lewis, Goodman and Miller
+(1969), which Park and Miller proposed in 1988 as a ``minimal standard''.
+\code|RANDOM| and \code|RANINT| share its state and advance it by one step
+per call. The state is 123457 when the program starts, so every run gives
+the same numbers unless the program calls \code|RANSET|:
+\program{io/dice}
+\outputof{io/dice}
+
+\code|RANSET(VALUE)| sets the state to $1 + (\mathit{VALUE} \bmod
+(2^{31}-2))$. \code|RANINT| maps the new state $s$ to
+$\mathit{LOW} + \lfloor (s-1) \cdot N / (2^{31}-2) \rfloor$, with $N$ the
+number of values from \code|LOW| to \code|HIGH|; over the range 1 to
+$2^{31}-2$, it returns the state itself. That makes the check value of
+Park and Miller visible: from the state 1, the state after 10\,000 steps
+is 1043618065.
+\program{io/minstd}
+\outputof{io/minstd}
+
+\code|RANINT| is the one procedure of \code|J73IO| that stops a program:
+it has no unit whose status could report an empty range.
+\program{io/empty}
+\session{io/empty}
+
+\code|ELAPSE|, \code|GETDAT| and \code|GETTIM| give a different result in
+every run, so this guide shows no output of the following program; it
+writes the date and the time in the form \cmd{2026-12-22 14:16}:
+\program{io/clock}
+
+\section{Mathematical functions}\label{sec-io-math}
+
+The standard allows an implementation to supply \term{machine-specific
+functions}, and names the sine as an example (\std{3.5}). J73-jvm supplies
+the usual mathematical functions in this way. They are not part of
+\code|J73IO|: they are declared in the scope of the system, so a program
+needs no directive for them, and may declare the same names for purposes
+of its own in inner scopes. Unlike the procedures of \code|J73IO|, they accept a
+floating-point argument of any precision:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+Function & Result \\
+\midrule
+\code|SQRT|, \code|SIN|, \code|COS|, \code|TAN|, \code|ARCSIN|,
+  \code|ARCCOS|, \code|ARCTAN|, \code|EXP|, \code|LN|, \code|LOG10| of
+  one floating-point value & of the type of the argument \\
+\code|ARCTAN2(Y, X)| of two values of the same type & of that type \\
+\code|FLOOR(X)|, \code|CEILING(X)| of one floating-point value &
+  \code|S MAXINTSIZE| \\
+\bottomrule
+\end{tabular}
+\end{center}
+\explains{SQRT,SIN,COS,TAN,ARCSIN,ARCCOS,ARCTAN,ARCTAN2,EXP,LN,LOG10,FLOOR,CEILING}
+
+\program{io/math}
+\outputof{io/math}

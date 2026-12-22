@@ -1,0 +1,16 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM SELECT;
+BEGIN
+  ITEM DAY S 15;
+  FOR DAY : 1 BY 3 WHILE DAY <= 7;
+    BEGIN
+    CASE DAY;
+      BEGIN
+      (1:5): PUTA(SYSOUT, 'weekday', 0);
+      (6): PUTA(SYSOUT, 'weekend', 0);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

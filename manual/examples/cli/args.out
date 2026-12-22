@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties args.jov -- alpha beta
+2 arguments
+1: alpha
+2: beta

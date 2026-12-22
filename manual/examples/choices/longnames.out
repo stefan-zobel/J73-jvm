@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties longnames.jov
+longnames.jov:5:8: error: TEMPERATURE'OF'THE'LEFT'ENGINE'B is already declared in this scope as an item (1.3.2)
+$ echo $?
+1

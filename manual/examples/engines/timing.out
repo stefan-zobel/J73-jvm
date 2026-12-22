@@ -1,0 +1,10 @@
+$ java -Dj73.timing=true -jar j73-jvm.jar run --profile mil1750a.properties streams.jov
+one
+two
+three
+j73.timing compile N ms, run N ms
+$ java -Dj73.timing=true -jar j73-jvm.jar run --profile mil1750a.properties --backend interp streams.jov
+j73.timing run N ms
+one
+three
+two

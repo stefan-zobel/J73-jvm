@@ -1,0 +1,3 @@
+$ j73 run --profile mil1750a.properties inputtable.jov
+0
+inputtable.jov:12:5: warning: a component of the formal input table TT is changed; 3.3 does not say whether this is allowed, an output parameter is portable (3.3)

@@ -1,0 +1,10 @@
+$ j73 run --profile mil1750a.properties monitor.jov clamp.jov
+monitor.jov:3:1: warning: compool file 'LIMITS' not found; its define-names are not known (9.1)
+clamp.jov:2:1: warning: compool file 'LIMITS' not found; its define-names are not known (9.1)
+monitor.jov:7:18: error: CLAMP is not declared (2.0)
+clamp.jov:3:23: error: CELSIUS is not declared (2.0)
+clamp.jov:5:14: error: CELSIUS is not declared (2.0)
+clamp.jov:6:14: error: MAXTEMP is not declared (2.0)
+clamp.jov:7:13: error: MAXTEMP is not declared (2.0)
+$ echo $?
+1

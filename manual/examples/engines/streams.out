@@ -1,0 +1,8 @@
+$ j73 run --profile mil1750a.properties streams.jov
+one
+two
+three
+$ j73 run --profile mil1750a.properties --backend interp streams.jov
+one
+three
+two

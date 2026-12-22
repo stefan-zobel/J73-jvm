@@ -10,4 +10,5 @@ mvnw text eol=lf
 *.html linguist-language=Text linguist-documentation
 *.js linguist-language=Text linguist-documentation
 *.css linguist-language=Text linguist-documentation
+*.lua linguist-language=Text linguist-documentation
 scripts/j73 text eol=lf

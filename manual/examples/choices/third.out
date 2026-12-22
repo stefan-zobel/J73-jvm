@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties third.jov
+ 3.333333135E-01 9.999998808E-01  not equal
+$ j73 run --profile j73-32.properties third.jov
+ 3.333333433E-01 1.000000000E+00  equal

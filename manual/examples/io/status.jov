@@ -1,0 +1,45 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM IOSTATE;
+BEGIN
+  ITEM VALUE S 15;
+  SHOW('before any operation', FSTAT(10));
+  OPENIN(10, 'missing.txt');
+  SHOW('OPENIN missing.txt', FSTAT(10));
+  OPENOUT(10, 'log.txt');
+  SHOW('OPENOUT log.txt', FSTAT(10));
+  OPENOUT(10, 'log.txt');
+  SHOW('OPENOUT log.txt again', FSTAT(10));
+  GETI(10 : VALUE);
+  SHOW('GETI', FSTAT(10));
+  PUTI(10, 42, 0);
+  SHOW('PUTI 42, width 0', FSTAT(10));
+  PUTI(10, 42, -1);
+  SHOW('PUTI 42, width -1', FSTAT(10));
+  SHUTOUT(10);
+  SHOW('SHUTOUT', FSTAT(10));
+  PUTI(10, 42, 0);
+  SHOW('PUTI 42, width 0', FSTAT(10));
+  SHUTOUT(SYSOUT);
+  SHOW('SHUTOUT SYSOUT', FSTAT(SYSOUT));
+
+  PROC SHOW(STEP, CODE);
+    BEGIN
+    ITEM STEP C 24;
+    ITEM CODE IOSTAT;
+    PUTA(SYSOUT, STEP, 0);
+    PUTT(SYSOUT, 26);
+    CASE CODE;
+      BEGIN
+      (V(NORM)): PUTA(SYSOUT, 'NORM', 0);
+      (V(EOF)): PUTA(SYSOUT, 'EOF', 0);
+      (V(BUF)): PUTA(SYSOUT, 'BUF', 0);
+      (V(DATA)): PUTA(SYSOUT, 'DATA', 0);
+      (V(NOFILE)): PUTA(SYSOUT, 'NOFILE', 0);
+      (V(NOTOPEN)): PUTA(SYSOUT, 'NOTOPEN', 0);
+      (V(ERROR)): PUTA(SYSOUT, 'ERROR', 0);
+      END
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -1,0 +1,283 @@
+\chapter{How J73-jvm reads the standard}\label{ch-choices}
+
+A standard that is meant for many computers cannot say everything. In
+many places MIL-STD-1589C leaves a decision to the implementation: how a
+value is rounded when no attribute says so, where an item lies in its
+words, what a directive does. In a few places its text admits more than
+one reading. This chapter describes the decisions of J73-jvm that a user
+of the tool can notice. The file \cmd{docs/interpretations.md} lists all
+of them, each with the passages of the standard it rests on, including
+the details of the parser that this chapter leaves out.
+
+\section{One standard}\label{sec-choices-standard}
+
+J73-jvm implements MIL-STD-1589C (1984) and nothing else. Programs
+written for its predecessor MIL-STD-1589B (1980), for the extensions of
+the J73 workbooks, or for the dialects of historical compilers are
+rejected wherever they differ from 1589C. Most changes from 1589B to
+1589C made the language more permissive, but some added constraints. One
+of them forbids a pointer preset with the location of automatic data
+(\std{2.1.6}): the preset is made once, while the data is allocated anew
+in every invocation. 1589B allowed it:
+\program{choices/locpre}
+\session{choices/locpre}
+
+J73-jvm adds no directives and no reserved words to the language. Its
+only built-in additions are the mathematical functions of
+Section~\ref{sec-io-math}, machine-specific subroutines of the kind that
+\std{3.5} permits. Everything else a program needs beyond the standard,
+input and output above all, comes from compools written in J73
+(Chapter~\ref{ch-io}).
+
+\section{Characters and names}\label{sec-choices-chars}
+
+Lower-case letters may be used everywhere and mean the corresponding
+upper-case letters, except in character literals and comments, where
+they are characters of their own (\std{8.1}). The program below names
+the same item as \code|Count| and as \code|COUNT|, and the procedures of
+J73IO in three spellings:
+\example{choices/lower}
+
+Outside character literals and comments, a program may contain only the
+letters, digits and marks of \std{8.1}, and the blank is the only space
+among them. A tab character is therefore not a blank. In the following
+program, a tab stands between \code|=| and \code|1|:
+\session{choices/tabs}
+Lines may end with LF, CR LF or CR, so files from any operating system
+are read alike.
+
+A name is significant in its first 31 characters (\std{8.2.1}). Two
+names that agree in those are the same name, however they continue:
+\program{choices/longnames}
+\session{choices/longnames}
+A single letter is never a name; it can only be a control letter of a
+loop, a formal define parameter, a letter of a type description, or the
+\code|V| of a status constant.
+
+All the reserved words of \std{8.2.2} are reserved, including those that
+the standard marks as reserved for future use, and none of them can be
+a name. Some of them are easy to choose by accident:
+\session{choices/reserved}
+Other words of this kind are \code|FIRST|, \code|LAST|, \code|NEW|,
+\code|FREE|, \code|ZONE| and \code|HANDLER|;
+\bigbook{2}{Program structure and lexical elements} lists them all.
+
+\section{Values}\label{sec-choices-values}
+
+\subsection*{Values known when the program is compiled}
+
+A formula whose value is known at compile time (\std{5.0}) is computed
+exactly and then brought to the range and precision of the target
+machine: an integer is checked against the range of its size, a fixed
+value is kept in the implemented precision, and a floating-point value
+is rounded to the implemented number of mantissa bits. The program
+therefore sees the same value whether it is computed while compiling or
+while running. A real literal counts only its first \code|MAXSIGDIGITS|
+digits; Section~\ref{sec-machines-differ} shows what this means.
+
+\subsection*{Conversions without a rounding attribute}
+
+A type may say how a value that does not fit its precision is adjusted:
+\code|R| rounds and \code|T| truncates. Without either attribute the
+standard leaves the result to the implementation (\std{2.1.1.1}). J73-jvm
+truncates toward minus infinity, as \code|T| does. The program converts
+$-3.3$ and $3.7$ to integers, and then divides $-7$ by $2$:
+\example{choices/trunc}
+The first three values are $-3.3$ converted without an attribute, with
+\code|T| and with \code|R|; the next two are $3.7$ without an attribute
+and with \code|R|.
+
+\begin{pitfall}
+Integer division does not follow the conversions. The standard itself
+defines it to truncate toward zero (\std{5.1.1}), so $-7/2$ is $-3$ and
+\code|-7 MOD 2| is $-1$, while the conversion of $-3.5$ to an integer
+type without an attribute gives $-4$. A program that computes the same
+quantity once by division and once by conversion can get two different
+answers for negative values.
+\end{pitfall}
+
+\subsection*{Floating-point results}
+
+How a floating-point result is approximated is left to the
+implementation (\std{5.1.2}). J73-jvm rounds every result to the nearest
+value of the implemented precision, ties to even, under IEEE~754, and
+truncates it toward minus infinity under the floating-point format of
+MIL-STD-1750A, as that standard requires of its hardware. The difference
+shows in the last bit:
+\program{choices/third}
+\session{choices/third}
+Under \cmd{mil1750a} both the quotient and the product are truncated, so
+$3 \cdot (1/3)$ falls one unit short of $1$. Under \cmd{j73-32} the
+rounding errors of the two operations cancel. Comparing floating-point
+values for equality is unwise on any machine; on a 1750A it fails even
+in cases that happen to work elsewhere.
+
+\subsection*{Order of evaluation}
+
+The standard does not fix the order in which the operands of a formula
+are evaluated, and it leaves the order of the actual parameters of a call
+unspecified in so many words (\std{3.3}). J73-jvm
+evaluates from left to right. In an assignment it evaluates the formula
+first and then the variables on the left, again from left to right. The
+function \code|TICK| counts its calls:
+\example{choices/order}
+The first call gives 1 and the second 2, so the result is $1 - 10 \cdot
+2$. The two operands of \code|AND| and \code|OR| with one-bit operands
+are evaluated only as far as needed, as \std{5.2} requires. A program
+that depends on the order of other side effects is not portable, even
+though J73-jvm always gives it the same result.
+
+\section{Storage}\label{sec-choices-storage}
+
+\bigbook{4}{Declarations and storage} and \bigbook{7}{Tables and blocks}
+describe the storage model of the language. Where the standard leaves
+the layout open, J73-jvm decides as follows.
+
+\subsection*{Words and items}
+
+Data lives in words of \code|BITSINWORD| bits. Word 0 is never used, so
+that a pointer to it can be \code|NULL|. An item outside a table, and an
+item of a table without packing (\code|N|), starts at bit 0 of a word and
+occupies the bits of its implemented precision: \code|IMPLINTSIZE| and a
+sign bit for an integer, \code|IMPLFIXEDPRECISION| and a sign bit for a
+fixed-point item, the floating-point format for a floating item, and its
+size for a bit or character item. Bit 0 is the most significant bit of
+the word.
+
+The size functions do not show this. \code|BITSIZE| and \code|WORDSIZE|
+give the \emph{logical} size of an item, which follows from its
+declaration alone (\std{6.3.8}). An unsigned item of 16 bits under
+\cmd{mil1750a} has a logical size of 16 bits and one word, but its
+implemented size is \code|IMPLINTSIZE(16)|, which is 31, plus the sign
+bit: it takes two words. \code|NWDSEN| tells the truth, since it counts
+the words of storage of an entry:
+\example{choices/sizes}
+
+\begin{pitfall}
+When the layout of storage matters, as for data at an absolute address
+that hardware or another program also reads, choose item sizes that the
+profile implements directly: under \cmd{mil1750a}, an item \code|U 16|
+needs two words, while \code|U 15| and \code|S 15| need one. Better
+still, describe such words with a specified table (\std{2.1.2.4}), whose
+items occupy exactly the bits of their size at the positions given; the
+windows of Chapter~\ref{ch-bus} are declared so.
+\end{pitfall}
+
+\subsection*{Packing}
+
+A table may pack its items (\std{2.1.2.3}). J73-jvm implements three
+kinds. Without packing (\code|N|), each item takes words of its own. With
+dense packing (\code|D|), items share words: an item shorter than a word
+does not cross a word boundary, and an item of a word or more starts on
+one. Medium packing (\code|M|) is the same as dense packing. A tight
+table (\code|T|, \std{2.1.2.2}) puts several entries into one word if
+they fit. Without \code|!ORDER| the items of a dense entry take the first
+place that the rules allow; with \code|!ORDER| each takes the first such
+place after the item declared before it (\std{9.11}). The program
+declares the same three items in three ways and writes the number of
+words per entry and in all for each table, followed by the bits of one
+dense entry:
+\program{choices/packing}
+\session{choices/packing}
+Under \cmd{mil1750a}, \code|FLAG2| and \code|MODE2| share the first word
+of a dense entry, at bits 0 and 1 to 3, and \code|SPEED2|, a full word,
+starts the second. Under \cmd{j73-32} the 32-bit word holds all three
+items. The tight table puts two entries of 16 bits into each 32-bit word;
+\code|NWDSEN| counts a tight entry as one word. The entries of a table
+with several dimensions are stored with the last index varying fastest,
+in the order in which a preset fills them (\std{2.1.6}).
+
+\subsection*{Overlays and absolute addresses}
+
+An overlay-declaration with an address places data at a fixed location
+(\std{2.6}), which is how J73 programs reach memory-mapped devices.
+J73-jvm reads the address as the value of \code|LOC| of the first word:
+the data begins at the word \emph{address}~/~\code|LOCSINWORD|. The
+address must be a positive multiple of \code|LOCSINWORD|, and the data
+must lie within the address space and must not extend across its middle
+word, where the static data, which grows upward from word 1, meets the
+stack, which grows downward from the top. The data at absolute addresses
+is placed and preset before the program starts.
+
+Two overlays at absolute addresses may share words, as with two views of
+the same device registers. The standard requires the program to state
+the overlap with an interference directive (\std{9.5}); J73-jvm warns if
+it is missing:
+\example{choices/absolute}
+Entry 3 of \code|STATUSWORDS| is the word 40962, which is \code|ALARMS|.
+The directive \code|!INTERFERENCE STATUSWORDS : ALARMS;| after the
+overlay-declarations removes the warning and changes nothing else.
+Neither engine assumes that data at absolute addresses do not overlap.
+
+\section{Subroutines}\label{sec-choices-subroutines}
+
+Parameters are bound as \std{3.3} prescribes: tables and blocks by
+reference, input items by value, output items by value and result. An
+item parameter declared \code|BYREF| whose actual parameter has another
+type, or does not start at bit 0 of a word, is passed through a temporary
+variable, as the standard asks of the compiler.
+
+A subroutine that is invoked while an invocation of it is active must be
+declared \code|REC| (\std{3.1}, \std{3.2}). J73-jvm warns about a
+recursive call in the text of a subroutine without \code|REC|, and stops
+the program when the call happens:
+\program{choices/recur}
+\session{choices/recur}
+With \code|REC| after the name, \code|PROC FACT REC (NN) S 31;|, the
+program writes 120. A program runs as a single task, so a re-entrant
+invocation is always a recursive one, and \code|RENT| does not take the
+place of \code|REC|.
+
+\section{Data without a value}\label{sec-choices-undefined}
+
+Data that has received no value is undefined (\std{2.1}), and a program
+must not use it. J73-jvm does not detect such a use. Its storage starts
+as zero bits, so a program that forgets to set a counter to zero may well
+seem to work:
+\program{choices/undef}
+The interpreter has a \term{fill mode} that exposes such programs: with
+the system property \cmd{-Dj73.fill=ones} it starts all data without a
+preset with one bits, and with \cmd{-Dj73.fill=SEED}, where \cmd{SEED} is
+a number, with pseudo-random words. The total of 4, 5 and 6 then comes
+out wrong. With the directive \code|!INITIALIZE;| at the beginning of the
+program body (\std{9.10}), as in \cmd{zeroed.jov}, the static data
+without presets is set to zero bits, and the program is correct in either
+mode:
+\session{choices/fill}
+
+\begin{implnote}
+The fill mode belongs to the interpreter, the oracle against which the
+test suites check programs. The compiler ignores the property, as the
+last run shows, so a check for undefined data must use \cmd{--backend
+interp}.
+\end{implnote}
+
+\section{Directives}\label{sec-choices-directives}
+
+J73-jvm recognizes the 22 directives of \std{9.0} and no others. It
+checks the constraints of each, but only some of them change what a
+program does; the others describe listings, registers or the linkage of
+a historical compiler and are accepted without an effect:
+
+\begin{center}\small
+\begin{longtable}{@{}>{\raggedright}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}
+\toprule
+Directive & In J73-jvm \\
+\midrule
+\endhead
+\code|!COMPOOL| (\std{9.1}) & Makes the names of a compool available (Chapter~\ref{ch-compools}). \\
+\code|!COPY| (\std{9.2.1}) & Inserts the text of a file (Section~\ref{sec-compools-copy}). \\
+\code|!SKIP|, \code|!BEGIN|, \code|!END| (\std{9.2.2}) & Conditional compilation: a \code|!SKIP| activates the \code|!BEGIN|/\code|!END| pairs that follow it, and the text of an active pair is ignored. \\
+\code|!INITIALIZE| (\std{9.10}) & Sets the static data without presets that follow it to zero bits. \\
+\code|!ORDER| (\std{9.11}) & Allocates the items of an entry or block in the order of their declarations. \\
+\code|!INTERFERENCE| (\std{9.5}) & States that data overlap; suppresses the warning about overlapping absolute overlays. \\
+\code|!LINKAGE| (\std{9.3}), \code|!REDUCIBLE| (\std{9.6}) & Checked for their place and for agreement between declaration and definition; no other effect. \\
+\code|!TRACE| (\std{9.4}) & Checked (the names must be declared before it); writes no trace. \\
+\code|!LISTINV|, \code|!LISTEXP|, \code|!LISTBOTH| (\std{9.7}) & Checked for their place; J73-jvm writes no listing. \\
+\code|!LIST|, \code|!NOLIST|, \code|!EJECT| (\std{9.7}) & Accepted; no effect. \\
+\code|!BASE|, \code|!ISBASE| (\std{9.8}) & Checked (the names must be data names); the JVM has no registers to assign. \\
+\code|!DROP| (\std{9.8}) & Accepted; no effect. \\
+\code|!LEFTRIGHT|, \code|!REARRANGE| (\std{9.9}) & Accepted; no effect. J73-jvm always evaluates from left to right, which both directives permit. \\
+\bottomrule
+\end{longtable}
+\end{center}

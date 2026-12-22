@@ -1,0 +1,5 @@
+$ j73 run --profile mil1750a.properties monitor.jov limits.jov
+warning: not supported by the bytecode compiler: the program contains no definition of the function CLAMP; the program runs with the interpreter
+run-time error at monitor.jov:7:5: the program contains no definition of the function CLAMP (2.5)
+$ echo $?
+70

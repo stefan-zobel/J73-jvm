@@ -1,0 +1,19 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM NOVALUE;
+BEGIN
+  FOR I : 1 BY -1 WHILE I >= -1;
+    BEGIN
+    PUTI(SYSOUT, SIGN(I), 0);
+    ENDREC(SYSOUT);
+    END
+  PROC SIGN(XX) S 15;
+  BEGIN
+    ITEM XX S 15;
+    IF XX > 0;
+      SIGN = 1;
+    IF XX < 0;
+      SIGN = -1;
+  END
+END
+TERM

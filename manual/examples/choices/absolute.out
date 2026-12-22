@@ -1,0 +1,2 @@
+7
+absolute.jov:8:3: warning: the overlays at the absolute addresses of STATUSWORDS and ALARMS overlap; 9.5 requires an !INTERFERENCE directive to state this

@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties bounds.jov
+run-time error at bounds.jov:7:5: the index 11 is outside the bounds 1:10 of SQUARES (6.1) [constraint 6.1/C7]
+$ echo $?
+70

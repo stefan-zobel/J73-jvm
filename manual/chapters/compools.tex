@@ -1,0 +1,133 @@
+\chapter{Compools}\label{ch-compools}
+
+A \term{compool} is a module that holds declarations shared by other
+modules: constants, types, data, and the headings of procedures that are
+defined elsewhere (\std{1.2.1}). A module imports names from a compool
+with a compool-directive (\std{9.1}). \bigbook{11}{Modules and compools}
+explains compools, procedure modules and the forms of the directive. This
+chapter describes how J73-jvm finds the files of a program that consists
+of several modules, and the two compools it supplies.
+
+\section{A program of three modules}\label{sec-compools-example}
+
+The compool \code|LIMITS| declares a constant, a type, a table and the
+heading of a function:
+\program{compools/limits}
+The procedure module in \cmd{clamp.jov} imports the compool and defines
+the function:
+\program{compools/clamp}
+The main program imports the compool too, and calls the function for
+every entry of the table:
+\program{compools/monitor}
+The main program comes first on the command line, followed by the files it
+needs:
+\session{compools/run}
+\cmd{compile} takes the same files, and the jar it writes holds the whole
+program:
+\session{compools/compile}
+
+\section{How J73-jvm finds a file}\label{sec-compools-find}
+
+Only the first file on the command line is analyzed as the module to
+check, run or compile. Every other file plays a part in one of two ways:
+\begin{itemize}
+\item It is read when a compool-directive or a copy-directive names it.
+  The name of the directive is compared with the file names: first
+  exactly, then without regard to case, then with the extension of the
+  file left out and without regard to case. So \code|!COMPOOL ('LIMITS');|
+  reads \cmd{limits.jov}, as do \code|!COMPOOL ('limits.jov');| and
+  \code|!COMPOOL ('LIMITS.JOV');|. A name that matches no file is looked up
+  among the compools that J73-jvm supplies
+  (Section~\ref{sec-compools-supplied}).
+\item It is linked with the program if no directive names it and it holds
+  procedure modules, as \cmd{clamp.jov} above. Linking is the binding of
+  the \code|REF| declarations of the program to the \code|DEF| declarations
+  of other modules (\std{9.0}).
+\end{itemize}
+The files are named on the command line by their paths, but compared by
+their file names alone, so the files of a program may lie in different
+directories.
+
+A file that plays neither part is reported, since it is most likely a
+mistake, such as a second main program:
+\session{compools/unused}
+
+\section{Importing some names}\label{sec-compools-select}
+
+A compool-directive with a list of names imports only those names (and
+the names they bring with them), and a name
+in parentheses imports a table or block with all names declared in it.
+The program \cmd{report.jov} needs only the constant:
+\program{compools/report}
+\session{compools/report}
+A name that the compool does not declare is an error, and so is a name of
+the compool that the directive does not import:
+\program{compools/select}
+\session{compools/select}
+
+\section{Copying text}\label{sec-compools-copy}
+
+A copy-directive inserts the text of a file into the module, as if it
+were written in place of the directive (\std{9.2}). J73-jvm finds the file
+by the same rules as the file of a compool. The file \cmd{units.jov}
+holds two declarations:
+\textfile{compools/units.jov}
+\program{compools/water}
+\session{compools/water}
+
+\section{When a module is missing}\label{sec-compools-missing}
+
+A compool that is missing gives a warning at every directive that names
+it, followed by an error for every name the program would have taken from
+it:
+\session{compools/missing}
+
+\begin{implnote}
+A compool-directive without a name imports the names of an ``implicit
+unnamed compool'' (\std{9.1}), whose contents the standard does not
+define. J73-jvm has no such compool.
+\end{implnote}
+
+A procedure module that is missing is not found before the program runs.
+The semantic analysis looks at every module on its own, as the standard
+requires of each module that is submitted (\std{1.1}), so a \code|REF|
+declaration without a definition is no error of the module. The compiler
+declines the program, and the interpreter stops it when the function is
+first called:
+\session{compools/unlinked}
+
+\section{The supplied compools}\label{sec-compools-supplied}
+
+J73 has no input and output of its own, as \bigbook{1}{Introduction}
+explains; a J73 program uses the routines of the computer it runs on. J73-jvm supplies
+two compools that play this part. They are compools in the sense of the
+standard, written in J73, and a program imports them like any other:
+
+\begin{center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.62\textwidth}}
+\toprule
+Compool & Content \\
+\midrule
+\code|J73IO| & input and output on files and the standard units: record
+  transfer, edited output, free-format input; the arguments of the
+  program, random numbers and time \\
+\code|J73BUS| & the connection of a program to a device written in Java,
+  which reads and writes a window of the program's storage once in every
+  frame; the device can simulate, for example, a MIL-STD-1553B data bus \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\code|!COMPOOL ('J73IO');| and \code|!COMPOOL ('J73IO.jov');| both name the
+first, and no file needs to be given on the command line for it. The
+sources are in \cmd{src/main/resources/org/j73/lib/}. The routines that
+the compools declare are \code|REF| procedures whose definitions belong to
+J73-jvm itself, as the routines of the library that came with a J73
+compiler belonged to that compiler. Chapter~\ref{ch-io} describes
+\code|J73IO|.
+
+\begin{implnote}
+A file of the program is preferred to a supplied compool of the same
+name: given a file \cmd{j73io.jov}, \code|!COMPOOL ('J73IO');| reads that
+file, not the supplied compool.
+\end{implnote}

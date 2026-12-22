@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties empty.jov
+run-time error at empty.jov:5:3: RANINT(6, 1): the range is empty
+$ echo $?
+70

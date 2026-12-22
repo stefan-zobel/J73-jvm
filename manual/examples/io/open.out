@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties open.jov
+cannot open settings.txt
+$ echo $?
+2

@@ -1,0 +1,38 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM FILES;
+BEGIN
+  ITEM LINE C 80;
+  ITEM LEN S 15;
+  ITEM COUNT S 15;
+  OPENOUT(10, 'log.txt');
+  OUTPUT(10, 'first record', 12);
+  PUTA(10, 'second', 0);
+  PUTI(10, 2, 4);
+  ENDREC(10);
+  OUTPUT(10, 'third record', 12);
+  SHUTOUT(10);
+  OPENIN(11, 'log.txt');
+  INPUT(11 : LINE, LEN);
+  WHILE FSTAT(11) = V(NORM);
+    BEGIN
+    PUTI(SYSOUT, LEN, 2);
+    PUTA(SYSOUT, ': ', 2);
+    PUTA(SYSOUT, LINE, LEN);
+    ENDREC(SYSOUT);
+    INPUT(11 : LINE, LEN);
+    END
+  REWIND(11);
+  COUNT = 0;
+  INPUT(11 : LINE, LEN);
+  WHILE FSTAT(11) = V(NORM);
+    BEGIN
+    COUNT = COUNT + 1;
+    INPUT(11 : LINE, LEN);
+    END
+  SHUTIN(11);
+  PUTI(SYSOUT, COUNT, 0);
+  PUTA(SYSOUT, ' records', 0);
+  ENDREC(SYSOUT);
+END
+TERM

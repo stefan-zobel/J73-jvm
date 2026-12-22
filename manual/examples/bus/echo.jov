@@ -1,0 +1,31 @@
+START
+!COMPOOL ('J73IO');
+!COMPOOL ('J73BUS');
+PROGRAM ECHO;
+BEGIN
+  TABLE WIN W 5;
+    BEGIN
+    ITEM FRAMENO U 16 POS(0,0);     "written by the device"
+    ITEM OUT1 S 15 POS(0,1);        "written by the program"
+    ITEM OUT2 S 15 POS(0,2);
+    ITEM IN1 S 15 POS(0,3);         "written by the device"
+    ITEM IN2 S 15 POS(0,4);
+    END
+  ITEM RUNNING B 1 = TRUE;
+  IF BUSOPEN('LOOP', 'FRAMES=4', LOC(WIN), WORDSIZE(WIN)) <> V(NORM);
+    STOP 1;
+  OUT1 = 10;
+  OUT2 = -1;
+  WHILE RUNNING;
+    BEGIN
+    BUSFRAME(: RUNNING);
+    PUTI(SYSOUT, FRAMENO, 2);
+    PUTI(SYSOUT, IN1, 6);
+    PUTI(SYSOUT, IN2, 6);
+    ENDREC(SYSOUT);
+    OUT1 = 2 * IN1;
+    OUT2 = IN2;
+    END
+  BUSSHUT;
+END
+TERM

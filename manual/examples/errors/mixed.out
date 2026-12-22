@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties mixed.jov
+mixed.jov:8:5: error: ';' expected after the condition of the IF statement (4.3), found 'COUNT'
+$ echo $?
+1

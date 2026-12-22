@@ -1,0 +1,10 @@
+before any operation     NOTOPEN
+OPENIN missing.txt       NOFILE
+OPENOUT log.txt          NORM
+OPENOUT log.txt again    ERROR
+GETI                     NOTOPEN
+PUTI 42, width 0         NORM
+PUTI 42, width -1        DATA
+SHUTOUT                  NORM
+PUTI 42, width 0         NOTOPEN
+SHUTOUT SYSOUT           ERROR

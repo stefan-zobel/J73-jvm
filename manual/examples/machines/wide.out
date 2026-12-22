@@ -1,0 +1,4 @@
+$ j73 run --profile wide.properties stops.jov
+profile wide.properties: [BYTESINWORD must be BITSINWORD / BITSINBYTE]
+$ echo $?
+2

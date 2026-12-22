@@ -1,0 +1,7 @@
+$ j73 parse --start FORMULA --tokens --ast formula.txt
+1:1 NAME COUNT
+1:7 PLUS +
+1:9 INTEGER_LITERAL 2
+1:11 STAR *
+1:13 NAME LIMIT
+(Binary operator=PLUS left=(Ref name=COUNT) right=(Binary operator=STAR left=(IntegerLiteral digits="2") right=(Ref name=LIMIT)))

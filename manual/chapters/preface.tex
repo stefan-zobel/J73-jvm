@@ -1,0 +1,35 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+J73-jvm is an implementation of JOVIAL (J73), the language of
+MIL-STD-1589C, on the Java Virtual Machine. It consists of an interpreter
+and a compiler to JVM bytecode, which share a front end and a semantic
+analysis, and of the run-time library that a J73 program needs to talk to
+the world outside it.
+
+This guide describes J73-jvm as a tool. Chapter~\ref{ch-cli} shows how
+it is started and used. Chapter~\ref{ch-machines} describes the target
+machines it models, Chapter~\ref{ch-compools} how it finds the compools
+and modules of a program, and Chapter~\ref{ch-io} the procedures it
+offers for input and output. Chapter~\ref{ch-choices} gives what it does
+where the standard leaves a choice to the implementation,
+Chapter~\ref{ch-errors} its messages, and Chapter~\ref{ch-engines} how
+its interpreter and its compiler relate. Chapter~\ref{ch-bus} connects a
+program to a simulated data bus and to devices written in Java, and
+Appendix~\ref{app-quickref} collects the command line in one place. It does not teach the language. That is the
+subject of the book \emph{JOVIAL (J73) in Modern Terms}, called
+\emph{Modern Terms} below, and of the standard itself, MIL-STD-1589C,
+cited by the number of a section, as in \std{9.1}.
+
+Every program in this guide is a file in \cmd{manual/examples}, and every
+output shown, error messages included, is the recorded output of a run of
+J73-jvm. The tool \cmd{manual/tools/run\_examples.py} runs the examples
+again and reports any output that has changed, and a test of J73-jvm does
+the same with every build, running each program on both the compiler and
+the interpreter. So the guide and the implementation cannot drift apart
+unnoticed.
+
+Two boxes mark special text. A \emph{pitfall} is a mistake that is easy
+to make and that J73-jvm cannot report. An \emph{implementation note}
+states a choice of J73-jvm where the standard leaves the choice open, or a
+difference between the interpreter and the compiler.

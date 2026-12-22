@@ -1,0 +1,205 @@
+% Preamble of the guide: fonts, colors, the listing styles for J73 and for
+% command sessions, and the macros of the text.  Everything here must also
+% be understood by the HTML conversion (pandoc, see html/j73.lua): plain
+% \newcommand macros, listings, tables; no TikZ or other drawing.  The boxes
+% (pitfall, implnote) are tcolorbox environments, which pandoc does not
+% expand; it keeps them as blocks with their name as class, and html/j73.lua
+% gives them their heading.
+
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\usepackage[english]{babel}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+% Pages are not stretched to a common height: with many listings that
+% cannot be broken, a stretched page shows large gaps between paragraphs.
+\raggedbottom
+% Subsections (\subsection*), the headings within a section: in the size of
+% the text, with at least one empty line above them.
+\RedeclareSectionCommand[
+  font=\normalsize\sffamily\bfseries,
+  beforeskip=1.5\baselineskip plus 0.5\baselineskip minus 0.2\baselineskip,
+  afterskip=0.5\baselineskip, afterindent=false]{subsection}
+\RedeclareSectionCommand[tocnumwidth=2.9em]{section}
+
+% Colors.  The palette is muted on purpose: the colors only add to bold
+% (reserved words) and italics (comments), so that a listing reads the same
+% printed in black and white.  html/style.css uses the same values.
+\usepackage{xcolor}
+\definecolor{LinkBlue}{HTML}{1F3F7A}
+\definecolor{J73Keyword}{HTML}{1A3A8C}
+\definecolor{J73Param}{HTML}{1D6B6B}
+\definecolor{J73Comment}{HTML}{56705A}
+\definecolor{J73Background}{HTML}{F5F6F8}
+\definecolor{J73Frame}{HTML}{D3D7DD}
+\definecolor{J73Output}{HTML}{4A4A4A}
+\definecolor{J73OutputRule}{HTML}{B4B8BE}
+\definecolor{J73Prompt}{HTML}{222222}
+\definecolor{PitfallRule}{HTML}{B06A1E}
+\definecolor{PitfallBack}{HTML}{FBF6EF}
+\definecolor{NoteRule}{HTML}{6B7A8F}
+\definecolor{NoteBack}{HTML}{F3F5F8}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{makeidx}
+\makeindex
+\usepackage[colorlinks,linkcolor=LinkBlue,urlcolor=LinkBlue,citecolor=LinkBlue,linktoc=all,bookmarksnumbered,pdfusetitle]{hyperref}
+
+\usepackage{listings}
+% A heading sets the flag @nobreak, which the first paragraph after it
+% clears.  A listing directly after a heading empties \everypar, so the
+% flag would stay set, and the next heading would omit its space above as
+% if it followed the first one directly.  The end of a listing clears it.
+\makeatletter
+\lst@AddToHook{DeInit}{\global\@nobreakfalse}
+\makeatother
+
+% J73 as written in MIL-STD-1589C, with the definition of the book
+% "JOVIAL (J73) in Modern Terms".  Class 1: the reserved words of 1589C
+% 8.2.2 (bold, dark blue).  Class 2: the implementation parameters of 1589C
+% 1.4, the names through which a program sees its target machine (teal);
+% they are the names that org.j73.sema.MachineParameters accepts.
+% html/j73.lua reads both lists from here.  Comments are delimited by " or
+% by %.  The prime is treated as a letter, not as a string delimiter: it
+% also occurs inside names (MSG'SIZE, 1589C 8.2.1).
+\lstdefinelanguage{J73}{
+  sensitive=false,
+  morekeywords=[1]{ABORT,ABS,AND,BEGIN,BIT,BITSIZE,BLOCK,BY,BYREF,BYRES,BYTE,
+    BYTESIZE,BYVAL,CASE,COMPOOL,CONDITION,CONSTANT,DEF,DEFAULT,DEFINE,ELSE,
+    ENCAPSULATION,END,EQV,EXIT,EXPORTS,FALLTHRU,FALSE,FIRST,FOR,FREE,GOTO,
+    HANDLER,IF,IN,INLINE,INSTANCE,INTERRUPT,ITEM,LABEL,LAST,LBOUND,LIKE,LOC,
+    MOD,NENT,NEW,NEXT,NOT,NULL,NWDSEN,OR,OVERLAY,PARALLEL,POS,PROC,PROGRAM,
+    PROTECTED,READONLY,REC,REF,REGISTER,RENT,REP,RETURN,SGN,SHIFTL,SHIFTR,
+    SIGNAL,START,STATIC,STATUS,STOP,TABLE,TERM,THEN,TO,TRUE,TYPE,UBOUND,
+    UPDATE,WHILE,WITH,WORDSIZE,WRITEONLY,XOR,ZONE},
+  morekeywords=[2]{BITSINBYTE,BITSINPOINTER,BITSINWORD,BYTEPOS,BYTESINWORD,
+    FIXEDPRECISION,FLOATPRECISION,FLOATRADIX,FLOATRELPRECISION,
+    FLOATUNDERFLOW,IMPLFIXEDPRECISION,IMPLFLOATPRECISION,IMPLINTSIZE,
+    INTPRECISION,LOCSINWORD,MAXBITS,MAXBYTES,MAXFIXED,MAXFIXEDPRECISION,
+    MAXFLOAT,MAXFLOATPRECISION,MAXINT,MAXINTSIZE,MAXSIGDIGITS,MAXSTOP,
+    MAXTABLESIZE,MINFIXED,MINFLOAT,MINFRACTION,MININT,MINRELPRECISION,
+    MINSCALE,MINSIZE,MINSTOP},
+  morecomment=[s]{"}{"},
+  morecomment=[s]{\%}{\%},
+  alsoletter={\$'},
+}
+\lstset{
+  language=J73,
+  basicstyle=\ttfamily\small,
+  keywordstyle=[1]{\bfseries\color{J73Keyword}},
+  keywordstyle=[2]{\color{J73Param}},
+  commentstyle=\itshape\color{J73Comment},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{J73Frame},
+  backgroundcolor=\color{J73Background},
+  framesep=0.5em,
+  xleftmargin=1.5em,
+  xrightmargin=0.5em,
+  framexleftmargin=0.3em,
+  aboveskip=0.8\baselineskip,
+  belowskip=0.6\baselineskip,
+}
+% The output of a program.
+\lstdefinestyle{output}{
+  language={},
+  basicstyle=\ttfamily\small\color{J73Output},
+  backgroundcolor={},
+  frame=leftline,
+  framerule=1.5pt,
+  rulecolor=\color{J73OutputRule},
+  xleftmargin=1.5em,
+  framexleftmargin=0.6em,
+  aboveskip=0.3\baselineskip,
+}
+% A command session: the command lines, which begin with "$ ", in bold,
+% and what the commands write.
+\lstdefinestyle{session}{
+  language={},
+  basicstyle=\ttfamily\small\color{J73Output},
+  moredelim=[l][\bfseries\color{J73Prompt}]{\$\ },
+  backgroundcolor={},
+  frame=leftline,
+  framerule=1.5pt,
+  rulecolor=\color{J73OutputRule},
+  xleftmargin=1.5em,
+  framexleftmargin=0.6em,
+  breakindent=2em,
+  aboveskip=0.6\baselineskip,
+}
+% Other text in a fixed-width font, such as a profile.
+\lstdefinestyle{plain}{
+  language={},
+  basicstyle=\ttfamily\small,
+  morecomment=[l]{\#},
+  commentstyle=\itshape\color{J73Comment},
+}
+
+% \example{cli/hello}: the program manual/examples/cli/hello.jov (its
+% excerpt, see tools/run_examples.py) followed by its recorded output.
+% \program{...}: the program only.  \outputof{...}: the output only.
+% \session{cli/hello}: the recorded session cli/hello.out, with its command
+% lines.  \textfile{machines/board.properties}: another file of the
+% examples.
+\lstdefinestyle{java}{
+  language=Java,
+  keywordstyle=[1]{\bfseries\color{J73Keyword}},
+  commentstyle=\itshape\color{J73Comment},
+  alsoletter={},
+}
+
+\newcommand{\program}[1]{\lstinputlisting[language=J73]{build/listings/#1.jov}}
+\newcommand{\javafile}[1]{\lstinputlisting[style=java,language=Java]{examples/#1}}
+\newcommand{\outputof}[1]{\lstinputlisting[style=output]{examples/#1.out}}
+\newcommand{\example}[1]{\program{#1}\outputof{#1}}
+\newcommand{\session}[1]{\lstinputlisting[style=session]{examples/#1.out}}
+\newcommand{\textfile}[1]{\lstinputlisting[style=plain]{examples/#1}}
+% Page breaks around listings and headings (only for the PDF; the HTML
+% version does not read the file).
+\InputIfFileExists{pagebreaks.tex}{}{}
+
+% Inline J73: \code|ITEM X S 15;|.  Inline file names, commands and
+% options: \cmd{--profile}.
+\newcommand{\code}{\lstinline}
+\newcommand{\cmd}[1]{\texttt{#1}}
+
+% \term{profile}: a term introduced here (italic, in the index).
+% \std{9.1}: a reference to a section of MIL-STD-1589C.
+% \bigbook{11}{Modules and compools}: a reference to a chapter of the book
+% "JOVIAL (J73) in Modern Terms"; tools/run_examples.py checks number and
+% title against the book.
+\newcommand{\term}[1]{\emph{#1}\index{#1}}
+\newcommand{\std}[1]{\mbox{1589C~#1}}
+\newcommand{\bigbook}[2]{\emph{Modern Terms}, Chapter~#1 (#2)}
+% \explains{PUTA,ENDREC}: marks the place that explains these names of
+% J73IO or of the mathematical functions; it prints nothing.
+% tools/run_examples.py checks that every program shown uses only names
+% explained before it.
+\newcommand{\explains}[1]{\ignorespaces}
+
+% Boxes: a pitfall, and a note on a choice of J73-jvm (where the standard
+% leaves the choice to the implementation, or where the two back ends
+% differ).  A thin rule on the left and a light background; the heading in
+% bold.
+\usepackage[breakable,skins]{tcolorbox}
+\newtcolorbox{pitfall}{breakable,enhanced jigsaw,
+  colback=PitfallBack,colframe=PitfallRule,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+  left=0.8em,right=0.8em,top=0.5em,bottom=0.5em,fontupper=\small,
+  before upper={\textbf{Pitfall.}\ }}
+\newtcolorbox{implnote}{breakable,enhanced jigsaw,
+  colback=NoteBack,colframe=NoteRule,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+  left=0.8em,right=0.8em,top=0.5em,bottom=0.5em,fontupper=\small,
+  before upper={\textbf{Implementation note.}\ }}
+
+% Room for three-digit page numbers in the table of contents
+\DeclareTOCStyleEntries[pagenumberwidth=2.2em]{tocline}{chapter,section}

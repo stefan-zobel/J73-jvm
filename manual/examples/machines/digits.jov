@@ -1,0 +1,14 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM DIGITS;
+BEGIN
+  " 32767/32768, written with all its 15 decimal digits "
+  CONSTANT ITEM VMAX A 4,27 = 0.999969482421875;
+  " the same value, rounded to 12 digits and stored rounded "
+  CONSTANT ITEM VMAXR A,R 4,27 = 0.999969482422;
+  PUTF(SYSOUT, (* F MAXFLOATPRECISION *)(VMAX), 0, 15);
+  ENDREC(SYSOUT);
+  PUTF(SYSOUT, (* F MAXFLOATPRECISION *)(VMAXR), 0, 15);
+  ENDREC(SYSOUT);
+END
+TERM

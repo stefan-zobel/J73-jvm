@@ -1,0 +1,11 @@
+start
+!compool ('J73IO');
+program lower;
+begin
+  item Count s 15 = 3;
+  puta(sysout, 'Count is', 0);
+  putx(SYSOUT, 1);
+  puti(SysOut, COUNT, 0);
+  endrec(sysout);
+end
+term

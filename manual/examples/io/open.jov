@@ -1,0 +1,22 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM SETTINGS;
+BEGIN
+  ITEM LINE C 80;
+  ITEM LEN S 15;
+  OPENIN(10, 'settings.txt');
+  IF FSTAT(10) <> V(NORM);
+    BEGIN
+    PUTA(SYSERR, 'cannot open settings.txt', 0);
+    ENDREC(SYSERR);
+    STOP 2;
+    END
+  INPUT(10 : LINE, LEN);
+  WHILE FSTAT(10) = V(NORM);
+    BEGIN
+    OUTPUT(SYSOUT, LINE, LEN);
+    INPUT(10 : LINE, LEN);
+    END
+  SHUTIN(10);
+END
+TERM

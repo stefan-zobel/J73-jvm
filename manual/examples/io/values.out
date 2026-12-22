@@ -1,0 +1,8 @@
+$ j73 run --profile mil1750a.properties values.jov
+12
+-7
+3
+not an integer
+99
+not an integer
+5

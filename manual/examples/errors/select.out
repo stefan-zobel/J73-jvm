@@ -1,0 +1,6 @@
+$ j73 run --profile mil1750a.properties select.jov
+weekday
+weekday
+run-time error at select.jov:8:5: the case selector has the value 7, which no case index represents, and there is no default option (4.4) [constraint 4.4/C2]
+$ echo $?
+70

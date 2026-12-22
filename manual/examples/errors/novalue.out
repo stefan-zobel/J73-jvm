@@ -1,0 +1,5 @@
+$ j73 run --profile mil1750a.properties novalue.jov
+1
+run-time error at novalue.jov:7:5: the function SIGN returns without a value assigned to its name (3.2) [constraint 3.2/C7]
+$ echo $?
+70

@@ -1,0 +1,103 @@
+START
+!COMPOOL ('J73IO');
+!COMPOOL ('J73BUS');
+PROGRAM CONTROL;
+BEGIN
+  " begin excerpt "
+  TABLE HEADER W 4;
+    BEGIN
+    ITEM FRAMENO U 16 POS(0,0);
+    ITEM BLOCKS U 16 POS(0,1);
+    ITEM BUSTIME U 16 POS(0,2);
+    ITEM ERRORS U 16 POS(0,3);
+    END
+  TABLE MESSAGE (1:2) W 38;
+    BEGIN
+    ITEM ADDRESS U 5 POS(0,0);
+    ITEM TRANSMIT B 1 POS(5,0);
+    ITEM SUBADDRESS U 5 POS(6,0);
+    ITEM COUNT U 5 POS(11,0);
+    ITEM NOANSWER B 1 POS(1,3);
+    ITEM VALVEWORD A 0,15 POS(0,6);
+    ITEM LEVELWORD A 3,12 POS(0,6);
+    END
+  OVERLAY HEADER, MESSAGE;
+  CONSTANT ITEM GAINP F = 1.5;        "proportional gain"
+  CONSTANT ITEM GAINI F = 0.08;       "integral gain per second"
+  CONSTANT ITEM VMAX F = 0.9999;      "A 0,15 cannot hold 1"
+  ITEM SETPOINT F = 1.0;
+  ITEM LEVEL F = 0.5;
+  ITEM INTEGRAL F = 0.0;
+  ITEM VALVE F = 0.0;
+  ITEM ERR F;
+  ITEM RUNNING B 1;
+  " end excerpt "
+  IF BUSOPEN('TANK', 'FAULT=1,NORESP,101,110', LOC(HEADER),
+             WORDSIZE(HEADER) + WORDSIZE(MESSAGE)) <> V(NORM);
+    STOP 1;
+  BLOCKS = 2;
+  ADDRESS(1) = 2; TRANSMIT(1) = FALSE; SUBADDRESS(1) = 1; COUNT(1) = 1;
+  ADDRESS(2) = 1; TRANSMIT(2) = TRUE; SUBADDRESS(2) = 1; COUNT(2) = 1;
+  PUTA(SYSOUT, 'frame  set  level  valve', 0);
+  ENDREC(SYSOUT);
+  " begin excerpt "
+  FOR K : 1 BY 1 WHILE K <= 150;
+    BEGIN
+    IF K = 61;
+      SETPOINT = 2.0;
+    ERR = SETPOINT - LEVEL;
+    VALVE = GAINP * ERR + INTEGRAL;
+    IF VALVE > VMAX;
+      VALVE = VMAX;
+    ELSE IF VALVE < 0.0;
+      VALVE = 0.0;
+    ELSE
+      INTEGRAL = INTEGRAL + GAINI * ERR;  "only while the valve is not at a limit"
+    VALVEWORD(1) = (* A 0,15 *)(VALVE);
+    BUSFRAME(: RUNNING);
+    IF NOT NOANSWER(2);
+      LEVEL = (* F *)(LEVELWORD(2));
+    IF K MOD 5 = 0;
+      SHOW(K, NOANSWER(2));
+    END
+  " end excerpt "
+  BUSSHUT;
+  PROC SHOW(FRAME, STALE);
+  BEGIN
+    ITEM FRAME S 15;
+    ITEM STALE B 1;
+    ITEM MARK C 1;
+    ITEM HERE S 15;
+    ITEM TARGET S 15;
+    PUTI(SYSOUT, FRAME, 5);
+    PUTF(SYSOUT, SETPOINT, 5, 1);
+    PUTF(SYSOUT, LEVEL, 7, 3);
+    PUTF(SYSOUT, VALVE, 7, 3);
+    MARK = '*';
+    IF STALE;
+      MARK = '?';
+    HERE = 30 + (* S 15 *)(LEVEL * 10.0 + 0.5);
+    TARGET = 30 + (* S 15 *)(SETPOINT * 10.0 + 0.5);
+    IF HERE < TARGET;
+      BEGIN
+      PUTT(SYSOUT, HERE);
+      PUTA(SYSOUT, MARK, 0);
+      PUTT(SYSOUT, TARGET);
+      PUTA(SYSOUT, '|', 0);
+      END
+    ELSE IF HERE > TARGET;
+      BEGIN
+      PUTT(SYSOUT, TARGET);
+      PUTA(SYSOUT, '|', 0);
+      PUTT(SYSOUT, HERE);
+      PUTA(SYSOUT, MARK, 0);
+      END
+    ELSE
+      BEGIN
+      PUTT(SYSOUT, HERE);
+      PUTA(SYSOUT, MARK, 0);
+      END
+    ENDREC(SYSOUT);
+  END
+END
+TERM

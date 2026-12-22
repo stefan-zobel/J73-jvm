@@ -1,0 +1,2 @@
+$ j73 run --profile mil1750a.properties monitor.jov limits.jov clamp.jov
+   20   85  120   99  120

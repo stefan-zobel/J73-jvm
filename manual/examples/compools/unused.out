@@ -1,0 +1,3 @@
+$ j73 run --profile mil1750a.properties monitor.jov report.jov limits.jov clamp.jov
+report.jov: warning: this file is not used: only the first file is analyzed; the others are read when a compool-directive or copy-directive names them, or linked when they hold procedure modules
+   20   85  120   99  120

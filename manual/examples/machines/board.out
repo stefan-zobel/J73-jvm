@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties stops.jov
+exit status from 0 to 32767
+$ j73 run --profile board.properties stops.jov
+exit status from 0 to 255

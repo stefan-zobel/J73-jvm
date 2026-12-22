@@ -1,0 +1,9 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM PARTIAL;
+BEGIN
+  PUTA(SYSOUT, 'complete', 0);
+  ENDREC(SYSOUT);
+  PUTA(SYSOUT, 'unfinished', 0);
+END
+TERM

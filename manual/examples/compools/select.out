@@ -1,0 +1,5 @@
+$ j73 run --profile mil1750a.properties select.jov limits.jov clamp.jov
+select.jov:3:28: error: MINTEMP is not declared in the compool LIMITS (9.1)
+select.jov:6:16: error: CLAMP is not declared (2.0)
+$ echo $?
+1

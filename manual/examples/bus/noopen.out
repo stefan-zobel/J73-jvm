@@ -1,0 +1,4 @@
+$ j73 run --profile mil1750a.properties noopen.jov
+run-time error at noopen.jov:7:3: BUSFRAME: no device is open
+$ echo $?
+70

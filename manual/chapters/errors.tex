@@ -1,0 +1,211 @@
+\chapter{Errors and warnings}\label{ch-errors}
+
+J73-jvm reports what is wrong with a program at two times. Before the
+program runs, the front end and the semantic analysis check it against
+the syntax and the constraints of the standard; a program with an error
+does not run. While it runs, the engines check the constraints that
+depend on values, such as the bounds of a table, and stop the program
+when one is violated. This chapter shows the messages of both kinds, the
+warnings, and the other ways in which a program can end.
+
+\section{The form of a message}\label{sec-errors-form}
+
+A message about a place in a program has the form
+\begin{lstlisting}[style=plain]
+FILE:LINE:COLUMN: SEVERITY: TEXT
+\end{lstlisting}
+as Section~\ref{sec-cli-messages} introduced it. The severity is
+\cmd{error} or \cmd{warning}. Lines and columns count from 1; a column
+counts characters, and a tab, which a program may contain only in
+literals and comments, counts as one. The text of most messages ends with
+the sections of the standard that the message rests on, in parentheses,
+so that the rule can be looked up in MIL-STD-1589C or in \emph{Modern
+Terms}. A message about the program as a whole, such as the warnings of
+the compiler, has no place.
+
+J73-jvm does not stop at the first error. It reports every error it
+finds, so that one run shows what to correct:
+\program{errors/several}
+\session{errors/several}
+After a syntax error the parser skips to a point where it can continue,
+and reports what follows only as far as it can make sense of it. A
+semantic error is reported only if the syntax is correct, since the
+analysis needs the whole tree of the program. The program below has both
+an undeclared name and a missing semicolon, and only the second is
+reported:
+\program{errors/mixed}
+\session{errors/mixed}
+
+\section{Errors before the program runs}\label{sec-errors-static}
+
+The errors of the front end are the errors of the syntax of Section~8 of
+the standard and of its equations: a missing symbol, a reserved word used
+as a name, a character that is no J73 symbol. The examples of
+Sections~\ref{sec-cli-messages} and \ref{sec-choices-chars} show them.
+
+The errors of the semantic analysis concern the meaning of a program: a
+name that is not declared, a type that does not fit, a call with the
+wrong number of parameters, as above, and every other constraint of the
+standard that can be checked without running the program.
+\cmd{docs/constraints.tsv} lists the constraint sentences of the standard
+and how J73-jvm checks each, 294 in all; 222 of them are checked by the
+semantic analysis and 20 while scanning and parsing.
+
+Define-calls are expanded while the text is read, so an error in a call
+is reported at the call:
+\program{errors/macro}
+\session{errors/macro}
+
+\section{Warnings}\label{sec-errors-warnings}
+
+A warning marks something that the standard allows but that is probably
+not meant, or that the standard asks the implementation to report. A
+program with warnings and no errors runs. J73-jvm gives the following
+warnings.
+
+\subsection*{The control variable of a loop is changed}
+
+The standard asks for a warning when a statement in a loop assigns to the
+control variable of the loop (\std{4.2}). The program below skips from 2
+to 5 by assigning 4, after which the loop adds its increment:
+\program{errors/control}
+\session{errors/control}
+
+\begin{implnote}
+\cmd{j73 run} writes the warnings of the analysis when the run has ended.
+With the compiler, which writes the output of the program while it runs,
+they therefore come after that output; with the interpreter, which writes
+the output at the end (Section~\ref{sec-engines-differ}), they come
+before it. Errors cannot come late, since a program with an error does
+not run. \cmd{j73 check} reports the warnings without running the
+program.
+\end{implnote}
+
+\subsection*{A recursive call of a subroutine without REC}
+
+A call of a subroutine within its own body is a recursive invocation,
+which the standard allows only if the subroutine is declared \code|REC|
+(\std{3.1}, \std{3.2}). The rule restricts what a program does, not what
+it contains, so J73-jvm warns and stops the program only if the call
+happens; Section~\ref{sec-choices-subroutines} shows both.
+
+\subsection*{Overlapping overlays at absolute addresses}
+
+Overlays at absolute addresses that share words must be stated with an
+interference directive (\std{9.5}); without one J73-jvm warns, as
+Section~\ref{sec-choices-storage} shows.
+
+\subsection*{A component of an input table is changed}
+
+A formal input parameter must not be changed (\std{3.3}). For the
+entries and items of an input table the standard does not say whether
+the rule applies, since the components of a formal parameter are not
+formal parameters themselves. J73-jvm accepts the assignment and warns,
+since only an output parameter is sure to work with every compiler. A
+table is bound by reference, so the caller sees the change:
+\program{errors/inputtable}
+\session{errors/inputtable}
+
+\subsection*{A compool that is not there}
+
+A compool-directive whose file J73-jvm cannot find is reported with a
+warning, not an error, because the names a program uses from the compool
+are reported as undeclared if they are needed:
+\program{errors/nocompool}
+\session{errors/nocompool}
+A compool-directive without a file name designates the implicit unnamed
+compool of \std{9.1}, whose contents the standard does not define.
+J73-jvm has none and warns:
+\program{errors/unnamed}
+\session{errors/unnamed}
+A file on the command line that no directive names and that holds no
+procedure module gets a warning too, as
+Section~\ref{sec-compools-missing} shows.
+
+\subsection*{Warnings of the compiler}
+
+The bytecode compiler adds two warnings of its own, about the program as
+a whole. The first says that it cannot translate the program, which then
+runs with the interpreter (Section~\ref{sec-cli-args}). The second says
+that a subroutine has become a method so large that the JVM will not
+compile it to machine code. The program \cmd{huge.jov} has a procedure of
+300 assignments of the form
+\program{errors/huge}
+\session{errors/huge}
+The program gives the right result, only more slowly than it could;
+Section~\ref{sec-engines-limits} explains the limit.
+
+\section{Errors while the program runs}\label{sec-errors-runtime}
+
+A program that violates a constraint of the standard while it runs is
+stopped with a message on standard error and the exit status 70. The
+message names the place, the violated rule with its section, and the
+constraint, as \cmd{[constraint 5.1.1/C4]}:
+\program{errors/divide}
+\session{errors/divide}
+The integer result of an operation must fit the size of its type
+(\std{5.1.1}). J73-jvm checks every result, also one that is used only
+as an operand: with \code|PRODUCT| of type \code|S 15| and the value
+100, \code|(PRODUCT * 1000) / 1000| stops the program, although the
+final value would fit. Here the product of the first eight numbers is too
+large:
+\program{errors/overflow}
+\session{errors/overflow}
+A \code|NULL| pointer cannot be dereferenced (\std{6.1}):
+\program{errors/nullptr}
+\session{errors/nullptr}
+A case statement without a default option must find its selector among
+its case indexes (\std{4.4}):
+\program{errors/select}
+\session{errors/select}
+A function must assign a value to its name before it returns
+(\std{3.2}):
+\program{errors/novalue}
+\session{errors/novalue}
+
+The output written before the error is kept, and the error message comes
+after it. Where a formula is known at compile time as a whole, the
+semantic analysis checks it instead, and \code|5 / 0| is an error that
+keeps the program from running. \code|TOTAL / 0| is checked when it is
+evaluated.
+
+\subsection*{The constraints checked at run time}
+
+The following table lists every constraint that J73-jvm checks while the
+program runs, by the identifier that its messages give. The identifier
+counts the constraints of a section of the standard in their order, so
+\cmd{6.1/C7} is the seventh constraint sentence of \std{6.1}.
+
+{\small\input{build/listings/errors/runtime.tex}}
+
+\subsection*{Errors without a constraint}
+
+Some run-time errors break no constraint of the standard but a limit of
+the implementation or a rule of a library procedure. Their messages have
+no constraint identifier:
+\begin{itemize}
+\item The storage is full: the static data or the stack of the program
+  needs more words than the address space of the profile offers, or a
+  recursion nests too deeply.
+\item A mathematical function gets an argument outside its domain, as
+  \code|LN| of a value that is not positive:
+\end{itemize}
+\program{errors/domain}
+\session{errors/domain}
+\begin{itemize}
+\item A procedure of J73IO or J73BUS is used against its rules, as
+  \code|RANINT| with an empty range (Section~\ref{sec-io-random}) or
+  \code|BUSFRAME| without an open device (Section~\ref{sec-bus-j73bus}).
+\end{itemize}
+
+\section{How a program ends}\label{sec-errors-end}
+
+The exit status of a run tells how the program ended
+(Section~\ref{sec-cli-status} and Appendix~\ref{app-quickref} list all
+of them). A \code|STOP| statement ends the program with the value of its
+formula, 0 without one (\std{4.9}). An \code|ABORT| statement
+(\std{4.10}) passes control to the abort phrase of the most recent call
+that has one; if no active call has an abort phrase, J73-jvm ends the
+program with a message and the exit status 1:
+\program{errors/abort}
+\session{errors/abort}

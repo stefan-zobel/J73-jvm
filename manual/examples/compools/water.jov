@@ -1,0 +1,10 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM WATER;
+BEGIN
+  !COPY 'units.jov';
+  PUTI(SYSOUT, BOILING - FREEZING, 0);
+  PUTA(SYSOUT, ' degrees between freezing and boiling', 0);
+  ENDREC(SYSOUT);
+END
+TERM

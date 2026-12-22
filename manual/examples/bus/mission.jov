@@ -1,0 +1,66 @@
+START
+!COMPOOL ('J73IO');
+!COMPOOL ('J73BUS');
+PROGRAM MISSION;
+BEGIN
+  " begin excerpt "
+  TABLE HEADER W 4;
+    BEGIN
+    ITEM FRAMENO U 16 POS(0,0);     "frame number"
+    ITEM BLOCKS U 16 POS(0,1);      "number of blocks to send"
+    ITEM BUSTIME U 16 POS(0,2);     "microseconds of the last frame"
+    ITEM ERRORS U 16 POS(0,3);      "blocks with an error"
+    END
+  TABLE MESSAGE (1:3) W 38;
+    BEGIN
+    ITEM ADDRESS U 5 POS(0,0);      "command word 1"
+    ITEM TRANSMIT B 1 POS(5,0);
+    ITEM SUBADDRESS U 5 POS(6,0);
+    ITEM COUNT U 5 POS(11,0);
+    ITEM ADDRESS2 U 5 POS(0,1);     "command word 2"
+    ITEM TRANSMIT2 B 1 POS(5,1);
+    ITEM SUBADDRESS2 U 5 POS(6,1);
+    ITEM COUNT2 U 5 POS(11,1);
+    ITEM RTTORT B 1 POS(0,2);       "control word"
+    ITEM SENT B 1 POS(0,3);         "block status"
+    ITEM FLAGGED B 1 POS(3,3);
+    ITEM STATUS1 U 16 POS(0,4);     "status words"
+    ITEM DATA1 S 15 POS(0,6);       "data words"
+    ITEM DATA2 S 15 POS(0,7);
+    END
+  OVERLAY HEADER, MESSAGE;
+  " end excerpt "
+  ITEM RUNNING B 1 = TRUE;
+  " begin excerpt "
+  IF BUSOPEN('MIL1553', 'RT=3,4 FRAMES=3 FAULT=4,BUSY,2,2', LOC(HEADER),
+             WORDSIZE(HEADER) + WORDSIZE(MESSAGE)) <> V(NORM);
+    BEGIN
+    PUTA(SYSOUT, 'the bus does not fit this machine', 0);
+    ENDREC(SYSOUT);
+    STOP 1;
+    END
+  BLOCKS = 3;
+  ADDRESS(1) = 3; TRANSMIT(1) = FALSE; SUBADDRESS(1) = 2; COUNT(1) = 2;
+  ADDRESS(2) = 4; TRANSMIT(2) = FALSE; SUBADDRESS(2) = 5; COUNT(2) = 2;
+  ADDRESS2(2) = 3; TRANSMIT2(2) = TRUE; SUBADDRESS2(2) = 2; COUNT2(2) = 2;
+  RTTORT(2) = TRUE;
+  ADDRESS(3) = 4; TRANSMIT(3) = TRUE; SUBADDRESS(3) = 5; COUNT(3) = 2;
+  WHILE RUNNING;
+    BEGIN
+    DATA1(1) = 100 * (FRAMENO + 1);
+    DATA2(1) = -(FRAMENO + 1);
+    BUSFRAME(: RUNNING);
+    PUTI(SYSOUT, FRAMENO, 2);
+    PUTI(SYSOUT, BUSTIME, 5);
+    PUTI(SYSOUT, ERRORS, 3);
+    PUTI(SYSOUT, DATA1(3), 6);
+    PUTI(SYSOUT, DATA2(3), 4);
+    PUTX(SYSOUT, 2);
+    PUTB(SYSOUT, FLAGGED(3), 1, 1);
+    PUTI(SYSOUT, STATUS1(3), 7);
+    ENDREC(SYSOUT);
+    END
+  BUSSHUT;
+  " end excerpt "
+END
+TERM

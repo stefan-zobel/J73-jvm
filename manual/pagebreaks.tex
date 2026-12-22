@@ -1,0 +1,66 @@
+% Page breaks of the PDF, read by preamble.tex; the HTML version does not
+% read this file.
+%
+% A program of up to 15 lines, and a session or an output of up to 12
+% lines, is not broken across pages; a longer one starts only if 5 of its
+% lines fit.  \jneed does nothing directly after a heading (whose own
+% check has made room) and inside boxes.
+\ExplSyntaxOn
+\int_new:N \l__jman_lines_int
+\ior_new:N \g__jman_lines_ior
+\cs_new_protected:Npn \jman_count_lines:n #1
+  {
+    \int_zero:N \l__jman_lines_int
+    \ior_open:Nn \g__jman_lines_ior {#1}
+    \ior_str_map_inline:Nn \g__jman_lines_ior { \int_incr:N \l__jman_lines_int }
+    \ior_close:N \g__jman_lines_ior
+  }
+% \jlines{file}: the number of lines of the file, in \jlinecount.
+\NewDocumentCommand \jlines { m }
+  { \jman_count_lines:n {#1} \cs_set:Npx \jlinecount { \int_use:N \l__jman_lines_int } }
+% \jneedfor{lines}{limit}: room for the whole listing if it has at most
+% limit lines, else for its first five.
+\NewDocumentCommand \jneedfor { m m }
+  {
+    \int_compare:nNnTF { #1 } > { #2 }
+      { \jneed { \dim_eval:n { \baselineskip * 7 } } }
+      { \jneed { \dim_eval:n { \baselineskip * (#1 + 2) } } }
+  }
+\ExplSyntaxOff
+\makeatletter
+% \jneedspace{length}: a page break here if less than length is left on
+% the page.  Unlike \needspace, it adds no breakpoint of its own: under
+% \raggedbottom every break costs nothing, so the penalty of \needspace
+% would win over every later break and leave the rest of the page empty.
+\newcommand{\jneedspace}[1]{%
+  \par\penalty\@M
+  \begingroup
+    \setlength\dimen@{#1}%
+    \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+    \ifdim\dimen@>\dimen@ii
+      \ifdim\dimen@ii>\z@ \vfil \fi
+      \break
+    \fi
+  \endgroup}
+\newcommand{\jneed}[1]{\ifinner\else\if@nobreak\else\jneedspace{#1}\fi\fi}
+% The last lines of a listing from a file are not separated from the line
+% before them, so that a page never begins with only one or two of its lines.
+\newcount\j@widowfrom \j@widowfrom=100000
+\lst@AddToHook{EveryLine}{\ifnum\lst@lineno<\j@widowfrom\else\ifnum\lst@lineno<\numexpr\j@widowfrom+2\relax\vadjust{\nobreak}\fi\fi}
+\lst@AddToHook{DeInit}{\global\j@widowfrom=100000\relax}
+\newcommand{\jwidows}{\global\j@widowfrom=\numexpr\jlinecount-2\relax}
+\makeatother
+\renewcommand{\program}[1]{\jlines{build/listings/#1.jov}\jneedfor{\jlinecount}{15}\jwidows
+  \lstinputlisting[language=J73]{build/listings/#1.jov}}
+\renewcommand{\outputof}[1]{\jlines{examples/#1.out}\jneedfor{\jlinecount}{12}\jwidows
+  \lstinputlisting[style=output]{examples/#1.out}}
+\renewcommand{\session}[1]{\jlines{examples/#1.out}\jneedfor{\jlinecount}{12}\jwidows
+  \lstinputlisting[style=session]{examples/#1.out}}
+% Listings in the text: at least five lines on the page.
+\AddToHook{env/lstlisting/before}{\jneed{5\baselineskip}}
+% Headings: not at the foot of a page.
+\AddToHook{cmd/section/before}{\jneedspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\jneedspace{6\baselineskip}}
+% Boxes: not begun at the foot of a page.
+\AddToHook{env/pitfall/before}{\jneedspace{16\baselineskip}}
+\AddToHook{env/implnote/before}{\jneedspace{6\baselineskip}}

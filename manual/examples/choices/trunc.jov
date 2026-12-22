@@ -1,0 +1,16 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM TRUNC;
+BEGIN
+  ITEM XX F = -3.3;
+  ITEM YY F = 3.7;
+  PUTI(SYSOUT, (* S 15 *)(XX), 4);
+  PUTI(SYSOUT, (* S,T 15 *)(XX), 4);
+  PUTI(SYSOUT, (* S,R 15 *)(XX), 4);
+  PUTI(SYSOUT, (* S 15 *)(YY), 4);
+  PUTI(SYSOUT, (* S,R 15 *)(YY), 4);
+  PUTI(SYSOUT, -7 / 2, 4);
+  PUTI(SYSOUT, -7 MOD 2, 4);
+  ENDREC(SYSOUT);
+END
+TERM

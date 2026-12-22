@@ -1,0 +1,303 @@
+\chapter{The command line}\label{ch-cli}
+
+J73-jvm is used through one command, \cmd{j73}, with four subcommands:
+\cmd{parse} checks the syntax of a module, \cmd{check} also analyzes its
+meaning for a target machine, \cmd{run} runs a program, and
+\cmd{compile} translates a program ahead of time into a jar file or a
+directory of class files. This chapter describes them, their exit
+statuses, and the form of the messages they write.
+
+\section{Building and starting}\label{sec-cli-start}
+
+J73-jvm needs a JDK 25. The scripts \cmd{scripts/env.sh} (for a POSIX
+shell) and \cmd{scripts\textbackslash env.ps1} (for PowerShell) take the
+JDK from the environment variable \cmd{J73\_JDK}, or else from
+\cmd{JAVA\_HOME}, and put it on the path. The command tool is the jar
+\cmd{target/j73-jvm.jar}, which the Maven wrapper builds:
+\begin{lstlisting}[style=plain]
+. scripts/env.sh
+./mvnw -o -q package -DskipTests
+\end{lstlisting}
+The scripts \cmd{scripts/j73} and \cmd{scripts\textbackslash j73.ps1}
+start the tool from the jar. They keep an ahead-of-time cache of the
+classes the tool loads, \cmd{target/j73.aot}, which roughly halves the
+start-up time. The cache is built once after each build of the jar, by a
+training run that takes a few seconds; the environment variable
+\cmd{J73\_AOT=0} turns it off. Without the scripts, the tool is started as
+\cmd{java -jar target/j73-jvm.jar}, which does the same, only slower to
+start.
+
+In this guide, \cmd{j73} stands for either script. The examples run in a
+directory that holds the program and copies of the profiles of
+\cmd{testdata/profiles}, so they name a profile by its file name alone; in
+the directory of the repository, the same option reads
+\cmd{--profile testdata/profiles/mil1750a.properties}.
+
+\section{Running a program}\label{sec-cli-run}
+
+A program is a main program module (\std{1.1}), here one that writes a
+line with the routines of the supplied compool \code|J73IO|:
+\program{cli/hello}
+\code|PUTA| appends text to the line being built for the standard output
+\code|SYSOUT|, and \code|ENDREC| writes that line;
+Section~\ref{sec-cli-io} introduces these and the other procedures that
+the examples use.
+\explains{SYSOUT,PUTA,ENDREC}
+\cmd{j73 run} needs the program and a \term{profile}, the file that
+describes the target machine (Chapter~\ref{ch-machines}):
+\session{cli/hello}
+By default, \cmd{run} compiles the program to a JVM class and runs it.
+With \cmd{--backend interp} the interpreter executes it instead; the
+output is the same:
+\session{cli/interp}
+Chapter~\ref{ch-engines} compares the two engines.
+
+\subsection*{Why every run needs a profile}
+
+J73 was made for embedded computers of many kinds, and MIL-STD-1589C
+leaves much to the computer a program is compiled for: the size of a
+word, the range of the integers, the floating-point format, the number of
+digits of a literal that count, the largest value of a \code|STOP|
+statement, and more. The standard names these values the
+\term{implementation parameters} (\std{1.4}), and a program can use them
+like constants. J73-jvm does not take them from the JVM; it reads them
+from the profile, and models the target machine that the profile
+describes. The same program can therefore give different results on
+different profiles, as it would have on different computers:
+\program{cli/machine}
+\session{cli/machine}
+\code|PUTI| appends an integer to the line, and \code|PUTX| appends
+blanks.
+\explains{PUTI,PUTX}
+Since the results depend on the machine, J73-jvm has no default machine: \cmd{check}, \cmd{run}
+and \cmd{compile} need the option \cmd{--profile}. Only \cmd{parse}
+does without it, since the syntax does not depend on the machine.
+\session{cli/noprofile}
+The supplied profiles are in \cmd{testdata/profiles}: \cmd{mil1750a}
+models a computer with the data formats of MIL-STD-1750A, a standard
+16-bit architecture for embedded computers, and
+\cmd{j73-32} a machine of 32-bit words much like the computers of today.
+Chapter~\ref{ch-machines} describes the profiles, their values, and how to
+write a profile of your own.
+
+\section{Input and output in the examples}\label{sec-cli-io}
+
+J73 has no statements for input and output; a program calls procedures of
+its environment for them. In J73-jvm these are the procedures of the
+compool \code|J73IO|, which a program imports with the directive
+\code|!COMPOOL ('J73IO');| before its heading. Chapter~\ref{ch-io}
+describes all of them in detail. This section introduces every one that an
+example uses before Chapter~\ref{ch-io} explains it, so that the examples
+of all chapters can be read from here on.
+
+A program reads and writes \term{units}, designated by numbers.
+\code|SYSIN| is standard input, \code|SYSOUT| standard output and
+\code|SYSERR| standard error; they are open when the program starts. For
+a file, the program chooses a unit number of its own, such as 10, opens
+the unit with \code|OPENIN| or \code|OPENOUT| and closes it with
+\code|SHUTIN| or \code|SHUTOUT|.
+
+Output is built up in records, the lines of a text file: every unit open
+for output has a \term{current record}, the procedures \code|PUTA|,
+\code|PUTI|, \code|PUTF|, \code|PUTX| and \code|PUTT| append to it, and
+\code|ENDREC| writes it as one line. The last argument of \code|PUTA|,
+\code|PUTI| and \code|PUTF| is the width of a field: 0 means as many
+characters as the value needs, a larger number a field of that many
+characters, with a number at its right end.
+
+No procedure stops the program when an operation fails. Instead, each
+unit has a status, which every operation replaces with its outcome, and
+which the function \code|FSTAT| returns: \code|V(NORM)| if the last
+operation succeeded, \code|V(EOF)| if it found the end of the input, and
+others (Section~\ref{sec-io-units}).
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}}
+\toprule
+Call & Effect \\
+\midrule
+\endhead
+\code|PUTA(UNIT, TEXT, WIDTH)| & appends characters \\
+\code|PUTI(UNIT, VALUE, WIDTH)| & appends an integer in decimal \\
+\code|PUTF(UNIT, VALUE, WIDTH, DIGITS)| & appends a floating-point value
+  with \code|DIGITS| digits after the decimal point \\
+\code|PUTX(UNIT, COUNT)| & appends \code|COUNT| blanks \\
+\code|PUTT(UNIT, COLUMN)| & appends blanks until the next character goes
+  to the column \code|COLUMN|, counted from 1 \\
+\code|ENDREC(UNIT)| & writes the current record and starts a new one \\
+\midrule
+\code|INPUT(UNIT : RECORD, LENGTH)| & reads the next record into the
+  character item \code|RECORD|, filled up with blanks, and its number of
+  characters into \code|LENGTH| \\
+\code|OUTPUT(UNIT, RECORD, LENGTH)| & appends the first \code|LENGTH|
+  characters of \code|RECORD| to the current record and writes it \\
+\code|GETI(UNIT : VALUE)| & reads the next integer of the input into
+  \code|VALUE| \\
+\midrule
+\code|OPENIN(UNIT, NAME)|, \code|OPENOUT(UNIT, NAME)| & open the file
+  \code|NAME| for input or for output \\
+\code|SHUTIN(UNIT)|, \code|SHUTOUT(UNIT)| & close an input or an output
+  unit \\
+\code|FSTAT(UNIT)| & the status of the unit \\
+\midrule
+\code|ARGCNT| & the number of arguments of the program \\
+\code|GETARG(N : TEXT, LENGTH)| & argument \code|N| into \code|TEXT|, its
+  number of characters into \code|LENGTH| \\
+\bottomrule
+\end{longtable}
+\explains{SYSIN,SYSOUT,SYSERR,OPENIN,OPENOUT,SHUTIN,SHUTOUT,PUTA,PUTI,PUTF,PUTX,PUTT,ENDREC,INPUT,OUTPUT,GETI,FSTAT,V(NORM),V(EOF),ARGCNT,GETARG,SQRT}
+\noindent Besides these procedures, the examples use \code|SQRT|, the square root
+of a floating-point value. It is one of the mathematical functions of
+Section~\ref{sec-io-math}, which a program can call without a directive.
+
+\begin{pitfall}
+With the width 0, \code|PUTA| leaves out the blanks at the end of the
+text. A blank that should separate a label from a value is lost, unless
+the width is the exact length of the text, or \code|PUTX| appends the
+blank:
+\program{cli/blanks}
+\outputof{cli/blanks}
+\end{pitfall}
+
+\section{Arguments, input and time}\label{sec-cli-args}
+
+The arguments after \cmd{--} are the arguments of the program, which it
+reads with the functions \code|ARGCNT| and \code|GETARG|:
+\program{cli/args}
+\session{cli/args}
+Standard input is the input of the unit \code|SYSIN|. J73-jvm reads it to
+its end when the program first reads it. The program \cmd{sum.jov} adds
+the numbers of its input:
+\program{cli/sum}
+\session{cli/sum}
+Here \cmd{numbers.txt} holds the four numbers 17, 4, $-3$ and 100, in
+three lines.
+
+The option \cmd{--time SECONDS} limits the time a run may take; a run
+that exceeds it is stopped:
+\program{cli/forever}
+\session{cli/forever}
+
+\begin{implnote}
+With the compiler, standard output and standard error reach the terminal
+while the program runs; standard output is buffered and flushed whenever
+the program writes to standard error, so the two keep their order. The
+interpreter collects both and writes them when the program ends.
+\end{implnote}
+
+\subsection*{When the compiler declines a program}
+
+The compiler does not yet translate every program. A program it declines
+runs with the interpreter, after a warning that names the reason. The
+compiler declines a program before it starts, so the warning precedes any
+output. The function \code|TOTAL| below applies \code|LOC| to its formal
+table, so that the formal table needs a place in the simulated storage of
+the target machine. The compiled program keeps the actual table
+\code|DATA| outside that storage, and the compiler does not yet pass such a
+table to a formal table that needs a place in it
+(\cmd{docs/bytecode-backend.md} lists these cases):
+\program{cli/total}
+\session{cli/total}
+The warning concerns the compiler only: the interpreter gives the same
+result, without a warning.
+
+\section{The files of a program}\label{sec-cli-files}
+
+Every subcommand takes one or more files. The first is the module that is
+parsed, checked, run or compiled. Each further file is read when a
+compool-directive or a copy-directive of the program names it; a further
+file that no directive names, and that holds procedure modules, is linked
+with the program (\std{9.0}). Chapter~\ref{ch-compools} describes the
+rules. A program therefore comes before its compools and modules on the
+command line.
+
+\section{Checking and parsing}\label{sec-cli-check}
+
+\cmd{j73 check} analyzes a module for the implementation parameters of a
+profile without running it, and \cmd{j73 parse} only checks its syntax.
+Both are silent if they find nothing to report:
+\session{cli/check}
+\cmd{check --bound} prints the module as the semantic analysis sees it,
+with every formula given its type, every implicit conversion made
+explicit, and every value known at compile time computed.
+
+\cmd{parse} accepts the start symbol of a fragment of the syntax with
+\cmd{--start}: \cmd{MODULE} (the default), \cmd{DECLARATIONS},
+\cmd{STATEMENTS}, \cmd{FORMULA} or \cmd{DIRECTIVE}. With \cmd{--tokens} it
+prints the symbols of the text (Section~8 of the standard), each with its
+line and column, and with \cmd{--ast} the syntax tree. For a file
+\cmd{formula.txt} that holds the formula \code|COUNT + 2 * LIMIT|:
+\session{cli/parse}
+\cmd{check} accepts \cmd{--start} as well.
+
+\section{Compiling ahead of time}\label{sec-cli-compile}
+
+\cmd{j73 compile} translates a program into the class
+\cmd{j73.p.Program} and writes it to a jar file, or with a directory name
+after \cmd{-d}, to that directory. The profile the program was compiled
+for goes with it, as the resource \cmd{j73/p/profile.properties}. The
+compiled program runs on any JDK 25 with the jar of J73-jvm on the class
+path, which holds the run-time library:
+\session{cli/compile}
+On Windows, the class path is separated by \cmd{;} instead of \cmd{:}.
+\cmd{compile} has no interpreter to fall back to: if the compiler
+declines the program, the reason is an error:
+\session{cli/declined}
+
+\section{Exit status}\label{sec-cli-status}
+
+The exit status of \cmd{j73} tells how it ended:
+
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+Status & Meaning \\
+\midrule
+0 & the program ended normally, or \cmd{parse} or \cmd{check} found no error \\
+1 & the program has an error, or an \code|ABORT| that no abort phrase handles \\
+2 & the command is wrong: an unknown option, a missing file, a bad profile \\
+70 & the program violated a run-time constraint of the standard \\
+124 & the run exceeded the limit of \cmd{--time} \\
+other & the value of a \code|STOP| statement \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A program sets its own exit status with a \code|STOP| statement
+(\std{4.9}); its value must lie between the implementation parameters
+\code|MINSTOP| and \code|MAXSTOP| of the profile:
+\program{cli/stop}
+\session{cli/stop}
+
+A command line that \cmd{j73} does not understand gives its usage, and a
+file that does not exist an error:
+\session{cli/usage}
+\session{cli/nofile}
+
+\section{Messages}\label{sec-cli-messages}
+
+A message about a place in a program has the form
+\begin{lstlisting}[style=plain]
+FILE:LINE:COLUMN: SEVERITY: TEXT
+\end{lstlisting}
+where the severity is \cmd{error} or \cmd{warning}. Most
+texts end with the section of the standard that the message rests on, in
+parentheses. A message about the program as a whole has no place, as the
+warning of the compiler above. Errors of syntax and of meaning are found
+before the program starts; a program with an error does not run.
+A missing semicolon:
+\program{cli/syntax}
+\session{cli/syntax}
+A value of the wrong type (\std{7.0}):
+\program{cli/types}
+\session{cli/types}
+
+A program that violates a run-time constraint of the standard, such as an
+index outside the bounds of a table, a division by zero or an integer
+result outside the range of its type, is stopped with a message that names
+the place, the section and the constraint:
+\program{cli/bounds}
+\session{cli/bounds}
+The constraint number, here \cmd{6.1/C7}, refers to the list of
+constraints that J73-jvm derives from the standard, in
+\cmd{docs/constraints.tsv}. Chapter~\ref{ch-errors} shows the messages
+and warnings of J73-jvm in more detail.

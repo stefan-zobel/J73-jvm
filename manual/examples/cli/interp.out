@@ -1,0 +1,2 @@
+$ j73 run --profile mil1750a.properties --backend interp hello.jov
+Hello, world!
