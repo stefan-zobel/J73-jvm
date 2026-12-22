@@ -1,6 +1,6 @@
-$ j73 run --profile mil1750a.properties views.jov
+$ j73 run --profile mil1750a views.jov
    1.0 is 4000 0001
   -2.5 is B000 0002
-$ j73 run --profile j73-32.properties views.jov
+$ j73 run --profile j73-32 views.jov
    1.0 is 3F800000
   -2.5 is C0200000

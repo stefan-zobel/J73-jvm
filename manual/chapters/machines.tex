@@ -9,7 +9,7 @@ like constants of its own; \bigbook{3}{Scalar types} describes them, and
 \bigbook{1}{Introduction} explains why they exist.
 
 J73-jvm models the machine, instead of using that of the JVM. Every run
-and every check is made for a \term{profile}, a file that gives the
+and every check is made for a \term{profile}, which gives the
 implementation parameters of one target machine. The same program can
 give different results on different profiles, as it would have on
 different computers.
@@ -35,7 +35,8 @@ has as many words as the profile says.
 
 \section{The supplied profiles}\label{sec-machines-profiles}
 
-The directory \cmd{testdata/profiles} holds four profiles:
+J73-jvm comes with four profiles, which the option \cmd{--profile} names
+without a file:
 \begin{description}
 \item[\cmd{j73-32}] a machine of 32-bit words and 8-bit bytes, with byte
   addresses and IEEE~754 floating point, much like the computers of
@@ -56,7 +57,9 @@ The directory \cmd{testdata/profiles} holds four profiles:
 \end{description}
 
 The values of a profile are decisions of J73-jvm, not historical data,
-except where a comment names a source. In \cmd{mil1750a.properties}
+except where a comment names a source. Their files are in the directory
+\cmd{profiles} of a release and \cmd{testdata/profiles} of the
+repository. In \cmd{mil1750a.properties}
 every value carries its basis: stated by MIL-STD-1750A, with the section
 (\cmd{[1750A x.y]}), derived from the 1750A data formats
 (\cmd{[derived]}), or a choice of J73-jvm (\cmd{[choice]}):
@@ -195,8 +198,10 @@ constant does.
 
 A profile is a file of Java properties, in UTF-8. Its name is the name of
 the file without \cmd{.properties}. The line \cmd{extends=NAME} takes
-every value of the profile \cmd{NAME}, which must be in the same
-directory; the lines that follow override single values. The profile
+every value of the profile \cmd{NAME}, a profile in the same directory or
+else a supplied one; the lines that follow override single values. The
+option \cmd{--profile} names a profile of your own by its file, with
+\cmd{.properties}. The profile
 \cmd{board.properties} describes a 1750A board whose operating system
 passes on exit statuses up to 255 only:
 \textfile{machines/board.properties}

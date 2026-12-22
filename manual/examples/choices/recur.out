@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties recur.jov
+$ j73 run --profile mil1750a recur.jov
 recur.jov:13:19: warning: this call of FACT within its own body is a recursive invocation, but FACT is not declared REC (3.2)
 run-time error at recur.jov:13:7: FACT is invoked recursively, but it is not declared REC (3.2) [constraint 3.2/C5]
 $ echo $?

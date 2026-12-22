@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties abort.jov
+$ j73 run --profile mil1750a abort.jov
 5
 ABORT: no active procedure call has an abort phrase (4.10)
 $ echo $?

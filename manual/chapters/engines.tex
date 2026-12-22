@@ -139,7 +139,7 @@ java -XX:AOTMode=record -XX:AOTConfiguration=p.conf -cp j73-jvm.jar:p.jar j73.p.
 java -XX:AOTMode=create -XX:AOTConfiguration=p.conf -XX:AOTCache=p.aot -cp j73-jvm.jar:p.jar
 java -XX:AOTCache=p.aot -cp j73-jvm.jar:p.jar j73.p.Program
 \end{lstlisting}
-The scripts \cmd{scripts/j73} and \cmd{scripts\textbackslash j73.ps1}
+The start scripts of J73-jvm
 keep such a cache for the tool itself (Section~\ref{sec-cli-start}). A
 program that \cmd{j73 run} compiles is loaded by a class loader of its
 own, so that cache holds the tool and the library but not the program.
@@ -150,7 +150,7 @@ JDK, and starts without it.
 
 A few system properties of the JVM control the engines. They are given
 to \cmd{java} before \cmd{-jar}, so a run with one of them starts the jar
-directly instead of through \cmd{scripts/j73}. With
+directly instead of through the scripts. With
 \cmd{-Dj73.timing=true}, \cmd{run} writes the time it took to compile and
 to run the program to standard error; the times, which change from run to
 run, are replaced by \cmd{N} below:

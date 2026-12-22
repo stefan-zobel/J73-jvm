@@ -1,2 +1,2 @@
-$ j73 run --profile mil1750a.properties unnamed.jov
+$ j73 run --profile mil1750a unnamed.jov
 unnamed.jov:2:1: warning: this implementation has no implicit unnamed compool; its define-names are not known (9.1)

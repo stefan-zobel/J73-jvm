@@ -1,4 +1,4 @@
-$ j73 check --profile mil1750a.properties wide.jov limits.jov
+$ j73 check --profile mil1750a wide.jov limits.jov
 wide.jov:3:10: error: the heading of CLAMP differs from its subroutine-declaration: the result types S 15 and S 31 differ (3.0)
 $ echo $?
 1

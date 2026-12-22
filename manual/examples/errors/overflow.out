@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties overflow.jov
+$ j73 run --profile mil1750a overflow.jov
 1
 2
 6

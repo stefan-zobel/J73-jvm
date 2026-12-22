@@ -1,8 +1,11 @@
 $ j73 run hello.jov
 usage: j73 parse [--start S] [--tokens] [--ast] FILE [FILE...]
-       j73 check --profile PROFILE.properties [--start S] [--bound] FILE [FILE...]
-       j73 run --profile PROFILE.properties [--backend jvm|interp] [--time SECONDS] FILE [FILE...] [-- ARGUMENT...]
-       j73 compile --profile PROFILE.properties -d DIRECTORY|PROGRAM.jar FILE [FILE...]
+       j73 check --profile PROFILE [--start S] [--bound] FILE [FILE...]
+       j73 run --profile PROFILE [--backend jvm|interp] [--time SECONDS] FILE [FILE...] [-- ARGUMENT...]
+       j73 compile --profile PROFILE -d DIRECTORY|PROGRAM.jar FILE [FILE...]
+       j73 --version
+PROFILE is the target machine: a supplied profile (j73-32, mil1750a, pm16, tiny16)
+or a file NAME.properties.
 The first FILE is the module to parse, check or run. A further file is read when a
 compool-directive or copy-directive names it (by file name, or by file name without its
 extension: !COMPOOL ('LIMITS') reads limits.jov); a further file that no directive names and

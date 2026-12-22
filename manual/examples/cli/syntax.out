@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties syntax.jov
+$ j73 run --profile mil1750a syntax.jov
 syntax.jov:7:3: error: ';' expected at the end of the assignment statement (4.1), found 'PUTI'
 $ echo $?
 1

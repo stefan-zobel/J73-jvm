@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.jar.JarFile;
 import org.j73.jvm.Launcher;
+import org.j73.spi.Profile;
 import org.j73.testing.TestData;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -65,6 +66,58 @@ class CliTest {
     private static void write(Path dir) throws IOException {
         Files.writeString(dir.resolve("shared.jov"), COMPOOL);
         Files.writeString(dir.resolve("user.jov"), PROGRAM);
+    }
+
+    private static Outcome j73(String... args) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
+        int status = J73.run(args, new PrintStream(out, true, StandardCharsets.UTF_8),
+                new PrintStream(err, true, StandardCharsets.UTF_8));
+        return new Outcome(status, out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
+    }
+
+    /** The resources of the supplied profiles are the profiles of the test data, all of them. */
+    @Test
+    void suppliedProfilesAreThoseOfTheTestData() throws IOException {
+        List<String> names;
+        try (var files = Files.list(TestData.root().resolve("profiles"))) {
+            names = files.map(p -> p.getFileName().toString()).filter(f -> f.endsWith(".properties"))
+                    .map(f -> f.substring(0, f.length() - ".properties".length())).sorted().toList();
+        }
+        assertEquals(names, Profile.SUPPLIED);
+        for (String name : names) {
+            assertEquals(TestData.profile(name), Profile.supplied(name));
+        }
+    }
+
+    /** A bare name is a supplied profile; a file may extend a supplied profile or one beside it. */
+    @Test
+    void profileByNameAndByFile(@TempDir Path dir) throws IOException {
+        Path program = dir.resolve("last.jov");
+        Files.writeString(program, "START PROGRAM FINAL; BEGIN STOP MAXSTOP; END TERM\n");
+        Files.writeString(dir.resolve("board.properties"), "extends=mil1750a\nMAXSTOP=200\n");
+        Files.writeString(dir.resolve("board2.properties"), "extends=board\nMAXSTOP=100\n");
+        Files.writeString(dir.resolve("orphan.properties"), "extends=nowhere\n");
+        String file = program.toString();
+        assertEquals(TestData.profile("mil1750a").get("MAXSTOP"),
+                j73("run", "--profile", "mil1750a", file).status());
+        assertEquals(200, j73("run", "--profile", dir.resolve("board.properties").toString(), file).status());
+        assertEquals(100, j73("run", "--profile", dir.resolve("board2.properties").toString(), file).status());
+        for (String command : List.of("check", "run")) {
+            Outcome o = j73(command, "--profile", "mil1750", file);
+            assertEquals(2, o.status());
+            assertTrue(o.err().startsWith("error: no supplied profile mil1750 (there are j73-32, mil1750a"), o.err());
+        }
+        Outcome o = j73("run", "--profile", dir.resolve("orphan.properties").toString(), file);
+        assertEquals(2, o.status());
+        assertTrue(o.err().contains("no such file") && o.err().contains("nowhere.properties"), o.err());
+    }
+
+    @Test
+    void version() throws IOException {
+        Outcome o = j73("--version");
+        assertEquals(0, o.status());
+        assertTrue(o.out().strip().matches("J73-jvm \\d+\\.\\d+\\.\\d+(-\\w+)?"), o.out());
     }
 
     @Test

@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties values.jov
+$ j73 run --profile mil1750a values.jov
 12
 -7
 3

@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties reserved.jov
+$ j73 run --profile mil1750a reserved.jov
 reserved.jov:5:8: error: item-name expected, found the reserved word NEXT, which cannot be used as a name (8.2.2)
 reserved.jov:6:20: error: '(' expected after NEXT (6.3), found ','
 $ echo $?

@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties helo.jov
+$ j73 run --profile mil1750a helo.jov
 error: no such file: helo.jov
 $ echo $?
 2

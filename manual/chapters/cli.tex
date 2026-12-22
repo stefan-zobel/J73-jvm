@@ -7,31 +7,42 @@ meaning for a target machine, \cmd{run} runs a program, and
 directory of class files. This chapter describes them, their exit
 statuses, and the form of the messages they write.
 
-\section{Building and starting}\label{sec-cli-start}
+\section{Installing and starting}\label{sec-cli-start}
 
-J73-jvm needs a JDK 25. The scripts \cmd{scripts/env.sh} (for a POSIX
+J73-jvm needs a JDK 25, which the environment variable \cmd{JAVA\_HOME}
+names or whose \cmd{java} is on the path. A release is a zip archive with
+the tool, the start scripts, this guide and its example programs. Unpacked
+anywhere, it runs from its directory:
+\begin{lstlisting}[style=plain]
+bin/j73 run --profile mil1750a examples/cli/hello.jov
+\end{lstlisting}
+With the directory \cmd{bin} on the path, the command is \cmd{j73}. On
+Windows, \cmd{bin} holds \cmd{j73.ps1} for PowerShell and \cmd{j73.cmd}
+for the command prompt, which also serves where the execution policy of
+PowerShell does not allow scripts.
+
+In the repository of J73-jvm, the tool is built first. The scripts \cmd{scripts/env.sh} (for a POSIX
 shell) and \cmd{scripts\textbackslash env.ps1} (for PowerShell) take the
 JDK from the environment variable \cmd{J73\_JDK}, or else from
-\cmd{JAVA\_HOME}, and put it on the path. The command tool is the jar
+\cmd{JAVA\_HOME}, and put it on the path. The tool is the jar
 \cmd{target/j73-jvm.jar}, which the Maven wrapper builds:
 \begin{lstlisting}[style=plain]
 . scripts/env.sh
-./mvnw -o -q package -DskipTests
+./mvnw -q package -DskipTests
 \end{lstlisting}
 The scripts \cmd{scripts/j73} and \cmd{scripts\textbackslash j73.ps1}
-start the tool from the jar. They keep an ahead-of-time cache of the
-classes the tool loads, \cmd{target/j73.aot}, which roughly halves the
-start-up time. The cache is built once after each build of the jar, by a
+then start it as those of a release do.
+
+The scripts keep an ahead-of-time cache of the classes the tool loads,
+\cmd{j73.aot} next to the jar, which roughly halves the
+start-up time. The cache is built at the first start with a new jar, by a
 training run that takes a few seconds; the environment variable
 \cmd{J73\_AOT=0} turns it off. Without the scripts, the tool is started as
-\cmd{java -jar target/j73-jvm.jar}, which does the same, only slower to
-start.
+\cmd{java -jar j73-jvm.jar}, with the directory of the jar, which does
+the same, only slower to start. \cmd{j73 --version} prints the version.
 
-In this guide, \cmd{j73} stands for either script. The examples run in a
-directory that holds the program and copies of the profiles of
-\cmd{testdata/profiles}, so they name a profile by its file name alone; in
-the directory of the repository, the same option reads
-\cmd{--profile testdata/profiles/mil1750a.properties}.
+In this guide, \cmd{j73} stands for any of the scripts. The examples run
+in the directory that holds the program.
 
 \section{Running a program}\label{sec-cli-run}
 
@@ -43,8 +54,8 @@ line with the routines of the supplied compool \code|J73IO|:
 Section~\ref{sec-cli-io} introduces these and the other procedures that
 the examples use.
 \explains{SYSOUT,PUTA,ENDREC}
-\cmd{j73 run} needs the program and a \term{profile}, the file that
-describes the target machine (Chapter~\ref{ch-machines}):
+\cmd{j73 run} needs the program and a \term{profile}, which describes
+the target machine (Chapter~\ref{ch-machines}):
 \session{cli/hello}
 By default, \cmd{run} compiles the program to a JVM class and runs it.
 With \cmd{--backend interp} the interpreter executes it instead; the
@@ -73,7 +84,7 @@ Since the results depend on the machine, J73-jvm has no default machine: \cmd{ch
 and \cmd{compile} need the option \cmd{--profile}. Only \cmd{parse}
 does without it, since the syntax does not depend on the machine.
 \session{cli/noprofile}
-The supplied profiles are in \cmd{testdata/profiles}: \cmd{mil1750a}
+Two of the supplied profiles matter most: \cmd{mil1750a}
 models a computer with the data formats of MIL-STD-1750A, a standard
 16-bit architecture for embedded computers, and
 \cmd{j73-32} a machine of 32-bit words much like the computers of today.

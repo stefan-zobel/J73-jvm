@@ -1,2 +1,2 @@
-$ j73 run --profile mil1750a.properties report.jov limits.jov
+$ j73 run --profile mil1750a report.jov limits.jov
 limit: 120

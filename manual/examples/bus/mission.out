@@ -1,8 +1,8 @@
-$ j73 run --profile mil1750a.properties mission.jov
+$ j73 run --profile mil1750a mission.jov
  1  324  0   100  -1  0   8192
  2  284  2   100  -1  1   8200
  3  324  0   300  -3  0   8192
-$ j73 run --profile j73-32.properties mission.jov
+$ j73 run --profile j73-32 mission.jov
 the bus does not fit this machine
 $ echo $?
 1

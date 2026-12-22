@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties params.jov
+$ j73 run --profile mil1750a params.jov
 BITSINBYTE 8
 BITSINWORD 16
 BYTESINWORD 2

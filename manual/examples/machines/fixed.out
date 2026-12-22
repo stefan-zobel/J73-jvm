@@ -1,9 +1,9 @@
-$ j73 run --profile mil1750a.properties fixed.jov
+$ j73 run --profile mil1750a fixed.jov
    0.0998535156     409
    2.5000000000   10240
    2.7500000000   11264
    7.9997558594   32767
-$ j73 run --profile j73-32.properties fixed.jov
+$ j73 run --profile j73-32 fixed.jov
    0.0999999978     409
    2.5000000000   10240
    2.7500000000   11264

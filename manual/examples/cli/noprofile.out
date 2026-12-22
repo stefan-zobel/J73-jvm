@@ -1,4 +1,4 @@
 $ j73 check hello.jov
-check needs --profile PROFILE.properties (implementation parameters, see testdata/profiles)
+check needs --profile PROFILE, a supplied profile (j73-32, mil1750a, pm16, tiny16) or a file NAME.properties
 $ echo $?
 2

@@ -1,6 +1,6 @@
-$ j73 run --profile j73-32.properties digits.jov
+$ j73 run --profile j73-32 digits.jov
 0.999969482421875
 0.999969482421875
-$ j73 run --profile mil1750a.properties digits.jov
+$ j73 run --profile mil1750a digits.jov
 0.999969474971294
 0.999969482421875

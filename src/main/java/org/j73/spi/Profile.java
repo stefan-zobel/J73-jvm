@@ -1,6 +1,8 @@
 package org.j73.spi;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.Reader;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
@@ -19,13 +21,17 @@ import java.util.TreeMap;
  * The implementation parameters of MIL-STD-1589C 1.4 for a target machine.
  *
  * <p>A profile is read from a properties file {@code <name>.properties}; the key {@code extends}
- * names a profile whose values are inherited. See {@code testdata/profiles/README.md} for the
- * meaning of the keys.
+ * names a profile whose values are inherited: one in the same directory or else a supplied one. The
+ * supplied profiles ({@link #SUPPLIED}) are resources of J73-jvm, made from {@code testdata/profiles};
+ * the {@code README.md} there gives the meaning of the keys.
  *
  * @param name the name of the profile
  * @param values the values, with inherited ones resolved; never contains {@code extends}
  */
 public record Profile(String name, Map<String, String> values) {
+
+    /** The names of the supplied profiles. */
+    public static final List<String> SUPPLIED = List.of("j73-32", "mil1750a", "pm16", "tiny16");
 
     /** The scalar parameters every profile must define. */
     public static final List<String> SCALARS = List.of(
@@ -45,9 +51,27 @@ public record Profile(String name, Map<String, String> values) {
         values = Collections.unmodifiableMap(new TreeMap<>(values));
     }
 
+    /** Reads the supplied profile {@code name}, one of {@link #SUPPLIED}. */
+    public static Profile supplied(String name) throws IOException {
+        return new Profile(name, resolve(null, name, new LinkedHashSet<>()));
+    }
+
     /** Reads the profile {@code name} from the directory, resolving {@code extends}. */
     public static Profile load(Path directory, String name) throws IOException {
         return new Profile(name, resolve(directory, name, new LinkedHashSet<>()));
+    }
+
+    /** The profile file in the directory; the supplied profile if the directory is null. */
+    private static Reader open(Path directory, String name) throws IOException {
+        if (directory != null) {
+            return Files.newBufferedReader(directory.resolve(name + ".properties"), StandardCharsets.UTF_8);
+        }
+        InputStream in = SUPPLIED.contains(name)
+                ? Profile.class.getResourceAsStream("/org/j73/profiles/" + name + ".properties") : null;
+        if (in == null) {
+            throw new IOException("no supplied profile " + name);
+        }
+        return new InputStreamReader(in, StandardCharsets.UTF_8);
     }
 
     private static Map<String, String> resolve(Path directory, String name, Set<String> seen)
@@ -55,15 +79,17 @@ public record Profile(String name, Map<String, String> values) {
         if (!seen.add(name)) {
             throw new IOException("cyclic 'extends' in profile " + name + ": " + seen);
         }
-        Path file = directory.resolve(name + ".properties");
         Properties p = new Properties();
-        try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+        try (Reader r = open(directory, name)) {
             p.load(r);
         }
         Map<String, String> result = new TreeMap<>();
         String parent = p.getProperty("extends");
         if (parent != null) {
-            result.putAll(resolve(directory, parent.strip(), seen));
+            String base = parent.strip();
+            boolean own = directory != null
+                    && (Files.exists(directory.resolve(base + ".properties")) || !SUPPLIED.contains(base));
+            result.putAll(resolve(own ? directory : null, base, seen));
         }
         for (String key : p.stringPropertyNames()) {
             if (!key.equals("extends")) {

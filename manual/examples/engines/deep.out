@@ -1,6 +1,6 @@
-$ j73 run --profile mil1750a.properties deep.jov
+$ j73 run --profile mil1750a deep.jov
 100000
-$ j73 run --profile mil1750a.properties --backend interp deep.jov
+$ j73 run --profile mil1750a --backend interp deep.jov
 run-time error at deep.jov:13:7: the stack of the program needs more than 32768 words (too deep a recursion?)
 $ echo $?
 70

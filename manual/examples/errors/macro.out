@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties macro.jov
+$ j73 run --profile mil1750a macro.jov
 macro.jov:7:16: error: the define-call SQUARE has 2 actual parameters, more than its 1 formal parameters (2.4.1)
 $ echo $?
 1

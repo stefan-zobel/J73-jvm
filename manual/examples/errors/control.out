@@ -1,5 +1,5 @@
-$ j73 check --profile mil1750a.properties control.jov
+$ j73 check --profile mil1750a control.jov
 control.jov:10:7: warning: assignment to the control variable ROW of an enclosing loop (4.2)
-$ j73 run --profile mil1750a.properties control.jov
+$ j73 run --profile mil1750a control.jov
  1 2 5
 control.jov:10:7: warning: assignment to the control variable ROW of an enclosing loop (4.2)

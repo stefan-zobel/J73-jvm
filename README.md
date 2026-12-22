@@ -1,10 +1,67 @@
 # J73-jvm
 
-An implementation of JOVIAL (J73), as defined by MIL-STD-1589C (USAF, 6 July 1984), on the JVM.
+An implementation of JOVIAL (J73), as defined by MIL-STD-1589C (USAF, 6 July 1984), on the JVM: a
+compiler to JVM bytecode, an interpreter, and a run-time library for input and output, mathematical
+functions and a simulated MIL-STD-1553B data bus.
 
-The goal is an interpreter that runs as many
-[Rosetta Code programming tasks](https://rosettacode.org/wiki/Category:Programming_Tasks) as
-possible, followed by an optimizing compiler to JVM bytecode built on the ClassFile API.
+JOVIAL is the language of much avionics software of the 1970s to 1990s. J73-jvm compiles programs of
+the standard language and runs them as the target machine would: a *profile* gives the word size, the
+integer ranges and the floating-point format, for example those of the 16-bit MIL-STD-1750A
+architecture.
+
+## Quick start
+
+J73-jvm needs JDK 25, in `JAVA_HOME` or on the path. Unpack a release (`j73-jvm-VERSION.zip`) and
+run one of its example programs, `examples/cli/hello.jov`:
+
+```
+START
+!COMPOOL ('J73IO');
+PROGRAM HELLO;
+BEGIN
+  PUTA(SYSOUT, 'Hello, world!', 0);
+  ENDREC(SYSOUT);
+END
+TERM
+```
+
+```
+$ bin/j73 run --profile j73-32 examples/cli/hello.jov
+Hello, world!
+```
+
+On Windows, `bin\j73` starts the same tool. The commands are:
+
+| Command | Effect |
+|---|---|
+| `j73 run --profile PROFILE PROGRAM.jov` | compiles the program and runs it |
+| `j73 check --profile PROFILE FILE.jov` | reports the errors of a module without running it |
+| `j73 compile --profile PROFILE -d PROGRAM.jar PROGRAM.jov` | translates the program ahead of time |
+| `j73 parse FILE.jov` | checks the syntax only |
+| `j73 --version` | prints the version |
+
+`PROFILE` is a supplied profile, `j73-32` (32-bit words, IEEE 754) or `mil1750a` (16-bit words,
+MIL-STD-1750A formats) for most programs, or a file `NAME.properties` of your own.
+
+The **User's Guide and Reference** describes the tool, the profiles, the library, the messages and
+the bus. It is `j73-jvm-guide.pdf` in a release; its source is in [`manual/`](manual/README.md).
+
+## Known limitations
+
+- The compiler declines a few rare constructs, such as fixed-point products of more than 63 bits or
+  a subroutine of more than 64 KiB of bytecode. `j73 run` then warns and uses the interpreter, which
+  is slower; `j73 compile` reports an error. Section 10 of
+  [`docs/bytecode-backend.md`](docs/bytecode-backend.md) lists them.
+- A very large subroutine (over 8000 bytes of bytecode) runs slowly, after a warning.
+- There is no reference compiler to compare with. Where the standard leaves a choice or is unclear,
+  J73-jvm follows the reading recorded in [`docs/interpretations.md`](docs/interpretations.md).
+- The values of the profiles that MIL-STD-1750A does not fix are choices of this project, and
+  programs do not run on a cycle-accurate model of a machine: the profile fixes the data formats and
+  ranges, not the timing.
+- Input and output are not part of the language. The library `J73IO` is that of J73-jvm; programs
+  written for the library of another compiler need changes.
+
+The rest of this file is about the repository.
 
 ## Status
 
@@ -26,18 +83,22 @@ Requires JDK 25 in `J73_JDK` or, if that is not set, in `JAVA_HOME`. Maven is fe
 .\mvnw verify
 ```
 
-`target/corpus-report.txt` summarizes the corpus after a build.
+`target/corpus-report.txt` summarizes the corpus after a build. The tests that read the transcribed
+documents and the book in the neighboring directories are skipped where those are missing.
 
 The command line tool runs from the jar with the start scripts, which keep an AOT cache of the tool
 in `target/j73.aot` (see section 7 of `docs/bytecode-backend.md`):
 
 ```
 .\mvnw -o -q package -DskipTests
-.\scripts\j73.ps1 run --profile testdata\profiles\j73-32.properties PROGRAM.jov   # sh: scripts/j73 run ...
+.\scripts\j73.ps1 run --profile j73-32 PROGRAM.jov   # sh: scripts/j73 run ...
 ```
 
 `scripts/bench.py` runs the micro-benchmarks of `bench/micro` (compiled J73 against equivalent Java)
 and the slow golden programs (interpreter against compiler); see `docs/bytecode-backend.md`.
+
+`scripts/release.py` packs the release archive `target/j73-jvm-VERSION.zip` from the jar and the
+guide, which are built first (`./mvnw verify`, `manual/build.sh pdf`).
 
 ## Test corpus
 
@@ -59,7 +120,7 @@ independent sources (`testdata/ORACLES.txt`):
 | `testdata/runtime/` | one program per run-time constraint of MIL-STD-1589C; the interpreter must stop it with a message that names the constraint (`expected.tsv`) |
 | `testdata/corpus/` | Rosetta Code tasks with reference outputs, among them outputs of CLU solutions verified with the reference CLU implementation |
 | `testdata/book/` | the list of the example programs of the book *JOVIAL (J73) in Modern Terms* (`../book/examples`): start symbol, the compools and modules each needs, the profiles; `BookExampleTest` checks every example and runs those that state the values their variables hold at the end (`NAME.expect`) |
-| `testdata/profiles/` | implementation parameters (MIL-STD-1589C 1.4) of the target profiles |
+| `testdata/profiles/` | implementation parameters (MIL-STD-1589C 1.4) of the target profiles; the build copies them into the jar, where `--profile NAME` finds them |
 | `testdata/pass/` | per engine and suite, the cases that pass; the lists only grow |
 
 The documents are transcribed in `../MIL-STD-1589C/`, `../J73-Programming-Manual/` and
@@ -93,7 +154,7 @@ or `syntax`. The workbook cases and the doc cases without `open` are checked at 
 | `org.j73.pre` | define-calls (2.4.1) and the text directives `!COPY`, `!SKIP`, `!BEGIN`, `!END` (9.2) |
 | `org.j73.ast`, `org.j73.parse` | syntax tree and recursive-descent parser for Sections 1 to 6 and 9 |
 | `org.j73.cli` | `java -cp target/classes org.j73.cli.J73 parse [--start S] [--tokens] [--ast] FILE...` |
-| | `java -cp target/classes org.j73.cli.J73 check --profile testdata/profiles/j73-32.properties [--start S] [--bound] FILE...` |
+| | `java -cp target/classes org.j73.cli.J73 check --profile j73-32 [--start S] [--bound] FILE...` |
 
 The first file is the module to parse, check or run, so a program goes before its compools and
 procedure modules. A further file is read when a compool-directive or copy-directive names it,
@@ -151,7 +212,7 @@ JAVA_TOOL_OPTIONS=-Dj73.fill=ones ./mvnw -o -q test -Dtest=GoldenTest,BookExampl
 ```
 
 ```
-java -cp target/classes org.j73.cli.J73 run --profile testdata/profiles/j73-32.properties --backend interp PROGRAM.jov [-- ARGUMENT...]
+java -cp target/classes org.j73.cli.J73 run --profile j73-32 --backend interp PROGRAM.jov [-- ARGUMENT...]
 ```
 
 ## Bytecode compiler
@@ -168,8 +229,8 @@ interpreter, after a warning. `j73 compile` translates a program ahead of time i
 a jar, which runs with the tool's jar on the class path:
 
 ```
-java -cp target/classes org.j73.cli.J73 run --profile testdata/profiles/j73-32.properties PROGRAM.jov [-- ARGUMENT...]
-java -cp target/classes org.j73.cli.J73 compile --profile testdata/profiles/j73-32.properties -d PROGRAM.jar PROGRAM.jov
+java -cp target/classes org.j73.cli.J73 run --profile j73-32 PROGRAM.jov [-- ARGUMENT...]
+java -cp target/classes org.j73.cli.J73 compile --profile j73-32 -d PROGRAM.jar PROGRAM.jov
 java -cp "target/j73-jvm.jar;PROGRAM.jar" j73.p.Program [ARGUMENT...]
 ```
 
@@ -225,7 +286,9 @@ otherwise noted (`testdata/corpus/README.md`).
 ## License
 
 The source code, the scripts and the documentation of J73-jvm are licensed under the Apache License,
-Version 2.0 ([`LICENSE`](LICENSE)), except for the test data listed below.
+Version 2.0 ([`LICENSE`](LICENSE)), except for the User's Guide and the test data listed below.
+The guide in `manual/`, with its example programs, is dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | Test data | Origin and license |
 |---|---|

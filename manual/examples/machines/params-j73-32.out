@@ -1,4 +1,4 @@
-$ j73 run --profile j73-32.properties params.jov
+$ j73 run --profile j73-32 params.jov
 BITSINBYTE 8
 BITSINWORD 32
 BYTESINWORD 4

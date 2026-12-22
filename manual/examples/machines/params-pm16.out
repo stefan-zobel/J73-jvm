@@ -1,4 +1,4 @@
-$ j73 run --profile pm16.properties params.jov
+$ j73 run --profile pm16 params.jov
 BITSINBYTE 8
 BITSINWORD 16
 BYTESINWORD 2

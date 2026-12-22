@@ -1,9 +1,9 @@
-$ j73 run --profile mil1750a.properties packing.jov
+$ j73 run --profile mil1750a packing.jov
   3  30
   2  20
   1  10
 11010000000000001111111111111110
-$ j73 run --profile j73-32.properties packing.jov
+$ j73 run --profile j73-32 packing.jov
   3  30
   1  10
   1   5

@@ -1,8 +1,8 @@
-$ j73 run --profile mil1750a.properties --backend interp undef.jov
+$ j73 run --profile mil1750a --backend interp undef.jov
 15
-$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a.properties --backend interp undef.jov
+$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a --backend interp undef.jov
 14
-$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a.properties --backend interp zeroed.jov
+$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a --backend interp zeroed.jov
 15
-$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a.properties undef.jov
+$ java -Dj73.fill=ones -jar j73-jvm.jar run --profile mil1750a undef.jov
 15

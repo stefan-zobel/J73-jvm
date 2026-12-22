@@ -1,3 +1,3 @@
-$ j73 run --profile j73-32.properties product.jov
+$ j73 run --profile j73-32 product.jov
 warning: not supported by the bytecode compiler: a fixed product of more than 63 bits; the program runs with the interpreter
  0.09375

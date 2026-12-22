@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties nullptr.jov
+$ j73 run --profile mil1750a nullptr.jov
 1
 2
 run-time error at nullptr.jov:22:18: a NULL pointer cannot be dereferenced (6.1) [constraint 6.1/C18]

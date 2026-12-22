@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties types.jov
+$ j73 run --profile mil1750a types.jov
 types.jov:8:11: error: a value of type C 8 is not implicitly convertible to S 15; character values are not implicitly converted to integer (4.1, 7.0)
 $ echo $?
 1

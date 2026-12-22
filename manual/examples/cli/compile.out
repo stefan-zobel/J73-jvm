@@ -1,3 +1,3 @@
-$ j73 compile --profile mil1750a.properties -d hello.jar hello.jov
+$ j73 compile --profile mil1750a -d hello.jar hello.jov
 $ java -cp j73-jvm.jar:hello.jar j73.p.Program
 Hello, world!

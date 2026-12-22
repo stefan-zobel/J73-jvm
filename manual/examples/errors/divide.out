@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties divide.jov
+$ j73 run --profile mil1750a divide.jov
 50
 100
 run-time error at divide.jov:9:5: the right operand of / must be non-zero (5.1.1) [constraint 5.1.1/C4]

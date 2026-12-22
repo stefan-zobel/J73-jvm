@@ -1,4 +1,4 @@
-$ java -cp j73-jvm.jar:tank.jar org.j73.cli.J73 run --profile mil1750a.properties control.jov -- P
+$ java -cp j73-jvm.jar:tank.jar org.j73.cli.J73 run --profile mil1750a control.jov -- P
 frame  set  level  valve
     5  1.0  0.633  0.587           *   |
    10  1.0  0.694  0.469            *  |

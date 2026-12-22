@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties several.jov
+$ j73 run --profile mil1750a several.jov
 several.jov:7:11: error: LIMIT is not declared (2.0)
 several.jov:8:10: error: a value of type S 15 is not implicitly convertible to C 8; integer values are not implicitly converted to character (4.1, 7.0)
 several.jov:9:3: error: PUTI has 3 input and 0 output parameters; the call has 2 and 0 (4.5, 3.3)

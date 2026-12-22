@@ -6,11 +6,11 @@
 
   <groupId>io.github.j73-lang</groupId>
   <artifactId>j73-jvm</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.9.0</version>
   <packaging>jar</packaging>
 
   <name>J73-jvm</name>
-  <description>An implementation of JOVIAL (J73), MIL-STD-1589C, on the JVM: test corpus and harness</description>
+  <description>An implementation of JOVIAL (J73), MIL-STD-1589C, on the JVM: compiler, interpreter and run-time library</description>
 
   <licenses>
     <license>
@@ -46,6 +46,30 @@
 
   <build>
     <finalName>j73-jvm</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>org/j73/version.properties</exclude>
+        </excludes>
+      </resource>
+      <!-- The version that the command line tool prints. -->
+      <resource>
+        <directory>src/main/resources</directory>
+        <includes>
+          <include>org/j73/version.properties</include>
+        </includes>
+        <filtering>true</filtering>
+      </resource>
+      <!-- The supplied profiles, which the option profile of the tool names without a file. -->
+      <resource>
+        <directory>testdata/profiles</directory>
+        <includes>
+          <include>*.properties</include>
+        </includes>
+        <targetPath>org/j73/profiles</targetPath>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

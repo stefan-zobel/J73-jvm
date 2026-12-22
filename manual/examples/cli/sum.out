@@ -1,2 +1,2 @@
-$ j73 run --profile mil1750a.properties sum.jov
+$ j73 run --profile mil1750a sum.jov
 4 numbers, sum 118

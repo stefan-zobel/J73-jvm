@@ -1,2 +1,2 @@
-$ j73 run --profile mil1750a.properties water.jov units.jov
+$ j73 run --profile mil1750a water.jov units.jov
 100 degrees between freezing and boiling

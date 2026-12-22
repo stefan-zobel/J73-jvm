@@ -1,2 +1,2 @@
 $ j73 parse hello.jov
-$ j73 check --profile mil1750a.properties hello.jov
+$ j73 check --profile mil1750a hello.jov

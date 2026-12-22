@@ -8,7 +8,7 @@ Usage:
 An example lives in manual/examples/CHAPTER/.  It is either a program
 NAME.jov without a configuration, which is run as
 
-  j73 run --profile mil1750a.properties NAME.jov
+  j73 run --profile mil1750a NAME.jov
 
 or a session NAME.cfg, a file of lines "key: value" (lines that begin with
 # are comments):
@@ -46,9 +46,8 @@ or a session NAME.cfg, a file of lines "key: value" (lines that begin with
                          ManualExampleTest does not run it again with the
                          interpreter.  run_examples.py ignores the key
 
-Every example runs in a new temporary directory that holds its files and
-the profiles of testdata/profiles, so that commands and messages name
-files without a directory.  A program that is named in the files of a
+Every example runs in a new temporary directory that holds its files, so
+that commands and messages name files without a directory.  A program that is named in the files of a
 session is not run on its own.
 
 The recorded output NAME.out of a program is its standard output and
@@ -137,16 +136,13 @@ def run_example(java, chapter, name, cfg):
     d = os.path.join(EXAMPLES, chapter)
     session = cfg is not None and "command" in cfg
     cfg = cfg or {}
-    commands = cfg.get("command") or [f"j73 run --profile mil1750a.properties {name}.jov"]
+    commands = cfg.get("command") or [f"j73 run --profile mil1750a {name}.jov"]
     files = [n for v in cfg.get("files", []) for n in v.split()]
     if os.path.exists(os.path.join(d, name + ".jov")):
         files.append(name + ".jov")
     out = []
     status = 0
     with tempfile.TemporaryDirectory(prefix="j73-manual-") as tmp:
-        for p in os.listdir(PROFILES):
-            if p.endswith(".properties"):
-                shutil.copy(os.path.join(PROFILES, p), tmp)
         for f in files:
             shutil.copy(os.path.join(d, f), tmp)
         for device in cfg.get("device", []):

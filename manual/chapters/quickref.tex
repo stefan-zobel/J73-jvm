@@ -22,7 +22,7 @@ Command and option & Meaning \\
 \quad\cmd{--ast} & Prints the syntax tree. \\
 \midrule
 \cmd{check} & Analyzes the first file for a profile, without running it (Section~\ref{sec-cli-check}). \\
-\quad\cmd{--profile FILE} & The profile; required for \cmd{check}, \cmd{run} and \cmd{compile} (Chapter~\ref{ch-machines}). \\
+\quad\cmd{--profile PROFILE} & The target machine: the name of a supplied profile, or a file \cmd{NAME.properties}; required for \cmd{check}, \cmd{run} and \cmd{compile} (Chapter~\ref{ch-machines}). \\
 \quad\cmd{--bound} & Prints the program as the analysis sees it. \\
 \midrule
 \cmd{run} & Runs the main program of the first file (Section~\ref{sec-cli-run}). \\
@@ -32,6 +32,8 @@ Command and option & Meaning \\
 \midrule
 \cmd{compile} & Translates the main program ahead of time (Sections~\ref{sec-cli-compile} and \ref{sec-engines-aot}). \\
 \quad\cmd{-d DIR|FILE.jar} & Where the class goes: a directory, or a jar file if the name ends in \cmd{.jar}. \\
+\midrule
+\cmd{--version} & Prints the version of J73-jvm. \\
 \bottomrule
 \end{longtable}
 \end{center}
@@ -67,7 +69,7 @@ other & The value of a \code|STOP| statement, between \code|MINSTOP| and \code|M
 Variable & Meaning \\
 \midrule
 \cmd{J73\_JDK} & The JDK 25 that \cmd{scripts/env.sh} and \cmd{scripts\textbackslash env.ps1} put on the path; without it, \cmd{JAVA\_HOME} (Section~\ref{sec-cli-start}). \\
-\cmd{JAVA\_HOME} & The JDK whose \cmd{java} the scripts \cmd{j73} and \cmd{j73.ps1} start. \\
+\cmd{JAVA\_HOME} & The JDK whose \cmd{java} the scripts start; without it, \cmd{java} on the path. \\
 \cmd{J73\_AOT=0} & Turns off the ahead-of-time cache of the scripts (Section~\ref{sec-engines-aot}). \\
 \bottomrule
 \end{tabular}
@@ -76,7 +78,7 @@ Variable & Meaning \\
 \section{System properties}\label{sec-quickref-properties}
 
 System properties are given to \cmd{java} before \cmd{-jar}, as in
-\cmd{java -Dj73.timing=true -jar target/j73-jvm.jar run \ldots}. Their
+\cmd{java -Dj73.timing=true -jar j73-jvm.jar run \ldots}. Their
 effects are described in Section~\ref{sec-engines-properties}:
 \cmd{j73.timing}, \cmd{j73.fill} (interpreter), \cmd{j73.dump},
 \cmd{j73.jvm.verify}, \cmd{j73.cut}, \cmd{j73.loops} and

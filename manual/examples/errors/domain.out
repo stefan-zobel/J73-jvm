@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties domain.jov
+$ j73 run --profile mil1750a domain.jov
   0.6931
   0.0000
 run-time error at domain.jov:8:5: LN: the argument is not positive (docs/runtime-io.md)

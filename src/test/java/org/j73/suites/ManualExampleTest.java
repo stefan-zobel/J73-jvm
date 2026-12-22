@@ -33,7 +33,7 @@ import org.junit.jupiter.api.TestFactory;
  *
  * <p>The examples and their configuration files {@code NAME.cfg} are described in
  * {@code manual/tools/run_examples.py}, which records the outputs; this test runs them the same way.
- * Each example runs in a new temporary directory that holds its files and the profiles, in a
+ * Each example runs in a new temporary directory that holds its files, in a
  * process of its own: {@code j73 ARGS} starts the main class {@code org.j73.cli.J73} with the
  * classes of J73-jvm ({@code target/classes}) on the class path, and in a {@code java} command the
  * name {@code j73-jvm.jar} stands for those classes. The test classes are not on the class path, so
@@ -160,7 +160,7 @@ class ManualExampleTest {
     }
 
     private static List<String> commands(Example e) {
-        return e.session() ? e.get("command") : List.of("j73 run --profile mil1750a.properties " + e.name() + ".jov");
+        return e.session() ? e.get("command") : List.of("j73 run --profile mil1750a " + e.name() + ".jov");
     }
 
     /**
@@ -187,11 +187,6 @@ class ManualExampleTest {
     private static Output run(Example e, boolean interpreter) throws Exception {
         Path tmp = Files.createTempDirectory("j73-manual-");
         try {
-            try (Stream<Path> s = Files.list(TestData.root().resolve("profiles"))) {
-                for (Path p : s.filter(p -> p.toString().endsWith(".properties")).toList()) {
-                    Files.copy(p, tmp.resolve(p.getFileName()));
-                }
-            }
             List<String> files = new ArrayList<>();
             for (String v : e.get("files")) {
                 files.addAll(List.of(v.split("\\s+")));

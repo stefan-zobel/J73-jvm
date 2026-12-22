@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties stop.jov
+$ j73 run --profile mil1750a stop.jov
 checks failed: 3
 $ echo $?
 3

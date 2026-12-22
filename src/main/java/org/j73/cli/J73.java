@@ -36,10 +36,14 @@ import org.j73.spi.StartSymbol;
  *
  * <pre>
  * j73 parse [--start MODULE|DECLARATIONS|STATEMENTS|FORMULA|DIRECTIVE] [--tokens] [--ast] FILE [FILE...]
- * j73 check --profile PROFILE.properties [--start S] [--bound] FILE [FILE...]
- * j73 run --profile PROFILE.properties [--backend jvm|interp] [--time SECONDS] FILE [FILE...] [-- ARGUMENT...]
- * j73 compile --profile PROFILE.properties -d DIRECTORY|PROGRAM.jar FILE [FILE...]
+ * j73 check --profile PROFILE [--start S] [--bound] FILE [FILE...]
+ * j73 run --profile PROFILE [--backend jvm|interp] [--time SECONDS] FILE [FILE...] [-- ARGUMENT...]
+ * j73 compile --profile PROFILE -d DIRECTORY|PROGRAM.jar FILE [FILE...]
+ * j73 --version
  * </pre>
+ *
+ * <p>PROFILE is the name of a supplied profile ({@link Profile#SUPPLIED}) or a profile file: a path
+ * that ends in {@code .properties} or names a directory.
  *
  * <p>{@code parse} checks the syntax; {@code check} also analyzes the semantics for the
  * implementation parameters of the profile, and {@code --bound} prints the analyzed program. The
@@ -71,10 +75,13 @@ public final class J73 {
     }
 
     private static final String USAGE = "usage: j73 parse [--start S] [--tokens] [--ast] FILE [FILE...]\n"
-            + "       j73 check --profile PROFILE.properties [--start S] [--bound] FILE [FILE...]\n"
-            + "       j73 run --profile PROFILE.properties [--backend jvm|interp] [--time SECONDS] FILE [FILE...]"
+            + "       j73 check --profile PROFILE [--start S] [--bound] FILE [FILE...]\n"
+            + "       j73 run --profile PROFILE [--backend jvm|interp] [--time SECONDS] FILE [FILE...]"
             + " [-- ARGUMENT...]\n"
-            + "       j73 compile --profile PROFILE.properties -d DIRECTORY|PROGRAM.jar FILE [FILE...]\n"
+            + "       j73 compile --profile PROFILE -d DIRECTORY|PROGRAM.jar FILE [FILE...]\n"
+            + "       j73 --version\n"
+            + "PROFILE is the target machine: a supplied profile (" + String.join(", ", Profile.SUPPLIED) + ")\n"
+            + "or a file NAME.properties.\n"
             + "The first FILE is the module to parse, check or run. A further file is read when a\n"
             + "compool-directive or copy-directive names it (by file name, or by file name without its\n"
             + "extension: !COMPOOL ('LIMITS') reads limits.jov); a further file that no directive names and\n"
@@ -93,6 +100,10 @@ public final class J73 {
     }
 
     private static int dispatch(String[] args, PrintStream out, PrintStream err) throws IOException {
+        if (args.length == 1 && args[0].equals("--version")) {
+            out.println("J73-jvm " + version());
+            return 0;
+        }
         if (args.length == 0 || !List.of("parse", "check", "run", "compile").contains(args[0])) {
             err.println(USAGE);
             return 2;
@@ -108,7 +119,7 @@ public final class J73 {
         boolean tokens = false;
         boolean ast = false;
         boolean bound = false;
-        Path profileFile = null;
+        String profileName = null;
         List<SourceSet.Unit> units = new ArrayList<>();
         for (int i = 1; i < args.length; i++) {
             switch (args[i]) {
@@ -116,7 +127,7 @@ public final class J73 {
                 case "--tokens" -> tokens = true;
                 case "--ast" -> ast = true;
                 case "--bound" -> bound = true;
-                case "--profile" -> profileFile = Path.of(args[++i]);
+                case "--profile" -> profileName = args[++i];
                 default -> {
                     Path p = Path.of(args[i]);
                     units.add(new SourceSet.Unit(p.getFileName().toString(),
@@ -128,8 +139,9 @@ public final class J73 {
             err.println("no file");
             return 2;
         }
-        if (check && profileFile == null) {
-            err.println("check needs --profile PROFILE.properties (implementation parameters, see testdata/profiles)");
+        if (check && profileName == null) {
+            err.println("check needs --profile PROFILE, a supplied profile ("
+                    + String.join(", ", Profile.SUPPLIED) + ") or a file NAME.properties");
             return 2;
         }
         SourceSet set = new SourceSet(units);
@@ -156,12 +168,8 @@ public final class J73 {
         if (!check || r.hasErrors()) {
             return r.hasErrors() ? 1 : 0;
         }
-        String file = profileFile.getFileName().toString();
-        Profile profile = Profile.load(profileFile.toAbsolutePath().getParent(),
-                file.endsWith(".properties") ? file.substring(0, file.length() - ".properties".length()) : file);
-        List<String> problems = profile.problems();
-        if (!problems.isEmpty()) {
-            err.println("profile " + profileFile + ": " + problems);
+        Profile profile = profile(profileName, err);
+        if (profile == null) {
             return 2;
         }
         Analysis a = InterpEngine.analyze(fe, r, profile);
@@ -187,21 +195,50 @@ public final class J73 {
         }
     }
 
-    private static Profile profile(Path profileFile) throws IOException {
-        String file = profileFile.getFileName().toString();
-        return Profile.load(profileFile.toAbsolutePath().getParent(),
-                file.endsWith(".properties") ? file.substring(0, file.length() - ".properties".length()) : file);
+    /**
+     * The profile that the option {@code --profile} names; null, after a message, if there is no such
+     * supplied profile or the values of the profile are not valid.
+     */
+    private static Profile profile(String name, PrintStream err) throws IOException {
+        Path path = Path.of(name);
+        Profile profile;
+        if (name.endsWith(".properties") || path.getNameCount() > 1 || path.isAbsolute()) {
+            String file = path.getFileName().toString();
+            profile = Profile.load(path.toAbsolutePath().getParent(),
+                    file.endsWith(".properties") ? file.substring(0, file.length() - ".properties".length()) : file);
+        } else if (Profile.SUPPLIED.contains(name)) {
+            profile = Profile.supplied(name);
+        } else {
+            err.println("error: no supplied profile " + name + " (there are " + String.join(", ", Profile.SUPPLIED)
+                    + "); a profile of your own is named by its file, NAME.properties");
+            return null;
+        }
+        List<String> problems = profile.problems();
+        if (!problems.isEmpty()) {
+            err.println("profile " + name + ": " + problems);
+            return null;
+        }
+        return profile;
+    }
+
+    /** The version of J73-jvm, which the build writes into a resource. */
+    private static String version() throws IOException {
+        java.util.Properties p = new java.util.Properties();
+        try (java.io.InputStream in = J73.class.getResourceAsStream("/org/j73/version.properties")) {
+            p.load(in);
+        }
+        return p.getProperty("version");
     }
 
     private static int runProgram(String[] args, PrintStream out, PrintStream err) throws IOException {
-        Path profileFile = null;
+        String profileName = null;
         long seconds = 0;
         String backend = "jvm";
         List<SourceSet.Unit> units = new ArrayList<>();
         List<String> programArgs = new ArrayList<>();
         for (int i = 1; i < args.length; i++) {
             switch (args[i]) {
-                case "--profile" -> profileFile = Path.of(args[++i]);
+                case "--profile" -> profileName = args[++i];
                 case "--time" -> seconds = Long.parseLong(args[++i]);
                 case "--backend" -> backend = args[++i];
                 case "--" -> {
@@ -215,14 +252,12 @@ public final class J73 {
                 }
             }
         }
-        if (units.isEmpty() || profileFile == null || !(backend.equals("interp") || backend.equals("jvm"))) {
+        if (units.isEmpty() || profileName == null || !(backend.equals("interp") || backend.equals("jvm"))) {
             err.println(USAGE);
             return 2;
         }
-        Profile profile = profile(profileFile);
-        List<String> problems = profile.problems();
-        if (!problems.isEmpty()) {
-            err.println("profile " + profileFile + ": " + problems);
+        Profile profile = profile(profileName, err);
+        if (profile == null) {
             return 2;
         }
         java.util.function.Supplier<String> stdin = () -> {
@@ -270,12 +305,12 @@ public final class J73 {
     }
 
     private static int compileProgram(String[] args, PrintStream out, PrintStream err) throws IOException {
-        Path profileFile = null;
+        String profileName = null;
         Path target = null;
         List<SourceSet.Unit> units = new ArrayList<>();
         for (int i = 1; i < args.length; i++) {
             switch (args[i]) {
-                case "--profile" -> profileFile = Path.of(args[++i]);
+                case "--profile" -> profileName = args[++i];
                 case "-d" -> target = Path.of(args[++i]);
                 default -> {
                     Path p = Path.of(args[i]);
@@ -284,14 +319,12 @@ public final class J73 {
                 }
             }
         }
-        if (units.isEmpty() || profileFile == null || target == null) {
+        if (units.isEmpty() || profileName == null || target == null) {
             err.println(USAGE);
             return 2;
         }
-        Profile profile = profile(profileFile);
-        List<String> problems = profile.problems();
-        if (!problems.isEmpty()) {
-            err.println("profile " + profileFile + ": " + problems);
+        Profile profile = profile(profileName, err);
+        if (profile == null) {
             return 2;
         }
         FrontEnd fe = new FrontEnd(new SourceSet(units));

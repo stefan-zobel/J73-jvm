@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties tabs.jov
+$ j73 run --profile mil1750a tabs.jov
 tabs.jov:6:10: error: '\t' is not a J73 symbol; such characters may appear only in character literals and comments (8.1)
 $ echo $?
 1

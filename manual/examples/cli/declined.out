@@ -1,4 +1,4 @@
-$ j73 compile --profile mil1750a.properties -d total.jar total.jov
+$ j73 compile --profile mil1750a -d total.jar total.jov
 error: not supported by the bytecode compiler: the table DATA, which is not in storage, as the actual parameter of the formal table TT in storage
 $ echo $?
 1

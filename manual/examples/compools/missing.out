@@ -1,4 +1,4 @@
-$ j73 run --profile mil1750a.properties monitor.jov clamp.jov
+$ j73 run --profile mil1750a monitor.jov clamp.jov
 monitor.jov:3:1: warning: compool file 'LIMITS' not found; its define-names are not known (9.1)
 clamp.jov:2:1: warning: compool file 'LIMITS' not found; its define-names are not known (9.1)
 monitor.jov:7:18: error: CLAMP is not declared (2.0)
