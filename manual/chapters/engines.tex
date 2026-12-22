@@ -25,9 +25,11 @@ engines too, as the preface describes.
 
 For a user this means that the choice of engine is a choice of speed,
 with the exceptions of Section~\ref{sec-engines-differ}. The interpreter
-is slower by a large factor, 20 to 350 times on the programs that
-\cmd{docs/bytecode-backend.md} measures, so it is the engine for checking
-a program rather than for running it.
+is slower by a large factor: \cmd{docs/bytecode-backend.md} measures 20
+to 350 times on the slowest programs of the test suites, and up to 900
+times on a small program that does little but call functions and add up
+words in storage. It is the engine for checking a program rather than for
+running it.
 
 \section{Choosing the engine}\label{sec-engines-choose}
 

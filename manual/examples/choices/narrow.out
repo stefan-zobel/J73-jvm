@@ -1,0 +1,8 @@
+$ j73 run --profile mil1750a.properties narrow.jov
+ 16   2.71997070
+  8   2.68750000
+  8   2.75000000
+$ j73 run --profile j73-32.properties narrow.jov
+ 32   2.72000000
+  8   2.68750000
+  8   2.75000000

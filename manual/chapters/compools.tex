@@ -88,6 +88,34 @@ The declarations of \code|LIMITS| play four different parts:
 A C compiler finds such a difference only if the \cmd{.c} file includes
 its own header; a J73 module that imports its compool is always checked.
 
+\section{A compool that places its data}\label{sec-compools-place}
+
+A compool can also say where its data lies. A program that talked to a
+device through words at fixed addresses, or shared an area of storage with
+another computer, had to use the same addresses in every module. The
+natural place to write them down, once, is the compool that declares the
+data. The compool \code|PANEL| describes an imaginary instrument panel,
+which has four lamps and an altitude display in five words from address
+40960 on:
+\program{compools/panel}
+The overlay-declaration puts \code|LAMPS| and \code|ALTITUDE| one after
+the other at the address \code|PANELBASE|, and lays the table
+\code|PANELWORDS| over both, so that the same five words can also be read
+as plain numbers. Section~\ref{sec-choices-overlays} explains the
+declaration and what an absolute address means in J73-jvm. A procedure
+module sets a lamp:
+\program{compools/lamps}
+The main program calls it, sets the display itself, and then writes the
+address of the area and its five words:
+\program{compools/cockpit}
+\session{compools/cockpit}
+Neither module mentions an address or the order of the words. The 1 that
+\code|SETLAMP| stored in \code|LAMPS(2)| and the 1200 that the main program
+stored in \code|ALTITUDE| appear in the words 2 and 4 of
+\code|PANELWORDS|, because all modules use the storage that the compool
+placed. If the panel moved to another address, only the compool would
+change, and the modules would be compiled again.
+
 \section{How J73-jvm finds a file}\label{sec-compools-find}
 
 Only the first file on the command line is analyzed as the module to

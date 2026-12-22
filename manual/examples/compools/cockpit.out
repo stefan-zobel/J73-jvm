@@ -1,0 +1,3 @@
+$ j73 run --profile mil1750a.properties cockpit.jov panel.jov lamps.jov
+40960
+    0    0    1    0 1200
