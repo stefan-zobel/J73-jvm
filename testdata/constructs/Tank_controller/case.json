@@ -1,0 +1,16 @@
+{
+ "oracle": "model",
+ "oracle_ref": "scripts/tank_model.py",
+ "status": "reviewed",
+ "profile": "mil1750a",
+ "exit_status": 0,
+ "clauses": [
+  "2.1.1.3",
+  "2.1.2.4",
+  "2.6",
+  "5.1.3",
+  "7.0",
+  "8.3.1"
+ ],
+ "note": "A PI level controller with fixed types as the bus controller of the simulated MIL-STD-1553B bus (docs/bus-mil1553.md), against the test device TANK, a tank whose outflow follows the square root of the level. The program sends the valve opening to the terminal at address 2 and reads the level from the terminal at address 1, which does not answer in frames 155 to 164; the setpoint changes from 1 to 2 meters in frame 120; the integrator keeps its value while the sensor fails and while the valve is saturated. The expected output comes from scripts/tank_model.py, which computes the plant with the same double operations as the device and the controller with exact fixed arithmetic: formulas are exact (5.1.3), conversions truncate toward minus infinity or round with respect to the implemented precision (7.0, 2.1.1.3), real literals keep MAXSIGDIGITS = 12 significant digits (8.3.1). The window lies at an absolute address (2.6) in specified tables (2.1.2.4)."
+}

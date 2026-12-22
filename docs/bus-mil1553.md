@@ -377,3 +377,27 @@ Output:
 A frame takes 92 + 92 + 44 + 52 = 280 microseconds; in frame 2 the missing status word of the last
 message takes 38 instead of 52. The status word 12304 is the address 6 (6 × 2048) with the
 broadcast command received bit (16) of the broadcast before.
+
+## A closed loop
+
+The construct case `testdata/constructs/Tank_controller` is a PI level controller on this bus. The
+J73 program sends a valve opening (`A 0,15`) to the terminal at address 2 and reads the level
+(`A 3,12`, meters) from the terminal at address 1 in each frame. The tank is the device `TANK`, a
+device of the tests (`TestDevices.Tank`), not of the supplied runtime; its outflow follows the
+square root of the level, and the level advances by one Euler step per frame after the messages.
+
+The run shows a setpoint change, the valve at its limit with an integrator that keeps its value
+(anti-windup), and a level sensor that does not answer for ten frames (`FAULT=1,NORESP,155,164`),
+during which the controller holds the last level. The expected output comes from
+`scripts/tank_model.py`, which computes the same run without the J73 engines: the plant with the
+same floating operations as the device, the controller with exact fixed arithmetic by the rules of
+MIL-STD-1589C (`testdata/ORACLES.txt`, oracle `model`).
+
+The largest valve opening, 32767/32768, shows a rule that is easy to miss: under `mil1750a`
+MAXSIGDIGITS is 12, and digits of a real literal beyond it count as zeros (8.3.1). The literal
+`0.999969482421875` would therefore give a constant one step below 32767/32768 in a type with
+truncation; the program writes `0.999969482422` in a type with rounding instead:
+
+```
+CONSTANT ITEM VMAX A,R 4,27 = 0.999969482422;
+```

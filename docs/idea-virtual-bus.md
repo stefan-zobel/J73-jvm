@@ -1,9 +1,9 @@
 # Idea: a virtual bus mapped into J73 storage
 
-Status: idea for a future extension. Its first three building blocks are implemented (section 2):
-absolute addresses, the bus compool J73BUS of variant A ([`runtime-bus.md`](runtime-bus.md)), and
-a simulated MIL-STD-1553B bus ([`bus-mil1553.md`](bus-mil1553.md)). The demonstrations are not
-planned yet.
+Status: idea for a future extension. Its first four building blocks are implemented (section 2):
+absolute addresses, the bus compool J73BUS of variant A ([`runtime-bus.md`](runtime-bus.md)), a
+simulated MIL-STD-1553B bus ([`bus-mil1553.md`](bus-mil1553.md)), and a first closed loop, a tank
+level controller, as a test case. The larger demonstrations of section 6 are not planned yet.
 
 This note describes a way to connect J73 programs to a simulated data bus driven from Java. The bus
 data would live in a `MemorySegment` (or a similar buffer) that J73 programs reach through
@@ -84,6 +84,12 @@ library could be supplied the same way.
   terminal transfers, some mode codes, a bus time per frame and faults chosen by options. The
   device `MIL1553` has terminals that return the data they receive; a plant model attaches its own
   terminals through the package `org.j73.bus.mil1553`.
+- **A closed loop runs as a test case.** The construct case `testdata/constructs/Tank_controller`
+  is a PI level controller with fixed types and the bus controller of a tank on the simulated bus;
+  the tank is the test device `TANK` (`TestDevices.Tank`, only in the tests). Its expected output
+  comes from an independent reference model, `scripts/tank_model.py`, which computes the plant with
+  the same floating operations and the controller's fixed arithmetic exactly by the rules of
+  MIL-STD-1589C. Both engines reproduce it, and the compiler translates the controller.
 
 ## 3. Execution model
 
@@ -156,7 +162,7 @@ costs performance and complexity, and a control loop does not need it.
 | Bus compool (variant A): external procedures such as `BUSFRAME`, implemented in Java | done | The compool J73BUS with `BUSOPEN`, `BUSFRAME` and `BUSSHUT`, supplied like J73IO, on both engines; devices implement `org.j73.bus.BusDevice` (`docs/runtime-bus.md`) |
 | Host API (variant B only): load a program, initialize its presets, invoke DEF subroutines repeatedly, on both engines | medium | A new public interface; defines what STOP and ABORT mean in continuous operation |
 | Bus simulator in Java (bus controller, remote terminals, frame schedule) | done | The device `MIL1553` and the package `org.j73.bus.mil1553`; the program is the bus controller and writes the schedule into its window (`docs/bus-mil1553.md`) |
-| Demonstration: closed loop with a plant model in Java | small to medium | Deterministic, as a golden case |
+| Demonstration: closed loop with a plant model in Java | done | The construct case `Tank_controller` with the test device `TANK` and the reference model `scripts/tank_model.py` (section 2) |
 | Optional: bridge to an external flight simulator | medium | A separate process; not part of `verify` |
 
 ## 5. Why it fits this project
@@ -167,14 +173,15 @@ costs performance and complexity, and a control loop does not need it.
   combination in US Air Force avionics of the 1980s, so a simulated 1553-style bus would be
   historically consistent.
 - **Fixed types get a real purpose.** Types such as `A,R 14, 0` are the arithmetic that controllers
-  of that era used. The golden cases so far show them only in Rosetta tasks.
+  of that era used. Apart from Rosetta tasks, the construct case `Tank_controller` uses them in a
+  controller.
 
 ## 6. Possible demonstrations
 
 In increasing order of size:
 
 1. **Tank level or thermostat.** A PI controller in J73 with fixed types; the plant in Java. Small,
-   and a good first golden case.
+   and a good first golden case. Done as the construct case `Tank_controller` (section 2).
 2. **Inverted pendulum on a cart.** Not trivial but still clear; striking with a graphical display.
 3. **Pitch attitude hold** with a linear aircraft model in Java. An air data computer and an
    inertial unit are simulated remote terminals; the J73 autopilot is the mission computer.
@@ -228,7 +235,8 @@ In increasing order of size:
 1. Absolute overlays, in both engines, with their definition in `docs/interpretations.md` (done).
 2. The bus compool of variant A (done: J73BUS, `docs/runtime-bus.md`).
 3. The bus simulator (done: MIL1553, `docs/bus-mil1553.md`).
-4. The tank or pendulum controller as a golden case.
-5. Formal tables with * dimensions in storage, if the controller's routines need them.
+4. The tank or pendulum controller as a golden case (done: the construct case `Tank_controller`).
+5. Formal tables with * dimensions in storage, if the controller's routines need them. The tank
+   controller does not: it works on its window directly and has no subroutines.
 
 After these steps it can be decided whether the aircraft or flight simulator stage follows.

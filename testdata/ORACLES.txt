@@ -21,6 +21,13 @@ spec       The clauses of MIL-STD-1589C (spec/clauses.tsv) and its cross-referen
            The hand-written construct programs (constructs/<Name>/) name in case.json the
            sections whose rules fix their output (key clauses); the expected output is derived
            from those rules before the program is run.
+model      An independent reference model in scripts/ that computes the run of a construct case
+           whose program works with a simulated device: scripts/tank_model.py for
+           constructs/Tank_controller/ (oracle_ref in case.json). The model computes the plant
+           with the same floating operations as the device and the program's fixed arithmetic
+           exactly by the rules of MIL-STD-1589C named in the clauses of case.json; its output is
+           stdout.txt. The model is written before the program first runs, and a difference
+           between them is settled by those rules, not by the output of an engine.
 clu-golden Standard output, standard error and exit status of Rosetta Code solutions in CLU,
            produced by the reference CLU implementation PCLU (32-bit int) and collected by the
            CLU-jvm project; imported into corpus/rosetta/<Task>/clu/ (see clu-import.json).
