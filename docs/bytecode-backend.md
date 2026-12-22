@@ -273,7 +273,7 @@ compiler. JDK 25.0.5, median of 5 runs:
 |---|---|---|---|---|
 | bits | 30000000 | 576 | 561 | 0.97 |
 | bubble | 20000 | 239 | 205 | 0.86 |
-| bufsum | 200000 | 27 | 263 | 9.82 |
+| bufsum | 200000 | 26 | 126 | 4.76 |
 | calls | 100000000 | 402 | 352 | 0.88 |
 | case | 200000000 | 282 | 250 | 0.89 |
 | chars | 20000000 | 254 | 378 | 1.49 |
@@ -286,13 +286,14 @@ compiler. JDK 25.0.5, median of 5 runs:
 | mandel | 1500 | 160 | 348 | 2.17 |
 | matmul | 400 | 324 | 482 | 1.49 |
 | output | 1000000 | 206 | 177 | 0.86 |
-| pointers | 2000 | 7 | 65 | 8.73 |
+| pointers | 2000 | 6 | 28 | 5.07 |
 | queens | 10 | 4 | 26 | 6.02 |
 | quick | 1000000 | 127 | 179 | 1.41 |
 | sieve | 4000000 | 62 | 92 | 1.48 |
 
 The compile time of a kernel is 60 to 100 ms. `pointers` and `bufsum` (formal parameters in
-storage, section 10) use the word memory; `queens` runs too briefly to measure. Runs of the same
+storage, section 10) use the word memory, and `pointers` runs briefly at this size (see "Access
+to the word memory" below for a longer run); `queens` runs too briefly to measure. Runs of the same
 kernel vary by up to 15 % (`mandel` 1.9 to 2.2 in repeated series).
 
 The golden programs the interpreter needs a second or more for (`bench/golden-slow.txt`,
@@ -317,6 +318,7 @@ median of 3 to 5 runs):
 | strings of one character as codes (`Chars.at`, `Chars.put`, comparisons) | chars 1.7 times faster |
 | shared one-character strings, fused `(* C 1 *)(BYTE(...))`, no padding before a substring assignment | chars 1.5 times faster |
 | index checks with one unsigned comparison in `int` (on by default) | bubble about 5 % faster |
+| fields in the word memory by word and bit, without divisions | pointers 4.3, bufsum 1.9 times faster |
 | index checks with `Objects.checkIndex` (off by default) | bubble 24 % slower, no gain elsewhere |
 | static scalars of a loop in locals | nothing measurable (C2 already keeps them in registers) |
 
@@ -407,7 +409,8 @@ Seeds 1 to 6000 give no difference.
 - Formal parameters in storage: the cases the compiler still declines (see below).
 - Performance: floating checks still cost about twice the arithmetic in dependent chains (mandel
   2.0); a range pass that removes index, integer and floating checks; bit and integer tables
-  narrower than their values in general; `pointers` (word memory, see below) and short-running kernels.
+  narrower than their values in general; the rest of the access to the word memory (see below)
+  and short-running kernels.
 
 ### Large subroutine bodies
 
@@ -518,49 +521,57 @@ LOC is applied to (`j73-32`, median of 5 runs):
 |---|---|---|
 | Java reference, 200000 rounds | 27 ms | 0.14 us |
 | compiled, the same program without LOC (all data in JVM arrays and locals), 200000 rounds | 62 ms | 0.31 us |
-| compiled, formal parameters in storage, 200000 rounds | 255 ms | 1.28 us |
+| compiled, formal parameters in storage, 200000 rounds | 126 ms | 0.63 us |
 | interpreter (the fallback before), 2000 rounds | 596 ms | 298 us |
 
-With a buffer of 4 words, so that the calls dominate, a round takes 49 ns compiled with formal
+With a buffer of 4 words, so that the calls dominate, a round takes 14 ns compiled with formal
 parameters in storage, 13 ns without LOC and 12.6 us in the interpreter. Formal parameters in
-storage thus cost about 4 times the same program on JVM arrays and about 10 times the Java
-reference, as the kernel `pointers` (8 times), and are 230 to 260 times faster than the fallback
-to the interpreter they replace.
+storage thus cost about twice the same program on JVM arrays and about 5 times the Java
+reference, and are 470 to 900 times faster than the fallback to the interpreter they replace.
+Before the fields in the word memory were read by word and bit (see below), a round took 1.28 us
+with the buffer of 256 words and 49 ns with the buffer of 4 words.
 
 ### Access to the word memory
 
 The kernel `pointers` walks a list of 1000 nodes in a table that LOC is applied to, so the table
-lives in the word memory. It is 8 to 9 times slower than the Java reference (2000 rounds: 5 ms
-against 44 ms; 200000 rounds: 254 ms against about 2200 ms), so the cost lies in each access, not
-in the warm-up. The other kernels are 0.8 to 2.2 times as slow as Java.
+lives in the word memory. With 200000 rounds the Java reference takes about 285 ms and the
+compiled program about 490 ms in four of seven runs and 720 to 750 ms in the other three: 1.7 to
+2.6 times the Java time. With the 2000 rounds of the table above the warm-up dominates (5 times).
 
-Each dereference `VALUE @ PP` runs through general code for a field of any width at any bit
-address:
+The interpreter addresses the word memory by bit: `Memory.get` and `Memory.set` take a bit
+address and divide it by BITSINWORD, a field of the memory that the JIT cannot fold, in a loop
+over word boundaries. Compiled programs went the same way at first and were 7 to 9 times slower
+than the Java reference (200000 rounds of `pointers`: 2130 ms). Yet the compiler knows the profile
+and the layout: `VALUE` is a 32-bit field at the start of a word, and `LINK` fills the next word.
 
-1. `Memory.word(pointer, locsInWord, ...)`: the NULL check (6.1), the validity check
-   (`pointer % locsInWord == 0` and an addressable word), then `pointer / locsInWord`.
-2. The generated code computes the bit address with a `long` multiplication.
-3. `Memory.getSigned` calls `get`, which calls `readLong`: a range check, a loop over word
-   boundaries with `bit / bitsInWord` and `bit % bitsInWord`, the choice between the arrays `low`
-   (static data) and `high` (the stack), then shift, mask and sign extension.
+- **Places by word and bit.** For a place whose distance in bits from the start of a word is
+  known at compile time, the generated code pushes the word and passes the bit within the word
+  and the width as constants (`Gen.at`, `Gen.fieldGet`, `Gen.fieldSet`). That holds for items,
+  blocks, objects pointers designate, and entries and items of serial tables that are not tight
+  and of parallel tables.
+- **Fields within one word** are read with `Memory.get1` or `Memory.getSigned1` and written with
+  `Memory.set1`: a comparison of the word with the bounds of the storage, one array access, a
+  shift and a mask, with the shift and the mask computed by the compiler.
+- **Fields in several words** (an S 31 item on a machine with 16-bit words) are read and written
+  word by word with `Memory.getAt` and `Memory.setAt`, without a division.
+- **Dereferences.** `Memory.wordOf` checks a pointer with a mask and a shift when LOCSINWORD is a
+  power of two. On its own this gained nothing measurable: the JIT had already folded the constant
+  divisor of `Memory.word`.
 
-The main cost is the 64-bit divisions. `bitsInWord` is an instance field and `$mem` a static field
-that is not final, so the JIT cannot fold them into shifts. Yet the compiler knows the profile and
-the layout: `VALUE` is a 32-bit field at the start of a word, and `LINK` fills the next word.
+The interpreter's access by bit address is unchanged. `MemoryFieldTest` compares the two ways of
+access on random fields for eight word sizes, with the errors for places outside the storage and
+the pointer check.
 
-Possible remedies, in order of effort (the gains are estimates, not measured):
+What is left, in order of effort:
 
-1. Emit the profile constants: shifts and masks for `bitsInWord` and `locsInWord` in the
-   generated code instead of calls that divide (`/ 4` becomes `>> 2`, `% 4` becomes `& 3`).
-2. A fast path for fields that start at a word boundary and fit in one word: one array access,
-   a shift and a sign extension. Most pointer programs use only such fields.
-3. One array of fixed size for the word memory instead of the growing arrays `low` and `high`,
-   so that no access has to choose between them.
-4. The NULL check stays (6.1); after step 1 the validity check is a mask and a range comparison.
+1. Character items and entries of tight tables (several entries in a word) in storage still go
+   by bit address.
+2. One array of fixed size for the word memory instead of the growing arrays `low` (static data)
+   and `high` (the stack), so that no access has to choose between them. This changes `Memory`
+   itself, which the interpreter shares.
 
-Steps 1 to 3 should bring the kernel to about 1.5 to 2.5 times the Java time. Pointers as plain
-array indices, as in the Java reference, would need a whole-program analysis proving that the
-program never observes the numeric value of a pointer (no conversion, REP or OVERLAY involving
-it). That is much more work and easier to get wrong. The remedies affect only programs with data
-in storage; the interpreter stays the oracle, and the golden programs and random programs check
+Pointers as plain array indices, as in the Java reference, would need a whole-program analysis
+proving that the program never observes the numeric value of a pointer (no conversion, REP or
+OVERLAY involving it). That is much more work and easier to get wrong. The remedies affect only
+programs with data in storage; the interpreter stays the oracle, and the golden programs and random programs check
 that the results do not change.

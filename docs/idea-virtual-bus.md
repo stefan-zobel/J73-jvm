@@ -221,9 +221,9 @@ In increasing order of size:
   for a plain copy from an `A 3,4` item. One such field makes the whole program run with the
   interpreter. A program avoids it by rounding with an explicit conversion before the assignment,
   as in `SP(1) = (* A,R 7,8 *)(KK * EE);`, or by declaring the fields without R.
-- **Speed of storage.** Data in storage cost about 8 to 10 times the Java reference
+- **Speed of storage.** Data in storage cost about 2 to 5 times the Java reference
   (`docs/bytecode-backend.md`, section 10, "Access to the word memory"). A controller at 50 Hz does
-  not notice; the remedies listed there would help larger programs.
+  not notice.
 - **Overlapping buffers.** Overlap of absolute overlays must be stated with an
   interference-directive (9.5). No engine relies on its absence, so a missing directive does no
   harm; the analysis warns when absolute overlays overlap without one.

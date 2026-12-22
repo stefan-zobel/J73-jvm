@@ -1780,10 +1780,7 @@ final class Gen {
     /** The place in the frame of storage of the invocation of a formal parameter with storage of its own in the memory. */
     private MemPlace ownPlace(Ctx c, Symbol.Data d) {
         if (d instanceof Symbol.Item it) {
-            return new MemPlace(it.type, types.storageBits(it.type), () -> {
-                autoWord(c, d);
-                wordToBit(c.cb);
-            });
+            return at(c, it.type, types.storageBits(it.type), () -> autoWord(c, d), 0);
         }
         Symbol.Table t = (Symbol.Table) d;
         return new MemPlace(null, tableBits(t), () -> {
@@ -2786,11 +2783,7 @@ final class Gen {
                 if (p == null) {
                     throw new Unsupported("REP of a variable that is not in storage");
                 }
-                mem(cb);
-                p.bit().run();
-                value.run();
-                cb.loadConstant(fieldWidth(p));
-                cb.invokevirtual(MEMORY, "set", MethodTypeDesc.of(CD_void, CD_long, CD_long, CD_int));
+                fieldSet(c, p, value);
             }
             case BFormula.ItemRef r -> {
                 if (r.pointer() != null) {
@@ -3370,7 +3363,25 @@ final class Gen {
     }
 
     /** A variable in the memory: its type, the width of its field and how to push its bit address (a long). */
-    private record MemPlace(Type type, long width, Runnable bit) {}
+    private record MemPlace(Type type, long width, Runnable bit, Runnable word, long offset) {
+        /** A place whose bit address is only known when the program runs. */
+        MemPlace(Type type, long width, Runnable bit) {
+            this(type, width, bit, null, 0);
+        }
+    }
+
+    /**
+     * A place at a known number of bits ({@code offset}) after the start of a word, which
+     * {@code word} pushes (a long). Such a place is read and written without computing its bit
+     * address (see {@link #fieldGet}).
+     */
+    private MemPlace at(Ctx c, Type type, long width, Runnable word, long offset) {
+        return new MemPlace(type, width, () -> {
+            word.run();
+            wordToBit(c.cb);
+            addConstant(c.cb, offset);
+        }, word, offset);
+    }
 
     private void mem(CodeBuilder cb) {
         if (!memUsed) {
@@ -3393,10 +3404,7 @@ final class Gen {
                 if (r.pointer() == null && !inMemory(x)) {
                     return null;
                 }
-                return new MemPlace(x.type, types.storageBits(x.type), () -> {
-                    dataWord(c, x, r.pointer());
-                    wordToBit(cb);
-                });
+                return at(c, x.type, types.storageBits(x.type), () -> dataWord(c, x, r.pointer()), 0);
             }
             case BFormula.TableItemRef r -> {
                 Symbol.TableItem item = r.item();
@@ -3415,6 +3423,25 @@ final class Gen {
                     }
                     shape = t.shape;
                     base = () -> dataWord(c, t, r.pointer());
+                }
+                if (shape.parallel() || !shape.tight()) {
+                    return at(c, item.type, storage().itemWidth(item), () -> {
+                        base.run();
+                        int b = c.local(TypeKind.LONG);
+                        cb.lstore(b);
+                        memEntryNumber(c, shape, r.subscript());
+                        int k = c.local(TypeKind.LONG);
+                        cb.lstore(k);
+                        if (shape.parallel()) {
+                            // base + item.word * n + k
+                            cb.lload(b);
+                            addConstant(cb, (long) item.word * Math.max(entries(shape), 1));
+                            cb.lload(k);
+                            cb.ladd();
+                        } else {
+                            entryWord(c, shape, b, k);
+                        }
+                    }, shape.parallel() ? item.bit : (long) item.word * w + item.bit);
                 }
                 return new MemPlace(item.type, storage().itemWidth(item), () -> {
                     base.run();
@@ -3439,23 +3466,16 @@ final class Gen {
             case BFormula.Deref d -> {
                 Symbol.TypeName tn = ((Type.Pointer) d.pointer().type()).target().type();
                 return switch (tn.typeKind) {
-                    case ITEM -> new MemPlace(tn.itemType, types.storageBits(tn.itemType), () -> {
-                        deref(c, d.pointer(), d.span());
-                        wordToBit(cb);
-                    });
-                    case BLOCK -> new MemPlace(d.type(), storage().blockWords(tn.block.contents()) * w, () -> {
-                        deref(c, d.pointer(), d.span());
-                        wordToBit(cb);
-                    });
+                    case ITEM -> at(c, tn.itemType, types.storageBits(tn.itemType),
+                            () -> deref(c, d.pointer(), d.span()), 0);
+                    case BLOCK -> at(c, d.type(), storage().blockWords(tn.block.contents()) * w,
+                            () -> deref(c, d.pointer(), d.span()), 0);
                     case TABLE -> tablePlace(c, tn.table, () -> deref(c, d.pointer(), d.span()), d.subscript(), d.type());
                 };
             }
             case BFormula.BlockRef r -> {
                 Symbol.Block b = (Symbol.Block) def(r.block());
-                return new MemPlace(r.type(), storage().blockWords(b.shape.contents()) * w, () -> {
-                    dataWord(c, b, r.pointer());
-                    wordToBit(cb);
-                });
+                return at(c, r.type(), storage().blockWords(b.shape.contents()) * w, () -> dataWord(c, b, r.pointer()), 0);
             }
             default -> {
                 return null;
@@ -3473,10 +3493,7 @@ final class Gen {
             }
         }
         if (subscript == null || subscript.isEmpty()) {
-            return new MemPlace(type, storage().tableBits(s), () -> {
-                base.run();
-                wordToBit(cb);
-            });
+            return at(c, type, storage().tableBits(s), base, 0);
         }
         TableShape e = s.entryShape();
         long width;
@@ -3487,6 +3504,24 @@ final class Gen {
                 throw new Unsupported("an entry of a parallel table as a whole");
             }
             width = s.tight() ? s.bitsPerEntry : (long) storage().wordsPerEntry(s) * w;
+        }
+        if (s.parallel() || !s.tight()) {
+            return at(c, type, width, () -> {
+                base.run();
+                int b = c.local(TypeKind.LONG);
+                cb.lstore(b);
+                memEntryNumber(c, s, subscript);
+                int k = c.local(TypeKind.LONG);
+                cb.lstore(k);
+                if (s.parallel()) {
+                    cb.lload(b);
+                    cb.lload(k);
+                    cb.ladd();
+                } else {
+                    entryWord(c, s, b, k);
+                }
+            }, !s.parallel() && e.entryType != null && e.specified
+                    ? (long) e.entryWord * w + (e.entryStarBit ? 0 : e.entryBit) : 0);
         }
         return new MemPlace(type, width, () -> {
             base.run();
@@ -3532,12 +3567,18 @@ final class Gen {
             return;
         }
         // (base + k * wordsPerEntry) * w
+        entryWord(c, s, base, k);
+        wordToBit(cb);
+    }
+
+    /** Pushes the first word of entry k of a serial table that is not tight, at word {@code base}. */
+    private void entryWord(Ctx c, TableShape s, int base, int k) {
+        CodeBuilder cb = c.cb;
         cb.lload(base);
         cb.lload(k);
         cb.loadConstant((long) storage().wordsPerEntry(s));
         cb.lmul();
         cb.ladd();
-        wordToBit(cb);
     }
 
     /** Pushes the bit address of an item of entry k of a table at word {@code base} (Storage.itemPlace). */
@@ -3631,50 +3672,142 @@ final class Gen {
         CodeBuilder cb = c.cb;
         mem(cb);
         expr(c, pointer);
-        cb.loadConstant(m.locsInWord);
+        // LOCSINWORD is a power of two on most machines: then the check needs no division
+        boolean shifts = Integer.bitCount(m.locsInWord) == 1;
+        if (shifts) {
+            cb.loadConstant(Integer.numberOfTrailingZeros(m.locsInWord));
+            cb.loadConstant((long) m.locsInWord - 1);
+        } else {
+            cb.loadConstant(m.locsInWord);
+        }
         // the position of the dereference, as the interpreter reports it
         String where = at != null ? where(at) : c.where;
         loadSite(cb, site("6.1/C18", "a NULL pointer cannot be dereferenced (6.1)", "", where));
         loadSite(cb, site("6.1/C17", "the pointer value ", " is not the address of a word of storage (6.1)", where));
-        cb.invokevirtual(MEMORY, "word", MethodTypeDesc.of(CD_long, CD_long, CD_int, SITE, SITE));
+        if (shifts) {
+            cb.invokevirtual(MEMORY, "wordOf", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_long, SITE, SITE));
+        } else {
+            cb.invokevirtual(MEMORY, "word", MethodTypeDesc.of(CD_long, CD_long, CD_int, SITE, SITE));
+        }
+    }
+
+    /**
+     * Pushes the bits of a field of at most 64 bits in the memory (a long), as an unsigned or a
+     * two's complement number. A field at a known place in one word costs an array access, a
+     * shift and a mask; other fields at a known place are read word by word.
+     */
+    private void fieldGet(Ctx c, MemPlace p, boolean signed) {
+        CodeBuilder cb = c.cb;
+        int n = fieldWidth(p);
+        int w = m.bitsInWord;
+        mem(cb);
+        if (p.word() == null) {
+            p.bit().run();
+            cb.loadConstant(n);
+            cb.invokevirtual(MEMORY, signed ? "getSigned" : "get", MethodTypeDesc.of(CD_long, CD_long, CD_int));
+            return;
+        }
+        int b = fieldWord(cb, p);
+        if (n >= 1 && b + n <= w) {
+            if (signed) {
+                cb.loadConstant(64 - w + b);
+                cb.loadConstant(64 - n);
+                cb.invokevirtual(MEMORY, "getSigned1", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_int));
+            } else {
+                cb.loadConstant(w - b - n);
+                cb.loadConstant(n >= 64 ? -1L : (1L << n) - 1);
+                cb.invokevirtual(MEMORY, "get1", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_long));
+            }
+            return;
+        }
+        cb.loadConstant(b);
+        cb.loadConstant(n);
+        cb.invokevirtual(MEMORY, signed ? "getSignedAt" : "getAt", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_int));
+    }
+
+    /** Stores the low bits of a long, pushed by {@code value}, in a field of at most 64 bits in the memory. */
+    private void fieldSet(Ctx c, MemPlace p, Runnable value) {
+        CodeBuilder cb = c.cb;
+        int n = fieldWidth(p);
+        int w = m.bitsInWord;
+        mem(cb);
+        if (p.word() == null) {
+            p.bit().run();
+            value.run();
+            cb.loadConstant(n);
+            cb.invokevirtual(MEMORY, "set", MethodTypeDesc.of(CD_void, CD_long, CD_long, CD_int));
+            return;
+        }
+        int b = fieldWord(cb, p);
+        if (n >= 1 && b + n <= w) {
+            value.run();
+            cb.loadConstant(w - b - n);
+            cb.loadConstant(n >= 64 ? -1L : (1L << n) - 1);
+            cb.invokevirtual(MEMORY, "set1", MethodTypeDesc.of(CD_void, CD_long, CD_long, CD_int, CD_long));
+            return;
+        }
+        cb.loadConstant(b);
+        value.run();
+        cb.loadConstant(n);
+        cb.invokevirtual(MEMORY, "setAt", MethodTypeDesc.of(CD_void, CD_long, CD_int, CD_long, CD_int));
+    }
+
+    /** Pushes the word in which a field at a known place starts, and returns the bit of the word it starts at. */
+    private int fieldWord(CodeBuilder cb, MemPlace p) {
+        p.word().run();
+        addConstant(cb, p.offset() / m.bitsInWord);
+        return (int) (p.offset() % m.bitsInWord);
     }
 
     /** Pushes the value of a variable in the memory, in the representation of its type. */
     private void memLoad(Ctx c, MemPlace p) {
         CodeBuilder cb = c.cb;
         K k = kind(p.type());
-        mem(cb);
-        p.bit().run();
         if (k == K.C) {
+            mem(cb);
+            p.bit().run();
             cb.loadConstant(p.width());
             cb.loadConstant(m.bitsInByte);
             cb.invokevirtual(MEMORY, "getChars", MethodTypeDesc.of(BYTES, CD_long, CD_long, CD_int));
             return;
         }
         int width = fieldWidth(p);
-        cb.loadConstant(width);
         if (p.type() instanceof Type.Fixed ft) {
             // the field holds width-1-scale fraction bits; a value of the type has ff(t) of them
-            cb.invokevirtual(MEMORY, "getSigned", MethodTypeDesc.of(CD_long, CD_long, CD_int));
+            fieldGet(c, p, true);
             fixedRescale(c, width - 1 - ft.scale(), ff(ft), 'T');
             return;
         }
-        if (mil1750a && p.type() instanceof Type.Float ft) {
-            cb.loadConstant(digits(ft));
-            cb.invokevirtual(MEMORY, "getFloat1750", MethodTypeDesc.of(CD_double, CD_long, CD_int, CD_int));
+        boolean f1750 = mil1750a && p.type() instanceof Type.Float;
+        if (f1750 || k == K.F || k == K.D) {
+            // the place of the field: its bit address, or its word and the bit within the word
+            mem(cb);
+            MethodTypeDesc at;
+            if (p.word() == null) {
+                p.bit().run();
+                at = MethodTypeDesc.of(CD_void, CD_long, CD_int);
+            } else {
+                cb.loadConstant(fieldWord(cb, p));
+                at = MethodTypeDesc.of(CD_void, CD_long, CD_int, CD_int);
+            }
+            String suffix = p.word() == null ? "" : "At";
+            cb.loadConstant(width);
+            if (f1750) {
+                cb.loadConstant(digits((Type.Float) p.type()));
+                cb.invokevirtual(MEMORY, "getFloat1750" + suffix, at.insertParameterTypes(at.parameterCount(), CD_int)
+                        .changeReturnType(CD_double));
+            } else if (k == K.F) {
+                cb.invokevirtual(MEMORY, "getFloat" + suffix, at.changeReturnType(CD_float));
+            } else {
+                cb.invokevirtual(MEMORY, "getDouble" + suffix, at.changeReturnType(CD_double));
+            }
             return;
         }
-        switch (k) {
-            case F -> cb.invokevirtual(MEMORY, "getFloat", MethodTypeDesc.of(CD_float, CD_long, CD_int));
-            case D -> cb.invokevirtual(MEMORY, "getDouble", MethodTypeDesc.of(CD_double, CD_long, CD_int));
-            default -> {
-                boolean signed = p.type() instanceof Type.Int i ? i.signed()
-                        : p.type() instanceof Type.Status s && s.list().signed();
-                cb.invokevirtual(MEMORY, signed ? "getSigned" : "get", MethodTypeDesc.of(CD_long, CD_long, CD_int));
-                if (k == K.I) {
-                    cb.l2i();
-                }
-            }
+        boolean signed = p.type() instanceof Type.Int i ? i.signed()
+                : p.type() instanceof Type.Status s && s.list().signed();
+        fieldGet(c, p, signed);
+        if (k == K.I) {
+            cb.l2i();
         }
     }
 
@@ -3682,32 +3815,50 @@ final class Gen {
     private void memStore(Ctx c, MemPlace p, Runnable value) {
         CodeBuilder cb = c.cb;
         K k = kind(p.type());
-        mem(cb);
-        p.bit().run();
-        value.run();
-        if (k == K.I) {
-            cb.i2l();
-        }
-        if (p.type() instanceof Type.Fixed ft) {
-            fixedRescale(c, ff(ft), fieldWidth(p) - 1 - ft.scale(), 'T');
-        }
         if (k == K.C) {
+            mem(cb);
+            p.bit().run();
+            value.run();
             cb.loadConstant(p.width());
             cb.loadConstant(m.bitsInByte);
             cb.invokevirtual(MEMORY, "setChars", MethodTypeDesc.of(CD_void, CD_long, BYTES, CD_long, CD_int));
             return;
         }
-        cb.loadConstant(fieldWidth(p));
-        if (mil1750a && p.type() instanceof Type.Float ft) {
-            cb.loadConstant(digits(ft));
-            cb.invokevirtual(MEMORY, "setFloat1750", MethodTypeDesc.of(CD_void, CD_long, CD_double, CD_int, CD_int));
+        int width = fieldWidth(p);
+        boolean f1750 = mil1750a && p.type() instanceof Type.Float;
+        if (f1750 || k == K.F || k == K.D) {
+            mem(cb);
+            MethodTypeDesc at;
+            if (p.word() == null) {
+                p.bit().run();
+                at = MethodTypeDesc.of(CD_void, CD_long);
+            } else {
+                cb.loadConstant(fieldWord(cb, p));
+                at = MethodTypeDesc.of(CD_void, CD_long, CD_int);
+            }
+            String suffix = p.word() == null ? "" : "At";
+            int np = at.parameterCount();
+            value.run();
+            cb.loadConstant(width);
+            if (f1750) {
+                cb.loadConstant(digits((Type.Float) p.type()));
+                cb.invokevirtual(MEMORY, "setFloat1750" + suffix, at.insertParameterTypes(np, CD_double, CD_int, CD_int));
+            } else if (k == K.F) {
+                cb.invokevirtual(MEMORY, "setFloat" + suffix, at.insertParameterTypes(np, CD_float, CD_int));
+            } else {
+                cb.invokevirtual(MEMORY, "setDouble" + suffix, at.insertParameterTypes(np, CD_double, CD_int));
+            }
             return;
         }
-        switch (k) {
-            case F -> cb.invokevirtual(MEMORY, "setFloat", MethodTypeDesc.of(CD_void, CD_long, CD_float, CD_int));
-            case D -> cb.invokevirtual(MEMORY, "setDouble", MethodTypeDesc.of(CD_void, CD_long, CD_double, CD_int));
-            default -> cb.invokevirtual(MEMORY, "set", MethodTypeDesc.of(CD_void, CD_long, CD_long, CD_int));
-        }
+        fieldSet(c, p, () -> {
+            value.run();
+            if (k == K.I) {
+                cb.i2l();
+            }
+            if (p.type() instanceof Type.Fixed ft) {
+                fixedRescale(c, ff(ft), width - 1 - ft.scale(), 'T');
+            }
+        });
     }
 
     private static int fieldWidth(MemPlace p) {
@@ -3805,10 +3956,7 @@ final class Gen {
                 if (p == null) {
                     throw new Unsupported("REP of a formula that is not in storage");
                 }
-                mem(cb);
-                p.bit().run();
-                cb.loadConstant(fieldWidth(p));
-                cb.invokevirtual(MEMORY, "get", MethodTypeDesc.of(CD_long, CD_long, CD_int));
+                fieldGet(c, p, false);
             }
             case BFormula.ItemRef r -> {
                 if (r.pointer() != null) {
@@ -5529,10 +5677,7 @@ final class Gen {
         cb.loadConstant(Math.max(1L, types.words(types.storageBits(formal.type))));
         cb.invokevirtual(MEMORY, "push", MethodTypeDesc.of(CD_long, CD_long));
         cb.lstore(base);
-        MemPlace tmp = new MemPlace(formal.type, types.storageBits(formal.type), () -> {
-            cb.lload(base);
-            wordToBit(cb);
-        });
+        MemPlace tmp = at(c, formal.type, types.storageBits(formal.type), () -> cb.lload(base), 0);
         memStore(c, tmp, () -> {
             expr(c, a);
             convert(c, a.type(), formal.type, ' ', true);

@@ -327,6 +327,135 @@ public final class Memory {
         set(bit, Double.doubleToRawLongBits(v), n);
     }
 
+    // ================================================================== fields at a known place (compiled code)
+    //
+    // The compiler knows the word size and the layout of the data, so it passes the word and the
+    // place within the word separately. These methods then need no division.
+
+    private J73Error outside(long w) {
+        return new J73Error(null, "the address " + w + " lies outside the storage of the program", null);
+    }
+
+    /**
+     * Reads a field that lies in word {@code w}, as an unsigned number: the bits {@code mask}
+     * selects after a right shift by {@code shift}.
+     */
+    public long get1(long w, int shift, long mask) {
+        if (w < 1 || w >= size) {
+            throw outside(w);
+        }
+        return (word(w) >>> shift) & mask;
+    }
+
+    /**
+     * Reads a field that lies in word {@code w}, as a two's complement number: a left shift by
+     * {@code left} moves its first bit to the top of a long, an arithmetic right shift by
+     * {@code right} its last bit to the bottom.
+     */
+    public long getSigned1(long w, int left, int right) {
+        if (w < 1 || w >= size) {
+            throw outside(w);
+        }
+        return (word(w) << left) >> right;
+    }
+
+    /** Writes the bits of {@code v} that {@code mask} selects into word {@code w}, {@code shift} bits from its right end. */
+    public void set1(long w, long v, int shift, long mask) {
+        if (w < 1 || w >= size) {
+            throw outside(w);
+        }
+        setWord(w, (word(w) & ~(mask << shift)) | ((v & mask) << shift));
+    }
+
+    /** The word after the last one a field of {@code n} bits from bit {@code b} of word {@code w} touches. */
+    private long end(long w, int b, int n) {
+        long e = w + 1;
+        for (int left = b + n - bitsInWord; left > 0; left -= bitsInWord) {
+            e++;
+        }
+        return e;
+    }
+
+    /**
+     * Reads an n-bit field (n at most 64) that starts at bit {@code b} of word {@code w}
+     * (0 &lt;= b &lt; BITSINWORD), as an unsigned number.
+     */
+    public long getAt(long w, int b, int n) {
+        if (w < 1 || end(w, b, n) > size) {
+            throw outside(w);
+        }
+        long r = 0;
+        while (n > 0) {
+            int take = Math.min(n, bitsInWord - b);
+            r = (r << take) | ((word(w) >>> (bitsInWord - b - take)) & mask(take));
+            n -= take;
+            b = 0;
+            w++;
+        }
+        return r;
+    }
+
+    /** As {@link #getAt}, as a two's complement number. */
+    public long getSignedAt(long w, int b, int n) {
+        long v = getAt(w, b, n);
+        return n >= 64 ? v : (v << (64 - n)) >> (64 - n);
+    }
+
+    /** Writes the low n bits (n at most 64) of {@code v} into the field that starts at bit {@code b} of word {@code w}. */
+    public void setAt(long w, int b, long v, int n) {
+        if (w < 1 || end(w, b, n) > size) {
+            throw outside(w);
+        }
+        while (n > 0) {
+            int take = Math.min(n, bitsInWord - b);
+            int shift = bitsInWord - b - take;
+            long m = mask(take) << shift;
+            setWord(w, (word(w) & ~m) | (((v >>> (n - take)) << shift) & m));
+            n -= take;
+            b = 0;
+            w++;
+        }
+    }
+
+    public float getFloatAt(long w, int b, int n) {
+        return Float.intBitsToFloat((int) getAt(w, b, n));
+    }
+
+    public void setFloatAt(long w, int b, float v, int n) {
+        setAt(w, b, Float.floatToRawIntBits(v) & 0xFFFFFFFFL, n);
+    }
+
+    public double getFloat1750At(long w, int b, int n, int digits) {
+        return Floats1750.decode(getAt(w, b, n), digits);
+    }
+
+    public void setFloat1750At(long w, int b, double v, int n, int digits) {
+        setAt(w, b, Floats1750.encode(v, digits), n);
+    }
+
+    public double getDoubleAt(long w, int b, int n) {
+        return Double.longBitsToDouble(getAt(w, b, n));
+    }
+
+    public void setDoubleAt(long w, int b, double v, int n) {
+        setAt(w, b, Double.doubleToRawLongBits(v), n);
+    }
+
+    /**
+     * The word a pointer value designates, as {@link #word}, for a LOCSINWORD of 2**shift
+     * ({@code low} is LOCSINWORD - 1).
+     */
+    public long wordOf(long pointer, int shift, long low, Site nul, Site invalid) {
+        if (pointer == 0) {
+            throw nul.fail();
+        }
+        long w = pointer >> shift;
+        if (pointer < 0 || (pointer & low) != 0 || w >= size) {
+            throw invalid.fail(pointer);
+        }
+        return w;
+    }
+
     /** The characters of a field of {@code width} bits, right-aligned in it, one byte of {@code bb} bits each. */
     public byte[] getChars(long bit, long width, int bb) {
         int n = (int) (width / bb);
