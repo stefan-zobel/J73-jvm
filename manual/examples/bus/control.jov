@@ -23,7 +23,7 @@ BEGIN
     END
   OVERLAY HEADER, MESSAGE;
   CONSTANT ITEM GAINP F = 1.5;        "proportional gain"
-  CONSTANT ITEM GAINI F = 0.08;       "integral gain per second"
+  ITEM GAINI F = 0.08;                "integral gain per second"
   CONSTANT ITEM VMAX F = 0.9999;      "A 0,15 cannot hold 1"
   ITEM SETPOINT F = 1.0;
   ITEM LEVEL F = 0.5;
@@ -31,6 +31,12 @@ BEGIN
   ITEM VALVE F = 0.0;
   ITEM ERR F;
   ITEM RUNNING B 1;
+  ITEM FRAMES S 15 = 150;
+  IF ARGCNT > 0;                      "any argument: no integral part"
+    BEGIN
+    GAINI = 0.0;
+    FRAMES = 60;
+    END
   " end excerpt "
   IF BUSOPEN('TANK', 'FAULT=1,NORESP,101,110', LOC(HEADER),
              WORDSIZE(HEADER) + WORDSIZE(MESSAGE)) <> V(NORM);
@@ -41,7 +47,7 @@ BEGIN
   PUTA(SYSOUT, 'frame  set  level  valve', 0);
   ENDREC(SYSOUT);
   " begin excerpt "
-  FOR K : 1 BY 1 WHILE K <= 150;
+  FOR K : 1 BY 1 WHILE K <= FRAMES;
     BEGIN
     IF K = 61;
       SETPOINT = 2.0;

@@ -1,12 +1,50 @@
 \chapter{Compools}\label{ch-compools}
 
-A \term{compool} is a module that holds declarations shared by other
-modules: constants, types, data, and the headings of procedures that are
-defined elsewhere (\std{1.2.1}). A module imports names from a compool
-with a compool-directive (\std{9.1}). \bigbook{11}{Modules and compools}
-explains compools, procedure modules and the forms of the directive. This
-chapter describes how J73-jvm finds the files of a program that consists
-of several modules, and the two compools it supplies.
+A program of any size is divided into \term{modules} that are compiled
+separately (\std{1.1}). The modules have to agree on what they share:
+constants, types, the layout of common data, and the parameters of the
+procedures that one module defines and others call. J73 keeps these
+declarations in a module of their own, the \term{compool}
+(\std{1.2.1}). The \emph{Computer Programming Manual for the JOVIAL (J73)
+Language} says that a compool ``provides for the communication of names
+between separately compiled modules'' (its Section 16.2.2). A module
+imports names from a compool with a compool-directive (\std{9.1}).
+
+A programmer of C or Java finds most of this familiar:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}}
+\toprule
+In C or Java & In J73 \\
+\midrule
+a header file with declarations & a compool \\
+\cmd{\#include "limits.h"}, \cmd{import} & \code|!COMPOOL ('LIMITS');| \\
+\cmd{extern int count;}, a declaration without a body & a \code|REF|
+  declaration: defined in another module \\
+\cmd{int count;} in one \cmd{.c} file, a body & a \code|DEF| declaration:
+  defined here, usable by other modules \\
+\cmd{\#define}, \cmd{typedef} in a header & a constant or a type in a
+  compool, neither \code|DEF| nor \code|REF| \\
+the linker & the binding of every \code|REF| to its \code|DEF|
+  (\std{9.0}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two differences matter. First, a compool is a module of the language,
+not a piece of text. Its declarations are analyzed as declarations, the
+directive imports names, all of them or only those it lists, and every
+use is checked against the declaration, as an Ada compiler checks the uses
+of a package specification. The textual counterpart of \cmd{\#include} is
+the copy-directive (Section~\ref{sec-compools-copy}). Second, a compool
+can own data: a table declared \code|DEF| in a compool is allocated with
+the compool, and every module that imports the compool uses the same
+storage. In C this takes two files, an \cmd{extern} declaration in the
+header and the definition in one \cmd{.c} file; a compool is both.
+\bigbook{11}{Modules and compools} explains compools, procedure modules
+and the forms of the directive. This chapter describes how J73-jvm finds
+the files of a program that consists of several modules, and the two
+compools it supplies.
 
 \section{A program of three modules}\label{sec-compools-example}
 
@@ -25,6 +63,30 @@ needs:
 \cmd{compile} takes the same files, and the jar it writes holds the whole
 program:
 \session{compools/compile}
+
+The declarations of \code|LIMITS| play four different parts:
+\begin{itemize}
+\item \code|MAXTEMP| and \code|CELSIUS| are neither \code|DEF| nor
+  \code|REF|. Every module that imports the compool knows their values
+  and definitions when it is compiled, as it would know a
+  \cmd{\#define} and a \cmd{typedef} of a header.
+\item \code|READINGS| is \code|DEF|: the compool owns the table and its
+  initial values. \code|MONITOR| uses it without declaring it again, and
+  any other module that imported \code|LIMITS| would see the same five
+  entries.
+\item \code|CLAMP| is \code|REF|: the compool promises a function of this
+  heading, and the procedure module in \cmd{clamp.jov} keeps the promise
+  with \code|DEF PROC|. When the program is run or compiled, the call in \code|MONITOR|
+  is bound to that definition.
+\item \cmd{clamp.jov} imports \code|LIMITS| as well, so the analysis
+  checks the definition against the declaration (\std{3.0}). A definition
+  that differs is an error, even though the module on its own would be
+  correct:
+\end{itemize}
+\program{compools/wide}
+\session{compools/wide}
+A C compiler finds such a difference only if the \cmd{.c} file includes
+its own header; a J73 module that imports its compool is always checked.
 
 \section{How J73-jvm finds a file}\label{sec-compools-find}
 

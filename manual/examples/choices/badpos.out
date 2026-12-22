@@ -1,0 +1,11 @@
+$ j73 check --profile mil1750a.properties badpos.jov
+badpos.jov:8:15: error: the overlay-address 0 must be a positive multiple of LOCSINWORD (1): this implementation takes it as the value of LOC for the first word of the overlay, and 0 is NULL (2.6, 6.3.1)
+badpos.jov:10:15: error: the overlay at address 32764 must not extend across word 32768, where this implementation divides the static data from the stack (2.6)
+badpos.jov:11:15: error: the overlay at address 65536 lies beyond the storage of this implementation, which has 65536 words (2.6)
+$ echo $?
+1
+$ j73 check --profile j73-32.properties badpos.jov
+badpos.jov:8:15: error: the overlay-address 0 must be a positive multiple of LOCSINWORD (4): this implementation takes it as the value of LOC for the first word of the overlay, and 0 is NULL (2.6, 6.3.1)
+badpos.jov:9:15: error: the overlay-address 40962 must be a positive multiple of LOCSINWORD (4): this implementation takes it as the value of LOC for the first word of the overlay, and 0 is NULL (2.6, 6.3.1)
+$ echo $?
+1

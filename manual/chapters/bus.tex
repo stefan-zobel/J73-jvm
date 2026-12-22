@@ -2,15 +2,56 @@
 
 J73 programs ran on computers inside aircraft, ships and missiles, where
 they exchanged data with sensors, actuators and other computers over a
-data bus. A program of that kind does little on its own: it reads its
-inputs from the bus, computes, and writes its outputs back, frame after
-frame. J73-jvm gives such a program a \term{virtual bus}: a device
+data bus. J73-jvm gives such a program a \term{virtual bus}: a device
 written in Java that reads and writes a part of the program's storage
 once in every frame. The device can be a simulated MIL-STD-1553B bus, the
-bus of most military aircraft since the 1970s, with simulated terminals
-and the physical system behind them. This chapter describes the compool
-\code|J73BUS|, the two supplied devices, and how to write a device of your
-own.
+bus of most military aircraft since the 1970s, with simulated subsystems
+and the physical system behind them.
+
+This chapter assumes no experience with programs of that kind. The first
+section explains how they work and the words used for them; the following
+sections describe the compool \code|J73BUS|, the two devices supplied with
+J73-jvm, how to write a device of your own, and, as the conclusion, a
+program that controls a simulated water tank.
+
+\section{Programs that run in frames}\label{sec-bus-embedded}
+
+An \term{embedded} computer is a part of a machine. It has no screen and
+no keyboard for a user, and often no files. Its inputs come from
+\term{sensors}, which measure a speed, a temperature or the position of a
+rudder; its outputs go to \term{actuators}, which open a valve, turn a
+motor or move a needle on a display. Between them, the program computes
+what the machine should do next.
+
+Most such programs are built around one loop that runs at a fixed rate,
+say fifty times a second. Each pass of the loop is a \term{frame}: the
+program reads all its inputs, computes, writes all its outputs, and waits
+for the next frame to begin. Readers who have written a game know the
+pattern as the game loop, which reads the controls, updates the world and
+draws a picture, sixty times a second. The fixed rate matters for two
+reasons. Computations such as filters and controllers assume that the
+same time passes from one frame to the next. And the program must be
+predictable: whatever happens, it must finish its work before the next
+frame begins.
+
+Two ways of exchanging data matter here. A device can appear as words of
+storage at fixed addresses, which the program reads and writes like
+variables; J73 describes such words with an overlay at an absolute address
+(Section~\ref{sec-choices-overlays}). Or the units of the machine share a
+\term{data bus}: instead of a wire for each signal, one cable connects all
+of them, and a protocol decides who may send. On a MIL-STD-1553B bus one
+computer, the \term{bus controller}, asks, and the other units, the
+\term{remote terminals}, answer, much as a USB host polls the devices
+plugged into it. A message on the bus is a short sequence of 16-bit words,
+whose bits are divided into fields: an address, a count, a few flags.
+
+J73-jvm simulates the bus, not the clock. A frame of J73-jvm is not a
+fixed time: it is one call of a procedure, during which the simulated
+devices, and the simulated physics behind them, advance by one frame.
+J73-jvm does not wait between frames: the next frame begins when the
+program calls the procedure again. The tank at the end of this chapter
+takes one second of simulated time per frame, however long the computer
+needs for it.
 
 \section{The idea}\label{sec-bus-idea}
 
@@ -24,18 +65,33 @@ the standard:
   is deterministic when the device is.
 \item \emph{The window is ordinary storage.} The program gives the device
   the location of a table, the \term{window}, and the number of its words.
-  It describes what the words mean with a specified table, whose items are
-  placed at given bits of given words (\std{2.1.2.4}); this is how message
-  formats with bit fields are written in J73
-  (\bigbook{7}{Tables and blocks}). In a specified table an item occupies
-  exactly the bits of its size, so \code|U 16| is one word under
-  \cmd{mil1750a}, unlike the items of Section~\ref{sec-choices-storage}.
+  It is the place where program and device exchange data, like a buffer
+  that a Java program shares with a native library. The program describes
+  what the words mean with a specified table, whose items are placed at
+  given bits of given words (\std{2.1.2.4}); this is how message formats
+  with bit fields are written in J73 (\bigbook{7}{Tables and blocks}). In
+  a specified table an item occupies exactly the bits of its size, so
+  \code|U 16| is one word under \cmd{mil1750a}, unlike the items of
+  Section~\ref{sec-choices-storage}.
 \item \emph{No rule beyond the standard.} The standard knows no data that
   change outside the program. The words of the window change only while
   the program calls \code|BUSOPEN| or \code|BUSFRAME|, so to the program
   they are changed by an external procedure it invoked, just as an output
   parameter is.
 \end{itemize}
+One frame then goes as follows:
+\begin{center}\small
+\begin{tabular}{@{}rp{0.42\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Step & The program & The device \\
+\midrule
+1 & writes its outputs into the window & \\
+2 & calls \code|BUSFRAME| & \\
+3 & & reads the outputs from the window, advances by one frame, and writes the new inputs into the window \\
+4 & reads its inputs from the window when \code|BUSFRAME| returns, and computes the outputs of the next frame & \\
+\bottomrule
+\end{tabular}
+\end{center}
 A run has at most one open device. A simulated bus with several terminals
 is one device.
 
@@ -91,6 +147,14 @@ in each frame the device sets input $i$ to output $i$ plus one. The option
 becomes \code|FALSE| in frame $n$. The program below doubles what it gets
 back:
 \program{bus/echo}
+The window \code|WIN| is a specified table with a single entry of five
+words (\code|W 5|); \code|POS(0,3)| places \code|IN1| at bit 0 of word 3.
+Before the loop the program writes its first outputs, 10 and $-1$. In
+frame 1 the device adds one to each and writes 11 and 0 into the inputs;
+the program prints them and writes $2 \cdot 11 = 22$ and 0 as its next
+outputs, which come back in frame 2 as 23 and 1, and so on. With
+\cmd{FRAMES=4}, \code|BUSFRAME| sets \code|RUNNING| to \code|FALSE| in
+frame 4, and the loop ends:
 \session{bus/echo}
 
 \code|BUSOPEN| reports what is wrong, and leaves the decision to the
@@ -109,23 +173,60 @@ way, with a message that names the device and the failure, such as
 \section{A MIL-STD-1553B bus}\label{sec-bus-mil1553}
 
 The device \code|MIL1553| simulates a MIL-STD-1553B data bus at the level
-of messages. The program is the \term{bus controller}: it writes the
-commands of the messages into the window, and each frame sends them to
-\term{remote terminals}, the simulated subsystems on the bus, addressed by
-numbers from 0 to 30. The signals, their timing on the wire and their
-coding are not simulated, and words are never corrupted; faults come from
-the options. A word of the bus has 16 bits, and so must a word of the
-window: the device works on the profiles whose \code|BITSINWORD| is 16,
-\cmd{mil1750a}, \cmd{pm16} and \cmd{tiny16}, and gives \code|V(WINDOW)| on
-others. \cmd{docs/bus-mil1553.md} describes the device in full, with the
-sections of MIL-STD-1553B it follows; this section gives what a program
-needs.
+of messages. The program is the bus controller: it writes the commands of
+the messages into the window, and each frame sends them to the remote
+terminals, the simulated subsystems on the bus. The signals, their timing
+on the wire and their coding are not simulated, and words are never
+corrupted; faults come from the options. A word of the bus has 16 bits,
+and so must a word of the window: the device works on the profiles whose
+\code|BITSINWORD| is 16, \cmd{mil1750a}, \cmd{pm16} and \cmd{tiny16}, and
+gives \code|V(WINDOW)| on others. \cmd{docs/bus-mil1553.md} describes the
+device in full, with the sections of MIL-STD-1553B it follows; this
+section gives what a program needs.
+
+\subsection*{How the bus works}
+
+The bus connects one controller with up to 31 terminals, which have the
+addresses 0 to 30. Only the controller starts a message; a terminal speaks
+only when it is asked, and only once in a message. Three kinds of words
+travel on the bus: \term{command words}, which only the controller sends,
+\term{status words}, which only the terminals send, and \term{data words},
+which either sends. Every word has 16 bits.
+
+The directions are named from the point of view of the terminal. A
+\term{receive} command tells a terminal to receive data words from the
+controller; a \term{transmit} command tells it to transmit data words to
+it. A terminal has 30 \term{subaddresses}, 1 to 30, which select what the
+data mean, much as a port number selects a service on a network host: a
+sensor might send its measurement on subaddress 1 and its temperature on
+subaddress 2. In every message, the terminal answers with its
+\term{status word}, which says that the message arrived and carries a few
+flags. A controller that gets no status word knows that the terminal did
+not answer.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.25\linewidth}>{\raggedright}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+Message & The controller sends & The terminals answer \\
+\midrule
+controller to terminal & a receive command, then the data words & the status word \\
+terminal to controller & a transmit command & the status word, then the data words \\
+terminal to terminal & a receive command to terminal $B$, then a transmit command to terminal $A$ & $A$: its status word and the data words; then $B$: its status word \\
+mode command & a command with subaddress 0 or 31, whose last field is a mode code & the status word \\
+\bottomrule
+\end{tabular}
+\end{center}
+A mode command manages the terminal instead of moving data: mode code 2,
+for instance, asks for nothing but the status word. A receive command to
+address 31 is a \term{broadcast}: every terminal receives the data words,
+and none answers.
 
 \subsection*{The window}
 
-The window is a header of 4 words followed by message blocks of 38 words
-each. Bits are numbered from the most significant bit of a word, as the
-positions of a specified table are.
+The program writes the messages of a frame into the window, one
+\term{block} for each, and the device carries them out and writes the
+results back. The window is a header of 4 words followed by blocks of 38
+words each:
 
 \begin{center}\small
 \begin{longtable}{@{}l>{\raggedright}p{0.62\linewidth}l@{}}
@@ -147,30 +248,46 @@ block 6 to 37 & Data words 1 to 32. & program or device \\
 \bottomrule
 \end{longtable}
 \end{center}
-A command word holds the terminal address in bits 0 to 4 (31 is a
-broadcast to all terminals), in bit 5 whether the terminal is to transmit
-(1) or receive (0), in bits 6 to 10 the subaddress, a channel of the
-terminal, from 1 to 30, and in bits 11 to 15 the number of data words, 0
-meaning 32. A subaddress of 0 or 31 makes the command a mode command,
-whose last field is then a mode code, such as 2 for ``transmit your
-status word''. A status word holds the address of the terminal in bits 0
-to 4, and in bits 5 to 15 its flags: message error (bit 5), broadcast
-received (bit 11), busy (bit 12), subsystem flag (bit 13) and terminal
-flag (bit 15), among others.
+
+Bits are numbered from the most significant bit of a word, as the
+positions of a specified table are: in a 16-bit word, bit $b$ has the
+value $2^{15-b}$, so bit 0 is worth 32768 and bit 15 is worth 1. Much of
+today's documentation counts the other way. A command word has four
+fields:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Bits 0 to 4 & Bit 5 & Bits 6 to 10 & Bits 11 to 15 \\
+\midrule
+terminal address & 1 transmit, 0 receive & subaddress & number of data words, 0 meaning 32 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The command ``terminal 3, receive two data words on subaddress 2'' is
+therefore the bits \cmd{00011 0 00010 00010}, the number
+$3 \cdot 2048 + 2 \cdot 32 + 2 = 6210$. A program need not compute such
+numbers: the specified table of the next example has an item for each
+field, and the assignment \code|ADDRESS(1) = 3;| puts the 3 into bits 0
+to 4. A subaddress of 0 or 31 makes the command a mode command, whose last
+field is then the mode code. A status word holds the address of the
+terminal in bits 0 to 4, and in bits 5 to 15 its flags: message error
+(bit 5), broadcast received (bit 11), busy (bit 12), subsystem flag
+(bit 13) and terminal flag (bit 15), among others.
 
 \subsection*{Messages, time and faults}
 
-A block with a receive command sends data words from the controller to a
-terminal, which answers with its status word. A block with a transmit
-command asks a terminal for data words, which it sends after its status
-word. A block with the control bit 0 moves data words from the terminal
-of command word 2 to the terminal of command word 1. Each terminal of the
-device \code|MIL1553| keeps for each subaddress the data words it last
-received there, and transmits them when asked.
+Each terminal of the device \code|MIL1553| keeps for each subaddress the
+data words it last received there, and transmits them when asked. A block
+whose control word has bit 0 set moves data words from the terminal of
+command word 2 to the terminal of command word 1.
 
 The bus adds up the time of each message in microseconds: 20 for each
 word on the bus, 8 before each status word, 14 for a status word that does
-not come, and 4 after each message. The options of \code|MIL1553| are
+not come, and 4 after each message. This tells a program whether its
+messages still fit into a frame.
+
+A real bus has terminals that fail, and a program must cope with them. The
+options of \code|MIL1553| therefore include faults. The options are
 \cmd{RT=}$a,b,\ldots$, the addresses of the terminals; \cmd{FRAMES=}$n$,
 as for \code|LOOP|; and any number of faults
 \cmd{FAULT=}\emph{rt,kind,first,last}, which make the terminal at address
@@ -183,11 +300,15 @@ word only.
 
 \subsection*{An example}
 
-The program below declares the window as two specified tables, which an
-overlay-declaration places one after the other. Terminals 3 and 4 are on
+The program below declares the window as two specified tables, the
+header and three blocks, which an overlay-declaration places one after
+the other (Section~\ref{sec-choices-overlays}). Terminals 3 and 4 are on
 the bus. In each frame, block 1 sends two data words to subaddress 2 of
 terminal 3, block 2 moves them from there to subaddress 5 of terminal 4,
-and block 3 asks terminal 4 for them. Terminal 4 is busy in frame 2:
+and block 3 asks terminal 4 for them. The program writes the commands
+once, before the loop, since the same messages go out in every frame; in
+the loop it changes only the data it sends. Terminal 4 is busy in
+frame 2:
 \program{bus/mission}
 \session{bus/mission}
 Each line shows the frame, the bus time, the number of blocks with an
@@ -199,8 +320,9 @@ block 3 again 92, together 324. In frame 2 terminal 4 is busy: it
 receives nothing in block 2 and sends only its status word in block 3,
 which takes $20 + 8 + 20 + 4 = 52$ microseconds, so block 3 keeps the data
 of frame 1. Both blocks report the flag, and the status word is
-$8192 = 4 \cdot 2048$, the address 4 in bits 0 to 4, plus 8, the busy
-bit. On the 32-bit profile the bus cannot work, and the program says so.
+$8200 = 4 \cdot 2048 + 8$: the address 4 in bits 0 to 4, and $8 =
+2^{15-12}$, the busy bit 12. On the 32-bit profile the bus cannot work,
+and the program says so.
 
 \section{A device of your own}\label{sec-bus-device}
 
@@ -208,7 +330,8 @@ A device is a Java class that implements the interface
 \cmd{org.j73.bus.BusDevice} of the jar of J73-jvm, has a public
 constructor without parameters, and is listed in a file
 \cmd{META-INF/services/org.j73.bus.BusDevice}; J73-jvm finds it with the
-\cmd{ServiceLoader} of Java.
+\cmd{ServiceLoader} of Java, which loads the classes that such files on
+the class path name.
 
 \begin{center}\small
 \begin{longtable}{@{}>{\raggedright}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
@@ -235,20 +358,34 @@ broadcast)} gets the data words of a receive command, and \cmd{transmit(sa,
 words)} fills those of a transmit command; either returns \cmd{false} to
 reject the command, which the terminal then answers with a message error.
 
-The device \code|TANK| below is a water tank with an inlet valve and an
-outlet. Terminal 1 is the level sensor; it transmits the level on
-subaddress 1 as one word \code|A 3,12|, meters with 12 fraction bits.
-Terminal 2 is the valve; it receives the opening on subaddress 1 as one
-word \code|A 0,15|, from 0 for closed to just below 1 for open. A frame is
-one second. After the messages of a frame the level changes by the inflow,
-proportional to the opening, minus the outflow, proportional to the
-square root of the level:
+The device \code|TANK| below simulates a water tank. Water flows in
+through a valve at the top and out through an opening at the bottom. The
+more the valve is open, the more flows in; the higher the water stands,
+the harder it presses on the opening, and the more flows out: the outflow
+grows with the square root of the level. Two terminals connect the tank
+to the bus:
+\begin{itemize}
+\item Terminal 1 is the level sensor. It transmits the level on
+  subaddress 1 as one word \code|A 3,12|: a fixed-point value with 3 bits
+  before and 12 bits after the binary point (\bigbook{3}{Scalar types}),
+  that is, the level in meters times $2^{12} = 4096$ as a 16-bit integer.
+  It holds levels from $-8$ to just below 8~meters in steps of
+  $\frac{1}{4096}$~meter.
+\item Terminal 2 is the valve. It receives the opening on subaddress 1 as
+  one word \code|A 0,15|, from 0 for closed to just below 1 for open,
+  the opening times $2^{15}$.
+\end{itemize}
+A frame is one second. After the messages of a frame, the device adds to
+the level the inflow minus the outflow of one second, the simplest way to
+advance a simulation in time (Euler's method):
 \javafile{bus/tank/guide/Tank.java}
-A fixed-point value travels as its bits: an item \code|A 3,12| holds the
-level times $2^{12}$ as a 16-bit two's complement integer, which is how
-the sensor writes it. Java's \cmd{double} arithmetic and \cmd{Math.sqrt}
-are exactly specified, so the device computes the same on every
-computer.
+The two terminals are anonymous classes, and the connection that
+\cmd{open} returns is a lambda: \cmd{Connection} has only the one method
+\cmd{frame()} that a device must write, so a lambda can stand for it. A
+fixed-point value travels as its bits, which is why the sensor multiplies
+by 4096 and the valve divides by 32768. Java's \cmd{double} arithmetic and
+\cmd{Math.sqrt} are exactly specified, so the device computes the same on
+every computer.
 
 The service file \cmd{META-INF/services/org.j73.bus.BusDevice} holds the
 line \cmd{guide.Tank}. The device is compiled against the jar of J73-jvm
@@ -264,15 +401,58 @@ Windows the class path is separated by \cmd{;} instead of \cmd{:}.
 
 \section{A closed loop}\label{sec-bus-loop}
 
-The controller below keeps the level of the tank at a set point. It is a
-proportional-integral controller: the valve opening is the difference
-between the set point and the level, times a gain, plus the sum of all
-earlier differences, times another gain. The sum stops growing while the
-valve is fully open or closed, so that it does not overshoot when the
-valve comes back into range. The set point rises from 1 meter to 2 at
-frame 61, and the level sensor fails in frames 101 to 110, during which
-the controller keeps the last level it received:
+The program of this section keeps the water in the tank at a given level,
+the \term{set point}. It is a \term{controller}, and it works in a
+\term{closed loop}: in each frame it measures the level, compares it with
+the set point, and sets the valve accordingly, so that its outputs act on
+what it measures next. A thermostat and the cruise control of a car work
+the same way.
+
+\subsection*{Two parts of a controller}
+
+The simplest rule opens the valve in proportion to the
+\term{error}, the set point minus the level: the lower the water, the
+wider the valve. This \term{proportional} part alone does not reach the
+set point. To keep the level steady, the valve must let in as much as
+flows out, which takes an opening of $0.5\sqrt{h}$ for a level $h$ in this
+tank. A proportional controller with the gain 1.5 opens the valve by
+$1.5\,(1 - h)$ for the set point 1, so the level settles where both are
+equal, at $h \approx 0.718$, and stays below the set point for good.
+Started with any argument, the program shown below leaves out its other
+part for 60 frames and shows exactly this:
+\session{bus/ponly}
+The second part, the \term{integral} part, removes the remaining error. It
+adds up the errors of all frames, multiplied by a second gain, and adds
+the sum to the opening. As long as any error remains, the sum grows, and
+the valve opens a little further, until the error is gone; from then on,
+the sum alone holds the valve where it must be. A controller with both
+parts is a \term{proportional-integral} or PI controller.
+
+The sum must not grow while the valve cannot open any further, or close
+any further: it would then grow without effect, and once the valve came
+back into range, the oversized sum would drive the level past the set
+point. The
+program therefore stops adding while the valve is at a limit.
+
+\subsection*{The program}
+
+The controller below sets the set point to 1 meter and raises it to 2 at
+frame 61. To test how it copes with a failure, the option
+\cmd{FAULT=1,NORESP,101,110} makes the level sensor fail in frames 101 to
+110; while it is silent, the controller keeps the last level it received:
 \program{bus/control}
+The window is the header and two blocks. Block 1 sends the opening to the
+valve, terminal 2; block 2 asks the sensor, terminal 1, for the level.
+The items \code|VALVEWORD| and \code|LEVELWORD| both lie at bit 0 of
+word 6, the first data word of a block: they are two names, with two
+types, for the same word, which a specified table allows (\std{2.1.2.4}).
+The program uses \code|VALVEWORD| in block 1 and \code|LEVELWORD| in
+block 2. The conversion \code|(* A 0,15 *)(VALVE)| turns the floating
+opening into the fixed-point word the valve expects, and
+\code|(* F *)(LEVELWORD(2))| turns the level back into a floating value.
+\code|NOANSWER| is the bit of the block status that reports a terminal
+that did not answer.
+
 Every fifth frame, the procedure \code|SHOW| writes the frame, the set
 point, the level, the valve opening, and a small plot, in which \cmd{*}
 marks the level, \cmd{|} the set point, and \cmd{?} a level that the
@@ -280,12 +460,13 @@ sensor did not send:
 \session{bus/control}
 The level settles at 1 meter with the valve at 0.502 and at 2 meters at
 0.707; for a steady level the inflow must equal the outflow, so the
-opening is $0.5\sqrt{h}$. After the step the valve stays fully open until
-the level comes near the set point; the opening 0.9999, the largest that
-the program allows because \code|A 0,15| cannot hold 1, is printed with
-three decimals as 1.000. While the sensor is silent, the controller works
-with a level that is too low and opens the valve a little more, so the
-level rises above the set point and returns when the sensor answers again.
+opening is $0.5\sqrt{h}$, as above. After the step the valve stays fully
+open until the level comes near the set point; the opening 0.9999, the
+largest that the program allows because \code|A 0,15| cannot hold 1, is
+printed with three decimals as 1.000. While the sensor is silent, the
+controller works with a level that is too low and opens the valve a
+little more, so the level rises above the set point and returns when the
+sensor answers again.
 
 The same program runs on the interpreter with the same output, since the
 device and both engines compute deterministically.

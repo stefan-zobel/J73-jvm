@@ -193,6 +193,15 @@ function Code(el)
   return pandoc.RawInline("html", '<code class="j73">' .. j73(el.text) .. "</code>")
 end
 
+-- Pandoc writes most formulas as HTML, but keeps square roots and some
+-- fractions as TeX; they become a root sign and a slash.
+function Math(el)
+  local s = el.text:gsub("\\sqrt{(.-)}", "√%1"):gsub("\\frac{(.-)}{(.-)}", "%1/%2")
+  if s ~= el.text then
+    return pandoc.Math(el.mathtype, s)
+  end
+end
+
 -- The boxes of preamble.tex.  Pandoc does not know tcolorbox and keeps
 -- the environments as blocks with their name as class.
 local box_title = {pitfall = "Pitfall.", implnote = "Implementation note."}

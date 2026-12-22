@@ -1,0 +1,23 @@
+START
+!COMPOOL ('J73IO');
+PROGRAM FIXED;
+BEGIN
+  " a sign bit, 3 bits before the binary point, 12 after it "
+  ITEM LEVEL A 3,12;
+  ITEM STEP A 3,12 = 0.25;
+  LEVEL = 0.1;
+  SHOW;
+  LEVEL = 2.5;
+  SHOW;
+  LEVEL = LEVEL + STEP;
+  SHOW;
+  LEVEL = MAXFIXED(3,12);
+  SHOW;
+  PROC SHOW;
+  BEGIN
+    PUTF(SYSOUT, (* F MAXFLOATPRECISION *)(LEVEL), 15, 10);
+    PUTI(SYSOUT, (* S 31 *)((* F MAXFLOATPRECISION *)(LEVEL) * 4096.0), 8);
+    ENDREC(SYSOUT);
+  END
+END
+TERM

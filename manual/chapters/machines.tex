@@ -14,6 +14,25 @@ implementation parameters of one target machine. The same program can
 give different results on different profiles, as it would have on
 different computers.
 
+\subsection*{The host and the target}
+
+The standard does not assume that a program is compiled on the computer
+that runs it. ``All compile-time computations are performed using the
+range and precision parameters of the target machine'' (\std{5.0}): the
+compiler works on one computer, the \term{host}, for another, the
+\term{target}, and must compute every value the program will see as the
+target would. A program for an embedded computer was built this way, on
+a larger computer, and then loaded into the target. Programmers who know
+cross-compilers for microcontrollers or phones know the arrangement.
+
+J73-jvm is in the same position. The host is the JVM, with its 32-bit
+\cmd{int}, its 64-bit \cmd{long} and its IEEE~754 \cmd{double}; the
+target is the machine that the profile describes. No value of the
+program is computed with the arithmetic of the JVM where the target
+would compute it otherwise: a 16-bit word holds 16 bits, a 1750A
+floating-point result is truncated as a 1750A truncates it, and storage
+has as many words as the profile says.
+
 \section{The supplied profiles}\label{sec-machines-profiles}
 
 The directory \cmd{testdata/profiles} holds four profiles:
@@ -43,6 +62,37 @@ every value carries its basis: stated by MIL-STD-1750A, with the section
 (\cmd{[derived]}), or a choice of J73-jvm (\cmd{[choice]}):
 \lstinputlisting[style=plain,firstline=1,lastline=17]{../testdata/profiles/mil1750a.properties}
 
+\subsection*{Word addresses and byte addresses}
+
+The two main profiles differ in a way that a programmer of today rarely
+meets: what an address designates. On the computers of today, every byte
+has an address of its own, and a 32-bit word occupies four consecutive
+addresses. Some computers of the 1970s and 1980s, the 1750A among them,
+gave an address only to a whole word; there was no address of a single
+byte, and a character or a small item had to be found by its position in
+a word. The implementation parameter \code|LOCSINWORD| tells which kind
+of machine a profile describes, as the number of addresses that a word
+occupies (\std{1.4}):
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& \cmd{mil1750a} & \cmd{j73-32} \\
+\midrule
+bits in a word, \code|BITSINWORD| & 16 & 32 \\
+addresses per word, \code|LOCSINWORD| & 1 & 4 \\
+address of the word after word 100 & 101 & 104 \\
+words of storage & 65536 & 67108864 \\
+\bottomrule
+\end{tabular}
+\end{center}
+A 16-bit address under \cmd{mil1750a} therefore reaches 65536 words, or
+128~KiB, and nothing more: the program, its data and its stack had to fit
+into that, which explains many of the techniques that
+Chapter~\ref{ch-choices} describes. A program sees addresses through the
+function \code|LOC| and through absolute overlays
+(Section~\ref{sec-choices-overlays}), whose addresses must be multiples of
+\code|LOCSINWORD|.
+
 \section{The implementation parameters of the profiles}\label{sec-machines-table}
 
 The values that a program sees are best found by asking it. The program
@@ -70,6 +120,49 @@ infinity, as MIL-STD-1750A truncates every floating-point result (section
 4.1.8 of that standard). \cmd{docs/interpretations.md} lists this and
 every other choice of the kind.
 \end{implnote}
+
+\section{Fixed-point values}\label{sec-machines-fixed}
+
+Several examples of this guide compute with fractions in a
+\term{fixed-point} type rather than a floating-point type, as the
+controller of Chapter~\ref{ch-bus} does. A fixed-point value
+is an integer with an implied binary point: the integer stands for itself
+divided by a fixed power of two. The type \code|A 3,12| has a sign bit, 3
+bits before the binary point and 12 after it (\std{2.1.1.3}), so its
+values are multiples of $2^{-12} = 1/4096$ from $-8$ to just under $8$.
+The idea is the same as keeping an amount of money as a number of cents:
+the computer adds and compares integers, and only the reader knows where
+the point belongs. Arithmetic on such values is integer arithmetic plus
+shifts, which is fast on a processor without fraction hardware and as
+predictable as integer arithmetic: a sum of two \code|A 3,12| values is
+exact as long as it stays in range, and the error of every other operation is known in advance. A
+comment further down in \cmd{mil1750a.properties} notes that the 1750A
+has no fraction hardware; a compiler for it implements fixed-point
+values with its integer instructions. \bigbook{3}{Scalar types} describes
+the types in full; the DSP and microcontroller programmers of today know
+them as the Q~format, \code|A 3,12| being Q3.12.
+
+The program below stores four values in an \code|A 3,12| item and writes
+each, first converted to floating point, then as a number of steps of
+$1/4096$:
+\program{machines/fixed}
+\session{machines/fixed}
+Under \cmd{mil1750a}, $0.1$ is no multiple of $1/4096$, so the item holds
+$409/4096$, the multiple just below it (truncated, as
+Section~\ref{sec-choices-values} explains). $2.5$ and $0.25$ are
+multiples, so their sum is exact. The largest value, \code|MAXFIXED(3,12)|,
+is $32767/4096$: 15 bits of ones.
+
+Under \cmd{j73-32} the first line differs. The type \code|A 3,12|
+promises \emph{at least} 12 fraction bits (\std{2.1.1.3}); the item gets
+the smallest implemented precision that holds 15 bits, which is 31 under
+\cmd{j73-32} (\code|IMPLFIXEDPRECISION| in the table of
+Section~\ref{sec-machines-table}), and keeps 28 fraction bits. $0.1$ is
+then held much more closely, and only the conversion to a number of
+steps truncates it to 409 again. Values that are multiples of $2^{-12}$
+come out the same on both profiles; a program that needs exactly 12
+fraction bits, for a word that hardware reads, must say so with a
+specified table (Section~\ref{sec-choices-storage}).
 
 \section{Results that depend on the machine}\label{sec-machines-differ}
 

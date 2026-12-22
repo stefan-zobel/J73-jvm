@@ -38,8 +38,10 @@
     \setlength\dimen@{#1}%
     \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
     \ifdim\dimen@>\dimen@ii
-      \ifdim\dimen@ii>\z@ \vfil \fi
-      \break
+      % A page with less than a line left breaks by itself, before the
+      % lines that do not fit; a break here would leave them alone on a
+      % page.
+      \ifdim\dimen@ii>\baselineskip \vfil\break \fi
     \fi
   \endgroup}
 \newcommand{\jneed}[1]{\ifinner\else\if@nobreak\else\jneedspace{#1}\fi\fi}

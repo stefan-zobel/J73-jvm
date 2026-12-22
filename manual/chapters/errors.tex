@@ -93,7 +93,7 @@ happens; Section~\ref{sec-choices-subroutines} shows both.
 
 Overlays at absolute addresses that share words must be stated with an
 interference directive (\std{9.5}); without one J73-jvm warns, as
-Section~\ref{sec-choices-storage} shows.
+Section~\ref{sec-choices-overlays} shows.
 
 \subsection*{A component of an input table is changed}
 
@@ -137,7 +137,23 @@ Section~\ref{sec-engines-limits} explains the limit.
 
 \section{Errors while the program runs}\label{sec-errors-runtime}
 
-A program that violates a constraint of the standard while it runs is
+In Java, an integer sum that is too large wraps around without a word,
+and an index outside an array throws an exception. In C, both are
+undefined behavior: the program may go on with a wrong value, or with
+the contents of storage that belongs to something else. J73 says what a
+program must not do, such as use an index outside the bounds of a table
+or compute a result outside the range of its type, but not what happens
+if it does. The foreword of MIL-STD-1589C is explicit: ``a J73 compiler
+must detect compile-time errors, but it is not required to generate
+code for run-time checks.'' Whether a violation was noticed on a target
+computer depended on its compiler and its options.
+
+J73-jvm checks every constraint of the standard that depends on values,
+on every execution, with both engines; the table at the end of this
+section lists them. A run that ends without a run-time error has kept
+these rules for its input, which makes J73-jvm useful for testing
+programs that are meant for another computer. A use of undefined data is
+not detected, however (Section~\ref{sec-choices-undefined}). A program that violates a constraint of the standard while it runs is
 stopped with a message on standard error and the exit status 70. The
 message names the place, the violated rule with its section, and the
 constraint, as \cmd{[constraint 5.1.1/C4]}:
@@ -203,9 +219,55 @@ no constraint identifier:
 The exit status of a run tells how the program ended
 (Section~\ref{sec-cli-status} and Appendix~\ref{app-quickref} list all
 of them). A \code|STOP| statement ends the program with the value of its
-formula, 0 without one (\std{4.9}). An \code|ABORT| statement
-(\std{4.10}) passes control to the abort phrase of the most recent call
-that has one; if no active call has an abort phrase, J73-jvm ends the
-program with a message and the exit status 1:
+formula, 0 without one (\std{4.9}).
+
+\subsection*{ABORT and the abort phrase}
+
+J73 has no exceptions, but its \code|ABORT| statement (\std{4.10}) does
+much of what \cmd{throw} does in Java. A procedure call statement may end
+with an \term{abort phrase}, \code|ABORT| and the name of a statement
+(\std{4.5}). When an \code|ABORT| statement is executed, at any depth of
+calls, control passes to the statement named in the abort phrase of the
+most recent call that has one and is still active. ``All intervening
+subroutine invocations are terminated, and value-result parameters of
+such subroutines are not set'' (\std{4.10}). The call with the abort
+phrase is the \cmd{try}, the named statement the \cmd{catch}:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+Java & J73 \\
+\midrule
+\cmd{try \{ process(5); \}} &
+  \code|PROCESS(5 : RESULT) ABORT FAILED;| \\
+\cmd{catch (Exception e) \{ ... \}} & the statement \code|FAILED: ...| \\
+\cmd{throw new Exception(...)} & \code|ABORT;| \\
+an exception object with a type and a message & nothing: an
+  \code|ABORT| carries no value \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the program below, \code|PROCESS| calls \code|CHECK|, which aborts for
+a negative value. The second call of \code|PROCESS| is left in the
+middle, through two levels of calls, and the program continues at
+\code|FAILED|:
+\example{errors/handled}
+The output parameter \code|OUT| of the aborted invocation had been set to
+99, but \code|RESULT| keeps the value 50 of the first call: as an output
+item, \code|OUT| is a copy that is assigned back only on a normal return
+(Section~\ref{sec-choices-subroutines}). A program can thus tell from its
+own variables that an operation did not finish.
+
+If no active call has an abort phrase, the standard makes \code|ABORT|
+the same as a \code|STOP| (\std{4.10}). J73-jvm ends the program with a
+message and the exit status 1, so that the end can be told apart from a
+normal one:
 \program{errors/abort}
 \session{errors/abort}
+
+\begin{implnote}
+A \code|STOP| without a formula leaves the value passed to the
+environment undetermined (\std{4.9}). J73-jvm passes 0 for \code|STOP|,
+and 1 for an \code|ABORT| that no abort phrase handles.
+\end{implnote}

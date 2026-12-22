@@ -165,6 +165,21 @@ windows of Chapter~\ref{ch-bus} are declared so.
 
 \subsection*{Packing}
 
+Storage was the scarcest resource of the computers J73 was made for: a
+1750A addresses 65536 words in all (Section~\ref{sec-machines-profiles}),
+for the program, its data and its stack. A table of status records in
+which every one-bit flag takes a word of its own wastes most of its
+storage. And many formats were fixed from outside, by hardware or by a
+message that another computer sends, with several fields in one word. J73
+therefore lets a table say how tightly its items are packed. Packing is
+not free: an item that shares a word with others must be extracted by
+shifting and masking whenever it is read, and stored by reading the
+word, replacing its bits and writing the word back. A programmer of C
+knows the trade from bit-fields, as in
+\cmd{struct \{ unsigned flag:1; unsigned mode:3; short speed; \}}, and
+from \cmd{\#pragma pack}; in J73 the choice is part of the declaration
+of the table.
+
 A table may pack its items (\std{2.1.2.3}). J73-jvm implements three
 kinds. Without packing (\code|N|), each item takes words of its own. With
 dense packing (\code|D|), items share words: an item shorter than a word
@@ -179,29 +194,173 @@ words per entry and in all for each table, followed by the bits of one
 dense entry:
 \program{choices/packing}
 \session{choices/packing}
-Under \cmd{mil1750a}, \code|FLAG2| and \code|MODE2| share the first word
-of a dense entry, at bits 0 and 1 to 3, and \code|SPEED2|, a full word,
-starts the second. Under \cmd{j73-32} the 32-bit word holds all three
+The function \code|NWDSEN| gives the words of one entry, and
+\code|WORDSIZE| of a table the words of the whole table. The last line
+holds the bits of the first entry of \code|DENSE|, as \code|REP| gives
+them, after the assignments of the values \code|TRUE|, 5 and $-2$. Under
+\cmd{mil1750a} they lie in two words:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Word & Bits & Content & Item \\
+\midrule
+first & 0 & \code|1| & \code|FLAG2| \\
+first & 1--3 & \code|101| & \code|MODE2| \\
+first & 4--15 & \code|000000000000| & unused \\
+second & 0--15 & \code|1111111111111110| & \code|SPEED2| \\
+\bottomrule
+\end{tabular}
+\end{center}
+\code|FLAG2| and \code|MODE2| share the first word of the entry, at bit 0
+and at bits 1 to 3, and \code|SPEED2|, which needs a full word, starts the
+second; $-2$ is \code|1111111111111110| in two's complement. The 12 bits
+in between stay unused, since \code|SPEED2| does not fit into them. Under \cmd{j73-32} the 32-bit word holds all three
 items. The tight table puts two entries of 16 bits into each 32-bit word;
 \code|NWDSEN| counts a tight entry as one word. The entries of a table
 with several dimensions are stored with the last index varying fastest,
 in the order in which a preset fills them (\std{2.1.6}).
 
-\subsection*{Overlays and absolute addresses}
+\section{Overlays and absolute addresses}\label{sec-choices-overlays}
 
-An overlay-declaration with an address places data at a fixed location
-(\std{2.6}), which is how J73 programs reach memory-mapped devices.
-J73-jvm reads the address as the value of \code|LOC| of the first word:
-the data begins at the word \emph{address}~/~\code|LOCSINWORD|. The
-address must be a positive multiple of \code|LOCSINWORD|, and the data
-must lie within the address space and must not extend across its middle
-word, where the static data, which grows upward from word 1, meets the
-stack, which grows downward from the top. The data at absolute addresses
-is placed and preset before the program starts.
+An overlay-declaration controls where data lies in storage (\std{2.6});
+\bigbook{7}{Tables and blocks} gives its form and rules. It does three
+things that most languages of today either leave to the compiler or do
+not allow at all: it lets several names share the same words, it fixes
+the order of data and the gaps between them, and, with \code|POS|, it
+puts data at a fixed address. The standard defines the form, but neither
+what one name shows after a value was stored through another nor what an
+address means. This section gives the answers of J73-jvm.
 
-Two overlays at absolute addresses may share words, as with two views of
-the same device registers. The standard requires the program to state
-the overlap with an interference directive (\std{9.5}); J73-jvm warns if
+\subsection*{Why programs did this}
+
+The computers that J73 was made for had little storage. A MIL-STD-1750A
+addresses 65536 words of 16 bits, 128~KiB, for the code and the data of
+the program together. Data that two phases of a program needed one after
+the other could share the same words. Messages and the registers of
+devices had a layout fixed by the hardware or by an interface document,
+and a program had to describe it word for word and bit for bit. Many
+devices were reached through storage: their registers appeared as words
+at fixed addresses, and reading or writing such a word exchanged data
+with the device, which is called \term{memory-mapped input and output}.
+The overlay-declaration serves all three purposes. In C, a programmer
+would write a \code|union|, a \code|struct| with a fixed layout, and a
+pointer to a fixed address such as \cmd{(volatile uint16\_t *) 0xA000}.
+
+\subsection*{Two names for the same words}
+
+A colon makes the names on its two sides begin at the same word. What one
+of them shows after a value was stored through the other follows from two
+choices of J73-jvm, which both engines share:
+\begin{itemize}
+\item \emph{How values are represented.} Integers and status values are
+  two's complement numbers, fixed values two's complement integers
+  scaled by a power of two, floating values have the format named by
+  \code|FLOATFORMAT|, IEEE~754 or the formats of the 1750A, and
+  characters are ASCII codes of one byte each.
+\item \emph{Where they lie in their words}, as Section~\ref{sec-choices-storage}
+  describes: an item outside a table starts at bit 0, the most
+  significant bit, of a word.
+\end{itemize}
+The program below lets a floating item and a table of whole words share
+storage. It stores two values through \code|SPEED| and writes the words
+of \code|RAW| in hexadecimal, with \code|PUTB| and beads of 4 bits
+(Section~\ref{sec-io-edit}):
+\program{choices/views}
+\session{choices/views}
+Under \cmd{mil1750a} a floating item of the default precision takes two
+words: a mantissa of 24 bits in two's complement, a fraction between
+$\frac{1}{2}$ and 1 or between $-1$ and $-\frac{1}{2}$, followed by an exponent of
+8 bits. $1.0$ is $0.5 \cdot 2^1$, which gives the mantissa
+\cmd{400000} and the exponent \cmd{01}; $-2.5$ is $-0.625 \cdot 2^2$,
+whose mantissa is \cmd{B00000} in two's complement. Under \cmd{j73-32}
+the same value is an IEEE~754 number of 32 bits in one word. The program
+is the same, the bits are those of the machine that the profile
+describes.
+
+\begin{pitfall}
+A program that reads through one name what it stored through another
+depends on the profile, as \cmd{views} shows. Where a program needs the
+bits of a value, the conversion \code|REP| gives them without an overlay
+(\std{7.0}, \bigbook{6}{Conversions and built-in functions}); they are the
+same bits, but the program says what it does.
+\end{pitfall}
+
+\subsection*{Order and gaps}
+
+Within an overlay-string, the names separated by commas follow one
+another in storage, and a spacer \code|W| $n$ leaves $n$ words free. Here
+a table of five words shares its storage with an item, three free words,
+and another item, so \code|HEAD| is the first entry of \code|BUFFER| and
+\code|TAIL| the last:
+\example{choices/places}
+The output is the same on every profile, since an item \code|S 15| takes
+one word on each. The programs of Chapter~\ref{ch-bus} use the same
+means: \code|OVERLAY HEADER, MESSAGE;| puts two tables one after the
+other, so that they form one area that a device reads and writes.
+
+An overlay-declaration outside a block gets storage of its own, as long
+as its longest overlay-string; each string begins at the start of that
+storage. Inside a block, the overlay takes its place among the other
+components of the block. A name may appear only once in the
+overlay-declarations of a module, since they must not give data two
+places (\std{2.6}).
+
+\subsection*{Absolute addresses}
+
+An overlay-declaration that begins with \code|POS(|\emph{address}\code|)|
+places its data at a fixed address. J73-jvm reads the address as the
+value that \code|LOC| has for the first word of the data, so the data
+begins at the word \emph{address}~/~\code|LOCSINWORD|. On the profile
+\cmd{mil1750a} the address of a word is its number; on \cmd{j73-32},
+whose addresses count bytes, it is four times its number. Storage itself
+is laid out as follows:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Words & \cmd{mil1750a} & \cmd{j73-32} \\
+\midrule
+in all & 65536 & 67108864 \\
+word 0, never used, so that a pointer to it is \code|NULL| & 0 & 0 \\
+static data, growing upward from & 1 & 1 \\
+the middle word & 32768 & 33554432 \\
+the stack, growing downward from the last word & 65535 & 67108863 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Static data are the data of the main program, of compools, and those
+declared \code|STATIC|; the stack holds the data of each invocation of a
+subroutine. An address must be a positive multiple of \code|LOCSINWORD|,
+and the data must lie within storage and must not extend across the
+middle word. The analysis rejects other addresses; this program breaks
+each rule once:
+\program{choices/badpos}
+\session{choices/badpos}
+Under \cmd{mil1750a}, \code|MIDDLE| would occupy the words 32764 to 32771,
+across the middle word, and 65536 is beyond the last word. Under
+\cmd{j73-32} the addresses 32764 and 65536 are fine, but 40962 is not a
+multiple of 4.
+
+J73-jvm places the data at absolute addresses and gives them their
+presets before the program starts; other static data take their words
+when the program first refers to them, and leave out the words at
+absolute addresses. Data at an address in the upper half move the stack:
+it then starts below the lowest such data. A program that puts data at
+40960 under \cmd{mil1750a} leaves its subroutines the words between the
+middle and 40960, and stops with an error if they need more
+(Section~\ref{sec-errors-runtime}).
+
+No device sits behind an absolute address of J73-jvm. Its words are
+ordinary storage, which only the program reads and writes. A program
+written for a machine with memory-mapped devices runs, as long as its
+addresses fit the profile, but nothing outside the program changes the
+words. Chapter~\ref{ch-bus} shows how J73-jvm lets a simulated device read
+and write a part of storage instead.
+
+\subsection*{Overlapping absolute addresses}
+
+Two overlays at absolute addresses may share words, as two views of the
+same registers of a device would. The standard requires the program to
+state this with an interference directive (\std{9.5}); J73-jvm warns if
 it is missing:
 \example{choices/absolute}
 Entry 3 of \code|STATUSWORDS| is the word 40962, which is \code|ALARMS|.
@@ -211,27 +370,91 @@ Neither engine assumes that data at absolute addresses do not overlap.
 
 \section{Subroutines}\label{sec-choices-subroutines}
 
-Parameters are bound as \std{3.3} prescribes: tables and blocks by
-reference, input items by value, output items by value and result. An
-item parameter declared \code|BYREF| whose actual parameter has another
-type, or does not start at bit 0 of a word, is passed through a temporary
-variable, as the standard asks of the compiler.
+\bigbook{10}{Procedures and functions} describes subroutines. Two of
+their rules surprise a programmer of today: how parameters are passed,
+and that a subroutine may not call itself unless it says so.
 
-A subroutine that is invoked while an invocation of it is active must be
-declared \code|REC| (\std{3.1}, \std{3.2}). J73-jvm warns about a
+\subsection*{Three ways to pass a parameter}
+
+Java and C pass a parameter by value: the subroutine gets a copy, and
+nothing it does to the copy reaches the caller. C++ and Pascal can also
+pass it by reference: the parameter is another name for the caller's
+variable, and every change is seen at once. J73 uses both, and a third
+way that few languages of today have, \term{value-result} binding, also
+called copy-in/copy-out (\std{3.3}). The subroutine works on a copy, as
+with value binding, but when it returns normally the copy is assigned
+back to the caller's variable. The standard prescribes which way a
+parameter is passed:
+\begin{itemize}
+\item an input item (before the colon) by value;
+\item an output item (after the colon) by value-result;
+\item a table or a block by reference, input or output.
+\end{itemize}
+J73-jvm follows these rules. An item parameter declared \code|BYREF|
+whose actual parameter has another type, or does not start at bit 0 of a
+word, is passed through a temporary variable, as the standard asks of
+the compiler.
+
+The procedure below adds \code|STEP| to an output item and to the first
+entry of a table, and then looks at the caller's variables directly:
+\example{choices/binding}
+Inside the procedure, \code|SUM| is 5 while \code|TOTAL| is still 0: the
+output item is a copy, and it is copied back only on return. The table
+entry \code|COUNTS(1)| has changed at once, since the formal table
+\code|TAB| is the caller's table under another name. In most programs the
+two ways give the same result. They differ when a subroutine also
+reaches the actual parameter by another way, as here, and when it does not
+return normally: Section~\ref{sec-errors-end} shows that an output item
+keeps its old value when a subroutine is left by \code|ABORT|.
+
+\subsection*{Recursion needs REC}
+
+In Java or C every function may call itself. In J73 a subroutine that is
+invoked while an invocation of it is active must be declared \code|REC|
+(\std{3.1}, \std{3.2}). The reason is storage. For a subroutine with
+\code|REC|, the standard says that the ``physical allocation of
+locally-declared automatic data will occur dynamically'', on entry and
+exit, so that every invocation has a copy of its own (\std{3.1}). It
+promises this only with \code|REC|; for a subroutine without it, a
+compiler may give the local data one fixed place in
+storage, like static data: no stack has to be managed on every call,
+and every address is known when the program is linked, but a second
+invocation that is active at the same time would overwrite the first
+one's data. FORTRAN made the same choice for all of its subprograms until
+Fortran~90.
+
+J73-jvm gives every invocation storage of its own, but holds a program to
+the rule, since a compiler for the target need not. It warns about a
 recursive call in the text of a subroutine without \code|REC|, and stops
 the program when the call happens:
 \program{choices/recur}
 \session{choices/recur}
-With \code|REC| after the name, \code|PROC FACT REC (NN) S 31;|, the
-program writes 120. A program runs as a single task, so a re-entrant
-invocation is always a recursive one, and \code|RENT| does not take the
-place of \code|REC|.
+With \code|REC| after the name, the program writes 120:
+\example{choices/fact}
+
+The attribute \code|RENT| declares a subroutine \term{re-entrant}: it
+``may therefore be executed concurrently in a concurrent processing
+environment'' (\std{3.1}), for example by a main program and an
+interrupt handler that both call it. J73 has no statements for tasks;
+\code|RENT| is meant for an environment that provides them. A J73-jvm program runs as a single
+task, so a second invocation can only be a recursive one, and
+\code|RENT| does not take the place of \code|REC|.
 
 \section{Data without a value}\label{sec-choices-undefined}
 
-Data that has received no value is undefined (\std{2.1}), and a program
-must not use it. J73-jvm does not detect such a use. Its storage starts
+Java gives every field the value zero and refuses to compile a use of a
+local variable that may not have been assigned; C clears static data and
+leaves automatic data as it finds it. J73 promises nothing: data that has
+received no value is undefined, static or automatic (\std{2.1}), and a
+program must not use it. Only a preset (\std{2.1.6}) or, for static data,
+the directive \code|!INITIALIZE| gives data a value before the program
+assigns one. A
+compiler for a target computer therefore need not clear storage, and a
+word that the program has not set may hold whatever the storage held
+before the program was loaded: a program that relies on zeros may work
+on one computer, or after one start, and fail on the next.
+
+J73-jvm does not detect a use of undefined data. Its storage starts
 as zero bits, so a program that forgets to set a counter to zero may well
 seem to work:
 \program{choices/undef}
@@ -254,30 +477,41 @@ interp}.
 
 \section{Directives}\label{sec-choices-directives}
 
-J73-jvm recognizes the 22 directives of \std{9.0} and no others. It
-checks the constraints of each, but only some of them change what a
-program does; the others describe listings, registers or the linkage of
-a historical compiler and are accepted without an effect:
+A directive is an instruction to the compiler rather than a part of the
+program's logic, comparable to a \cmd{\#pragma} of C or an annotation of
+Java (\std{9.0}). J73-jvm recognizes the 22 directives of the standard
+and no others. It checks the constraints of each, but only some of them
+change what a program does. The others served the compilers and
+computers of their time. A compiler printed a \term{listing} of a
+compilation, the source text in pages, on a line printer. Many
+processors reached data through a \term{base register} that held its
+address, and a programmer who knew which data a part of the program used
+could tell the compiler to keep its address in a register. Subroutines
+written in assembler, or for another compiler, could pass their
+parameters in their own way, the \term{linkage}. J73-jvm has no listing,
+no registers and only one linkage, so these directives are accepted
+without an effect:
 
 \begin{center}\small
 \begin{longtable}{@{}>{\raggedright}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}
 \toprule
-Directive & In J73-jvm \\
+Directive & Purpose, and what J73-jvm does \\
 \midrule
 \endhead
 \code|!COMPOOL| (\std{9.1}) & Makes the names of a compool available (Chapter~\ref{ch-compools}). \\
 \code|!COPY| (\std{9.2.1}) & Inserts the text of a file (Section~\ref{sec-compools-copy}). \\
-\code|!SKIP|, \code|!BEGIN|, \code|!END| (\std{9.2.2}) & Conditional compilation: a \code|!SKIP| activates the \code|!BEGIN|/\code|!END| pairs that follow it, and the text of an active pair is ignored. \\
-\code|!INITIALIZE| (\std{9.10}) & Sets the static data without presets that follow it to zero bits. \\
-\code|!ORDER| (\std{9.11}) & Allocates the items of an entry or block in the order of their declarations. \\
-\code|!INTERFERENCE| (\std{9.5}) & States that data overlap; suppresses the warning about overlapping absolute overlays. \\
-\code|!LINKAGE| (\std{9.3}), \code|!REDUCIBLE| (\std{9.6}) & Checked for their place and for agreement between declaration and definition; no other effect. \\
-\code|!TRACE| (\std{9.4}) & Checked (the names must be declared before it); writes no trace. \\
-\code|!LISTINV|, \code|!LISTEXP|, \code|!LISTBOTH| (\std{9.7}) & Checked for their place; J73-jvm writes no listing. \\
-\code|!LIST|, \code|!NOLIST|, \code|!EJECT| (\std{9.7}) & Accepted; no effect. \\
-\code|!BASE|, \code|!ISBASE| (\std{9.8}) & Checked (the names must be data names); the JVM has no registers to assign. \\
-\code|!DROP| (\std{9.8}) & Accepted; no effect. \\
-\code|!LEFTRIGHT|, \code|!REARRANGE| (\std{9.9}) & Accepted; no effect. J73-jvm always evaluates from left to right, which both directives permit. \\
+\code|!SKIP|, \code|!BEGIN|, \code|!END| (\std{9.2.2}) & Conditional compilation, like \cmd{\#if} in C: a \code|!SKIP| activates the \code|!BEGIN|/\code|!END| pairs that follow it, and the text of an active pair is ignored. \\
+\code|!INITIALIZE| (\std{9.10}) & Sets the static data without presets that follow it to zero bits (Section~\ref{sec-choices-undefined}). \\
+\code|!ORDER| (\std{9.11}) & Allocates the items of an entry or block in the order of their declarations (Section~\ref{sec-choices-storage}). \\
+\code|!INTERFERENCE| (\std{9.5}) & Tells the compiler that data overlap, so that it does not optimize on the assumption that they are distinct; suppresses the warning about overlapping absolute overlays (Section~\ref{sec-choices-overlays}). \\
+\code|!LINKAGE| (\std{9.3}) & Names a calling convention other than the standard one, for a subroutine written in another language. Checked for its place and for agreement between declaration and definition; no other effect. \\
+\code|!REDUCIBLE| (\std{9.6}) & Declares that a function gives the same results for the same parameters and changes no other data, so that a compiler may save calls. Checked like \code|!LINKAGE|; no other effect. \\
+\code|!TRACE| (\std{9.4}) & Asks for a record, while the program runs, of the statements reached and the data assigned, ``for example on a symbolic output file''. Checked (the names must be declared before it); writes no trace. \\
+\code|!LISTINV|, \code|!LISTEXP|, \code|!LISTBOTH| (\std{9.7}) & Choose whether the listing shows a define-call as written, as expanded, or both. Checked for their place; J73-jvm writes no listing. \\
+\code|!LIST|, \code|!NOLIST|, \code|!EJECT| (\std{9.7}) & Resume and suppress the listing, and start a new page of it. Accepted; no effect. \\
+\code|!BASE|, \code|!ISBASE| (\std{9.8}) & Load a register with the address of a data object, or tell the compiler that it holds it. Checked (the names must be data names); the standard allows them to be ignored where register allocation is not meaningful, as on the JVM. \\
+\code|!DROP| (\std{9.8}) & Frees a register of \code|!BASE| or \code|!ISBASE|. Accepted; no effect. \\
+\code|!LEFTRIGHT|, \code|!REARRANGE| (\std{9.9}) & Require evaluation from left to right, or allow the compiler to rearrange a formula by the associative and commutative laws. Accepted; no effect. J73-jvm always evaluates from left to right, which both directives permit. \\
 \bottomrule
 \end{longtable}
 \end{center}
