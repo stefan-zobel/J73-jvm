@@ -250,6 +250,15 @@ compiled program runs on any JDK 25 with the jar of J73-jvm on the class
 path, which holds the run-time library:
 \session{cli/compile}
 On Windows, the class path is separated by \cmd{;} instead of \cmd{:}.
+
+\begin{pitfall}
+\cmd{java -jar hello.jar} does not work: it stops with a
+\cmd{NoClassDefFoundError} for a class of \cmd{org.j73.rt}. The jar holds
+only the translated program, not the run-time library, and with
+\cmd{-jar} the JVM ignores the option \cmd{-cp}. Name both jars after
+\cmd{-cp}, and the class \cmd{j73.p.Program}, as above.
+\end{pitfall}
+
 \cmd{compile} has no interpreter to fall back to: if the compiler
 declines the program, the reason is an error:
 \session{cli/declined}
