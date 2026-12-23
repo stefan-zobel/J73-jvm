@@ -1528,13 +1528,14 @@ public final class ProgramGen {
         }
         String a = chance(0.5) ? "ZR1" : "ZR2";
         String b = a.equals("ZR1") ? "ZR2" : "ZR1";
-        String open = a.equals("ZR1") ? "(* F *)(" : "";
-        String close = a.equals("ZR1") ? ")" : "";
+        // converted explicitly: F has more than 30 bits on some profiles, and fewer on others
+        String open = a.equals("ZR1") ? "(* F *)(" : "(* F 30 *)(";
+        String close = ")";
         return switch (rnd.nextInt(4)) {
             case 0 -> line(a + " = " + open + b + " * 0.5 + (* F *)(" + iexpr(c, 2).t + ") / " + between(3, 9) + ".0"
                     + close + ";");
             case 1 -> line(a + " = " + open + a + " * 0.5 - " + b + " * 0.25" + close + ";");
-            case 2 -> line(a + " = (* F *)(" + iexpr(c, 2).t + ") / 7.0;");
+            case 2 -> line(a + " = " + open + "(* F *)(" + iexpr(c, 2).t + ") / 7.0" + close + ";");
             default -> line("PUTF(SYSOUT, " + a + ", 16, 6); ENDREC(SYSOUT);");
         };
     }

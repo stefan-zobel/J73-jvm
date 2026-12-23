@@ -31,7 +31,7 @@ import java.util.TreeMap;
 public record Profile(String name, Map<String, String> values) {
 
     /** The names of the supplied profiles. */
-    public static final List<String> SUPPLIED = List.of("j73-32", "mil1750a", "pm16", "tiny16");
+    public static final List<String> SUPPLIED = List.of("j73-32", "j73-64", "mil1750a", "pm16", "tiny16");
 
     /** The scalar parameters every profile must define. */
     public static final List<String> SCALARS = List.of(

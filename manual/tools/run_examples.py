@@ -87,7 +87,7 @@ JAR = os.path.join(ROOT, "target", "j73-jvm.jar")
 BOOK = os.path.join(os.path.dirname(ROOT), "book")
 TIMEOUT = 120
 # The profiles of the parameter table, in the order of its columns.
-TABLE_PROFILES = ["j73-32", "mil1750a", "pm16"]
+TABLE_PROFILES = ["j73-32", "j73-64", "mil1750a"]
 
 
 def config(path):

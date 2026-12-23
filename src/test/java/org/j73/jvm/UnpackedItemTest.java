@@ -102,13 +102,13 @@ class UnpackedItemTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"j73-32", "mil1750a", "pm16", "tiny16"})
+    @ValueSource(strings = {"j73-32", "j73-64", "mil1750a", "pm16", "tiny16"})
     void anUnpackedItemHasItsWordsForItself(String profile) throws IOException {
         expect(SIZES, profile, "20\n2\n3\n2\n1\n");
     }
 
     @ParameterizedTest
-    @CsvSource({"j73-32, 2", "mil1750a, 3", "pm16, 3"})
+    @CsvSource({"j73-32, 2", "j73-64, 2", "mil1750a, 3", "pm16, 3"})
     void anUnpackedItemOfALikeOption(String profile, int words) throws IOException {
         expect(LIKE, profile, words + "\n40000\nFF\n");
     }

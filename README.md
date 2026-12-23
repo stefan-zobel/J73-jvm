@@ -41,7 +41,7 @@ On Windows, `bin\j73` starts the same tool. The commands are:
 | `j73 --version` | prints the version |
 
 `PROFILE` is a supplied profile, `j73-32` (32-bit words, IEEE 754) or `mil1750a` (16-bit words,
-MIL-STD-1750A formats) for most programs, or a file `NAME.properties` of your own.
+MIL-STD-1750A formats) for most programs, `j73-64` for 64-bit words, or a file `NAME.properties` of your own.
 
 The **User's Guide and Reference** describes the tool, the profiles, the library, the messages and
 the bus. It is `j73-jvm-guide.pdf` in a release; its source is in [`manual/`](manual/README.md).
@@ -72,7 +72,7 @@ The rest of this file is about the repository.
 | Front end | lexer, define processing, text directives and parser for the full syntax of MIL-STD-1589C |
 | Semantic analysis | names, types, conversions, compile-time values, storage layout and the static constraints of MIL-STD-1589C; produces a bound tree |
 | Interpreter | executes complete programs, statements and formulas on a simulated word memory of the profile's machine; the run-time libraries J73IO and J73BUS |
-| Bytecode compiler | translates complete programs, statements and formulas to JVM classes with the ClassFile API; all golden, expr and workbook cases on all four profiles, including the MIL-STD-1750A floating format and fixed types ([`docs/bytecode-backend.md`](docs/bytecode-backend.md)) |
+| Bytecode compiler | translates complete programs, statements and formulas to JVM classes with the ClassFile API; all golden, expr and workbook cases, and the examples of the book on all five profiles, including the MIL-STD-1750A floating format and fixed types ([`docs/bytecode-backend.md`](docs/bytecode-backend.md)) |
 
 ## Building
 

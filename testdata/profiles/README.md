@@ -20,6 +20,11 @@ MINSCALE, MINRELPRECISION, MAXFIXED and MINFIXED follow from these values and fr
 comment names a source. In `mil1750a.properties` each value is marked: stated by MIL-STD-1750A
 (with its section), derived from the 1750A data formats, or a choice of this project. The manual's examples state only BITSINWORD = 16 and BITSINBYTE = 8.
 
+`j73-64` extends `j73-32` with 64-bit words and pointers. Integer, fixed and floating items without
+a size get the 64-bit formats; smaller ones keep the 32-bit formats of `j73-32`, so `S 15` is
+computed with 31 bits on both. The first character of a word is in its most significant byte, as in
+the other profiles.
+
 `pm16` is the machine the examples of the Programming Manual and the Workbook assume. It extends
 `mil1750a` and restates only these two values, so both profiles currently resolve to the same
 parameters; `pm16` is kept as a separate name so that it can diverge if more about that machine

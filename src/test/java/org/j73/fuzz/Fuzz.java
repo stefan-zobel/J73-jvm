@@ -23,14 +23,14 @@ import org.j73.testing.TestData;
  *
  * <pre>
  * Fuzz [--seeds A-B] [--profile NAME] [--out DIR]   a campaign; by default the profile of a seed
- *                                                    is one of the four, by the seed
+ *                                                    is one of the five, by the seed
  * Fuzz --show SEED                                   print the program of a seed
  * Fuzz --reduce SEED [--profile NAME]                reduce the program of a failing seed
  * </pre>
  */
 public final class Fuzz {
 
-    public static final List<String> PROFILES = List.of("j73-32", "mil1750a", "pm16", "tiny16");
+    public static final List<String> PROFILES = List.of("j73-32", "mil1750a", "pm16", "tiny16", "j73-64");
 
     private static final Duration LIMIT = Duration.ofSeconds(60);
 

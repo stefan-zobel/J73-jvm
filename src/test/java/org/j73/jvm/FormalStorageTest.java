@@ -200,6 +200,7 @@ class FormalStorageTest {
     @ParameterizedTest
     @CsvSource({
         "Byref_storage, j73-32", "Byref_storage, mil1750a", "Byref_storage, pm16", "Byref_storage, tiny16",
+        "Byref_storage, j73-64", "Formal_storage, j73-64",
         "Formal_storage, j73-32", "Formal_storage, mil1750a", "Formal_storage, pm16", "Formal_storage, tiny16"})
     void constructsOnEveryProfile(String name, String profileName) throws Exception {
         compiledAsInterpreted(name + ".jov", construct(name), profileName);

@@ -42,7 +42,8 @@ class NumericFormatsTest {
         "chars1.jov, pm16", "chars1.jov, j73-32", "nested.jov, mil1750a", "nested.jov, j73-32",
         "unbound.jov, j73-32", "unbound.jov, tiny16",
         "automatic.jov, j73-32", "automatic.jov, mil1750a", "automatic.jov, pm16",
-        "automatic.jov, tiny16"})
+        "automatic.jov, tiny16", "floats.jov, j73-64", "float-overflow.jov, j73-64", "fixed.jov, j73-64",
+        "chars1.jov, j73-64", "nested.jov, j73-64", "unbound.jov, j73-64", "automatic.jov, j73-64"})
     void compiledAsInterpreted(String name, String profileName) throws Exception {
         Profile profile = TestData.profile(profileName);
         SourceSet src = SourceSet.of(name, program(name));

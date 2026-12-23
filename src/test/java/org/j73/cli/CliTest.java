@@ -106,7 +106,7 @@ class CliTest {
         for (String command : List.of("check", "run")) {
             Outcome o = j73(command, "--profile", "mil1750", file);
             assertEquals(2, o.status());
-            assertTrue(o.err().startsWith("error: no supplied profile mil1750 (there are j73-32, mil1750a"), o.err());
+            assertTrue(o.err().startsWith("error: no supplied profile mil1750 (there are j73-32, j73-64, mil1750a"), o.err());
         }
         Outcome o = j73("run", "--profile", dir.resolve("orphan.properties").toString(), file);
         assertEquals(2, o.status());

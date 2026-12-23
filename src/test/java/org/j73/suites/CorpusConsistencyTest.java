@@ -57,7 +57,7 @@ class CorpusConsistencyTest {
     @Test
     void profilesAreComplete() throws IOException {
         List<String> names = TestData.profileNames();
-        assertTrue(names.containsAll(List.of("j73-32", "mil1750a", "pm16")), "profiles: " + names);
+        assertTrue(names.containsAll(List.of("j73-32", "j73-64", "mil1750a", "pm16")), "profiles: " + names);
         List<String> problems = new ArrayList<>();
         for (String name : names) {
             Profile p = TestData.profile(name);

@@ -35,12 +35,16 @@ has as many words as the profile says.
 
 \section{The supplied profiles}\label{sec-machines-profiles}
 
-J73-jvm comes with four profiles, which the option \cmd{--profile} names
+J73-jvm comes with five profiles, which the option \cmd{--profile} names
 without a file:
 \begin{description}
 \item[\cmd{j73-32}] a machine of 32-bit words and 8-bit bytes, with byte
   addresses and IEEE~754 floating point, much like the computers of
   today.
+\item[\cmd{j73-64}] \cmd{j73-32} with 64-bit words and 64-bit pointers. A
+  type without a size, such as \code|S| or \code|F|, gets a 64-bit format;
+  a type with a size keeps the format it has under \cmd{j73-32}, so
+  \code|S 15| is computed with 31 bits on both.
 \item[\cmd{mil1750a}] a machine with the data formats of MIL-STD-1750A
   (1980), a standard instruction set architecture for embedded computers:
   16-bit words, word addresses, 16-bit and
@@ -67,7 +71,7 @@ every value carries its basis: stated by MIL-STD-1750A, with the section
 
 \subsection*{Word addresses and byte addresses}
 
-The two main profiles differ in a way that a programmer of today rarely
+The two main profiles, \cmd{mil1750a} and \cmd{j73-32}, differ in a way that a programmer of today rarely
 meets: what an address designates. On the computers of today, every byte
 has an address of its own, and a 32-bit word occupies four consecutive
 addresses. Some computers of the 1970s and 1980s, the 1750A among them,
@@ -103,7 +107,8 @@ The values that a program sees are best found by asking it. The program
 integer value:
 \program{machines/params}
 The table below holds its output for three profiles, taken from the
-recorded runs of \cmd{j73 run --profile PROFILE params.jov}; the last five rows are the lists of the profile files,
+recorded runs of \cmd{j73 run --profile PROFILE params.jov}
+(\cmd{pm16} gives the same values as \cmd{mil1750a}); the last five rows are the lists of the profile files,
 which a program can see only one value at a time
 (\code|IMPLINTSIZE(|$n$\code|)| is the first entry of the list that is at
 least $n$).

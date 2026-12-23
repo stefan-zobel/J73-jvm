@@ -6,13 +6,13 @@ of JDK 25 (`java.lang.classfile`) and runs it in a class loader of its own. It s
 test suite runs on both engines, and the compiled program must give the same standard output,
 standard error and exit status, including the message and constraint id of every run-time error.
 
-Every case of the suites golden (Rosetta Code programs, all four profiles), constructs,
-workbook-exec, workbook-expr, expr and book-run (examples of the book, all four profiles) runs on
+Every case of the suites golden (Rosetta Code programs, each on one of four profiles), constructs,
+workbook-exec, workbook-expr, expr and book-run (examples of the book, all five profiles) runs on
 the interpreter, on the compiler, and on the compiler with every statement a method. The pass lists
 in `testdata/pass/` (`interp-*`, `jvm-*`, `jvmcut-*`) name the cases.
 
 `NumericFormatsTest` compares both engines on programs that exercise the MIL-STD-1750A and IEEE 754
-floating formats and fixed values on three profiles.
+floating formats and fixed values on four profiles.
 
 ## 1. Pipeline
 
@@ -339,7 +339,7 @@ double through the integer registers in a dependent chain (about 6 ns for a prod
 a trace of what it does, and `Fuzz` runs it with the interpreter and with the compiler, normally
 and with every statement cut into a method of its own, and compares standard output, standard
 error and exit status. Every generated class is verified (`j73.jvm.verify`). The profile of a
-seed is one of the four profiles, chosen by the seed.
+seed is one of the five profiles, chosen by the seed.
 
 A program draws its features from the seed:
 
@@ -503,7 +503,7 @@ still goes through a temporary.
 `testdata/constructs/Byref_storage` (an item, an object a pointer designates, an entry and an item
 of a table, and a character item, each changed through the formal parameter and read directly
 during the call) and `Formal_storage` (LOC and REP with every binding, items and tables, an abort,
-recursion) run on all engines; `FormalStorageTest` runs them on all four profiles and checks the
+recursion) run on all engines; `FormalStorageTest` runs them on all five profiles and checks the
 temporaries and the declined cases. The random programs apply LOC or REP to formal items with
 storage of their own (`ProgramGen.storedFormals`, 71 of the 160 seeds). The decisions are made at
 compile time: the class files of all golden, construct and random programs and of the book

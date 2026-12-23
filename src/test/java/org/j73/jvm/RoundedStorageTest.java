@@ -181,13 +181,13 @@ class RoundedStorageTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"j73-32", "mil1750a", "pm16", "tiny16"})
+    @ValueSource(strings = {"j73-32", "j73-64", "mil1750a", "pm16", "tiny16"})
     void tablesInArrays(String profileName) throws Exception {
         completes(compiledAsInterpreted("fields.jov", PROGRAM.replace("LOCS", ""), profileName));
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"j73-32", "mil1750a", "pm16", "tiny16"})
+    @ValueSource(strings = {"j73-32", "j73-64", "mil1750a", "pm16", "tiny16"})
     void tablesInTheWordMemory(String profileName) throws Exception {
         completes(compiledAsInterpreted("fields.jov", PROGRAM.replace("LOCS", IN_MEMORY), profileName));
     }
@@ -199,7 +199,7 @@ class RoundedStorageTest {
 
     /** Rounding a value up beyond the largest value of the field stops the program (2.1.1.3, 7.0). */
     @ParameterizedTest
-    @ValueSource(strings = {"j73-32", "mil1750a", "pm16", "tiny16"})
+    @ValueSource(strings = {"j73-32", "j73-64", "mil1750a", "pm16", "tiny16"})
     void roundedBeyondTheField(String profileName) throws Exception {
         for (String store : List.of("UR(1) = SRC + SRC / 128;", "SA(1) = SRC + SRC / 128;", "SETIT(SRC : UR(1));",
                 "SETIT(SRC : SA(1));")) {
@@ -216,7 +216,7 @@ class RoundedStorageTest {
 
     /** A preset is an assignment (4.1, note); its value is known, so the analysis reports the error. */
     @ParameterizedTest
-    @ValueSource(strings = {"j73-32", "mil1750a", "pm16", "tiny16"})
+    @ValueSource(strings = {"j73-32", "j73-64", "mil1750a", "pm16", "tiny16"})
     void presetBeyondTheField(String profileName) throws Exception {
         for (String table : List.of("TABLE TT(1:2) D A,R 3,4 = 1.0, CC + CC / 128;",
                 "TABLE TT(1:2) D; ITEM AA A,R 3,4 = 1.0, CC + CC / 128;",

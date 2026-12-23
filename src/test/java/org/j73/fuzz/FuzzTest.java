@@ -21,7 +21,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 /**
  * The random programs of a fixed set of seeds give the same output, messages and exit status
  * with the interpreter and with the bytecode compiler (normally and with every statement cut into
- * a method of its own), on all four profiles; and the programs reduced from what the random
+ * a method of its own), on all five profiles; and the programs reduced from what the random
  * programs found give the output the standard requires with every engine.
  */
 class FuzzTest {
