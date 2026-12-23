@@ -4,8 +4,7 @@ The device `MIL1553` and the Java package `org.j73.bus.mil1553` simulate a MIL-S
 at the level of messages. The J73 program is the bus controller: it writes a list of messages into
 a window of its storage, and each `BUSFRAME` of the compool J73BUS
 ([`runtime-bus.md`](runtime-bus.md)) sends the messages to simulated remote terminals written in
-Java. It is the third building block of the virtual bus described in
-[`idea-virtual-bus.md`](idea-virtual-bus.md).
+Java.
 
 Section numbers in this note refer to MIL-STD-1553B, *Aircraft Internal Time Division
 Command/Response Multiplex Data Bus* (21 September 1978).

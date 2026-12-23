@@ -2,10 +2,9 @@
 
 The compool `J73BUS` connects a J73 program to a device written in Java: a simulated data bus, a
 plant model, or a bridge to another program. The device reads and writes a window of the
-program's storage once in every frame. It is the second building block of the virtual bus
-described in [`idea-virtual-bus.md`](idea-virtual-bus.md); the first is the overlay-declaration
-with an absolute address (MIL-STD-1589C 2.6; [`interpretations.md`](interpretations.md),
-"Absolute addresses").
+program's storage once in every frame. The window may lie at a fixed place, given by an
+overlay-declaration with an absolute address (MIL-STD-1589C 2.6;
+[`interpretations.md`](interpretations.md), "Absolute addresses").
 
 | Part | What it is | How a program gets it |
 |---|---|---|
@@ -37,6 +36,19 @@ the source set has finds it. Both back ends implement its procedures with the sa
   parameter is. Neither back end keeps the words of storage anywhere else across a call.
 - **One device at a time.** A run has at most one open device. A simulated bus with several
   terminals is one device.
+
+Three alternatives were considered and not taken:
+
+- **Java invokes the program.** Java could be the clock and invoke a J73 subroutine in each frame.
+  MIL-STD-1589C does not define this: it leaves open whether and when the main program body runs,
+  how the presets are initialized, and what STOP and ABORT mean between two frames. When the
+  program invokes the bus, it is an ordinary complete program and all of these keep their meaning.
+- **Interrupts.** MIL-STD-1589C has no interrupts or tasks, and a control loop with a fixed frame
+  does not need them. If they are ever added, the simplest form is a subroutine invoked between
+  two frames. An interrupt in the middle of a subroutine would force the compiled code to poll in
+  every loop.
+- **A bus on its own thread.** The program and the bus would then need two buffers, swapped at the
+  frame boundary, so that the program never reads a message that is half old and half new.
 
 ## Limits and status
 
