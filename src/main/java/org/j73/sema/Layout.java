@@ -116,7 +116,9 @@ final class Layout {
         Words words = new Words();
         if (shape.like != null) {
             for (Symbol.TableItem i : shape.like.entryItems()) {
-                words.occupy(i.word, i.bit, i.bits);
+                int bits = (int) types.itemWidth(i);
+                boolean alone = !i.owner.tight() && Types.packing(i.owner, i) == 'N';
+                words.occupy(i.word, i.bit, alone ? wholeWords(bits) : bits);
             }
         }
         for (Symbol.TableItem item : shape.items) {
@@ -137,7 +139,7 @@ final class Layout {
                 item.word = place[0];
                 item.bit = place[1];
             }
-            words.occupy(item.word, item.bit, pack ? bits : bits);
+            words.occupy(item.word, item.bit, pack || shape.tight() ? bits : wholeWords(bits));
             if (shape.parallel() && item.bit + bits > m.bitsInWord) {
                 // @constraint 2.1.2.2/C4
                 a.error(item.declaration().span(), "items in a parallel table must not cross word boundaries (2.1.2.2)");
@@ -149,6 +151,11 @@ final class Layout {
             shape.entryBits = words.count() * m.bitsInWord;
         }
         return true;
+    }
+
+    /** The bits of all words of an unpacked item of {@code bits} bits: no item shares them (2.1.2.3). */
+    private int wholeWords(int bits) {
+        return (int) Math.max(1, types.words(bits)) * m.bitsInWord;
     }
 
     private static boolean packed(TableShape shape, char packing) {
