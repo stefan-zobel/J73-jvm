@@ -9,7 +9,13 @@
 # later runs. J73_AOT=0 turns the cache off. The JVM ignores a cache that does not fit (one made
 # with another JDK, say) and starts without it.
 set -u
-cd_here="$(cd "$(dirname "$0")/.." && pwd)"
+# the script may be started through a symbolic link, such as /usr/local/bin/j73: find the file itself
+self="$0"
+while [ -L "$self" ]; do
+  link="$(readlink "$self")"
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+cd_here="$(cd "$(dirname "$self")/.." && pwd)"
 # a Windows JDK under Git Bash wants Windows paths: pwd -W gives one without starting a process
 here="$(cd "$cd_here" && { pwd -W 2>/dev/null || pwd; })"
 if [ -f "$cd_here/lib/j73-jvm.jar" ]; then dir=lib; else dir=target; fi
@@ -17,7 +23,7 @@ cd_jar="$cd_here/$dir"
 jar="$here/$dir/j73-jvm.jar"
 aot="$here/$dir/j73.aot"
 conf="$here/$dir/j73.aotconf"
-training="$here/$(basename "$(cd "$(dirname "$0")" && pwd)")/aot-training.jov"
+training="$here/$(basename "$(cd "$(dirname "$self")" && pwd)")/aot-training.jov"
 if [ -n "${JAVA_HOME:-}" ]; then java="$JAVA_HOME/bin/java"; else java=java; fi
 if [ ! -f "$cd_jar/j73-jvm.jar" ]; then
   echo "j73: $jar is missing; build it with ./mvnw -o -q package -DskipTests" >&2
