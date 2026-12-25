@@ -4,7 +4,7 @@ A guide to J73-jvm as a tool: the command line, the target machines
 (profiles), compools and the files of a program, the run-time library
 J73IO, the choices of the implementation, its messages, the interpreter
 and the compiler, and the virtual bus (J73BUS). It does not teach the language; for that
-it refers to the book *JOVIAL (J73) in Modern Terms* (`../../book`) and to
+it refers to the book [*JOVIAL (J73) in Modern Terms*](https://github.com/stefan-zobel/J73-Book) and to
 MIL-STD-1589C. It is dedicated to the public domain under CC0 1.0.
 
 ## Building
@@ -51,6 +51,9 @@ of *Modern Terms* (`\bigbook{N}{TITLE}`) names that chapter by its title,
 that the implementation parameters of the listing style agree with the
 semantic analysis, and that no program shown uses a procedure of `J73IO` or `J73BUS`
 or a mathematical function before the text explains it.
+
+The tool reads the book from the directory `book` next to the repository; `docs/README.md` in the
+repository shows how to clone it there.
 
 The table of implementation parameters in the chapter on target machines
 is made by `tools/run_examples.py --extract` from the recorded outputs of

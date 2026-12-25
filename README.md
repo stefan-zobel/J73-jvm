@@ -91,6 +91,8 @@ J73 leaves input and output to the implementation. J73-jvm supplies:
 
 ## Documentation
 
+- The book [*JOVIAL (J73) in Modern Terms*](https://github.com/stefan-zobel/J73-Book) teaches the language
+  ([PDF](https://github.com/stefan-zobel/J73-Book/releases/latest/download/J73.pdf)).
 - The **User's Guide and Reference** describes the tool, the profiles, the library, the messages and
   the bus. It is `j73-jvm-guide.pdf` in a release; its source is in [`manual/`](manual/README.md).
 - [`docs/interpretations.md`](docs/interpretations.md) records how J73-jvm reads the standard where

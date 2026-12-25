@@ -7,8 +7,13 @@ the tools of the repository. How to use J73-jvm is described in the top-level
 Paths such as `testdata/` and `scripts/` are relative to the root of the repository, and the
 commands are run there. Paths that begin with `../` in code type, such as `../MIL-STD-1589C/` and
 `../book/`, name directories next to the repository: transcriptions of the language documents and
-the book *JOVIAL (J73) in Modern Terms*. They are not part of the repository and are not needed to
-build it; the tests that read them are skipped where they are missing.
+the book [*JOVIAL (J73) in Modern Terms*](https://github.com/stefan-zobel/J73-Book). They are not
+part of the repository and are not needed to build it; the tests that read them are skipped where
+they are missing. For the tests that read the book, clone it under the name `book`:
+
+```
+git clone https://github.com/stefan-zobel/J73-Book.git ../book
+```
 
 ## Documents
 
@@ -63,7 +68,7 @@ independent sources (`testdata/ORACLES.txt`):
 | `testdata/data/` | data files shared by golden cases, such as the word list `unixdict.txt` of Rosetta Code |
 | `testdata/runtime/` | one program per run-time constraint of MIL-STD-1589C; the interpreter must stop it with a message that names the constraint (`expected.tsv`) |
 | `testdata/corpus/` | Rosetta Code tasks with reference outputs, among them outputs of CLU solutions verified with the reference CLU implementation |
-| `testdata/book/` | the list of the example programs of the book *JOVIAL (J73) in Modern Terms* (`../book/examples`): start symbol, the compools and modules each needs, the profiles; `BookExampleTest` checks every example and runs those that state the values their variables hold at the end (`NAME.expect`) |
+| `testdata/book/` | the list of the example programs of the book [*JOVIAL (J73) in Modern Terms*](https://github.com/stefan-zobel/J73-Book) (`../book/examples`): start symbol, the compools and modules each needs, the profiles; `BookExampleTest` checks every example and runs those that state the values their variables hold at the end (`NAME.expect`) |
 | `testdata/profiles/` | implementation parameters (MIL-STD-1589C 1.4) of the target profiles; the build copies them into the jar, where `--profile NAME` finds them |
 | `testdata/pass/` | per engine and suite, the cases that pass; the lists only grow |
 
