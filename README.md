@@ -11,8 +11,9 @@ architecture.
 
 ## Quick start
 
-J73-jvm needs JDK 25, in `JAVA_HOME` or on the path. Unpack a release (`j73-jvm-VERSION.zip`) and
-run one of its example programs, `examples/cli/hello.jov`:
+J73-jvm needs JDK 25, in `JAVA_HOME` or on the path. Unpack a
+[release](https://github.com/stefan-zobel/J73-jvm/releases/latest) (`j73-jvm-VERSION.zip`) and run
+one of its example programs, `examples/cli/hello.jov`:
 
 ```
 START
@@ -93,8 +94,10 @@ J73 leaves input and output to the implementation. J73-jvm supplies:
 
 - The book [*JOVIAL (J73) in Modern Terms*](https://github.com/stefan-zobel/J73-Book) teaches the language
   ([PDF](https://github.com/stefan-zobel/J73-Book/releases/latest/download/J73.pdf)).
-- The **User's Guide and Reference** describes the tool, the profiles, the library, the messages and
-  the bus. It is `j73-jvm-guide.pdf` in a release; its source is in [`manual/`](manual/README.md).
+- The **User's Guide and Reference**
+  ([PDF](https://github.com/stefan-zobel/J73-jvm/releases/latest/download/j73-jvm-guide.pdf))
+  describes the tool, the profiles, the library, the messages and the bus. A release contains it as
+  `j73-jvm-guide.pdf`; its source is in [`manual/`](manual/README.md).
 - [`docs/interpretations.md`](docs/interpretations.md) records how J73-jvm reads the standard where
   it leaves a choice or is unclear.
 - [`docs/README.md`](docs/README.md) is for readers of the source: the test corpus, the packages,
