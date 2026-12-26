@@ -169,24 +169,64 @@ public final class Fixed {
         return r;
     }
 
+    public static long abs(long a, long lo, long hi, int e, Site s) {
+        return a < 0 ? neg(a, lo, hi, e, s) : check(a, lo, hi, e, s);
+    }
+
+    // The operand of a conversion may exceed its own type (5.1.3): it is exact, of any size.
+
+    /** An exact value at fraction {@code e} converted to fraction {@code f} (7.0). */
+    private static long convert(BigInteger v, int e, int f, char mode, long lo, long hi, Site s) {
+        BigInteger q = rescale(v, e - f, mode);
+        if (!fits(q) || q.longValue() < lo || q.longValue() > hi) {
+            throw s.fail(value(q, f));
+        }
+        return q.longValue();
+    }
+
+    /** The exact sum at fraction {@code e} converted to fraction {@code f} (7.0). */
+    public static long addConvert(long a, long b, int e, int f, char mode, long lo, long hi, Site s) {
+        long r = a + b;
+        if (((a ^ r) & (b ^ r)) < 0) {
+            return convert(BigInteger.valueOf(a).add(BigInteger.valueOf(b)), e, f, mode, lo, hi, s);
+        }
+        return convert(r, e, f, mode, lo, hi, s);
+    }
+
+    /** The exact difference at fraction {@code e} converted to fraction {@code f} (7.0). */
+    public static long subConvert(long a, long b, int e, int f, char mode, long lo, long hi, Site s) {
+        long r = a - b;
+        if (((a ^ b) & (a ^ r)) < 0) {
+            return convert(BigInteger.valueOf(a).subtract(BigInteger.valueOf(b)), e, f, mode, lo, hi, s);
+        }
+        return convert(r, e, f, mode, lo, hi, s);
+    }
+
+    /**
+     * A fixed value at fraction {@code ea} divided by an integer, truncated towards zero at fraction
+     * {@code e} (5.1.3) and converted to fraction {@code f} (7.0).
+     */
+    public static long divIntConvert(long a, int ea, long n, int e, int f, char mode, long lo, long hi, Site s,
+            Site zero) {
+        if (n == 0) {
+            throw zero.fail();
+        }
+        if (ea == e && (a != Long.MIN_VALUE || n != -1)) {
+            return convert(a / n, e, f, mode, lo, hi, s);
+        }
+        BigInteger q = divide(BigInteger.valueOf(a).shiftLeft(Math.max(0, e - ea)),
+                BigInteger.valueOf(n).shiftLeft(Math.max(0, ea - e)), 'Z');
+        return convert(q, e, f, mode, lo, hi, s);
+    }
+
     /** The exact product at fraction {@code e} converted to fraction {@code f} (7.0): the operand of a conversion. */
     public static long mulConvert(long a, long b, int e, int f, char mode, long lo, long hi, Site s) {
         long high = Math.multiplyHigh(a, b);
         long p = a * b;
-        long r;
         if (high == (p >> 63)) {
-            r = rescale(p, e, f, mode, s);
-        } else {
-            BigInteger q = rescale(BigInteger.valueOf(a).multiply(BigInteger.valueOf(b)), e - f, mode);
-            if (!fits(q)) {
-                throw s.fail(value(q, f));
-            }
-            r = q.longValue();
+            return convert(p, e, f, mode, lo, hi, s);
         }
-        if (r < lo || r > hi) {
-            throw s.fail(value(r, f));
-        }
-        return r;
+        return convert(BigInteger.valueOf(a).multiply(BigInteger.valueOf(b)), e, f, mode, lo, hi, s);
     }
 
     /**
@@ -238,9 +278,12 @@ public final class Fixed {
         return q.longValue();
     }
 
-    /** An integer converted to fraction {@code f}, exactly, and checked (7.0). */
-    public static long fromLong(long n, int f, long lo, long hi, Site s) {
-        long r = rescale(n, 0, f, 'T', s);
+    /**
+     * An integer converted to fraction {@code f} and checked (7.0). It is rounded in the given mode
+     * where {@code f} is negative; otherwise the result is exact.
+     */
+    public static long fromLong(long n, int f, char mode, long lo, long hi, Site s) {
+        long r = rescale(n, 0, f, mode, s);
         if (r < lo || r > hi) {
             throw s.fail(value(r, f));
         }

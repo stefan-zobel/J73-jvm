@@ -17,6 +17,10 @@ public final class Floats {
 
     private Floats() {}
 
+    // Zero has no sign (5.1.2), so no operation may leave the negative zero of the machine: only a
+    // product, a quotient and a negation of zero could, and the storage of a program. Sums and
+    // differences of operands that are not a negative zero are never one.
+
     // A result is in range if it is zero or a normal finite value. The biased exponent field e is
     // 0 for zero and subnormal values and all ones for infinities; (e + 1) & ~1 (within the field)
     // is zero exactly for those two, so the common case costs one integer test. Zero is then
@@ -103,8 +107,8 @@ public final class Floats {
 
     public static float mul(float a, float b, Site s) {
         float r = a * b;
-        if (suspect(r) && (r != 0 || a != 0 && b != 0)) {
-            return (float) inRange(exactly('*', a, b, 24), 24, s);
+        if (suspect(r)) {
+            return r != 0 || a != 0 && b != 0 ? (float) inRange(exactly('*', a, b, 24), 24, s) : 0;
         }
         return r;
     }
@@ -114,8 +118,8 @@ public final class Floats {
             throw zero.fail();
         }
         float r = a / b;
-        if (suspect(r) && (r != 0 || a != 0)) {
-            return (float) inRange(exactly('/', a, b, 24), 24, s);
+        if (suspect(r)) {
+            return r != 0 || a != 0 ? (float) inRange(exactly('/', a, b, 24), 24, s) : 0;
         }
         return r;
     }
@@ -138,8 +142,8 @@ public final class Floats {
 
     public static double mul(double a, double b, Site s) {
         double r = a * b;
-        if (suspect(r) && (r != 0 || a != 0 && b != 0)) {
-            return inRange(exactly('*', a, b, 53), 53, s);
+        if (suspect(r)) {
+            return r != 0 || a != 0 && b != 0 ? inRange(exactly('*', a, b, 53), 53, s) : 0;
         }
         return r;
     }
@@ -149,8 +153,8 @@ public final class Floats {
             throw zero.fail();
         }
         double r = a / b;
-        if (suspect(r) && (r != 0 || a != 0)) {
-            return inRange(exactly('/', a, b, 53), 53, s);
+        if (suspect(r)) {
+            return r != 0 || a != 0 ? inRange(exactly('/', a, b, 53), 53, s) : 0;
         }
         return r;
     }

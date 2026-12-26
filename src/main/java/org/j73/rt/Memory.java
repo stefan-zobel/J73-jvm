@@ -300,9 +300,11 @@ public final class Memory {
         writeLong(bit + n - 32, 32, v);
     }
 
+    // Adding zero turns a negative zero into zero, which has no sign (Floats).
+
     /** A 32-bit IEEE 754 value in the low bits of an n-bit field. */
     public float getFloat(long bit, int n) {
-        return Float.intBitsToFloat((int) get(bit, n));
+        return Float.intBitsToFloat((int) get(bit, n)) + 0.0f;
     }
 
     public void setFloat(long bit, float v, int n) {
@@ -320,7 +322,7 @@ public final class Memory {
     }
 
     public double getDouble(long bit, int n) {
-        return Double.longBitsToDouble(get(bit, n));
+        return Double.longBitsToDouble(get(bit, n)) + 0.0;
     }
 
     public void setDouble(long bit, double v, int n) {
@@ -418,7 +420,7 @@ public final class Memory {
     }
 
     public float getFloatAt(long w, int b, int n) {
-        return Float.intBitsToFloat((int) getAt(w, b, n));
+        return Float.intBitsToFloat((int) getAt(w, b, n)) + 0.0f;
     }
 
     public void setFloatAt(long w, int b, float v, int n) {
@@ -434,7 +436,7 @@ public final class Memory {
     }
 
     public double getDoubleAt(long w, int b, int n) {
-        return Double.longBitsToDouble(getAt(w, b, n));
+        return Double.longBitsToDouble(getAt(w, b, n)) + 0.0;
     }
 
     public void setDoubleAt(long w, int b, double v, int n) {

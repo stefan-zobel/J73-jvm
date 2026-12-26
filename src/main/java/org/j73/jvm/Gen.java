@@ -4076,6 +4076,11 @@ final class Gen {
                     cb.invokestatic(CHARS, "first", MethodTypeDesc.of(BYTES, BYTES, CD_long, CD_long, SITE, SITE));
                     return;
                 }
+                if (from instanceof Type.Fixed && fixedComposite(cv.operand())) {
+                    // the exact value, which can have more fraction bits than its type (5.1.3)
+                    fixedConversion(c, from, cv.target(), fixedExpr(c, cv.operand()), cv.rounding(), false);
+                    return;
+                }
                 expr(c, cv.operand());
                 convert(c, from, cv.target(), cv.rounding(), false);
             }
@@ -4186,10 +4191,15 @@ final class Gen {
             }
             case Type.Float t -> {
                 if (minus) {
+                    // adding zero turns a negative zero into zero, which has no sign
                     if (kind(t) == K.F) {
                         cb.fneg();
+                        cb.fconst_0();
+                        cb.fadd();
                     } else {
                         cb.dneg();
+                        cb.dconst_0();
+                        cb.dadd();
                     }
                 }
             }
@@ -4660,7 +4670,7 @@ final class Gen {
         }
         CodeBuilder cb = c.cb;
         if (from instanceof Type.Fixed || to instanceof Type.Fixed) {
-            fixedConversion(c, from, to, rounding, implicit);
+            fixedConversion(c, from, to, from instanceof Type.Fixed f ? ff(f) : 0, rounding, implicit);
             return;
         }
         K fk = kind(from);
@@ -4877,7 +4887,12 @@ final class Gen {
     /** Whether a fixed formula is computed here rather than loaded from a variable. */
     private static boolean fixedComposite(BFormula x) {
         return (x.value() != null && !(x instanceof BFormula.Call)) || x instanceof BFormula.Unary
-                || x instanceof BFormula.Binary || x instanceof BFormula.Convert || x instanceof BFormula.Implicit;
+                || x instanceof BFormula.Binary || x instanceof BFormula.Convert || x instanceof BFormula.Implicit
+                || absolute(x);
+    }
+
+    private static boolean absolute(BFormula x) {
+        return x instanceof BFormula.Intrinsic i && i.function() == TokenKind.ABS;
     }
 
     /** The fraction of the value {@link #fixedExpr} leaves for a formula: exact sums and products keep all bits. */
@@ -4894,6 +4909,7 @@ final class Gen {
                 default -> ff(t);
             };
             case BFormula.Implicit i -> i.operand().type() instanceof Type.Fixed ? fx(i.operand()) : 0;
+            case BFormula.Intrinsic i when absolute(i) -> fx(i.arguments().getFirst());
             default -> ff(t);
         };
     }
@@ -4922,8 +4938,6 @@ final class Gen {
     private static long[] typeRange(Type.Fixed t, int e) {
         return units(Machine.minFixed(t.scale(), t.fraction()), Machine.maxFixed(t.scale(), t.fraction()), e);
     }
-
-    private static final long[] ANY = {Long.MIN_VALUE, Long.MAX_VALUE};
 
     private void pushRange(CodeBuilder cb, long[] r) {
         cb.loadConstant(r[0]);
@@ -4976,7 +4990,14 @@ final class Gen {
                             SITE));
                 }
             }
-            case BFormula.Binary b -> fixedBinary(c, b, false);
+            case BFormula.Intrinsic i when absolute(i) -> {
+                fixedExpr(c, i.arguments().getFirst());
+                pushRange(cb, implRange(t, e));
+                cb.loadConstant(e);
+                loadSite(cb, rangeSite(t, c.where, "5.1.3"));
+                cb.invokestatic(FIXED, "abs", MethodTypeDesc.of(CD_long, CD_long, CD_long, CD_long, CD_int, SITE));
+            }
+            case BFormula.Binary b -> fixedBinary(c, b);
             case BFormula.Convert cv -> fixedConvert(c, cv);
             case BFormula.Implicit i -> {
                 Type from = i.operand().type();
@@ -4997,8 +5018,8 @@ final class Gen {
         return e;
     }
 
-    /** A fixed operation; {@code operandOfConversion}: not range-checked (5.1.3). */
-    private int fixedBinary(Ctx c, BFormula.Binary b, boolean operandOfConversion) {
+    /** A fixed operation, checked against the range of its type (5.1.3). */
+    private int fixedBinary(Ctx c, BFormula.Binary b) {
         CodeBuilder cb = c.cb;
         Type.Fixed t = (Type.Fixed) b.type();
         int e = fx(b);
@@ -5009,28 +5030,19 @@ final class Gen {
             case PLUS, MINUS -> {
                 fixedRescale(c, fixedExpr(c, l), e, 'T');
                 fixedRescale(c, fixedExpr(c, r), e, 'T');
-                pushRange(cb, operandOfConversion ? ANY : implRange(t, e));
+                pushRange(cb, implRange(t, e));
                 cb.loadConstant(e);
                 loadSite(cb, s);
                 cb.invokestatic(FIXED, b.operator() == TokenKind.PLUS ? "add" : "sub", MethodTypeDesc.of(CD_long,
                         CD_long, CD_long, CD_long, CD_long, CD_int, SITE));
             }
             case STAR -> {
-                if (!operandOfConversion && l.type() instanceof Type.Fixed && r.type() instanceof Type.Fixed
-                        && t.scale() + e > 63) {
+                if (l.type() instanceof Type.Fixed && r.type() instanceof Type.Fixed && t.scale() + e > 63) {
                     throw new Unsupported("a fixed product of more than 63 bits");
                 }
-                if (l.type() instanceof Type.Fixed) {
-                    fixedExpr(c, l);
-                } else {
-                    exprLong(c, l);
-                }
-                if (r.type() instanceof Type.Fixed) {
-                    fixedExpr(c, r);
-                } else {
-                    exprLong(c, r);
-                }
-                pushRange(cb, operandOfConversion ? ANY : implRange(t, e));
+                factor(c, l);
+                factor(c, r);
+                pushRange(cb, implRange(t, e));
                 cb.loadConstant(e);
                 loadSite(cb, s);
                 cb.invokestatic(FIXED, "mul", MethodTypeDesc.of(CD_long, CD_long, CD_long, CD_long, CD_long, CD_int,
@@ -5041,7 +5053,7 @@ final class Gen {
                 int el = fixedExpr(c, l);
                 exprLong(c, r);
                 String zero = site("5.1.3/C5", "the divisor must be non-zero (5.1.3)", "", c.where);
-                long[] range = operandOfConversion ? ANY : implRange(t, e);
+                long[] range = implRange(t, e);
                 if (el == e) {
                     pushRange(cb, range);
                     cb.loadConstant(e);
@@ -5065,6 +5077,57 @@ final class Gen {
             default -> throw new Unsupported("fixed operator " + b.operator());
         }
         return e;
+    }
+
+    /** Pushes a factor of a fixed product, a fixed value or an integer, and returns its fraction. */
+    private int factor(Ctx c, BFormula x) {
+        if (x.type() instanceof Type.Fixed) {
+            return fixedExpr(c, x);
+        }
+        exprLong(c, x);
+        return 0;
+    }
+
+    /**
+     * A fixed operation that is the operand of a fixed conversion: exact, of any size and not checked
+     * against the range of its own type (5.1.3); the result is checked against that of the target.
+     */
+    private void fixedBinaryConvert(Ctx c, BFormula.Binary b, int f, char mode, long[] range, String converted) {
+        CodeBuilder cb = c.cb;
+        String name;
+        int e;
+        switch (b.operator()) {
+            case PLUS, MINUS -> {
+                e = fx(b);
+                fixedRescale(c, fixedExpr(c, b.left()), e, 'T');
+                fixedRescale(c, fixedExpr(c, b.right()), e, 'T');
+                name = b.operator() == TokenKind.PLUS ? "addConvert" : "subConvert";
+            }
+            case STAR -> {
+                e = factor(c, b.left()) + factor(c, b.right());
+                name = "mulConvert";
+            }
+            case SLASH -> {
+                cb.loadConstant(fixedExpr(c, b.left()));
+                exprLong(c, b.right());
+                e = fx(b);
+                name = "divIntConvert";
+            }
+            default -> throw new Unsupported("fixed operator " + b.operator());
+        }
+        cb.loadConstant(e);
+        cb.loadConstant(f);
+        cb.loadConstant((int) mode);
+        pushRange(cb, range);
+        loadSite(cb, converted);
+        if (b.operator() == TokenKind.SLASH) {
+            loadSite(cb, site("5.1.3/C5", "the divisor must be non-zero (5.1.3)", "", c.where));
+            cb.invokestatic(FIXED, name, MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_long, CD_int, CD_int,
+                    CD_char(), CD_long, CD_long, SITE, SITE));
+        } else {
+            cb.invokestatic(FIXED, name, MethodTypeDesc.of(CD_long, CD_long, CD_long, CD_int, CD_int, CD_char(),
+                    CD_long, CD_long, SITE));
+        }
     }
 
     /** An explicit conversion to a fixed type (7.0, 5.1.3); returns the fraction of the target. */
@@ -5107,28 +5170,20 @@ final class Gen {
         }
         switch (from) {
             case Type.Fixed fr -> {
-                if (x instanceof BFormula.Binary b && b.operator() == TokenKind.STAR
-                        && b.left().type() instanceof Type.Fixed && b.right().type() instanceof Type.Fixed) {
-                    // a product of any size, exact until it is converted
-                    int e = fixedExpr(c, b.left()) + fixedExpr(c, b.right());
-                    cb.loadConstant(e);
-                    cb.loadConstant(f);
-                    cb.loadConstant((int) mode);
-                    pushRange(cb, range);
-                    loadSite(cb, converted);
-                    cb.invokestatic(FIXED, "mulConvert", MethodTypeDesc.of(CD_long, CD_long, CD_long, CD_int, CD_int,
-                            CD_char(), CD_long, CD_long, SITE));
-                    return f;
+                if (x instanceof BFormula.Binary b) {
+                    fixedBinaryConvert(c, b, f, mode, range, converted);
+                } else {
+                    fixedConvertTail(c, fixedExpr(c, x), f, mode, range, plain);
                 }
-                int e = x instanceof BFormula.Binary b ? fixedBinary(c, b, true) : fixedExpr(c, x);
-                fixedConvertTail(c, e, f, mode, range, x instanceof BFormula.Binary ? converted : plain);
             }
             case Type.Int i -> {
                 exprLong(c, x);
                 cb.loadConstant(f);
+                cb.loadConstant((int) mode);
                 pushRange(cb, range);
                 loadSite(cb, plain);
-                cb.invokestatic(FIXED, "fromLong", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_long, CD_long, SITE));
+                cb.invokestatic(FIXED, "fromLong", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_char(), CD_long,
+                        CD_long, SITE));
             }
             case Type.Float fl -> {
                 expr(c, x);
@@ -5171,8 +5226,11 @@ final class Gen {
                 CD_long, SITE));
     }
 
-    /** A conversion of a value in the representation of its type from or to a fixed type (7.0). */
-    private void fixedConversion(Ctx c, Type from, Type to, char rounding, boolean implicit) {
+    /**
+     * A conversion of the value on the stack from or to a fixed type (7.0); a fixed value has the
+     * fraction {@code e}.
+     */
+    private void fixedConversion(Ctx c, Type from, Type to, int e, char rounding, boolean implicit) {
         CodeBuilder cb = c.cb;
         String site = conversionSite(from, to, c.where);
         if (to instanceof Type.Fixed t) {
@@ -5181,7 +5239,6 @@ final class Gen {
                 case Type.Fixed fr -> {
                     if (implicit) {
                         // no rounding: the range of the target is checked, and the store truncates
-                        int e = ff(fr);
                         pushRange(cb, typeRange(t, e));
                         cb.loadConstant(e);
                         loadSite(cb, site);
@@ -5189,7 +5246,7 @@ final class Gen {
                                 SITE));
                         fixedRescale(c, e, f, 'T');
                     } else {
-                        fixedConvertTail(c, ff(fr), f, rounding, typeRange(t, f), site);
+                        fixedConvertTail(c, e, f, rounding, typeRange(t, f), site);
                     }
                 }
                 case Type.Int i -> {
@@ -5197,10 +5254,11 @@ final class Gen {
                         cb.i2l();
                     }
                     cb.loadConstant(f);
+                    cb.loadConstant((int) rounding);
                     pushRange(cb, typeRange(t, f));
                     loadSite(cb, site);
-                    cb.invokestatic(FIXED, "fromLong", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_long, CD_long,
-                            SITE));
+                    cb.invokestatic(FIXED, "fromLong", MethodTypeDesc.of(CD_long, CD_long, CD_int, CD_char(), CD_long,
+                            CD_long, SITE));
                 }
                 case Type.Float fl -> {
                     widen(cb, kind(fl), K.D);
@@ -5216,7 +5274,6 @@ final class Gen {
             return;
         }
         Type.Fixed fr = (Type.Fixed) from;
-        int e = ff(fr);
         switch (to) {
             case Type.Int t -> {
                 cb.loadConstant(e);

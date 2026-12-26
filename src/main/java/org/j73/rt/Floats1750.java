@@ -63,7 +63,8 @@ public final class Floats1750 {
      */
     static double truncate(double s, double e, int digits) {
         if (s == 0) {
-            return s;
+            // not the negative zero of the double
+            return 0;
         }
         long bits = Double.doubleToRawLongBits(s);
         long unit = 1L << (53 - digits);

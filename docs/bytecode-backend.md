@@ -76,9 +76,10 @@ of its type (`A 3,4` in a dense table has 4, alone 12 on `mil1750a`): a store ro
 value once to the bits of the field, with the attribute of the item, and leaves the result in the
 array or the word memory. A value that rounding up (R) takes beyond the field stops the program
 (`Fixed.toField`). A preset does the same at compile time, where the analysis has already rejected
-a value that does not fit (`RoundedStorageTest`). Products of fixed values that
-would need more than 63 bits are computed with 128 bits when they are the operand of a conversion;
-elsewhere the compiler rejects them.
+a value that does not fit (`RoundedStorageTest`). The operand of a fixed conversion may exceed the
+range of its own type (5.1.3): a sum, product or quotient there is exact in any size, and only the
+result is checked (`Fixed.addConvert`, `mulConvert`, `divIntConvert`). Elsewhere the compiler
+rejects products of fixed values that would need more than 63 bits.
 
 A character string that a formula yields is never changed in place; only the arrays of variables
 are. So strings of one character are shared constants (`Chars.first`, `Chars.decode`), and
@@ -177,7 +178,9 @@ of a check passes it along without using it.
   (5.1.2). The common case is one integer test on the biased exponent field, which is zero for
   zero and subnormal values and all ones for infinities; only then are zero results told apart
   (two comparisons of the double cost about twice as much: `mandel` 4.3 to 2.7 times Java). For MIL-STD-1750A the value set is zero, the
-  magnitudes from 0.5 x 2**-128 to MAXFLOAT, and -2**127.
+  magnitudes from 0.5 x 2**-128 to MAXFLOAT, and -2**127. Zero has no sign: a product, a quotient,
+  a negation and the bits of an item in the word memory give zero where the JVM has a negative zero,
+  which ARCTAN2 and REP would show.
 - **Fixed values.** A formula is checked against the range of the implemented precision of its
   type (5.1.3), a conversion against the range of its target type (7.0), with bounds in units of
   the formula's fraction computed by the compiler. Conversions from integers and between precisions
@@ -432,6 +435,19 @@ Faults found by the fuzzer (all fixed; their reduced programs are regression tes
 
 Seeds 1 to 6000 of `ProgramGen` and seeds 1 to 5000 of `StructureGen` give no difference. The last
 two faults were found by `StructureGen`; `BitReferenceTest` covers them.
+
+Both engines are also compared with values that a program outside this repository computes with
+exact fractions from the rules of the standard. That comparison found these faults (all fixed;
+`ExactValueTest` covers them):
+
+| fault | engine |
+|---|---|
+| An integer converted to a fixed type in units larger than 1 (`A,R 81,-18` with 63 bits) was truncated toward minus infinity, whatever the round-or-truncate attribute. | compiler |
+| A product of fixed values lost fraction bits as the argument of ABS and as the operand of a conversion to a floating or integer type. | compiler |
+| A fixed sum or a product with an integer stopped the program as the operand of a fixed conversion if its exact value needed more than 63 bits. | compiler |
+| The least integer of 64 bits to the power 2 was 1. | compiler |
+| ABS of the least value of a fixed type did not stop the program; with 63 bits the compiled program gave a negative value. | both |
+| Negations, products and quotients of a floating zero could be a negative zero. | compiler |
 
 ## 10. Open points
 

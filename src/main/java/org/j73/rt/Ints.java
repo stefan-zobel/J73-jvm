@@ -139,7 +139,7 @@ public final class Ints {
         if (b == 0) {
             r = BigInteger.ONE;
         } else if (b > 0) {
-            if (Math.abs(a) <= 1) {
+            if (a >= -1 && a <= 1) {
                 r = a < 0 && (b & 1) == 0 ? BigInteger.ONE : x;
             } else if (b >= 1 << 16) {
                 throw big.fail(a + " ** " + b);

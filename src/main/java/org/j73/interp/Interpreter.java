@@ -654,7 +654,11 @@ public final class Interpreter {
                     ops.checkInteger((Type.Int) i.type(), r);
                     return new Value.Int(r);
                 }
-                return new Value.Real(v.asNumber().abs());
+                BigDecimal r = v.asNumber().abs();
+                if (i.type() instanceof Type.Fixed t) {
+                    ops.checkFixed(t, r);
+                }
+                return new Value.Real(r);
             }
             case SGN -> {
                 return Value.Int.of(eval(args.getFirst(), f).asNumber().signum());

@@ -1602,7 +1602,7 @@ final class Formulas {
             default -> null;
         };
         BFormula b = new BFormula.Intrinsic(ABS, List.of(x), t, v, f.span());
-        return t instanceof Type.Int ? checkedInteger(b) : b;
+        return t instanceof Type.Int ? checkedInteger(b) : checkedFixed(b, false);
     }
 
     private BFormula sgn(Formula.Intrinsic f, Scope s) {
