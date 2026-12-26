@@ -4,7 +4,6 @@ import static org.j73.lex.TokenKind.*;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.math.RoundingMode;
 import org.j73.lex.TokenKind;
 
@@ -206,20 +205,40 @@ public final class ValueOps {
                     // @constraint 5.1.3/C5
                     throw new Violation("5.1.3/C5", "the divisor must be non-zero (5.1.3)");
                 }
-                BigDecimal q = x.divide(y, MathContext.DECIMAL128);
-                yield new Value.Real(Machine.roundFixed(q, fixedFraction(t), 'Z'));
+                yield new Value.Real(Machine.roundFixed(quotient(x, y), fixedFraction(t), 'Z'));
             }
             default -> throw new IllegalArgumentException("fixed operator " + op);
         };
     }
 
-    /** The exact quotient with a fixed divisor, the operand of a fixed conversion (5.1.3). */
+    /**
+     * The decimal places of a quotient. The implemented precision of a fixed type has at most 63
+     * bits and the scale is at least -127, so its values and the midpoints between them have at most
+     * 191 fraction bits, and as many decimal places.
+     */
+    private static final int QUOTIENT_PLACES = 200;
+
+    /**
+     * The quotient of two numbers, to be rounded or truncated to a fixed type. An exact quotient that
+     * needs more than {@link #QUOTIENT_PLACES} decimal places is replaced by a number between the same
+     * two neighboring multiples of 10**-200, so that every rounding gives the result of the exact one.
+     */
+    private static BigDecimal quotient(BigDecimal x, BigDecimal y) {
+        BigDecimal q = x.divide(y, QUOTIENT_PLACES, RoundingMode.DOWN);
+        if (q.multiply(y).compareTo(x) == 0) {
+            return q.stripTrailingZeros();
+        }
+        BigDecimal rest = BigDecimal.ONE.movePointLeft(QUOTIENT_PLACES + 1);
+        return x.signum() == y.signum() ? q.add(rest) : q.subtract(rest);
+    }
+
+    /** The quotient with a fixed divisor, the operand of a fixed conversion (5.1.3). */
     public Value.Real fixedQuotient(BigDecimal x, BigDecimal y) {
         if (y.signum() == 0) {
             // @constraint 5.1.3/C5
             throw new Violation("5.1.3/C5", "the divisor must be non-zero (5.1.3)");
         }
-        return new Value.Real(x.divide(y, MathContext.DECIMAL128));
+        return new Value.Real(quotient(x, y));
     }
 
     /**

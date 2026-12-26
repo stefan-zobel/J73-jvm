@@ -4,7 +4,6 @@ import static org.j73.lex.TokenKind.*;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -905,7 +904,7 @@ final class Formulas {
                 // @constraint 5.1.3/C5
                 return invalid(f.span(), "the divisor must be non-zero (5.1.3)");
             }
-            v = new Value.Real(l.value().asNumber().divide(r.value().asNumber(), MathContext.DECIMAL128));
+            v = ops.fixedQuotient(l.value().asNumber(), r.value().asNumber());
         }
         return new BFormula.Binary(SLASH, l, r, Type.FIXED_QUOTIENT, v, f.span());
     }
