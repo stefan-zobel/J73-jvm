@@ -1,0 +1,47 @@
+START !COMPOOL ('J73IO');
+PROGRAM SHAREDBITS;
+BEGIN
+  "Items of a specified table that occupy the same bits (2.1.2.4). In COLOR an item covers three
+   others. TREE has variable-length entries: every entry is allocated one word, so NEXTA and
+   SKIPA of an entry are the item HERE of the next entry and of the one after it."
+  TABLE COLOR (0:1) W 1;
+    BEGIN
+    ITEM RGB B 24 POS (0, 0);
+    ITEM RED U 8 POS (0, 0);
+    ITEM GREEN U 8 POS (8, 0);
+    ITEM BLUE U 8 POS (16, 0);
+    END
+  TABLE TREE (0:5) V;
+    BEGIN
+    ITEM HERE U 16 POS (0, 0);
+    ITEM SKIPA U 16 POS (0, 2);
+    END
+  TABLE CHAIN (0:5) V;
+    BEGIN
+    ITEM HEAD U 16 POS (0, 0);
+    ITEM NEXTA U 16 POS (0, 1);
+    END
+
+  RGB(0) = 4B'FF8001';
+  PUTI(SYSOUT, RED(0), 4);
+  PUTI(SYSOUT, GREEN(0), 4);
+  PUTI(SYSOUT, BLUE(0), 4);
+  ENDREC(SYSOUT);
+  RED(1) = 18;
+  GREEN(1) = 52;
+  BLUE(1) = 86;
+  PUTB(SYSOUT, RGB(1), 4, 6);
+  ENDREC(SYSOUT);
+  FOR K : 0 BY 1 WHILE K <= 3;
+    BEGIN
+    SKIPA(K) = 100 + K;
+    NEXTA(K) = 200 + K;
+    END
+  FOR K : 0 BY 1 WHILE K <= 4;
+    BEGIN
+    PUTI(SYSOUT, HERE(K), 5);
+    PUTI(SYSOUT, HEAD(K), 5);
+    ENDREC(SYSOUT);
+    END
+END
+TERM

@@ -113,6 +113,43 @@ public final class TableShape {
         return dims.stream().anyMatch(Dim::star);
     }
 
+    /**
+     * Whether two items occupy a common bit, so that storing one changes the other. Only the
+     * positions of a specified table (2.1.2.4) can have this effect: within an entry, and, since
+     * an entry of a variable-length-entry table is one word wherever its items lie, between an
+     * entry and the ones after it.
+     */
+    public boolean sharesBits(int bitsInWord) {
+        TableShape e = entryShape();
+        if (!e.specified || !laidOut) {
+            return false;
+        }
+        long last = 0;
+        if (e.variable) {
+            for (Symbol.TableItem i : e.items) {
+                last = Math.max(last, i.word + (i.bit + i.bits - 1L) / bitsInWord);
+            }
+            if (!starDimensions()) {
+                last = Math.min(last, entries() - 1);
+            }
+        }
+        for (int i = 0; i < e.items.size(); i++) {
+            for (int j = 0; j < e.items.size(); j++) {
+                Symbol.TableItem x = e.items.get(i);
+                Symbol.TableItem y = e.items.get(j);
+                long from = (long) x.word * bitsInWord + x.bit;
+                // y in the entry that starts "words" after the entry of x
+                for (long words = j > i ? 0 : 1; words <= last; words++) {
+                    long to = (y.word + words) * bitsInWord + y.bit;
+                    if (from < to + y.bits && to < from + x.bits) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     /** The shape of one entry: an undimensioned table with the same entry. */
     public TableShape entry() {
         TableShape e = new TableShape(name, false);

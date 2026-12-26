@@ -90,8 +90,15 @@ operand may be `(* C 1 *)(BYTE(...))` (`Chars.at`) or the conversion of one byte
 ## 3. Data in storage
 
 Data whose storage a program can observe lives in a flat word memory with the interpreter's layout:
-the objects LOC or REP is applied to, the members of overlay-declarations, and blocks with their
-components. All other data lives in locals, static fields and arrays.
+the objects LOC or REP is applied to, the members of overlay-declarations, blocks with their
+components, and tables with items that share bits. All other data lives in locals, static fields and
+arrays.
+
+Items share bits only in a specified table (2.1.2.4): items of one entry at overlapping positions,
+or, in a table with variable-length entries (`V`), items of different entries, since such an entry
+is one word wherever its items lie. Separate arrays would lose the effect of a store on the other
+items. `TableShape.sharesBits` decides from the positions; `SharedBitsTest` and
+`testdata/constructs/Shared_bits` check the cases.
 
 `org.j73.interp.StaticStorage` gives the compiler the interpreter's layout: it allocates and
 presets the static data in storage with the interpreter's own code, and the compiler embeds the
@@ -488,7 +495,10 @@ The compiler declines the remaining cases, and `j73 run` falls back to the inter
 - a temporary for a call with an abort-phrase, which would leave the temporary on the stack;
 - a nested subroutine that uses a formal parameter in storage bound by reference of the
   subroutine around it;
-- a formal table with * dimensions in storage.
+- a formal table with * dimensions in storage that is bound by value, value-result or result, that
+  has the structure PARALLEL, that a nested subroutine uses, or that is assigned as a whole. Bound
+  by reference, such a table is passed as its first word and the numbers of entries of its *
+  dimensions.
 
 An actual parameter in the word memory that is bound to a formal item outside it by reference,
 because another actual parameter of that formal is not in storage, is declined too: `the item NAME

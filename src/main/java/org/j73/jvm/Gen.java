@@ -939,6 +939,8 @@ final class Gen {
         final Map<Symbol, Integer> memRefs = new HashMap<>();
         /** The local slots (a long) of the first words of the actual parameters of tables bound by value or result in the memory. */
         final Map<Symbol, Integer> memArgs = new HashMap<>();
+        /** The local slots (a long) of the numbers of entries of the * dimensions of formal tables in the memory. */
+        final Map<TableShape, int[]> memCounts = new java.util.IdentityHashMap<>();
         final Map<ItemKey, Integer> tableSlots = new HashMap<>();
         /** The statement names of this routine passed as actual parameters, in the order of their numbers. */
         final List<Symbol.Label> passed = new ArrayList<>();
@@ -1061,8 +1063,18 @@ final class Gen {
      */
     private List<ClassDesc> paramDescs(Symbol.Subroutine def, Symbol formal) {
         if (formal instanceof Symbol.Table t && inMemory(t) || formal instanceof Symbol.Item i && residentRef(i)) {
-            // a formal parameter in the memory: the first word of the actual parameter (a long)
-            return List.of(CD_long);
+            // a formal parameter in the memory: the first word of the actual parameter (a long), and
+            // the number of entries of each * dimension
+            List<ClassDesc> out = new ArrayList<>();
+            out.add(CD_long);
+            if (formal instanceof Symbol.Table t) {
+                for (Dim d : t.shape.dims) {
+                    if (d.star()) {
+                        out.add(CD_long);
+                    }
+                }
+            }
+            return out;
         }
         if (formal instanceof Symbol.Item it) {
             K k = kind(it.type);
@@ -1153,6 +1165,14 @@ final class Gen {
                         // the first word of the actual parameter in the memory
                         (residentRef(t) ? c.memRefs : c.memArgs).put(def(t), slot);
                         slot += 2;
+                        int[] counts = new int[t.shape.dims.size()];
+                        for (int i = 0; i < counts.length; i++) {
+                            if (t.shape.dims.get(i).star()) {
+                                counts[i] = slot;
+                                slot += 2;
+                            }
+                        }
+                        c.memCounts.put(t.shape, counts);
                     }
                     case Symbol.Table t -> {
                         List<Type> its = entryTypes(t.shape);
@@ -3207,8 +3227,8 @@ final class Gen {
     /**
      * The data objects whose storage a program can observe, which live in the word memory with the
      * interpreter's layout: those LOC (6.3.1) or REP (6.1, 6.2) is applied to, or to a table or
-     * block containing them, and those an overlay-declaration names (2.6). Blocks and their
-     * components always live there.
+     * block containing them, those an overlay-declaration names (2.6), and tables with items that
+     * share bits (2.1.2.4). Blocks and their components always live there.
      */
     private void findResidents() {
         List<BRoutine> all = new ArrayList<>(prog.routines.values());
@@ -3245,7 +3265,22 @@ final class Gen {
                 }
             }
         }
+        for (Scope s : scopes) {
+            if (s == null) {
+                continue;
+            }
+            for (Symbol sym : s.symbols()) {
+                if (sym instanceof Symbol.Table t && t.shape != null && t.shape.sharesBits(m.bitsInWord)) {
+                    residents.add(def(t));
+                }
+            }
+        }
         residentReferences(all);
+        for (Symbol r : residents) {
+            if (r instanceof Symbol.Table t && t.shape.starDimensions() && residentValue(t)) {
+                throw new Unsupported("the formal table " + t.name() + " with * dimensions and storage of its own");
+            }
+        }
     }
 
     /**
@@ -3507,12 +3542,10 @@ final class Gen {
     private MemPlace tablePlace(Ctx c, TableShape s, Runnable base, List<BFormula> subscript, Type type) {
         CodeBuilder cb = c == null ? null : c.cb;
         int w = m.bitsInWord;
-        for (Dim d : s.dims) {
-            if (d.star()) {
-                throw new Unsupported("a table with * dimensions in storage");
-            }
-        }
         if (subscript == null || subscript.isEmpty()) {
+            if (s.starDimensions()) {
+                throw new Unsupported("a table with * dimensions in storage as a whole");
+            }
             return at(c, type, storage().tableBits(s), base, 0);
         }
         TableShape e = s.entryShape();
@@ -3637,7 +3670,20 @@ final class Gen {
             c.cb.lconst_0();
             return;
         }
-        entryNumber(c, s, d -> false, (cb, d) -> cb.loadConstant(s.dims.get(d).count()), subscript);
+        entryNumber(c, s, d -> s.dims.get(d).star(), (cb, d) -> memCount(c, s, d), subscript);
+    }
+
+    /** Pushes the number of entries (a long) of a dimension of a table in the memory. */
+    private void memCount(Ctx c, TableShape s, int d) {
+        if (!s.dims.get(d).star()) {
+            c.cb.loadConstant(s.dims.get(d).count());
+            return;
+        }
+        int[] counts = c.memCounts.get(s);
+        if (counts == null) {
+            throw new Unsupported("a table with * dimensions in storage of an enclosing subroutine");
+        }
+        c.cb.lload(counts[d]);
     }
 
     /** Pushes the first word (a long) of a data object in the memory, or of a component of a block a pointer designates. */
@@ -5468,12 +5514,19 @@ final class Gen {
                 if (!(args.getFirst() instanceof BFormula.TableRef tr) || tr.table() == null) {
                     throw new Unsupported(i.function() + " here");
                 }
-                Access x = access(c, tr.table());
-                int dims = tr.table().shape.dims.size();
+                Symbol.Table table = (Symbol.Table) def(tr.table());
+                int dims = table.shape.dims.size();
+                java.util.function.IntConsumer count;
+                if (inMemory(table)) {
+                    count = n -> memCount(c, table.shape, n);
+                } else {
+                    Access x = access(c, tr.table());
+                    count = n -> x.count(cb, n);
+                }
                 if (i.function() == TokenKind.NENT) {
                     cb.lconst_1();
                     for (int d = 0; d < dims; d++) {
-                        x.count(cb, d);
+                        count.accept(d);
                         cb.lmul();
                     }
                     toKind(cb, K.J, kind(i.type()));
@@ -5487,7 +5540,7 @@ final class Gen {
                 if (i.function() == TokenKind.LBOUND) {
                     cb.lconst_0();
                 } else {
-                    x.count(cb, d);
+                    count.accept(d);
                     cb.lconst_1();
                     cb.lsub();
                 }
@@ -6192,7 +6245,13 @@ final class Gen {
                 throw new Unsupported("the table " + r.table().name() + ", which is not in storage, as the actual"
                         + " parameter of the formal table " + formal.name() + " in storage");
             }
-            dataWord(c, (Symbol.Data) def(r.table()), null);
+            Symbol.Table actual = (Symbol.Table) def(r.table());
+            dataWord(c, actual, null);
+            for (int d = 0; d < formal.shape.dims.size(); d++) {
+                if (formal.shape.dims.get(d).star()) {
+                    memCount(c, actual.shape, d);
+                }
+            }
             return;
         }
         if (!(a instanceof BFormula.TableRef r) || r.subscript() != null || r.pointer() != null) {

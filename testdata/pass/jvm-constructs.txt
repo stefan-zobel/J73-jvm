@@ -13,4 +13,5 @@ Nwdsen_tables
 Overlay_pos
 Parameter_binding
 Rent_rec
+Shared_bits
 Tank_controller

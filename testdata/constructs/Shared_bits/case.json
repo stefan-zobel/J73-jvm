@@ -1,0 +1,10 @@
+{
+ "oracle": "spec",
+ "status": "reviewed",
+ "profile": "j73-32",
+ "exit_status": 0,
+ "clauses": [
+  "2.1.2.4"
+ ],
+ "note": "Items that occupy the same bits, within an entry and between variable-length entries; the values follow from the explicit bit positions."
+}
