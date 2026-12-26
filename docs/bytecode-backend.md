@@ -390,9 +390,33 @@ java -cp "target/classes;target/test-classes" org.j73.fuzz.Fuzz --show SEED
 java -cp "target/classes;target/test-classes" org.j73.fuzz.Fuzz --reduce SEED [--profile NAME]
 ```
 
+A second generator, `StructureGen` (option `--structure`), writes the constructs that the first one
+leaves out: items, table entries, parameters of every binding and function results of all types;
+type names, LIKE and status lists with values; constant, packed and specified tables, tables with
+up to three dimensions and presets with repetitions and positions; blocks; REP and LOC of data of
+every type and untyped pointers; functions within formulas, INLINE, RENT, procedures as
+parameters, ABORT with and without an abort phrase; defines; and programs of three modules, with a
+compool and DEF and REF names. About a sixth of its programs use a construct the compiler declines
+(section 10); they are counted, not compared.
+
+`Census` counts the constructs of programs, from the syntax tree and the bound tree: every kind of
+node with its options, and operators, conversions, assignments and parameters with the classes of
+their types. It showed what the first generator does not write, and shows what is still missing:
+
+```
+java -cp "target/classes;target/test-classes" org.j73.fuzz.Census seeds:1-1000 structure:1-1000 > random.txt
+java -cp "target/classes;target/test-classes" org.j73.fuzz.Census --missing random.txt testdata/golden testdata/constructs
+```
+
+Of the constructs in the golden and construct programs and in the programs of J73-native, 508 of
+1165 occurred in no random program before `StructureGen`, and 85 with it. Of these, 19 are only
+letters of loops. The others are mainly conversions between pointers and integers or bit strings
+(their size depends on the profile), overlays with an absolute address, and REP and tight tables
+in blocks.
+
 `--reduce` removes parts of the program (statements, branches, alternatives, subroutines) for as
 long as the same engine still differs, and prints the smallest program found. `FuzzTest` runs
-seeds 1 to 160 in the test suite. It also runs the reduced programs of the faults found (in
+seeds 1 to 160 in the test suite, and seeds 1 to 200 of `StructureGen`. It also runs the reduced programs of the faults found (in
 `src/test/resources/org/j73/fuzz/`), which must give the output the standard requires.
 
 Faults found by the fuzzer (all fixed; their reduced programs are regression tests):
@@ -404,10 +428,18 @@ Faults found by the fuzzer (all fixed; their reduced programs are regression tes
 | A NULL pointer dereferenced in a formula was reported at the statement, not at the dereference. | compiler |
 | A table with a * dimension bound by value (BYVAL, BYRES) was bound by reference. | interpreter |
 
-Seeds 1 to 6000 give no difference.
+Seeds 1 to 6000 of `ProgramGen` give no difference. `StructureGen` found two faults of the compiler,
+which are open (section 10).
 
 ## 10. Open points
 
+- A table entry or table item of type B with 1 to 8 bits that is bound by reference (BYREF) goes
+  through a temporary. If the invocation ends with an ABORT, the assigned value is lost; it must be
+  visible at once (3.3). The interpreter is right.
+- A subroutine body for which no code is generated, for example `BEGIN L1: ; END`, gives an invalid
+  class file if the subroutine has a statement name or a subroutine as a parameter.
+- The interpreter stops at the assignment of a whole entry of a PARALLEL table with several words
+  per entry; the compiler translates it.
 - Fixed products of more than 63 bits outside a conversion, for example a product of three
   fixed values with 31 fraction bits each on `j73-32`: the compiler rejects them. On the 16-bit
   profiles no valid product comes near this limit.

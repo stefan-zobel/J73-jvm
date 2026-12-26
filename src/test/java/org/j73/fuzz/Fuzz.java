@@ -22,10 +22,12 @@ import org.j73.testing.TestData;
  * messages and exit status; reduces a program that shows a difference.
  *
  * <pre>
- * Fuzz [--seeds A-B] [--profile NAME] [--out DIR]   a campaign; by default the profile of a seed
- *                                                    is one of the five, by the seed
+ * Fuzz [--structure] [--seeds A-B] [--profile NAME] [--out DIR]
+ *                                                    a campaign; by default the profile of a seed
+ *                                                    is one of the five, by the seed; the programs
+ *                                                    are those of ProgramGen or StructureGen
  * Fuzz --show SEED                                   print the program of a seed
- * Fuzz --reduce SEED [--profile NAME]                reduce the program of a failing seed
+ * Fuzz [--structure] --reduce SEED [--profile NAME]                reduce the program of a failing seed
  * </pre>
  */
 public final class Fuzz {
@@ -53,6 +55,10 @@ public final class Fuzz {
             if (kind != o.kind || !engine.equals(o.engine)) {
                 return false;
             }
+            if (kind == Kind.MISMATCH) {
+                // the same thing differs: the output, the messages, the outcome ...
+                return detail.split(" ", 2)[0].equals(o.detail.split(" ", 2)[0]);
+            }
             return kind != Kind.REJECTED || firstLine(detail).equals(firstLine(o.detail));
         }
 
@@ -75,8 +81,11 @@ public final class Fuzz {
     }
 
     public static Result check(String text, Profile profile) {
+        return check(SourceSet.of("fuzz.jov", text), profile);
+    }
+
+    public static Result check(SourceSet src, Profile profile) {
         System.setProperty("j73.jvm.verify", "true");
-        SourceSet src = SourceSet.of("fuzz.jov", text);
         RunResult ref = new InterpEngine().run(src, "", List.of(), profile, LIMIT);
         switch (ref.outcome()) {
             case REJECTED:
@@ -174,6 +183,41 @@ public final class Fuzz {
         return best;
     }
 
+    /**
+     * Removes lines of the source units while the same failure remains: large groups first, then
+     * smaller ones, until no single line can be removed.
+     */
+    public static SourceSet reduce(SourceSet source, Profile profile, Result failure) {
+        SourceSet best = source;
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (int u = 0; u < best.units().size(); u++) {
+                for (int size = 64; size > 0; size /= 2) {
+                    int at = 0;
+                    while (at < best.units().get(u).text().lines().count()) {
+                        SourceSet less = without(best, u, at, size);
+                        if (check(less, profile).sameFailure(failure)) {
+                            best = less;
+                            changed = true;
+                        } else {
+                            at += size;
+                        }
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static SourceSet without(SourceSet source, int unit, int at, int size) {
+        List<SourceSet.Unit> units = new ArrayList<>(source.units());
+        List<String> lines = new ArrayList<>(units.get(unit).text().lines().toList());
+        lines.subList(at, Math.min(lines.size(), at + size)).clear();
+        units.set(unit, new SourceSet.Unit(units.get(unit).name(), String.join("\n", lines) + "\n"));
+        return new SourceSet(units);
+    }
+
     public static void main(String[] args) throws IOException {
         long from = 1;
         long to = 100;
@@ -181,6 +225,7 @@ public final class Fuzz {
         Long show = null;
         Long reduce = null;
         Path out = null;
+        boolean structure = false;
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
                 case "--seeds" -> {
@@ -188,12 +233,17 @@ public final class Fuzz {
                     from = Long.parseLong(r[0]);
                     to = r.length > 1 ? Long.parseLong(r[1]) : from;
                 }
+                case "--structure" -> structure = true;
                 case "--profile" -> profile = args[++i];
                 case "--show" -> show = Long.parseLong(args[++i]);
                 case "--reduce" -> reduce = Long.parseLong(args[++i]);
                 case "--out" -> out = Path.of(args[++i]);
                 default -> throw new IllegalArgumentException("unknown option " + args[i]);
             }
+        }
+        if (show != null && structure) {
+            StructureGen.generate(show).units().forEach(u -> System.out.print(u.text()));
+            return;
         }
         if (show != null) {
             System.out.print(ProgramGen.generate(show).text());
@@ -202,6 +252,17 @@ public final class Fuzz {
         if (reduce != null) {
             String name = profile != null ? profile : profileOf(reduce);
             Profile prof = TestData.profile(name);
+            if (structure) {
+                SourceSet s = StructureGen.generate(reduce);
+                Result r = check(s, prof);
+                System.out.println("seed " + reduce + " on " + name + ": " + r.kind() + " " + r.engine());
+                if (r.kind() != Kind.OK) {
+                    SourceSet small = reduce(s, prof, r);
+                    small.units().forEach(u -> System.out.print("---- " + u.name() + "\n" + u.text()));
+                    System.out.println("---- " + check(small, prof).detail());
+                }
+                return;
+            }
             ProgramGen.Program p = ProgramGen.generate(reduce);
             Result r = check(p.text(), prof);
             System.out.println("seed " + reduce + " on " + name + ": " + r.kind() + " " + r.engine());
@@ -220,13 +281,13 @@ public final class Fuzz {
         long t0 = System.nanoTime();
         for (long seed = from; seed <= to; seed++) {
             String name = profile != null ? profile : profileOf(seed);
-            String text;
+            SourceSet src = null;
             Result r;
             try {
-                text = ProgramGen.generate(seed).text();
-                r = check(text, TestData.profile(name));
+                src = structure ? StructureGen.generate(seed)
+                        : SourceSet.of("seed" + seed + ".jov", ProgramGen.generate(seed).text());
+                r = check(src, TestData.profile(name));
             } catch (RuntimeException e) {
-                text = "";
                 r = new Result(Kind.REJECTED, "generator", e.toString());
             }
             counts[r.kind().ordinal()]++;
@@ -234,9 +295,11 @@ public final class Fuzz {
                 String msg = "seed " + seed + " " + name + ": " + r.kind() + " " + r.engine() + "\n" + r.detail();
                 failures.add(msg);
                 System.out.println(msg);
-                if (out != null) {
+                if (out != null && src != null) {
                     Files.createDirectories(out);
-                    Files.writeString(out.resolve("seed" + seed + ".jov"), text, StandardCharsets.ISO_8859_1);
+                    for (SourceSet.Unit u : src.units()) {
+                        Files.writeString(out.resolve(u.name()), u.text(), StandardCharsets.ISO_8859_1);
+                    }
                 }
             }
         }
