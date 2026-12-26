@@ -195,4 +195,59 @@ class ExactValueTest {
         stops("mil1750a", items, "PUTB(SYSOUT, FF ** (NN + 1) > 0.0, 1, 0);", outside);
         stops("mil1750a", items, "PUTB(SYSOUT, FF ** (NN + 2) > 0.0, 1, 0);", outside);
     }
+
+    /**
+     * -2**-129 has no normalized MIL-STD-1750A representation: its mantissa would be -1 and its
+     * exponent -129. The value set ends at the next value below it (5.1.2).
+     */
+    @ParameterizedTest
+    @CsvSource({"23", "39"})
+    void smallestNegative1750aValue(int digits) throws IOException {
+        String items = "ITEM FF F $P = 2.0; ITEM GG F $P; ITEM HH F $P; ITEM NN S 15 = -129;".replace("$P", "" + digits);
+        String least = "GG = FF ** (-100) * FF ** (-29); ";
+        String outside = " is outside the range of F " + digits + " (5.1.2)";
+        for (String f : List.of("-GG", "0.0 - GG", "GG * (-FF) / FF", "GG / (-FF) * FF", "(-FF) ** NN", "-(GG * 1.0)")) {
+            stops("mil1750a", items, least + "HH = " + f + "; PUTB(SYSOUT, HH > -1.0, 1, 0);", outside);
+        }
+        // the neighbors: the smallest positive value, and the negative value next to -2**-129
+        prints("mil1750a", items, (least + "PUTB(SYSOUT, GG > 0.0 AND GG = FLOATUNDERFLOW($P) AND ABS(GG) = GG, 1, 0); "
+                + "HH = GG * (-1.0 - FF ** (1 - $P)); PUTB(SYSOUT, HH < 0.0 AND HH > -1.0 AND -HH > GG, 1, 0); "
+                + "HH = -(GG * 2.0); PUTB(SYSOUT, HH * 2.0 / 2.0 = HH, 1, 0);")
+                .replace("$P", "" + digits), "111");
+    }
+
+    /** The same values in storage whose bits the program can see. */
+    @ParameterizedTest
+    @CsvSource({"23,32", "39,48"})
+    void smallestNegative1750aValueInStorage(int digits, int bits) throws IOException {
+        String items = "ITEM FF F $P = 2.0; ITEM GG F $P; ITEM HH F $P; ITEM BB B $N;".replace("$P", "" + digits)
+                .replace("$N", "" + bits);
+        String least = "GG = FF ** (-100) * FF ** (-29); ";
+        stops("mil1750a", items, least + "HH = -GG; BB = REP(HH); PUTB(SYSOUT, HH > -1.0, 1, 0);",
+                " is outside the range of F " + digits + " (5.1.2)");
+        prints("mil1750a", items, (least + "HH = GG * (-1.0 - FF ** (1 - $P)); BB = REP(HH); "
+                + "PUTB(SYSOUT, HH < 0.0 AND HH > -1.0 AND -HH > GG, 1, 0);").replace("$P", "" + digits), "1");
+    }
+
+    /** Rounding to fewer digits may give -2**-129, truncation gives the value below it (7.0). */
+    @ParameterizedTest
+    @CsvSource({"R", "Z"})
+    void smallestNegative1750aValueByConversion(String mode) throws IOException {
+        String items = "ITEM FF F 39 = 2.0; ITEM GG F 39; ITEM HH F 23;";
+        String near = "GG = FF ** (-100) * FF ** (-29) * (-1.0 - FF ** (-38)); ";
+        stops("mil1750a", items, near + "HH = (* F," + mode + " 23 *)(GG); PUTB(SYSOUT, HH > -1.0, 1, 0);",
+                " range of F");
+        prints("mil1750a", items, near + "HH = (* F,T 23 *)(GG); PUTB(SYSOUT, HH > -1.0 AND HH < GG, 1, 0);", "1");
+    }
+
+    /** A constant formula follows the same rule at compile time. */
+    @ParameterizedTest
+    @CsvSource({"-(FLOATUNDERFLOW(23))", "FLOATUNDERFLOW(23) * (-1.0)"})
+    void smallestNegative1750aConstant(String formula) throws IOException {
+        for (J73Engine engine : ENGINES) {
+            RunResult r = run(engine, "mil1750a", "ITEM HH F 23;", "HH = " + formula + "; PUTB(SYSOUT, HH > -1.0, 1, 0);");
+            assertTrue(r.diagnostics().toString().contains(" is outside the range of F 23 (5.1.2)"),
+                    engine.name() + " " + r.stdout() + r.diagnostics());
+        }
+    }
 }

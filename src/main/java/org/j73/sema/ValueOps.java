@@ -185,11 +185,12 @@ public final class ValueOps {
 
     /**
      * Requires the negation or the absolute value of a floating value to lie in the value set of its
-     * type (5.1.2, 6.3.6). Only the largest magnitude can lie outside: MINFLOAT of the MIL-STD-1750A
-     * formats is -2**127, and 2**127 exceeds MAXFLOAT.
+     * type (5.1.2, 6.3.6). Only the two ends can lie outside: MINFLOAT of the MIL-STD-1750A formats
+     * is -2**127, and 2**127 exceeds MAXFLOAT; FLOATUNDERFLOW is 2**-129, and -2**-129 is no value.
      */
     public void checkNegated(Type.Float t, BigDecimal v) {
-        if (v.compareTo(m.maxFloat(floatDigits(t))) > 0) {
+        int digits = floatDigits(t);
+        if (v.compareTo(m.maxFloat(digits)) > 0 || v.negate().compareTo(m.floatUnderflow(digits)) == 0) {
             checkFloat(t, v);
         }
     }

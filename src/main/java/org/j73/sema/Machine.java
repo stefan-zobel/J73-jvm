@@ -255,7 +255,10 @@ public final class Machine {
         if (v.signum() > 0) {
             return v.compareTo(floatUnderflow(p)) >= 0 && v.compareTo(maxFloat(p)) <= 0;
         }
-        return v.compareTo(minFloat(p)) >= 0 && v.negate().compareTo(floatUnderflow(p)) >= 0;
+        // a normalized negative two's complement mantissa lies in [-1, -0.5), so -0.5 times 2 to the
+        // smallest exponent is not a value of such a format: it would need the next smaller exponent
+        int least = v.negate().compareTo(floatUnderflow(p));
+        return v.compareTo(minFloat(p)) >= 0 && (formatFor(p).twosComplement() ? least > 0 : least >= 0);
     }
 
     /**

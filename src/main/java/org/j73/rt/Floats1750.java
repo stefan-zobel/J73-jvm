@@ -10,8 +10,9 @@ import org.j73.sema.Machine;
  * together with the sign of its rounding error (exact sum, fused multiply-add) and truncates that
  * to the format's digits toward minus infinity, as the machine truncates every floating result
  * (MIL-STD-1750A 4.1.8) and as the interpreter truncates the exact value (5.1.2). Values of other
- * formats and results of library functions are rounded to the nearest value. The value set is zero and the magnitudes from 0.5 x 2**-128 up to MAXFLOAT, and
- * -2**127; anything else violates 5.1.2/C1.
+ * formats and results of library functions are rounded to the nearest value. The value set is zero,
+ * the magnitudes from 0.5 x 2**-128 up to MAXFLOAT without -0.5 x 2**-128, and -2**127; anything
+ * else violates 5.1.2/C1.
  */
 public final class Floats1750 {
 
@@ -19,13 +20,16 @@ public final class Floats1750 {
 
     /** The magnitude 2**127: the bound of the exponent, reached only by -2**127. */
     private static final double TOP = 0x1p127;
-    /** FLOATUNDERFLOW: 0.5 x 2**-128. */
+    /**
+     * FLOATUNDERFLOW: 0.5 x 2**-128. Its negation is not in the value set: a normalized negative
+     * mantissa lies in [-1, -0.5), so that value would be -1 x 2**-129, below the least exponent.
+     */
     private static final double LEAST = 0x1p-129;
 
     /** Whether a rounded value lies outside the value set. */
     static boolean bad(double r) {
         double a = Math.abs(r);
-        return r != 0 && (a < LEAST || a > TOP || r == TOP);
+        return r != 0 && (a < LEAST || a > TOP || r == TOP || r == -LEAST);
     }
 
     /**
@@ -126,10 +130,13 @@ public final class Floats1750 {
         return checked(truncate(q, e, digits), a, b, '/', digits, s);
     }
 
-    /** -X (5.1.2): zero has no sign, and -2**127 has no counterpart in the value set. */
+    /**
+     * -X (5.1.2): zero has no sign, and -2**127 and 0.5 x 2**-128 have no counterparts in the value
+     * set.
+     */
     public static double neg(double x, Site s) {
         double r = 0.0 - x;
-        if (r >= TOP) {
+        if (r >= TOP || r == -LEAST) {
             throw s.fail(new BigDecimal(r));
         }
         return r;

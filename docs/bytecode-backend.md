@@ -178,7 +178,7 @@ of a check passes it along without using it.
   (5.1.2). The common case is one integer test on the biased exponent field, which is zero for
   zero and subnormal values and all ones for infinities; only then are zero results told apart
   (two comparisons of the double cost about twice as much: `mandel` 4.3 to 2.7 times Java). For MIL-STD-1750A the value set is zero, the
-  magnitudes from 0.5 x 2**-128 to MAXFLOAT, and -2**127. Zero has no sign: a product, a quotient,
+  magnitudes from 0.5 x 2**-128 to MAXFLOAT without -0.5 x 2**-128, and -2**127. Zero has no sign: a product, a quotient,
   a negation and the bits of an item in the word memory give zero where the JVM has a negative zero,
   which ARCTAN2 and REP would show.
 - **Fixed values.** A formula is checked against the range of the implemented precision of its
@@ -450,6 +450,7 @@ exact fractions from the rules of the standard. That comparison found these faul
 | Negations, products and quotients of a floating zero could be a negative zero. | compiler |
 | The negation and ABS of -2**127, the least MIL-STD-1750A value, did not stop the program (5.1.2). The interpreter then stored a small positive number. | both |
 | An integer power with the value -2**127 stopped the program on the MIL-STD-1750A formats. | compiler |
+| The result -2**-129, which has no normalized MIL-STD-1750A representation, did not stop the program (5.1.2, 7.0). In storage it became -2**127. | both |
 
 ## 10. Open points
 

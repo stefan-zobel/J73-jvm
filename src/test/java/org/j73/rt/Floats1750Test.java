@@ -36,8 +36,9 @@ class Floats1750Test {
         if (v.signum() == 0) {
             return true;
         }
-        BigDecimal a = v.abs();
-        return a.compareTo(LEAST) >= 0 && (a.compareTo(TOP) < 0 || v.compareTo(TOP.negate()) == 0);
+        // a negative power of two has the mantissa -1 and the exponent of the next smaller magnitude
+        return v.signum() > 0 ? v.compareTo(LEAST) >= 0 && v.compareTo(TOP) < 0
+                : v.compareTo(LEAST.negate()) < 0 && v.compareTo(TOP.negate()) >= 0;
     }
 
     private static void check(char op, double a, double b, int digits) {
@@ -124,6 +125,16 @@ class Floats1750Test {
         assertEquals(0x1p-129, Floats1750.mul(0x1p-65, 0x1p-64, 23, SITE));
         assertThrows(J73Error.class, () -> Floats1750.mul(0x1p-65, 0x1p-65, 23, SITE));
         assertThrows(J73Error.class, () -> Floats1750.div(1, 0, 23, SITE, ZERO));
+        // -2**-129 is not a value, the next value below it is
+        double low = -0x1p-129 - 0x1p-151;
+        assertEquals(low, Floats1750.mul(low, 1, 23, SITE));
+        assertEquals(low, Floats1750.neg(-low, SITE));
+        assertThrows(J73Error.class, () -> Floats1750.neg(0x1p-129, SITE));
+        assertThrows(J73Error.class, () -> Floats1750.mul(-0x1p-65, 0x1p-64, 23, SITE));
+        assertThrows(J73Error.class, () -> Floats1750.powInt(-2.0, -129, 23, SITE, SITE, ZERO));
+        assertThrows(J73Error.class, () -> Floats1750.check(-0x1p-129, 23, SITE));
+        assertThrows(J73Error.class, () -> Floats1750.narrow(-0x1p-129 - 0x1p-167, 23, 'R', SITE));
+        assertEquals(low, Floats1750.narrow(-0x1p-129 - 0x1p-167, 23, 'T', SITE));
     }
 
     @Test
@@ -135,6 +146,9 @@ class Floats1750Test {
         assertEquals(0x800000FFL, Floats1750.encode(-0.5, 23));
         assertEquals(0x7FFFFF7FL, Floats1750.encode(0x1p127 - 0x1p104, 23));
         assertEquals(0x40000080L, Floats1750.encode(0x1p-129, 23));
+        assertEquals(0x7FFFFF80L, Floats1750.encode(0x1p-128 - 0x1p-151, 23));
+        assertEquals(0xBFFFFF80L, Floats1750.encode(-0x1p-129 - 0x1p-151, 23));
+        assertEquals(0x80000080L, Floats1750.encode(-0x1p-128, 23));
         assertEquals(0L, Floats1750.encode(0, 23));
         SplittableRandom r = new SplittableRandom(48);
         for (int digits : new int[] {23, 39}) {
