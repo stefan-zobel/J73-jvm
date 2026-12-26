@@ -114,10 +114,18 @@ public final class Rt {
         return Math.log10(x);
     }
 
+    /** ARCTAN2 is zero only if {@code y} is: NaN stands for a result too small for a double. */
     public static double atan2(double y, double x, Site domain) {
         if (y == 0 && x == 0) {
             throw domain.fail();
         }
-        return Math.atan2(y, x);
+        double r = Math.atan2(y, x);
+        return r == 0 && y != 0 ? Double.NaN : r;
+    }
+
+    /** EXP is never zero: NaN stands for a result too small for a double. */
+    public static double exp(double x) {
+        double r = Math.exp(x);
+        return r == 0 ? Double.NaN : r;
     }
 }

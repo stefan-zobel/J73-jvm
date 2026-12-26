@@ -162,7 +162,8 @@ public final class ValueOps {
                                 + " must not be negative (5.1.2)");
                     }
                     double d = Math.pow(x.doubleValue(), y.doubleValue());
-                    if (Double.isNaN(d) || Double.isInfinite(d)) {
+                    if (Double.isNaN(d) || Double.isInfinite(d) || d == 0 && x.signum() != 0) {
+                        // zero is the power of zero only: any other base gives a value too small for a double
                         return null;
                     }
                     v = new BigDecimal(d);

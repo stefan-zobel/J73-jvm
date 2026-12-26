@@ -185,7 +185,8 @@ public final class Floats1750 {
             throw negative.fail();
         }
         double d = Math.pow(x, y);
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
+        if (Double.isNaN(d) || Double.isInfinite(d) || d == 0 && x != 0) {
+            // zero is the power of zero only: any other base gives a value too small for a double
             throw big.fail(Site.real(new BigDecimal(x)) + " ** " + Site.real(new BigDecimal(y)));
         }
         if (d != 0 && (Math.abs(d) < 0x1p-1000 || Math.abs(d) > 0x1p1000)) {

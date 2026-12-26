@@ -334,6 +334,9 @@ they accept a float argument of any precision.
 | `ARCTAN2(Y, X)` | two floats of the same type | that type |
 | `FLOOR(X)`, `CEILING(X)` | one float | `S MAXINTSIZE` |
 
+A result that is not zero but too small for its type is an error, like that of a floating operator
+(5.1.2): `EXP(-800.0)` stops the program and does not give zero.
+
 ## Idioms
 
 J73 has character items of fixed length and no operations on strings beyond substrings, so the

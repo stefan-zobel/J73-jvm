@@ -6395,7 +6395,7 @@ final class Gen {
                 cb.invokestatic(RT, "acos", dd);
             }
             case "ARCTAN" -> cb.invokestatic(MATH, "atan", d1);
-            case "EXP" -> cb.invokestatic(MATH, "exp", d1);
+            case "EXP" -> cb.invokestatic(RT, "exp", d1);
             case "LN" -> {
                 loadSite(cb, domain(c, name, "the argument is not positive"));
                 cb.invokestatic(RT, "ln", dd);

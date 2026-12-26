@@ -275,7 +275,8 @@ public final class Floats {
             throw negative.fail();
         }
         double d = Math.pow(x, y);
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
+        if (Double.isNaN(d) || Double.isInfinite(d) || d == 0 && x != 0) {
+            // zero is the power of zero only: any other base gives a value too small for a double
             throw big.fail(Site.real(new BigDecimal(x)) + " ** " + Site.real(new BigDecimal(y)));
         }
         return inRange(Machine.roundFloat(new BigDecimal(d), digits, 'N'), digits, s);

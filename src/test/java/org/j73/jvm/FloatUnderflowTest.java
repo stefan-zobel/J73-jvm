@@ -98,6 +98,37 @@ class FloatUnderflowTest {
         }
     }
 
+    /** Results so small that the library function itself returns zero. */
+    @ParameterizedTest
+    @ValueSource(strings = {"mil1750a", "pm16", "tiny16", "j73-32", "j73-64"})
+    void zeroFromTheLibrary(String profile) throws IOException {
+        for (String statement : List.of("D1 = EXP((* F 39 *)(-800.0));", "S1 = EXP((* F 23 *)(-800.0));",
+                "S1 = EXP(-SMALL ** (-1));", "D1 = BIG ** (* F 39 *)(40.0);", "S1 = SMALL ** (* F 23 *)(40.0);",
+                "D1 = (1.0 / BIG) ** (* F 39 *)(-40.0);")) {
+            for (RunResult r : both(profile, "1.0E-30", "1.0E-30", statement)) {
+                assertEquals("BEFORE", r.stdout().strip(), profile + " " + statement);
+                assertTrue(r.exitStatus() != 0, profile + " " + statement);
+            }
+        }
+        for (String statement : List.of("D1 = BIG ** (* F 39 *)(2.0);", "D1 = ARCTAN2(BIG, (* F 39 *)(1.0));",
+                "D1 = ARCTAN2(BIG, (* F 39 *)(-1.0));")) {
+            for (RunResult r : both(profile, "0.0", "0.0", statement)) {
+                assertEquals(0, r.exitStatus(), profile + " " + statement);
+            }
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"j73-32", "j73-64"})
+    void zeroFromArctan2(String profile) throws IOException {
+        for (String statement : List.of("D1 = ARCTAN2(BIG, 1.0 / BIG);", "D1 = ARCTAN2(-BIG, 1.0 / BIG);")) {
+            for (RunResult r : both(profile, "1.0E-200", "1.0E-30", statement)) {
+                assertEquals("BEFORE", r.stdout().strip(), profile + " " + statement);
+                assertTrue(r.exitStatus() != 0, profile + " " + statement);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ the run-time routines
 
     private static final Site SITE = new Site("5.1.2/C1", "", "", "here");

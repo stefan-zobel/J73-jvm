@@ -31,7 +31,9 @@ final class MathLib {
                 if (x == 0 && xx == 0) {
                     throw domain(name, "both arguments are zero");
                 }
-                return in.floating(Math.atan2(x, xx), t, name);
+                double r = Math.atan2(x, xx);
+                // zero only for a zero argument; otherwise the result is too small for a double
+                return in.floating(r == 0 && x != 0 ? Double.NaN : r, t, name);
             }
             default -> {
             }
@@ -59,7 +61,11 @@ final class MathLib {
                 yield Math.acos(x);
             }
             case "ARCTAN" -> Math.atan(x);
-            case "EXP" -> Math.exp(x);
+            case "EXP" -> {
+                double e = Math.exp(x);
+                // never zero: the result is too small for a double
+                yield e == 0 ? Double.NaN : e;
+            }
             case "LN" -> {
                 if (x <= 0) {
                     throw domain(name, "the argument is not positive");
