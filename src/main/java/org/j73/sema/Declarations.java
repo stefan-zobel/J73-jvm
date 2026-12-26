@@ -302,6 +302,10 @@ final class Declarations {
             sym.presetValue = b;
             if (sym.constant && !(sym.type instanceof Type.Pointer) && b.value() != null) {
                 sym.value = b.value();
+                if (sym.type instanceof Type.Fixed ft && b.value() instanceof Value.Real v) {
+                    // a value of another fixed type may have more fraction bits than the constant (2.1.1.3)
+                    sym.value = new Value.Real(Machine.roundFixed(v.value(), f.fixedFraction(ft), sym.rounding));
+                }
             }
         }
     }
