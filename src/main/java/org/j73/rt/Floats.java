@@ -39,7 +39,37 @@ public final class Floats {
         return edge(r) && r != 0;
     }
 
-    private static J73Error fail(char op, double a, double b, int digits, Site s) {
+    // The machine rounds a result below the smallest normalized value to fewer digits: it can become
+    // zero, or the smallest normalized value itself. For results of these exponents (the biased
+    // field is 0 or 1) and infinities the exactly rounded value decides.
+
+    private static boolean suspect(float r) {
+        return (((Float.floatToRawIntBits(r) >>> 23) + 1) & 0xFF) < 3;
+    }
+
+    private static boolean suspect(double r) {
+        return (((Double.doubleToRawLongBits(r) >>> 52) + 1) & 0x7FF) < 3;
+    }
+
+    private static final BigDecimal LEAST_F = new BigDecimal(Float.MIN_NORMAL);
+    private static final BigDecimal MOST_F = new BigDecimal(Float.MAX_VALUE);
+    private static final BigDecimal LEAST_D = new BigDecimal(Double.MIN_NORMAL);
+    private static final BigDecimal MOST_D = new BigDecimal(Double.MAX_VALUE);
+
+    /** A value already rounded to {@code digits} digits, as a double; {@code s} reports one out of range. */
+    private static double inRange(BigDecimal r, int digits, Site s) {
+        if (r.signum() == 0) {
+            return 0;
+        }
+        BigDecimal a = r.abs();
+        if (a.compareTo(digits <= 24 ? LEAST_F : LEAST_D) < 0 || a.compareTo(digits <= 24 ? MOST_F : MOST_D) > 0) {
+            throw s.fail(r);
+        }
+        return r.doubleValue();
+    }
+
+    /** The exact value of an operation, rounded once. */
+    private static BigDecimal exactly(char op, double a, double b, int digits) {
         BigDecimal x = new BigDecimal(a);
         BigDecimal y = new BigDecimal(b);
         BigDecimal v = switch (op) {
@@ -48,7 +78,11 @@ public final class Floats {
             case '*' -> x.multiply(y);
             default -> x.divide(y, new MathContext(digits + 40));
         };
-        return s.fail(Machine.roundFloat(v, digits, 'N'));
+        return Machine.roundFloat(v, digits, 'N');
+    }
+
+    private static J73Error fail(char op, double a, double b, int digits, Site s) {
+        return s.fail(exactly(op, a, b, digits));
     }
 
     public static float add(float a, float b, Site s) {
@@ -69,8 +103,8 @@ public final class Floats {
 
     public static float mul(float a, float b, Site s) {
         float r = a * b;
-        if (edge(r) && (r != 0 || a != 0 && b != 0)) {
-            throw fail('*', a, b, 24, s);
+        if (suspect(r) && (r != 0 || a != 0 && b != 0)) {
+            return (float) inRange(exactly('*', a, b, 24), 24, s);
         }
         return r;
     }
@@ -80,8 +114,8 @@ public final class Floats {
             throw zero.fail();
         }
         float r = a / b;
-        if (edge(r) && (r != 0 || a != 0)) {
-            throw fail('/', a, b, 24, s);
+        if (suspect(r) && (r != 0 || a != 0)) {
+            return (float) inRange(exactly('/', a, b, 24), 24, s);
         }
         return r;
     }
@@ -104,8 +138,8 @@ public final class Floats {
 
     public static double mul(double a, double b, Site s) {
         double r = a * b;
-        if (edge(r) && (r != 0 || a != 0 && b != 0)) {
-            throw fail('*', a, b, 53, s);
+        if (suspect(r) && (r != 0 || a != 0 && b != 0)) {
+            return inRange(exactly('*', a, b, 53), 53, s);
         }
         return r;
     }
@@ -115,8 +149,8 @@ public final class Floats {
             throw zero.fail();
         }
         double r = a / b;
-        if (edge(r) && (r != 0 || a != 0)) {
-            throw fail('/', a, b, 53, s);
+        if (suspect(r) && (r != 0 || a != 0)) {
+            return inRange(exactly('/', a, b, 53), 53, s);
         }
         return r;
     }
@@ -129,8 +163,8 @@ public final class Floats {
 
     /** Checks that a value converted or computed by a library function is in range; {@code s} reports it. */
     public static float checkF(double exact, float r, Site s) {
-        if (bad(r)) {
-            throw s.fail(Machine.roundFloat(new BigDecimal(exact), 24, 'N'));
+        if (suspect(r) && (r != 0 || exact != 0)) {
+            return (float) inRange(Machine.roundFloat(new BigDecimal(exact), 24, 'N'), 24, s);
         }
         return r;
     }
@@ -183,12 +217,7 @@ public final class Floats {
                 return f;
             }
         }
-        BigDecimal r = Machine.roundFloat(new BigDecimal(v), digits, mode);
-        double d = digits <= 24 ? r.floatValue() : r.doubleValue();
-        if (digits <= 24 ? bad((float) d) : bad(d)) {
-            throw s.fail(r);
-        }
-        return d;
+        return inRange(Machine.roundFloat(new BigDecimal(v), digits, mode), digits, s);
     }
 
     /**
@@ -237,12 +266,7 @@ public final class Floats {
             p = BigDecimal.ONE.divide(p, new MathContext(digits + 40));
         }
         BigDecimal v = x < 0 && (n & 1) != 0 ? p.negate() : p;
-        BigDecimal r = Machine.roundFloat(v, digits, 'N');
-        double d = digits <= 24 ? r.floatValue() : r.doubleValue();
-        if (digits <= 24 ? bad((float) d) : bad(d)) {
-            throw s.fail(r);
-        }
-        return d;
+        return inRange(Machine.roundFloat(v, digits, 'N'), digits, s);
     }
 
     /** X ** Y with a floating power (5.1.2). */
@@ -254,12 +278,7 @@ public final class Floats {
         if (Double.isNaN(d) || Double.isInfinite(d)) {
             throw big.fail(Site.real(new BigDecimal(x)) + " ** " + Site.real(new BigDecimal(y)));
         }
-        BigDecimal r = Machine.roundFloat(new BigDecimal(d), digits, 'N');
-        double v = digits <= 24 ? r.floatValue() : r.doubleValue();
-        if (digits <= 24 ? bad((float) v) : bad(v)) {
-            throw s.fail(r);
-        }
-        return v;
+        return inRange(Machine.roundFloat(new BigDecimal(d), digits, 'N'), digits, s);
     }
 
     /** FLOOR and CEILING (machine-specific functions): {@code s} reports a result beyond MAXINTSIZE. */
