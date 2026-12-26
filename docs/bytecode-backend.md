@@ -427,17 +427,14 @@ Faults found by the fuzzer (all fixed; their reduced programs are regression tes
 | A GOTO to a statement-name parameter, in a subroutine that had passed statement names of its own, left the subroutine marked active. Its next invocation then failed the check for recursion (3.1, 3.2). | compiler |
 | A NULL pointer dereferenced in a formula was reported at the statement, not at the dereference. | compiler |
 | A table with a * dimension bound by value (BYVAL, BYRES) was bound by reference. | interpreter |
+| A table entry or table item of type B with 1 to 8 bits bound by reference (BYREF) went through a temporary. The assigned value was not visible until the return (3.3), and lost if the invocation ended with an ABORT or a GOTO. | compiler |
+| A subroutine body that needs no code, for example `BEGIN BEGIN L1: ; END END`, gave an invalid class file if the subroutine had a statement name or a subroutine as a parameter. | compiler |
 
-Seeds 1 to 6000 of `ProgramGen` give no difference. `StructureGen` found two faults of the compiler,
-which are open (section 10).
+Seeds 1 to 6000 of `ProgramGen` and seeds 1 to 5000 of `StructureGen` give no difference. The last
+two faults were found by `StructureGen`; `BitReferenceTest` covers them.
 
 ## 10. Open points
 
-- A table entry or table item of type B with 1 to 8 bits that is bound by reference (BYREF) goes
-  through a temporary. If the invocation ends with an ABORT, the assigned value is lost; it must be
-  visible at once (3.3). The interpreter is right.
-- A subroutine body for which no code is generated, for example `BEGIN L1: ; END`, gives an invalid
-  class file if the subroutine has a statement name or a subroutine as a parameter.
 - The interpreter stops at the assignment of a whole entry of a PARALLEL table with several words
   per entry; the compiler translates it.
 - Fixed products of more than 63 bits outside a conversion, for example a product of three

@@ -479,7 +479,7 @@ final class Gen {
         statics.put(it, f);
         boolean box = boxed(it);
         if (box) {
-            dataField(f, arrayOf(k));
+            dataField(f, tableArray(it.type));
         } else {
             clb.withField(f, k.cd(), ClassFile.ACC_PRIVATE | ClassFile.ACC_STATIC);
         }
@@ -493,9 +493,8 @@ final class Gen {
                 cb.newarray(TypeKind.BYTE);
                 cb.putstatic(PROG, f, BYTES);
             } else if (box) {
-                cb.iconst_1();
-                newArray(cb, k);
-                cb.putstatic(PROG, f, arrayOf(k));
+                newTableArray(cb, k, 1, it.type);
+                cb.putstatic(PROG, f, tableArray(it.type));
             }
             if (locPreset != null) {
                 // LOC of a static data object: its address is known at compile time (2.1.6)
@@ -515,10 +514,10 @@ final class Gen {
                     pushConstant(cb, convertedConstant(it.presetValue, it.type), it.type, k);
                     cb.invokestatic(CHARS, "assign", MethodTypeDesc.of(CD_void, BYTES, BYTES));
                 } else if (box) {
-                    cb.getstatic(PROG, f, arrayOf(k));
+                    cb.getstatic(PROG, f, tableArray(it.type));
                     cb.iconst_0();
                     pushConstantAs(cb, v, it.presetValue.type(), it.type);
-                    cb.arrayStore(k.tk());
+                    storeElement(cb, it.type);
                 } else {
                     pushConstantAs(cb, v, it.presetValue.type(), it.type);
                     cb.putstatic(PROG, f, k.cd());
@@ -530,21 +529,11 @@ final class Gen {
 
     /**
      * Whether an item lives in a box, an array of one element: an item that a formal parameter
-     * bound by reference can denote, or that a nested subroutine uses.
+     * bound by reference can denote, or that a nested subroutine uses. The element has the form of
+     * the elements of a table of the item's type, so that a formal parameter can denote either.
      */
     private boolean boxed(Symbol.Item it) {
         return kind(it.type) != K.C && (captures.passedByReference(it) || captures.isCaptured(it));
-    }
-
-    /** Makes an array of the length on the stack for values of kind {@code k} (not characters). */
-    private static void newArray(CodeBuilder cb, K k) {
-        switch (k) {
-            case I -> cb.newarray(TypeKind.INT);
-            case J -> cb.newarray(TypeKind.LONG);
-            case F -> cb.newarray(TypeKind.FLOAT);
-            case D -> cb.newarray(TypeKind.DOUBLE);
-            case C -> cb.anewarray(BYTES);
-        }
     }
 
     /**
@@ -1080,7 +1069,7 @@ final class Gen {
             K k = kind(it.type);
             if ("BYREF".equals(binding(def, formal)) && k != K.C) {
                 // an element of an array: a box, or an item of a table
-                return List.of(arrayOf(k), CD_int);
+                return List.of(tableArray(it.type), CD_int);
             }
             // characters are a byte[], which reference binding passes itself
             return List.of(k.cd());
@@ -1242,12 +1231,11 @@ final class Gen {
                     cb.astore(s);
                 } else if (boxed(it)) {
                     int box = c.local(TypeKind.REFERENCE);
-                    cb.iconst_1();
-                    newArray(cb, k);
+                    newTableArray(cb, k, 1, it.type);
                     cb.dup();
                     cb.iconst_0();
                     cb.loadLocal(k.tk(), s);
-                    cb.arrayStore(k.tk());
+                    storeElement(cb, it.type);
                     cb.astore(box);
                     c.locs.put(it, new Ref(box, -1));
                 }
@@ -1291,8 +1279,7 @@ final class Gen {
                         }
                         if (boxed(it)) {
                             int box = c.local(TypeKind.REFERENCE);
-                            cb.iconst_1();
-                            newArray(cb, k);
+                            newTableArray(cb, k, 1, it.type);
                             cb.astore(box);
                             c.locs.put(it, new Ref(box, -1));
                             continue;
@@ -1375,6 +1362,10 @@ final class Gen {
             c.tracking = true;
         }
         Label start = cb.newBoundLabel();
+        if (mt != null && (mt.activeField() != null || c.baseSlot >= 0) && !needsCode(r.statements())) {
+            // the range of the handler below must not be empty
+            cb.nop();
+        }
         statements(c, r.statements());
         for (Symbol.Label l : r.labels()) {
             cb.labelBinding(c.label(l));
@@ -1414,7 +1405,7 @@ final class Gen {
                 if (residentValue(it)) {
                     memLoad(c, ownPlace(c, it));
                 } else {
-                    loadItem(c, c.locs.get(it), k);
+                    loadItem(c, c.locs.get(it), it.type);
                 }
                 cb.putstatic(PROG, mt.outFields().get(i), k.cd());
             }
@@ -1663,7 +1654,7 @@ final class Gen {
                         int s = frameLoad(c, owner, at, BYTES);
                         c.locs.put(it, new Slot(s));
                     } else if ("BYREF".equals(binding(owner, it))) {
-                        int a = frameLoad(c, owner, at, arrayOf(k));
+                        int a = frameLoad(c, owner, at, tableArray(it.type));
                         loadFrame(c, owner);
                         cb.loadConstant(at + 1);
                         cb.aaload();
@@ -1674,7 +1665,7 @@ final class Gen {
                         cb.istore(idx);
                         c.locs.put(it, new Ref(a, idx));
                     } else {
-                        c.locs.put(it, new Ref(frameLoad(c, owner, at, arrayOf(k)), -1));
+                        c.locs.put(it, new Ref(frameLoad(c, owner, at, tableArray(it.type)), -1));
                     }
                 }
                 case Symbol.Table t -> {
@@ -2018,6 +2009,17 @@ final class Gen {
 
     private int labelCode(Symbol.Label l) {
         return labelCodes.computeIfAbsent(l, k -> RUN_GOTO + labelCodes.size());
+    }
+
+    /** Whether code is certainly generated for some statement of a list; not, for example, if all are null statements. */
+    private static boolean needsCode(List<BStmt> list) {
+        return list.stream().anyMatch(s -> switch (s) {
+            case BStmt.Null n -> false;
+            case BStmt.If i -> false;
+            case BStmt.Case k -> false;
+            case BStmt.Compound b -> needsCode(b.statements());
+            default -> true;
+        });
     }
 
     /** Generates a list of statements, invoking the methods of the runs cut out of it. */
@@ -2830,7 +2832,7 @@ final class Gen {
                     throw new Unsupported("pointer-qualified items");
                 }
                 Symbol.Item it = r.item();
-                storeItem(c, itemLoc(c, it), kind(it.type), value);
+                storeItem(c, itemLoc(c, it), it.type, value);
             }
             case BFormula.TableItemRef r -> {
                 Type et = elementAddress(c, r.item().table, r.item(), r.subscript(), r.pointer(), r.item().owner);
@@ -2943,20 +2945,21 @@ final class Gen {
     }
 
     /** Pushes the value of an item. */
-    private void loadItem(Ctx c, Loc l, K k) {
+    private void loadItem(Ctx c, Loc l, Type t) {
         CodeBuilder cb = c.cb;
+        K k = kind(t);
         switch (l) {
             case Slot s -> cb.loadLocal(k.tk(), s.slot());
             case Field f -> cb.getstatic(PROG, f.name(), k.cd());
             case Ref r -> {
                 cb.aload(r.array());
                 loadIndex(cb, r);
-                cb.arrayLoad(k == K.C ? TypeKind.REFERENCE : k.tk());
+                loadElement(cb, t);
             }
             case FieldBox f -> {
-                cb.getstatic(PROG, f.name(), arrayOf(k));
+                cb.getstatic(PROG, f.name(), tableArray(t));
                 cb.iconst_0();
-                cb.arrayLoad(k.tk());
+                loadElement(cb, t);
             }
         }
     }
@@ -2970,10 +2973,11 @@ final class Gen {
     }
 
     /** Stores a value (pushed by {@code value}) in an item; characters are copied into its string. */
-    private void storeItem(Ctx c, Loc l, K k, Runnable value) {
+    private void storeItem(Ctx c, Loc l, Type t, Runnable value) {
         CodeBuilder cb = c.cb;
+        K k = kind(t);
         if (k == K.C) {
-            loadItem(c, l, k);
+            loadItem(c, l, t);
             value.run();
             cb.invokestatic(CHARS, "assign", MethodTypeDesc.of(CD_void, BYTES, BYTES));
             return;
@@ -2991,13 +2995,13 @@ final class Gen {
                 cb.aload(r.array());
                 loadIndex(cb, r);
                 value.run();
-                cb.arrayStore(k.tk());
+                storeElement(cb, t);
             }
             case FieldBox f -> {
-                cb.getstatic(PROG, f.name(), arrayOf(k));
+                cb.getstatic(PROG, f.name(), tableArray(t));
                 cb.iconst_0();
                 value.run();
-                cb.arrayStore(k.tk());
+                storeElement(cb, t);
             }
         }
     }
@@ -4029,7 +4033,7 @@ final class Gen {
                     throw new Unsupported("pointer-qualified items");
                 }
                 Symbol.Item it = r.item();
-                loadItem(c, itemLoc(c, it), kind(it.type));
+                loadItem(c, itemLoc(c, it), it.type);
             }
             case BFormula.TableItemRef r -> loadElement(cb, elementAddress(c, r.item().table, r.item(), r.subscript(),
                     r.pointer(), r.item().owner));
@@ -5771,13 +5775,12 @@ final class Gen {
             }
             return;
         }
-        cb.iconst_1();
-        newArray(cb, k);
+        newTableArray(cb, k, 1, formal.type);
         cb.dup();
         cb.iconst_0();
         expr(c, a);
         convert(c, a.type(), formal.type, ' ', true);
-        cb.arrayStore(k.tk());
+        storeElement(cb, formal.type);
         cb.astore(t);
         cb.aload(t);
         cb.iconst_0();
@@ -5785,7 +5788,7 @@ final class Gen {
             after.add(savedStore(c, a, () -> {
                 cb.aload(t);
                 cb.iconst_0();
-                cb.arrayLoad(k.tk());
+                loadElement(cb, formal.type);
                 convert(c, formal.type, a.type(), ' ', true);
             }));
         }
@@ -5909,10 +5912,9 @@ final class Gen {
                 default -> false;
             });
             case BFormula.TableItemRef r -> r.pointer() == null && r.item().table != null && !r.item().owner.isType
-                    && alignedItem(r.item()) && !narrow(r.item().type);
+                    && alignedItem(r.item());
             case BFormula.TableRef r -> r.pointer() == null && r.subscript() != null && r.table() != null
-                    && r.table().shape.entryShape().entryType != null && alignedEntry(r.table().shape)
-                    && !narrow(r.table().shape.entryShape().entryType);
+                    && r.table().shape.entryShape().entryType != null && alignedEntry(r.table().shape);
             default -> false;
         };
     }
@@ -5959,7 +5961,7 @@ final class Gen {
                         loadIndex(cb, x);
                     }
                     case FieldBox x -> {
-                        cb.getstatic(PROG, x.name(), arrayOf(k));
+                        cb.getstatic(PROG, x.name(), tableArray(r.item().type));
                         cb.iconst_0();
                     }
                     case Slot x -> cb.aload(x.slot());
