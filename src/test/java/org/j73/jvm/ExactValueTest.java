@@ -21,6 +21,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 class ExactValueTest {
 
     private static final List<J73Engine> ENGINES = List.of(new InterpEngine(), new JvmEngine());
+    private static final String TWO_TO_THE_127TH = "170141183460469231731687303715884105728.0";
 
     private static RunResult run(J73Engine engine, String profile, String declarations, String output)
             throws IOException {
@@ -154,5 +155,44 @@ class ExactValueTest {
         prints(profile, "ITEM FF F $P = 1.0; ITEM GG F $P = -5.0;".replace("$P", "" + digits),
                 "REP(FF) = SHIFTL((* B $N *)(1B'1'), $S); ".replace("$N", "" + bits).replace("$S", "" + (bits - 1))
                         + "PUTF(SYSOUT, ARCTAN2(FF, GG), 0, 3);", "3.142");
+    }
+
+    /** -2**127 is a MIL-STD-1750A value, its negation is not (5.1.2, 6.3.6). */
+    @ParameterizedTest
+    @CsvSource({"23", "39"})
+    void negationOfTheLeast1750aValue(int digits) throws IOException {
+        String items = "ITEM FF F $P = -2.0; ITEM GG F $P;".replace("$P", "" + digits);
+        String top = "the value " + TWO_TO_THE_127TH + " is outside the range of F " + digits + " (5.1.2)";
+        for (String f : List.of("-GG", "ABS(GG)", "-(GG * 1.0)")) {
+            stops("mil1750a", items, "GG = FF ** 63 * FF ** 64; PUTB(SYSOUT, " + f + " > 0.0, 1, 0);", top);
+        }
+        // the neighbors: the least value itself, and the negation of the greatest
+        prints("mil1750a", items, "GG = FF ** 63 * FF ** 64; PUTB(SYSOUT, GG < 0.0 AND +GG = GG, 1, 0); "
+                + "GG = GG / 2.0; PUTB(SYSOUT, -GG = FF ** 126 AND ABS(GG) = -GG, 1, 0); "
+                + "GG = MAXFLOAT($P); PUTB(SYSOUT, ABS(-GG) = GG, 1, 0);".replace("$P", "" + digits), "111");
+    }
+
+    /** A constant negation and a constant ABS follow the same rule at compile time. */
+    @ParameterizedTest
+    @CsvSource({"-(KK * 2.0)", "ABS(KK * 2.0)"})
+    void negationOfTheLeast1750aConstant(String formula) throws IOException {
+        for (J73Engine engine : ENGINES) {
+            RunResult r = run(engine, "mil1750a", "CONSTANT ITEM KK F 23 = -85070591730234615865843651857942052864.0;",
+                    "PUTB(SYSOUT, " + formula + " > 0.0, 1, 0);");
+            assertTrue(r.diagnostics().toString().contains("the value " + TWO_TO_THE_127TH
+                    + " is outside the range of F 23 (5.1.2)"), engine.name() + " " + r.stdout() + r.diagnostics());
+        }
+    }
+
+    /** An odd power may be -2**127; 2**127 and anything beyond is outside the value set (5.1.2). */
+    @ParameterizedTest
+    @CsvSource({"23", "39"})
+    void powerWithTheLeast1750aValue(int digits) throws IOException {
+        String items = "ITEM FF F $P = -2.0; ITEM NN S 15 = 127;".replace("$P", "" + digits);
+        prints("mil1750a", items, "PUTB(SYSOUT, FF ** NN = FF ** 63 * FF ** 64, 1, 0);", "1");
+        String outside = " is outside the range of F " + digits + " (5.1.2)";
+        stops("mil1750a", items, "PUTB(SYSOUT, (-FF) ** NN > 0.0, 1, 0);", outside);
+        stops("mil1750a", items, "PUTB(SYSOUT, FF ** (NN + 1) > 0.0, 1, 0);", outside);
+        stops("mil1750a", items, "PUTB(SYSOUT, FF ** (NN + 2) > 0.0, 1, 0);", outside);
     }
 }

@@ -183,6 +183,17 @@ public final class ValueOps {
         }
     }
 
+    /**
+     * Requires the negation or the absolute value of a floating value to lie in the value set of its
+     * type (5.1.2, 6.3.6). Only the largest magnitude can lie outside: MINFLOAT of the MIL-STD-1750A
+     * formats is -2**127, and 2**127 exceeds MAXFLOAT.
+     */
+    public void checkNegated(Type.Float t, BigDecimal v) {
+        if (v.compareTo(m.maxFloat(floatDigits(t))) > 0) {
+            checkFloat(t, v);
+        }
+    }
+
     // ================================================================== fixed (5.1.3)
 
     /** The number of fraction bits of the implemented precision of a fixed type (2.1.1.3). */

@@ -108,6 +108,11 @@ class Floats1750Test {
         assertEquals(0x1p-100, Floats1750.powInt(2.0, -100, 23, SITE, SITE, ZERO));
         assertEquals(0x1.555554p-2, Floats1750.powInt(3.0, -1, 23, SITE, SITE, ZERO));
         assertEquals(-0x1.555558p-2, Floats1750.powInt(-3.0, -1, 23, SITE, SITE, ZERO));
+        // -2**127 is a value, 2**127 is not
+        assertEquals(-0x1p127, Floats1750.powInt(-2.0, 127, 23, SITE, SITE, ZERO));
+        assertThrows(J73Error.class, () -> Floats1750.powInt(2.0, 127, 23, SITE, SITE, ZERO));
+        assertThrows(J73Error.class, () -> Floats1750.powInt(-2.0, 129, 23, SITE, SITE, ZERO));
+        assertThrows(J73Error.class, () -> Floats1750.powInt(-2.0, -131, 23, SITE, SITE, ZERO));
     }
 
     @Test

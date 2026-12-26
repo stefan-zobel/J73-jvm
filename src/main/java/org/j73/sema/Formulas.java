@@ -734,7 +734,7 @@ final class Formulas {
             }
             case Type.Float f -> {
                 Value v = xv == null ? null : new Value.Real(minus ? xv.asNumber().negate() : xv.asNumber());
-                yield new BFormula.Unary(u.operator(), x, f, v, u.span());
+                yield checkedFloat(new BFormula.Unary(u.operator(), x, f, v, u.span()));
             }
             case Type.Fixed f -> {
                 Value v = xv == null ? null : new Value.Real(minus ? xv.asNumber().negate() : xv.asNumber());
@@ -1602,7 +1602,8 @@ final class Formulas {
             default -> null;
         };
         BFormula b = new BFormula.Intrinsic(ABS, List.of(x), t, v, f.span());
-        return t instanceof Type.Int ? checkedInteger(b) : checkedFixed(b, false);
+        return t instanceof Type.Int ? checkedInteger(b) : t instanceof Type.Float ? checkedFloat(b)
+                : checkedFixed(b, false);
     }
 
     private BFormula sgn(Formula.Intrinsic f, Scope s) {

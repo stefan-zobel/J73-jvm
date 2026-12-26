@@ -4190,7 +4190,10 @@ final class Gen {
                 checkIntRange(c, t, s);
             }
             case Type.Float t -> {
-                if (minus) {
+                if (minus && mil1750a) {
+                    loadSite(cb, rangeSite(t, c.where, "5.1.2"));
+                    cb.invokestatic(FLOATS1750, "neg", MethodTypeDesc.of(CD_double, CD_double, SITE));
+                } else if (minus) {
                     // adding zero turns a negative zero into zero, which has no sign
                     if (kind(t) == K.F) {
                         cb.fneg();
@@ -5502,7 +5505,12 @@ final class Gen {
                 } else {
                     K k = kind(i.type());
                     widen(cb, kind(args.getFirst().type()), k);
-                    cb.invokestatic(MATH, "abs", MethodTypeDesc.of(k.cd(), k.cd()));
+                    if (mil1750a && i.type() instanceof Type.Float t) {
+                        loadSite(cb, rangeSite(t, c.where, "5.1.2"));
+                        cb.invokestatic(FLOATS1750, "abs", MethodTypeDesc.of(CD_double, CD_double, SITE));
+                    } else {
+                        cb.invokestatic(MATH, "abs", MethodTypeDesc.of(k.cd(), k.cd()));
+                    }
                 }
             }
             case SGN -> {

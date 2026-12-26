@@ -448,6 +448,8 @@ exact fractions from the rules of the standard. That comparison found these faul
 | The least integer of 64 bits to the power 2 was 1. | compiler |
 | ABS of the least value of a fixed type did not stop the program; with 63 bits the compiled program gave a negative value. | both |
 | Negations, products and quotients of a floating zero could be a negative zero. | compiler |
+| The negation and ABS of -2**127, the least MIL-STD-1750A value, did not stop the program (5.1.2). The interpreter then stored a small positive number. | both |
+| An integer power with the value -2**127 stopped the program on the MIL-STD-1750A formats. | compiler |
 
 ## 10. Open points
 

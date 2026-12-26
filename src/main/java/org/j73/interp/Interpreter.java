@@ -413,7 +413,13 @@ public final class Interpreter {
                 ops.checkFixed(t, r);
                 yield new Value.Real(r);
             }
-            default -> new Value.Real(minus ? v.asNumber().negate() : v.asNumber());
+            default -> {
+                BigDecimal r = minus ? v.asNumber().negate() : v.asNumber();
+                if (u.type() instanceof Type.Float t) {
+                    ops.checkNegated(t, r);
+                }
+                yield new Value.Real(r);
+            }
         };
     }
 
@@ -657,6 +663,8 @@ public final class Interpreter {
                 BigDecimal r = v.asNumber().abs();
                 if (i.type() instanceof Type.Fixed t) {
                     ops.checkFixed(t, r);
+                } else if (i.type() instanceof Type.Float t) {
+                    ops.checkNegated(t, r);
                 }
                 return new Value.Real(r);
             }

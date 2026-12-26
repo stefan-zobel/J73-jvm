@@ -126,6 +126,20 @@ public final class Floats1750 {
         return checked(truncate(q, e, digits), a, b, '/', digits, s);
     }
 
+    /** -X (5.1.2): zero has no sign, and -2**127 has no counterpart in the value set. */
+    public static double neg(double x, Site s) {
+        double r = 0.0 - x;
+        if (r >= TOP) {
+            throw s.fail(new BigDecimal(r));
+        }
+        return r;
+    }
+
+    /** ABS(X), which is -X or +X (6.3.6). */
+    public static double abs(double x, Site s) {
+        return x < 0 ? neg(x, s) : x;
+    }
+
     /** A value of another format or computed by a library function, rounded and checked (5.1.2). */
     public static double check(double v, int digits, Site s) {
         double r = round(v, 0, digits);
@@ -169,7 +183,8 @@ public final class Floats1750 {
         }
         BigDecimal v = x < 0 && (n & 1) != 0 ? p.negate() : p;
         BigDecimal r = Machine.roundFloat(v, digits, 'T');
-        if (r.signum() != 0 && (r.abs().compareTo(BigDecimal.valueOf(TOP)) > 0
+        // the exact bound: BigDecimal.valueOf gives the shortest decimal number, here a smaller one
+        if (r.signum() != 0 && (r.abs().compareTo(new BigDecimal(TOP)) > 0
                 || r.abs().compareTo(new BigDecimal(LEAST)) < 0)) {
             throw s.fail(r);
         }
