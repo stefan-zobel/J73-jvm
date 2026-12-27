@@ -20,7 +20,7 @@ import org.j73.lex.TokenKind;
  *
  * <p>A violated rule is reported by a {@link Violation} whose message cites the section. A method
  * returns null when a value cannot be determined without the machine's representation of the
- * operand (for example a bit string converted to a floating type).
+ * operand (for example an address converted to an integer).
  */
 public final class ValueOps {
 
@@ -352,6 +352,9 @@ public final class ValueOps {
                 return new Value.Int(r);
             }
             case Type.Float t -> {
+                if (v instanceof Value.Bits b) {
+                    return floatOfBits(b, t);
+                }
                 BigDecimal n = v.asNumber();
                 if (n == null) {
                     return null;
@@ -432,6 +435,27 @@ public final class ValueOps {
     }
 
     /**
+     * The floating value that a bit string represents (7.0). A value too small to be normalized is
+     * accepted where the machine can represent it: IEEE 754 can, the MIL-STD-1750A formats cannot.
+     */
+    private Value floatOfBits(Value.Bits b, Type.Float t) {
+        int digits = floatDigits(t);
+        BigDecimal r = m.bitsToFloat(b.bits(), digits);
+        if (r == null) {
+            throw new Violation(null, noFloatingValue(b.bits()));
+        }
+        if (m.floatFormat(digits).twosComplement() && !m.inFloatRange(r, t.precision())) {
+            throw new Violation("7.0", "the value " + new Value.Real(r) + " is not in the range of " + t + " (7.0)");
+        }
+        return new Value.Real(r);
+    }
+
+    /** The message for a bit string that represents no number. */
+    public static String noFloatingValue(BigInteger bits) {
+        return "the bits " + bits.toString(16) + " do not represent a floating value";
+    }
+
+    /**
      * The two's complement integer that a field of {@code width} bits holds after a store of the
      * fixed value {@code v}: v rounded or truncated once to the fraction bits of the field, with the
      * attribute of the variable (2.1.1.3, 4.1). A value that rounding takes beyond the largest value
@@ -468,6 +492,8 @@ public final class ValueOps {
                         RoundingMode.FLOOR).toBigInteger();
                 yield new Value.Bits(scaled, (int) size);
             }
+            case Value.Real r when t instanceof Type.Float f ->
+                new Value.Bits(m.floatToBits(r.value(), floatDigits(f)), (int) types.bitSize(f));
             case Value.Chars c -> {
                 BigInteger bits = BigInteger.ZERO;
                 for (char ch : c.value().toCharArray()) {

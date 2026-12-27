@@ -1221,8 +1221,7 @@ final class Formulas {
             return invalid(span, problem);
         }
         Value v = x.value() == null ? null : convertValue(x.value(), from, target, rounding, span, false);
-        if (x.value() != null && v == null && !(target instanceof Type.Pointer) && !(target instanceof Type.Table)
-                && !(from instanceof Type.Float) && !(target instanceof Type.Float && from instanceof Type.Bit)) {
+        if (x.value() != null && v == null && !(target instanceof Type.Pointer) && !(target instanceof Type.Table)) {
             return new BFormula.Invalid(span);
         }
         return new BFormula.Convert(target, rounding, x, target, v, span);

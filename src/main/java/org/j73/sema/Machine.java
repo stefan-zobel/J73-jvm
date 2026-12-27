@@ -262,6 +262,63 @@ public final class Machine {
     }
 
     /**
+     * The bits, as an unsigned number, that represent a floating value whose implemented precision is
+     * {@code digits}: IEEE 754 binary32 or binary64, or the 32-bit or 48-bit format of
+     * MIL-STD-1750A, a normalized two's complement fraction and an 8-bit two's complement exponent.
+     */
+    public BigInteger floatToBits(BigDecimal v, int digits) {
+        BigDecimal x = roundFloat(v, digits, 'N');
+        if (!"mil-std-1750a".equals(floatFormat)) {
+            if (digits <= 24) {
+                return BigInteger.valueOf(Float.floatToRawIntBits(x.floatValue()) & 0xFFFFFFFFL);
+            }
+            return BigInteger.valueOf(Double.doubleToRawLongBits(x.doubleValue())).and(mask(64));
+        }
+        int mbits = digits <= 23 ? 24 : 40;
+        BigInteger mant = BigInteger.ZERO;
+        int exp = 0;
+        if (x.signum() != 0) {
+            exp = exponent(x.abs());
+            if (x.signum() < 0 && x.abs().compareTo(pow2(exp - 1)) == 0) {
+                exp--; // -2^(e-1) = -1 * 2^(e-1)
+            }
+            mant = x.multiply(pow2(mbits - 1 - exp)).setScale(0, RoundingMode.FLOOR).toBigInteger();
+        }
+        BigInteger mm = mant.and(mask(mbits));
+        BigInteger e = BigInteger.valueOf(exp).and(mask(8));
+        if (mbits == 24) {
+            return mm.shiftLeft(8).or(e);
+        }
+        return mm.shiftRight(16).shiftLeft(24).or(e.shiftLeft(16)).or(mm.and(mask(16)));
+    }
+
+    /**
+     * The value that the bits of a floating object represent, the inverse of {@link #floatToBits};
+     * null if they represent no number (an infinity or a NaN of IEEE 754).
+     */
+    public BigDecimal bitsToFloat(BigInteger bits, int digits) {
+        if (!"mil-std-1750a".equals(floatFormat)) {
+            double d = digits <= 24 ? Float.intBitsToFloat(bits.intValue()) : Double.longBitsToDouble(bits.longValue());
+            return Double.isNaN(d) || Double.isInfinite(d) ? null : new BigDecimal(d).stripTrailingZeros();
+        }
+        int mbits = digits <= 23 ? 24 : 40;
+        BigInteger mant = bits.shiftRight(mbits == 24 ? 8 : 24).and(mask(24));
+        BigInteger exp = bits;
+        if (mbits == 40) {
+            mant = mant.shiftLeft(16).or(bits.and(mask(16)));
+            exp = bits.shiftRight(16);
+        }
+        if (mant.testBit(mbits - 1)) {
+            mant = mant.subtract(BigInteger.ONE.shiftLeft(mbits));
+        }
+        return new BigDecimal(mant).multiply(pow2(exp.byteValue() - (mbits - 1))).stripTrailingZeros();
+    }
+
+    private static BigInteger mask(int width) {
+        return BigInteger.ONE.shiftLeft(width).subtract(BigInteger.ONE);
+    }
+
+    /**
      * The mode in which floating formula results are approximated to the implemented precision
      * (5.1.2 Note: implementation-dependent): on the MIL-STD-1750A formats truncation toward minus
      * infinity, as the machine truncates every floating result (MIL-STD-1750A 4.1.8); otherwise

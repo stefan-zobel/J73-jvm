@@ -527,20 +527,11 @@ public final class Interpreter {
         }
         switch (to) {
             case Type.Bit t -> {
-                if (v instanceof Value.Real real && from instanceof Type.Float ft) {
-                    Value.Bits b = rep.floatBits(real.value(), ft);
-                    return new Value.Bits(b.bits(), t.size());
-                }
                 if (v instanceof Value.Pointer p) {
                     return new Value.Bits(BigInteger.valueOf(p.address()), t.size());
                 }
                 if (v instanceof Value.Null) {
                     return new Value.Bits(BigInteger.ZERO, t.size());
-                }
-            }
-            case Type.Float t -> {
-                if (v instanceof Value.Bits b) {
-                    return rep.decode(b.bits(), t, (int) types.bitSize(t));
                 }
             }
             case Type.Pointer t -> {

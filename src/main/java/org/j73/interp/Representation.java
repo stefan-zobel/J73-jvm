@@ -2,7 +2,6 @@ package org.j73.interp;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.RoundingMode;
 import org.j73.sema.Machine;
 import org.j73.sema.Type;
 import org.j73.sema.Types;
@@ -20,15 +19,13 @@ final class Representation {
     private final Machine m;
     private final Types types;
     private final ValueOps ops;
-    private final boolean mil1750a;
 
     Representation(ValueOps ops) {
         this.ops = ops;
         this.m = ops.machine();
         this.types = ops.types();
         String format = m.profile().values().get("FLOATFORMAT");
-        this.mil1750a = "mil-std-1750a".equals(format);
-        if (!mil1750a && !"ieee754".equals(format)) {
+        if (!"mil-std-1750a".equals(format) && !"ieee754".equals(format)) {
             throw new IllegalArgumentException("FLOATFORMAT " + format + " is not supported by the interpreter");
         }
         if (m.floatRadix != 2) {
@@ -115,80 +112,14 @@ final class Representation {
     // ================================================================== floating formats
 
     private BigInteger encodeFloat(BigDecimal v, Type.Float t) {
-        int digits = ops.floatDigits(t);
-        BigDecimal x = Machine.roundFloat(v, digits, 'N');
-        if (!mil1750a) {
-            if (digits <= 24) {
-                return BigInteger.valueOf(Float.floatToRawIntBits(x.floatValue()) & 0xFFFFFFFFL);
-            }
-            long raw = Double.doubleToRawLongBits(x.doubleValue());
-            return BigInteger.valueOf(raw).and(mask(64));
-        }
-        // MIL-STD-1750A: a normalized two's complement fraction and an 8-bit two's complement exponent
-        int mbits = digits <= 23 ? 24 : 40;
-        BigInteger mant;
-        int exp;
-        if (x.signum() == 0) {
-            mant = BigInteger.ZERO;
-            exp = 0;
-        } else {
-            exp = exponentOf(x);
-            mant = x.multiply(Machine.pow2(mbits - 1 - exp)).setScale(0, RoundingMode.FLOOR).toBigInteger();
-        }
-        BigInteger mm = mant.and(mask(mbits));
-        BigInteger e = BigInteger.valueOf(exp).and(mask(8));
-        if (mbits == 24) {
-            return mm.shiftLeft(8).or(e);
-        }
-        BigInteger hi = mm.shiftRight(16);
-        BigInteger lo = mm.and(mask(16));
-        return hi.shiftLeft(24).or(e.shiftLeft(16)).or(lo);
-    }
-
-    /** The exponent E of a non-zero value v with v / 2^E in [0.5, 1) or [-1, -0.5). */
-    private static int exponentOf(BigDecimal v) {
-        BigDecimal a = v.abs();
-        int e = 0;
-        while (a.compareTo(Machine.pow2(e)) >= 0) {
-            e++;
-        }
-        while (a.compareTo(Machine.pow2(e - 1)) < 0) {
-            e--;
-        }
-        // now 2^(e-1) <= |v| < 2^e
-        if (v.signum() < 0 && a.compareTo(Machine.pow2(e - 1)) == 0) {
-            e--; // -2^(e-1) = -1 * 2^(e-1)
-        }
-        return e;
+        return m.floatToBits(v, ops.floatDigits(t));
     }
 
     private BigDecimal decodeFloat(BigInteger bits, Type.Float t) {
-        int digits = ops.floatDigits(t);
-        if (!mil1750a) {
-            double d = digits <= 24 ? Float.intBitsToFloat(bits.intValue()) : Double.longBitsToDouble(bits.longValue());
-            if (Double.isNaN(d) || Double.isInfinite(d)) {
-                throw new RuntimeError(null, "the bits " + bits.toString(16) + " do not represent a floating value");
-            }
-            return new BigDecimal(d).stripTrailingZeros();
+        BigDecimal v = m.bitsToFloat(bits, ops.floatDigits(t));
+        if (v == null) {
+            throw new RuntimeError(null, ValueOps.noFloatingValue(bits));
         }
-        int mbits = digits <= 23 ? 24 : 40;
-        BigInteger mant;
-        int exp;
-        if (mbits == 24) {
-            mant = signed(bits.shiftRight(8).and(mask(24)), 24);
-            exp = signed(bits.and(mask(8)), 8).intValue();
-        } else {
-            BigInteger hi = bits.shiftRight(24).and(mask(24));
-            BigInteger lo = bits.and(mask(16));
-            mant = signed(hi.shiftLeft(16).or(lo), 40);
-            exp = signed(bits.shiftRight(16).and(mask(8)), 8).intValue();
-        }
-        return new BigDecimal(mant).multiply(Machine.pow2(exp - (mbits - 1))).stripTrailingZeros();
-    }
-
-    /** The bit representation of a floating value, as REP or a conversion to a bit type sees it (7.0). */
-    Value.Bits floatBits(BigDecimal v, Type.Float t) {
-        int width = (int) types.bitSize(t);
-        return new Value.Bits(encodeFloat(v, t), width);
+        return v;
     }
 }
