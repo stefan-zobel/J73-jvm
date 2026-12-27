@@ -42,6 +42,7 @@ final class Overlays {
             block.scope = s;
         } else {
             s.overlays.add(d);
+            a.presetOverlaps.overlay(d, s);
         }
         if (block != null) {
             long words = words(d.expression(), s);

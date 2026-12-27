@@ -315,6 +315,12 @@ the same value is an IEEE~754 number of 32 bits in one word. The program
 is the same, the bits are those of the machine that the profile
 describes.
 
+Two rules limit what such a program may do. Data that share bits must not
+both have a preset for these bits (\std{2.1.6}); J73-jvm reports the
+second preset as an error. And not every pattern of bits is a floating
+value: under the IEEE~754 profiles, a program that uses a floating item
+whose bits are an infinity or a NaN stops with an error.
+
 \begin{pitfall}
 A program that reads through one name what it stored through another
 depends on the profile, as \cmd{views} shows. Where a program needs the

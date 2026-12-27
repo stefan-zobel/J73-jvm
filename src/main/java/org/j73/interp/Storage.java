@@ -198,7 +198,7 @@ final class Storage {
         if (known != null) {
             return known;
         }
-        Map<Symbol, long[]> result = new HashMap<>();
+        Map<Symbol, long[]> result = new LinkedHashMap<>();
         long[] sizes = new long[s.overlays.size()];
         for (int i = 0; i < s.overlays.size(); i++) {
             Decl.Overlay d = s.overlays.get(i);

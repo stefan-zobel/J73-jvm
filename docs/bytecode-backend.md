@@ -436,6 +436,17 @@ Faults found by the fuzzer (all fixed; their reduced programs are regression tes
 Seeds 1 to 6000 of `ProgramGen` and seeds 1 to 5000 of `StructureGen` give no difference. The last
 two faults were found by `StructureGen`; `BitReferenceTest` covers them.
 
+Two faults were found by comparing the engines on bits that are no value of a floating type
+(`FloatBitsReadTest`, `testdata/accept/sema/2.1.6-C4-*.jov`):
+
+- The bits of an infinity or a NaN that REP, an overlay or an item sharing the bits puts into a
+  floating variable stop the interpreter where the variable is used as a value. A compiled program
+  went on with them, and ended with an internal error when it printed the value. Now it stops too.
+  An output parameter may be undefined when the subroutine is invoked (2.1, 3.3), so such bits do
+  not stop the invocation.
+- Two overlaid items could both have a preset, and the engines disagreed on the one that counts.
+  2.1.6 prohibits it, and the analysis now rejects it, as `interpretations.md` describes.
+
 Both engines are also compared with values that a program outside this repository computes with
 exact fractions from the rules of the standard. That comparison found these faults (all fixed;
 `ExactValueTest` covers them):
@@ -458,12 +469,10 @@ exact fractions from the rules of the standard. That comparison found these faul
   (2.1.2.2). Both engines assign it as a whole (`ParallelEntryTest`), and the interpreter binds it by
   value, value-result and result. Bound by reference, it stops the interpreter. The compiler
   declines every table entry as an actual parameter of a formal table.
-- The bits of an infinity or a NaN that REP, an overlay or an item sharing the bits puts into a
-  floating variable stop the interpreter where the variable is used. A compiled program goes on
-  with them, and can end with an internal error when it prints the value.
 - Fixed products of more than 63 bits outside a conversion, for example a product of three
   fixed values with 31 fraction bits each on `j73-32`: the compiler rejects them. On the 16-bit
   profiles no valid product comes near this limit.
+- The conversion of a bit string to a floating type at run time: the compiler rejects it.
 - The rounding of MIL-STD-1750A values in floating-point registers.
 - Subroutine bodies beyond the size limits are not cut (see below).
 - Formal parameters in storage: the cases the compiler still declines (see below).

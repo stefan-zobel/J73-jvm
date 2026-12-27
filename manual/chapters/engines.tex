@@ -49,8 +49,10 @@ compiler declines, in its section ``Open points'':
 \begin{itemize}
 \item some formal parameters in storage, as in
   Section~\ref{sec-cli-args};
+\item an entry of a table as the actual parameter of a formal table;
 \item fixed-point products of more than 63 bits outside a conversion,
-  which only the 32-bit profile can produce;
+  which the 16-bit profiles cannot produce;
+\item the conversion of a bit string to a floating type at run time;
 \item subroutines whose code exceeds the 64~KiB that the JVM allows a
   method (Section~\ref{sec-engines-limits}).
 \end{itemize}
@@ -79,8 +81,9 @@ simulated storage, as a compiler for the target machine would. Under
 \cmd{mil1750a} that stack has 32768 words, and a deep recursion exhausts
 it. The compiled program keeps a frame in that storage only for a
 subroutine whose automatic data must be there, because \code|LOC| or
-\code|REP| is applied to it or it is part of an overlay or block; other
-invocations use the stack of the JVM. A recursion that the interpreter
+\code|REP| is applied to it, because it is part of an overlay or block,
+or because it is a table whose items share bits; other invocations use
+the stack of the JVM. A recursion that the interpreter
 stops may therefore run to its end when compiled:
 \program{engines/deep}
 \session{engines/deep}

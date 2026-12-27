@@ -49,6 +49,7 @@ public final class Analyzer {
     final Layout layout;
     final Parameters parameters;
     final Overlays overlays;
+    final PresetOverlaps presetOverlaps;
     final Directives directives;
     private final CompoolSource compools;
     private final Map<String, Scope> compoolCache;
@@ -82,6 +83,7 @@ public final class Analyzer {
         this.statements = new Statements(this);
         this.parameters = new Parameters(this);
         this.overlays = new Overlays(this);
+        this.presetOverlaps = new PresetOverlaps(this);
     }
 
     public Machine machine() {
@@ -845,6 +847,7 @@ public final class Analyzer {
         }
         directives.check();
         overlays.checkOverlaps();
+        presetOverlaps.check();
     }
 
     private boolean reachesInline(Symbol.Subroutine from, Symbol.Subroutine target, Set<Symbol.Subroutine> seen) {

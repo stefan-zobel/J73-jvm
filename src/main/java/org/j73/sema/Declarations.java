@@ -656,6 +656,9 @@ final class Declarations {
         a.layout.table(shape, d.span());
         if (entryPreset != null) {
             sym.presetValue = tablePreset(entryPreset, shape, s);
+            if (ctx.block() == null) {
+                a.presetOverlaps.data(sym);
+            }
         }
         for (Symbol.TableItem item : shape.items) {
             if (item.table == sym && item.node != null && item.node.preset() != null) {
@@ -1279,6 +1282,9 @@ final class Declarations {
             } else {
                 sym.presetValue = blockPreset(d.preset().options(), shape.contents(), s);
             }
+        }
+        if (ctx.block() == null) {
+            a.presetOverlaps.data(sym);
         }
     }
 

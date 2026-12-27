@@ -203,6 +203,11 @@ no constraint identifier:
 \item The storage is full: the static data or the stack of the program
   needs more words than the address space of the profile offers, or a
   recursion nests too deeply.
+\item The bits of a floating item, stored through another name or with
+  \code|REP|, represent no floating value
+  (Section~\ref{sec-choices-overlays}).
+\item The result of a mathematical function is too large or too small for
+  its type, as that of \code|EXP(-800.0)|.
 \item A mathematical function gets an argument outside its domain, as
   \code|LN| of a value that is not positive:
 \end{itemize}

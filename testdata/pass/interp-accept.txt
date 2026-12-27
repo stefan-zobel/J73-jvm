@@ -64,6 +64,10 @@ sema/2.1.4-C5.jov
 sema/2.1.6-C1.jov
 sema/2.1.6-C2.jov
 sema/2.1.6-C3.jov
+sema/2.1.6-C4-absolute.jov
+sema/2.1.6-C4-block.jov
+sema/2.1.6-C4-entry.jov
+sema/2.1.6-C4-overlay.jov
 sema/2.1.6-C4.jov
 sema/2.1.6-C5.jov
 sema/2.1.6-C6.jov
@@ -93,8 +97,8 @@ sema/2.6-C6.jov
 sema/2.6-C7.jov
 sema/2.6-C8.jov
 sema/2.6-C9.jov
-sema/3.0-C1.jov
 sema/3.0-C1-binding.jov
+sema/3.0-C1.jov
 sema/3.1-C1.jov
 sema/3.2-C1.jov
 sema/3.2-C2.jov
@@ -103,8 +107,8 @@ sema/3.3-C11.jov
 sema/3.3-C12.jov
 sema/3.3-C14.jov
 sema/3.3-C15.jov
-sema/3.3-C16.jov
 sema/3.3-C16-binding.jov
+sema/3.3-C16.jov
 sema/3.3-C17.jov
 sema/3.3-C2.jov
 sema/3.3-C6.jov
@@ -203,6 +207,7 @@ sema/ok-forward-declaration.jov
 sema/ok-input-table-item.jov
 sema/ok-loc-typed.jov
 sema/ok-machine-parameters.jov
+sema/ok-overlay-presets.jov
 sema/ok-real-literals.jov
 sema/ok-recursion.jov
 sema/ok-status-contexts.jov

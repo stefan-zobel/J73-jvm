@@ -1403,7 +1403,7 @@ final class Gen {
                 Symbol.Item it = (Symbol.Item) formal;
                 K k = kind(it.type);
                 if (residentValue(it)) {
-                    memLoad(c, ownPlace(c, it));
+                    memLoadRaw(c, ownPlace(c, it));
                 } else {
                     loadItem(c, c.locs.get(it), it.type);
                 }
@@ -3839,6 +3839,33 @@ final class Gen {
         return (int) (p.offset() % m.bitsInWord);
     }
 
+    /**
+     * Pushes the value of a variable in the memory that may be undefined, an output parameter on entry
+     * or on exit (2.1, 3.3): bits that represent no floating value do not stop the program.
+     */
+    private void memLoadRaw(Ctx c, MemPlace p) {
+        K k = kind(p.type());
+        if (!(p.type() instanceof Type.Float) || mil1750a) {
+            memLoad(c, p);
+            return;
+        }
+        mem(c.cb);
+        p.bit().run();
+        c.cb.loadConstant(fieldWidth(p));
+        c.cb.invokevirtual(MEMORY, k == K.F ? "getFloatRaw" : "getDoubleRaw",
+                MethodTypeDesc.of(k == K.F ? CD_float : CD_double, CD_long, CD_int));
+    }
+
+    /** Pushes the value of an actual output parameter on entry; it may be undefined (2.1). */
+    private void outputValue(Ctx c, BFormula a, Type formal) {
+        MemPlace mp = a.type() instanceof Type.Float && types.equivalent(a.type(), formal) ? memPlace(c, a) : null;
+        if (mp != null) {
+            memLoadRaw(c, mp);
+        } else {
+            expr(c, a);
+        }
+    }
+
     /** Pushes the value of a variable in the memory, in the representation of its type. */
     private void memLoad(Ctx c, MemPlace p) {
         CodeBuilder cb = c.cb;
@@ -3876,10 +3903,11 @@ final class Gen {
                 cb.loadConstant(digits((Type.Float) p.type()));
                 cb.invokevirtual(MEMORY, "getFloat1750" + suffix, at.insertParameterTypes(at.parameterCount(), CD_int)
                         .changeReturnType(CD_double));
-            } else if (k == K.F) {
-                cb.invokevirtual(MEMORY, "getFloat" + suffix, at.changeReturnType(CD_float));
             } else {
-                cb.invokevirtual(MEMORY, "getDouble" + suffix, at.changeReturnType(CD_double));
+                // an infinity or a NaN is no value of the type
+                loadSite(cb, site(null, "the bits ", " do not represent a floating value", c.where));
+                cb.invokevirtual(MEMORY, (k == K.F ? "getFloat" : "getDouble") + suffix,
+                        at.insertParameterTypes(at.parameterCount(), SITE).changeReturnType(k.tk().upperBound()));
             }
             return;
         }
@@ -5786,7 +5814,7 @@ final class Gen {
                     if ("BYRES".equals(p.binding)) {
                         if (!(a instanceof BFormula.ItemRef r && r.pointer() == null)) {
                             // the place of the actual is determined, and checked, before the invocation
-                            expr(c, a);
+                            outputValue(c, a, a.type());
                             K ak = kind(a.type());
                             if (ak == K.J || ak == K.D) {
                                 cb.pop2();
@@ -5795,6 +5823,9 @@ final class Gen {
                             }
                         }
                         zero(cb, fk, formal.type);
+                    } else if (formal.type instanceof Type.Float) {
+                        outputValue(c, a, formal.type);
+                        convert(c, a.type(), formal.type, ' ', true);
                     } else {
                         itemArgument(c, a, formal);
                     }
@@ -5864,7 +5895,11 @@ final class Gen {
         newTableArray(cb, k, 1, formal.type);
         cb.dup();
         cb.iconst_0();
-        expr(c, a);
+        if (output) {
+            outputValue(c, a, formal.type);
+        } else {
+            expr(c, a);
+        }
         convert(c, a.type(), formal.type, ' ', true);
         storeElement(cb, formal.type);
         cb.astore(t);
@@ -5921,13 +5956,17 @@ final class Gen {
         cb.lstore(base);
         MemPlace tmp = at(c, formal.type, types.storageBits(formal.type), () -> cb.lload(base), 0);
         memStore(c, tmp, () -> {
-            expr(c, a);
+            if (output) {
+                outputValue(c, a, formal.type);
+            } else {
+                expr(c, a);
+            }
             convert(c, a.type(), formal.type, ' ', true);
         });
         cb.lload(base);
         if (output) {
             after.add(savedStore(c, a, () -> {
-                memLoad(c, tmp);
+                memLoadRaw(c, tmp);
                 convert(c, formal.type, a.type(), ' ', true);
             }));
         }

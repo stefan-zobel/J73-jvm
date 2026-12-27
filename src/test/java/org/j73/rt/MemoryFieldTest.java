@@ -100,8 +100,8 @@ class MemoryFieldTest {
         a.setFloat1750(40 * 16, -1234.5, 48, 39);
         b.setFloat1750At(40, 0, -1234.5, 48, 39);
         assertSameWords(a, b, 16, "floating values");
-        assertEquals(1.5f, b.getFloatAt(10, 0, 32));
-        assertEquals(-2.25, b.getDoubleAt(20, 0, 64));
+        assertEquals(1.5f, b.getFloatAt(10, 0, 32, null));
+        assertEquals(-2.25, b.getDoubleAt(20, 0, 64, null));
         assertEquals(a.getFloat1750(30 * 16, 32, 23), b.getFloat1750At(30, 0, 32, 23));
         assertEquals(a.getFloat1750(40 * 16, 48, 39), b.getFloat1750At(40, 0, 48, 39));
     }

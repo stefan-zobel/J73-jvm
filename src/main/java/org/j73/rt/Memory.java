@@ -315,10 +315,32 @@ public final class Memory {
         writeLong(bit + n - 32, 32, v);
     }
 
-    // Adding zero turns a negative zero into zero, which has no sign (Floats).
+    // Adding zero turns a negative zero into zero, which has no sign (Floats). The bits of an
+    // infinity or a NaN are no value of a floating type: REP, an overlay or items that share bits
+    // can put them into a floating variable, and the program stops where it uses them as a value.
+    // The Raw methods take any bits: for an output parameter, which may be undefined when the
+    // subroutine is invoked (2.1, 3.3).
+
+    private static float floatOf(long bits, Site site) {
+        if ((bits & 0x7F800000L) == 0x7F800000L) {
+            throw site.fail(Long.toHexString(bits));
+        }
+        return Float.intBitsToFloat((int) bits) + 0.0f;
+    }
+
+    private static double doubleOf(long bits, Site site) {
+        if ((bits & 0x7FF0000000000000L) == 0x7FF0000000000000L) {
+            throw site.fail(Long.toHexString(bits));
+        }
+        return Double.longBitsToDouble(bits) + 0.0;
+    }
 
     /** A 32-bit IEEE 754 value in the low bits of an n-bit field. */
-    public float getFloat(long bit, int n) {
+    public float getFloat(long bit, int n, Site site) {
+        return floatOf(get(bit, n), site);
+    }
+
+    public float getFloatRaw(long bit, int n) {
         return Float.intBitsToFloat((int) get(bit, n)) + 0.0f;
     }
 
@@ -336,7 +358,11 @@ public final class Memory {
         set(bit, Floats1750.encode(v, digits), n);
     }
 
-    public double getDouble(long bit, int n) {
+    public double getDouble(long bit, int n, Site site) {
+        return doubleOf(get(bit, n), site);
+    }
+
+    public double getDoubleRaw(long bit, int n) {
         return Double.longBitsToDouble(get(bit, n)) + 0.0;
     }
 
@@ -434,8 +460,8 @@ public final class Memory {
         }
     }
 
-    public float getFloatAt(long w, int b, int n) {
-        return Float.intBitsToFloat((int) getAt(w, b, n)) + 0.0f;
+    public float getFloatAt(long w, int b, int n, Site site) {
+        return floatOf(getAt(w, b, n), site);
     }
 
     public void setFloatAt(long w, int b, float v, int n) {
@@ -450,8 +476,8 @@ public final class Memory {
         setAt(w, b, Floats1750.encode(v, digits), n);
     }
 
-    public double getDoubleAt(long w, int b, int n) {
-        return Double.longBitsToDouble(getAt(w, b, n)) + 0.0;
+    public double getDoubleAt(long w, int b, int n, Site site) {
+        return doubleOf(getAt(w, b, n), site);
     }
 
     public void setDoubleAt(long w, int b, double v, int n) {

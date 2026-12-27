@@ -66,6 +66,11 @@ sema/2.1.6-C1.jov	DECLARATIONS	reject	1	2.1.6/C1	j73-32
 sema/2.1.6-C2.jov	DECLARATIONS	reject	1	2.1.6/C2	j73-32		
 sema/2.1.6-C3.jov	DECLARATIONS	reject	1	2.1.6/C3	j73-32		
 sema/2.1.6-C4.jov	DECLARATIONS	reject	1	2.1.6/C4	j73-32		
+sema/2.1.6-C4-overlay.jov	DECLARATIONS	reject	6	2.1.6/C4	j73-32		
+sema/2.1.6-C4-block.jov	DECLARATIONS	reject	8,10	2.1.6/C4	j73-32		
+sema/2.1.6-C4-entry.jov	DECLARATIONS	reject	1	2.1.6/C4	j73-32		
+sema/2.1.6-C4-absolute.jov	DECLARATIONS	reject	5	2.1.6/C4	j73-32		
+sema/ok-overlay-presets.jov	DECLARATIONS	accept	-	2.1.6/C4	j73-32		overlapping data whose presets have no bit in common
 sema/2.1.6-C5.jov	DECLARATIONS	reject	1	2.1.6/C5	j73-32		
 sema/2.1.6-C6.jov	DECLARATIONS	reject	1	2.1.6/C6	j73-32		
 sema/2.1.6-C7.jov	DECLARATIONS	reject	4	2.1.6/C7	j73-32		

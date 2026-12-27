@@ -6,7 +6,7 @@
 
   <groupId>io.github.j73-lang</groupId>
   <artifactId>j73-jvm</artifactId>
-  <version>0.9.1</version>
+  <version>0.9.5</version>
   <packaging>jar</packaging>
 
   <name>J73-jvm</name>
