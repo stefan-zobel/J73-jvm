@@ -274,6 +274,21 @@ public final class Memory {
         write(to, n, read(from, n));
     }
 
+    /**
+     * Copies a table entry of {@code words} words. The words of an entry of a parallel table do not
+     * follow each other: {@code fromStep} and {@code toStep} are the distances between them, in
+     * words. All words are read before the first is stored.
+     */
+    public void copyEntry(long from, long fromStep, long to, long toStep, int words) {
+        long[] entry = new long[words];
+        for (int i = 0; i < words; i++) {
+            entry[i] = get(from + i * fromStep * bitsInWord, bitsInWord);
+        }
+        for (int i = 0; i < words; i++) {
+            set(to + i * toStep * bitsInWord, entry[i], bitsInWord);
+        }
+    }
+
     // ================================================================== typed access (compiled code)
 
     /** Reads an n-bit field (n at most 64) as an unsigned number. */

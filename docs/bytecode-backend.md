@@ -454,8 +454,13 @@ exact fractions from the rules of the standard. That comparison found these faul
 
 ## 10. Open points
 
-- The interpreter stops at the assignment of a whole entry of a PARALLEL table with several words
-  per entry; the compiler translates it.
+- An entry of a PARALLEL table with several words per entry does not occupy consecutive words
+  (2.1.2.2). Both engines assign it as a whole (`ParallelEntryTest`), and the interpreter binds it by
+  value, value-result and result. Bound by reference, it stops the interpreter. The compiler
+  declines every table entry as an actual parameter of a formal table.
+- The bits of an infinity or a NaN that REP, an overlay or an item sharing the bits puts into a
+  floating variable stop the interpreter where the variable is used. A compiled program goes on
+  with them, and can end with an internal error when it prints the value.
 - Fixed products of more than 63 bits outside a conversion, for example a product of three
   fixed values with 31 fraction bits each on `j73-32`: the compiler rejects them. On the 16-bit
   profiles no valid product comes near this limit.

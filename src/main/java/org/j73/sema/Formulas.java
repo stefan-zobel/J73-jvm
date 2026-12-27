@@ -1342,7 +1342,9 @@ final class Formulas {
         if (x instanceof BFormula.TableRef t && t.table().shape.starDimensions()) {
             return invalid(c.span(), "REP cannot be applied to a table with * dimensions (7.0)");
         }
-        if (x instanceof BFormula.TableRef t && t.subscript() != null && t.table().shape.parallel()) {
+        if (x instanceof BFormula.TableRef t && t.subscript() != null && t.table().shape.parallel()
+                || x instanceof BFormula.Deref d && d.subscript() != null
+                && ((Type.Pointer) d.pointer().type()).target().type().table.parallel()) {
             return invalid(c.span(), "REP cannot be applied to an entry of a parallel table (7.0)");
         }
         long bits = a.layout.occupiedBits(x);

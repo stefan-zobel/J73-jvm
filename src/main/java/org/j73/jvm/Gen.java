@@ -3421,8 +3421,16 @@ final class Gen {
         return x.block != null || x instanceof Symbol.Block || residents.contains(x);
     }
 
-    /** A variable in the memory: its type, the width of its field and how to push its bit address (a long). */
-    private record MemPlace(Type type, long width, Runnable bit, Runnable word, long offset) {
+    /**
+     * A variable in the memory: its type, the width of its field and how to push its bit address (a
+     * long). {@code step} is the distance between its words, in words: 1, except for an entry of a
+     * parallel table as a whole (2.1.2.2).
+     */
+    private record MemPlace(Type type, long width, Runnable bit, Runnable word, long offset, long step) {
+        MemPlace(Type type, long width, Runnable bit, Runnable word, long offset) {
+            this(type, width, bit, word, offset, 1);
+        }
+
         /** A place whose bit address is only known when the program runs. */
         MemPlace(Type type, long width, Runnable bit) {
             this(type, width, bit, null, 0);
@@ -3554,16 +3562,17 @@ final class Gen {
         }
         TableShape e = s.entryShape();
         long width;
+        long step = 1;
         if (e.entryType != null) {
             width = storage().entryWidth(s);
         } else {
             if (s.parallel() && storage().wordsPerEntry(s) > 1) {
-                throw new Unsupported("an entry of a parallel table as a whole");
+                step = Math.max(entries(s), 1);
             }
             width = s.tight() ? s.bitsPerEntry : (long) storage().wordsPerEntry(s) * w;
         }
         if (s.parallel() || !s.tight()) {
-            return at(c, type, width, () -> {
+            MemPlace p = at(c, type, width, () -> {
                 base.run();
                 int b = c.local(TypeKind.LONG);
                 cb.lstore(b);
@@ -3579,6 +3588,7 @@ final class Gen {
                 }
             }, !s.parallel() && e.entryType != null && e.specified
                     ? (long) e.entryWord * w + (e.entryStarBit ? 0 : e.entryBit) : 0);
+            return new MemPlace(p.type(), p.width(), p.bit(), p.word(), p.offset(), step);
         }
         return new MemPlace(type, width, () -> {
             base.run();
@@ -3945,6 +3955,17 @@ final class Gen {
         int src = c.local(TypeKind.LONG);
         cb.lstore(src);
         for (MemPlace t : to) {
+            if (from.step() != 1 || t.step() != 1) {
+                mem(cb);
+                cb.lload(src);
+                cb.loadConstant(from.step());
+                t.bit().run();
+                cb.loadConstant(t.step());
+                cb.loadConstant((int) (from.width() / m.bitsInWord));
+                cb.invokevirtual(MEMORY, "copyEntry",
+                        MethodTypeDesc.of(CD_void, CD_long, CD_long, CD_long, CD_long, CD_int));
+                continue;
+            }
             mem(cb);
             cb.lload(src);
             t.bit().run();

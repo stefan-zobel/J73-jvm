@@ -486,13 +486,10 @@ final class Storage {
             }
             return new Place(bit, width, e.entryType, e.entryRounding);
         }
-        if (s.parallel() && wordsPerEntry(s) > 1) {
-            throw new RuntimeError(null, "an entry of the parallel table " + s.name + " does not occupy consecutive"
-                    + " words; this implementation cannot treat it as a whole");
-        }
         long width = s.tight() ? s.bitsPerEntry : (long) wordsPerEntry(s) * w;
         long bit = s.parallel() ? (base + k) * w : entryBit(s, base, k);
-        return new Place(bit, width, entryType, ' ');
+        // word i of all entries of a parallel table comes before word i + 1 of any (2.1.2.2)
+        return new Place(bit, width, entryType, ' ', s.parallel() && wordsPerEntry(s) > 1 ? Math.max(n, 1) : 1);
     }
 
     // ================================================================== presets (2.1.6)

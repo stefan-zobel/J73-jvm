@@ -120,7 +120,41 @@ public final class Interpreter {
         if (p.type() instanceof Type.Char) {
             return readChars(p.bit(), p.width(), (int) (p.width() / m.bitsInByte));
         }
-        return rep.decode(mem.read(p.bit(), p.width()), p.type(), (int) p.width());
+        return rep.decode(readBits(p), p.type(), (int) p.width());
+    }
+
+    /** The bits of a place, as they are. */
+    private BigInteger readBits(Place p) {
+        if (p.step() == 1) {
+            return mem.read(p.bit(), p.width());
+        }
+        BigInteger bits = BigInteger.ZERO;
+        for (long i = 0; i < p.width() / w; i++) {
+            bits = bits.shiftLeft(w).or(mem.read(p.bit() + i * p.step() * w, w));
+        }
+        return bits;
+    }
+
+    /** Gives a place bits, as they are. */
+    private void writeBits(Place p, BigInteger bits) {
+        if (p.step() == 1) {
+            mem.write(p.bit(), p.width(), bits);
+            return;
+        }
+        long n = p.width() / w;
+        for (long i = 0; i < n; i++) {
+            // the memory takes the low w bits
+            mem.write(p.bit() + i * p.step() * w, w, bits.shiftRight((int) ((n - 1 - i) * w)));
+        }
+    }
+
+    /** The first word of an actual table or block that a formal one is bound to by reference (3.3). */
+    private long wordOf(Place p) {
+        if (p.step() != 1) {
+            throw new RuntimeError(null, "an entry of a parallel table does not occupy consecutive words; this"
+                    + " implementation cannot bind a formal table to it by reference");
+        }
+        return p.bit() / w;
     }
 
     void store(Place p, Value v) {
@@ -128,7 +162,7 @@ public final class Interpreter {
             storeChars(p.bit(), p.width(), ((Value.Chars) v).value());
             return;
         }
-        mem.write(p.bit(), p.width(), rep.encode(v, p.type(), (int) p.width(), p.rounding()));
+        writeBits(p, rep.encode(v, p.type(), (int) p.width(), p.rounding()));
     }
 
     /**
@@ -983,10 +1017,10 @@ public final class Interpreter {
                 } else if (formal instanceof Symbol.Data d && !(formal instanceof Symbol.Item)
                         && f.references.get(formal) == null && outputs[i].place() != null) {
                     Place ap = outputs[i].place();
-                    mem.copy((f.base + layout.offsets().get(formal)) * w, ap.bit(), ap.width());
+                    writeBits(ap, mem.read((f.base + layout.offsets().get(formal)) * w, ap.width()));
                 } else if (f.copies.contains(formal) && outputs[i].place() != null) {
                     Place ap = outputs[i].place();
-                    mem.copy(f.references.get(formal) * w, ap.bit(), ap.width());
+                    writeBits(ap, mem.read(f.references.get(formal) * w, ap.width()));
                 }
             }
             if (def.function) {
@@ -1029,9 +1063,9 @@ public final class Interpreter {
                 Place p = place(a, caller);
                 long[] c = actualCounts(a, caller);
                 if (Storage.valueBound(def, t)) {
-                    return new Actual(new Value.Bits(mem.read(p.bit(), p.width()), (int) p.width()), null, c, p);
+                    return new Actual(new Value.Bits(readBits(p), (int) p.width()), null, c, p);
                 }
-                return new Actual(null, p.bit() / w, c, p);
+                return new Actual(null, wordOf(p), c, p);
             }
             case Symbol.Block b -> {
                 Place p = place(a, caller);
@@ -1052,7 +1086,7 @@ public final class Interpreter {
             if (Storage.valueBound(def, t)) {
                 return new Actual(valueOnEntry(def, t, p), null, actualCounts(a, caller), p);
             }
-            return new Actual(null, p.bit() / w, actualCounts(a, caller), p);
+            return new Actual(null, wordOf(p), actualCounts(a, caller), p);
         }
         if (formal instanceof Symbol.Block b) {
             if (Storage.valueBound(def, b)) {
@@ -1085,7 +1119,7 @@ public final class Interpreter {
         if ("BYRES".equals(Storage.binding(def, formal))) {
             return null;
         }
-        return new Value.Bits(mem.read(p.bit(), p.width()), (int) p.width());
+        return new Value.Bits(readBits(p), (int) p.width());
     }
 
     private long[] actualCounts(BFormula a, Frame caller) {
