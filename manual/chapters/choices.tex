@@ -87,6 +87,14 @@ The first three values are $-3.3$ converted without an attribute, with
 \code|T| and with \code|R|; the next two are $3.7$ without an attribute
 and with \code|R|.
 
+A real literal that is brought to a floating-point type is the exception.
+It has no type of its own (\std{8.3.1}), and most decimal fractions have
+no exact binary value. Without an attribute, J73-jvm therefore takes the
+value nearest to the literal, on every target machine: after
+\code|ITEM FF F 20 = 0.7;| the item holds the value of its type nearest
+to $0.7$. An item declared with \code|F,T 20| gets the truncated value
+instead.
+
 \begin{pitfall}
 Integer division does not follow the conversions. The standard itself
 defines it to truncate toward zero (\std{5.1.1}), so $-7/2$ is $-3$ and
